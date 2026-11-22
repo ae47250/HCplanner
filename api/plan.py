@@ -1,0 +1,40 @@
+"""POST /api/plan  {major, track?, math?, major_knowledge_overlap?, multi_knowledge?, entry_year?}  (GET with the same names as query parameters also works)."""
+from http.server import BaseHTTPRequestHandler
+from urllib.parse import urlparse, parse_qs
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _common import run_plan
+
+
+def _bool(v, default):
+    if v is None: return default
+    return v if isinstance(v, bool) else str(v).lower() in ("1", "true", "yes")
+
+
+class handler(BaseHTTPRequestHandler):
+    def _send(self, status, body):
+        data = json.dumps(body).encode()
+        self.send_response(status)
+        self.send_header("content-type", "application/json")
+        self.send_header("cache-control", "public, s-maxage=3600")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _run(self, p):
+        status, body = run_plan(p.get("major"), p.get("track"), p.get("math") or "basic",
+                                _bool(p.get("major_knowledge_overlap"), True), _bool(p.get("multi_knowledge"), False),
+                                p.get("entry_year") or 2026, _bool(p.get("schedule"), True))
+        self._send(status, body)
+
+    def do_GET(self):
+        q = {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()}
+        self._run(q)
+
+    def do_POST(self):
+        try:
+            n = int(self.headers.get("content-length") or 0)
+            p = json.loads(self.rfile.read(n) or b"{}")
+            if not isinstance(p, dict): raise ValueError
+        except ValueError:
+            return self._send(400, {"error": "Send a JSON object."})
+        self._run(p)

@@ -1,0 +1,51 @@
+import { createMcpHandler } from "mcp-handler";
+import { z } from "zod";
+
+export const runtime = "nodejs";
+export const maxDuration = 60;
+
+function text(message, data, isError = false) {
+  return { content: [{ type: "text", text: message }], structuredContent: data, isError };
+}
+
+async function getJson(origin, path, init) {
+  const response = await fetch(origin + path, init);
+  const body = await response.json().catch(() => ({ error: "The planner returned an unreadable answer." }));
+  return { ok: response.ok, body };
+}
+
+async function handle(request) {
+  const origin = new URL(request.url).origin;
+  const handler = createMcpHandler(server => {
+    server.registerTool("list_majors", {
+      description: "List every Hanover College major with its versions (tracks) and whether all of its requirement lines are modelled. Call this first to get valid major ids.",
+      inputSchema: z.object({})
+    }, async () => {
+      const { ok, body } = await getJson(origin, "/api/majors");
+      if (!ok) return text(body.error || "Could not list majors.", body, true);
+      const lines = body.majors.map(m => `${m.id}: ${m.name}${m.tracks.length ? " | versions: " + m.tracks.join("; ") : ""}${m.fully_modelled ? "" : " | " + m.requirement_lines_not_modelled + " requirement line(s) not modelled"}`);
+      return text(lines.join("\n"), body);
+    });
+    server.registerTool("plan_major", {
+      description: "Plan one Hanover major plus the Hanover Core to finish in 35 units, maximizing the free courses left for the student's own choices. Returns the course list, the free-course count, a term-by-term plan and advisor notes. If free_courses_is_overestimate is true, tell the student some requirement lines are not modelled. Always tell the student to confirm with an advisor and the Registrar.",
+      inputSchema: z.object({
+        major: z.string().describe("Major id from list_majors, e.g. economics-ba"),
+        track: z.string().optional().describe("Version of the major, exactly as listed by list_majors; required when the major has versions"),
+        math_placement: z.enum(["basic", "precalc", "calc"]).optional().describe("Math placement: basic (default), precalc or calc"),
+        major_knowledge_overlap: z.boolean().optional().describe("Whether one course may count toward both the major and a Core Knowledge area (open Registrar question; default true)"),
+        entry_year: z.number().int().optional().describe("Fall term the student starts, 2026 to 2030 (default 2026)")
+      })
+    }, async args => {
+      const { ok, body } = await getJson(origin, "/api/plan", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ major: args.major, track: args.track, math: args.math_placement, major_knowledge_overlap: args.major_knowledge_overlap, entry_year: args.entry_year })
+      });
+      if (!ok) return text(body.error || "The planner could not run.", body, true);
+      const warn = body.free_courses_is_overestimate ? `\n\nWARNING: ${body.requirement_lines_not_modelled} requirement line(s) of this major are not modelled, so the free-course figure is an OVERESTIMATE (see ADVISOR NOTES).` : "";
+      return text(`${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} free courses of 35.${warn}\n\n${body.plan_text}`, body);
+    });
+  }, { serverInfo: { name: "hcplanner", version: "0.1.0" } });
+  return handler(request);
+}
+
+export { handle as GET, handle as POST };
