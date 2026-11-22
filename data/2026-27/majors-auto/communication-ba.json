@@ -153,7 +153,7 @@
     "departments": [
      "COM"
     ],
-    "min_each_level": 300,
+    "only_level": 300,
     "id": "110",
     "source": "communication-ba:110"
    }
@@ -251,7 +251,7 @@
     "departments": [
      "COM"
     ],
-    "min_each_level": 300,
+    "only_level": 300,
     "id": "88",
     "source": "communication-ba:88"
    },
@@ -414,9 +414,9 @@
    ]
   },
   {
-   "groupId": "communication-ba:87",
+   "groupId": "communication-ba:120",
    "notes": [
-    "read 'at least two at 300/400 level' as that level or above"
+    "the text also allows something outside the listed courses (e.g. 'or equivalent', 'also any ...', 'may instead take ...'); only the listed courses are modelled, so this plan may be stricter than needed"
    ]
   }
  ]

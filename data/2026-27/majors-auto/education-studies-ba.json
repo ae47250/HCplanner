@@ -122,5 +122,12 @@
    "reason": "the card marks this line as a gap in the source (catalogue text unclear); not guessed"
   }
  ],
- "approximations": []
+ "approximations": [
+  {
+   "groupId": "education-studies-ba:74",
+   "notes": [
+    "the text also allows something outside the listed courses (e.g. 'or equivalent', 'also any ...', 'may instead take ...'); only the listed courses are modelled, so this plan may be stricter than needed"
+   ]
+  }
+ ]
 }

@@ -71,7 +71,7 @@
      "BIO 333",
      "BIO 335"
     ],
-    "min_at_level": [
+    "min_at_exact_level": [
      {
       "level": 300,
       "n": 2
@@ -317,9 +317,21 @@
  ],
  "approximations": [
   {
-   "groupId": "environmental-science-ba:69",
+   "groupId": "environmental-science-ba:67",
    "notes": [
-    "read 'two at 300-level' as that level or above"
+    "the text also allows something outside the listed courses (e.g. 'or equivalent', 'also any ...', 'may instead take ...'); only the listed courses are modelled, so this plan may be stricter than needed"
+   ]
+  },
+  {
+   "groupId": "environmental-science-ba:70",
+   "notes": [
+    "the text also allows something outside the listed courses (e.g. 'or equivalent', 'also any ...', 'may instead take ...'); only the listed courses are modelled, so this plan may be stricter than needed"
+   ]
+  },
+  {
+   "groupId": "environmental-science-ba:85",
+   "notes": [
+    "the text also allows something outside the listed courses (e.g. 'or equivalent', 'also any ...', 'may instead take ...'); only the listed courses are modelled, so this plan may be stricter than needed"
    ]
   }
  ]

@@ -115,6 +115,12 @@
  "unparsed": [],
  "approximations": [
   {
+   "groupId": "mathematics-ba:59",
+   "notes": [
+    "the text also allows something outside the listed courses (e.g. 'or equivalent', 'also any ...', 'may instead take ...'); only the listed courses are modelled, so this plan may be stricter than needed"
+   ]
+  },
+  {
    "groupId": "mathematics-ba:68",
    "notes": [
     "department assumed to be the major's own"

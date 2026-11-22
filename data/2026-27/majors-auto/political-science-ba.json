@@ -57,7 +57,7 @@
    "departments": [
     "PLS"
    ],
-   "min_at_level": [
+   "min_at_exact_level": [
     {
      "level": 300,
      "n": 3
@@ -73,8 +73,7 @@
   {
    "groupId": "political-science-ba:58",
    "notes": [
-    "department assumed to be the major's own",
-    "read 'at least three at the 300 level' as that level or above"
+    "department assumed to be the major's own"
    ]
   }
  ]

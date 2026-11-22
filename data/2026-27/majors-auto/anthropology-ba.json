@@ -40,7 +40,7 @@
   },
   {
    "type": "choose",
-   "n": 1,
+   "n": 2,
    "courses": [
     "ANTH 223",
     "ANTH 233",
@@ -53,7 +53,7 @@
   },
   {
    "type": "choose",
-   "n": 1,
+   "n": 2,
    "courses": [
     "ANTH 259",
     "ANTH 311",

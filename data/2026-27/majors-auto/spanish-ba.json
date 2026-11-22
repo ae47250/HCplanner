@@ -71,7 +71,7 @@
   {
    "groupId": "spanish-ba:55",
    "text": "One course above 320: one course above 320.",
-   "reason": "unclear whether the count includes courses named elsewhere in the major"
+   "reason": "the line names specific courses by bare number alongside a pool"
   },
   {
    "groupId": "spanish-ba:56",
@@ -81,17 +81,9 @@
  ],
  "approximations": [
   {
-   "groupId": "spanish-ba:55",
-   "notes": [
-    "department assumed to be the major's own"
-   ]
-  },
-  {
    "groupId": "spanish-ba:56",
    "notes": [
-    "department assumed to be the major's own",
-    "read 'course at the 400 level' as that level or above",
-    "read 'course at the 400 level' as that level or above"
+    "department assumed to be the major's own"
    ]
   },
   {

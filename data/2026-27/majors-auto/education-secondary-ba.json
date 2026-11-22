@@ -92,30 +92,9 @@
     ],
     "id": "65",
     "source": "education-secondary-ba:65"
-   },
-   {
-    "type": "choose",
-    "n": 1,
-    "courses": [
-     "EDU 455",
-     "EDU 459"
-    ],
-    "id": "66",
-    "source": "education-secondary-ba:66"
    }
   ],
-  "P-12 licensure": [
-   {
-    "type": "choose",
-    "n": 1,
-    "courses": [
-     "EDU 455",
-     "EDU 459"
-    ],
-    "id": "66",
-    "source": "education-secondary-ba:66"
-   }
-  ]
+  "P-12 licensure": []
  },
  "unparsed": [
   {
@@ -127,6 +106,11 @@
    "groupId": "education-secondary-ba:64",
    "text": "Paired content major (required for certification): a dual major in a liberal arts teaching content. Note: the catalogue lists the approved content areas in two places that do not match; ask the Education Department for the current approved list.",
    "reason": "needs a second major or minor chosen by the student"
+  },
+  {
+   "groupId": "education-secondary-ba:66",
+   "text": "Student teaching: EDU 455 applies to the 5\u201312 licensure route; EDU 459 applies to the P\u201312 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice.",
+   "reason": "requirement differs by licensure route/track within one line"
   }
  ],
  "approximations": []

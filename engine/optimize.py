@@ -171,7 +171,9 @@ for sk in ["W1", "W2", "S", "CP", "QL", "HW"]:
 P.solve(pulp.HiGHS(msg=False))
 assert pulp.LpStatus[P.status] == "Optimal", pulp.LpStatus[P.status]
 taken = [c for c in universe if x[c].value() > 0.5]
-used = sum(units(c) for c in taken) + 0.5
+# a course taken more than once (e.g. a 0.25-unit seminar for two terms) adds its extra units
+EXTRA = sum(sl["total_units"] - units(sl["courses"][0]) for sl in major["slots"] if sl.get("total_units") and len(sl.get("courses") or []) == 1)
+used = sum(units(c) for c in taken) + 0.5 + EXTRA
 rows = []
 for c in taken:
     ms = [s for (cc, s), v in m.items() if cc == c and v.value() > 0.5]
@@ -193,7 +195,7 @@ sched_rows, sched_notes = None, []
 if "--no-schedule" not in sys.argv:
     from termsched import schedule as _schedule
     ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
-    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY)
+    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, 35 - EXTRA)
     print("\nTERM PLAN (required courses by term; 'free' = units left for the student's own choices, spread so each Fall and Winter has at least 3 units)")
     if sched_rows:
         for (kind, yr, cal), here, fr in sched_rows:
@@ -223,6 +225,9 @@ for u in major.get("unparsed", []):
     notes.append(f"MAJOR REQUIREMENT NOT MODELLED: {u['text'][:140]} (reason: {u['reason']}). Free-course figure is an OVERESTIMATE until this is added.")
 for a in major.get("approximations", []):
     notes.append(f"APPROXIMATION in {a['groupId']}: " + "; ".join(a["notes"]))
+for sl in major["slots"]:
+    if sl.get("total_units") and len(sl.get("courses") or []) == 1:
+        notes.append(f"REPEATED COURSE: {sl['courses'][0]} is taken more than once ({sl['total_units']:g} units in total); the extra {sl['total_units'] - units(sl['courses'][0]):g} unit is counted, but the term plan shows it once.")
 notes += sched_notes
 if sched_rows is not None: notes.append("TERM PLAN assumptions: a course with no stated term runs in Fall or Winter (not the one-course Spring/May term); courses are placed to respect prerequisites and term limits only. Check the live schedule of courses for each term before registering.")
 print("\nADVISOR NOTES")

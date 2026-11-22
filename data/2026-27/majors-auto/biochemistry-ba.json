@@ -39,7 +39,7 @@
     "CHE 309",
     "CHE 372"
    ],
-   "min_each_level": 300,
+   "only_level": 300,
    "id": "62",
    "source": "biochemistry-ba:62"
   },
@@ -120,12 +120,5 @@
  ],
  "tracks": null,
  "unparsed": [],
- "approximations": [
-  {
-   "groupId": "biochemistry-ba:62",
-   "notes": [
-    "read 'elective at the 300 level' as that level or above"
-   ]
-  }
- ]
+ "approximations": []
 }

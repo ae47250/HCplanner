@@ -39,25 +39,15 @@
    ],
    "id": "50",
    "source": "music-ba:50"
-  },
-  {
-   "type": "choose",
-   "n": 3,
-   "departments": [
-    "MUS"
-   ],
-   "id": "51",
-   "source": "music-ba:51"
   }
  ],
  "tracks": null,
- "unparsed": [],
- "approximations": [
+ "unparsed": [
   {
    "groupId": "music-ba:51",
-   "notes": [
-    "department assumed to be the major's own"
-   ]
+   "text": "Three others (choose 3): three others from 218, 325, one course credit in major applied area, or one course credit in ensembles.",
+   "reason": "the line names specific courses by bare number alongside a pool"
   }
- ]
+ ],
+ "approximations": []
 }

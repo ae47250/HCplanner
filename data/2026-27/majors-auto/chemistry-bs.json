@@ -61,7 +61,7 @@
     "CHE 309",
     "CHE 357"
    ],
-   "min_each_level": 300,
+   "only_level": 300,
    "id": "69",
    "source": "chemistry-bs:69"
   },
@@ -85,8 +85,7 @@
    "type": "all",
    "courses": [
     "MAT 121",
-    "MAT 122",
-    "MMAT 121"
+    "MAT 122"
    ],
    "id": "72",
    "source": "chemistry-bs:72"
@@ -118,8 +117,7 @@
   {
    "groupId": "chemistry-bs:69",
    "notes": [
-    "department assumed to be the major's own",
-    "read 'elective at the 300-level' as that level or above"
+    "department assumed to be the major's own"
    ]
   }
  ]

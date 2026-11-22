@@ -21,17 +21,6 @@
    "source": "international-studies-ba:56"
   },
   {
-   "type": "choose",
-   "n": 1,
-   "courses": [
-    "ECO 114",
-    "ECO 260",
-    "ECO 360"
-   ],
-   "id": "57",
-   "source": "international-studies-ba:57"
-  },
-  {
    "type": "all",
    "courses": [
     "ANTH 162"
@@ -43,7 +32,6 @@
    "type": "choose",
    "n": 1,
    "courses": [
-    "ANTH 162",
     "ANTH 233",
     "ANTH 238",
     "ANTH 242",
@@ -84,6 +72,11 @@
  ],
  "tracks": null,
  "unparsed": [
+  {
+   "groupId": "international-studies-ba:57",
+   "text": "(2) International economics course: the catalogue requires a course with an emphasis in international economics after ECO 114 and does not specify a list. The department page lists options. ECO 260 and ECO 360 are Special Topics.",
+   "reason": "the catalogue gives no list of eligible courses"
+  },
   {
    "groupId": "international-studies-ba:63",
    "text": "(7) Focus: four other courses, chosen from appropriate fields and approved by the Department to form a specific regional or topical focus, and including at least two courses at or above the 300 level.",

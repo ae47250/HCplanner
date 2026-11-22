@@ -37,15 +37,124 @@
    "source": "kinesiology-integrative-physiology-ba:65"
   },
   {
-   "type": "choose",
-   "n": 3,
-   "courses": [
-    "MAT 217",
-    "PSY 217",
-    "BIO 161",
-    "BIO 185",
-    "CHE 161",
-    "CHE 185"
+   "type": "choose_group",
+   "groups": [
+    [
+     [
+      "BIO 161"
+     ],
+     [
+      "BIO 185"
+     ],
+     [
+      "CHE 161"
+     ]
+    ],
+    [
+     [
+      "BIO 161"
+     ],
+     [
+      "BIO 185"
+     ],
+     [
+      "CHE 185"
+     ]
+    ],
+    [
+     [
+      "BIO 161"
+     ],
+     [
+      "BIO 185"
+     ],
+     [
+      "MAT 217",
+      "PSY 217"
+     ]
+    ],
+    [
+     [
+      "BIO 161"
+     ],
+     [
+      "CHE 161"
+     ],
+     [
+      "CHE 185"
+     ]
+    ],
+    [
+     [
+      "BIO 161"
+     ],
+     [
+      "CHE 161"
+     ],
+     [
+      "MAT 217",
+      "PSY 217"
+     ]
+    ],
+    [
+     [
+      "BIO 161"
+     ],
+     [
+      "CHE 185"
+     ],
+     [
+      "MAT 217",
+      "PSY 217"
+     ]
+    ],
+    [
+     [
+      "BIO 185"
+     ],
+     [
+      "CHE 161"
+     ],
+     [
+      "CHE 185"
+     ]
+    ],
+    [
+     [
+      "BIO 185"
+     ],
+     [
+      "CHE 161"
+     ],
+     [
+      "MAT 217",
+      "PSY 217"
+     ]
+    ],
+    [
+     [
+      "BIO 185"
+     ],
+     [
+      "CHE 185"
+     ],
+     [
+      "MAT 217",
+      "PSY 217"
+     ]
+    ],
+    [
+     [
+      "CHE 161"
+     ],
+     [
+      "CHE 185"
+     ],
+     [
+      "MAT 217",
+      "PSY 217"
+     ]
+    ]
    ],
    "id": "66",
    "source": "kinesiology-integrative-physiology-ba:66"

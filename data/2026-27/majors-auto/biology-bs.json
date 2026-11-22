@@ -38,7 +38,7 @@
     "BIO 370",
     "BIO 380"
    ],
-   "min_at_level": [
+   "min_at_exact_level": [
     {
      "level": 300,
      "n": 2
@@ -119,9 +119,9 @@
  "unparsed": [],
  "approximations": [
   {
-   "groupId": "biology-bs:71",
+   "groupId": "biology-bs:72",
    "notes": [
-    "read 'two of which must be at the 300 level' as that level or above"
+    "the text also allows something outside the listed courses (e.g. 'or equivalent', 'also any ...', 'may instead take ...'); only the listed courses are modelled, so this plan may be stricter than needed"
    ]
   },
   {

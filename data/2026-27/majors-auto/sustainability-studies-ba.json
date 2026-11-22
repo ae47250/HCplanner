@@ -50,40 +50,9 @@
     "PLS 359",
     "SOC 338"
    ],
-   "min_each_level": 300,
+   "only_level": 300,
    "id": "64",
    "source": "sustainability-studies-ba:64"
-  },
-  {
-   "type": "choose",
-   "n": 3,
-   "courses": [
-    "ARTD 224",
-    "BIO 225",
-    "BIO 227",
-    "BIO 234",
-    "BIO 312",
-    "BIO 315",
-    "ECO 221",
-    "ECO 337",
-    "GEO 222",
-    "GEO 336",
-    "GEO 335",
-    "HIS 225",
-    "INS 161",
-    "PLS 213",
-    "PLS 321",
-    "PLS 359",
-    "SOC 217",
-    "SOC 231",
-    "SOC 235",
-    "SOC 236",
-    "SOC 238",
-    "SOC 338",
-    "THS 237"
-   ],
-   "id": "65",
-   "source": "sustainability-studies-ba:65"
   }
  ],
  "tracks": null,
@@ -92,6 +61,11 @@
    "groupId": "sustainability-studies-ba:63",
    "text": "Culminating experience (choose 1): one of SUST 457 or SUST 471.",
    "reason": "course not printed anywhere in the 2026-27 catalogue: ['SUST 457', 'SUST 471']"
+  },
+  {
+   "groupId": "sustainability-studies-ba:65",
+   "text": "Three more electives (the four electives must come from at least two different disciplines): choose 3 of ARTD 224 Design Thinking and Problem Solving or BIO 225 Entomology or BIO 227 Herpetology or BIO 234 Plant Taxonomy or BIO 312 Conservation Biology or BIO 315 Ecology or ECO 221 Environmental Eco",
+   "reason": "needs a different-department/language condition the engine does not have"
   }
  ],
  "approximations": []

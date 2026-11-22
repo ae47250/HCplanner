@@ -114,5 +114,12 @@
  ],
  "tracks": null,
  "unparsed": [],
- "approximations": []
+ "approximations": [
+  {
+   "groupId": "psychology-ba:71",
+   "notes": [
+    "the text also allows something outside the listed courses (e.g. 'or equivalent', 'also any ...', 'may instead take ...'); only the listed courses are modelled, so this plan may be stricter than needed"
+   ]
+  }
+ ]
 }

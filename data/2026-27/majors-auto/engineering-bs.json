@@ -101,23 +101,15 @@
    ],
    "id": "68",
    "source": "engineering-bs:68"
-  },
-  {
-   "type": "choose",
-   "n": 4,
-   "courses": [
-    "CS 223",
-    "CS 231",
-    "CS 315",
-    "CS 340",
-    "CS 345",
-    "CS 362"
-   ],
-   "id": "69",
-   "source": "engineering-bs:69"
   }
  ],
  "tracks": null,
- "unparsed": [],
+ "unparsed": [
+  {
+   "groupId": "engineering-bs:69",
+   "text": "Additional units (catalogue count unresolved): eleven additional units from Engineering courses or CS 223, CS 231, CS 315, CS 340, CS 345, CS 362; up to four of the \u201ctwelve additional units\u201d can be replaced with more Math and Basic Science electives. The catalog states both eleven and twelve additio",
+   "reason": "the card marks the count as unresolved"
+  }
+ ],
  "approximations": []
 }

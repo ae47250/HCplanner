@@ -5,10 +5,10 @@ dropped). A spec with unparsed lines gives an OVERESTIMATE of free courses (miss
 units). "approximations" lists lines modelled loosely.
 Usage: python3 build-majors.py <cards dir> <catalogue-courses.json> <printed-codes.json> <out dir>
 """
-import re, sys, json, glob, os, collections
+import re, sys, json, glob, os, collections, itertools
 cards, courses_path, printed_path, outdir = sys.argv[1:5]
 CAT = json.load(open(courses_path)); PRINTED = set(json.load(open(printed_path))); os.makedirs(outdir, exist_ok=True)
-NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "1": 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8}
+NUM = {"nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "1": 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8}
 WORD_DEPT = {"history": "HIS", "economics": "ECO", "biology": "BIO", "psychology": "PSY", "communication": "COM", "english": "ENG",
     "sociology": "SOC", "political science": "PLS", "philosophy": "PHI", "mathematics": "MAT", "chemistry": "CHE", "physics": "PHY",
     "anthropology": "ANTH", "music": "MUS", "theatre": "THR", "spanish": "SPA", "french": "FRE", "german": "GER", "latin": "LAT",
@@ -75,24 +75,23 @@ def level_rules(low):
         r.setdefault("min_at_exact_level", []).append({"level": int(m.group(2)) * 100, "n": _w(m.group(1))})
         r.setdefault("min_at_level", []).append({"level": int(m.group(4)) * 100, "n": _w(m.group(3))}); cut(m)
     for m in list(re.finditer(r"(?:at least )?" + W + r"(?: of which)?(?: (?:must|may|are) be)? at (?:or above )?(?:the )?(\d)00(?:/400)?(\+|[- ]?level)(?: or (?:above|higher))?", rest)):
-        r.setdefault("min_at_level", []).append({"level": int(m.group(2)) * 100, "n": _w(m.group(1))})
-        if "or above" not in m.group(0) and "or higher" not in m.group(0) and "+" not in m.group(0) and "above" not in m.group(0):
-            notes.append(f"read '{m.group(0).strip()}' as that level or above")
+        at_or_above = bool(re.search(r"or above|or higher|at or above|\+|/400", m.group(0)))
+        key = "min_at_level" if at_or_above else "min_at_exact_level"  # "two at the 300 level" = courses numbered 300-399
+        r.setdefault(key, []).append({"level": int(m.group(2)) * 100, "n": _w(m.group(1))})
         cut(m)
     for pat in (r"at or above the (\d)00[- ]?level", r"at (?:the )?(\d)00[- ]?level or (?:above|higher)", r"(\d)00[- ]?level or (?:above|higher)"):
         for m in list(re.finditer(pat, rest)):
             r["min_each_level"] = int(m.group(1)) * 100; cut(m)
     for m in list(re.finditer(r"\b(any|an?|one|the)?\s*(\d)00[- ]?level (?:\w+ ){0,3}?(?:elective|course|credit)s?", rest)):
-        if m.group(2) == "1" and (m.group(1) == "any"): r["only_level"] = 100
-        else: r["min_each_level"] = int(m.group(2)) * 100
+        r["only_level"] = int(m.group(2)) * 100  # "a 300-level elective" = numbered 300-399
         cut(m)
     for m in list(re.finditer(r"(?:elective|course|credit)s? at (?:the )?(\d)00[- ]?level", rest)):
-        r["min_each_level"] = int(m.group(1)) * 100; notes.append(f"read '{m.group(0)}' as that level or above"); cut(m)
+        r["only_level"] = int(m.group(1)) * 100; cut(m)
     resid = re.sub(r"\b[a-z]{2,4} \d{3}[a-z]?\b", " ", rest)
     unread = bool(re.search(r"\blevel\b|\b[1-4]00\b|\d00\+", resid))
     return r, notes, unread
 
-def parse_pool(full, body, primary):
+def parse_pool(full, body, primary, extra_exclude=()):
     note = []
     core = re.sub(r"\s+Note:.*", "", full)
     text = re.sub(r"\s+Note:.*", "", body)
@@ -112,7 +111,10 @@ def parse_pool(full, body, primary):
     if assumed: note.append("department assumed to be the major's own")
     slot = {"type": "choose", "n": n, "departments": deps}
     ex, rest = exclusions(core.lower(), deps[0])
+    ex = ex + [c for c in extra_exclude if c not in ex]
     if ex: slot["exclude"] = ex
+    bare = re.sub(r"\b[1-4]00[- ]?level|\b[1-4]00\+|[1-4]00/400|(?:above|at) the [1-4]00|\b[a-z]{2,4} \d{3}[a-z]?\b", " ", rest)
+    if re.search(r"\b\d{3}\b", bare): return None, "the line names specific courses by bare number alongside a pool", note
     rules, lnotes, unread = level_rules(rest)
     if unread: return None, "level condition the engine could not read", note
     slot.update(rules); note += lnotes
@@ -123,6 +125,23 @@ def parse_line(rtype, line, primary):
     label, _, body = full.partition(": ")
     if not body: return None, "no body", []
     text = re.split(r"\s+Note:", body)[0]
+    notes_extra = []
+    # explanatory sentences after the list (they quote typos or mention other courses) are not part of the requirement
+    _first = re.split(r"\.\s+(?=(?:The|This|These|Our|Catalogue|It|Both|Each|If|Only|Not|Taking|Students|Either|Because|See|Ask|Other|Another|Geochemistry)\b|[A-Z]{2,4} \d{3}\b)", text)[0]
+    if expand_codes(re.sub(r"\b(?:after|following|beyond)\s+[A-Z]{2,4}\s?\d{3}[A-Z]?", " ", _first)): text = _first  # only cut when the first sentence still names the courses
+    # a course the text says does NOT count is an exclusion, not an option
+    nc = re.findall(r"([A-Z]{2,4} \d{3}[A-Z]?)[^.]{0,80}?(?:does not|do not|doesn't) count", body)
+    nc_codes = list(dict.fromkeys(nc))
+    if nc_codes: text = re.sub(r"[^.]*(?:does not|do not|doesn't) count[^.]*\.?", " ", text)
+    text = re.sub(r"\b(?:after|following|beyond)\s+[A-Z]{2,4}\s?\d{3}[A-Z]?", " ", text)  # a prerequisite named in passing is not an option
+    if re.search(r"does not specify a list|prints no list|no list of (?:eligible|specific)|from the list below|catalogue prints no", full, re.I):
+        return None, "the catalogue gives no list of eligible courses", []
+    if re.search(r"different (?:languages|disciplines|departments|areas|fields)|at least two (?:disciplines|departments|areas)", full, re.I):
+        return None, "needs a different-department/language condition the engine does not have", []
+    if re.search(r"applies to the .{0,40}(?:route|track|licensure)|ties the placement", full, re.I):
+        return None, "requirement differs by licensure route/track within one line", []
+    if re.search(r"unresolved|conflict", label, re.I):
+        return None, "the card marks the count as unresolved", []
     codes = expand_codes(text)
     if re.search(r"dual major|paired content|minor of|\bminor\b.*courses", full, re.I): return None, "needs a second major or minor chosen by the student", []
     if re.search(r"at least one (outside|from)", full, re.I): return None, "mixed-department condition (hand-written spec needed)", []
@@ -138,7 +157,7 @@ def parse_line(rtype, line, primary):
             return {"type": "choose_group", "groups": keep}, None, [f"dropped unreadable group(s): {dropped}"]
         return {"type": "choose_group", "groups": groups}, None, []
     if not codes or re.search(r"\bany [1-4]00[- ]?level\b", text, re.I):  # "any 100-level PLS course except PLS 160" is a pool, not the printed list
-        slot, why, note = parse_pool(full, body, primary)
+        slot, why, note = parse_pool(full, body, primary, nc_codes)
         return slot, why, note
     if re.search(r"\b16x\b|\b\d{2}x\b", full, re.I): return None, "course family written as 16X", []
     unknown = [c for c in codes if c not in PRINTED]
@@ -147,16 +166,33 @@ def parse_line(rtype, line, primary):
         return None, "course list plus an open pool in one line", []
     lrules, lnotes, lunread = level_rules(re.sub(r"\s+Note:.*", "", full).lower())
     if lunread: return None, "level condition the engine could not read", []
+    alt_notes = []
+    if re.search(r"or (?:some|any) other|or equivalent|or another|or any college-level|also any |may instead|instead take|alternatively", full, re.I):
+        alt_notes.append("the text also allows something outside the listed courses (e.g. 'or equivalent', 'also any ...', 'may instead take ...'); only the listed courses are modelled, so this plan may be stricter than needed")
     if rtype == "choice" or re.search(r"\b(one|two|three|four) of\b|choose \w+", full, re.I):
         n = 1
-        mm = re.search(r"choose (\w+)", full, re.I) or re.search(r"\b(one|two|three|four) of\b", full, re.I)
+        mm = re.search(r"choose (?:at least )?(\w+)", full, re.I) or re.search(r"\b(one|two|three|four) of\b", full, re.I)
         if mm and NUM.get(mm.group(1).lower()): n = NUM[mm.group(1).lower()]
         uniq = list(dict.fromkeys(codes))
         if n > len(uniq): return None, "choose-N larger than the list", []
-        return {"type": "choose", "n": n, "courses": uniq, **lrules}, None, lnotes
+        core_low = re.sub(r"\s+Note:.*", "", full).lower()
+        vals = {NUM.get(x) or int(x) for x in re.findall(r"\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d{1,2})\b\s+(?:additional\s+|other\s+|more\s+)?(?:units|courses|credits)\b", core_low)}
+        if vals and n not in vals: return None, f"the count in the text {sorted(vals)} differs from the count read ({n})", []
+        mo = re.search(r"([A-Z]{2,4} \d{3}[A-Z]?) or ([A-Z]{2,4} \d{3}[A-Z]?) counts? as one", full)
+        if mo and mo.group(1) in uniq and mo.group(2) in uniq:
+            choices = [[c] for c in uniq if c not in mo.groups()] + [[mo.group(1), mo.group(2)]]
+            if n < len(choices):
+                return {"type": "choose_group", "groups": [list(cb) for cb in itertools.combinations(choices, n)]}, None, lnotes + alt_notes
+        return {"type": "choose", "n": n, "courses": uniq, **lrules}, None, lnotes + alt_notes
     if re.search(r"\b[A-Z]{2,4} \d{3}[A-Z]? or \d{3}\b", text) or (" or " in f" {text} " and "," not in text):
-        return {"type": "choose", "n": 1, "courses": list(dict.fromkeys(codes)), **lrules}, None, lnotes
-    return {"type": "all", "courses": list(dict.fromkeys(codes)), **lrules}, None, lnotes
+        return {"type": "choose", "n": 1, "courses": list(dict.fromkeys(codes)), **lrules}, None, lnotes + alt_notes
+    slot = {"type": "all", "courses": list(dict.fromkeys(codes)), **lrules}
+    mt = re.search(r"taken (\w+) times for ([\d.]+) unit", full) 
+    if mt: slot["total_units"] = float(mt.group(2))
+    mt = re.search(r"\((\w+) terms?; ([\d.]+) unit each\)", full)
+    if mt and NUM.get(mt.group(1).lower()): slot["total_units"] = NUM[mt.group(1).lower()] * float(mt.group(2))
+    if slot.get("total_units") and len(slot["courses"]) != 1: slot.pop("total_units")
+    return slot, None, lnotes + alt_notes
 
 summary = []
 for f in sorted(glob.glob(os.path.join(cards, "*.md"))):
@@ -176,6 +212,8 @@ for f in sorted(glob.glob(os.path.join(cards, "*.md"))):
         txt = re.sub(r"\s*\(source:[^)]*\)\s*$", "", txt).replace("- [catalogue] ", "").strip()
         txt = re.sub(r"^- \[\w+[^\]]*\]\s*", "", txt)
         if mk["type"] == "optional": continue
+        if isinstance(mk["tracks"], list):
+            for t in mk["tracks"]: tracks.setdefault(t, [])  # a track exists even if all its own lines are unmodelled
         key = (mk["groupId"], json.dumps(mk["tracks"]))
         if key in seen: continue
         seen.add(key)
@@ -191,7 +229,7 @@ for f in sorted(glob.glob(os.path.join(cards, "*.md"))):
     named_depts = {c.split()[0] for sl in base + [x for v in tracks.values() for x in v] for c in (sl.get("courses") or [])}
     for group in [base] + list(tracks.values()):
         for sl in list(group):
-            if "departments" in sl and set(sl["departments"]) & named_depts and "only_level" not in sl and not re.search(r"other|additional|more|further|elective", sl["_text"], re.I):
+            if "departments" in sl and set(sl["departments"]) & named_depts and not re.search(r"\bany [1-4]00", sl["_text"], re.I) and not re.search(r"other|additional|more|further|elective", sl["_text"], re.I):
                 group.remove(sl)
                 unparsed.append({"groupId": sl["source"], "text": sl["_text"][:300], "reason": "unclear whether the count includes courses named elsewhere in the major"})
     for group in [base] + list(tracks.values()):
