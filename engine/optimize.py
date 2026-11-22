@@ -8,6 +8,8 @@ Assumptions (switchable, all labelled in output):
   A4 no placement/transfer credit: World Language = the first two courses (115, 116) of one language
   A5 a "course" in a major slot means a full-unit course; half- and quarter-unit courses are excluded
      from course-count slots (the catalogue does not say whether they count; ask the department)
+  A6 a cross-listed course ("Identical to ...") is one course: it can be taken once, and for the
+     "different disciplines" rule it counts as BOTH departments (conservative)
   Tie-break: when two plans use the same units, prefer courses with no catalogue conflict.
 Usage: python3 engine/optimize.py data/2026-27/majors/economics-ba.json
 """
@@ -25,7 +27,12 @@ A1 = "--no-major-knowledge-overlap" not in sys.argv
 def units(c):
     u = (CORE.get(c) or {}).get("units") or CATALOGUE_COURSES.get(c, {}).get("units")
     return u if u else 1.0
+CROSS = json.load(open("data/2026-27/cross-listed.json"))  # pairs the catalogue calls "Identical to"
+TWIN = {}
+for a, b in CROSS:
+    TWIN.setdefault(a, set()).add(b); TWIN.setdefault(b, set()).add(a)
 def dept(c): return c.split()[0]
+def depts(c): return {dept(c)} | {dept(t) for t in TWIN.get(c, ())}  # a cross-listed course belongs to both
 def level(c): return int(re.match(r"\d", c.split()[1]).group()) * 100
 
 # course universe: every Core-tagged course + every course a major slot can use
@@ -60,6 +67,9 @@ for s in major["slots"]:
         P += pulp.lpSum(m[(c, s["id"])] for c in pool if dept(c) != o["department"]) >= o["n"]
     if s.get("max_100_level") is not None:
         P += pulp.lpSum(m[(c, s["id"])] for c in pool if level(c) == 100) <= s["max_100_level"]
+for a, b in CROSS:  # the same course under two numbers can be taken only once
+    if a in x and b in x:
+        P += x[a] + x[b] <= 1
 for c in universe:  # one course fills at most one major slot
     P += pulp.lpSum(v for (cc, _), v in m.items() if cc == c) <= 1
 in_major = {c: pulp.lpSum(v for (cc, _), v in m.items() if cc == c) for c in universe}
@@ -80,8 +90,8 @@ def kk(a): return [(c, v) for (c, aa), v in k.items() if aa == a]
 for a, n in [("LA", 2), ("HS", 2), ("PP", 1), ("RP", 1), ("SMSL", 3)]:
     P += pulp.lpSum(v for _, v in kk(a)) >= n
 for a in ["LA", "HS", "SMSL"]:  # different disciplines
-    for d in {dept(c) for c, _ in kk(a)}:
-        P += pulp.lpSum(v for c, v in kk(a) if dept(c) == d) <= 1
+    for d in {dd for c, _ in kk(a) for dd in depts(c)}:  # cross-listed courses block both departments
+        P += pulp.lpSum(v for c, v in kk(a) if d in depts(c)) <= 1
 P += pulp.lpSum(v for c, v in kk("SMSL") if "SL" in areas(c)) >= 1
 langs = sorted({dept(c) for c, _ in kk("WL")})
 seq = {d: [f"{d} 115", f"{d} 116"] for d in langs if all(f"{d} {n}" in x for n in ("115", "116"))}
