@@ -1,0 +1,90 @@
+"""Build the course-to-Hanover-Core table from the 2026-27 catalogue.
+
+Two sources inside the catalogue are read and compared:
+  A. the Core section's per-area course lists
+  B. each course description's "Satisfies / Partially satisfies X in the Hanover Core"
+A course counts for an area if EITHER source says so. Disagreements are marked
+"catalogue_conflict" so plans can say "confirm with Registrar".
+Usage: python3 build-core-map.py catalog.txt out.json  (catalog.txt = pdftotext -layout)
+"""
+import re, sys, json, hashlib
+
+text = open(sys.argv[1]).read()
+lines = text.split("\n")
+AREAS = ["LA", "HS", "PP", "RP", "SM", "SL", "WL", "W1", "W2", "S", "CP", "QL", "HW"]
+code_re = re.compile(r"^\s*([A-Z]{2,4}) (\d{3}[A-Z]?)\b")
+
+# --- A: Core section lists ---------------------------------------------------
+start = next(i for i, l in enumerate(lines) if l.strip() == "THE HANOVER CORE CURRICULUM" and "Starting in the Fall Term of 2026" in lines[i + 1])
+end = next(i for i in range(start, len(lines)) if lines[i].startswith("GENERAL EDUCATION REQUIREMENTS: CORE CURRICULUM"))
+headers = [
+    (re.compile(r"^\d\.\s+Literary and Artistic Perspectives \(LA\)"), "LA"),
+    (re.compile(r"^\d\.\s+Historical and Social Perspectives \(HS\)"), "HS"),
+    (re.compile(r"^\d\.\s+Philosophical Perspectives \(PP\)"), "PP"),
+    (re.compile(r"^\d\.\s+Religious Perspectives \(RP\)"), "RP"),
+    (re.compile(r"^\d\.\s+Scientific, Mathematical and Algorithmic Methods"), "SM/SL"),
+    (re.compile(r"^\d\.\s+World Languages and Cultures \(WL\)"), "WL"),
+    (re.compile(r"^Writing 1 \(W1\)\s*$"), "W1"),
+    (re.compile(r"^Speaking \(S\)\s*$"), "S"),
+    (re.compile(r"^Writing 2 \(W2\)\s*$"), "W2"),
+    (re.compile(r"^\d\.\s+Cultural Perspectives \(CP\)"), "CP"),
+    (re.compile(r"^\d\.\s+Quantitative Literacy \(QL\)"), "QL"),
+    (re.compile(r"^\d\.\s+Health and Wellness \(HW\)"), "HW"),
+]
+listed = {}
+area = None
+for l in lines[start:end]:
+    s = l.strip()
+    for rx, a in headers:
+        if rx.match(s):
+            area = a
+            break
+    m = code_re.match(l)
+    if m and area:
+        listed.setdefault(f"{m.group(1)} {m.group(2)}", set()).add(area)
+
+# --- B: course descriptions --------------------------------------------------
+entry_re = re.compile(r"^\s*([A-Z]{2,4}) (\d{3}[A-Z]?) ([^\n]*?) - ", re.M)
+ms = list(entry_re.finditer(text))
+courses = {}
+for i, m in enumerate(ms):
+    body = " ".join(text[m.start(): ms[i + 1].start() if i + 1 < len(ms) else len(text)].split())
+    code = f"{m.group(1)} {m.group(2)}"
+    tags = {}
+    for kind, a in re.findall(r"(Partially satisfies|Satisfies) (?:the )?([A-Z][A-Z0-9]?) (?:Knowledge|Skills) in the Hanover Core", body):
+        if a in AREAS:
+            tags[a] = "partial" if kind.startswith("Partially") else "full"
+    units = re.search(r"\((\.\d+|\d?\.\d+|\d) units?\)", body)
+    courses[code] = {"title": m.group(3).strip(), "dept": m.group(1), "description_tags": tags,
+                     "units_note": units.group(1) if units else None}
+
+# --- merge ---------------------------------------------------------------------
+out = {}
+for code in sorted(set(courses) | set(listed)):
+    desc = set(courses.get(code, {}).get("description_tags", {}))
+    lst = set()
+    for a in listed.get(code, set()):
+        lst |= ({"SM", "SL"} & desc) or {"SM"} if a == "SM/SL" else {a}
+    areas = sorted(desc | lst)
+    if not areas:
+        continue
+    conflicts = sorted(a for a in areas if (a in desc) != (a in lst)) if code in courses else []
+    out[code] = {
+        "title": courses.get(code, {}).get("title"),
+        "department": code.split()[0],
+        "areas": areas,
+        "in_core_list": sorted(lst),
+        "in_description": sorted(desc),
+        "catalogue_conflict": conflicts,
+        "has_2026_27_description": code in courses,
+    }
+
+meta = {"catalogue": "Hanover College 2026-27 catalogue",
+        "catalogue_text_sha256": hashlib.sha256(text.encode()).hexdigest(),
+        "rule": "course counts for an area if the Core list OR its description says so; disagreements listed in catalogue_conflict; courses with no 2026-27 description rely on the Core list alone (has_2026_27_description false)",
+        "applies_to": "students entering Fall 2026 or later"}
+json.dump({"meta": meta, "courses": out}, open(sys.argv[2], "w"), indent=2)
+from collections import Counter
+print(len(out), "courses with a Core area")
+print("per area:", dict(sorted(Counter(a for v in out.values() for a in v["areas"]).items())))
+print("courses with a conflict:", sum(1 for v in out.values() if v["catalogue_conflict"]))

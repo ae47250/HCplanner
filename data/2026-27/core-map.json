@@ -1,0 +1,7680 @@
+{
+  "meta": {
+    "catalogue": "Hanover College 2026-27 catalogue",
+    "catalogue_text_sha256": "7747cadbd6799dcd463d5e4f4ad11a9afcbc2ef0f2bc6cbbd3f9b921f1bdc396",
+    "rule": "course counts for an area if the Core list OR its description says so; disagreements listed in catalogue_conflict; courses with no 2026-27 description rely on the Core list alone (has_2026_27_description false)",
+    "applies_to": "students entering Fall 2026 or later"
+  },
+  "courses": {
+    "ANTH 162": {
+      "title": "World Cultures & Societies",
+      "department": "ANTH",
+      "areas": [
+        "CP",
+        "HS",
+        "W1"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS",
+        "W1"
+      ],
+      "in_description": [
+        "CP",
+        "HS",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ANTH 222": {
+      "title": "World Ethnographies",
+      "department": "ANTH",
+      "areas": [
+        "CP",
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "CP",
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "CP",
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ANTH 223": {
+      "title": "Art & Social LIfe in Taiwan",
+      "department": "ANTH",
+      "areas": [
+        "CP"
+      ],
+      "in_core_list": [
+        "CP"
+      ],
+      "in_description": [
+        "CP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ANTH 233": {
+      "title": "Native North America:Peoples & Cult",
+      "department": "ANTH",
+      "areas": [
+        "CP",
+        "HS"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS"
+      ],
+      "in_description": [
+        "CP",
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ANTH 238": {
+      "title": "Middle East: Peoples and Cultures",
+      "department": "ANTH",
+      "areas": [
+        "CP",
+        "HS",
+        "W2"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS",
+        "W2"
+      ],
+      "in_description": [
+        "CP",
+        "HS",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ANTH 242": {
+      "title": "North & West Africa:Peoples & Cult.",
+      "department": "ANTH",
+      "areas": [
+        "CP",
+        "HS",
+        "W2"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS",
+        "W2"
+      ],
+      "in_description": [
+        "CP",
+        "HS",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ANTH 243": {
+      "title": "East & South Africa:Peoples & Cult.",
+      "department": "ANTH",
+      "areas": [
+        "CP",
+        "HS",
+        "W2"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS",
+        "W2"
+      ],
+      "in_description": [
+        "CP",
+        "HS",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ANTH 259": {
+      "title": "Immigration and Transnationalism",
+      "department": "ANTH",
+      "areas": [
+        "CP",
+        "HS"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS"
+      ],
+      "in_description": [
+        "CP",
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ANTH 311": {
+      "title": "The World of Islam",
+      "department": "ANTH",
+      "areas": [
+        "CP",
+        "RP",
+        "W2"
+      ],
+      "in_core_list": [
+        "CP",
+        "RP",
+        "W2"
+      ],
+      "in_description": [
+        "CP",
+        "RP",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ANTH 316": {
+      "title": "Comparative Spiritual Traditions",
+      "department": "ANTH",
+      "areas": [
+        "CP",
+        "RP",
+        "W2"
+      ],
+      "in_core_list": [
+        "CP",
+        "RP",
+        "W2"
+      ],
+      "in_description": [
+        "CP",
+        "RP",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ANTH 325": {
+      "title": "Methods in Anthropology",
+      "department": "ANTH",
+      "areas": [
+        "S"
+      ],
+      "in_core_list": [
+        "S"
+      ],
+      "in_description": [
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ANTH 332": {
+      "title": "Food, Body, and Culture",
+      "department": "ANTH",
+      "areas": [
+        "CP",
+        "HS",
+        "S"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS",
+        "S"
+      ],
+      "in_description": [
+        "CP",
+        "HS",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ANTH 333": {
+      "title": "Magic, Witchcraft and Religion",
+      "department": "ANTH",
+      "areas": [
+        "CP",
+        "RP",
+        "W2"
+      ],
+      "in_core_list": [
+        "CP",
+        "RP",
+        "W2"
+      ],
+      "in_description": [
+        "CP",
+        "RP",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ANTH 334": {
+      "title": "International Development",
+      "department": "ANTH",
+      "areas": [
+        "CP",
+        "HS",
+        "W2"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS",
+        "W2"
+      ],
+      "in_description": [
+        "CP",
+        "HS",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ANTH 336": {
+      "title": "Gender in Cross-Cult. Perspective",
+      "department": "ANTH",
+      "areas": [
+        "CP",
+        "HS",
+        "S"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS",
+        "S"
+      ],
+      "in_description": [
+        "CP",
+        "HS",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ANTH 424": {
+      "title": "Theory in Anthropology",
+      "department": "ANTH",
+      "areas": [
+        "HS",
+        "W2"
+      ],
+      "in_core_list": [
+        "HS",
+        "W2"
+      ],
+      "in_description": [
+        "HS",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ANTH 471": {
+      "title": "Senior Thesis",
+      "department": "ANTH",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTD 126": {
+      "title": "Drawing I",
+      "department": "ARTD",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTD 171": {
+      "title": "2-D Design",
+      "department": "ARTD",
+      "areas": [
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTD 172": {
+      "title": "3-D Design",
+      "department": "ARTD",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTD 210": {
+      "title": "Graphic Design I",
+      "department": "ARTD",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTD 213": {
+      "title": "Illustration I",
+      "department": "ARTD",
+      "areas": [
+        "LA",
+        "S"
+      ],
+      "in_core_list": [
+        "LA",
+        "S"
+      ],
+      "in_description": [
+        "LA",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTD 224": {
+      "title": "Design Thinking and Problem Solving",
+      "department": "ARTD",
+      "areas": [
+        "LA",
+        "S"
+      ],
+      "in_core_list": [
+        "LA",
+        "S"
+      ],
+      "in_description": [
+        "LA",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTD 227": {
+      "title": "Ceramics I",
+      "department": "ARTD",
+      "areas": [
+        "LA",
+        "S"
+      ],
+      "in_core_list": [
+        "LA",
+        "S"
+      ],
+      "in_description": [
+        "LA",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTD 231": {
+      "title": "Sculpture I",
+      "department": "ARTD",
+      "areas": [
+        "LA",
+        "S"
+      ],
+      "in_core_list": [
+        "LA",
+        "S"
+      ],
+      "in_description": [
+        "LA",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTD 236": {
+      "title": "Printmaking I",
+      "department": "ARTD",
+      "areas": [
+        "LA",
+        "S"
+      ],
+      "in_core_list": [
+        "LA",
+        "S"
+      ],
+      "in_description": [
+        "LA",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTD 237": {
+      "title": "Photography I",
+      "department": "ARTD",
+      "areas": [
+        "LA",
+        "S"
+      ],
+      "in_core_list": [
+        "LA",
+        "S"
+      ],
+      "in_description": [
+        "LA",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTD 248": {
+      "title": "Painting I",
+      "department": "ARTD",
+      "areas": [
+        "LA",
+        "S"
+      ],
+      "in_core_list": [
+        "LA",
+        "S"
+      ],
+      "in_description": [
+        "LA",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTD 310": {
+      "title": "Graphic Design II",
+      "department": "ARTD",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTD 313": {
+      "title": "Illustration II",
+      "department": "ARTD",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTD 327": {
+      "title": "Ceramics II",
+      "department": "ARTD",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTD 331": {
+      "title": "Sculpture II",
+      "department": "ARTD",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTD 336": {
+      "title": "Printmaking II",
+      "department": "ARTD",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTD 337": {
+      "title": "Photography II",
+      "department": "ARTD",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTD 348": {
+      "title": "Painting II",
+      "department": "ARTD",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTH 111": {
+      "title": "History of Eastern Art",
+      "department": "ARTH",
+      "areas": [
+        "CP",
+        "LA"
+      ],
+      "in_core_list": [
+        "CP",
+        "LA"
+      ],
+      "in_description": [
+        "CP",
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTH 112": {
+      "title": "History of Western Art",
+      "department": "ARTH",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTH 171": {
+      "title": "Beauty and Idea in Asian Art",
+      "department": "ARTH",
+      "areas": [
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTH 210": {
+      "title": "Arts & Culture of China",
+      "department": "ARTH",
+      "areas": [
+        "CP",
+        "LA",
+        "W2"
+      ],
+      "in_core_list": [
+        "CP",
+        "LA",
+        "W2"
+      ],
+      "in_description": [
+        "CP",
+        "LA",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTH 212": {
+      "title": "Arts and Cultures of Japan",
+      "department": "ARTH",
+      "areas": [
+        "CP",
+        "LA",
+        "S"
+      ],
+      "in_core_list": [
+        "CP",
+        "LA",
+        "S"
+      ],
+      "in_description": [
+        "CP",
+        "LA",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTH 213": {
+      "title": "Art for Death and Afterlife",
+      "department": "ARTH",
+      "areas": [
+        "RP"
+      ],
+      "in_core_list": [
+        "RP"
+      ],
+      "in_description": [
+        "RP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTH 214": {
+      "title": "Asian Art and Film",
+      "department": "ARTH",
+      "areas": [
+        "CP",
+        "LA"
+      ],
+      "in_core_list": [
+        "CP",
+        "LA"
+      ],
+      "in_description": [
+        "CP",
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTH 223": {
+      "title": "Art and Social Life in Taiwan",
+      "department": "ARTH",
+      "areas": [
+        "CP"
+      ],
+      "in_core_list": [
+        "CP"
+      ],
+      "in_description": [
+        "CP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTH 225": {
+      "title": "Intro Classical Art & Archaeology",
+      "department": "ARTH",
+      "areas": [
+        "HS",
+        "LA"
+      ],
+      "in_core_list": [
+        "HS",
+        "LA"
+      ],
+      "in_description": [
+        "HS",
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTH 328": {
+      "title": "Contemporary Art",
+      "department": "ARTH",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTH 335": {
+      "title": "Archeology of East Asia",
+      "department": "ARTH",
+      "areas": [
+        "CP"
+      ],
+      "in_core_list": [
+        "CP"
+      ],
+      "in_description": [
+        "CP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTH 339": {
+      "title": null,
+      "department": "ARTH",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "ARTH 343": {
+      "title": "Baroque & 18th Cent Art/Architectur",
+      "department": "ARTH",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [
+        "LA"
+      ],
+      "has_2026_27_description": true
+    },
+    "ARTH 344": {
+      "title": "19th Century Art and Architecture",
+      "department": "ARTH",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTH 345": {
+      "title": "Art in the United States",
+      "department": "ARTH",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTH 348": {
+      "title": "Modern and Contemporary Chinese Art",
+      "department": "ARTH",
+      "areas": [
+        "CP",
+        "LA",
+        "S"
+      ],
+      "in_core_list": [
+        "CP",
+        "LA",
+        "S"
+      ],
+      "in_description": [
+        "CP",
+        "LA",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ARTH 362": {
+      "title": "Theories and Methods in Art History",
+      "department": "ARTH",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "AST 165": {
+      "title": "Stars and the Universe",
+      "department": "AST",
+      "areas": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "in_core_list": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "in_description": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "AST 166": {
+      "title": "The Solar System",
+      "department": "AST",
+      "areas": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "in_core_list": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "in_description": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "BIO 161": {
+      "title": "Ecology and Evolution",
+      "department": "BIO",
+      "areas": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "in_core_list": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "in_description": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "BIO 165": {
+      "title": "Concepts of Biology",
+      "department": "BIO",
+      "areas": [
+        "SL",
+        "SM"
+      ],
+      "in_core_list": [
+        "SL",
+        "SM"
+      ],
+      "in_description": [
+        "SL",
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "BIO 185": {
+      "title": "Cell and Molecular Biology",
+      "department": "BIO",
+      "areas": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "in_core_list": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "in_description": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "BIO 223": {
+      "title": "General Microbiology",
+      "department": "BIO",
+      "areas": [
+        "SL",
+        "SM"
+      ],
+      "in_core_list": [
+        "SL",
+        "SM"
+      ],
+      "in_description": [
+        "SL",
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "BIO 314": {
+      "title": "Molecular Biology",
+      "department": "BIO",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "BIO 316": {
+      "title": "Animal Behavior",
+      "department": "BIO",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "BIO 335": {
+      "title": "Principles of Systematics",
+      "department": "BIO",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "BIO 462": {
+      "title": "Research Methods in Biology",
+      "department": "BIO",
+      "areas": [
+        "QL"
+      ],
+      "in_core_list": [
+        "QL"
+      ],
+      "in_description": [
+        "QL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "BUSN 212": {
+      "title": "Ethics and Commerce",
+      "department": "BUSN",
+      "areas": [
+        "PP"
+      ],
+      "in_core_list": [
+        "PP"
+      ],
+      "in_description": [
+        "PP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "BUSN 225": {
+      "title": "Patents and Intellectual Property",
+      "department": "BUSN",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "CHE 161": {
+      "title": "Principles of Chemistry I",
+      "department": "CHE",
+      "areas": [
+        "SL",
+        "SM"
+      ],
+      "in_core_list": [
+        "SL",
+        "SM"
+      ],
+      "in_description": [
+        "SL",
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "CHE 314": {
+      "title": "Computational Chemistry",
+      "department": "CHE",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [
+        "W2"
+      ],
+      "has_2026_27_description": true
+    },
+    "CHE 323": {
+      "title": "Inorganic Chemistry: Reactivity",
+      "department": "CHE",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [
+        "W2"
+      ],
+      "has_2026_27_description": true
+    },
+    "CHE 344": {
+      "title": "Neuropharmacology",
+      "department": "CHE",
+      "areas": [
+        "CP"
+      ],
+      "in_core_list": [
+        "CP"
+      ],
+      "in_description": [
+        "CP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "CHE 372": {
+      "title": null,
+      "department": "CHE",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "CLA 162": {
+      "title": "Ancient Eurasia",
+      "department": "CLA",
+      "areas": [
+        "CP",
+        "LA",
+        "S"
+      ],
+      "in_core_list": [
+        "CP",
+        "LA",
+        "S"
+      ],
+      "in_description": [
+        "CP",
+        "LA",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "CLA 163": {
+      "title": "Argument & Persuasion in Antiquity",
+      "department": "CLA",
+      "areas": [
+        "HS",
+        "S"
+      ],
+      "in_core_list": [
+        "HS",
+        "S"
+      ],
+      "in_description": [
+        "HS",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "CLA 171": {
+      "title": "Ancient Comedy and Tragedy",
+      "department": "CLA",
+      "areas": [
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "CLA 172": {
+      "title": "Ancient Epic",
+      "department": "CLA",
+      "areas": [
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "CLA 173": {
+      "title": "The Writing of History",
+      "department": "CLA",
+      "areas": [
+        "HS",
+        "W1"
+      ],
+      "in_core_list": [
+        "HS",
+        "W1"
+      ],
+      "in_description": [
+        "HS",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "CLA 224": {
+      "title": "Topics in Classical Mythology",
+      "department": "CLA",
+      "areas": [
+        "LA",
+        "W2"
+      ],
+      "in_core_list": [
+        "LA",
+        "W2"
+      ],
+      "in_description": [
+        "LA",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "CLA 225": {
+      "title": "Intro Classical Art & Archaeology",
+      "department": "CLA",
+      "areas": [
+        "HS",
+        "LA"
+      ],
+      "in_core_list": [
+        "HS",
+        "LA"
+      ],
+      "in_description": [
+        "HS",
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "CLA 226": {
+      "title": "Medieval Philosophy",
+      "department": "CLA",
+      "areas": [
+        "PP",
+        "RP"
+      ],
+      "in_core_list": [
+        "PP"
+      ],
+      "in_description": [
+        "RP"
+      ],
+      "catalogue_conflict": [
+        "PP",
+        "RP"
+      ],
+      "has_2026_27_description": true
+    },
+    "CLA 234": {
+      "title": "Classical Literature in Translation",
+      "department": "CLA",
+      "areas": [
+        "LA",
+        "W2"
+      ],
+      "in_core_list": [
+        "LA",
+        "W2"
+      ],
+      "in_description": [
+        "LA",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "CLA 251": {
+      "title": "Greek History",
+      "department": "CLA",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "CLA 252": {
+      "title": "Roman History",
+      "department": "CLA",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "CLA 253": {
+      "title": "Roman Games",
+      "department": "CLA",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "CLA 345": {
+      "title": "Topics in Mediterranean Archaeology",
+      "department": "CLA",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "CLA 346": {
+      "title": "Society and Politics in Athens",
+      "department": "CLA",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "CLA 351": {
+      "title": "Alexander & the Hellenistic World",
+      "department": "CLA",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "COM 161": {
+      "title": "Rhetoric of American Identity",
+      "department": "COM",
+      "areas": [
+        "LA",
+        "S"
+      ],
+      "in_core_list": [
+        "LA",
+        "S"
+      ],
+      "in_description": [
+        "LA",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "COM 163": {
+      "title": "Argument & Persuasion in Antiquity",
+      "department": "COM",
+      "areas": [
+        "HS",
+        "S"
+      ],
+      "in_core_list": [
+        "HS",
+        "S"
+      ],
+      "in_description": [
+        "HS",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "COM 164": {
+      "title": "War & Upheaval through Film",
+      "department": "COM",
+      "areas": [
+        "HS",
+        "W1"
+      ],
+      "in_core_list": [
+        "HS",
+        "W1"
+      ],
+      "in_description": [
+        "HS",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "COM 210": {
+      "title": "Graphic Design I",
+      "department": "COM",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "COM 211": {
+      "title": "Public Communication",
+      "department": "COM",
+      "areas": [
+        "S"
+      ],
+      "in_core_list": [
+        "S"
+      ],
+      "in_description": [
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "COM 240": {
+      "title": "Survey of Mass Media",
+      "department": "COM",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "COM 242": {
+      "title": "Visual Communication",
+      "department": "COM",
+      "areas": [
+        "S"
+      ],
+      "in_core_list": [
+        "S"
+      ],
+      "in_description": [
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "COM 243": {
+      "title": "Video Production",
+      "department": "COM",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "COM 244": {
+      "title": "Interviewing and Hosting",
+      "department": "COM",
+      "areas": [
+        "S"
+      ],
+      "in_core_list": [],
+      "in_description": [
+        "S"
+      ],
+      "catalogue_conflict": [
+        "S"
+      ],
+      "has_2026_27_description": true
+    },
+    "COM 251": {
+      "title": "American Journalism",
+      "department": "COM",
+      "areas": [
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "COM 323": {
+      "title": "Gender and Communication",
+      "department": "COM",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "COM 324": {
+      "title": "Rhetorical Theory",
+      "department": "COM",
+      "areas": [
+        "LA",
+        "W2"
+      ],
+      "in_core_list": [
+        "LA",
+        "W2"
+      ],
+      "in_description": [
+        "LA",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "COM 325": {
+      "title": "Political Rhetoric and Campaigns",
+      "department": "COM",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "COM 327": {
+      "title": "Interpersonal Communication",
+      "department": "COM",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "COM 328": {
+      "title": "Cross-Cultural Communication",
+      "department": "COM",
+      "areas": [
+        "CP",
+        "HS",
+        "S"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS",
+        "S"
+      ],
+      "in_description": [
+        "CP",
+        "HS",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "COM 330": {
+      "title": "Comm. Research & Methodology",
+      "department": "COM",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "COM 342": {
+      "title": "Multimedia Journalism",
+      "department": "COM",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "COM 345": {
+      "title": "Documentary Production",
+      "department": "COM",
+      "areas": [
+        "LA",
+        "S"
+      ],
+      "in_core_list": [
+        "LA",
+        "S"
+      ],
+      "in_description": [
+        "LA",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "COM 346": {
+      "title": "Health Communication",
+      "department": "COM",
+      "areas": [
+        "CP"
+      ],
+      "in_core_list": [
+        "CP"
+      ],
+      "in_description": [
+        "CP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "CS 112": {
+      "title": "Computer Science Principles",
+      "department": "CS",
+      "areas": [
+        "SM"
+      ],
+      "in_core_list": [
+        "SM"
+      ],
+      "in_description": [
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "CS 220": {
+      "title": "Fundamentals of Computer Science",
+      "department": "CS",
+      "areas": [
+        "SM"
+      ],
+      "in_core_list": [
+        "SM"
+      ],
+      "in_description": [
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "CS 223": {
+      "title": "Data Structures",
+      "department": "CS",
+      "areas": [
+        "SM"
+      ],
+      "in_core_list": [
+        "SM"
+      ],
+      "in_description": [
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "CS 263": {
+      "title": "Ethics of Computer Technology",
+      "department": "CS",
+      "areas": [
+        "PP",
+        "W2"
+      ],
+      "in_core_list": [
+        "PP",
+        "W2"
+      ],
+      "in_description": [
+        "PP",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "DSCI 110": {
+      "title": "Introduction to Data Science",
+      "department": "DSCI",
+      "areas": [
+        "QL",
+        "SM"
+      ],
+      "in_core_list": [
+        "QL",
+        "SM"
+      ],
+      "in_description": [
+        "QL",
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ECO 113": {
+      "title": "Principles of Microeconomics",
+      "department": "ECO",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ECO 114": {
+      "title": "Principles of Macroeconomics",
+      "department": "ECO",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ECO 161": {
+      "title": "Foundations of Economics",
+      "department": "ECO",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ECO 234": {
+      "title": "Rational Choices",
+      "department": "ECO",
+      "areas": [
+        "QL",
+        "SM"
+      ],
+      "in_core_list": [
+        "QL",
+        "SM"
+      ],
+      "in_description": [
+        "QL",
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ECO 461": {
+      "title": "Senior Seminar",
+      "department": "ECO",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "EDU 172": {
+      "title": "Exploring the Arts",
+      "department": "EDU",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "EDU 221": {
+      "title": "Education & the American Culture",
+      "department": "EDU",
+      "areas": [
+        "HS",
+        "W2"
+      ],
+      "in_core_list": [
+        "HS",
+        "W2"
+      ],
+      "in_description": [
+        "HS",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "EDU 226": {
+      "title": "Educational Technology",
+      "department": "EDU",
+      "areas": [
+        "S"
+      ],
+      "in_core_list": [
+        "S"
+      ],
+      "in_description": [
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "EDU 252": {
+      "title": "Professional Collaboration",
+      "department": "EDU",
+      "areas": [
+        "S"
+      ],
+      "in_core_list": [
+        "S"
+      ],
+      "in_description": [
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "EDU 304": {
+      "title": "Elementary Methods: Math",
+      "department": "EDU",
+      "areas": [
+        "S"
+      ],
+      "in_core_list": [
+        "S"
+      ],
+      "in_description": [
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "EDU 305": {
+      "title": "Elementary Methods: Language Arts",
+      "department": "EDU",
+      "areas": [
+        "S"
+      ],
+      "in_core_list": [
+        "S"
+      ],
+      "in_description": [
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "EDU 314": {
+      "title": "Sec Methods: Teaching Middle School",
+      "department": "EDU",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "EDU 315": {
+      "title": "Secondry Mthds:Teaching High School",
+      "department": "EDU",
+      "areas": [
+        "S"
+      ],
+      "in_core_list": [
+        "S"
+      ],
+      "in_description": [
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "EDU 332": {
+      "title": "Secondary Methods: Art",
+      "department": "EDU",
+      "areas": [
+        "S"
+      ],
+      "in_core_list": [
+        "S"
+      ],
+      "in_description": [
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "EDU 333": {
+      "title": "Secondary Methods: Language Arts",
+      "department": "EDU",
+      "areas": [
+        "S"
+      ],
+      "in_core_list": [
+        "S"
+      ],
+      "in_description": [
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "EDU 334": {
+      "title": "Secondary Methods: World Languages",
+      "department": "EDU",
+      "areas": [
+        "S"
+      ],
+      "in_core_list": [
+        "S"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [
+        "S"
+      ],
+      "has_2026_27_description": true
+    },
+    "EDU 335": {
+      "title": "Secondary Methods: Mathematics",
+      "department": "EDU",
+      "areas": [
+        "S"
+      ],
+      "in_core_list": [
+        "S"
+      ],
+      "in_description": [
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "EDU 336": {
+      "title": "Secondary Methods:Phys Edu & Health",
+      "department": "EDU",
+      "areas": [
+        "S"
+      ],
+      "in_core_list": [
+        "S"
+      ],
+      "in_description": [
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "EDU 337": {
+      "title": "Secondary Methods: Science",
+      "department": "EDU",
+      "areas": [
+        "S"
+      ],
+      "in_core_list": [
+        "S"
+      ],
+      "in_description": [
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 113": {
+      "title": "Introduction to Poetry",
+      "department": "ENG",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 161": {
+      "title": null,
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "S"
+      ],
+      "in_core_list": [
+        "LA",
+        "S"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "ENG 172": {
+      "title": "The Quest Archetype in Literature",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 173": {
+      "title": "Fiction and Its Genres",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 175": {
+      "title": "Journeys to the Underworld",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 176": {
+      "title": "Medieval and Renaissance Eurasia",
+      "department": "ENG",
+      "areas": [
+        "CP",
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "CP",
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "CP",
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 177": {
+      "title": "Mythography of the Monstrous",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 178": {
+      "title": "Beauty and the Beast in Literature",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 179": {
+      "title": "Water",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 181": {
+      "title": "Shakespeare and Film",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 182": {
+      "title": "Satire & the American Personality",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 183": {
+      "title": "Fiction in the American South",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 184": {
+      "title": "Writing in the Digital Humanities",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 185": {
+      "title": "American Nature Writing",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 186": {
+      "title": "Fiction and Interfaith Perspectives",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "RP"
+      ],
+      "in_core_list": [
+        "LA",
+        "RP"
+      ],
+      "in_description": [
+        "LA",
+        "RP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 217": {
+      "title": "Fairy Tale Fictions",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "S"
+      ],
+      "in_core_list": [
+        "LA",
+        "S"
+      ],
+      "in_description": [
+        "LA",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 218": {
+      "title": "Viking Myths & Legends",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "W2"
+      ],
+      "in_core_list": [
+        "LA",
+        "W2"
+      ],
+      "in_description": [
+        "LA",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 219": {
+      "title": "Love and Death: Star-Crossed Lovers",
+      "department": "ENG",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 243": {
+      "title": "Survey I: Early Literature",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "S"
+      ],
+      "in_core_list": [
+        "LA",
+        "S"
+      ],
+      "in_description": [
+        "LA",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 244": {
+      "title": "Survey II: Medieval Literature",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "W2"
+      ],
+      "in_core_list": [
+        "LA",
+        "W2"
+      ],
+      "in_description": [
+        "LA",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 245": {
+      "title": "Survey III:Renaissance & Resto",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "W2"
+      ],
+      "in_core_list": [
+        "LA",
+        "W2"
+      ],
+      "in_description": [
+        "LA",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 246": {
+      "title": "Survey IV: Eng. Lit. 1700-1900",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "W2"
+      ],
+      "in_core_list": [
+        "LA",
+        "W2"
+      ],
+      "in_description": [
+        "LA",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 247": {
+      "title": "Survey V: American Lit to 1900",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "W2"
+      ],
+      "in_core_list": [
+        "LA",
+        "W2"
+      ],
+      "in_description": [
+        "LA",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 251": {
+      "title": "American Journalism",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 253": {
+      "title": "Creative Writing and the Podcast",
+      "department": "ENG",
+      "areas": [
+        "S"
+      ],
+      "in_core_list": [
+        "S"
+      ],
+      "in_description": [
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 321": {
+      "title": "20th-Century Poetry",
+      "department": "ENG",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 322": {
+      "title": "20th-Century Fiction",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "W2"
+      ],
+      "in_core_list": [
+        "LA",
+        "W2"
+      ],
+      "in_description": [
+        "LA",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 324": {
+      "title": "The Short Story",
+      "department": "ENG",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 325": {
+      "title": "African-American Literature",
+      "department": "ENG",
+      "areas": [
+        "CP",
+        "LA",
+        "W2"
+      ],
+      "in_core_list": [
+        "CP",
+        "LA",
+        "W2"
+      ],
+      "in_description": [
+        "CP",
+        "LA",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 326": {
+      "title": "Women in Fiction",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "S"
+      ],
+      "in_core_list": [
+        "LA",
+        "S"
+      ],
+      "in_description": [
+        "LA",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 327": {
+      "title": "Arthurian Literature",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "W2"
+      ],
+      "in_core_list": [
+        "LA",
+        "W2"
+      ],
+      "in_description": [
+        "LA",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 334": {
+      "title": "Shakespeare",
+      "department": "ENG",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 336": {
+      "title": "Modern Drama",
+      "department": "ENG",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 338": {
+      "title": null,
+      "department": "ENG",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "ENG 347": {
+      "title": "Chaucer",
+      "department": "ENG",
+      "areas": [
+        "LA",
+        "W2"
+      ],
+      "in_core_list": [
+        "LA",
+        "W2"
+      ],
+      "in_description": [
+        "LA",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 348": {
+      "title": "Shakespeare in England",
+      "department": "ENG",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 350": {
+      "title": "Florence of Dante & Petrarch",
+      "department": "ENG",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 353": {
+      "title": "Studies in Poetry",
+      "department": "ENG",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 354": {
+      "title": "Studies in Fiction",
+      "department": "ENG",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENG 356": {
+      "title": "Studies in Drama",
+      "department": "ENG",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENGR 225": {
+      "title": "Patents and Intellectual Property",
+      "department": "ENGR",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENGR 226": {
+      "title": "Project Management/Societal Impact",
+      "department": "ENGR",
+      "areas": [
+        "CP"
+      ],
+      "in_core_list": [
+        "CP"
+      ],
+      "in_description": [
+        "CP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENGR 263": {
+      "title": "Ethics of Computer Technology",
+      "department": "ENGR",
+      "areas": [
+        "PP",
+        "W2"
+      ],
+      "in_core_list": [
+        "PP",
+        "W2"
+      ],
+      "in_description": [
+        "PP",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ENV 265": {
+      "title": "Global Environmental Change",
+      "department": "ENV",
+      "areas": [
+        "S",
+        "SL",
+        "SM"
+      ],
+      "in_core_list": [
+        "S",
+        "SL",
+        "SM"
+      ],
+      "in_description": [
+        "S",
+        "SL",
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "FRE 115": {
+      "title": "Beginning French I",
+      "department": "FRE",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "FRE 116": {
+      "title": "Beginning French II",
+      "department": "FRE",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "FRE 161": {
+      "title": "Francophone Multiculturalism",
+      "department": "FRE",
+      "areas": [
+        "CP",
+        "HS"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS"
+      ],
+      "in_description": [
+        "CP",
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "FRE 217": {
+      "title": "Intermediate French",
+      "department": "FRE",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "FRE 218": {
+      "title": "Advanced Intermediate French",
+      "department": "FRE",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "FRE 222": {
+      "title": "French Cinema",
+      "department": "FRE",
+      "areas": [
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "FRE 227": {
+      "title": "Off-Campus French Conversation",
+      "department": "FRE",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "FRE 228": {
+      "title": "On-Campus French Conversation",
+      "department": "FRE",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "FRE 239": {
+      "title": "French Civ. & Culture before 1900",
+      "department": "FRE",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "FRE 240": {
+      "title": "Contemp. French Business & Culture",
+      "department": "FRE",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "FRE 310": {
+      "title": "Studies in French Lit & Culture",
+      "department": "FRE",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "FRE 311": {
+      "title": "Studies in Francophone Lit & Cult",
+      "department": "FRE",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "FRE 312": {
+      "title": "French Film Studies",
+      "department": "FRE",
+      "areas": [
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "FRE 320": {
+      "title": "Introduction to French Literature",
+      "department": "FRE",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "FRE 332": {
+      "title": "17th and 18th Century French Lit.",
+      "department": "FRE",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "FRE 335": {
+      "title": "19th Century French Literature",
+      "department": "FRE",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "FRE 336": {
+      "title": "20th Century French Literature",
+      "department": "FRE",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "FRE 423": {
+      "title": "French Middle Ages & 16th Cent",
+      "department": "FRE",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GEO 161": {
+      "title": null,
+      "department": "GEO",
+      "areas": [
+        "SM"
+      ],
+      "in_core_list": [
+        "SM"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "GEO 162": {
+      "title": null,
+      "department": "GEO",
+      "areas": [
+        "SM"
+      ],
+      "in_core_list": [
+        "SM"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "GEO 167": {
+      "title": "Our Dynamic Planet",
+      "department": "GEO",
+      "areas": [
+        "SL",
+        "SM"
+      ],
+      "in_core_list": [],
+      "in_description": [
+        "SL",
+        "SM"
+      ],
+      "catalogue_conflict": [
+        "SL",
+        "SM"
+      ],
+      "has_2026_27_description": true
+    },
+    "GEO 168": {
+      "title": "Exploring the Geo of National Parks",
+      "department": "GEO",
+      "areas": [
+        "SL",
+        "SM"
+      ],
+      "in_core_list": [],
+      "in_description": [
+        "SL",
+        "SM"
+      ],
+      "catalogue_conflict": [
+        "SL",
+        "SM"
+      ],
+      "has_2026_27_description": true
+    },
+    "GEO 221": {
+      "title": null,
+      "department": "GEO",
+      "areas": [
+        "QL"
+      ],
+      "in_core_list": [
+        "QL"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "GEO 222": {
+      "title": "Fundamentals of Geospatial Science",
+      "department": "GEO",
+      "areas": [
+        "QL"
+      ],
+      "in_core_list": [],
+      "in_description": [
+        "QL"
+      ],
+      "catalogue_conflict": [
+        "QL"
+      ],
+      "has_2026_27_description": true
+    },
+    "GEO 235": {
+      "title": "Earth Processes & Human Interaction",
+      "department": "GEO",
+      "areas": [
+        "SL",
+        "SM"
+      ],
+      "in_core_list": [],
+      "in_description": [
+        "SL",
+        "SM"
+      ],
+      "catalogue_conflict": [
+        "SL",
+        "SM"
+      ],
+      "has_2026_27_description": true
+    },
+    "GEO 236": {
+      "title": null,
+      "department": "GEO",
+      "areas": [
+        "SM"
+      ],
+      "in_core_list": [
+        "SM"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "GEO 239": {
+      "title": null,
+      "department": "GEO",
+      "areas": [
+        "SM"
+      ],
+      "in_core_list": [
+        "SM"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "GEO 240": {
+      "title": "Field Studies in Historical Geology",
+      "department": "GEO",
+      "areas": [
+        "SL",
+        "SM"
+      ],
+      "in_core_list": [],
+      "in_description": [
+        "SL",
+        "SM"
+      ],
+      "catalogue_conflict": [
+        "SL",
+        "SM"
+      ],
+      "has_2026_27_description": true
+    },
+    "GEO 262": {
+      "title": null,
+      "department": "GEO",
+      "areas": [
+        "SM"
+      ],
+      "in_core_list": [
+        "SM"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "GEO 263": {
+      "title": "Evolution and the Fossil Record",
+      "department": "GEO",
+      "areas": [
+        "SL",
+        "SM"
+      ],
+      "in_core_list": [],
+      "in_description": [
+        "SL",
+        "SM"
+      ],
+      "catalogue_conflict": [
+        "SL",
+        "SM"
+      ],
+      "has_2026_27_description": true
+    },
+    "GER 115": {
+      "title": "Beginning German I",
+      "department": "GER",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GER 116": {
+      "title": "Beginning German II",
+      "department": "GER",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GER 217": {
+      "title": "Intermediate German",
+      "department": "GER",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GER 218": {
+      "title": "Advanced Intermediate German",
+      "department": "GER",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GER 222": {
+      "title": "German Cinema",
+      "department": "GER",
+      "areas": [
+        "LA",
+        "W2"
+      ],
+      "in_core_list": [
+        "LA",
+        "W2"
+      ],
+      "in_description": [
+        "LA",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GER 223": {
+      "title": "Cities and Regions",
+      "department": "GER",
+      "areas": [
+        "S"
+      ],
+      "in_core_list": [
+        "S"
+      ],
+      "in_description": [
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GER 227": {
+      "title": null,
+      "department": "GER",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "GER 228": {
+      "title": "German Conversation",
+      "department": "GER",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [
+        "WL"
+      ],
+      "has_2026_27_description": true
+    },
+    "GER 241": {
+      "title": "German Americans and Social Justice",
+      "department": "GER",
+      "areas": [
+        "CP",
+        "LA"
+      ],
+      "in_core_list": [
+        "CP",
+        "LA"
+      ],
+      "in_description": [
+        "CP",
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GER 243": {
+      "title": "Interdisciplinary Works",
+      "department": "GER",
+      "areas": [
+        "LA",
+        "W2"
+      ],
+      "in_core_list": [
+        "LA",
+        "W2"
+      ],
+      "in_description": [
+        "LA",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GER 244": {
+      "title": "Intercultural Communication",
+      "department": "GER",
+      "areas": [
+        "CP",
+        "LA"
+      ],
+      "in_core_list": [
+        "CP",
+        "LA"
+      ],
+      "in_description": [
+        "CP",
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GER 245": {
+      "title": "Crossing Boundaries",
+      "department": "GER",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GER 248": {
+      "title": "German for the Professions",
+      "department": "GER",
+      "areas": [
+        "S"
+      ],
+      "in_core_list": [
+        "S"
+      ],
+      "in_description": [
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GER 321": {
+      "title": null,
+      "department": "GER",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "GER 322": {
+      "title": "German Film Studies",
+      "department": "GER",
+      "areas": [
+        "LA",
+        "W2"
+      ],
+      "in_core_list": [
+        "LA",
+        "W2"
+      ],
+      "in_description": [
+        "LA",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GER 323": {
+      "title": "Advanced Cities and Regions",
+      "department": "GER",
+      "areas": [
+        "S"
+      ],
+      "in_core_list": [
+        "S"
+      ],
+      "in_description": [
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GER 341": {
+      "title": "Adv. German Americans/Social Justic",
+      "department": "GER",
+      "areas": [
+        "CP",
+        "LA"
+      ],
+      "in_core_list": [
+        "CP",
+        "LA"
+      ],
+      "in_description": [
+        "CP",
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GER 343": {
+      "title": "Interdisciplinary Works in German",
+      "department": "GER",
+      "areas": [
+        "LA",
+        "W2"
+      ],
+      "in_core_list": [
+        "LA",
+        "W2"
+      ],
+      "in_description": [
+        "LA",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GER 344": {
+      "title": "Adv. Intercultural Communication",
+      "department": "GER",
+      "areas": [
+        "CP",
+        "LA"
+      ],
+      "in_core_list": [
+        "CP",
+        "LA"
+      ],
+      "in_description": [
+        "CP",
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GER 345": {
+      "title": "Adv. Crossing Boundaries",
+      "department": "GER",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GER 348": {
+      "title": "Adv. German for the Professions",
+      "department": "GER",
+      "areas": [
+        "S"
+      ],
+      "in_core_list": [
+        "S"
+      ],
+      "in_description": [
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GRE 115": {
+      "title": "Beginning Classical Greek I",
+      "department": "GRE",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GRE 116": {
+      "title": "Beginning Classical Greek II",
+      "department": "GRE",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GRE 217": {
+      "title": "Intermediate Greek I",
+      "department": "GRE",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GRE 218": {
+      "title": "Intermediate Greek II",
+      "department": "GRE",
+      "areas": [
+        "W2",
+        "WL"
+      ],
+      "in_core_list": [
+        "W2",
+        "WL"
+      ],
+      "in_description": [
+        "W2",
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GRE 323": {
+      "title": "Ancient Greek Poetry/Drama",
+      "department": "GRE",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "GRE 324": {
+      "title": "Ancient Greek Prose",
+      "department": "GRE",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HF 105": {
+      "title": null,
+      "department": "HF",
+      "areas": [
+        "HW"
+      ],
+      "in_core_list": [
+        "HW"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HFA 043": {
+      "title": null,
+      "department": "HFA",
+      "areas": [
+        "HW"
+      ],
+      "in_core_list": [
+        "HW"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HFA 045": {
+      "title": null,
+      "department": "HFA",
+      "areas": [
+        "HW"
+      ],
+      "in_core_list": [
+        "HW"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HFA 046": {
+      "title": null,
+      "department": "HFA",
+      "areas": [
+        "HW"
+      ],
+      "in_core_list": [
+        "HW"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HFA 050": {
+      "title": null,
+      "department": "HFA",
+      "areas": [
+        "HW"
+      ],
+      "in_core_list": [
+        "HW"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HFA 051": {
+      "title": null,
+      "department": "HFA",
+      "areas": [
+        "HW"
+      ],
+      "in_core_list": [
+        "HW"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HFA 052": {
+      "title": null,
+      "department": "HFA",
+      "areas": [
+        "HW"
+      ],
+      "in_core_list": [
+        "HW"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HFA 060": {
+      "title": null,
+      "department": "HFA",
+      "areas": [
+        "HW"
+      ],
+      "in_core_list": [
+        "HW"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HFA 066": {
+      "title": null,
+      "department": "HFA",
+      "areas": [
+        "HW"
+      ],
+      "in_core_list": [
+        "HW"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HFA 067": {
+      "title": null,
+      "department": "HFA",
+      "areas": [
+        "HW"
+      ],
+      "in_core_list": [
+        "HW"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HFA 068": {
+      "title": null,
+      "department": "HFA",
+      "areas": [
+        "HW"
+      ],
+      "in_core_list": [
+        "HW"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HFA 070": {
+      "title": null,
+      "department": "HFA",
+      "areas": [
+        "HW"
+      ],
+      "in_core_list": [
+        "HW"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HFA 074": {
+      "title": null,
+      "department": "HFA",
+      "areas": [
+        "HW"
+      ],
+      "in_core_list": [
+        "HW"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HFA 075": {
+      "title": null,
+      "department": "HFA",
+      "areas": [
+        "HW"
+      ],
+      "in_core_list": [
+        "HW"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HFA 076": {
+      "title": null,
+      "department": "HFA",
+      "areas": [
+        "HW"
+      ],
+      "in_core_list": [
+        "HW"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HFA 077": {
+      "title": null,
+      "department": "HFA",
+      "areas": [
+        "HW"
+      ],
+      "in_core_list": [
+        "HW"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HFA 092": {
+      "title": null,
+      "department": "HFA",
+      "areas": [
+        "HW"
+      ],
+      "in_core_list": [
+        "HW"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HFA 096": {
+      "title": null,
+      "department": "HFA",
+      "areas": [
+        "HW"
+      ],
+      "in_core_list": [
+        "HW"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HIS 161": {
+      "title": "The Modern West",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 162": {
+      "title": "Modern Politics: East Asia",
+      "department": "HIS",
+      "areas": [
+        "CP",
+        "HS"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS"
+      ],
+      "in_description": [
+        "CP",
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 167": {
+      "title": "Speaking of American History",
+      "department": "HIS",
+      "areas": [
+        "HS",
+        "S"
+      ],
+      "in_core_list": [
+        "HS",
+        "S"
+      ],
+      "in_description": [
+        "HS",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 171": {
+      "title": "World Civilizations to 1500",
+      "department": "HIS",
+      "areas": [
+        "HS",
+        "W1"
+      ],
+      "in_core_list": [
+        "HS",
+        "W1"
+      ],
+      "in_description": [
+        "HS",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 172": {
+      "title": "World Civilizations since 1500",
+      "department": "HIS",
+      "areas": [
+        "HS",
+        "W1"
+      ],
+      "in_core_list": [
+        "HS",
+        "W1"
+      ],
+      "in_description": [
+        "HS",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 173": {
+      "title": "Africa in World History",
+      "department": "HIS",
+      "areas": [
+        "CP",
+        "HS",
+        "W1"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS",
+        "W1"
+      ],
+      "in_description": [
+        "CP",
+        "HS",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 215": {
+      "title": "The West: Ancient to Medieval",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 216": {
+      "title": "The West: Renaissance to 1800",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 217": {
+      "title": "The West: 1800 to the Present",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 218": {
+      "title": null,
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HIS 219": {
+      "title": "The History of Human Rights",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 223": {
+      "title": "American Immigration History",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 224": {
+      "title": "Photography and American Life",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 225": {
+      "title": "The History of the American Midwest",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 226": {
+      "title": "Abraham Lincoln and American Dream",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 229": {
+      "title": "American Women's History",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 230": {
+      "title": "American Military History 1600-1903",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 231": {
+      "title": "American Military Hist:1903-Present",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 232": {
+      "title": "Studies in American Indian History",
+      "department": "HIS",
+      "areas": [
+        "CP",
+        "HS",
+        "W2"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS",
+        "W2"
+      ],
+      "in_description": [
+        "CP",
+        "HS",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 234": {
+      "title": "Studies in American Cult. Hist",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 236": {
+      "title": "The Horror Story, 1818-1940",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 241": {
+      "title": "Tsarist Russia",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 242": {
+      "title": "The Soviet Union",
+      "department": "HIS",
+      "areas": [
+        "HS",
+        "W2"
+      ],
+      "in_core_list": [
+        "HS",
+        "W2"
+      ],
+      "in_description": [
+        "HS",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 243": {
+      "title": "Tudor & Stuart England",
+      "department": "HIS",
+      "areas": [
+        "HS",
+        "W2"
+      ],
+      "in_core_list": [
+        "HS",
+        "W2"
+      ],
+      "in_description": [
+        "HS",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 244": {
+      "title": null,
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HIS 248": {
+      "title": "Britain in the 18th Century",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 249": {
+      "title": "Victorian Britain",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 251": {
+      "title": "Greek History",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 252": {
+      "title": "Roman History",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 253": {
+      "title": "Roman Games",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 254": {
+      "title": "The Crusades",
+      "department": "HIS",
+      "areas": [
+        "HS",
+        "W2"
+      ],
+      "in_core_list": [
+        "HS",
+        "W2"
+      ],
+      "in_description": [
+        "HS",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 256": {
+      "title": "The Vikings",
+      "department": "HIS",
+      "areas": [
+        "HS",
+        "W2"
+      ],
+      "in_core_list": [
+        "HS",
+        "W2"
+      ],
+      "in_description": [
+        "HS",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 264": {
+      "title": "The World Since 1945",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 265": {
+      "title": "Studies in World History:",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 266": {
+      "title": "History of China",
+      "department": "HIS",
+      "areas": [
+        "CP",
+        "HS"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS"
+      ],
+      "in_description": [
+        "CP",
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 267": {
+      "title": "History of Japan",
+      "department": "HIS",
+      "areas": [
+        "CP",
+        "HS"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS"
+      ],
+      "in_description": [
+        "CP",
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 268": {
+      "title": "History of Modern Science",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 312": {
+      "title": "Doing Genealogy as a Historian",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 325": {
+      "title": null,
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HIS 326": {
+      "title": null,
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HIS 327": {
+      "title": null,
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HIS 330": {
+      "title": "History of American Thought",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 333": {
+      "title": "American Colonial History",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 334": {
+      "title": "New American Nation 1750-1815",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 335": {
+      "title": "Form a More Perfect Union,1815-1877",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 336": {
+      "title": "The Search for Order 1877-1945",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 337": {
+      "title": "Modern America 1945-Present",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 338": {
+      "title": "Jazz Age:America in the 1920's",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 348": {
+      "title": "French Revolution & Napoleon",
+      "department": "HIS",
+      "areas": [
+        "HS",
+        "W2"
+      ],
+      "in_core_list": [
+        "HS",
+        "W2"
+      ],
+      "in_description": [
+        "HS",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 349": {
+      "title": "Nazi Germany",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 351": {
+      "title": "Alexander & the Hellenistic World",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 354": {
+      "title": "The World War 1914-1918",
+      "department": "HIS",
+      "areas": [
+        "HS",
+        "W2"
+      ],
+      "in_core_list": [
+        "HS",
+        "W2"
+      ],
+      "in_description": [
+        "HS",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 355": {
+      "title": "The Second World War",
+      "department": "HIS",
+      "areas": [
+        "CP",
+        "HS",
+        "W2"
+      ],
+      "in_core_list": [
+        "HS",
+        "W2"
+      ],
+      "in_description": [
+        "CP",
+        "HS"
+      ],
+      "catalogue_conflict": [
+        "CP",
+        "W2"
+      ],
+      "has_2026_27_description": true
+    },
+    "HIS 358": {
+      "title": null,
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HIS 359": {
+      "title": "Medieval and Renaissance Florence",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 361": {
+      "title": null,
+      "department": "HIS",
+      "areas": [
+        "HS",
+        "W2"
+      ],
+      "in_core_list": [
+        "HS",
+        "W2"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "HIS 362": {
+      "title": "Modern China",
+      "department": "HIS",
+      "areas": [
+        "CP",
+        "HS"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS"
+      ],
+      "in_description": [
+        "CP",
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 364": {
+      "title": "Traditional China",
+      "department": "HIS",
+      "areas": [
+        "CP",
+        "HS"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS"
+      ],
+      "in_description": [
+        "CP",
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 365": {
+      "title": "History of the Middle East",
+      "department": "HIS",
+      "areas": [
+        "CP",
+        "HS",
+        "W2"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS",
+        "W2"
+      ],
+      "in_description": [
+        "CP",
+        "HS",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 366": {
+      "title": "Studies in Historiography",
+      "department": "HIS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "HIS 367": {
+      "title": "China and Christianity",
+      "department": "HIS",
+      "areas": [
+        "CP",
+        "HS"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS"
+      ],
+      "in_description": [
+        "CP",
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ID 171": {
+      "title": null,
+      "department": "ID",
+      "areas": [
+        "W1"
+      ],
+      "in_core_list": [
+        "W1"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "INS 161": {
+      "title": "Modern Africa",
+      "department": "INS",
+      "areas": [
+        "CP",
+        "HS"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS"
+      ],
+      "in_description": [
+        "CP",
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "INS 261": {
+      "title": null,
+      "department": "INS",
+      "areas": [
+        "CP",
+        "HS"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "KIP 161": {
+      "title": "Intro to Kinesiology & Intgrtv Phys",
+      "department": "KIP",
+      "areas": [
+        "SM"
+      ],
+      "in_core_list": [
+        "SM"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [
+        "SM"
+      ],
+      "has_2026_27_description": true
+    },
+    "KIP 162": {
+      "title": "Anatomy & Physiology I",
+      "department": "KIP",
+      "areas": [
+        "SM"
+      ],
+      "in_core_list": [
+        "SM"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [
+        "SM"
+      ],
+      "has_2026_27_description": true
+    },
+    "KIP 327": {
+      "title": "Physiology of Exercise",
+      "department": "KIP",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [
+        "W2"
+      ],
+      "has_2026_27_description": true
+    },
+    "LAT 115": {
+      "title": "Introduction to Classical Latin I",
+      "department": "LAT",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "LAT 116": {
+      "title": "Introduction to Classical Latin II",
+      "department": "LAT",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "LAT 217": {
+      "title": "Intermediate Latin I",
+      "department": "LAT",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "LAT 218": {
+      "title": "Intermediate Latin II",
+      "department": "LAT",
+      "areas": [
+        "W2",
+        "WL"
+      ],
+      "in_core_list": [
+        "W2",
+        "WL"
+      ],
+      "in_description": [
+        "W2",
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "LAT 320": {
+      "title": "Medieval Latin",
+      "department": "LAT",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "LAT 321": {
+      "title": "Latin Poetry",
+      "department": "LAT",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "LAT 324": {
+      "title": "Latin Prose",
+      "department": "LAT",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "MAT 121": {
+      "title": "Calculus I",
+      "department": "MAT",
+      "areas": [
+        "QL",
+        "SM"
+      ],
+      "in_core_list": [
+        "QL",
+        "SM"
+      ],
+      "in_description": [
+        "QL",
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "MAT 122": {
+      "title": "Calculus II",
+      "department": "MAT",
+      "areas": [
+        "QL",
+        "SM"
+      ],
+      "in_core_list": [
+        "QL",
+        "SM"
+      ],
+      "in_description": [
+        "QL",
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "MAT 210": {
+      "title": "Math Topics for Liberal Arts",
+      "department": "MAT",
+      "areas": [
+        "QL",
+        "SM"
+      ],
+      "in_core_list": [
+        "QL",
+        "SM"
+      ],
+      "in_description": [
+        "QL",
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "MAT 212": {
+      "title": "Mathematics for Elementary Teachers",
+      "department": "MAT",
+      "areas": [
+        "SM"
+      ],
+      "in_core_list": [
+        "SM"
+      ],
+      "in_description": [
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "MAT 217": {
+      "title": "Applied Statistics",
+      "department": "MAT",
+      "areas": [
+        "QL",
+        "SM"
+      ],
+      "in_core_list": [
+        "QL",
+        "SM"
+      ],
+      "in_description": [
+        "QL",
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "MAT 220": {
+      "title": "Logic, Sets and Relations",
+      "department": "MAT",
+      "areas": [
+        "QL",
+        "SM"
+      ],
+      "in_core_list": [
+        "SM"
+      ],
+      "in_description": [
+        "QL",
+        "SM"
+      ],
+      "catalogue_conflict": [
+        "QL"
+      ],
+      "has_2026_27_description": true
+    },
+    "MAT 243": {
+      "title": "Discrete Mathematics I",
+      "department": "MAT",
+      "areas": [
+        "SM"
+      ],
+      "in_core_list": [
+        "SM"
+      ],
+      "in_description": [
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "ML 161": {
+      "title": null,
+      "department": "ML",
+      "areas": [
+        "CP",
+        "HS"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "MUS 071": {
+      "title": "Private Piano",
+      "department": "MUS",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [
+        "LA"
+      ],
+      "has_2026_27_description": true
+    },
+    "MUS 073": {
+      "title": "Private Voice",
+      "department": "MUS",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [
+        "LA"
+      ],
+      "has_2026_27_description": true
+    },
+    "MUS 074": {
+      "title": "Instrument",
+      "department": "MUS",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [
+        "LA"
+      ],
+      "has_2026_27_description": true
+    },
+    "MUS 101": {
+      "title": "Concert Band",
+      "department": "MUS",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [
+        "LA"
+      ],
+      "has_2026_27_description": true
+    },
+    "MUS 102": {
+      "title": "College Choir",
+      "department": "MUS",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [
+        "LA"
+      ],
+      "has_2026_27_description": true
+    },
+    "MUS 103": {
+      "title": "Chamber Singers",
+      "department": "MUS",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [
+        "LA"
+      ],
+      "has_2026_27_description": true
+    },
+    "MUS 104": {
+      "title": "Chamber Orchestra",
+      "department": "MUS",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [
+        "LA"
+      ],
+      "has_2026_27_description": true
+    },
+    "MUS 112": {
+      "title": "Introduction to Music",
+      "department": "MUS",
+      "areas": [
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "MUS 121": {
+      "title": "Music Theory I: Fundamentals",
+      "department": "MUS",
+      "areas": [
+        "QL"
+      ],
+      "in_core_list": [
+        "QL"
+      ],
+      "in_description": [
+        "QL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "MUS 218": {
+      "title": "American Music",
+      "department": "MUS",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "MUS 231": {
+      "title": "History of Music I",
+      "department": "MUS",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "MUS 301": {
+      "title": "Advanced Private Piano",
+      "department": "MUS",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [
+        "LA"
+      ],
+      "has_2026_27_description": true
+    },
+    "MUS 303": {
+      "title": "Advanced Private Voice",
+      "department": "MUS",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [
+        "LA"
+      ],
+      "has_2026_27_description": true
+    },
+    "MUS 304": {
+      "title": "Advanced Instrument",
+      "department": "MUS",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [
+        "LA"
+      ],
+      "has_2026_27_description": true
+    },
+    "MUS 325": {
+      "title": "Conducting and Literature",
+      "department": "MUS",
+      "areas": [
+        "LA",
+        "S"
+      ],
+      "in_core_list": [
+        "LA",
+        "S"
+      ],
+      "in_description": [
+        "LA",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "NUR 111": {
+      "title": "Exploring Nursing",
+      "department": "NUR",
+      "areas": [
+        "W1"
+      ],
+      "in_core_list": [
+        "W1"
+      ],
+      "in_description": [
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "NUR 312": {
+      "title": "Translational Evidence-Based Prac",
+      "department": "NUR",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 161": {
+      "title": "Philosophy and the Human Condition",
+      "department": "PHI",
+      "areas": [
+        "PP"
+      ],
+      "in_core_list": [
+        "PP"
+      ],
+      "in_description": [
+        "PP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 163": {
+      "title": "Philosophical Issues & Classic Text",
+      "department": "PHI",
+      "areas": [
+        "PP"
+      ],
+      "in_core_list": [
+        "PP"
+      ],
+      "in_description": [
+        "PP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 164": {
+      "title": "Philosophical Perspectives",
+      "department": "PHI",
+      "areas": [
+        "PP"
+      ],
+      "in_core_list": [
+        "PP"
+      ],
+      "in_description": [
+        "PP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 165": {
+      "title": "Philosophy and Ethics",
+      "department": "PHI",
+      "areas": [
+        "PP",
+        "S"
+      ],
+      "in_core_list": [
+        "PP",
+        "S"
+      ],
+      "in_description": [
+        "PP",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 166": {
+      "title": "Reason and Belief",
+      "department": "PHI",
+      "areas": [
+        "PP"
+      ],
+      "in_core_list": [
+        "PP"
+      ],
+      "in_description": [
+        "PP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 167": {
+      "title": "Foundational Issues in Philosophy",
+      "department": "PHI",
+      "areas": [
+        "PP"
+      ],
+      "in_core_list": [
+        "PP"
+      ],
+      "in_description": [
+        "PP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 171": {
+      "title": "Philosophy of Friendship",
+      "department": "PHI",
+      "areas": [
+        "PP"
+      ],
+      "in_core_list": [
+        "PP"
+      ],
+      "in_description": [
+        "PP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 211": {
+      "title": "Classic Texts of Feminism",
+      "department": "PHI",
+      "areas": [
+        "PP"
+      ],
+      "in_core_list": [
+        "PP"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [
+        "PP"
+      ],
+      "has_2026_27_description": true
+    },
+    "PHI 212": {
+      "title": "Ethics and Commerce",
+      "department": "PHI",
+      "areas": [
+        "PP"
+      ],
+      "in_core_list": [
+        "PP"
+      ],
+      "in_description": [
+        "PP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 222": {
+      "title": "Classical Indian Philosophy",
+      "department": "PHI",
+      "areas": [
+        "CP",
+        "PP"
+      ],
+      "in_core_list": [
+        "CP",
+        "PP"
+      ],
+      "in_description": [
+        "CP",
+        "PP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 223": {
+      "title": "Mind and World",
+      "department": "PHI",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 224": {
+      "title": "Modern Philosophy",
+      "department": "PHI",
+      "areas": [
+        "PP"
+      ],
+      "in_core_list": [
+        "PP"
+      ],
+      "in_description": [
+        "PP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 225": {
+      "title": "Classical Greek Philosophy",
+      "department": "PHI",
+      "areas": [
+        "PP",
+        "S"
+      ],
+      "in_core_list": [
+        "PP",
+        "S"
+      ],
+      "in_description": [
+        "PP",
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 226": {
+      "title": "Medieval Philosophy",
+      "department": "PHI",
+      "areas": [
+        "PP"
+      ],
+      "in_core_list": [
+        "PP"
+      ],
+      "in_description": [
+        "PP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 232": {
+      "title": "Existentialism",
+      "department": "PHI",
+      "areas": [
+        "PP"
+      ],
+      "in_core_list": [
+        "PP"
+      ],
+      "in_description": [
+        "PP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 234": {
+      "title": "Rational Choices",
+      "department": "PHI",
+      "areas": [
+        "QL",
+        "SM"
+      ],
+      "in_core_list": [
+        "QL",
+        "SM"
+      ],
+      "in_description": [
+        "QL",
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 237": {
+      "title": "Ethics: Theory and Practice",
+      "department": "PHI",
+      "areas": [
+        "PP"
+      ],
+      "in_core_list": [
+        "PP"
+      ],
+      "in_description": [
+        "PP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 240": {
+      "title": null,
+      "department": "PHI",
+      "areas": [
+        "CP",
+        "PP"
+      ],
+      "in_core_list": [
+        "CP",
+        "PP"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "PHI 242": {
+      "title": null,
+      "department": "PHI",
+      "areas": [
+        "CP",
+        "PP"
+      ],
+      "in_core_list": [
+        "CP",
+        "PP"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "PHI 244": {
+      "title": "Daoism and Chan Buddhism",
+      "department": "PHI",
+      "areas": [
+        "CP",
+        "PP"
+      ],
+      "in_core_list": [
+        "CP",
+        "PP"
+      ],
+      "in_description": [
+        "CP",
+        "PP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 246": {
+      "title": "The Logic of Daoism",
+      "department": "PHI",
+      "areas": [
+        "CP",
+        "PP"
+      ],
+      "in_core_list": [
+        "CP",
+        "PP"
+      ],
+      "in_description": [
+        "CP",
+        "PP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 247": {
+      "title": null,
+      "department": "PHI",
+      "areas": [
+        "CP",
+        "LA"
+      ],
+      "in_core_list": [
+        "CP",
+        "LA"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "PHI 251": {
+      "title": "Science & Pseudoscience",
+      "department": "PHI",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 263": {
+      "title": "Ethics of Computer Technology",
+      "department": "PHI",
+      "areas": [
+        "PP",
+        "W2"
+      ],
+      "in_core_list": [
+        "PP",
+        "W2"
+      ],
+      "in_description": [
+        "PP",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 264": {
+      "title": "Environmental Philosophy",
+      "department": "PHI",
+      "areas": [
+        "PP"
+      ],
+      "in_core_list": [
+        "PP"
+      ],
+      "in_description": [
+        "PP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 321": {
+      "title": "Formal Logic",
+      "department": "PHI",
+      "areas": [
+        "QL",
+        "SM"
+      ],
+      "in_core_list": [
+        "QL",
+        "SM"
+      ],
+      "in_description": [
+        "QL",
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 338": {
+      "title": "History of Political Thought",
+      "department": "PHI",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHI 351": {
+      "title": "Philosophy Seminar",
+      "department": "PHI",
+      "areas": [
+        "S"
+      ],
+      "in_core_list": [
+        "S"
+      ],
+      "in_description": [
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHY 161": {
+      "title": "General Physics I",
+      "department": "PHY",
+      "areas": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "in_core_list": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "in_description": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHY 162": {
+      "title": "Introductory Mechanics",
+      "department": "PHY",
+      "areas": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "in_core_list": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "in_description": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHY 185": {
+      "title": "General Physics II",
+      "department": "PHY",
+      "areas": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "in_core_list": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "in_description": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHY 186": {
+      "title": "Introductory Electromagnetism",
+      "department": "PHY",
+      "areas": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "in_core_list": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "in_description": [
+        "QL",
+        "SL",
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHY 226": {
+      "title": "Ancient Thought to Modern Science",
+      "department": "PHY",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PHY 341": {
+      "title": "Advanced Physics Laboratory",
+      "department": "PHY",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PLS 161": {
+      "title": "Democracy",
+      "department": "PLS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PLS 162": {
+      "title": "Modern Politics: Power and Ideas",
+      "department": "PLS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PLS 163": {
+      "title": "Politics, Society, and Film",
+      "department": "PLS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PLS 164": {
+      "title": "Community, Environment and Politic",
+      "department": "PLS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PLS 212": {
+      "title": "American Foreign Policy",
+      "department": "PLS",
+      "areas": [
+        "HS",
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "HS",
+        "W2"
+      ],
+      "catalogue_conflict": [
+        "HS"
+      ],
+      "has_2026_27_description": true
+    },
+    "PLS 219": {
+      "title": "Middle Eastern Politics",
+      "department": "PLS",
+      "areas": [
+        "CP",
+        "HS",
+        "W2"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS",
+        "W2"
+      ],
+      "in_description": [
+        "CP",
+        "HS",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PLS 225": {
+      "title": "Women in the Developing World",
+      "department": "PLS",
+      "areas": [
+        "CP",
+        "HS"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS"
+      ],
+      "in_description": [
+        "CP",
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PLS 231": {
+      "title": "World Politics",
+      "department": "PLS",
+      "areas": [
+        "CP",
+        "HS"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS"
+      ],
+      "in_description": [
+        "CP",
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PLS 235": {
+      "title": "History of Political Thought",
+      "department": "PLS",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PLS 239": {
+      "title": "Research Methods",
+      "department": "PLS",
+      "areas": [
+        "QL"
+      ],
+      "in_core_list": [
+        "QL"
+      ],
+      "in_description": [
+        "QL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PLS 331": {
+      "title": "International Law & Organization",
+      "department": "PLS",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PLS 335": {
+      "title": "International Political Economy",
+      "department": "PLS",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PSY 111": {
+      "title": "Basic Principles of Psychology",
+      "department": "PSY",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PSY 162": {
+      "title": "Neuropsychology",
+      "department": "PSY",
+      "areas": [
+        "SL",
+        "SM"
+      ],
+      "in_core_list": [
+        "SL",
+        "SM"
+      ],
+      "in_description": [
+        "SL",
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PSY 164": {
+      "title": "Cognition and Perception",
+      "department": "PSY",
+      "areas": [
+        "SL",
+        "SM"
+      ],
+      "in_core_list": [
+        "SL",
+        "SM"
+      ],
+      "in_description": [
+        "SL",
+        "SM"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PSY 217": {
+      "title": "Statistical Analysis",
+      "department": "PSY",
+      "areas": [
+        "QL",
+        "SM"
+      ],
+      "in_core_list": [
+        "SM"
+      ],
+      "in_description": [
+        "QL",
+        "SM"
+      ],
+      "catalogue_conflict": [
+        "QL"
+      ],
+      "has_2026_27_description": true
+    },
+    "PSY 220": {
+      "title": "Research Design & Statistics",
+      "department": "PSY",
+      "areas": [
+        "QL"
+      ],
+      "in_core_list": [
+        "QL"
+      ],
+      "in_description": [
+        "QL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PSY 333": {
+      "title": "Thinking",
+      "department": "PSY",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PSY 336": {
+      "title": "Gender Science",
+      "department": "PSY",
+      "areas": [
+        "HS",
+        "W2"
+      ],
+      "in_core_list": [],
+      "in_description": [
+        "HS",
+        "W2"
+      ],
+      "catalogue_conflict": [
+        "HS",
+        "W2"
+      ],
+      "has_2026_27_description": true
+    },
+    "PSY 344": {
+      "title": "Social Psychology",
+      "department": "PSY",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PSY 346": {
+      "title": "Adulthood and Aging",
+      "department": "PSY",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "PSY 348": {
+      "title": "Death, Dying, & Bereavement",
+      "department": "PSY",
+      "areas": [
+        "HW"
+      ],
+      "in_core_list": [],
+      "in_description": [
+        "HW"
+      ],
+      "catalogue_conflict": [
+        "HW"
+      ],
+      "has_2026_27_description": true
+    },
+    "SJ 161": {
+      "title": null,
+      "department": "SJ",
+      "areas": [
+        "S"
+      ],
+      "in_core_list": [
+        "S"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "SOC 164": {
+      "title": "Introduction to Sociology",
+      "department": "SOC",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SOC 216": {
+      "title": "Juvenile Delinquency",
+      "department": "SOC",
+      "areas": [
+        "CP"
+      ],
+      "in_core_list": [
+        "CP"
+      ],
+      "in_description": [
+        "CP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SOC 222": {
+      "title": null,
+      "department": "SOC",
+      "areas": [
+        "CP",
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "CP",
+        "LA",
+        "W1"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "SOC 223": {
+      "title": null,
+      "department": "SOC",
+      "areas": [
+        "CP"
+      ],
+      "in_core_list": [
+        "CP"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "SOC 237": {
+      "title": "Social Justice & Mass Incarceration",
+      "department": "SOC",
+      "areas": [
+        "CP"
+      ],
+      "in_core_list": [
+        "CP"
+      ],
+      "in_description": [
+        "CP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SOC 238": {
+      "title": "Society and Social Movements",
+      "department": "SOC",
+      "areas": [
+        "CP"
+      ],
+      "in_core_list": [
+        "CP"
+      ],
+      "in_description": [
+        "CP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SOC 241": {
+      "title": "Sociology of Appalachia",
+      "department": "SOC",
+      "areas": [
+        "CP"
+      ],
+      "in_core_list": [
+        "CP"
+      ],
+      "in_description": [
+        "CP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SOC 259": {
+      "title": null,
+      "department": "SOC",
+      "areas": [
+        "CP",
+        "HS"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "SOC 318": {
+      "title": "Race & Ethnic Relations",
+      "department": "SOC",
+      "areas": [
+        "CP"
+      ],
+      "in_core_list": [
+        "CP"
+      ],
+      "in_description": [
+        "CP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SOC 327": {
+      "title": null,
+      "department": "SOC",
+      "areas": [
+        "CP"
+      ],
+      "in_core_list": [
+        "CP"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "SOC 333": {
+      "title": "Self and Social Interaction",
+      "department": "SOC",
+      "areas": [
+        "CP"
+      ],
+      "in_core_list": [
+        "CP"
+      ],
+      "in_description": [
+        "CP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SOC 336": {
+      "title": "Crime and Corrections",
+      "department": "SOC",
+      "areas": [
+        "CP"
+      ],
+      "in_core_list": [
+        "CP"
+      ],
+      "in_description": [
+        "CP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SOC 348": {
+      "title": "Race, Gender and Sexuality",
+      "department": "SOC",
+      "areas": [
+        "CP"
+      ],
+      "in_core_list": [
+        "CP"
+      ],
+      "in_description": [
+        "CP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SPA 115": {
+      "title": "Beginning Spanish I",
+      "department": "SPA",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SPA 116": {
+      "title": "Beginning Spanish II",
+      "department": "SPA",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SPA 217": {
+      "title": "Int. Spa. I: Spanish Speaking World",
+      "department": "SPA",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SPA 219": {
+      "title": "Int. Spa II: \"Hispanics\" in the U.S",
+      "department": "SPA",
+      "areas": [
+        "CP",
+        "WL"
+      ],
+      "in_core_list": [
+        "CP",
+        "WL"
+      ],
+      "in_description": [
+        "CP",
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SPA 227": {
+      "title": null,
+      "department": "SPA",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [],
+      "has_2026_27_description": false
+    },
+    "SPA 228": {
+      "title": "On-Campus Convers.:Contemp Context",
+      "department": "SPA",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [],
+      "catalogue_conflict": [
+        "WL"
+      ],
+      "has_2026_27_description": true
+    },
+    "SPA 230": {
+      "title": "Spanish Culture & Civilization",
+      "department": "SPA",
+      "areas": [
+        "HS",
+        "WL"
+      ],
+      "in_core_list": [
+        "HS",
+        "WL"
+      ],
+      "in_description": [
+        "HS",
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SPA 231": {
+      "title": "Spanish American Cult./Civil.",
+      "department": "SPA",
+      "areas": [
+        "CP",
+        "WL"
+      ],
+      "in_core_list": [
+        "CP",
+        "WL"
+      ],
+      "in_description": [
+        "CP",
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SPA 319": {
+      "title": "Stylistics and Composition",
+      "department": "SPA",
+      "areas": [
+        "WL"
+      ],
+      "in_core_list": [
+        "WL"
+      ],
+      "in_description": [
+        "WL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SPA 320": {
+      "title": "Intro to Literature in Spanish",
+      "department": "SPA",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SPA 321": {
+      "title": "Latin American Society through Film",
+      "department": "SPA",
+      "areas": [
+        "CP",
+        "LA"
+      ],
+      "in_core_list": [
+        "CP",
+        "LA"
+      ],
+      "in_description": [
+        "CP",
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SPA 330": {
+      "title": "Latin American Identities/Cultures",
+      "department": "SPA",
+      "areas": [
+        "CP",
+        "LA"
+      ],
+      "in_core_list": [
+        "CP",
+        "LA"
+      ],
+      "in_description": [
+        "CP",
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SPA 331": {
+      "title": "Latin American Lit./Popular Culture",
+      "department": "SPA",
+      "areas": [
+        "CP",
+        "LA"
+      ],
+      "in_core_list": [
+        "CP",
+        "LA"
+      ],
+      "in_description": [
+        "CP",
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SPA 336": {
+      "title": "Medieval & Golden Age Spain",
+      "department": "SPA",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SPA 337": {
+      "title": "Latin American Lit. and Culture",
+      "department": "SPA",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SPA 357": {
+      "title": "Internship:",
+      "department": "SPA",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SPA 430": {
+      "title": "Adv. Latin Am. Identities/Cultures",
+      "department": "SPA",
+      "areas": [
+        "CP",
+        "LA"
+      ],
+      "in_core_list": [
+        "CP",
+        "LA"
+      ],
+      "in_description": [
+        "CP",
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SPA 431": {
+      "title": "Adv. Latin Am. Lit./Popular Culture",
+      "department": "SPA",
+      "areas": [
+        "CP",
+        "LA"
+      ],
+      "in_core_list": [
+        "CP",
+        "LA"
+      ],
+      "in_description": [
+        "CP",
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SPA 436": {
+      "title": "Adv. Medieval & Golden Age Spain",
+      "department": "SPA",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SPA 457": {
+      "title": "Internship:",
+      "department": "SPA",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "SPA 471": {
+      "title": "Senior Thesis",
+      "department": "SPA",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THR 114": {
+      "title": "Introduction to the Theatre",
+      "department": "THR",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THR 115": {
+      "title": "Film As Art",
+      "department": "THR",
+      "areas": [
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THR 121": {
+      "title": "Elements of Stagecraft",
+      "department": "THR",
+      "areas": [
+        "QL"
+      ],
+      "in_core_list": [
+        "QL"
+      ],
+      "in_description": [
+        "QL"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THR 122": {
+      "title": "Theatre History and Culture I",
+      "department": "THR",
+      "areas": [
+        "LA",
+        "W1"
+      ],
+      "in_core_list": [
+        "LA",
+        "W1"
+      ],
+      "in_description": [
+        "LA",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THR 125": {
+      "title": "Acting: Principles",
+      "department": "THR",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THR 216": {
+      "title": "Comedy",
+      "department": "THR",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THR 217": {
+      "title": "Contemporary Playwrights of Color",
+      "department": "THR",
+      "areas": [
+        "CP"
+      ],
+      "in_core_list": [
+        "CP"
+      ],
+      "in_description": [
+        "CP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THR 222": {
+      "title": "Theatre History and Culture II",
+      "department": "THR",
+      "areas": [
+        "LA",
+        "W2"
+      ],
+      "in_core_list": [
+        "LA",
+        "W2"
+      ],
+      "in_description": [
+        "LA",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THR 251": {
+      "title": "World of Walt: Disney & the Arts",
+      "department": "THR",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THR 252": {
+      "title": "The Great White Way: Broadway & Rac",
+      "department": "THR",
+      "areas": [
+        "CP",
+        "LA"
+      ],
+      "in_core_list": [
+        "CP",
+        "LA"
+      ],
+      "in_description": [
+        "CP",
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THR 253": {
+      "title": "Arts Advocacy and the Community",
+      "department": "THR",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THR 311": {
+      "title": "Global Theatre",
+      "department": "THR",
+      "areas": [
+        "CP"
+      ],
+      "in_core_list": [
+        "CP"
+      ],
+      "in_description": [
+        "CP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THR 312": {
+      "title": "Western Drama: Greeks to Realism",
+      "department": "THR",
+      "areas": [
+        "LA",
+        "W2"
+      ],
+      "in_core_list": [
+        "LA",
+        "W2"
+      ],
+      "in_description": [
+        "LA",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THR 331": {
+      "title": "Directing for the Stage",
+      "department": "THR",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THR 332": {
+      "title": "Contemporary Theatre",
+      "department": "THR",
+      "areas": [
+        "CP",
+        "LA"
+      ],
+      "in_core_list": [
+        "CP",
+        "LA"
+      ],
+      "in_description": [
+        "CP",
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THR 345": {
+      "title": "Playwriting",
+      "department": "THR",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THR 348": {
+      "title": "Shakespeare in England",
+      "department": "THR",
+      "areas": [
+        "LA"
+      ],
+      "in_core_list": [
+        "LA"
+      ],
+      "in_description": [
+        "LA"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THR 353": {
+      "title": "Arts Administration and Marketing",
+      "department": "THR",
+      "areas": [
+        "S"
+      ],
+      "in_core_list": [
+        "S"
+      ],
+      "in_description": [
+        "S"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THR 354": {
+      "title": "Musicals and Their Forms",
+      "department": "THR",
+      "areas": [
+        "LA",
+        "W2"
+      ],
+      "in_core_list": [
+        "LA",
+        "W2"
+      ],
+      "in_description": [
+        "LA",
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THS 111": {
+      "title": "The Theology and Ethics of MLK, Jr.",
+      "department": "THS",
+      "areas": [
+        "CP",
+        "RP"
+      ],
+      "in_core_list": [
+        "CP",
+        "RP"
+      ],
+      "in_description": [
+        "CP",
+        "RP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THS 112": {
+      "title": "Death & the Afterlife",
+      "department": "THS",
+      "areas": [
+        "RP"
+      ],
+      "in_core_list": [
+        "RP"
+      ],
+      "in_description": [
+        "RP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THS 161": {
+      "title": "Theology and the Human Condition",
+      "department": "THS",
+      "areas": [
+        "RP"
+      ],
+      "in_core_list": [
+        "RP"
+      ],
+      "in_description": [
+        "RP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THS 165": {
+      "title": "Theology and Ethics",
+      "department": "THS",
+      "areas": [
+        "RP"
+      ],
+      "in_core_list": [
+        "RP"
+      ],
+      "in_description": [
+        "RP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THS 171": {
+      "title": "Interfaith Encounters",
+      "department": "THS",
+      "areas": [
+        "RP",
+        "W1"
+      ],
+      "in_core_list": [
+        "RP",
+        "W1"
+      ],
+      "in_description": [
+        "RP",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THS 172": {
+      "title": "Issues in Religious Ethics",
+      "department": "THS",
+      "areas": [
+        "RP",
+        "W1"
+      ],
+      "in_core_list": [
+        "RP",
+        "W1"
+      ],
+      "in_description": [
+        "RP",
+        "W1"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THS 173": {
+      "title": "Food, Fitness & Faith",
+      "department": "THS",
+      "areas": [
+        "RP"
+      ],
+      "in_core_list": [
+        "RP"
+      ],
+      "in_description": [
+        "RP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THS 222": {
+      "title": "Medical Ethics",
+      "department": "THS",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THS 225": {
+      "title": "Great Spiritual Questions",
+      "department": "THS",
+      "areas": [
+        "RP"
+      ],
+      "in_core_list": [
+        "RP"
+      ],
+      "in_description": [
+        "RP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THS 226": {
+      "title": "Theologies of Religious Encounter",
+      "department": "THS",
+      "areas": [
+        "RP"
+      ],
+      "in_core_list": [
+        "RP"
+      ],
+      "in_description": [
+        "RP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THS 228": {
+      "title": "Race, Ethnicity, and Religion",
+      "department": "THS",
+      "areas": [
+        "CP"
+      ],
+      "in_core_list": [
+        "CP"
+      ],
+      "in_description": [
+        "CP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THS 229": {
+      "title": "Comparative Religious Ethics",
+      "department": "THS",
+      "areas": [
+        "W2"
+      ],
+      "in_core_list": [
+        "W2"
+      ],
+      "in_description": [
+        "W2"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THS 231": {
+      "title": "Religion & Science",
+      "department": "THS",
+      "areas": [
+        "RP"
+      ],
+      "in_core_list": [
+        "RP"
+      ],
+      "in_description": [
+        "RP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THS 232": {
+      "title": "Introduction to the Old Testament",
+      "department": "THS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THS 233": {
+      "title": "Introduction to the New Testament",
+      "department": "THS",
+      "areas": [
+        "HS"
+      ],
+      "in_core_list": [
+        "HS"
+      ],
+      "in_description": [
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THS 234": {
+      "title": "The Problem of Suffering",
+      "department": "THS",
+      "areas": [
+        "RP"
+      ],
+      "in_core_list": [
+        "RP"
+      ],
+      "in_description": [
+        "RP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THS 237": {
+      "title": "Religion, Ethics & the Earth",
+      "department": "THS",
+      "areas": [
+        "RP"
+      ],
+      "in_core_list": [
+        "RP"
+      ],
+      "in_description": [
+        "RP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THS 238": {
+      "title": "Power to the People: Theology Today",
+      "department": "THS",
+      "areas": [
+        "CP"
+      ],
+      "in_core_list": [
+        "CP"
+      ],
+      "in_description": [
+        "CP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THS 239": {
+      "title": "Sorry, Not Sorry",
+      "department": "THS",
+      "areas": [
+        "CP",
+        "RP"
+      ],
+      "in_core_list": [
+        "CP",
+        "RP"
+      ],
+      "in_description": [
+        "CP",
+        "RP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THS 241": {
+      "title": "Heroes & Villains in Sacred Texts",
+      "department": "THS",
+      "areas": [
+        "RP"
+      ],
+      "in_core_list": [
+        "RP"
+      ],
+      "in_description": [
+        "RP"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    },
+    "THS 331": {
+      "title": "Religion in America",
+      "department": "THS",
+      "areas": [
+        "CP",
+        "HS"
+      ],
+      "in_core_list": [
+        "CP",
+        "HS"
+      ],
+      "in_description": [
+        "CP",
+        "HS"
+      ],
+      "catalogue_conflict": [],
+      "has_2026_27_description": true
+    }
+  }
+}
