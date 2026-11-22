@@ -8,8 +8,12 @@ Assumptions (switchable, all labelled in output):
   A4 no placement/transfer credit: World Language = the first two courses (115, 116) of one language
   A5 a "course" in a major slot means a full-unit course; half- and quarter-unit courses are excluded
      from course-count slots (the catalogue does not say whether they count; ask the department)
-  A6 a cross-listed course ("Identical to ...") is one course: it can be taken once, and for the
+  A6 a cross-listed course ("Identical to ...", or same number and title in two departments) is one course: it can be taken once, and for the
      "different disciplines" rule it counts as BOTH departments (conservative)
+  A7 prerequisites from the catalogue are enforced (scripts/build-prerequisites.py); class standing,
+     instructor permission and "a 100-level X course" style pieces are not enforced and are flagged.
+     Math placement: --math=basic (default; the catalogue places students who skip the test here),
+     --math=precalc or --math=calc.
   Tie-break: when two plans use the same units, prefer courses with no catalogue conflict.
 Usage: python3 engine/optimize.py data/2026-27/majors/economics-ba.json
 """
@@ -23,11 +27,20 @@ if "tracks" in major:  # a major with tracks: common slots + the chosen track's 
     track = track or next(iter(major["tracks"]))
     major = {**major, "name": f"{major['name']} - {track}", "slots": major["common"] + major["tracks"][track]}
 A1 = "--no-major-knowledge-overlap" not in sys.argv
+MATH = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--math=")), "basic")  # basic | precalc | calc
+assert MATH in ("basic", "precalc", "calc")
+PLACEMENT_OK = {"placement:precalc": MATH in ("precalc", "calc"), "placement:calc": MATH == "calc"}
+PREREQ = json.load(open("data/2026-27/prerequisites.json"))
+for code, o in json.load(open("data/2026-27/prerequisite-overrides.json")).items():
+    if code.startswith("_"): continue
+    for g in PREREQ[code]["all_of"]:
+        if o["add_option_to_group_containing"] in g and o["option"] not in g:
+            g.append(o["option"])
 
 def units(c):
     u = (CORE.get(c) or {}).get("units") or CATALOGUE_COURSES.get(c, {}).get("units")
     return u if u else 1.0
-CROSS = json.load(open("data/2026-27/cross-listed.json"))  # pairs the catalogue calls "Identical to"
+CROSS = [p["courses"] for p in json.load(open("data/2026-27/cross-listed.json"))]  # one course, two codes
 TWIN = {}
 for a, b in CROSS:
     TWIN.setdefault(a, set()).add(b); TWIN.setdefault(b, set()).add(a)
@@ -36,7 +49,7 @@ def depts(c): return {dept(c)} | {dept(t) for t in TWIN.get(c, ())}  # a cross-l
 def level(c): return int(re.match(r"\d", c.split()[1]).group()) * 100
 
 # course universe: every Core-tagged course + every course a major slot can use
-universe = set(CORE)
+universe = set(CORE) | set(CATALOGUE_COURSES)  # any course may be needed as a prerequisite
 for s in major["slots"]:
     universe |= set(s.get("courses", []))
     if "department" in s:
@@ -48,6 +61,14 @@ P = pulp.LpProblem("hcplanner", pulp.LpMinimize)
 x = {c: pulp.LpVariable(f"x_{i}", cat="Binary") for i, c in enumerate(universe)}
 def conflicted(c): return bool((CORE.get(c) or {}).get("catalogue_conflict"))
 P += pulp.lpSum(units(c) * x[c] for c in universe) + 0.001 * pulp.lpSum(x[c] for c in universe if conflicted(c))
+
+# --- prerequisites (A7) ---------------------------------------------------------
+for c in universe:
+    for group in (PREREQ.get(c) or {}).get("all_of", []):
+        if any(PLACEMENT_OK.get(o) for o in group):
+            continue  # the student's math placement satisfies this group
+        opts = [o for o in group if o in x]
+        P += x[c] <= pulp.lpSum(x[o] for o in opts)  # no options available -> course cannot be taken
 
 # --- major slots -----------------------------------------------------------
 m = {}
@@ -116,8 +137,10 @@ for c in taken:
     ks = [a for (cc, a), v in k.items() if cc == c and v.value() > 0.5]
     sk = [s for s in ["W1", "W2", "S", "CP", "QL", "HW"] if s in areas(c)]
     conf = (CORE.get(c) or {}).get("catalogue_conflict", [])
+    if (PREREQ.get(c) or {}).get("unparsed"):
+        conf = conf + ["check prereq: " + "; ".join(PREREQ[c]["unparsed"])]
     rows.append((c, units(c), ms, ks, sk, conf))
-print(f"MAJOR: {major['name']}   assumption A1 (major+Knowledge overlap) = {A1}")
+print(f"MAJOR: {major['name']}   A1 (major+Knowledge overlap) = {A1}   math placement = {MATH}")
 print(f"{'course':10} {'units':5} major-slot            Knowledge  Skills            conflict")
 for c, u, ms, ks, sk, conf in sorted(rows, key=lambda r: (not r[2], r[0])):
     print(f"{c:10} {u:<5} {','.join(ms):21} {','.join(ks):10} {','.join(sk):17} {','.join(conf)}")

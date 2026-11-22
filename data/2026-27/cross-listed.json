@@ -1,118 +1,226 @@
 [
- [
-  "ANTH 222",
-  "SOC 222"
- ],
- [
-  "ANTH 228",
-  "CLA 228"
- ],
- [
-  "ARTD 210",
-  "COM 210"
- ],
- [
-  "BUSN 212",
-  "PHI 212"
- ],
- [
-  "BUSN 216",
-  "SMGT 216"
- ],
- [
-  "BUSN 225",
-  "ENGR 225"
- ],
- [
-  "BUSN 319",
-  "COM 319"
- ],
- [
-  "BUSN 320",
-  "SMGT 320"
- ],
- [
-  "BUSN 332",
-  "SMGT 332"
- ],
- [
-  "BUSN 352",
-  "COM 352"
- ],
- [
-  "CLA 226",
-  "PHI 226"
- ],
- [
-  "CLA 251",
-  "HIS 251"
- ],
- [
-  "CLA 252",
-  "HIS 252"
- ],
- [
-  "CLA 253",
-  "HIS 253"
- ],
- [
-  "CLA 351",
-  "HIS 351"
- ],
- [
-  "CLA 353",
-  "HIS 353"
- ],
- [
-  "CLA 366",
-  "HIS 366"
- ],
- [
-  "COM 250",
-  "PSY 250"
- ],
- [
-  "CS 263",
-  "ENGR 263"
- ],
- [
-  "ECO 234",
-  "PHI 234"
- ],
- [
-  "ENG 343",
-  "THR 343"
- ],
- [
-  "ENG 348",
-  "THR 348"
- ],
- [
-  "ENGR 263",
-  "ENGR 263"
- ],
- [
-  "ENGR 263",
-  "PHI 263"
- ],
- [
-  "PHI 236",
-  "PLS 236"
- ],
- [
-  "PHI 338",
-  "PLS 235"
- ],
- [
-  "PLS 359",
-  "SOC 359"
- ],
- [
-  "SOC 235",
-  "THS 235"
- ],
- [
-  "SOC 236",
-  "THS 236"
- ]
+ {
+  "courses": [
+   "ANTH 222",
+   "SOC 222"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "ANTH 228",
+   "CLA 228"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "ARTD 210",
+   "COM 210"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "ARTH 225",
+   "CLA 225"
+  ],
+  "evidence": "same number and title"
+ },
+ {
+  "courses": [
+   "BUSN 212",
+   "PHI 212"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "BUSN 216",
+   "SMGT 216"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "BUSN 225",
+   "ENGR 225"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "BUSN 319",
+   "COM 319"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "BUSN 320",
+   "SMGT 320"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "BUSN 332",
+   "SMGT 332"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "BUSN 352",
+   "COM 352"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "CLA 163",
+   "COM 163"
+  ],
+  "evidence": "same number and title"
+ },
+ {
+  "courses": [
+   "CLA 226",
+   "PHI 226"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "CLA 251",
+   "HIS 251"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "CLA 252",
+   "HIS 252"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "CLA 253",
+   "HIS 253"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "CLA 351",
+   "HIS 351"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "CLA 353",
+   "HIS 353"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "CLA 366",
+   "HIS 366"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "COM 250",
+   "PSY 250"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "COM 251",
+   "ENG 251"
+  ],
+  "evidence": "same number and title"
+ },
+ {
+  "courses": [
+   "CS 263",
+   "ENGR 263"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "ECO 234",
+   "PHI 234"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "ENG 343",
+   "THR 343"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "ENG 348",
+   "THR 348"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "ENGR 263",
+   "ENGR 263"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "ENGR 263",
+   "PHI 263"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "PHI 236",
+   "PLS 236"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "PHI 338",
+   "PLS 235"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "PLS 359",
+   "SOC 359"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "SOC 235",
+   "THS 235"
+  ],
+  "evidence": "description says Identical to"
+ },
+ {
+  "courses": [
+   "SOC 236",
+   "THS 236"
+  ],
+  "evidence": "description says Identical to"
+ }
 ]

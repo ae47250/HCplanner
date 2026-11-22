@@ -1,0 +1,3763 @@
+{
+ "ANTH 222": {
+  "text": "ANTH 162 or a sociology gateway course",
+  "all_of": [],
+  "unparsed": [
+   "ANTH 162 or a sociology gateway course"
+  ]
+ },
+ "ANTH 233": {
+  "text": "Anth 162 or a Soc gateway course",
+  "all_of": [],
+  "unparsed": [
+   "Anth 162 or a Soc gateway course"
+  ]
+ },
+ "ANTH 238": {
+  "text": "Anth 162 or a Soc gateway course",
+  "all_of": [],
+  "unparsed": [
+   "Anth 162 or a Soc gateway course"
+  ]
+ },
+ "ANTH 242": {
+  "text": "Anth 162 or a Soc gateway course",
+  "all_of": [],
+  "unparsed": [
+   "Anth 162 or a Soc gateway course"
+  ]
+ },
+ "ANTH 243": {
+  "text": "Anth 162 or a Soc gateway course",
+  "all_of": [],
+  "unparsed": [
+   "Anth 162 or a Soc gateway course"
+  ]
+ },
+ "ANTH 259": {
+  "text": "162 or a sociology gateway course",
+  "all_of": [],
+  "unparsed": [
+   "162 or a sociology gateway course"
+  ]
+ },
+ "ANTH 309": {
+  "text": "permission of instructor",
+  "all_of": [],
+  "unparsed": [
+   "permission of instructor"
+  ]
+ },
+ "ANTH 311": {
+  "text": "Anth 162 or a Soc gateway course",
+  "all_of": [],
+  "unparsed": [
+   "Anth 162 or a Soc gateway course"
+  ]
+ },
+ "ANTH 316": {
+  "text": "Anth 162 or a Soc gateway course",
+  "all_of": [],
+  "unparsed": [
+   "Anth 162 or a Soc gateway course"
+  ]
+ },
+ "ANTH 325": {
+  "text": "162 and one additional anthropology course",
+  "all_of": [
+   [
+    "ANTH 162"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ANTH 332": {
+  "text": "Anth 162 or a Soc gateway course",
+  "all_of": [],
+  "unparsed": [
+   "Anth 162 or a Soc gateway course"
+  ]
+ },
+ "ANTH 333": {
+  "text": "Anth 162 or a Soc gateway course",
+  "all_of": [],
+  "unparsed": [
+   "Anth 162 or a Soc gateway course"
+  ]
+ },
+ "ANTH 334": {
+  "text": "Anth 162 or a Soc gateway course",
+  "all_of": [],
+  "unparsed": [
+   "Anth 162 or a Soc gateway course"
+  ]
+ },
+ "ANTH 336": {
+  "text": "Anth 162 or a Soc gateway course",
+  "all_of": [],
+  "unparsed": [
+   "Anth 162 or a Soc gateway course"
+  ]
+ },
+ "ANTH 357": {
+  "text": "permission of the anthropology faculty",
+  "all_of": [],
+  "unparsed": [
+   "permission of the anthropology faculty"
+  ]
+ },
+ "ANTH 360": {
+  "text": "162 and one other anthropology course",
+  "all_of": [
+   [
+    "ANTH 162"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ANTH 424": {
+  "text": "162 and one additional anthropology course",
+  "all_of": [
+   [
+    "ANTH 162"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ARTD 210": {
+  "text": "Sophomore standing or above or instructor permission",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing or above or instructor permission"
+  ]
+ },
+ "ARTD 213": {
+  "text": "Sophomore standing or above or instructor permission",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing or above or instructor permission"
+  ]
+ },
+ "ARTD 226": {
+  "text": "ARTD 126",
+  "all_of": [
+   [
+    "ARTD 126"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ARTD 227": {
+  "text": "Sophomore standing or above or instructor permission",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing or above or instructor permission"
+  ]
+ },
+ "ARTD 231": {
+  "text": "Sophomore standing or above or instructor permission",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing or above or instructor permission"
+  ]
+ },
+ "ARTD 236": {
+  "text": "Sophomore standing or above or instructor permission",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing or above or instructor permission"
+  ]
+ },
+ "ARTD 237": {
+  "text": "Sophomore standing or above or instructor permission",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing or above or instructor permission"
+  ]
+ },
+ "ARTD 248": {
+  "text": "Sophomore standing or above or instructor permission",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing or above or instructor permission"
+  ]
+ },
+ "ARTD 310": {
+  "text": "ARTD 210",
+  "all_of": [
+   [
+    "ARTD 210"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ARTD 313": {
+  "text": "ARTD 213",
+  "all_of": [
+   [
+    "ARTD 213"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ARTD 326": {
+  "text": "ARTD 226",
+  "all_of": [
+   [
+    "ARTD 226"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ARTD 327": {
+  "text": "ARTD 227",
+  "all_of": [
+   [
+    "ARTD 227"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ARTD 331": {
+  "text": "ARTD 231",
+  "all_of": [
+   [
+    "ARTD 231"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ARTD 336": {
+  "text": "ARTD 236",
+  "all_of": [
+   [
+    "ARTD 236"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ARTD 337": {
+  "text": "ARTD 237",
+  "all_of": [
+   [
+    "ARTD 237"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ARTD 436": {
+  "text": "ARTD 336",
+  "all_of": [
+   [
+    "ARTD 336"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ARTD 448": {
+  "text": "ARTD 348",
+  "all_of": [
+   [
+    "ARTD 348"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ARTH 210": {
+  "text": "Sophomore standing or above",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing or above"
+  ]
+ },
+ "ARTH 214": {
+  "text": "Sophomore standing or above",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing or above"
+  ]
+ },
+ "ARTH 362": {
+  "text": "ARTH 111 or ARTH 112",
+  "all_of": [
+   [
+    "ARTH 111",
+    "ARTH 112"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BCH 308": {
+  "text": "permission of directing professor",
+  "all_of": [],
+  "unparsed": [
+   "permission of directing professor"
+  ]
+ },
+ "BCH 309": {
+  "text": "permission of directing professor",
+  "all_of": [],
+  "unparsed": [
+   "permission of directing professor"
+  ]
+ },
+ "BCH 412": {
+  "text": "Four courses each in Chemistry and Biology, and senior standing",
+  "all_of": [],
+  "unparsed": [
+   "senior standing"
+  ]
+ },
+ "BIO 185": {
+  "text": "BIO 161",
+  "all_of": [
+   [
+    "BIO 161"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BIO 221": {
+  "text": "BIO 185",
+  "all_of": [
+   [
+    "BIO 185"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BIO 223": {
+  "text": "CHEM 161 and one of BIO 185 or KIP 161",
+  "all_of": [
+   [
+    "CHEM 161"
+   ],
+   [
+    "BIO 185",
+    "KIP 161"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BIO 225": {
+  "text": "BIO 161 or BIO165",
+  "all_of": [
+   [
+    "BIO 161",
+    "BIO 165"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BIO 227": {
+  "text": "BIO 161",
+  "all_of": [
+   [
+    "BIO 161"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BIO 231": {
+  "text": "BIO 185",
+  "all_of": [
+   [
+    "BIO 185"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BIO 234": {
+  "text": "BIO 161",
+  "all_of": [
+   [
+    "BIO 161"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BIO 235": {
+  "text": "BIO 185",
+  "all_of": [
+   [
+    "BIO 185"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BIO 308": {
+  "text": "permission of directing professor",
+  "all_of": [],
+  "unparsed": [
+   "permission of directing professor"
+  ]
+ },
+ "BIO 309": {
+  "text": "permission of directing professor",
+  "all_of": [],
+  "unparsed": [
+   "permission of directing professor"
+  ]
+ },
+ "BIO 312": {
+  "text": "231",
+  "all_of": [
+   [
+    "BIO 231"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BIO 313": {
+  "text": "BIO 231",
+  "all_of": [
+   [
+    "BIO 231"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BIO 314": {
+  "text": "BIO 221",
+  "all_of": [
+   [
+    "BIO 221"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BIO 315": {
+  "text": "BIO 231",
+  "all_of": [
+   [
+    "BIO 231"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BIO 316": {
+  "text": "BIO 231",
+  "all_of": [
+   [
+    "BIO 231"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BIO 317": {
+  "text": "BIO 231",
+  "all_of": [
+   [
+    "BIO 231"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BIO 326": {
+  "text": "BIO 221",
+  "all_of": [
+   [
+    "BIO 221"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BIO 332": {
+  "text": "BIO 231",
+  "all_of": [
+   [
+    "BIO 231"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BIO 333": {
+  "text": "221",
+  "all_of": [
+   [
+    "BIO 221"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BIO 334": {
+  "text": "BIO 221",
+  "all_of": [
+   [
+    "BIO 221"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BIO 335": {
+  "text": "BIO 221 or BIO 231",
+  "all_of": [
+   [
+    "BIO 221",
+    "BIO 231"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BIO 336": {
+  "text": "BIO 221",
+  "all_of": [
+   [
+    "BIO 221"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BIO 380": {
+  "text": "Permission of directing professor",
+  "all_of": [],
+  "unparsed": [
+   "Permission of directing professor"
+  ]
+ },
+ "BIO 462": {
+  "text": "Biology major and senior standing",
+  "all_of": [],
+  "unparsed": [
+   "Biology major",
+   "senior standing"
+  ]
+ },
+ "BUSN 211": {
+  "text": "Sophomore standing or above",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing or above"
+  ]
+ },
+ "BUSN 215": {
+  "text": "Sophomore standing or above.",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing or above."
+  ]
+ },
+ "BUSN 216": {
+  "text": "BUSN 211",
+  "all_of": [
+   [
+    "BUSN 211"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BUSN 257": {
+  "text": "Sophomore standing or above",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing or above"
+  ]
+ },
+ "BUSN 320": {
+  "text": "BUSN 211",
+  "all_of": [
+   [
+    "BUSN 211"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BUSN 321": {
+  "text": "BUSN 211",
+  "all_of": [
+   [
+    "BUSN 211"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BUSN 322": {
+  "text": "BUSN 211",
+  "all_of": [
+   [
+    "BUSN 211"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BUSN 325": {
+  "text": "BUSN 211",
+  "all_of": [
+   [
+    "BUSN 211"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BUSN 326": {
+  "text": "BUSN 325",
+  "all_of": [
+   [
+    "BUSN 325"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BUSN 327": {
+  "text": "BUSN 325",
+  "all_of": [
+   [
+    "BUSN 325"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BUSN 332": {
+  "text": "BUSN 211",
+  "all_of": [
+   [
+    "BUSN 211"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BUSN 333": {
+  "text": "BUSN 211",
+  "all_of": [
+   [
+    "BUSN 211"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BUSN 335": {
+  "text": "BUSN 211",
+  "all_of": [
+   [
+    "BUSN 211"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BUSN 352": {
+  "text": "COM 212 or BUSN 211",
+  "all_of": [
+   [
+    "BUSN 211",
+    "COM 212"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BUSN 357": {
+  "text": "2.50 GPA or higher career GPA at the end of the fall term of a Business Scholar\u2019s junior year",
+  "all_of": [],
+  "unparsed": [
+   "2.50 GPA or higher career GPA at the end of the fall term of a Business Scholar\u2019s junior year"
+  ]
+ },
+ "BUSN 411": {
+  "text": "BUSN 327 and senior standing",
+  "all_of": [
+   [
+    "BUSN 327"
+   ]
+  ],
+  "unparsed": [
+   "senior standing"
+  ]
+ },
+ "CHE 185": {
+  "text": "161",
+  "all_of": [
+   [
+    "CHE 161"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CHE 221": {
+  "text": "Che 185",
+  "all_of": [
+   [
+    "CHE 185"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CHE 222": {
+  "text": "Che 221",
+  "all_of": [
+   [
+    "CHE 221"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CHE 308": {
+  "text": "permission of directing professor",
+  "all_of": [],
+  "unparsed": [
+   "permission of directing professor"
+  ]
+ },
+ "CHE 309": {
+  "text": "permission of directing professor",
+  "all_of": [],
+  "unparsed": [
+   "permission of directing professor"
+  ]
+ },
+ "CHE 311": {
+  "text": "CHE 185, PHY 185, MAT 121",
+  "all_of": [
+   [
+    "PHY 185"
+   ],
+   [
+    "MAT 121"
+   ],
+   [
+    "CHE 185"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CHE 312": {
+  "text": "CHE 185, PHY 185, MAT 121",
+  "all_of": [
+   [
+    "PHY 185"
+   ],
+   [
+    "MAT 121"
+   ],
+   [
+    "CHE 185"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CHE 314": {
+  "text": "CHE 222",
+  "all_of": [
+   [
+    "CHE 222"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CHE 323": {
+  "text": "CHE 222",
+  "all_of": [
+   [
+    "CHE 222"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CHE 324": {
+  "text": "CHE 222",
+  "all_of": [
+   [
+    "CHE 222"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CHE 325": {
+  "text": "225",
+  "all_of": [
+   [
+    "CHE 225"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CHE 341": {
+  "text": "CHE 222 and BIO 185",
+  "all_of": [
+   [
+    "CHE 222"
+   ],
+   [
+    "BIO 185"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CHE 342": {
+  "text": "341",
+  "all_of": [
+   [
+    "CHE 341"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CHE 345": {
+  "text": "CHE 222",
+  "all_of": [
+   [
+    "CHE 222"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CHE 357": {
+  "text": "Permission of the instructor",
+  "all_of": [],
+  "unparsed": [
+   "Permission of the instructor"
+  ]
+ },
+ "CHE 409": {
+  "text": "0.50 unit of either 308 or 309, senior standing, and consent of project advisor. 0.50 unit",
+  "all_of": [
+   [
+    "CHE 308",
+    "CHE 309"
+   ]
+  ],
+  "unparsed": [
+   "consent of project advisor. 0.50 unit"
+  ]
+ },
+ "CHE 471": {
+  "text": "Senior standing and consent of project advisor",
+  "all_of": [],
+  "unparsed": [
+   "Senior standing",
+   "consent of project advisor"
+  ]
+ },
+ "CHE 472": {
+  "text": "CHE 409, senior standing, and consent of project advisor",
+  "all_of": [
+   [
+    "CHE 409"
+   ]
+  ],
+  "unparsed": [
+   "consent of project advisor"
+  ]
+ },
+ "CLA 224": {
+  "text": "CLA 100 or permission of the instructor",
+  "all_of": [
+   [
+    "CLA 100"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CLA 345": {
+  "text": "Cla 225 or Cla 228 or Anth 228",
+  "all_of": [
+   [
+    "ANTH 228",
+    "CLA 225",
+    "CLA 228"
+   ]
+  ],
+  "unparsed": []
+ },
+ "COM 210": {
+  "text": "Sophomore standing or above or instructor permission",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing or above or instructor permission"
+  ]
+ },
+ "COM 250": {
+  "text": "212 or 242 or Psy 111",
+  "all_of": [
+   [
+    "COM 212",
+    "COM 242",
+    "PSY 111"
+   ]
+  ],
+  "unparsed": []
+ },
+ "COM 324": {
+  "text": "212 and junior or senior standing",
+  "all_of": [
+   [
+    "COM 212"
+   ]
+  ],
+  "unparsed": [
+   "junior or senior standing"
+  ]
+ },
+ "COM 330": {
+  "text": "212 and junior or senior standing",
+  "all_of": [
+   [
+    "COM 212"
+   ]
+  ],
+  "unparsed": [
+   "junior or senior standing"
+  ]
+ },
+ "COM 342": {
+  "text": "any of 242, 243, 244, or 251, or permission of instructor",
+  "all_of": [
+   [
+    "COM 251"
+   ]
+  ],
+  "unparsed": []
+ },
+ "COM 352": {
+  "text": "COM 212 or BUSN 211",
+  "all_of": [
+   [
+    "BUSN 211",
+    "COM 212"
+   ]
+  ],
+  "unparsed": []
+ },
+ "COM 461": {
+  "text": "212, 330., Communication major, and senior standing",
+  "all_of": [
+   [
+    "COM 330"
+   ],
+   [
+    "COM 212"
+   ]
+  ],
+  "unparsed": [
+   "senior standing"
+  ]
+ },
+ "COM 463": {
+  "text": "two of 210, 242, 243, 244, 246 and 352; or one of: 342, 345, or 351",
+  "all_of": [],
+  "unparsed": [
+   "two of 210, 242, 243, 244, 246 and 352; or one of: 342, 345, or 351"
+  ]
+ },
+ "CS 223": {
+  "text": "220",
+  "all_of": [
+   [
+    "CS 220"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CS 229": {
+  "text": "220",
+  "all_of": [
+   [
+    "CS 220"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CS 231": {
+  "text": "220; MAT 101, MAT 113, MAT 121 (or above), placement at the Ready for Precalculus level or above, or concurrent enrollment in MAT 101",
+  "all_of": [
+   [
+    "CS 220"
+   ],
+   [
+    "MAT 101",
+    "MAT 113",
+    "MAT 121",
+    "placement:precalc"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CS 233": {
+  "text": "223",
+  "all_of": [
+   [
+    "CS 223"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CS 263": {
+  "text": "Sophomore standing",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing"
+  ]
+ },
+ "CS 315": {
+  "text": "220 and one of Mat 243 or Mat 220",
+  "all_of": [
+   [
+    "CS 220"
+   ],
+   [
+    "MAT 220",
+    "MAT 243"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CS 320": {
+  "text": "CS 223",
+  "all_of": [
+   [
+    "CS 223"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CS 321": {
+  "text": "223",
+  "all_of": [
+   [
+    "CS 223"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CS 323": {
+  "text": "223",
+  "all_of": [
+   [
+    "CS 223"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CS 325": {
+  "text": "223",
+  "all_of": [
+   [
+    "CS 223"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CS 326": {
+  "text": "CS 223",
+  "all_of": [
+   [
+    "CS 223"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CS 327": {
+  "text": "321",
+  "all_of": [
+   [
+    "CS 321"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CS 340": {
+  "text": "223 and 231",
+  "all_of": [
+   [
+    "CS 223"
+   ],
+   [
+    "CS 231"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CS 345": {
+  "text": "223 and 231",
+  "all_of": [
+   [
+    "CS 223"
+   ],
+   [
+    "CS 231"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CS 362": {
+  "text": "CS 220; MAT 101, MAT 113, MAT 121 (or above), placement at the Ready for Precalculus level or above, or concurrent enrollment in MAT 101; and one of DSCI 110, PSY 217, MAT 217, MAT 327, or ECO 257",
+  "all_of": [
+   [
+    "CS 220"
+   ],
+   [
+    "MAT 101",
+    "MAT 113",
+    "MAT 121",
+    "placement:precalc"
+   ],
+   [
+    "DSCI 110",
+    "ECO 257",
+    "MAT 217",
+    "MAT 327",
+    "PSY 217"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CS 408": {
+  "text": "permission of the supervising instructor. 0.50 unit",
+  "all_of": [],
+  "unparsed": [
+   "permission of the supervising instructor. 0.50 unit"
+  ]
+ },
+ "CS 409": {
+  "text": "408 and permission of the supervising instructor. 0.50 unit",
+  "all_of": [
+   [
+    "CS 408"
+   ]
+  ],
+  "unparsed": [
+   "permission of the supervising instructor. 0.50 unit"
+  ]
+ },
+ "CS 461": {
+  "text": "senior standing; computer science major; and 321",
+  "all_of": [
+   [
+    "CS 321"
+   ]
+  ],
+  "unparsed": [
+   "senior standing",
+   "computer science major"
+  ]
+ },
+ "CS 497": {
+  "text": "461. 0.50 unit",
+  "all_of": [
+   [
+    "CS 461"
+   ]
+  ],
+  "unparsed": []
+ },
+ "DSCI 110": {
+  "text": "MAT 101 or MAT 113 or MAT 121 (or above), or placement at the Ready for Precalculus level (or above)",
+  "all_of": [
+   [
+    "MAT 101",
+    "MAT 113",
+    "MAT 121",
+    "placement:precalc"
+   ]
+  ],
+  "unparsed": []
+ },
+ "DSCI 451": {
+  "text": "Permission of instructor",
+  "all_of": [],
+  "unparsed": [
+   "Permission of instructor"
+  ]
+ },
+ "DSCI 452": {
+  "text": "Permission of instructor",
+  "all_of": [],
+  "unparsed": [
+   "Permission of instructor"
+  ]
+ },
+ "ECO 213": {
+  "text": "113; MAT 113 or MAT 121",
+  "all_of": [
+   [
+    "ECO 113"
+   ],
+   [
+    "MAT 113",
+    "MAT 121"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ECO 221": {
+  "text": "113, 114, or 161",
+  "all_of": [
+   [
+    "ECO 113",
+    "ECO 114",
+    "ECO 161"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ECO 222": {
+  "text": "Eco 114",
+  "all_of": [
+   [
+    "ECO 114"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ECO 223": {
+  "text": "Eco 113 or Eco 114 or Eco 161",
+  "all_of": [
+   [
+    "ECO 113",
+    "ECO 114",
+    "ECO 161"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ECO 257": {
+  "text": "113 or 114",
+  "all_of": [
+   [
+    "ECO 113",
+    "ECO 114"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ECO 321": {
+  "text": "113 and 114",
+  "all_of": [
+   [
+    "ECO 113"
+   ],
+   [
+    "ECO 114"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ECO 331": {
+  "text": "213",
+  "all_of": [
+   [
+    "ECO 213"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ECO 333": {
+  "text": "114",
+  "all_of": [
+   [
+    "ECO 114"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ECO 335": {
+  "text": "213, 257, and Mat 112, 121, or equivalent",
+  "all_of": [
+   [
+    "ECO 257"
+   ],
+   [
+    "ECO 213"
+   ],
+   [
+    "MAT 121"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ECO 337": {
+  "text": "113 or 114",
+  "all_of": [
+   [
+    "ECO 113",
+    "ECO 114"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ECO 357": {
+  "text": "213, 214, and permission of Department",
+  "all_of": [
+   [
+    "ECO 214"
+   ],
+   [
+    "ECO 213"
+   ]
+  ],
+  "unparsed": [
+   "permission of Department"
+  ]
+ },
+ "ECO 461": {
+  "text": "213, 214, and 257 or MAT 217",
+  "all_of": [
+   [
+    "ECO 214"
+   ],
+   [
+    "ECO 213"
+   ],
+   [
+    "ECO 257",
+    "MAT 217"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ECO 471": {
+  "text": "213, 214, and 321",
+  "all_of": [
+   [
+    "ECO 214"
+   ],
+   [
+    "ECO 213"
+   ],
+   [
+    "ECO 321"
+   ]
+  ],
+  "unparsed": []
+ },
+ "EDU 206": {
+  "text": "203 and admission to the EPP. 0.50 unit",
+  "all_of": [
+   [
+    "EDU 203"
+   ]
+  ],
+  "unparsed": []
+ },
+ "EDU 207": {
+  "text": "203 and admission to the EPP. 0.50 unit",
+  "all_of": [
+   [
+    "EDU 203"
+   ]
+  ],
+  "unparsed": []
+ },
+ "EDU 226": {
+  "text": "EDU 221",
+  "all_of": [
+   [
+    "EDU 221"
+   ]
+  ],
+  "unparsed": []
+ },
+ "EDU 302": {
+  "text": "Admission to the Program",
+  "all_of": [],
+  "unparsed": []
+ },
+ "EDU 304": {
+  "text": "admission to the Program",
+  "all_of": [],
+  "unparsed": []
+ },
+ "EDU 305": {
+  "text": "admission to the program",
+  "all_of": [],
+  "unparsed": []
+ },
+ "EDU 314": {
+  "text": "Admission to the Program",
+  "all_of": [],
+  "unparsed": []
+ },
+ "EDU 315": {
+  "text": "Admission to the Program",
+  "all_of": [],
+  "unparsed": []
+ },
+ "EDU 330": {
+  "text": "EDU 221 and permission of instructor",
+  "all_of": [
+   [
+    "EDU 221"
+   ]
+  ],
+  "unparsed": [
+   "permission of instructor"
+  ]
+ },
+ "EDU 332": {
+  "text": "EDU 315",
+  "all_of": [
+   [
+    "EDU 315"
+   ]
+  ],
+  "unparsed": []
+ },
+ "EDU 333": {
+  "text": "315",
+  "all_of": [
+   [
+    "EDU 315"
+   ]
+  ],
+  "unparsed": []
+ },
+ "EDU 334": {
+  "text": "Admission to the EPP required",
+  "all_of": [],
+  "unparsed": []
+ },
+ "EDU 335": {
+  "text": "315",
+  "all_of": [
+   [
+    "EDU 315"
+   ]
+  ],
+  "unparsed": []
+ },
+ "EDU 336": {
+  "text": "315",
+  "all_of": [
+   [
+    "EDU 315"
+   ]
+  ],
+  "unparsed": []
+ },
+ "EDU 337": {
+  "text": "315",
+  "all_of": [
+   [
+    "EDU 315"
+   ]
+  ],
+  "unparsed": []
+ },
+ "EDU 338": {
+  "text": "315",
+  "all_of": [
+   [
+    "EDU 315"
+   ]
+  ],
+  "unparsed": []
+ },
+ "EDU 341": {
+  "text": "Admission to the EPP required",
+  "all_of": [],
+  "unparsed": []
+ },
+ "EDU 403": {
+  "text": "3.0 Major GPA and permission of instructor. 0.50 unit",
+  "all_of": [],
+  "unparsed": [
+   "3.0 Major GPA",
+   "permission of instructor. 0.50 unit"
+  ]
+ },
+ "EDU 440": {
+  "text": "EDU 340",
+  "all_of": [
+   [
+    "EDU 340"
+   ]
+  ],
+  "unparsed": []
+ },
+ "EDU 455": {
+  "text": "3.0 Major GPA and permission of instructor",
+  "all_of": [],
+  "unparsed": [
+   "3.0 Major GPA",
+   "permission of instructor"
+  ]
+ },
+ "EDU 456": {
+  "text": "3.0 Major GPA and permission of instructor",
+  "all_of": [],
+  "unparsed": [
+   "3.0 Major GPA",
+   "permission of instructor"
+  ]
+ },
+ "EDU 458": {
+  "text": "3.0 Major GPA and permission of instructor",
+  "all_of": [],
+  "unparsed": [
+   "3.0 Major GPA",
+   "permission of instructor"
+  ]
+ },
+ "EDU 459": {
+  "text": "3.0 Major GPA and permission of instructor",
+  "all_of": [],
+  "unparsed": [
+   "3.0 Major GPA",
+   "permission of instructor"
+  ]
+ },
+ "EDU 461": {
+  "text": "senior major status",
+  "all_of": [],
+  "unparsed": [
+   "senior major status"
+  ]
+ },
+ "ENGR 207": {
+  "text": "CHE 161, MAT 122, PHY 186",
+  "all_of": [
+   [
+    "MAT 122"
+   ],
+   [
+    "PHY 186"
+   ],
+   [
+    "CHE 161"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENGR 208": {
+  "text": "207 or PHY 225",
+  "all_of": [
+   [
+    "ENGR 207",
+    "PHY 225"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENGR 250": {
+  "text": "MAT 122 and PHY 186, with a grade of C or higher in both",
+  "all_of": [
+   [
+    "MAT 122"
+   ],
+   [
+    "PHY 186"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENGR 263": {
+  "text": "Sophomore standing",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing"
+  ]
+ },
+ "ENGR 302": {
+  "text": "190",
+  "all_of": [
+   [
+    "ENGR 190"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENGR 311": {
+  "text": "190, 250, PHY 245",
+  "all_of": [
+   [
+    "ENGR 250"
+   ],
+   [
+    "PHY 245"
+   ],
+   [
+    "ENGR 190"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENGR 315": {
+  "text": "250, PHY 245",
+  "all_of": [
+   [
+    "PHY 245"
+   ],
+   [
+    "ENGR 250"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENGR 316": {
+  "text": "PHY 186, CS 220",
+  "all_of": [
+   [
+    "CS 220"
+   ],
+   [
+    "PHY 186"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENGR 317": {
+  "text": "315",
+  "all_of": [
+   [
+    "ENGR 315"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENGR 321": {
+  "text": "250, CS 220",
+  "all_of": [
+   [
+    "CS 220"
+   ],
+   [
+    "ENGR 250"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENGR 323": {
+  "text": "250",
+  "all_of": [
+   [
+    "ENGR 250"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENGR 325": {
+  "text": "305, 316",
+  "all_of": [
+   [
+    "ENGR 316"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENGR 328": {
+  "text": "311, CS 220",
+  "all_of": [
+   [
+    "CS 220"
+   ],
+   [
+    "ENGR 311"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENGR 330": {
+  "text": "CS 220, PHY 186, PHY 245",
+  "all_of": [
+   [
+    "PHY 186"
+   ],
+   [
+    "PHY 245"
+   ],
+   [
+    "CS 220"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENGR 334": {
+  "text": "Phy 245, Phy 331",
+  "all_of": [
+   [
+    "PHY 331"
+   ],
+   [
+    "PHY 245"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENGR 336": {
+  "text": "Phy 245, Phy 320",
+  "all_of": [
+   [
+    "PHY 320"
+   ],
+   [
+    "PHY 245"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENGR 339": {
+  "text": "CHE 161, PHY 320, and MAT 122",
+  "all_of": [
+   [
+    "PHY 320"
+   ],
+   [
+    "CHE 161"
+   ],
+   [
+    "MAT 122"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENGR 342": {
+  "text": "311",
+  "all_of": [
+   [
+    "ENGR 311"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENGR 347": {
+  "text": "311",
+  "all_of": [
+   [
+    "ENGR 311"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENGR 350": {
+  "text": "190, 207, 302",
+  "all_of": [
+   [
+    "ENGR 207"
+   ],
+   [
+    "ENGR 302"
+   ],
+   [
+    "ENGR 190"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENGR 352": {
+  "text": "250, PHY 245, PHY 332",
+  "all_of": [
+   [
+    "PHY 245"
+   ],
+   [
+    "PHY 332"
+   ],
+   [
+    "ENGR 250"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENGR 401": {
+  "text": "Senior standing and declared major in Engineering or Engineering Science. 0.50 unit",
+  "all_of": [],
+  "unparsed": [
+   "Senior standing",
+   "declared major in Engineering or Engineering Science. 0.50 unit"
+  ]
+ },
+ "ENGR 414": {
+  "text": "207, 334",
+  "all_of": [
+   [
+    "ENGR 334"
+   ],
+   [
+    "ENGR 207"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENGR 418": {
+  "text": "311",
+  "all_of": [
+   [
+    "ENGR 311"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENGR 422": {
+  "text": "311, 336, 339",
+  "all_of": [
+   [
+    "ENGR 336"
+   ],
+   [
+    "ENGR 339"
+   ],
+   [
+    "ENGR 311"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENG 253": {
+  "text": "ENG 252",
+  "all_of": [
+   [
+    "ENG 252"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENG 353": {
+  "text": "junior major status or permission",
+  "all_of": [],
+  "unparsed": [
+   "junior major status or permission"
+  ]
+ },
+ "ENG 354": {
+  "text": "junior major status or permission",
+  "all_of": [],
+  "unparsed": [
+   "junior major status or permission"
+  ]
+ },
+ "ENG 355": {
+  "text": "ENG 252 or ENG 352",
+  "all_of": [
+   [
+    "ENG 252",
+    "ENG 352"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ENG 356": {
+  "text": "junior major status or permission",
+  "all_of": [],
+  "unparsed": [
+   "junior major status or permission"
+  ]
+ },
+ "ENG 457": {
+  "text": "Senior major status and consent of advisor",
+  "all_of": [],
+  "unparsed": [
+   "Senior major status",
+   "consent of advisor"
+  ]
+ },
+ "ENG 471": {
+  "text": "senior major status",
+  "all_of": [],
+  "unparsed": [
+   "senior major status"
+  ]
+ },
+ "ENV 471": {
+  "text": "Senior standing and consent of the directing professor",
+  "all_of": [],
+  "unparsed": [
+   "Senior standing",
+   "consent of the directing professor"
+  ]
+ },
+ "FRE 116": {
+  "text": "Fre 115 or placement into 116",
+  "all_of": [
+   [
+    "FRE 115"
+   ]
+  ],
+  "unparsed": []
+ },
+ "FRE 217": {
+  "text": "Fre 116 or placement into 217",
+  "all_of": [
+   [
+    "FRE 116"
+   ]
+  ],
+  "unparsed": []
+ },
+ "FRE 218": {
+  "text": "Fre 217 or placement into 218",
+  "all_of": [
+   [
+    "FRE 217"
+   ]
+  ],
+  "unparsed": []
+ },
+ "FRE 227": {
+  "text": "successful completion of 218 and permission of instructor",
+  "all_of": [],
+  "unparsed": [
+   "permission of instructor"
+  ]
+ },
+ "FRE 228": {
+  "text": "successful completion of 218",
+  "all_of": [],
+  "unparsed": []
+ },
+ "GEO 168": {
+  "text": "permission of the instructor",
+  "all_of": [],
+  "unparsed": [
+   "permission of the instructor"
+  ]
+ },
+ "GEO 225": {
+  "text": "a 16X course",
+  "all_of": [],
+  "unparsed": []
+ },
+ "GEO 240": {
+  "text": "Permission of instructor",
+  "all_of": [],
+  "unparsed": [
+   "Permission of instructor"
+  ]
+ },
+ "GEO 321": {
+  "text": "a Geo 16X course",
+  "all_of": [],
+  "unparsed": []
+ },
+ "GEO 324": {
+  "text": "a 16X course",
+  "all_of": [],
+  "unparsed": []
+ },
+ "GEO 328": {
+  "text": "a Geo 16X course and permission of the instructor",
+  "all_of": [],
+  "unparsed": [
+   "permission of the instructor"
+  ]
+ },
+ "GEO 335": {
+  "text": "a 16X course",
+  "all_of": [],
+  "unparsed": []
+ },
+ "GEO 337": {
+  "text": "a 16X course and permission of instructor",
+  "all_of": [],
+  "unparsed": [
+   "permission of instructor"
+  ]
+ },
+ "GEO 457": {
+  "text": "Permission of instructor",
+  "all_of": [],
+  "unparsed": [
+   "Permission of instructor"
+  ]
+ },
+ "GER 116": {
+  "text": "GER 115 or placement into 116",
+  "all_of": [
+   [
+    "GER 115"
+   ]
+  ],
+  "unparsed": []
+ },
+ "GER 201": {
+  "text": "GER 116 or permission of instructor",
+  "all_of": [
+   [
+    "GER 116"
+   ]
+  ],
+  "unparsed": []
+ },
+ "GER 217": {
+  "text": "GER 116 or placement into 217",
+  "all_of": [
+   [
+    "GER 116"
+   ]
+  ],
+  "unparsed": []
+ },
+ "GER 218": {
+  "text": "GER 217 or placement into 218",
+  "all_of": [
+   [
+    "GER 217"
+   ]
+  ],
+  "unparsed": []
+ },
+ "GER 223": {
+  "text": "GER 218",
+  "all_of": [
+   [
+    "GER 218"
+   ]
+  ],
+  "unparsed": []
+ },
+ "GER 226": {
+  "text": "GER 218",
+  "all_of": [
+   [
+    "GER 218"
+   ]
+  ],
+  "unparsed": []
+ },
+ "GER 228": {
+  "text": "218",
+  "all_of": [
+   [
+    "GER 218"
+   ]
+  ],
+  "unparsed": []
+ },
+ "GER 241": {
+  "text": "GER 218",
+  "all_of": [
+   [
+    "GER 218"
+   ]
+  ],
+  "unparsed": []
+ },
+ "GER 244": {
+  "text": "GER 218",
+  "all_of": [
+   [
+    "GER 218"
+   ]
+  ],
+  "unparsed": []
+ },
+ "GER 245": {
+  "text": "GER 218",
+  "all_of": [
+   [
+    "GER 218"
+   ]
+  ],
+  "unparsed": []
+ },
+ "GER 248": {
+  "text": "GER 218",
+  "all_of": [
+   [
+    "GER 218"
+   ]
+  ],
+  "unparsed": []
+ },
+ "GER 301": {
+  "text": "GER 218 or permission of the instructor",
+  "all_of": [
+   [
+    "GER 218"
+   ]
+  ],
+  "unparsed": []
+ },
+ "GER 323": {
+  "text": "GER 218, and at least one more 200-level course above GER 218",
+  "all_of": [
+   [
+    "GER 218"
+   ],
+   [
+    "GER 218"
+   ]
+  ],
+  "unparsed": []
+ },
+ "GER 326": {
+  "text": "GER 218 and at least one more upper-division courses at the 200-level",
+  "all_of": [
+   [
+    "GER 218"
+   ]
+  ],
+  "unparsed": [
+   "at least one more upper-division courses at the 200-level"
+  ]
+ },
+ "GER 328": {
+  "text": "GER 218 and at least one more upper-division course at the 200-level above 218 May be repeated for credit with permission of instructor",
+  "all_of": [
+   [
+    "GER 218"
+   ]
+  ],
+  "unparsed": [
+   "at least one more upper-division course at the 200-level above 218 May be repeated for credit with permission of instructor"
+  ]
+ },
+ "GER 341": {
+  "text": "GER 218 and at least one more upper-division course at the 200-level above 218",
+  "all_of": [
+   [
+    "GER 218"
+   ]
+  ],
+  "unparsed": [
+   "at least one more upper-division course at the 200-level above 218"
+  ]
+ },
+ "GER 343": {
+  "text": "GER 218",
+  "all_of": [
+   [
+    "GER 218"
+   ]
+  ],
+  "unparsed": []
+ },
+ "GER 344": {
+  "text": "GER 218, and at least one more 200-level course above GER 218",
+  "all_of": [
+   [
+    "GER 218"
+   ],
+   [
+    "GER 218"
+   ]
+  ],
+  "unparsed": []
+ },
+ "GER 345": {
+  "text": "GER 218, and at least one more 200-level course above GER 218",
+  "all_of": [
+   [
+    "GER 218"
+   ],
+   [
+    "GER 218"
+   ]
+  ],
+  "unparsed": []
+ },
+ "GER 348": {
+  "text": "GER 218, and at least one more 200-level course above GER 218",
+  "all_of": [
+   [
+    "GER 218"
+   ],
+   [
+    "GER 218"
+   ]
+  ],
+  "unparsed": []
+ },
+ "GRE 116": {
+  "text": "Gre 115",
+  "all_of": [
+   [
+    "GRE 115"
+   ]
+  ],
+  "unparsed": []
+ },
+ "GRE 217": {
+  "text": "Gre 116",
+  "all_of": [
+   [
+    "GRE 116"
+   ]
+  ],
+  "unparsed": []
+ },
+ "GRE 218": {
+  "text": "Gre 217",
+  "all_of": [
+   [
+    "GRE 217"
+   ]
+  ],
+  "unparsed": []
+ },
+ "GRE 323": {
+  "text": "218",
+  "all_of": [
+   [
+    "GRE 218"
+   ]
+  ],
+  "unparsed": []
+ },
+ "GRE 324": {
+  "text": "218",
+  "all_of": [
+   [
+    "GRE 218"
+   ]
+  ],
+  "unparsed": []
+ },
+ "HMS 325": {
+  "text": "KIP 215",
+  "all_of": [
+   [
+    "KIP 215"
+   ]
+  ],
+  "unparsed": []
+ },
+ "KIP 162": {
+  "text": "Permission from Director of Nursing Program",
+  "all_of": [],
+  "unparsed": [
+   "Permission from Director of Nursing Program"
+  ]
+ },
+ "KIP 186": {
+  "text": "KIP 162",
+  "all_of": [
+   [
+    "KIP 162"
+   ]
+  ],
+  "unparsed": []
+ },
+ "KIP 215": {
+  "text": "Bio 165, 185 or KIP 161",
+  "all_of": [
+   [
+    "BIO 165",
+    "BIO 185",
+    "KIP 161"
+   ]
+  ],
+  "unparsed": []
+ },
+ "KIP 230": {
+  "text": "BIO 165, 185 or KIP 161",
+  "all_of": [
+   [
+    "BIO 165",
+    "BIO 185",
+    "KIP 161"
+   ]
+  ],
+  "unparsed": []
+ },
+ "KIP 322": {
+  "text": "KIP 215",
+  "all_of": [
+   [
+    "KIP 215"
+   ]
+  ],
+  "unparsed": []
+ },
+ "KIP 323": {
+  "text": "KIP 230",
+  "all_of": [
+   [
+    "KIP 230"
+   ]
+  ],
+  "unparsed": []
+ },
+ "KIP 324": {
+  "text": "KIP 230",
+  "all_of": [
+   [
+    "KIP 230"
+   ]
+  ],
+  "unparsed": []
+ },
+ "KIP 326": {
+  "text": "KIP 215",
+  "all_of": [
+   [
+    "KIP 215"
+   ]
+  ],
+  "unparsed": []
+ },
+ "KIP 327": {
+  "text": "KIP 230",
+  "all_of": [
+   [
+    "KIP 230"
+   ]
+  ],
+  "unparsed": []
+ },
+ "KIP 328": {
+  "text": "KIP 230",
+  "all_of": [
+   [
+    "KIP 230"
+   ]
+  ],
+  "unparsed": []
+ },
+ "KIP 330": {
+  "text": "Junior or Senior standing",
+  "all_of": [],
+  "unparsed": [
+   "Junior or Senior standing"
+  ]
+ },
+ "KIP 345": {
+  "text": "KIP 230",
+  "all_of": [
+   [
+    "KIP 230"
+   ]
+  ],
+  "unparsed": []
+ },
+ "KIP 355": {
+  "text": "Permission of instructor",
+  "all_of": [],
+  "unparsed": [
+   "Permission of instructor"
+  ]
+ },
+ "KIP 356": {
+  "text": "Permission from instructor",
+  "all_of": [],
+  "unparsed": [
+   "Permission from instructor"
+  ]
+ },
+ "KIP 357": {
+  "text": "Consent of the Department",
+  "all_of": [],
+  "unparsed": [
+   "Consent of the Department"
+  ]
+ },
+ "KIP 462": {
+  "text": "KIP 327; MAT 217 or PSY 217",
+  "all_of": [
+   [
+    "KIP 327"
+   ],
+   [
+    "MAT 217",
+    "PSY 217"
+   ]
+  ],
+  "unparsed": []
+ },
+ "KIP 471": {
+  "text": "KIP 462 and senior major status",
+  "all_of": [
+   [
+    "KIP 462"
+   ]
+  ],
+  "unparsed": [
+   "senior major status"
+  ]
+ },
+ "LAT 116": {
+  "text": "LAT 115",
+  "all_of": [
+   [
+    "LAT 115"
+   ]
+  ],
+  "unparsed": []
+ },
+ "LAT 217": {
+  "text": "LAT 116",
+  "all_of": [
+   [
+    "LAT 116"
+   ]
+  ],
+  "unparsed": []
+ },
+ "LAT 218": {
+  "text": "LAT 217",
+  "all_of": [
+   [
+    "LAT 217"
+   ]
+  ],
+  "unparsed": []
+ },
+ "LAT 320": {
+  "text": "LAT 217",
+  "all_of": [
+   [
+    "LAT 217"
+   ]
+  ],
+  "unparsed": []
+ },
+ "LAT 321": {
+  "text": "LAT 218",
+  "all_of": [
+   [
+    "LAT 218"
+   ]
+  ],
+  "unparsed": []
+ },
+ "LAT 324": {
+  "text": "LAT 218",
+  "all_of": [
+   [
+    "LAT 218"
+   ]
+  ],
+  "unparsed": []
+ },
+ "MAT 113": {
+  "text": "MAT 101, placement at the Ready for Precalculus level, or concurrent enrollment in MAT 101",
+  "all_of": [
+   [
+    "MAT 101",
+    "placement:precalc"
+   ]
+  ],
+  "unparsed": []
+ },
+ "MAT 121": {
+  "text": "MAT 113, or placement at the Ready for Calculus level",
+  "all_of": [
+   [
+    "MAT 113",
+    "placement:calc"
+   ]
+  ],
+  "unparsed": []
+ },
+ "MAT 122": {
+  "text": "121 or equivalent college course, or placement via departmental placement test",
+  "all_of": [
+   [
+    "MAT 121"
+   ]
+  ],
+  "unparsed": []
+ },
+ "MAT 221": {
+  "text": "122 or equivalent",
+  "all_of": [
+   [
+    "MAT 122"
+   ]
+  ],
+  "unparsed": []
+ },
+ "MAT 224": {
+  "text": "121",
+  "all_of": [
+   [
+    "MAT 121"
+   ]
+  ],
+  "unparsed": []
+ },
+ "MAT 231": {
+  "text": "122",
+  "all_of": [
+   [
+    "MAT 122"
+   ]
+  ],
+  "unparsed": []
+ },
+ "MAT 311": {
+  "text": "121 or permission",
+  "all_of": [
+   [
+    "MAT 121"
+   ]
+  ],
+  "unparsed": []
+ },
+ "MAT 320": {
+  "text": "Mat 243 or 220",
+  "all_of": [
+   [
+    "MAT 220",
+    "MAT 243"
+   ]
+  ],
+  "unparsed": []
+ },
+ "MAT 324": {
+  "text": "220 or 243",
+  "all_of": [
+   [
+    "MAT 220",
+    "MAT 243"
+   ]
+  ],
+  "unparsed": []
+ },
+ "MAT 327": {
+  "text": "122",
+  "all_of": [
+   [
+    "MAT 122"
+   ]
+  ],
+  "unparsed": []
+ },
+ "MAT 337": {
+  "text": "MAT 217 or MAT 327",
+  "all_of": [
+   [
+    "MAT 217",
+    "MAT 327"
+   ]
+  ],
+  "unparsed": []
+ },
+ "MAT 339": {
+  "text": "121",
+  "all_of": [
+   [
+    "MAT 121"
+   ]
+  ],
+  "unparsed": []
+ },
+ "MAT 343": {
+  "text": "243 or 220",
+  "all_of": [
+   [
+    "MAT 220",
+    "MAT 243"
+   ]
+  ],
+  "unparsed": []
+ },
+ "MAT 437": {
+  "text": "327",
+  "all_of": [
+   [
+    "MAT 327"
+   ]
+  ],
+  "unparsed": []
+ },
+ "MAT 461": {
+  "text": "Open to junior and senior math majors",
+  "all_of": [],
+  "unparsed": [
+   "Open to junior",
+   "senior math majors"
+  ]
+ },
+ "MUS 122": {
+  "text": "121",
+  "all_of": [
+   [
+    "MUS 121"
+   ]
+  ],
+  "unparsed": []
+ },
+ "MUS 221": {
+  "text": "122",
+  "all_of": [
+   [
+    "MUS 122"
+   ]
+  ],
+  "unparsed": []
+ },
+ "MUS 232": {
+  "text": "231",
+  "all_of": [
+   [
+    "MUS 231"
+   ]
+  ],
+  "unparsed": []
+ },
+ "MUS 233": {
+  "text": "232",
+  "all_of": [
+   [
+    "MUS 232"
+   ]
+  ],
+  "unparsed": []
+ },
+ "MUS 301": {
+  "text": "071 or permission",
+  "all_of": [
+   [
+    "MUS 071"
+   ]
+  ],
+  "unparsed": []
+ },
+ "MUS 303": {
+  "text": "073 or permission",
+  "all_of": [
+   [
+    "MUS 073"
+   ]
+  ],
+  "unparsed": []
+ },
+ "MUS 304": {
+  "text": "074 or permission",
+  "all_of": [
+   [
+    "MUS 074"
+   ]
+  ],
+  "unparsed": []
+ },
+ "NUR 310": {
+  "text": "Permission of instructor",
+  "all_of": [],
+  "unparsed": [
+   "Permission of instructor"
+  ]
+ },
+ "NUR 311": {
+  "text": "Permission of instructor",
+  "all_of": [],
+  "unparsed": [
+   "Permission of instructor"
+  ]
+ },
+ "NUR 312": {
+  "text": "Admission to the post- licensure BSN program",
+  "all_of": [],
+  "unparsed": []
+ },
+ "NUR 316": {
+  "text": "Permission of instructor",
+  "all_of": [],
+  "unparsed": [
+   "Permission of instructor"
+  ]
+ },
+ "PHI 213": {
+  "text": "sophomore standing",
+  "all_of": [],
+  "unparsed": [
+   "sophomore standing"
+  ]
+ },
+ "PHI 224": {
+  "text": "Sophomore standing or 100-level philosophy course",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing or 100-level philosophy course"
+  ]
+ },
+ "PHI 225": {
+  "text": "Sophomore standing or above or a 100- level Philosophy course",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing or above or a 100- level Philosophy course"
+  ]
+ },
+ "PHI 244": {
+  "text": "Sophomore standing or 100-level philosophy course",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing or 100-level philosophy course"
+  ]
+ },
+ "PHI 246": {
+  "text": "Sophomore standing or 100-level philosophy course",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing or 100-level philosophy course"
+  ]
+ },
+ "PHI 263": {
+  "text": "Sophomore standing",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing"
+  ]
+ },
+ "PHI 321": {
+  "text": "Sophomore standing or above",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing or above"
+  ]
+ },
+ "PHI 338": {
+  "text": "PLS 115, 117, 118, or 161",
+  "all_of": [
+   [
+    "PHI 161",
+    "PLS 115",
+    "PLS 118"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PHI 351": {
+  "text": "philosophy major or minor",
+  "all_of": [],
+  "unparsed": [
+   "philosophy major or minor"
+  ]
+ },
+ "PHI 471": {
+  "text": "Consent of instructor",
+  "all_of": [],
+  "unparsed": [
+   "Consent of instructor"
+  ]
+ },
+ "PHY 161": {
+  "text": "MAT 101, MAT 113, MAT 121 (or above), placement at the Ready for Precalculus level or above, or concurrent enrollment in MAT 101",
+  "all_of": [
+   [
+    "MAT 101",
+    "MAT 113",
+    "MAT 121",
+    "placement:precalc"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PHY 162": {
+  "text": "MAT121 (or above) or concurrent enrollment in MAT 121",
+  "all_of": [
+   [
+    "MAT 121"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PHY 185": {
+  "text": "161 or 162",
+  "all_of": [
+   [
+    "PHY 161",
+    "PHY 162"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PHY 186": {
+  "text": "161 or 162; Mat 122 (or above) or concurrent enrollment in Mat 122",
+  "all_of": [
+   [
+    "PHY 161",
+    "PHY 162"
+   ],
+   [
+    "MAT 122"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PHY 225": {
+  "text": "186",
+  "all_of": [
+   [
+    "PHY 186"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PHY 245": {
+  "text": "MAT 122",
+  "all_of": [
+   [
+    "MAT 122"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PHY 320": {
+  "text": "186",
+  "all_of": [
+   [
+    "PHY 186"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PHY 331": {
+  "text": "162 and MAT 122",
+  "all_of": [
+   [
+    "PHY 162"
+   ],
+   [
+    "MAT 122"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PHY 332": {
+  "text": "186",
+  "all_of": [
+   [
+    "PHY 186"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PHY 340": {
+  "text": "186",
+  "all_of": [
+   [
+    "PHY 186"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PHY 341": {
+  "text": "PHY 225",
+  "all_of": [
+   [
+    "PHY 225"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PHY 432": {
+  "text": "225",
+  "all_of": [
+   [
+    "PHY 225"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PLS 212": {
+  "text": "a 100-level Political Science course (except PLS 160) or INS 161",
+  "all_of": [],
+  "unparsed": [
+   "a 100-level Political Science course  or INS 161"
+  ]
+ },
+ "PLS 213": {
+  "text": "a 100-level Political Science course except Pls 160",
+  "all_of": [
+   [
+    "PLS 160"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PLS 217": {
+  "text": "a 100-level Political Science course except Pls 160",
+  "all_of": [
+   [
+    "PLS 160"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PLS 218": {
+  "text": "a 100-level Political Science course except Pls 160",
+  "all_of": [
+   [
+    "PLS 160"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PLS 219": {
+  "text": "a 100-level Political Science course except Pls 160",
+  "all_of": [
+   [
+    "PLS 160"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PLS 222": {
+  "text": "a 100-level Political Science course except Pls 160",
+  "all_of": [
+   [
+    "PLS 160"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PLS 226": {
+  "text": "a 100-level Political Science course except PLS 160",
+  "all_of": [
+   [
+    "PLS 160"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PLS 231": {
+  "text": "Prerequisite: a 100 evel Political Science course (except PLS 160) or INS 161",
+  "all_of": [
+   [
+    "INS 161"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PLS 232": {
+  "text": "a 100-level Political Science course except Pls 160",
+  "all_of": [
+   [
+    "PLS 160"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PLS 235": {
+  "text": "a 100-level Political Science course except Pls 160",
+  "all_of": [
+   [
+    "PLS 160"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PLS 315": {
+  "text": "a 100-level Political Science course except Pls 160 or a sociology gateway course",
+  "all_of": [],
+  "unparsed": [
+   "a 100-level Political Science course except Pls 160 or a sociology gateway course"
+  ]
+ },
+ "PLS 321": {
+  "text": "any 100-level Political Science course except 160",
+  "all_of": [],
+  "unparsed": [
+   "any 100-level Political Science course except 160"
+  ]
+ },
+ "PLS 322": {
+  "text": "a 100-level Political Science course except Pls 160",
+  "all_of": [
+   [
+    "PLS 160"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PLS 325": {
+  "text": "a 100-level Political Science course except Pls 160",
+  "all_of": [
+   [
+    "PLS 160"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PLS 326": {
+  "text": "a100-level Political Science course except Pls 160",
+  "all_of": [
+   [
+    "PLS 160"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PLS 327": {
+  "text": "a 100-level Political Science course except PLS 160",
+  "all_of": [
+   [
+    "PLS 160"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PLS 328": {
+  "text": "a 100-level Political Science course except Pls 160",
+  "all_of": [
+   [
+    "PLS 160"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PLS 331": {
+  "text": "a 100-level Political Science course except Pls 160",
+  "all_of": [
+   [
+    "PLS 160"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PLS 335": {
+  "text": "a 100- level Political Science course (except PLS 160) or INS 161",
+  "all_of": [],
+  "unparsed": [
+   "a 100- level Political Science course  or INS 161"
+  ]
+ },
+ "PLS 337": {
+  "text": "a 100-level Political Science course except Pls 160",
+  "all_of": [
+   [
+    "PLS 160"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PLS 359": {
+  "text": "a 100-level Political Science course except Pls 160 or a sociology gateway course",
+  "all_of": [],
+  "unparsed": [
+   "a 100-level Political Science course except Pls 160 or a sociology gateway course"
+  ]
+ },
+ "PSY 162": {
+  "text": "Any one of PSY111, BIO161, BIO165, KIP161 or permission of instructor",
+  "all_of": [
+   [
+    "BIO 161",
+    "BIO 165",
+    "KIP 161",
+    "PSY 111"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PSY 164": {
+  "text": "any one of PSY111, BIO161, BIO165, KIP161 or permission of instructor",
+  "all_of": [
+   [
+    "BIO 161",
+    "BIO 165",
+    "KIP 161",
+    "PSY 111"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PSY 201": {
+  "text": "Psy 111 and Psy 220. 0.50 unit",
+  "all_of": [
+   [
+    "PSY 111"
+   ],
+   [
+    "PSY 220"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PSY 202": {
+  "text": "244",
+  "all_of": [
+   [
+    "PSY 244"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PSY 220": {
+  "text": "111 and Mat 217",
+  "all_of": [
+   [
+    "PSY 111"
+   ],
+   [
+    "MAT 217"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PSY 231": {
+  "text": "111",
+  "all_of": [
+   [
+    "PSY 111"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PSY 233": {
+  "text": "Psy 111 or GndS 111",
+  "all_of": [
+   [
+    "GNDS 111",
+    "PSY 111"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PSY 234": {
+  "text": "111",
+  "all_of": [
+   [
+    "PSY 111"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PSY 240": {
+  "text": "111",
+  "all_of": [
+   [
+    "PSY 111"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PSY 243": {
+  "text": "111",
+  "all_of": [
+   [
+    "PSY 111"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PSY 244": {
+  "text": "111",
+  "all_of": [
+   [
+    "PSY 111"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PSY 247": {
+  "text": "111",
+  "all_of": [
+   [
+    "PSY 111"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PSY 250": {
+  "text": "111 or COM 212 or COM 242",
+  "all_of": [
+   [
+    "COM 212",
+    "COM 242",
+    "PSY 111"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PSY 309": {
+  "text": "Permission of instructor. ",
+  "all_of": [],
+  "unparsed": [
+   "Permission of instructor."
+  ]
+ },
+ "PSY 332": {
+  "text": "231 and 243",
+  "all_of": [
+   [
+    "PSY 231"
+   ],
+   [
+    "PSY 243"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PSY 333": {
+  "text": "220 and either 162 or 164",
+  "all_of": [
+   [
+    "PSY 220"
+   ],
+   [
+    "PSY 162",
+    "PSY 164"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PSY 334": {
+  "text": "Either 162 or 164",
+  "all_of": [
+   [
+    "PSY 162",
+    "PSY 164"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PSY 336": {
+  "text": "PSY 220 or other research methods course",
+  "all_of": [
+   [
+    "PSY 220"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PSY 337": {
+  "text": "either 162 or 164",
+  "all_of": [
+   [
+    "PSY 162",
+    "PSY 164"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PSY 344": {
+  "text": "220",
+  "all_of": [
+   [
+    "PSY 220"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PSY 346": {
+  "text": "220 or KIP 341",
+  "all_of": [
+   [
+    "KIP 341",
+    "PSY 220"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PSY 347": {
+  "text": "PSY 220 or other research methods course",
+  "all_of": [
+   [
+    "PSY 220"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PSY 348": {
+  "text": "PSY 244 or PSY 247",
+  "all_of": [
+   [
+    "PSY 244",
+    "PSY 247"
+   ]
+  ],
+  "unparsed": []
+ },
+ "PSY 401": {
+  "text": "220 and senior standing",
+  "all_of": [
+   [
+    "PSY 220"
+   ]
+  ],
+  "unparsed": [
+   "senior standing"
+  ]
+ },
+ "PSY 462": {
+  "text": "401",
+  "all_of": [
+   [
+    "PSY 401"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SOC 216": {
+  "text": "SOC 164",
+  "all_of": [
+   [
+    "SOC 164"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SOC 217": {
+  "text": "SOC 164",
+  "all_of": [
+   [
+    "SOC 164"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SOC 228": {
+  "text": "SOC 164 or GNDS 111",
+  "all_of": [
+   [
+    "GNDS 111",
+    "SOC 164"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SOC 231": {
+  "text": "SOC 164",
+  "all_of": [
+   [
+    "SOC 164"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SOC 235": {
+  "text": "Sophomore standing",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing"
+  ]
+ },
+ "SOC 236": {
+  "text": "Sophomore standing",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing"
+  ]
+ },
+ "SOC 237": {
+  "text": "SOC 164",
+  "all_of": [
+   [
+    "SOC 164"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SOC 309": {
+  "text": "permission of instructor",
+  "all_of": [],
+  "unparsed": [
+   "permission of instructor"
+  ]
+ },
+ "SOC 318": {
+  "text": "Either SOC 164 or ANTH 162",
+  "all_of": [
+   [
+    "ANTH 162",
+    "SOC 164"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SOC 319": {
+  "text": "SOC 164",
+  "all_of": [
+   [
+    "SOC 164"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SOC 320": {
+  "text": "SOC 164",
+  "all_of": [
+   [
+    "SOC 164"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SOC 328": {
+  "text": "SOC 164",
+  "all_of": [
+   [
+    "SOC 164"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SOC 330": {
+  "text": "SOC 164",
+  "all_of": [
+   [
+    "SOC 164"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SOC 333": {
+  "text": "SOC 164",
+  "all_of": [
+   [
+    "SOC 164"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SOC 334": {
+  "text": "SOC 164",
+  "all_of": [
+   [
+    "SOC 164"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SOC 336": {
+  "text": "SOC 164",
+  "all_of": [
+   [
+    "SOC 164"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SOC 338": {
+  "text": "SOC 164",
+  "all_of": [
+   [
+    "SOC 164"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SOC 348": {
+  "text": "SOC 164",
+  "all_of": [
+   [
+    "SOC 164"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SOC 357": {
+  "text": "Four sociology courses",
+  "all_of": [],
+  "unparsed": []
+ },
+ "SOC 461": {
+  "text": "SOC 164, 320, 330, and senior major status",
+  "all_of": [
+   [
+    "SOC 320"
+   ],
+   [
+    "SOC 330"
+   ],
+   [
+    "SOC 164"
+   ]
+  ],
+  "unparsed": [
+   "senior major status"
+  ]
+ },
+ "SOC 471": {
+  "text": "320, 330, 333 and senior standing",
+  "all_of": [
+   [
+    "SOC 330"
+   ],
+   [
+    "SOC 333"
+   ],
+   [
+    "SOC 320"
+   ]
+  ],
+  "unparsed": [
+   "senior standing"
+  ]
+ },
+ "SPA 116": {
+  "text": "SPA 115 or placement into 116",
+  "all_of": [
+   [
+    "SPA 115"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SPA 217": {
+  "text": "SPA 116 or placement into 217",
+  "all_of": [
+   [
+    "SPA 116"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SPA 219": {
+  "text": "SPA 217 or placement into 219",
+  "all_of": [
+   [
+    "SPA 217"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SPA 228": {
+  "text": "SPA 219 or placement above 219 or permission of the instructor",
+  "all_of": [
+   [
+    "SPA 219"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SPA 229": {
+  "text": "SPA 219 or placement above 219 and permission of the instructor",
+  "all_of": [
+   [
+    "SPA 219"
+   ]
+  ],
+  "unparsed": [
+   "permission of the instructor"
+  ]
+ },
+ "SPA 230": {
+  "text": "SPA 227 or 228 or permission of instructor",
+  "all_of": [
+   [
+    "SPA 227",
+    "SPA 228"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SPA 231": {
+  "text": "SPA 227 or 228 or permission of instructor",
+  "all_of": [
+   [
+    "SPA 227",
+    "SPA 228"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SPA 233": {
+  "text": "SPA 219 or permission of instructor",
+  "all_of": [
+   [
+    "SPA 219"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SPA 260": {
+  "text": "SPA 219",
+  "all_of": [
+   [
+    "SPA 219"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SPA 319": {
+  "text": "SPA 227 or 228",
+  "all_of": [
+   [
+    "SPA 227",
+    "SPA 228"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SPA 320": {
+  "text": "SPA 227, 228, 230 or 231",
+  "all_of": [
+   [
+    "SPA 227",
+    "SPA 228",
+    "SPA 230",
+    "SPA 231"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SPA 321": {
+  "text": "SPA 320",
+  "all_of": [
+   [
+    "SPA 320"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SPA 330": {
+  "text": "Spa 320",
+  "all_of": [
+   [
+    "SPA 320"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SPA 331": {
+  "text": "SPA 320",
+  "all_of": [
+   [
+    "SPA 320"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SPA 336": {
+  "text": "SPA 320",
+  "all_of": [
+   [
+    "SPA 320"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SPA 430": {
+  "text": "SPA 320 and one additional 300-level course in Spanish above 320",
+  "all_of": [
+   [
+    "SPA 320"
+   ],
+   [
+    "SPA 320"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SPA 431": {
+  "text": "SPA 320 and one additional 300-level course in Spanish above 320",
+  "all_of": [
+   [
+    "SPA 320"
+   ],
+   [
+    "SPA 320"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SPA 436": {
+  "text": "Spa 320 and one additional course above Spa 320",
+  "all_of": [
+   [
+    "SPA 320"
+   ],
+   [
+    "SPA 320"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SMGT 216": {
+  "text": "BUSN 211",
+  "all_of": [
+   [
+    "BUSN 211"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SMGT 320": {
+  "text": "BUSN 211",
+  "all_of": [
+   [
+    "BUSN 211"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SMGT 332": {
+  "text": "BUSN 211",
+  "all_of": [
+   [
+    "BUSN 211"
+   ]
+  ],
+  "unparsed": []
+ },
+ "SMGT 412": {
+  "text": "Senior Standing",
+  "all_of": [],
+  "unparsed": [
+   "Senior Standing"
+  ]
+ },
+ "THR 248": {
+  "text": "125",
+  "all_of": [
+   [
+    "THR 125"
+   ]
+  ],
+  "unparsed": []
+ },
+ "THR 309": {
+  "text": "THR 121 and permission of instructor. 0.50 unit",
+  "all_of": [
+   [
+    "THR 121"
+   ]
+  ],
+  "unparsed": [
+   "permission of instructor. 0.50 unit"
+  ]
+ },
+ "THR 325": {
+  "text": "THR125",
+  "all_of": [
+   [
+    "THR 125"
+   ]
+  ],
+  "unparsed": []
+ },
+ "THR 331": {
+  "text": "125",
+  "all_of": [
+   [
+    "THR 125"
+   ]
+  ],
+  "unparsed": []
+ },
+ "THR 346": {
+  "text": "THR 345",
+  "all_of": [
+   [
+    "THR 345"
+   ]
+  ],
+  "unparsed": []
+ },
+ "THR 425": {
+  "text": "THR 125",
+  "all_of": [
+   [
+    "THR 125"
+   ]
+  ],
+  "unparsed": []
+ },
+ "THR 457": {
+  "text": "Senior major status and consent of adviser",
+  "all_of": [],
+  "unparsed": [
+   "Senior major status",
+   "consent of adviser"
+  ]
+ },
+ "THR 471": {
+  "text": "Senior major standing",
+  "all_of": [],
+  "unparsed": [
+   "Senior major standing"
+  ]
+ },
+ "THS 235": {
+  "text": "Sophomore standing",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing"
+  ]
+ },
+ "THS 236": {
+  "text": "Sophomore standing",
+  "all_of": [],
+  "unparsed": [
+   "Sophomore standing"
+  ]
+ },
+ "THS 412": {
+  "text": "senior standing",
+  "all_of": [],
+  "unparsed": [
+   "senior standing"
+  ]
+ }
+}
