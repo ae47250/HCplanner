@@ -7,6 +7,24 @@
   {
    "type": "all",
    "courses": [
+    "LAT 320",
+    "LAT 324"
+   ],
+   "id": "55a",
+   "source": "latin-ba:55"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "LAT 321"
+   ],
+   "total_units": 2.0,
+   "id": "55b",
+   "source": "latin-ba:55"
+  },
+  {
+   "type": "all",
+   "courses": [
     "CLA 100"
    ],
    "id": "56",
@@ -54,12 +72,13 @@
   }
  ],
  "tracks": null,
- "unparsed": [
+ "unparsed": [],
+ "approximations": [
   {
    "groupId": "latin-ba:55",
-   "text": "Four 300-level Latin courses (choose 4): choose 4 of LAT 320 Medieval Latin or LAT 321 Latin Poetry or LAT 324 Latin Prose. Note: Only three 300-level LAT courses have a course entry (LAT 320, 321, 324). LAT 321 and LAT 324 each say \"Course can be repeated for credit.\"; LAT 307, 360 and 370 are also",
-   "reason": "choose-N larger than the list"
+   "notes": [
+    "HAND CORRECTION (not read by the converter): OPEN RULE: only three 300-level LAT courses have a catalogue entry (320, 321, 324); LAT 321 and 324 say 'Course can be repeated for credit'. Modelled as all three plus one repeat of LAT 321 (the same unit cost as repeating 324). Ask the Registrar how the fourth course is met."
+   ]
   }
- ],
- "approximations": []
+ ]
 }

@@ -5,6 +5,16 @@
  "source": "HC-PF card geology-bs, section 3",
  "slots": [
   {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "GEO 167",
+    "GEO 168"
+   ],
+   "id": "59",
+   "source": "geology-bs:59"
+  },
+  {
    "type": "all",
    "courses": [
     "GEO 225"
@@ -40,7 +50,7 @@
   },
   {
    "type": "choose",
-   "n": 4,
+   "n": 3,
    "departments": [
     "GEO"
    ],
@@ -110,12 +120,19 @@
   }
  ],
  "tracks": null,
- "unparsed": [
+ "unparsed": [],
+ "approximations": [
   {
    "groupId": "geology-bs:59",
-   "text": "Introductory 16X course (choose 1): one of GEO 167 Our Dynamic Planet or GEO 168 Exploring the Geo of National Parks. Note: The catalogue says \"one 16X course\" and names no courses; these are the 16X courses with a 2026-27 entry. GEO 168 needs the instructor's permission.",
-   "reason": "course family written as 16X"
+   "notes": [
+    "HAND CORRECTION (not read by the converter): The card names GEO 167 and GEO 168 as the 16X courses with a 2026-27 entry (GEO 168 needs the instructor's permission, not enforced)."
+   ]
+  },
+  {
+   "groupId": "geology-bs:64",
+   "notes": [
+    "HAND CORRECTION (not read by the converter): The card's own reading is that the field course (previous line) is one of the four additional GEO courses (catalogue total 8.25); so three more are needed here."
+   ]
   }
- ],
- "approximations": []
+ ]
 }

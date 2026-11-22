@@ -39,6 +39,73 @@
    "source": "medieval-renaissance-studies-ba:51"
   },
   {
+   "type": "choose_group",
+   "groups": [
+    [
+     [
+      "ENG 327",
+      "ENG 334",
+      "ENG 347",
+      "ENG 348"
+     ],
+     [
+      "FRE 423"
+     ]
+    ],
+    [
+     [
+      "ENG 327",
+      "ENG 334",
+      "ENG 347",
+      "ENG 348"
+     ],
+     [
+      "LAT 320"
+     ]
+    ],
+    [
+     [
+      "ENG 327",
+      "ENG 334",
+      "ENG 347",
+      "ENG 348"
+     ],
+     [
+      "SPA 336",
+      "SPA 436"
+     ]
+    ],
+    [
+     [
+      "FRE 423"
+     ],
+     [
+      "LAT 320"
+     ]
+    ],
+    [
+     [
+      "FRE 423"
+     ],
+     [
+      "SPA 336",
+      "SPA 436"
+     ]
+    ],
+    [
+     [
+      "LAT 320"
+     ],
+     [
+      "SPA 336",
+      "SPA 436"
+     ]
+    ]
+   ],
+   "id": "52",
+   "source": "medieval-renaissance-studies-ba:52"
+  },
+  {
    "type": "all",
    "courses": [
     "MRS 471"
@@ -50,15 +117,17 @@
  "tracks": null,
  "unparsed": [
   {
-   "groupId": "medieval-renaissance-studies-ba:52",
-   "text": "Two literature or language courses, in two different languages (choose 2; ENG 348 is the same course as THR 348): choose 2 of ENG 327 Arthurian Literature or ENG 334 Shakespeare or ENG 347 Chaucer or ENG 348 Shakespeare in England or FRE 423 French Middle Ages and 16th-Century Literature or LAT 320 ",
-   "reason": "needs a different-department/language condition the engine does not have"
-  },
-  {
    "groupId": "medieval-renaissance-studies-ba:54",
    "text": "Five other courses: five other courses \"drawn from the list below\"; the catalogue prints no list.",
    "reason": "the catalogue gives no list of eligible courses"
   }
  ],
- "approximations": []
+ "approximations": [
+  {
+   "groupId": "medieval-renaissance-studies-ba:52",
+   "notes": [
+    "HAND CORRECTION (not read by the converter): Card line: two courses 'in two different languages'. Modelled as one course from each of two different language groups (English, French, Latin, Spanish). ENG 348 is the same course as THR 348."
+   ]
+  }
+ ]
 }

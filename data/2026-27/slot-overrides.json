@@ -1,0 +1,371 @@
+{
+ "medieval-renaissance-studies-ba:52": {
+  "starts": "Two literature or language courses, in two different languages",
+  "note": "Card line: two courses 'in two different languages'. Modelled as one course from each of two different language groups (English, French, Latin, Spanish). ENG 348 is the same course as THR 348.",
+  "slots": [
+   {
+    "type": "choose_group",
+    "groups": [
+     [
+      [
+       "ENG 327",
+       "ENG 334",
+       "ENG 347",
+       "ENG 348"
+      ],
+      [
+       "FRE 423"
+      ]
+     ],
+     [
+      [
+       "ENG 327",
+       "ENG 334",
+       "ENG 347",
+       "ENG 348"
+      ],
+      [
+       "LAT 320"
+      ]
+     ],
+     [
+      [
+       "ENG 327",
+       "ENG 334",
+       "ENG 347",
+       "ENG 348"
+      ],
+      [
+       "SPA 336",
+       "SPA 436"
+      ]
+     ],
+     [
+      [
+       "FRE 423"
+      ],
+      [
+       "LAT 320"
+      ]
+     ],
+     [
+      [
+       "FRE 423"
+      ],
+      [
+       "SPA 336",
+       "SPA 436"
+      ]
+     ],
+     [
+      [
+       "LAT 320"
+      ],
+      [
+       "SPA 336",
+       "SPA 436"
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "classical-studies-ba:73": {
+  "starts": "Two 300-level courses in Greek and/or Latin",
+  "note": "Card line names the departments (Greek, Latin) and the level but no list. Modelled as any two GRE/LAT courses numbered 300-399 that no other line names.",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 2,
+    "departments": [
+     "GRE",
+     "LAT"
+    ],
+    "only_level": 300
+   }
+  ]
+ },
+ "education-studies-ba:59": {
+  "starts": "Cognate course: the catalog prints",
+  "note": "The second cognate (PSY 244 or PSY 247) is already modelled by the next card line (60); nothing added here to avoid counting it twice.",
+  "still_unmodelled": "the first cognate is printed as 'PSY 11', which is not a catalogue course; the card says it is unclear and the converter does not guess"
+ },
+ "education-secondary-ba:59": {
+  "starts": "Content-area methods",
+  "note": "Reviewer-checked: the card prints the seven courses EDU 332-338 and does not say which fits which content area; modelled as any one of the seven (all are 1 unit).",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "EDU 332",
+     "EDU 333",
+     "EDU 334",
+     "EDU 335",
+     "EDU 336",
+     "EDU 337",
+     "EDU 338"
+    ]
+   }
+  ]
+ },
+ "education-secondary-ba:66": {
+  "starts": "Student teaching: EDU 455 applies",
+  "note": "Card line: EDU 455 for the 5-12 licensure route and EDU 459 for the P-12 route (4 units each in the catalogue). Modelled as one course per route.",
+  "tracks": {
+   "5-12 licensure": [
+    {
+     "type": "all",
+     "courses": [
+      "EDU 455"
+     ]
+    }
+   ],
+   "P-12 licensure": [
+    {
+     "type": "all",
+     "courses": [
+      "EDU 459"
+     ]
+    }
+   ]
+  }
+ },
+ "geology-ba:59": {
+  "starts": "Introductory 16X course",
+  "note": "The card names GEO 167 and GEO 168 as the 16X courses with a 2026-27 entry (GEO 168 needs the instructor's permission, not enforced).",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "GEO 167",
+     "GEO 168"
+    ]
+   }
+  ]
+ },
+ "geology-bs:59": {
+  "starts": "Introductory 16X course",
+  "note": "The card names GEO 167 and GEO 168 as the 16X courses with a 2026-27 entry (GEO 168 needs the instructor's permission, not enforced).",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "GEO 167",
+     "GEO 168"
+    ]
+   }
+  ]
+ },
+ "geology-ba:64": {
+  "starts": "Additional courses: any four additional courses",
+  "note": "The card's own reading is that the field course (previous line) is one of the four additional courses, because the catalogue total of 8.25 leaves no room for a separate one; so three more are needed here. Assumption: the BA line names no department (the BS line says GEO); modelled as GEO courses, which affects only which courses can double as Core.",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 3,
+    "departments": [
+     "GEO"
+    ]
+   }
+  ]
+ },
+ "geology-bs:64": {
+  "starts": "Additional courses: any four additional GEO courses",
+  "note": "The card's own reading is that the field course (previous line) is one of the four additional GEO courses (catalogue total 8.25); so three more are needed here.",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 3,
+    "departments": [
+     "GEO"
+    ]
+   }
+  ]
+ },
+ "environmental-science-ba:80": {
+  "starts": "Introductory geology (any GEO 16X course)",
+  "note": "The card names GEO 167 and GEO 168 as the 16X courses with a 2026-27 entry.",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "GEO 167",
+     "GEO 168"
+    ]
+   }
+  ]
+ },
+ "environmental-science-ba:71": {
+  "starts": "Geology cognate (choose 1)",
+  "note": "'GEO 16X' read as GEO 167 or 168 (the 16X courses with a 2026-27 entry), plus GEO 222 and GEO 235 as printed.",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "GEO 167",
+     "GEO 168",
+     "GEO 222",
+     "GEO 235"
+    ]
+   }
+  ]
+ },
+ "environmental-science-ba:96": {
+  "starts": "One more chemistry (choose 1)",
+  "note": "CHE 351 is printed but has no 2026-27 catalogue entry; it is left out and the four other options are modelled. If CHE 351 exists it could only add an option.",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "CHE 311",
+     "CHE 324",
+     "CHE 325",
+     "CHE 341"
+    ]
+   }
+  ]
+ },
+ "nursing-bs:51": {
+  "starts": "Upper-level nursing courses",
+  "note": "The card marks this line 'required' and lists seven courses with no count. All seven read as required: 1 (NUR 111) + 7 + 1 (NUR 462) + 6 cognates = 15 units, which matches the catalogue total 'of 15 units in addition to the 8.75 ASN units'.",
+  "slots": [
+   {
+    "type": "all",
+    "courses": [
+     "NUR 310",
+     "NUR 311",
+     "NUR 312",
+     "NUR 313",
+     "NUR 314",
+     "NUR 315",
+     "NUR 316"
+    ]
+   }
+  ],
+  "still_unmodelled": "the major is a 1+2+1 pathway that also requires Ivy Tech's Associate of Science in Nursing (18 NSGA courses, 8.75 units) on top of these 15 units; those units are not modelled, so the free-course figure is an OVERESTIMATE and the term plan is not meaningful for this pathway"
+ },
+ "sustainability-studies-ba:63": {
+  "starts": "Culminating experience (choose 1)",
+  "note": "SUST 457 and SUST 471 are printed here but have no 2026-27 catalogue entry. Modelled as one course of an ASSUMED 1 unit, offered Fall or Winter; the real unit value and term are unknown.",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "SUST 457",
+     "SUST 471"
+    ]
+   }
+  ]
+ },
+ "german-ba:52": {
+  "starts": "German courses (a minimum of 7)",
+  "note": "Judgement: modelled as 7 German courses, separate from the culminating GER 457/471 line, with at least 3 numbered 300-399. The catalogue totals fit this reading (7 + culminating = 8 courses; + 1 optional English-taught = 9). German courses taught in English (GER 222, 243) may be counted here by the pool. Ambiguity: if the catalogue's total of 9 is meant as required (not 8 plus an optional English-taught course), the figure here is too high by one course.",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 7,
+    "departments": [
+     "GER"
+    ],
+    "exclude": [
+     "GER 115",
+     "GER 116"
+    ],
+    "min_at_exact_level": [
+     {
+      "level": 300,
+      "n": 3
+     }
+    ]
+   }
+  ]
+ },
+ "german-studies-ba:52": {
+  "starts": "German courses (a minimum of 5)",
+  "note": "Judgement: modelled as 5 German courses, separate from the culminating GER 457/471 line, with at least 2 numbered 300-399 (5 + 1 culminating + up to 3 English-taught = 9, the catalogue total). Ambiguity: if the catalogue's total of 9 is meant as required (not 8 plus an optional English-taught course), the figure here is too high by one course.",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 5,
+    "departments": [
+     "GER"
+    ],
+    "exclude": [
+     "GER 115",
+     "GER 116"
+    ],
+    "min_at_exact_level": [
+     {
+      "level": 300,
+      "n": 2
+     }
+    ]
+   }
+  ]
+ },
+ "latin-ba:55": {
+  "starts": "Four 300-level Latin courses (choose 4)",
+  "note": "OPEN RULE: only three 300-level LAT courses have a catalogue entry (320, 321, 324); LAT 321 and 324 say 'Course can be repeated for credit'. Modelled as all three plus one repeat of LAT 321 (the same unit cost as repeating 324). Ask the Registrar how the fourth course is met.",
+  "slots": [
+   {
+    "type": "all",
+    "courses": [
+     "LAT 320",
+     "LAT 324"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "LAT 321"
+    ],
+    "total_units": 2.0
+   }
+  ]
+ },
+ "spanish-ba:55": {
+  "starts": "One course above 320",
+  "note": "Judgement: the catalogue total of 9 major courses only works if this line, the 400-level line and 'two others' are all separate from the named courses. Modelled as one SPA course numbered above 320 (not SPA 307/319/320).",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 1,
+    "departments": [
+     "SPA"
+    ],
+    "min_each_level": 300,
+    "exclude": [
+     "SPA 307",
+     "SPA 319",
+     "SPA 320"
+    ]
+   }
+  ]
+ },
+ "spanish-ba:56": {
+  "starts": "One course at the 400 level",
+  "note": "Judgement: separate from the other lines (see line 55). Modelled as one SPA course numbered 400-499 that no other line names.",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 1,
+    "departments": [
+     "SPA"
+    ],
+    "only_level": 400
+   }
+  ]
+ },
+ "health-and-movement-studies-ba:72": {
+  "starts": "Any two of the following",
+  "note": "Reason corrected only; nothing modelled.",
+  "still_unmodelled": "the line mixes one named course (PSY 231) with two department-level pools (300-level KIP, 300-level HMS); the engine cannot yet combine a named course with department pools in one choice"
+ }
+}

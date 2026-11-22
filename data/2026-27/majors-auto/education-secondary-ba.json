@@ -49,6 +49,21 @@
    "source": "education-secondary-ba:58"
   },
   {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "EDU 332",
+    "EDU 333",
+    "EDU 334",
+    "EDU 335",
+    "EDU 336",
+    "EDU 337",
+    "EDU 338"
+   ],
+   "id": "59",
+   "source": "education-secondary-ba:59"
+  },
+  {
    "type": "all",
    "courses": [
     "EDU 403"
@@ -92,26 +107,46 @@
     ],
     "id": "65",
     "source": "education-secondary-ba:65"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "EDU 455"
+    ],
+    "id": "66-512lic",
+    "source": "education-secondary-ba:66"
    }
   ],
-  "P-12 licensure": []
+  "P-12 licensure": [
+   {
+    "type": "all",
+    "courses": [
+     "EDU 459"
+    ],
+    "id": "66-P12lic",
+    "source": "education-secondary-ba:66"
+   }
+  ]
  },
  "unparsed": [
-  {
-   "groupId": "education-secondary-ba:59",
-   "text": "Content-area methods \"33X\" (choose 1): one of EDU 332 Secondary Methods: Art or EDU 333 Secondary Methods: Language Arts or EDU 334 Secondary Methods: World Languages or EDU 335 Secondary Methods: Mathematics or EDU 336 Secondary Methods: Physical Education and Health or EDU 337 Secondary Methods: S",
-   "reason": "course family written as 16X"
-  },
   {
    "groupId": "education-secondary-ba:64",
    "text": "Paired content major (required for certification): a dual major in a liberal arts teaching content. Note: the catalogue lists the approved content areas in two places that do not match; ask the Education Department for the current approved list.",
    "reason": "needs a second major or minor chosen by the student"
+  }
+ ],
+ "approximations": [
+  {
+   "groupId": "education-secondary-ba:59",
+   "notes": [
+    "HAND CORRECTION (not read by the converter): Reviewer-checked: the card prints the seven courses EDU 332-338 and does not say which fits which content area; modelled as any one of the seven (all are 1 unit)."
+   ]
   },
   {
    "groupId": "education-secondary-ba:66",
-   "text": "Student teaching: EDU 455 applies to the 5\u201312 licensure route; EDU 459 applies to the P\u201312 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice.",
-   "reason": "requirement differs by licensure route/track within one line"
+   "notes": [
+    "HAND CORRECTION (not read by the converter): Card line: EDU 455 for the 5-12 licensure route and EDU 459 for the P-12 route (4 units each in the catalogue). Modelled as one course per route."
+   ]
   }
- ],
- "approximations": []
+ ]
 }

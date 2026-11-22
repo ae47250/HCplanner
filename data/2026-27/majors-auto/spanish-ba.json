@@ -54,6 +54,31 @@
   },
   {
    "type": "choose",
+   "n": 1,
+   "departments": [
+    "SPA"
+   ],
+   "min_each_level": 300,
+   "exclude": [
+    "SPA 307",
+    "SPA 319",
+    "SPA 320"
+   ],
+   "id": "55",
+   "source": "spanish-ba:55"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "departments": [
+    "SPA"
+   ],
+   "only_level": 400,
+   "id": "56",
+   "source": "spanish-ba:56"
+  },
+  {
+   "type": "choose",
    "n": 2,
    "departments": [
     "SPA"
@@ -67,23 +92,18 @@
   }
  ],
  "tracks": null,
- "unparsed": [
+ "unparsed": [],
+ "approximations": [
   {
    "groupId": "spanish-ba:55",
-   "text": "One course above 320: one course above 320.",
-   "reason": "the line names specific courses by bare number alongside a pool"
+   "notes": [
+    "HAND CORRECTION (not read by the converter): Judgement: the catalogue total of 9 major courses only works if this line, the 400-level line and 'two others' are all separate from the named courses. Modelled as one SPA course numbered above 320 (not SPA 307/319/320)."
+   ]
   },
   {
    "groupId": "spanish-ba:56",
-   "text": "One course at the 400 level: one course at the 400 level.",
-   "reason": "unclear whether the count includes courses named elsewhere in the major"
-  }
- ],
- "approximations": [
-  {
-   "groupId": "spanish-ba:56",
    "notes": [
-    "department assumed to be the major's own"
+    "HAND CORRECTION (not read by the converter): Judgement: separate from the other lines (see line 55). Modelled as one SPA course numbered 400-499 that no other line names."
    ]
   },
   {

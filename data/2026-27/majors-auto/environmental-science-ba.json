@@ -87,9 +87,31 @@
     ],
     "id": "70",
     "source": "environmental-science-ba:70"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "GEO 167",
+     "GEO 168",
+     "GEO 222",
+     "GEO 235"
+    ],
+    "id": "71",
+    "source": "environmental-science-ba:71"
    }
   ],
   "Environmental Geology": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "GEO 167",
+     "GEO 168"
+    ],
+    "id": "80",
+    "source": "environmental-science-ba:80"
+   },
    {
     "type": "all",
     "courses": [
@@ -161,6 +183,16 @@
   ],
   "Geochemistry": [
    {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "GEO 167",
+     "GEO 168"
+    ],
+    "id": "80",
+    "source": "environmental-science-ba:80"
+   },
+   {
     "type": "all",
     "courses": [
      "CHE 161",
@@ -171,6 +203,18 @@
     ],
     "id": "95",
     "source": "environmental-science-ba:95"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "CHE 311",
+     "CHE 324",
+     "CHE 325",
+     "CHE 341"
+    ],
+    "id": "96",
+    "source": "environmental-science-ba:96"
    },
    {
     "type": "all",
@@ -212,6 +256,16 @@
    }
   ],
   "Geophysics": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "GEO 167",
+     "GEO 168"
+    ],
+    "id": "80",
+    "source": "environmental-science-ba:80"
+   },
    {
     "type": "choose",
     "n": 1,
@@ -298,23 +352,7 @@
    }
   ]
  },
- "unparsed": [
-  {
-   "groupId": "environmental-science-ba:71",
-   "text": "Geology cognate (choose 1) (course from another department): one of GEO 16X or GEO 222 Fundamentals of Geospatial Science or GEO 235 Earth Processes & Human Interaction.",
-   "reason": "course family written as 16X"
-  },
-  {
-   "groupId": "environmental-science-ba:80",
-   "text": "Introductory geology (any GEO 16X course): one of GEO 167 Our Dynamic Planet or GEO 168 Exploring the Geo of National Parks. Note: GEO 168 is itself a 16X course and is not open to students with prior credit in a GEO 16X course; the catalogue does not say whether it can also serve as the field cours",
-   "reason": "course family written as 16X"
-  },
-  {
-   "groupId": "environmental-science-ba:96",
-   "text": "One more chemistry (choose 1): one of CHE 311 Phys. Chem: Chemical Thermodynamics or CHE 324 Inorganic Chemistry: Structure or CHE 325 Instrumental Analysis or CHE 341 Biochemistry I or CHE 351. Note: CHE 351 has no course entry in the 2026-27 catalogue.",
-   "reason": "course not printed anywhere in the 2026-27 catalogue: ['CHE 351']"
-  }
- ],
+ "unparsed": [],
  "approximations": [
   {
    "groupId": "environmental-science-ba:67",
@@ -329,9 +367,27 @@
    ]
   },
   {
+   "groupId": "environmental-science-ba:71",
+   "notes": [
+    "HAND CORRECTION (not read by the converter): 'GEO 16X' read as GEO 167 or 168 (the 16X courses with a 2026-27 entry), plus GEO 222 and GEO 235 as printed."
+   ]
+  },
+  {
+   "groupId": "environmental-science-ba:80",
+   "notes": [
+    "HAND CORRECTION (not read by the converter): The card names GEO 167 and GEO 168 as the 16X courses with a 2026-27 entry."
+   ]
+  },
+  {
    "groupId": "environmental-science-ba:85",
    "notes": [
     "the text also allows something outside the listed courses (e.g. 'or equivalent', 'also any ...', 'may instead take ...'); only the listed courses are modelled, so this plan may be stricter than needed"
+   ]
+  },
+  {
+   "groupId": "environmental-science-ba:96",
+   "notes": [
+    "HAND CORRECTION (not read by the converter): CHE 351 is printed but has no 2026-27 catalogue entry; it is left out and the four other options are modelled. If CHE 351 exists it could only add an option."
    ]
   }
  ]

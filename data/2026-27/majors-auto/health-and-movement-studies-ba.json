@@ -104,8 +104,15 @@
   {
    "groupId": "health-and-movement-studies-ba:72",
    "text": "Any two of the following: PSY 231, a 300-level KIP course, a 300-level HMS course: any two of: PSY 231; a 300-level KIP course; a 300-level HMS course.",
-   "reason": "choose-N larger than the list"
+   "reason": "the line mixes one named course (PSY 231) with two department-level pools (300-level KIP, 300-level HMS); the engine cannot yet combine a named course with department pools in one choice"
   }
  ],
- "approximations": []
+ "approximations": [
+  {
+   "groupId": "health-and-movement-studies-ba:72",
+   "notes": [
+    "HAND CORRECTION (not read by the converter): Reason corrected only; nothing modelled."
+   ]
+  }
+ ]
 }

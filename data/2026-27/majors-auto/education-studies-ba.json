@@ -119,10 +119,16 @@
   {
    "groupId": "education-studies-ba:59",
    "text": "Cognate course: the catalog prints \u201cPSY 11\u201d; the catalog\u2019s course list has no PSY 11 entry. Other Education pathway text uses PSY 111, but this entry does not confirm the intended correction. The second cognate is one of PSY 244 or PSY 247.",
-   "reason": "the card marks this line as a gap in the source (catalogue text unclear); not guessed"
+   "reason": "the first cognate is printed as 'PSY 11', which is not a catalogue course; the card says it is unclear and the converter does not guess"
   }
  ],
  "approximations": [
+  {
+   "groupId": "education-studies-ba:59",
+   "notes": [
+    "HAND CORRECTION (not read by the converter): The second cognate (PSY 244 or PSY 247) is already modelled by the next card line (60); nothing added here to avoid counting it twice."
+   ]
+  },
   {
    "groupId": "education-studies-ba:74",
    "notes": [

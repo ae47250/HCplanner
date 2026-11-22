@@ -8,6 +8,9 @@ Usage: python3 build-majors.py <cards dir> <catalogue-courses.json> <printed-cod
 import re, sys, json, glob, os, collections, itertools
 cards, courses_path, printed_path, outdir = sys.argv[1:5]
 CAT = json.load(open(courses_path)); PRINTED = set(json.load(open(printed_path))); os.makedirs(outdir, exist_ok=True)
+# hand corrections: each one names the card line it replaces (text must still start the same way) and cites why
+OVERRIDES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(courses_path)), "slot-overrides.json")))
+USED_OVERRIDES = set()
 NUM = {"nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "1": 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8}
 WORD_DEPT = {"history": "HIS", "economics": "ECO", "biology": "BIO", "psychology": "PSY", "communication": "COM", "english": "ENG",
     "sociology": "SOC", "political science": "PLS", "philosophy": "PHI", "mathematics": "MAT", "chemistry": "CHE", "physics": "PHY",
@@ -217,26 +220,48 @@ for f in sorted(glob.glob(os.path.join(cards, "*.md"))):
         key = (mk["groupId"], json.dumps(mk["tracks"]))
         if key in seen: continue
         seen.add(key)
+        ov = OVERRIDES.get(mk["groupId"])
+        if ov:
+            if not txt.startswith(ov["starts"]): sys.exit(f"slot-overrides.json: {mk['groupId']} no longer matches the card text; review it")
+            USED_OVERRIDES.add(mk["groupId"])
+            approx.append({"groupId": mk["groupId"], "notes": ["HAND CORRECTION (not read by the converter): " + ov["note"]]})
+            if ov.get("still_unmodelled"):
+                unparsed.append({"groupId": mk["groupId"], "text": txt[:300], "reason": ov["still_unmodelled"]})
+            gid = mk["groupId"].split(":")[1]; sls = ov.get("slots", [])
+            for i, sl in enumerate(sls):
+                sl = dict(sl); sl["id"] = gid + (chr(97 + i) if len(sls) > 1 else ""); sl["source"] = mk["groupId"]; sl["_ov"] = True
+                if isinstance(mk["tracks"], list):
+                    for t in mk["tracks"]: tracks.setdefault(t, []).append(dict(sl))
+                else: base.append(sl)
+            for t, tsls in (ov.get("tracks") or {}).items():
+                for i, sl in enumerate(tsls):
+                    sl = dict(sl); sl["id"] = gid + "-" + re.sub(r"\W+", "", t)[:6] + (chr(97 + i) if len(tsls) > 1 else ""); sl["source"] = mk["groupId"]; sl["_ov"] = True
+                    tracks.setdefault(t, []).append(sl)
+            continue
         if "[gap in the source]" in ln:
             unparsed.append({"groupId": mk["groupId"], "text": txt[:300], "reason": "the card marks this line as a gap in the source (catalogue text unclear); not guessed"}); continue
         slot, why, note = parse_line(mk["type"], txt, primary)
         if slot is None: unparsed.append({"groupId": mk["groupId"], "text": txt[:300], "reason": why}); continue
         slot["id"] = mk["groupId"].split(":")[1]; slot["source"] = mk["groupId"]; slot["_text"] = txt
         if note: approx.append({"groupId": mk["groupId"], "notes": note})
+        if ln.lstrip().startswith("- [website]"): approx.append({"groupId": mk["groupId"], "notes": ["the course list comes from the department web page, not the catalogue requirement"]})
+        if re.search(r"our interpretation|our reading", txt): approx.append({"groupId": mk["groupId"], "notes": ["the card itself says this line rests on its own interpretation of the catalogue (see the line text)"]})
         if isinstance(mk["tracks"], list):
             for t in mk["tracks"]: tracks.setdefault(t, []).append(slot)
         else: base.append(slot)
     named_depts = {c.split()[0] for sl in base + [x for v in tracks.values() for x in v] for c in (sl.get("courses") or [])}
     for group in [base] + list(tracks.values()):
         for sl in list(group):
-            if "departments" in sl and set(sl["departments"]) & named_depts and not re.search(r"\bany [1-4]00", sl["_text"], re.I) and not re.search(r"other|additional|more|further|elective", sl["_text"], re.I):
+            if "departments" in sl and not sl.get("_ov") and set(sl["departments"]) & named_depts and not re.search(r"\bany [1-4]00", sl["_text"], re.I) and not re.search(r"other|additional|more|further|elective", sl["_text"], re.I):
                 group.remove(sl)
                 unparsed.append({"groupId": sl["source"], "text": sl["_text"][:300], "reason": "unclear whether the count includes courses named elsewhere in the major"})
     for group in [base] + list(tracks.values()):
-        for sl in group: sl.pop("_text", None)
+        for sl in group: sl.pop("_text", None); sl.pop("_ov", None)
     spec = {"id": cid, "name": name, "auto": True, "source": f"HC-PF card {cid}, section 3", "slots": base,
             "tracks": tracks or None, "unparsed": unparsed, "approximations": approx}
     json.dump(spec, open(os.path.join(outdir, cid + ".json"), "w"), indent=1)
     summary.append((cid, len(unparsed)))
 clean = sum(1 for s in summary if s[1] == 0)
+_stale = set(OVERRIDES) - USED_OVERRIDES
+if _stale: sys.exit(f"slot-overrides.json has entries that matched no card line: {sorted(_stale)}")
 print(len(summary), "majors;", clean, "fully modelled;", sum(s[1] for s in summary), "unparsed lines in", len(summary) - clean, "majors")

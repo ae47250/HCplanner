@@ -162,5 +162,12 @@
  ],
  "tracks": null,
  "unparsed": [],
- "approximations": []
+ "approximations": [
+  {
+   "groupId": "art-and-design-ba:59",
+   "notes": [
+    "the card itself says this line rests on its own interpretation of the catalogue (see the line text)"
+   ]
+  }
+ ]
 }

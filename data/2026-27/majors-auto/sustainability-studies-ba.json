@@ -41,6 +41,16 @@
    "type": "choose",
    "n": 1,
    "courses": [
+    "SUST 457",
+    "SUST 471"
+   ],
+   "id": "63",
+   "source": "sustainability-studies-ba:63"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
     "BIO 312",
     "BIO 315",
     "ECO 337",
@@ -58,15 +68,17 @@
  "tracks": null,
  "unparsed": [
   {
-   "groupId": "sustainability-studies-ba:63",
-   "text": "Culminating experience (choose 1): one of SUST 457 or SUST 471.",
-   "reason": "course not printed anywhere in the 2026-27 catalogue: ['SUST 457', 'SUST 471']"
-  },
-  {
    "groupId": "sustainability-studies-ba:65",
    "text": "Three more electives (the four electives must come from at least two different disciplines): choose 3 of ARTD 224 Design Thinking and Problem Solving or BIO 225 Entomology or BIO 227 Herpetology or BIO 234 Plant Taxonomy or BIO 312 Conservation Biology or BIO 315 Ecology or ECO 221 Environmental Eco",
    "reason": "needs a different-department/language condition the engine does not have"
   }
  ],
- "approximations": []
+ "approximations": [
+  {
+   "groupId": "sustainability-studies-ba:63",
+   "notes": [
+    "HAND CORRECTION (not read by the converter): SUST 457 and SUST 471 are printed here but have no 2026-27 catalogue entry. Modelled as one course of an ASSUMED 1 unit, offered Fall or Winter; the real unit value and term are unknown."
+   ]
+  }
+ ]
 }

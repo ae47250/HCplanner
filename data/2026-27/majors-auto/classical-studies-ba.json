@@ -62,7 +62,19 @@
     "source": "classical-studies-ba:62"
    }
   ],
-  "Classics: Language and Literature": []
+  "Classics: Language and Literature": [
+   {
+    "type": "choose",
+    "n": 2,
+    "departments": [
+     "GRE",
+     "LAT"
+    ],
+    "only_level": 300,
+    "id": "73",
+    "source": "classical-studies-ba:73"
+   }
+  ]
  },
  "unparsed": [
   {
@@ -76,15 +88,17 @@
    "reason": "no body"
   },
   {
-   "groupId": "classical-studies-ba:73",
-   "text": "Two 300-level courses in Greek and/or Latin. The catalogue prints no list of specific courses for this requirement.",
-   "reason": "no body"
-  },
-  {
    "groupId": "classical-studies-ba:74",
    "text": "Four other appropriate courses, as determined by the Classical Studies Department; the catalogue prints no list.",
    "reason": "no body"
   }
  ],
- "approximations": []
+ "approximations": [
+  {
+   "groupId": "classical-studies-ba:73",
+   "notes": [
+    "HAND CORRECTION (not read by the converter): Card line names the departments (Greek, Latin) and the level but no list. Modelled as any two GRE/LAT courses numbered 300-399 that no other line names."
+   ]
+  }
+ ]
 }

@@ -83,5 +83,12 @@
    "reason": "total-count or department-judgement wording"
   }
  ],
- "approximations": []
+ "approximations": [
+  {
+   "groupId": "international-studies-ba:59",
+   "notes": [
+    "the course list comes from the department web page, not the catalogue requirement"
+   ]
+  }
+ ]
 }
