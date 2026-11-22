@@ -1,0 +1,636 @@
+{
+ "ANTH 223": {
+  "terms": [
+   "MAY"
+  ],
+  "pattern": "stated_terms",
+  "text": "Offered during Spring Term only."
+ },
+ "ANTH 233": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "ANTH 238": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "ANTH 242": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "ANTH 243": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "ANTH 309": {
+  "terms": [
+   "FALL",
+   "WINTER",
+   "MAY"
+  ],
+  "pattern": "every_term",
+  "text": "Offered every term."
+ },
+ "ANTH 311": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "ANTH 316": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "ANTH 325": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "ANTH 333": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "ANTH 334": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "ANTH 336": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "ANTH 424": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "ARTH 223": {
+  "terms": [
+   "MAY"
+  ],
+  "pattern": "stated_terms",
+  "text": "Offered during Spring Term only."
+ },
+ "ARTH 343": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "ARTH 344": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "ARTH 345": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "ARTH 362": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "BIO 317": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "BUSN 328": {
+  "terms": [
+   "MAY"
+  ],
+  "pattern": "stated_terms",
+  "text": "Offered in Spring Term."
+ },
+ "CHE 311": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "CHE 312": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "CLA 100": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "CLA 251": {
+  "terms": null,
+  "pattern": "rare",
+  "text": "Offered every third year."
+ },
+ "CLA 252": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "CLA 253": {
+  "terms": [
+   "MAY"
+  ],
+  "pattern": "alternate_years",
+  "text": "Offered alternate years during Spring Term."
+ },
+ "CLA 351": {
+  "terms": null,
+  "pattern": "rare",
+  "text": "Offered every three years."
+ },
+ "CLA 366": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "CS 233": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "CS 326": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "CS 340": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "CS 345": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "ECO 222": {
+  "terms": [
+   "MAY"
+  ],
+  "pattern": "stated_terms",
+  "text": "Offered during Spring Term"
+ },
+ "ECO 331": {
+  "terms": [
+   "MAY"
+  ],
+  "pattern": "stated_terms",
+  "text": "Offered Spring Term with a one-week field trip in Washington, D."
+ },
+ "ENG 219": {
+  "terms": [
+   "MAY"
+  ],
+  "pattern": "stated_terms",
+  "text": "Offered Spring Term only."
+ },
+ "ENG 325": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "ENG 334": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered on campus alternate years."
+ },
+ "ENG 336": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "ENG 348": {
+  "terms": [
+   "MAY"
+  ],
+  "pattern": "stated_terms",
+  "text": "Offered in Stratford-upon-Avon in Spring Term odd- numbered years."
+ },
+ "ENG 350": {
+  "terms": [
+   "MAY"
+  ],
+  "pattern": "stated_terms",
+  "text": "Taught in Florence in Spring Term in even-numbered years.",
+  "parity": "even"
+ },
+ "ENV 201": {
+  "terms": [
+   "WINTER"
+  ],
+  "pattern": "stated_terms",
+  "text": "Offered Winter Term only."
+ },
+ "ENV 401": {
+  "terms": [
+   "WINTER"
+  ],
+  "pattern": "stated_terms",
+  "text": "Offered Winter Term only."
+ },
+ "FRE 228": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "GEO 168": {
+  "terms": [
+   "MAY"
+  ],
+  "pattern": "alternate_years",
+  "text": "Offered Spring Term alternate years."
+ },
+ "GEO 225": {
+  "terms": [
+   "FALL"
+  ],
+  "pattern": "alternate_years",
+  "text": "Offered Fall Term alternate years."
+ },
+ "GEO 240": {
+  "terms": [
+   "MAY"
+  ],
+  "pattern": "alternate_years",
+  "text": "Offered May Term of alternate years."
+ },
+ "GEO 321": {
+  "terms": [
+   "WINTER"
+  ],
+  "pattern": "alternate_years",
+  "text": "Offered Winter Term alternate years."
+ },
+ "GEO 324": {
+  "terms": [
+   "WINTER"
+  ],
+  "pattern": "alternate_years",
+  "text": "Offered Winter Term alternate years."
+ },
+ "GEO 328": {
+  "terms": [
+   "FALL"
+  ],
+  "pattern": "stated_terms",
+  "text": "Offered Fall Term."
+ },
+ "GEO 335": {
+  "terms": [
+   "FALL"
+  ],
+  "pattern": "alternate_years",
+  "text": "Offered Fall Term alternate years."
+ },
+ "GEO 337": {
+  "terms": [
+   "MAY"
+  ],
+  "pattern": "alternate_years",
+  "text": "Offered Spring Term alternate years."
+ },
+ "GER 226": {
+  "terms": [
+   "MAY"
+  ],
+  "pattern": "stated_terms",
+  "text": "Offered spring term."
+ },
+ "GER 326": {
+  "terms": [
+   "MAY"
+  ],
+  "pattern": "stated_terms",
+  "text": "Offered spring term."
+ },
+ "HIS 223": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "HIS 224": {
+  "terms": [
+   "MAY"
+  ],
+  "pattern": "alternate_years",
+  "text": "Offered alternate Spring Terms."
+ },
+ "HIS 225": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "HIS 226": {
+  "terms": [
+   "MAY"
+  ],
+  "pattern": "alternate_years",
+  "text": "Offered alternate Spring Terms."
+ },
+ "HIS 230": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "HIS 231": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "HIS 241": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "HIS 242": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "HIS 243": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "HIS 251": {
+  "terms": null,
+  "pattern": "rare",
+  "text": "Offered every third year."
+ },
+ "HIS 252": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "HIS 253": {
+  "terms": [
+   "MAY"
+  ],
+  "pattern": "alternate_years",
+  "text": "Offered alternate years during Spring Term."
+ },
+ "HIS 254": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered in alternate years."
+ },
+ "HIS 260": {
+  "terms": null,
+  "pattern": "rare",
+  "text": "offered on a trial basis."
+ },
+ "HIS 264": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "HIS 265": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "HIS 268": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "HIS 312": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "HIS 330": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "HIS 333": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "HIS 334": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "HIS 335": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "HIS 336": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "HIS 337": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "HIS 348": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "HIS 349": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "HIS 351": {
+  "terms": null,
+  "pattern": "rare",
+  "text": "Offered every three years."
+ },
+ "HIS 364": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "HIS 365": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "HIS 366": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "HIS 367": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "LAT 320": {
+  "terms": null,
+  "pattern": "rare",
+  "text": "Offered every third year."
+ },
+ "MAT 437": {
+  "terms": null,
+  "pattern": "rare",
+  "text": "Offered on demand."
+ },
+ "PHI 211": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "PHI 232": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "PHY 341": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "PLS 212": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "PLS 226": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered in alternate years."
+ },
+ "PLS 238": {
+  "terms": [
+   "MAY"
+  ],
+  "pattern": "alternate_years",
+  "text": "Offered in Spring Term in alternate years."
+ },
+ "PLS 315": {
+  "terms": [
+   "FALL"
+  ],
+  "pattern": "alternate_years",
+  "text": "Offered alternate Fall terms."
+ },
+ "PLS 320": {
+  "terms": [
+   "MAY"
+  ],
+  "pattern": "stated_terms",
+  "text": "Offered Spring Term."
+ },
+ "PLS 321": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered in alternate years."
+ },
+ "PLS 327": {
+  "terms": [
+   "MAY"
+  ],
+  "pattern": "alternate_years",
+  "text": "Offered Spring Term in alternate years."
+ },
+ "PLS 335": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "PLS 357": {
+  "terms": null,
+  "pattern": "rare",
+  "text": "Offered on demand."
+ },
+ "PSY 309": {
+  "terms": [
+   "FALL",
+   "WINTER",
+   "MAY"
+  ],
+  "pattern": "every_term",
+  "text": "Offered every term."
+ },
+ "PSY 401": {
+  "terms": [
+   "FALL"
+  ],
+  "pattern": "stated_terms",
+  "text": "Offered Fall Term of senior year, 0.",
+  "standing": "senior"
+ },
+ "PSY 462": {
+  "terms": [
+   "WINTER"
+  ],
+  "pattern": "stated_terms",
+  "text": "Offered Winter Term of senior year.",
+  "standing": "senior"
+ },
+ "SOC 309": {
+  "terms": [
+   "FALL",
+   "WINTER",
+   "MAY"
+  ],
+  "pattern": "every_term",
+  "text": "Offered every term."
+ },
+ "SOC 319": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "SOC 334": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "SPA 229": {
+  "terms": [
+   "MAY"
+  ],
+  "pattern": "stated_terms",
+  "text": "Offered spring term."
+ },
+ "SPA 230": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "THR 233": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "THR 248": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "THR 312": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ },
+ "THR 348": {
+  "terms": [
+   "MAY"
+  ],
+  "pattern": "alternate_years",
+  "text": "Offered in Stratford-upon-Avon in Spring Term alternate years."
+ },
+ "THS 325": {
+  "terms": null,
+  "pattern": "alternate_years",
+  "text": "Offered alternate years."
+ }
+}

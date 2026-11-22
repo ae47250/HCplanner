@@ -69,6 +69,14 @@ x = {c: pulp.LpVariable(f"x_{i}", cat="Binary") for i, c in enumerate(universe)}
 def conflicted(c): return bool((CORE.get(c) or {}).get("catalogue_conflict"))
 P += pulp.lpSum(units(c) * x[c] for c in universe) + 0.001 * pulp.lpSum(x[c] for c in universe if conflicted(c))
 
+# rarely offered courses ("on demand", "every third year", "trial basis") are never chosen unless a major slot names them
+OFFER = json.load(open("data/2026-27/offerings.json"))
+_named_all = {c for t in major["slots"] for c in (t.get("courses") or [])}
+_named_all |= {c for t in major["slots"] if t["type"] == "choose_group" for g in t["groups"] for term in g for c in term}
+for c in universe:
+    if (OFFER.get(c) or {}).get("pattern") == "rare" and c not in _named_all:
+        P += x[c] == 0
+
 # --- prerequisites (A7) ---------------------------------------------------------
 for c in universe:
     for group in (PREREQ.get(c) or {}).get("all_of", []):
@@ -174,6 +182,20 @@ for c, u, ms, ks, sk, conf in sorted(rows, key=lambda r: (not r[2], r[0])):
     print(f"{c:10} {u:<5} {','.join(ms):21} {','.join(ks):10} {','.join(sk):17} {','.join(conf)}")
 print(f"units used = {used:g} (incl. First-Year Seminar 0.5)   FREE COURSES = {35 - used:g}")
 
+# --- Term schedule (engine/termsched.py) ---
+sys.path.insert(0, "engine")
+sched_rows, sched_notes = None, []
+if "--no-schedule" not in sys.argv:
+    from termsched import schedule as _schedule
+    ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
+    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY)
+    print("\nTERM PLAN (required courses by term; 'free' = units left for the student's own choices, spread so each Fall and Winter has at least 3 units)")
+    if sched_rows:
+        for (kind, yr, cal), here, fr in sched_rows:
+            cap = 1.0 if kind == "Spring/May" else 4.0
+            u = sum(0.5 if c == "FY 101" else units(c) for c in here)
+            print(f"  Year {yr + 1} {kind:10} {cal}: {', '.join(here) or '-':58} {u:g} required + {fr:g} free = {u + fr:g} of {cap:g}")
+
 # --- Advisor notes: everything in this plan that rests on an assumption or an open question ---
 notes = []
 used_a1 = [c for c, u, ms, ks, sk, conf in rows if ms and ks]
@@ -196,6 +218,7 @@ for u in major.get("unparsed", []):
     notes.append(f"MAJOR REQUIREMENT NOT MODELLED: {u['text'][:140]} (reason: {u['reason']}). Free-course figure is an OVERESTIMATE until this is added.")
 for a in major.get("approximations", []):
     notes.append(f"APPROXIMATION in {a['groupId']}: " + "; ".join(a["notes"]))
-notes.append("Courses with 'offered alternate years' or term-limited offerings are not scheduled by this engine; confirm availability with the department.")
+notes += sched_notes
+if sched_rows is not None: notes.append("TERM PLAN assumptions: a course with no stated term runs in Fall or Winter (not the one-course Spring/May term); courses are placed to respect prerequisites and term limits only. Check the live schedule of courses for each term before registering.")
 print("\nADVISOR NOTES")
 for i, n in enumerate(notes, 1): print(f" {i}. {n}")

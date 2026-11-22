@@ -48,3 +48,8 @@ The gain comes from overlap: choosing Core courses that also count toward the ma
 ## Open rules that change the answer (ask the Registrar)
 1. May a course count toward the major AND a Hanover Core Knowledge area? (engine default: yes; `--no-major-knowledge-overlap`)
 2. May one course fill two Knowledge areas, e.g. CLA 225 (listed under both LA and HS)? (engine default: no; `--multi-knowledge`). The catalogue lists such courses under both areas and never says either way. Found by a blind reviewer on the History plan; worth +1 to +2 free courses.
+
+## Term scheduler (engine/termsched.py)
+Places the optimizer's courses into 12 terms (Fall, Winter, Spring/May x 4 years). Sourced rules: load 4 courses/4 units in Fall and Winter, 1 in Spring/May (EconPlanner policy/rules/terms-load-graduation.json); full-time = at least 3 units (catalogue course-load section); First-Year Seminar in the first Fall. Offering patterns come from the catalogue's own wording (scripts/build-offerings.py -> data/2026-27/offerings.json); department facts the catalogue omits go in offering-overrides.json with a source (ECO 461: Winter, senior).
+Limits, stated plainly: real section schedules exist only for Economics (EconPlanner). For other majors "alternate years" courses cannot be pinned to a year; the plan flags them "confirm year". A course with no stated term is assumed to run in Fall or Winter. Placement ordering (100-level first, etc.) is my own heuristic, not a Hanover rule.
+Open: ECO 161 is excluded from the Economics electives pending a department ruling.

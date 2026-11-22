@@ -1,0 +1,117 @@
+"""HCplanner term scheduler: put the courses the optimizer chose into Fall / Winter / Spring-May terms.
+
+Rules (each with its source):
+  load       Fall 4 courses / 4 units, Winter 4 / 4, Spring-May 1 / 1 (normal load, no overload approval).
+             Source: econplanner/policy/rules/terms-load-graduation.json CAPACITY-FALL, -WINTER, -MAY (Hanover course-load policy).
+             MY READING: quarter-unit courses count against the 4 units but not the 4-course limit.
+  prerequisites  a prerequisite must be completed in an EARLIER term (no same-term). Same prerequisite data as the optimizer.
+  term limits    from the catalogue's own offering sentence (data/2026-27/offerings.json); a course with no
+                 stated term is assumed to run in Fall or Winter, NOT in the one-course Spring/May term (my assumption, flagged).
+  alternate years  the catalogue never says which years -> placed, then flagged "confirm year".
+  standing       "Sophomore/Junior/Senior standing" (when it is the whole prerequisite) -> year 2 / 3 / 4 or later.
+  First-Year Seminar  first Fall term (catalogue: "must be taken in the first semester").
+  ordering heuristic (MY OWN, not a Hanover rule): prefer 100-level courses in year 1, 200 in year 2, 300 in year 3, 400 in year 4; spread the load evenly.
+"""
+import json, re, pulp
+
+OFFER = json.load(open("data/2026-27/offerings.json"))
+OFFER.update({k: v for k, v in json.load(open("data/2026-27/offering-overrides.json")).items() if not k.startswith("_")})
+NAMES = {"FALL": "Fall", "WINTER": "Winter", "MAY": "Spring/May"}
+CAP = {"Fall": (4, 4.0), "Winter": (4, 4.0), "Spring/May": (1, 1.0)}   # (courses, units)
+
+def term_list(entry_year):
+    out = []
+    for y in range(4):
+        out += [("Fall", y, entry_year + y), ("Winter", y, entry_year + y + 1), ("Spring/May", y, entry_year + y + 1)]
+    return out  # (kind, year index 0-3, calendar year of the term)
+
+def standing_year(text):
+    t = text.strip().lower()
+    if re.search(r"permission|\bor a\b|\bor above or\b|major", t) and not re.match(r"^senior major status$", t): return None
+    for word, yr in (("senior", 3), ("junior", 2), ("sophomore", 1)):
+        if t.startswith(word): return yr
+    return None
+
+def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35):
+    """taken: list of course codes; returns (rows, notes) or (None, notes) when no schedule exists."""
+    terms = term_list(entry_year)
+    T = range(len(terms))
+    courses = list(taken) + ["FY 101"]
+    uni = {c: (0.5 if c == "FY 101" else units(c)) for c in courses}
+    P = pulp.LpProblem("terms", pulp.LpMinimize)
+    z = {(c, t): pulp.LpVariable(f"z_{i}_{t}", cat="Binary") for i, c in enumerate(courses) for t in T if True}
+    notes, flags = [], {}
+
+    def allowed(c, t):
+        kind, yr, cal = terms[t]
+        if c == "FY 101": return t == 0
+        o = OFFER.get(c)
+        lim = set(o["terms"]) if o and o.get("terms") else None
+        if lim is not None:
+            if kind not in {NAMES[x] for x in lim}: return False
+        else:
+            if kind == "Spring/May": return False  # no stated term: assumed Fall or Winter
+        if o and o.get("parity") and kind == "Spring/May" and (cal % 2 == 0) != (o["parity"] == "even"): return False
+        if o and o.get("standing") == "senior" and yr < 3: return False
+        for piece in (prereq.get(c) or {}).get("unparsed", []):
+            sy = standing_year(piece)
+            if sy is not None and yr < sy: return False
+        return True
+
+    for c in courses:
+        P += pulp.lpSum(z[c, t] for t in T) == 1
+        for t in T:
+            if not allowed(c, t): P += z[c, t] == 0
+    # free courses: whatever is left of the 35 units after the required courses, spread over the terms
+    free_total = total_units - sum(uni.values())
+    f = {t: pulp.LpVariable(f"f_{t}", lowBound=0) for t in T}
+    P += pulp.lpSum(f.values()) == free_total
+    for t in T:
+        kind = terms[t][0]; maxc, maxu = CAP[kind]
+        P += pulp.lpSum(z[c, t] for c in courses if uni[c] >= 0.5) <= maxc
+        P += pulp.lpSum(uni[c] * z[c, t] for c in courses) + f[t] <= maxu
+        if kind != "Spring/May":  # catalogue: full-time status needs at least 3 units in Fall and in Winter
+            P += pulp.lpSum(uni[c] * z[c, t] for c in courses) + f[t] >= 3
+    tt = {c: pulp.lpSum(t * z[c, t] for t in T) for c in courses}
+    for c in taken:  # prerequisites: some option completed in an earlier term
+        for gi, group in enumerate(prereq.get(c, {}).get("all_of", [])):
+            if any(placement_ok.get(o) for o in group): continue
+            opts = [o for o in group if o in taken]
+            if not opts: continue
+            sel = {o: pulp.LpVariable(f"s_{c}_{gi}_{o}".replace(" ", "_"), cat="Binary") for o in opts}
+            P += pulp.lpSum(sel.values()) >= 1
+            for o in opts:
+                P += tt[c] >= tt[o] + 1 - 20 * (1 - sel[o])
+    # objective: level ordering heuristic + even load
+    Lmax = pulp.LpVariable("Lmax", lowBound=0)
+    pen = []
+    for c in courses:
+        if c == "FY 101": continue
+        m = re.search(r"\d{3}", c); lvl = int(m.group()[0])
+        for t in T:
+            pen.append(abs(terms[t][1] + 1 - min(lvl, 4)) * z[c, t])
+    for t in T:
+        if terms[t][0] != "Spring/May": P += pulp.lpSum(uni[c] * z[c, t] for c in courses) + f[t] <= Lmax
+    # free courses go to Fall/Winter first; the one-course Spring/May terms only take what does not fit (my preference)
+    P += pulp.lpSum(pen) + 2.0 * Lmax + 0.3 * pulp.lpSum(f[t] for t in T if terms[t][0] == "Spring/May")
+    P.solve(pulp.HiGHS(msg=False))
+    if pulp.LpStatus[P.status] != "Optimal":
+        return None, ["SCHEDULE: no four-year placement satisfies the load limits, prerequisite order and term limits for this course set. "
+                      "Needs a course in a Summer term, an overload approval, or a different course choice."]
+    rows = []
+    for t in T:
+        here = [c for c in courses if z[c, t].value() > 0.5]
+        rows.append((terms[t], here, round(f[t].value() * 4) / 4))
+    for c in taken:
+        o = OFFER.get(c)
+        if not o: continue
+        t = next(t for t in T if z[c, t].value() > 0.5)
+        kind, yr, cal = terms[t]
+        lab = f"{kind} {cal}"
+        if o["pattern"] == "alternate_years": notes.append(f"CONFIRM YEAR: {c} is offered in alternate years (catalogue: \"{o['text'].strip()}\"); the catalogue does not say which years. Placed in {lab}. If it is not offered then, move it one year.")
+        elif o["pattern"] == "rare": notes.append(f"RARELY OFFERED: {c} (catalogue: \"{o['text'].strip()}\"). Confirm with the department that it will run.")
+        elif o.get("parity"): notes.append(f"TERM-LIMITED: {c} runs only {o['text'].strip()} Placed in {lab}; the Florence offering usually needs an application and permission.")
+        elif o["pattern"] == "stated_terms":
+            src = f" Source: {o['source']}." if o.get("source") else " Source: the catalogue's course description."
+            notes.append(f"TERM-LIMITED: {c} - \"{o['text'].strip()}\" Placed in {lab}.{src}")
+    return rows, notes

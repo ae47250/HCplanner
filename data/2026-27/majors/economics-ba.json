@@ -1,14 +1,76 @@
 {
-  "id": "economics-ba",
-  "name": "Economics (BA)",
-  "source": "HC-PF card economics-ba lines 72-78, quoting catalogue p.89",
-  "slots": [
-    {"id": "principles", "type": "all", "courses": ["ECO 113", "ECO 114"], "source": "economics-ba:72"},
-    {"id": "intermediate", "type": "all", "courses": ["ECO 213", "ECO 214"], "source": "economics-ba:73"},
-    {"id": "statistics", "type": "choose", "n": 1, "courses": ["ECO 257", "MAT 217", "PSY 217"], "source": "economics-ba:74"},
-    {"id": "money-finance", "type": "choose", "n": 1, "courses": ["ECO 321", "BUSN 323"], "source": "economics-ba:75"},
-    {"id": "culminating", "type": "all", "courses": ["ECO 461"], "source": "economics-ba:76"},
-    {"id": "electives", "type": "choose", "n": 4, "department": "ECO", "max_100_level": 1, "source": "economics-ba:77"},
-    {"id": "math-cognate", "type": "choose", "n": 1, "courses": ["MAT 113", "MAT 121"], "source": "economics-ba:78"}
-  ]
+ "id": "economics-ba",
+ "name": "Economics (BA)",
+ "source": "HC-PF card economics-ba lines 72-78, quoting catalogue p.89",
+ "slots": [
+  {
+   "id": "principles",
+   "type": "all",
+   "courses": [
+    "ECO 113",
+    "ECO 114"
+   ],
+   "source": "economics-ba:72"
+  },
+  {
+   "id": "intermediate",
+   "type": "all",
+   "courses": [
+    "ECO 213",
+    "ECO 214"
+   ],
+   "source": "economics-ba:73"
+  },
+  {
+   "id": "statistics",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ECO 257",
+    "MAT 217",
+    "PSY 217"
+   ],
+   "source": "economics-ba:74"
+  },
+  {
+   "id": "money-finance",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ECO 321",
+    "BUSN 323"
+   ],
+   "source": "economics-ba:75"
+  },
+  {
+   "id": "culminating",
+   "type": "all",
+   "courses": [
+    "ECO 461"
+   ],
+   "source": "economics-ba:76"
+  },
+  {
+   "id": "electives",
+   "type": "choose",
+   "n": 4,
+   "department": "ECO",
+   "max_100_level": 1,
+   "source": "economics-ba:77",
+   "exclude": [
+    "ECO 161"
+   ],
+   "exclude_note": "ECO 161 Foundations of Economics is a principles-style course (same topics as ECO 113/114). The catalogue allows one 100-level elective but does not name ECO 161; excluded until the Economics Department rules. Ruling pending."
+  },
+  {
+   "id": "math-cognate",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "MAT 113",
+    "MAT 121"
+   ],
+   "source": "economics-ba:78"
+  }
+ ]
 }

@@ -1,0 +1,8 @@
+{
+ "_note": "Department facts about when a course runs that the catalogue does not print. Each needs a source. Merged over offerings.json by engine/termsched.py.",
+ "ECO 461": {
+  "terms": ["WINTER"], "pattern": "stated_terms", "standing": "senior",
+  "text": "Economics capstone: Winter term only, senior standing (Economics Department).",
+  "source": "econplanner/policy/rules/terms-load-graduation.json CAPSTONE-WINTER-ONLY and CAPSTONE-SENIOR-STANDING (reviewed by the Economics Department representative and project owner, 2026-08-01)"
+ }
+}
