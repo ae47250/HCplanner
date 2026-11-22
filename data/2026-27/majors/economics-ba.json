@@ -56,11 +56,7 @@
    "n": 4,
    "department": "ECO",
    "max_100_level": 1,
-   "source": "economics-ba:77",
-   "exclude": [
-    "ECO 161"
-   ],
-   "exclude_note": "ECO 161 Foundations of Economics is a principles-style course (same topics as ECO 113/114). The catalogue allows one 100-level elective but does not name ECO 161; excluded until the Economics Department rules. Ruling pending."
+   "source": "economics-ba:77"
   },
   {
    "id": "math-cognate",
