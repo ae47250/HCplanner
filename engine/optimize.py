@@ -173,3 +173,29 @@ print(f"{'course':10} {'units':5} major-slot            Knowledge  Skills       
 for c, u, ms, ks, sk, conf in sorted(rows, key=lambda r: (not r[2], r[0])):
     print(f"{c:10} {u:<5} {','.join(ms):21} {','.join(ks):10} {','.join(sk):17} {','.join(conf)}")
 print(f"units used = {used:g} (incl. First-Year Seminar 0.5)   FREE COURSES = {35 - used:g}")
+
+# --- Advisor notes: everything in this plan that rests on an assumption or an open question ---
+notes = []
+used_a1 = [c for c, u, ms, ks, sk, conf in rows if ms and ks]
+if used_a1:
+    notes.append("OPEN RULE (Registrar): this plan counts " + ", ".join(used_a1) + " toward the major AND a Core Knowledge area. "
+                 "The catalogue does not say whether that is allowed. If not, re-run with --no-major-knowledge-overlap.")
+used_a2 = [c for c, u, ms, ks, sk, conf in rows if len(ks) > 1]
+if used_a2:
+    notes.append("OPEN RULE (Registrar): this plan counts " + ", ".join(used_a2) + " toward TWO Knowledge areas at once. "
+                 "The catalogue lists such courses under both areas but never says one course may fill both.")
+elif not A2:
+    notes.append("Switch --multi-knowledge was on, but this plan did not need it.")
+tagfix = [(c, (CORE.get(c) or {}).get("catalogue_conflict")) for c, *_ in rows if (CORE.get(c) or {}).get("catalogue_conflict")]
+for c, a in tagfix:
+    notes.append(f"CATALOGUE CONFLICT: {c} - the catalogue's Core list and its course description disagree about {', '.join(a)}. Confirm with the Registrar before relying on it.")
+for c, u, ms, ks, sk, conf in rows:
+    for pu in (PREREQ.get(c) or {}).get("unparsed", []):
+        notes.append(f"PREREQUISITE NOT CHECKED: {c} - {pu}. Student must confirm they qualify.")
+for u in major.get("unparsed", []):
+    notes.append(f"MAJOR REQUIREMENT NOT MODELLED: {u['text'][:140]} (reason: {u['reason']}). Free-course figure is an OVERESTIMATE until this is added.")
+for a in major.get("approximations", []):
+    notes.append(f"APPROXIMATION in {a['groupId']}: " + "; ".join(a["notes"]))
+notes.append("Courses with 'offered alternate years' or term-limited offerings are not scheduled by this engine; confirm availability with the department.")
+print("\nADVISOR NOTES")
+for i, n in enumerate(notes, 1): print(f" {i}. {n}")
