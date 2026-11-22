@@ -3,7 +3,7 @@
 Free courses = 35 - units used (incl. 0.5-unit First-Year Seminar).
 Assumptions (switchable, all labelled in output):
   A1 a course may count toward the major AND a Core Knowledge area   (unconfirmed; Registrar)
-  A2 a course counts toward at most ONE Knowledge area               (conservative default)
+  A2 a course counts toward at most ONE Knowledge area               (conservative default; --multi-knowledge relaxes it; catalogue silent, ask Registrar)
   A3 Skills (W1,W2,S,CP,QL,HW) overlap with anything                 (catalogue: Skills are met "in conjunction with Knowledge courses or their major requirements")
   A4 no placement/transfer credit: World Language = the first two courses (115, 116) of one language
   A5 in "any N other X courses" slots only full-unit courses count (the catalogue does not say whether
@@ -30,6 +30,7 @@ if major.get("tracks"):  # a major with tracks: common slots + the chosen track'
     base = major.get("common") if "common" in major else major.get("slots", [])
     major = {**major, "name": f"{major['name']} - {track}", "slots": base + major["tracks"][track]}
 A1 = "--no-major-knowledge-overlap" not in sys.argv
+A2 = "--multi-knowledge" not in sys.argv  # default: one Knowledge area per course; --multi-knowledge lets one course fill two (e.g. LA and HS)
 MATH = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--math=")), "basic")  # basic | precalc | calc
 assert MATH in ("basic", "precalc", "calc")
 PLACEMENT_OK = {"placement:precalc": MATH in ("precalc", "calc"), "placement:calc": MATH == "calc"}
@@ -47,6 +48,9 @@ CROSS = [p["courses"] for p in json.load(open("data/2026-27/cross-listed.json"))
 TWIN = {}
 for a, b in CROSS:
     TWIN.setdefault(a, set()).add(b); TWIN.setdefault(b, set()).add(a)
+for _a, _b in CROSS:  # the catalogue prints a cross-listed course's prerequisite under one code only; both codes share it
+    for _x, _y in ((_a, _b), (_b, _a)):
+        if _x not in PREREQ and _y in PREREQ: PREREQ[_x] = PREREQ[_y]
 def dept(c): return c.split()[0]
 def depts(c): return {dept(c)} | {dept(t) for t in TWIN.get(c, ())}  # a cross-listed course belongs to both
 def level(c): return int(re.match(r"\d", c.split()[1]).group()) * 100
@@ -130,7 +134,7 @@ for (c, a), v in k.items():
     if not A1:
         P += v + in_major[c] <= 1
 for c in universe:  # A2
-    P += pulp.lpSum(v for (cc, _), v in k.items() if cc == c) <= 1
+    if A2: P += pulp.lpSum(v for (cc, _), v in k.items() if cc == c) <= 1
 def kk(a): return [(c, v) for (c, aa), v in k.items() if aa == a]
 for a, n in [("LA", 2), ("HS", 2), ("PP", 1), ("RP", 1), ("SMSL", 3)]:
     P += pulp.lpSum(v for _, v in kk(a)) >= n

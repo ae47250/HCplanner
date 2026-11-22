@@ -44,3 +44,7 @@ The gain comes from overlap: choosing Core courses that also count toward the ma
 - Economics: matches a hand count and EconPlanner.
 - Business: matches a hand count, including the HS rule that ECO 113 + ECO 114 fill only one
   HS slot because both are Economics.
+
+## Open rules that change the answer (ask the Registrar)
+1. May a course count toward the major AND a Hanover Core Knowledge area? (engine default: yes; `--no-major-knowledge-overlap`)
+2. May one course fill two Knowledge areas, e.g. CLA 225 (listed under both LA and HS)? (engine default: no; `--multi-knowledge`). The catalogue lists such courses under both areas and never says either way. Found by a blind reviewer on the History plan; worth +1 to +2 free courses.
