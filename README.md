@@ -1,1 +1,46 @@
 # HCplanner
+
+Pick one Hanover College major. HCplanner builds the plan that covers the major and
+the Hanover Core while leaving the student the **most free courses**.
+
+**Free courses = 35 units − units needed to cover the major and the Hanover Core.**
+The gain comes from overlap: choosing Core courses that also count toward the major.
+
+## Layers
+
+1. **Engine** (this repo, deployed on Vercel). Deterministic code, no AI in the math.
+   Takes a major, returns the plan and the free-course count, with a source for every rule.
+2. **ChatGPT plugin.** A thin conversation front that calls the engine. It holds no
+   academic rules of its own, so it cannot disagree with the engine.
+3. **Web page** (optional, later) on the same engine.
+
+## Where each piece comes from
+
+| Source | Taken | Not taken |
+|---|---|---|
+| EconPlanner | Requirement allocation (which course counts for which requirement), term scheduler (adapted; it contains Economics-only rules), ChatGPT plugin connection (MCP route), report/PDF output, the rule that academic policy lives in one sourced folder and is checked by an independent test set | Its 2025-26 draft requirement text for other majors (unstructured, review required) |
+| PathFinder (Purdue) | Requirement-tree data shape, separate shared college-wide requirement file, overlap marking (`doubleCountGroup`), source excerpt and checksum on every fact, catalogue-year rule | Transcript parser, CIP/job mapping, RIASEC profiles |
+| HC-PF | Data only: 2026-27 program-card requirement lines (required / choice / optional), planning facts (alternate years, prerequisites), the catalogue PDF | AI matching. HC-PF is never edited from here (its rules forbid course-planning logic) |
+| New here | The optimizer that maximizes free courses (integer programming, the method used in published degree-planning work such as WPI's degree-evaluation optimization projects) | — |
+
+## Data sources (2026-27 catalogue)
+
+- Hanover Core slots: catalogue, "The Hanover Core Curriculum" summary.
+  Knowledge: LA 2 (different disciplines), HS 2 (different disciplines), PP 1, RP 1,
+  SM/SL 3 (different disciplines, at least 1 SL), WL 2-course sequence.
+  Skills: W1, W2, S, CP, QL, HW. First-Year Seminar 0.5 unit.
+- Course-to-Core tags: each course description ("Satisfies / Partially satisfies X in the Hanover Core").
+- Major requirements: HC-PF program cards.
+
+## Open rules (do not guess)
+
+- Can a Core **Knowledge** course also count toward the major, or toward two Knowledge areas?
+  Not found in the catalogue. Until the Registrar confirms, plans are labelled
+  "assumes overlap allowed; confirm with Registrar". Skills overlap is allowed (catalogue).
+- Department exceptions (e.g. PSY 217 for ECO 461) are recorded with their source.
+
+## Acceptance test (fixed before building)
+
+- Economics: matches a hand count and EconPlanner.
+- Business: matches a hand count, including the HS rule that ECO 113 + ECO 114 fill only one
+  HS slot because both are Economics.
