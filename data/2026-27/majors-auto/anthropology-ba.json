@@ -1,0 +1,79 @@
+{
+ "id": "anthropology-ba",
+ "name": "Anthropology (BA)",
+ "auto": true,
+ "source": "HC-PF card anthropology-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "ANTH 162"
+   ],
+   "id": "47",
+   "source": "anthropology-ba:47"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "ANTH 325"
+   ],
+   "id": "48",
+   "source": "anthropology-ba:48"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "ANTH 424"
+   ],
+   "id": "49",
+   "source": "anthropology-ba:49"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ANTH 461",
+    "ANTH 471"
+   ],
+   "id": "50",
+   "source": "anthropology-ba:50"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ANTH 223",
+    "ANTH 233",
+    "ANTH 238",
+    "ANTH 242",
+    "ANTH 243"
+   ],
+   "id": "51",
+   "source": "anthropology-ba:51"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ANTH 259",
+    "ANTH 311",
+    "ANTH 316",
+    "ANTH 332",
+    "ANTH 333",
+    "ANTH 334",
+    "ANTH 336"
+   ],
+   "id": "52",
+   "source": "anthropology-ba:52"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [
+  {
+   "groupId": "anthropology-ba:53",
+   "text": "Remaining two of the six others: six others in all, so two beyond the area and topic minimums (6 minus 2 minus 2); the catalogue gives no further rule for them.",
+   "reason": "total-count or department-judgement wording"
+  }
+ ],
+ "approximations": []
+}

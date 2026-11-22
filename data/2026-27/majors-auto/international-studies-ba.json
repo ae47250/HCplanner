@@ -1,0 +1,94 @@
+{
+ "id": "international-studies-ba",
+ "name": "International Studies (BA)",
+ "auto": true,
+ "source": "HC-PF card international-studies-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "PLS 231"
+   ],
+   "id": "55",
+   "source": "international-studies-ba:55"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "ECO 114"
+   ],
+   "id": "56",
+   "source": "international-studies-ba:56"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ECO 114",
+    "ECO 260",
+    "ECO 360"
+   ],
+   "id": "57",
+   "source": "international-studies-ba:57"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "ANTH 162"
+   ],
+   "id": "58",
+   "source": "international-studies-ba:58"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ANTH 162",
+    "ANTH 233",
+    "ANTH 238",
+    "ANTH 242",
+    "ANTH 243"
+   ],
+   "id": "59",
+   "source": "international-studies-ba:59"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "HIS 264"
+   ],
+   "id": "60",
+   "source": "international-studies-ba:60"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ANTH 325",
+    "ECO 257",
+    "HIS 372",
+    "PLS 239",
+    "SOC 320"
+   ],
+   "id": "61",
+   "source": "international-studies-ba:61"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "INS 461"
+   ],
+   "id": "62",
+   "source": "international-studies-ba:62"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [
+  {
+   "groupId": "international-studies-ba:63",
+   "text": "(7) Focus: four other courses, chosen from appropriate fields and approved by the Department to form a specific regional or topical focus, and including at least two courses at or above the 300 level.",
+   "reason": "total-count or department-judgement wording"
+  }
+ ],
+ "approximations": []
+}

@@ -1,0 +1,61 @@
+{
+ "id": "philosophy-ba",
+ "name": "Philosophy (BA)",
+ "auto": true,
+ "source": "HC-PF card philosophy-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "PHI 224"
+   ],
+   "id": "47",
+   "source": "philosophy-ba:47"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "PHI 225"
+   ],
+   "id": "48",
+   "source": "philosophy-ba:48"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "PHI 351"
+   ],
+   "id": "49",
+   "source": "philosophy-ba:49"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "PHI 457",
+    "PHI 471"
+   ],
+   "id": "50",
+   "source": "philosophy-ba:50"
+  },
+  {
+   "type": "choose",
+   "n": 5,
+   "departments": [
+    "PHI"
+   ],
+   "max_100_level": 1,
+   "min_at_level": [
+    {
+     "level": 100,
+     "n": 1
+    }
+   ],
+   "id": "51",
+   "source": "philosophy-ba:51"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": []
+}

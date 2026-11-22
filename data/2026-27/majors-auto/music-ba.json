@@ -1,0 +1,63 @@
+{
+ "id": "music-ba",
+ "name": "Music (BA)",
+ "auto": true,
+ "source": "HC-PF card music-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "MUS 121",
+    "MUS 122",
+    "MUS 221"
+   ],
+   "id": "47",
+   "source": "music-ba:47"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "MUS 231",
+    "MUS 232",
+    "MUS 233"
+   ],
+   "id": "48",
+   "source": "music-ba:48"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "MUS 471"
+   ],
+   "id": "49",
+   "source": "music-ba:49"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "MUS 499"
+   ],
+   "id": "50",
+   "source": "music-ba:50"
+  },
+  {
+   "type": "choose",
+   "n": 3,
+   "departments": [
+    "MUS"
+   ],
+   "id": "51",
+   "source": "music-ba:51"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": [
+  {
+   "groupId": "music-ba:51",
+   "notes": [
+    "department assumed to be the major's own"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "id": "classical-studies-ba",
+ "name": "Classical Studies (BA)",
+ "auto": true,
+ "source": "HC-PF card classical-studies-ba, section 3",
+ "slots": [
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "CLA 251",
+    "CLA 252"
+   ],
+   "id": "57",
+   "source": "classical-studies-ba:57"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "CLA 401"
+   ],
+   "id": "58",
+   "source": "classical-studies-ba:58"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "CLA 471"
+   ],
+   "id": "59",
+   "source": "classical-studies-ba:59"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "CLA 499"
+   ],
+   "id": "60",
+   "source": "classical-studies-ba:60"
+  }
+ ],
+ "tracks": {
+  "Classics: Archaeology and History": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "GRE 218",
+     "LAT 218"
+    ],
+    "id": "61",
+    "source": "classical-studies-ba:61"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "CLA 225",
+     "CLA 228"
+    ],
+    "id": "62",
+    "source": "classical-studies-ba:62"
+   }
+  ]
+ },
+ "unparsed": [
+  {
+   "groupId": "classical-studies-ba:63",
+   "text": "Two 300-level courses in ancient art and/or archaeology or in history; the catalogue prints no list of eligible courses.",
+   "reason": "no body"
+  },
+  {
+   "groupId": "classical-studies-ba:64",
+   "text": "Three other appropriate courses, as determined by the Classical Studies Department; the catalogue prints no list.",
+   "reason": "no body"
+  },
+  {
+   "groupId": "classical-studies-ba:73",
+   "text": "Two 300-level courses in Greek and/or Latin. The catalogue prints no list of specific courses for this requirement.",
+   "reason": "no body"
+  },
+  {
+   "groupId": "classical-studies-ba:74",
+   "text": "Four other appropriate courses, as determined by the Classical Studies Department; the catalogue prints no list.",
+   "reason": "no body"
+  }
+ ],
+ "approximations": []
+}

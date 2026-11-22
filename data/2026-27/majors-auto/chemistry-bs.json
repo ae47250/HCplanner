@@ -1,0 +1,123 @@
+{
+ "id": "chemistry-bs",
+ "name": "Chemistry (BS)",
+ "auto": true,
+ "source": "HC-PF card chemistry-bs, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "CHE 161",
+    "CHE 185",
+    "CHE 221",
+    "CHE 222",
+    "CHE 225"
+   ],
+   "id": "65",
+   "source": "chemistry-bs:65"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "CHE 308",
+    "CHE 309"
+   ],
+   "id": "66",
+   "source": "chemistry-bs:66"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "CHE 314",
+    "CHE 323"
+   ],
+   "id": "67",
+   "source": "chemistry-bs:67"
+  },
+  {
+   "type": "choose",
+   "n": 4,
+   "courses": [
+    "CHE 311",
+    "CHE 312",
+    "CHE 324",
+    "CHE 325",
+    "CHE 341"
+   ],
+   "id": "68",
+   "source": "chemistry-bs:68"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "departments": [
+    "CHE"
+   ],
+   "exclude": [
+    "CHE 307",
+    "CHE 308",
+    "CHE 309"
+   ],
+   "id": "69",
+   "source": "chemistry-bs:69"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "CHE 409"
+   ],
+   "id": "70",
+   "source": "chemistry-bs:70"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "CHE 472"
+   ],
+   "id": "71",
+   "source": "chemistry-bs:71"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "MAT 121",
+    "MAT 122",
+    "MMAT 121"
+   ],
+   "id": "72",
+   "source": "chemistry-bs:72"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "PHY 161",
+    "PHY 162"
+   ],
+   "id": "73",
+   "source": "chemistry-bs:73"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "PHY 185",
+    "PHY 186"
+   ],
+   "id": "74",
+   "source": "chemistry-bs:74"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": [
+  {
+   "groupId": "chemistry-bs:69",
+   "notes": [
+    "department assumed to be the major's own"
+   ]
+  }
+ ]
+}

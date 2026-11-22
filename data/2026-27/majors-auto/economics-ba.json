@@ -1,0 +1,78 @@
+{
+ "id": "economics-ba",
+ "name": "Economics (BA)",
+ "auto": true,
+ "source": "HC-PF card economics-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "ECO 113",
+    "ECO 114"
+   ],
+   "id": "72",
+   "source": "economics-ba:72"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "ECO 213",
+    "ECO 214"
+   ],
+   "id": "73",
+   "source": "economics-ba:73"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ECO 257",
+    "MAT 217",
+    "PSY 217"
+   ],
+   "id": "74",
+   "source": "economics-ba:74"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ECO 321",
+    "BUSN 323"
+   ],
+   "id": "75",
+   "source": "economics-ba:75"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "ECO 461"
+   ],
+   "id": "76",
+   "source": "economics-ba:76"
+  },
+  {
+   "type": "choose",
+   "n": 4,
+   "departments": [
+    "ECO"
+   ],
+   "max_100_level": 1,
+   "id": "77",
+   "source": "economics-ba:77"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "MAT 113",
+    "MAT 121"
+   ],
+   "id": "78",
+   "source": "economics-ba:78"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": []
+}

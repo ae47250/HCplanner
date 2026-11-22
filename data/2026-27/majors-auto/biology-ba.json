@@ -1,0 +1,60 @@
+{
+ "id": "biology-ba",
+ "name": "Biology (BA)",
+ "auto": true,
+ "source": "HC-PF card biology-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "BIO 161",
+    "BIO 185",
+    "BIO 221"
+   ],
+   "id": "69",
+   "source": "biology-ba:69"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "BIO 462"
+   ],
+   "id": "70",
+   "source": "biology-ba:70"
+  },
+  {
+   "type": "choose",
+   "n": 5,
+   "departments": [
+    "BIO"
+   ],
+   "exclude": [
+    "BIO 307",
+    "BIO 308",
+    "BIO 309",
+    "BIO 357",
+    "BIO 370"
+   ],
+   "min_at_level": [
+    {
+     "level": 300,
+     "n": 2
+    }
+   ],
+   "id": "71",
+   "source": "biology-ba:71"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "CHE 161",
+    "CHE 185"
+   ],
+   "id": "72",
+   "source": "biology-ba:72"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": []
+}

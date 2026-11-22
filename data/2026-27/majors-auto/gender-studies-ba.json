@@ -1,0 +1,49 @@
+{
+ "id": "gender-studies-ba",
+ "name": "Gender Studies (BA)",
+ "auto": true,
+ "source": "HC-PF card gender-studies-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "GNDS 111"
+   ],
+   "id": "45",
+   "source": "gender-studies-ba:45"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "GNDS 471"
+   ],
+   "id": "46",
+   "source": "gender-studies-ba:46"
+  },
+  {
+   "type": "choose",
+   "n": 7,
+   "courses": [
+    "ANTH 336",
+    "COM 323",
+    "ENG 326",
+    "ENG 332",
+    "HIS 229",
+    "PHI 211",
+    "PLS 225",
+    "PSY 233",
+    "PSY 336",
+    "SOC 228",
+    "SOC 348",
+    "THS 227",
+    "THS 321",
+    "THS 326"
+   ],
+   "id": "47",
+   "source": "gender-studies-ba:47"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": []
+}

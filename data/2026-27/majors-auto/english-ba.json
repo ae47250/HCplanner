@@ -1,0 +1,133 @@
+{
+ "id": "english-ba",
+ "name": "English (BA)",
+ "auto": true,
+ "source": "HC-PF card english-ba, section 3",
+ "slots": [
+  {
+   "type": "choose",
+   "n": 2,
+   "courses": [
+    "ENG 243",
+    "ENG 244",
+    "ENG 245",
+    "ENG 246",
+    "ENG 247"
+   ],
+   "id": "57",
+   "source": "english-ba:57"
+  }
+ ],
+ "tracks": {
+  "Literary Studies": [
+   {
+    "type": "all",
+    "courses": [
+     "ENG 240"
+    ],
+    "id": "58",
+    "source": "english-ba:58"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "ENG 243",
+     "ENG 244",
+     "ENG 245",
+     "ENG 246",
+     "ENG 247"
+    ],
+    "id": "59",
+    "source": "english-ba:59"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "ENG 353",
+     "ENG 354",
+     "ENG 356"
+    ],
+    "id": "60",
+    "source": "english-ba:60"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "ENG 461",
+     "ENG 471"
+    ],
+    "id": "61",
+    "source": "english-ba:61"
+   }
+  ],
+  "Creative Writing": [
+   {
+    "type": "all",
+    "courses": [
+     "ENG 252",
+     "ENG 355"
+    ],
+    "id": "68",
+    "source": "english-ba:68"
+   },
+   {
+    "type": "choose",
+    "n": 2,
+    "courses": [
+     "COM 246",
+     "ENG 251",
+     "COM 251",
+     "ENG 253",
+     "ENG 343",
+     "THR 343",
+     "ENG 358",
+     "THR 345",
+     "THR 346"
+    ],
+    "id": "69",
+    "source": "english-ba:69"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "ENG 321",
+     "ENG 322",
+     "ENG 336"
+    ],
+    "id": "70",
+    "source": "english-ba:70"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "ENG 471"
+    ],
+    "id": "71",
+    "source": "english-ba:71"
+   },
+   {
+    "type": "choose",
+    "n": 2,
+    "departments": [
+     "ENG"
+    ],
+    "max_100_level": 1,
+    "min_each_level": 100,
+    "id": "72",
+    "source": "english-ba:72"
+   }
+  ]
+ },
+ "unparsed": [
+  {
+   "groupId": "english-ba:62",
+   "text": "Other English courses to reach ten (3 if you take four surveys, 4 if you take three): other English courses to make a total of 10 English courses; no more than one 100-level course may count toward the major.",
+   "reason": "total-count or department-judgement wording"
+  }
+ ],
+ "approximations": []
+}

@@ -1,0 +1,87 @@
+{
+ "id": "kinesiology-integrative-physiology-bs",
+ "name": "Kinesiology and Integrative Physiology (BS)",
+ "auto": true,
+ "source": "HC-PF card kinesiology-integrative-physiology-bs, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "KIP 161",
+    "KIP 215",
+    "KIP 225",
+    "KIP 230",
+    "KIP 326",
+    "KIP 327"
+   ],
+   "id": "63",
+   "source": "kinesiology-integrative-physiology-bs:63"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "KIP 462"
+   ],
+   "id": "64",
+   "source": "kinesiology-integrative-physiology-bs:64"
+  },
+  {
+   "type": "choose",
+   "n": 3,
+   "departments": [
+    "KIP",
+    "HMS"
+   ],
+   "min_each_level": 300,
+   "id": "65",
+   "source": "kinesiology-integrative-physiology-bs:65"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "BIO 161",
+    "BIO 185",
+    "CHE 161",
+    "CHE 185"
+   ],
+   "id": "66",
+   "source": "kinesiology-integrative-physiology-bs:66"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "MAT 217",
+    "PSY 217"
+   ],
+   "id": "67",
+   "source": "kinesiology-integrative-physiology-bs:67"
+  },
+  {
+   "type": "choose_group",
+   "groups": [
+    [
+     [
+      "CHE 221"
+     ],
+     [
+      "CHE 222"
+     ]
+    ],
+    [
+     [
+      "PHY 161"
+     ],
+     [
+      "PHY 185"
+     ]
+    ]
+   ],
+   "id": "68",
+   "source": "kinesiology-integrative-physiology-bs:68"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": []
+}

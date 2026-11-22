@@ -1,0 +1,65 @@
+{
+ "id": "latin-ba",
+ "name": "Latin (BA)",
+ "auto": true,
+ "source": "HC-PF card latin-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "CLA 100"
+   ],
+   "id": "56",
+   "source": "latin-ba:56"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "CLA 225"
+   ],
+   "id": "57",
+   "source": "latin-ba:57"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "CLA 252"
+   ],
+   "id": "58",
+   "source": "latin-ba:58"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "CLA 401"
+   ],
+   "id": "59",
+   "source": "latin-ba:59"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "LAT 471"
+   ],
+   "id": "60",
+   "source": "latin-ba:60"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "LAT 499"
+   ],
+   "id": "61",
+   "source": "latin-ba:61"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [
+  {
+   "groupId": "latin-ba:55",
+   "text": "Four 300-level Latin courses (choose 4): choose 4 of LAT 320 Medieval Latin or LAT 321 Latin Poetry or LAT 324 Latin Prose. Note: Only three 300-level LAT courses have a course entry (LAT 320, 321, 324). LAT 321 and LAT 324 each say \"Course can be repeated for credit.\"; LAT 307, 360 and 370 are also",
+   "reason": "choose-N larger than the list"
+  }
+ ],
+ "approximations": []
+}

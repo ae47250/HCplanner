@@ -1,0 +1,97 @@
+{
+ "id": "sustainability-studies-ba",
+ "name": "Sustainability Studies (BA)",
+ "auto": true,
+ "source": "HC-PF card sustainability-studies-ba, section 3",
+ "slots": [
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "BIO 161",
+    "BIO 165"
+   ],
+   "id": "60",
+   "source": "sustainability-studies-ba:60"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "ECO 224",
+    "ENV 265",
+    "GEO 235",
+    "SJ 161"
+   ],
+   "id": "61",
+   "source": "sustainability-studies-ba:61"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "MAT 217",
+    "PLS 239",
+    "PSY 217",
+    "BIO 462"
+   ],
+   "id": "62",
+   "source": "sustainability-studies-ba:62"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "BIO 312",
+    "BIO 315",
+    "ECO 337",
+    "GEO 334",
+    "GEO 335",
+    "PLS 321",
+    "PLS 359",
+    "SOC 338"
+   ],
+   "id": "64",
+   "source": "sustainability-studies-ba:64"
+  },
+  {
+   "type": "choose",
+   "n": 3,
+   "courses": [
+    "ARTD 224",
+    "BIO 225",
+    "BIO 227",
+    "BIO 234",
+    "BIO 312",
+    "BIO 315",
+    "ECO 221",
+    "ECO 337",
+    "GEO 222",
+    "GEO 336",
+    "GEO 335",
+    "HIS 225",
+    "INS 161",
+    "PLS 213",
+    "PLS 321",
+    "PLS 359",
+    "SOC 217",
+    "SOC 231",
+    "SOC 235",
+    "SOC 236",
+    "SOC 238",
+    "SOC 338",
+    "THS 237"
+   ],
+   "id": "65",
+   "source": "sustainability-studies-ba:65"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [
+  {
+   "groupId": "sustainability-studies-ba:63",
+   "text": "Culminating experience (choose 1): one of SUST 457 or SUST 471.",
+   "reason": "course not printed anywhere in the 2026-27 catalogue: ['SUST 457', 'SUST 471']"
+  }
+ ],
+ "approximations": []
+}

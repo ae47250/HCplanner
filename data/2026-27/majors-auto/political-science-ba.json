@@ -1,0 +1,81 @@
+{
+ "id": "political-science-ba",
+ "name": "Political Science (BA)",
+ "auto": true,
+ "source": "HC-PF card political-science-ba, section 3",
+ "slots": [
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "PLS 160",
+    "PLS 118",
+    "PLS 161",
+    "PLS 162",
+    "PLS 163",
+    "PLS 164"
+   ],
+   "id": "53",
+   "source": "political-science-ba:53"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "PLS 212",
+    "PLS 231"
+   ],
+   "id": "54",
+   "source": "political-science-ba:54"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "PLS 235"
+   ],
+   "id": "55",
+   "source": "political-science-ba:55"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "PLS 239"
+   ],
+   "id": "56",
+   "source": "political-science-ba:56"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "PLS 461"
+   ],
+   "id": "57",
+   "source": "political-science-ba:57"
+  },
+  {
+   "type": "choose",
+   "n": 5,
+   "departments": [
+    "PLS"
+   ],
+   "min_at_level": [
+    {
+     "level": 300,
+     "n": 3
+    }
+   ],
+   "id": "58",
+   "source": "political-science-ba:58"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": [
+  {
+   "groupId": "political-science-ba:58",
+   "notes": [
+    "department assumed to be the major's own"
+   ]
+  }
+ ]
+}

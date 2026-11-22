@@ -1,0 +1,124 @@
+{
+ "id": "mathematics-ba",
+ "name": "Mathematics (BA)",
+ "auto": true,
+ "source": "HC-PF card mathematics-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "MAT 121"
+   ],
+   "id": "59",
+   "source": "mathematics-ba:59"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "MAT 122"
+   ],
+   "id": "60",
+   "source": "mathematics-ba:60"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "MAT 220"
+   ],
+   "id": "61",
+   "source": "mathematics-ba:61"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "MAT 221"
+   ],
+   "id": "62",
+   "source": "mathematics-ba:62"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "MAT 224"
+   ],
+   "id": "63",
+   "source": "mathematics-ba:63"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "MAT 324"
+   ],
+   "id": "64",
+   "source": "mathematics-ba:64"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "MAT 327",
+    "MAT 337"
+   ],
+   "id": "65",
+   "source": "mathematics-ba:65"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "MAT 461",
+    "MAT 471"
+   ],
+   "id": "66",
+   "source": "mathematics-ba:66"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "MAT 496"
+   ],
+   "id": "67",
+   "source": "mathematics-ba:67"
+  },
+  {
+   "type": "choose",
+   "n": 2,
+   "departments": [
+    "MAT"
+   ],
+   "exclude": [
+    "MAT 101",
+    "MAT 113",
+    "MAT 210",
+    "MAT 212",
+    "MAT 217"
+   ],
+   "min_at_level": [
+    {
+     "level": 300,
+     "n": 1
+    }
+   ],
+   "min_each_level": 300,
+   "id": "68",
+   "source": "mathematics-ba:68"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "CS 220"
+   ],
+   "id": "69",
+   "source": "mathematics-ba:69"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": [
+  {
+   "groupId": "mathematics-ba:68",
+   "notes": [
+    "department assumed to be the major's own"
+   ]
+  }
+ ]
+}

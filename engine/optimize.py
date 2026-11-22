@@ -6,10 +6,12 @@ Assumptions (switchable, all labelled in output):
   A2 a course counts toward at most ONE Knowledge area               (conservative default)
   A3 Skills (W1,W2,S,CP,QL,HW) overlap with anything                 (catalogue: Skills are met "in conjunction with Knowledge courses or their major requirements")
   A4 no placement/transfer credit: World Language = the first two courses (115, 116) of one language
-  A5 a "course" in a major slot means a full-unit course; half- and quarter-unit courses are excluded
-     from course-count slots (the catalogue does not say whether they count; ask the department)
+  A5 in "any N other X courses" slots only full-unit courses count (the catalogue does not say whether
+     half- and quarter-unit courses count; ask the department). Courses a requirement names outright count as written.
   A6 a cross-listed course ("Identical to ...", or same number and title in two departments) is one course: it can be taken once, and for the
      "different disciplines" rule it counts as BOTH departments (conservative)
+  A8 "any N other X courses" pools skip internships, directed/independent study, special topics,
+     senior thesis, research and student teaching (they need permission or a topic decision)
   A7 prerequisites from the catalogue are enforced (scripts/build-prerequisites.py); class standing,
      instructor permission and "a 100-level X course" style pieces are not enforced and are flagged.
      Math placement: --math=basic (default; the catalogue places students who skip the test here),
@@ -23,9 +25,10 @@ CORE = json.load(open("data/2026-27/core-map.json"))["courses"]
 CATALOGUE_COURSES = json.load(open("data/2026-27/catalogue-courses.json"))
 major = json.load(open(sys.argv[1]))
 track = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--track=")), None)
-if "tracks" in major:  # a major with tracks: common slots + the chosen track's slots
+if major.get("tracks"):  # a major with tracks: common slots + the chosen track's slots
     track = track or next(iter(major["tracks"]))
-    major = {**major, "name": f"{major['name']} - {track}", "slots": major["common"] + major["tracks"][track]}
+    base = major.get("common") if "common" in major else major.get("slots", [])
+    major = {**major, "name": f"{major['name']} - {track}", "slots": base + major["tracks"][track]}
 A1 = "--no-major-knowledge-overlap" not in sys.argv
 MATH = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--math=")), "basic")  # basic | precalc | calc
 assert MATH in ("basic", "precalc", "calc")
@@ -52,8 +55,8 @@ def level(c): return int(re.match(r"\d", c.split()[1]).group()) * 100
 universe = set(CORE) | set(CATALOGUE_COURSES)  # any course may be needed as a prerequisite
 for s in major["slots"]:
     universe |= set(s.get("courses", []))
-    if "department" in s:
-        universe |= {c for c in CATALOGUE_COURSES if dept(c) == s["department"]}
+    for g in s.get("groups", []):
+        universe |= {c for term in g for c in term}
 universe = sorted(universe)
 areas = lambda c: (CORE.get(c) or {}).get("areas", [])
 
@@ -71,13 +74,32 @@ for c in universe:
         P += x[c] <= pulp.lpSum(x[o] for o in opts)  # no options available -> course cannot be taken
 
 # --- major slots -----------------------------------------------------------
+GENERIC_TITLE = re.compile(r"directed study|internship|special topics|senior thesis|independent study|research|practicum|student teaching|tutorial|topics in", re.I)
 m = {}
+gy = {}
 for s in major["slots"]:
-    pool = s.get("courses") or [c for c in universe if dept(c) == s["department"]]
-    pool = [c for c in pool if units(c) >= 1]  # A5
-    if "department" in s:  # "an elective in X" = an X course not already named in another slot
-        named = {c for t in major["slots"] for c in t.get("courses", [])}
-        pool = [c for c in pool if c not in named]
+    if s["type"] == "choose_group":  # "choose one pair / sequence": all terms of ONE group
+        ys = [pulp.LpVariable(f"y_{s['id']}_{i}", cat="Binary") for i in range(len(s["groups"]))]
+        P += pulp.lpSum(ys) == 1
+        for g, y in zip(s["groups"], ys):
+            for term in g:
+                for c in term:
+                    if (c, s["id"]) not in m:
+                        m[(c, s["id"])] = pulp.LpVariable(f"m_{len(m)}", cat="Binary")
+                        P += m[(c, s["id"])] <= x[c]
+                P += pulp.lpSum(m[(c, s["id"])] for c in term) >= y
+        continue
+    if "departments" in s or "department" in s:
+        ds = s.get("departments") or [s["department"]]
+        pool = [c for c in universe if dept(c) in ds]
+        named = {c for t in major["slots"] for c in (t.get("courses") or [])}
+        named |= {c for t in major["slots"] if t["type"] == "choose_group" for g in t["groups"] for term in g for c in term}
+        pool = [c for c in pool if c not in named and units(c) >= 1  # A5, A8
+                and not GENERIC_TITLE.search((CATALOGUE_COURSES.get(c) or {}).get("title") or "")
+                and c not in s.get("exclude", []) and level(c) >= s.get("min_each_level", 0)
+                and (CATALOGUE_COURSES.get(c) or CORE.get(c))]
+    else:
+        pool = list(s["courses"])
     for c in pool:
         m[(c, s["id"])] = pulp.LpVariable(f"m_{len(m)}", cat="Binary")
         P += m[(c, s["id"])] <= x[c]
@@ -88,6 +110,8 @@ for s in major["slots"]:
         P += pulp.lpSum(m[(c, s["id"])] for c in pool if dept(c) != o["department"]) >= o["n"]
     if s.get("max_100_level") is not None:
         P += pulp.lpSum(m[(c, s["id"])] for c in pool if level(c) == 100) <= s["max_100_level"]
+    for ml in s.get("min_at_level", []):
+        P += pulp.lpSum(m[(c, s["id"])] for c in pool if level(c) >= ml["level"]) >= ml["n"]
 for a, b in CROSS:  # the same course under two numbers can be taken only once
     if a in x and b in x:
         P += x[a] + x[b] <= 1

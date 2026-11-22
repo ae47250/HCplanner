@@ -1,0 +1,101 @@
+{
+ "id": "spanish-ba",
+ "name": "Spanish (BA)",
+ "auto": true,
+ "source": "HC-PF card spanish-ba, section 3",
+ "slots": [
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "SPA 227",
+    "SPA 228"
+   ],
+   "id": "50",
+   "source": "spanish-ba:50"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "SPA 230",
+    "SPA 231"
+   ],
+   "id": "51",
+   "source": "spanish-ba:51"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "SPA 319"
+   ],
+   "id": "52",
+   "source": "spanish-ba:52"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "SPA 320"
+   ],
+   "id": "53",
+   "source": "spanish-ba:53"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "SPA 457",
+    "SPA 471",
+    "EDU 455",
+    "EDU 456"
+   ],
+   "id": "54",
+   "source": "spanish-ba:54"
+  },
+  {
+   "type": "choose",
+   "n": 2,
+   "departments": [
+    "SPA"
+   ],
+   "exclude": [
+    "SPA 115"
+   ],
+   "id": "57",
+   "source": "spanish-ba:57"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [
+  {
+   "groupId": "spanish-ba:55",
+   "text": "One course above 320: one course above 320.",
+   "reason": "unclear whether the count includes courses named elsewhere in the major"
+  },
+  {
+   "groupId": "spanish-ba:56",
+   "text": "One course at the 400 level: one course at the 400 level.",
+   "reason": "unclear whether the count includes courses named elsewhere in the major"
+  }
+ ],
+ "approximations": [
+  {
+   "groupId": "spanish-ba:55",
+   "notes": [
+    "department assumed to be the major's own"
+   ]
+  },
+  {
+   "groupId": "spanish-ba:56",
+   "notes": [
+    "department assumed to be the major's own"
+   ]
+  },
+  {
+   "groupId": "spanish-ba:57",
+   "notes": [
+    "department assumed to be the major's own"
+   ]
+  }
+ ]
+}

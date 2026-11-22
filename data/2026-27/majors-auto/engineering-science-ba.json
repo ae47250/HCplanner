@@ -1,0 +1,85 @@
+{
+ "id": "engineering-science-ba",
+ "name": "Engineering Science (BA)",
+ "auto": true,
+ "source": "HC-PF card engineering-science-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "CHE 161",
+    "CS 220",
+    "MAT 121",
+    "MAT 122",
+    "PHY 162",
+    "PHY 186",
+    "PHY 245"
+   ],
+   "id": "62",
+   "source": "engineering-science-ba:62"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "ENGR 190",
+    "ENGR 250"
+   ],
+   "id": "63",
+   "source": "engineering-science-ba:63"
+  },
+  {
+   "type": "choose_group",
+   "groups": [
+    [
+     [
+      "ENGR 471"
+     ]
+    ],
+    [
+     [
+      "ENGR 408"
+     ],
+     [
+      "ENGR 409"
+     ]
+    ]
+   ],
+   "id": "64",
+   "source": "engineering-science-ba:64"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "BIO 161",
+    "BIO 185",
+    "CHE 185",
+    "CHE 221",
+    "CHE 222",
+    "CHE 225",
+    "GEO 167",
+    "GEO 324",
+    "MAT 221",
+    "MAT 243",
+    "PHY 225",
+    "PHY 320",
+    "PHY 331",
+    "PHY 332",
+    "PHY 340",
+    "PHY 341",
+    "PHY 432"
+   ],
+   "id": "65",
+   "source": "engineering-science-ba:65"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [
+  {
+   "groupId": "engineering-science-ba:66",
+   "text": "Additional engineering units (choose 5): five additional engineering units; a total of four of the six elective units (these five plus the Math and Basic Science elective) must be at the 300 level or above.",
+   "reason": "total-count or department-judgement wording"
+  }
+ ],
+ "approximations": []
+}

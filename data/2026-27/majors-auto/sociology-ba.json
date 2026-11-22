@@ -1,0 +1,86 @@
+{
+ "id": "sociology-ba",
+ "name": "Sociology (BA)",
+ "auto": true,
+ "source": "HC-PF card sociology-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "SOC 164"
+   ],
+   "id": "56",
+   "source": "sociology-ba:56"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "SOC 228",
+    "SOC 318",
+    "SOC 338",
+    "SOC 348"
+   ],
+   "id": "57",
+   "source": "sociology-ba:57"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "SOC 320",
+    "PLS 239"
+   ],
+   "id": "58",
+   "source": "sociology-ba:58"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "SOC 330"
+   ],
+   "id": "59",
+   "source": "sociology-ba:59"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "SOC 461",
+    "SOC 471"
+   ],
+   "id": "60",
+   "source": "sociology-ba:60"
+  },
+  {
+   "type": "choose",
+   "n": 5,
+   "departments": [
+    "SOC"
+   ],
+   "min_at_level": [
+    {
+     "level": 200,
+     "n": 2
+    },
+    {
+     "level": 300,
+     "n": 3
+    }
+   ],
+   "min_each_level": 300,
+   "id": "61",
+   "source": "sociology-ba:61"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": [
+  {
+   "groupId": "sociology-ba:61",
+   "notes": [
+    "department assumed to be the major's own"
+   ]
+  }
+ ]
+}

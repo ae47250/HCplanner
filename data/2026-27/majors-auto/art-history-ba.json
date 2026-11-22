@@ -1,0 +1,62 @@
+{
+ "id": "art-history-ba",
+ "name": "Art History (BA)",
+ "auto": true,
+ "source": "HC-PF card art-history-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "ARTH 111",
+    "ARTH 112",
+    "ARTH 362"
+   ],
+   "id": "53",
+   "source": "art-history-ba:53"
+  },
+  {
+   "type": "choose",
+   "n": 4,
+   "courses": [
+    "ARTH 171",
+    "ARTH 210",
+    "ARTH 212",
+    "ARTH 213",
+    "ARTH 214",
+    "ARTH 223",
+    "ARTH 225",
+    "ARTH 328",
+    "ARTH 335",
+    "ARTH 339",
+    "ARTH 343",
+    "ARTH 344",
+    "ARTH 345",
+    "ARTH 348"
+   ],
+   "id": "54",
+   "source": "art-history-ba:54"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ARTH 457",
+    "ARTH 471"
+   ],
+   "id": "55",
+   "source": "art-history-ba:55"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "departments": [
+    "ARTD"
+   ],
+   "id": "56",
+   "source": "art-history-ba:56"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": []
+}

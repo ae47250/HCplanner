@@ -1,0 +1,85 @@
+{
+ "id": "medieval-renaissance-studies-ba",
+ "name": "Medieval-Renaissance Studies (BA)",
+ "auto": true,
+ "source": "HC-PF card medieval-renaissance-studies-ba, section 3",
+ "slots": [
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "PHI 225",
+    "PHI 226"
+   ],
+   "id": "49",
+   "source": "medieval-renaissance-studies-ba:49"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "HIS 215"
+   ],
+   "id": "50",
+   "source": "medieval-renaissance-studies-ba:50"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "HIS 243",
+    "HIS 244",
+    "HIS 254",
+    "HIS 256",
+    "HIS 326",
+    "HIS 327",
+    "HIS 359",
+    "HIS 252"
+   ],
+   "id": "51",
+   "source": "medieval-renaissance-studies-ba:51"
+  },
+  {
+   "type": "choose",
+   "n": 2,
+   "courses": [
+    "ENG 327",
+    "ENG 334",
+    "ENG 347",
+    "ENG 348",
+    "FRE 423",
+    "LAT 320",
+    "SPA 336",
+    "SPA 436"
+   ],
+   "id": "52",
+   "source": "medieval-renaissance-studies-ba:52"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "MRS 471"
+   ],
+   "id": "53",
+   "source": "medieval-renaissance-studies-ba:53"
+  },
+  {
+   "type": "choose",
+   "n": 5,
+   "departments": [
+    "HIS"
+   ],
+   "id": "54",
+   "source": "medieval-renaissance-studies-ba:54"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": [
+  {
+   "groupId": "medieval-renaissance-studies-ba:54",
+   "notes": [
+    "department assumed to be the major's own"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "id": "biochemistry-ba",
+ "name": "Biochemistry (BA)",
+ "auto": true,
+ "source": "HC-PF card biochemistry-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "CHE 161",
+    "CHE 185",
+    "CHE 221",
+    "CHE 222",
+    "CHE 341",
+    "CHE 342"
+   ],
+   "id": "60",
+   "source": "biochemistry-ba:60"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "CHE 225",
+    "CHE 311",
+    "CHE 324"
+   ],
+   "id": "61",
+   "source": "biochemistry-ba:61"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "departments": [
+    "BIO"
+   ],
+   "exclude": [
+    "BIO 308",
+    "BIO 309"
+   ],
+   "id": "62",
+   "source": "biochemistry-ba:62"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "BIO 161",
+    "BIO 185",
+    "BIO 221"
+   ],
+   "id": "63",
+   "source": "biochemistry-ba:63"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "BIO 314",
+    "BIO 336"
+   ],
+   "id": "64",
+   "source": "biochemistry-ba:64"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "BIO 223",
+    "BIO 235",
+    "BIO 313",
+    "BIO 314",
+    "BIO 326",
+    "BIO 332",
+    "BIO 333",
+    "BIO 334",
+    "BIO 335",
+    "BIO 336"
+   ],
+   "id": "65",
+   "source": "biochemistry-ba:65"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "BCH 412"
+   ],
+   "id": "66",
+   "source": "biochemistry-ba:66"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "MAT 121"
+   ],
+   "id": "67",
+   "source": "biochemistry-ba:67"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "PHY 161",
+    "PHY 162"
+   ],
+   "id": "68",
+   "source": "biochemistry-ba:68"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "PHY 185",
+    "PHY 186"
+   ],
+   "id": "69",
+   "source": "biochemistry-ba:69"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": [
+  {
+   "groupId": "biochemistry-ba:62",
+   "notes": [
+    "department assumed to be the major's own"
+   ]
+  }
+ ]
+}

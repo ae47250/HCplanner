@@ -1,0 +1,127 @@
+{
+ "id": "biology-bs",
+ "name": "Biology (BS)",
+ "auto": true,
+ "source": "HC-PF card biology-bs, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "BIO 161",
+    "BIO 185",
+    "BIO 221",
+    "BIO 231"
+   ],
+   "id": "69",
+   "source": "biology-bs:69"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "BIO 462"
+   ],
+   "id": "70",
+   "source": "biology-bs:70"
+  },
+  {
+   "type": "choose",
+   "n": 6,
+   "departments": [
+    "BIO"
+   ],
+   "exclude": [
+    "BIO 301",
+    "BIO 307",
+    "BIO 308",
+    "BIO 309",
+    "BIO 357",
+    "BIO 370"
+   ],
+   "min_at_level": [
+    {
+     "level": 300,
+     "n": 2
+    }
+   ],
+   "id": "71",
+   "source": "biology-bs:71"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "CHE 161",
+    "CHE 185",
+    "CHE 221",
+    "CHE 222"
+   ],
+   "id": "72",
+   "source": "biology-bs:72"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "MAT 121"
+   ],
+   "id": "73",
+   "source": "biology-bs:73"
+  },
+  {
+   "type": "choose_group",
+   "groups": [
+    [
+     [
+      "CHE 341"
+     ],
+     [
+      "CHE 342"
+     ]
+    ],
+    [
+     [
+      "CS 220"
+     ],
+     [
+      "CS 223",
+      "CS 229"
+     ]
+    ],
+    [
+     [
+      "KIP 215"
+     ],
+     [
+      "KIP 230"
+     ]
+    ],
+    [
+     [
+      "PHY 161"
+     ],
+     [
+      "PHY 185"
+     ]
+    ],
+    [
+     [
+      "PSY 162"
+     ],
+     [
+      "PSY 164"
+     ]
+    ]
+   ],
+   "id": "74",
+   "source": "biology-bs:74"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": [
+  {
+   "groupId": "biology-bs:74",
+   "notes": [
+    "dropped unreadable group(s): ['GEO 16x + a 200- or 300-level GEO course']"
+   ]
+  }
+ ]
+}

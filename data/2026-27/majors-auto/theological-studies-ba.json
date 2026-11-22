@@ -1,0 +1,84 @@
+{
+ "id": "theological-studies-ba",
+ "name": "Theological Studies (BA)",
+ "auto": true,
+ "source": "HC-PF card theological-studies-ba, section 3",
+ "slots": [
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "THS 232",
+    "THS 233",
+    "THS 241",
+    "THS 355"
+   ],
+   "id": "49",
+   "source": "theological-studies-ba:49"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "THS 226",
+    "THS 227",
+    "THS 231",
+    "THS 325"
+   ],
+   "id": "50",
+   "source": "theological-studies-ba:50"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "THS 222",
+    "THS 229",
+    "THS 237",
+    "THS 326",
+    "THS 327"
+   ],
+   "id": "51",
+   "source": "theological-studies-ba:51"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "THS 239",
+    "THS 331",
+    "THS 332"
+   ],
+   "id": "52",
+   "source": "theological-studies-ba:52"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "THS 412"
+   ],
+   "id": "53",
+   "source": "theological-studies-ba:53"
+  },
+  {
+   "type": "choose",
+   "n": 4,
+   "departments": [
+    "THS"
+   ],
+   "max_100_level": 2,
+   "id": "54",
+   "source": "theological-studies-ba:54"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": [
+  {
+   "groupId": "theological-studies-ba:54",
+   "notes": [
+    "department assumed to be the major's own"
+   ]
+  }
+ ]
+}

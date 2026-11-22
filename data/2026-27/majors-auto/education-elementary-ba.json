@@ -1,0 +1,149 @@
+{
+ "id": "education-elementary-ba",
+ "name": "Elementary Education (BA)",
+ "auto": true,
+ "source": "HC-PF card education-elementary-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "EDU 221"
+   ],
+   "id": "56",
+   "source": "education-elementary-ba:56"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "EDU 203",
+    "EDU 231"
+   ],
+   "id": "57",
+   "source": "education-elementary-ba:57"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "EDU 240",
+    "EDU 241",
+    "EDU 341"
+   ],
+   "id": "58",
+   "source": "education-elementary-ba:58"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "EDU 302",
+    "EDU 304",
+    "EDU 305",
+    "EDU 308"
+   ],
+   "id": "59",
+   "source": "education-elementary-ba:59"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "EDU 403"
+   ],
+   "id": "60",
+   "source": "education-elementary-ba:60"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "EDU 461"
+   ],
+   "id": "61",
+   "source": "education-elementary-ba:61"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "PSY 111"
+   ],
+   "id": "62",
+   "source": "education-elementary-ba:62"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "PSY 244",
+    "PSY 247"
+   ],
+   "id": "63",
+   "source": "education-elementary-ba:63"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "HF 101",
+    "HF 105"
+   ],
+   "id": "64",
+   "source": "education-elementary-ba:64"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "EDU 172"
+   ],
+   "id": "65",
+   "source": "education-elementary-ba:65"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "BIO 165",
+    "BIO 161"
+   ],
+   "id": "66",
+   "source": "education-elementary-ba:66"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "HIS 225",
+    "HIS 226",
+    "HIS 229",
+    "HIS 230",
+    "HIS 231",
+    "HIS 234",
+    "HIS 330",
+    "HIS 333",
+    "HIS 334",
+    "HIS 335",
+    "HIS 336",
+    "HIS 337"
+   ],
+   "id": "67",
+   "source": "education-elementary-ba:67"
+  }
+ ],
+ "tracks": {
+  "K-6 licensure": [
+   {
+    "type": "all",
+    "courses": [
+     "EDU 310",
+     "EDU 456",
+     "MAT 212"
+    ],
+    "id": "68",
+    "source": "education-elementary-ba:68"
+   }
+  ]
+ },
+ "unparsed": [
+  {
+   "groupId": "education-elementary-ba:69",
+   "text": "Minor in an approved liberal arts area (not needed with a second major or the Teaching Diverse Learners Program): a minor of 5-6 courses, depending on the area selected.",
+   "reason": "needs a second major or minor chosen by the student"
+  }
+ ],
+ "approximations": []
+}

@@ -1,0 +1,103 @@
+{
+ "id": "data-science-ba",
+ "name": "Data Science (BA)",
+ "auto": true,
+ "source": "HC-PF card data-science-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "DSCI 110"
+   ],
+   "id": "60",
+   "source": "data-science-ba:60"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "DSCI 452",
+    "DSCI 471"
+   ],
+   "id": "61",
+   "source": "data-science-ba:61"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "CS 220",
+    "CS 223"
+   ],
+   "id": "62",
+   "source": "data-science-ba:62"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "CS 229",
+    "CS 328"
+   ],
+   "id": "63",
+   "source": "data-science-ba:63"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "CS 362"
+   ],
+   "id": "64",
+   "source": "data-science-ba:64"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "MAT 121",
+    "MAT 122"
+   ],
+   "id": "65",
+   "source": "data-science-ba:65"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "MAT 217"
+   ],
+   "id": "66",
+   "source": "data-science-ba:66"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "MAT 224"
+   ],
+   "id": "67",
+   "source": "data-science-ba:67"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "MAT 327",
+    "MAT 337"
+   ],
+   "id": "68",
+   "source": "data-science-ba:68"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "CS 263",
+    "CS 315",
+    "DSCI 451",
+    "MAT 221",
+    "MAT 437"
+   ],
+   "id": "69",
+   "source": "data-science-ba:69"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": []
+}

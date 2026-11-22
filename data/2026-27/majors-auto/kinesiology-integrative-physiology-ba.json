@@ -1,0 +1,57 @@
+{
+ "id": "kinesiology-integrative-physiology-ba",
+ "name": "Kinesiology and Integrative Physiology (BA)",
+ "auto": true,
+ "source": "HC-PF card kinesiology-integrative-physiology-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "KIP 161",
+    "KIP 215",
+    "KIP 225",
+    "KIP 230",
+    "KIP 326",
+    "KIP 327"
+   ],
+   "id": "63",
+   "source": "kinesiology-integrative-physiology-ba:63"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "KIP 463"
+   ],
+   "id": "64",
+   "source": "kinesiology-integrative-physiology-ba:64"
+  },
+  {
+   "type": "choose",
+   "n": 2,
+   "departments": [
+    "KIP",
+    "HMS"
+   ],
+   "min_each_level": 300,
+   "id": "65",
+   "source": "kinesiology-integrative-physiology-ba:65"
+  },
+  {
+   "type": "choose",
+   "n": 3,
+   "courses": [
+    "MAT 217",
+    "PSY 217",
+    "BIO 161",
+    "BIO 185",
+    "CHE 161",
+    "CHE 185"
+   ],
+   "id": "66",
+   "source": "kinesiology-integrative-physiology-ba:66"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": []
+}

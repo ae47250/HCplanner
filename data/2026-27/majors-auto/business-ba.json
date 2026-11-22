@@ -1,0 +1,294 @@
+{
+ "id": "business-ba",
+ "name": "Business (BA)",
+ "auto": true,
+ "source": "HC-PF card business-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "BUSN 211",
+    "BUSN 215"
+   ],
+   "id": "68",
+   "source": "business-ba:68"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "BUSN 325",
+    "BUSN 327"
+   ],
+   "id": "69",
+   "source": "business-ba:69"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "BUSN 411"
+   ],
+   "id": "70",
+   "source": "business-ba:70"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "ECO 113",
+    "ECO 114"
+   ],
+   "id": "71",
+   "source": "business-ba:71"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "BUSN 357",
+    "BUSN 323",
+    "BUSN 326",
+    "BUSN 329",
+    "BUSN 351"
+   ],
+   "id": "73",
+   "source": "business-ba:73"
+  }
+ ],
+ "tracks": {
+  "Business (no track)": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "BUSN 335",
+     "BUSN 352"
+    ],
+    "id": "72",
+    "source": "business-ba:72"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "departments": [
+     "BUSN"
+    ],
+    "id": "74",
+    "source": "business-ba:74"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "MAT 217",
+     "MAT 327",
+     "ECO 257",
+     "PSY 217"
+    ],
+    "id": "75",
+    "source": "business-ba:75"
+   }
+  ],
+  "Analytics": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "BUSN 335",
+     "BUSN 352"
+    ],
+    "id": "72",
+    "source": "business-ba:72"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "MAT 217",
+     "ECO 257",
+     "PSY 217"
+    ],
+    "id": "86",
+    "source": "business-ba:86"
+   },
+   {
+    "type": "choose",
+    "n": 3,
+    "courses": [
+     "BUSN 351",
+     "DSCI 110",
+     "MAT 327",
+     "CS 229"
+    ],
+    "id": "87",
+    "source": "business-ba:87"
+   }
+  ],
+  "Finance": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "BUSN 335",
+     "BUSN 352"
+    ],
+    "id": "72",
+    "source": "business-ba:72"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "MAT 217",
+     "MAT 327",
+     "ECO 257",
+     "PSY 217"
+    ],
+    "id": "75",
+    "source": "business-ba:75"
+   }
+  ],
+  "International Business": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "BUSN 335",
+     "BUSN 352"
+    ],
+    "id": "72",
+    "source": "business-ba:72"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "MAT 217",
+     "MAT 327",
+     "ECO 257",
+     "PSY 217"
+    ],
+    "id": "75",
+    "source": "business-ba:75"
+   },
+   {
+    "type": "choose",
+    "n": 3,
+    "courses": [
+     "ANTH 222",
+     "ANTH 334",
+     "ECO 333",
+     "HIS 264",
+     "INS 161",
+     "PLS 217",
+     "PLS 218",
+     "PLS 231",
+     "PLS 335"
+    ],
+    "id": "111",
+    "source": "business-ba:111"
+   }
+  ],
+  "Management": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "BUSN 335",
+     "BUSN 352"
+    ],
+    "id": "72",
+    "source": "business-ba:72"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "MAT 217",
+     "MAT 327",
+     "ECO 257",
+     "PSY 217"
+    ],
+    "id": "75",
+    "source": "business-ba:75"
+   }
+  ],
+  "Technology & Design Management": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "BUSN 335",
+     "BUSN 352"
+    ],
+    "id": "72",
+    "source": "business-ba:72"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "MAT 217",
+     "MAT 327",
+     "ECO 257",
+     "PSY 217"
+    ],
+    "id": "75",
+    "source": "business-ba:75"
+   },
+   {
+    "type": "choose",
+    "n": 3,
+    "courses": [
+     "ARTD 224",
+     "CS 112",
+     "CS 220",
+     "ENGR 101",
+     "ENGR 190",
+     "ENGR 302"
+    ],
+    "id": "147",
+    "source": "business-ba:147"
+   }
+  ],
+  "Marketing": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "MAT 217",
+     "MAT 327",
+     "ECO 257",
+     "PSY 217"
+    ],
+    "id": "75",
+    "source": "business-ba:75"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "BUSN 335",
+     "BUSN 352"
+    ],
+    "id": "132",
+    "source": "business-ba:132"
+   }
+  ]
+ },
+ "unparsed": [
+  {
+   "groupId": "business-ba:99",
+   "text": "Three of (choose 3, at least one outside Business): choose 3 of BUSN 323 Investments or BUSN 351 Business Analytics or ECO 234 Rational Choices or ECO 321 Money & Financial Markets or ECO 333 International Trade & Finance.",
+   "reason": "mixed-department condition (hand-written spec needed)"
+  },
+  {
+   "groupId": "business-ba:123",
+   "text": "Three of (choose 3, at least one outside Business): choose 3 of BUSN 328 Managing Not-for-Profit Org. or BUSN 331 Human Resource Management or BUSN 332 Facilities Management or BUSN 351 Business Analytics or COM 319 Organizational Communication or ECO 331 Labor Economics or ECO 335 Managerial Econom",
+   "reason": "mixed-department condition (hand-written spec needed)"
+  },
+  {
+   "groupId": "business-ba:135",
+   "text": "Two of (choose 2, at least one outside Business): choose 2 of BUSN 331 Human Resource Management or BUSN 351 Business Analytics or COM 242 Visual Communication or COM 246 Writing for PR and Advertising or PSY 234 Introduction to Social Psychology or PSY 344 Social Psychology.",
+   "reason": "mixed-department condition (hand-written spec needed)"
+  }
+ ],
+ "approximations": []
+}

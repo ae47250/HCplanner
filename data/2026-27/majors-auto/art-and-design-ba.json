@@ -1,0 +1,166 @@
+{
+ "id": "art-and-design-ba",
+ "name": "Art and Design (BA)",
+ "auto": true,
+ "source": "HC-PF card art-and-design-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "ARTD 126",
+    "ARTD 171",
+    "ARTD 172"
+   ],
+   "id": "58",
+   "source": "art-and-design-ba:58"
+  },
+  {
+   "type": "choose_group",
+   "groups": [
+    [
+     [
+      "ARTD 227"
+     ],
+     [
+      "ARTD 327"
+     ],
+     [
+      "ARTD 427"
+     ]
+    ],
+    [
+     [
+      "ARTD 210"
+     ],
+     [
+      "ARTD 310"
+     ],
+     [
+      "ARTD 410"
+     ]
+    ],
+    [
+     [
+      "ARTD 213"
+     ],
+     [
+      "ARTD 313"
+     ],
+     [
+      "ARTD 413"
+     ]
+    ],
+    [
+     [
+      "ARTD 248"
+     ],
+     [
+      "ARTD 348"
+     ],
+     [
+      "ARTD 448"
+     ]
+    ],
+    [
+     [
+      "ARTD 237"
+     ],
+     [
+      "ARTD 337"
+     ],
+     [
+      "ARTD 437"
+     ]
+    ],
+    [
+     [
+      "ARTD 236"
+     ],
+     [
+      "ARTD 336"
+     ],
+     [
+      "ARTD 436"
+     ]
+    ],
+    [
+     [
+      "ARTD 126"
+     ],
+     [
+      "ARTD 226"
+     ],
+     [
+      "ARTD 326"
+     ]
+    ],
+    [
+     [
+      "ARTD 231"
+     ],
+     [
+      "ARTD 331"
+     ],
+     [
+      "ARTD 431"
+     ]
+    ]
+   ],
+   "id": "59",
+   "source": "art-and-design-ba:59"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "ARTD 402"
+   ],
+   "id": "60",
+   "source": "art-and-design-ba:60"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "ARTD 471"
+   ],
+   "id": "61",
+   "source": "art-and-design-ba:61"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ARTD 307"
+   ],
+   "id": "62",
+   "source": "art-and-design-ba:62"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ARTH 112",
+    "ARTH 328",
+    "ARTH 339",
+    "ARTH 343",
+    "ARTH 344",
+    "ARTH 345"
+   ],
+   "id": "63",
+   "source": "art-and-design-ba:63"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ARTH 111",
+    "ARTH 210",
+    "ARTH 212"
+   ],
+   "id": "64",
+   "source": "art-and-design-ba:64"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": []
+}

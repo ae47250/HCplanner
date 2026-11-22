@@ -1,0 +1,118 @@
+{
+ "id": "psychology-ba",
+ "name": "Psychology (BA)",
+ "auto": true,
+ "source": "HC-PF card psychology-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "PSY 111"
+   ],
+   "id": "61",
+   "source": "psychology-ba:61"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "PSY 162",
+    "PSY 164"
+   ],
+   "id": "62",
+   "source": "psychology-ba:62"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "PSY 217",
+    "MAT 217"
+   ],
+   "id": "63",
+   "source": "psychology-ba:63"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "PSY 220"
+   ],
+   "id": "64",
+   "source": "psychology-ba:64"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "PSY 231",
+    "PSY 233",
+    "PSY 234",
+    "PSY 244",
+    "PSY 247"
+   ],
+   "id": "65",
+   "source": "psychology-ba:65"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "PSY 333",
+    "PSY 334",
+    "PSY 337"
+   ],
+   "id": "66",
+   "source": "psychology-ba:66"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "PSY 332",
+    "PSY 336",
+    "PSY 346",
+    "PSY 347",
+    "PSY 348"
+   ],
+   "id": "67",
+   "source": "psychology-ba:67"
+  },
+  {
+   "type": "choose",
+   "n": 2,
+   "departments": [
+    "PSY"
+   ],
+   "id": "68",
+   "source": "psychology-ba:68"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "PSY 401"
+   ],
+   "id": "69",
+   "source": "psychology-ba:69"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "PSY 462"
+   ],
+   "id": "70",
+   "source": "psychology-ba:70"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "BIO 165"
+   ],
+   "id": "71",
+   "source": "psychology-ba:71"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": []
+}

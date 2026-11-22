@@ -1,0 +1,75 @@
+{
+ "id": "sports-management-ba",
+ "name": "Sports Management (BA)",
+ "auto": true,
+ "source": "HC-PF card sports-management-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "BUSN 211",
+    "BUSN 215",
+    "BUSN 325"
+   ],
+   "id": "58",
+   "source": "sports-management-ba:58"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "SMGT 216",
+    "SMGT 320",
+    "SMGT 332",
+    "SMGT 357",
+    "SMGT 412"
+   ],
+   "id": "59",
+   "source": "sports-management-ba:59"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "COM 319"
+   ],
+   "id": "60",
+   "source": "sports-management-ba:60"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "KIP 330"
+   ],
+   "id": "61",
+   "source": "sports-management-ba:61"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "MAT 217",
+    "MAT 327",
+    "ECO 257",
+    "PSY 217"
+   ],
+   "id": "62",
+   "source": "sports-management-ba:62"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "BUSN 328",
+    "SOC 334",
+    "COM 246",
+    "COM 342",
+    "COM 351",
+    "KIP 324"
+   ],
+   "id": "63",
+   "source": "sports-management-ba:63"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": []
+}

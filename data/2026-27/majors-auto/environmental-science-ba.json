@@ -1,0 +1,295 @@
+{
+ "id": "environmental-science-ba",
+ "name": "Environmental Science (BA)",
+ "auto": true,
+ "source": "HC-PF card environmental-science-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "ENV 201"
+   ],
+   "id": "64",
+   "source": "environmental-science-ba:64"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "ENV 265"
+   ],
+   "id": "65",
+   "source": "environmental-science-ba:65"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "ENV 401"
+   ],
+   "id": "66",
+   "source": "environmental-science-ba:66"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ENV 457",
+    "ENV 471"
+   ],
+   "id": "67",
+   "source": "environmental-science-ba:67"
+  }
+ ],
+ "tracks": {
+  "Environmental Biology": [
+   {
+    "type": "all",
+    "courses": [
+     "BIO 161",
+     "BIO 185",
+     "BIO 221",
+     "BIO 231"
+    ],
+    "id": "68",
+    "source": "environmental-science-ba:68"
+   },
+   {
+    "type": "choose",
+    "n": 4,
+    "courses": [
+     "BIO 214",
+     "BIO 225",
+     "BIO 227",
+     "BIO 234",
+     "BIO 235",
+     "BIO 312",
+     "BIO 313",
+     "BIO 314",
+     "BIO 315",
+     "BIO 316",
+     "BIO 317",
+     "BIO 332",
+     "BIO 333",
+     "BIO 335"
+    ],
+    "id": "69",
+    "source": "environmental-science-ba:69"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "CHE 161"
+    ],
+    "id": "70",
+    "source": "environmental-science-ba:70"
+   }
+  ],
+  "Environmental Geology": [
+   {
+    "type": "all",
+    "courses": [
+     "GEO 235"
+    ],
+    "id": "81",
+    "source": "environmental-science-ba:81"
+   },
+   {
+    "type": "choose",
+    "n": 5,
+    "courses": [
+     "GEO 222",
+     "GEO 225",
+     "GEO 240",
+     "GEO 263",
+     "GEO 324",
+     "GEO 321",
+     "GEO 328",
+     "GEO 335",
+     "GEO 337"
+    ],
+    "id": "82",
+    "source": "environmental-science-ba:82"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "GEO 168",
+     "GEO 337",
+     "GEO 240"
+    ],
+    "id": "83",
+    "source": "environmental-science-ba:83"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "CHE 161"
+    ],
+    "id": "84",
+    "source": "environmental-science-ba:84"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "BIO 161",
+     "BIO 165"
+    ],
+    "id": "85",
+    "source": "environmental-science-ba:85"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "ENV 496"
+    ],
+    "id": "86",
+    "source": "environmental-science-ba:86"
+   }
+  ],
+  "Geochemistry": [
+   {
+    "type": "all",
+    "courses": [
+     "CHE 161",
+     "CHE 185",
+     "CHE 221",
+     "CHE 222",
+     "CHE 225"
+    ],
+    "id": "95",
+    "source": "environmental-science-ba:95"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "GEO 225"
+    ],
+    "id": "97",
+    "source": "environmental-science-ba:97"
+   },
+   {
+    "type": "choose",
+    "n": 2,
+    "courses": [
+     "GEO 235",
+     "GEO 321",
+     "GEO 328",
+     "GEO 335",
+     "GEO 337"
+    ],
+    "id": "99",
+    "source": "environmental-science-ba:99"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "GEO 168",
+     "GEO 240",
+     "GEO 337"
+    ],
+    "id": "100",
+    "source": "environmental-science-ba:100"
+   }
+  ],
+  "Geophysics": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "GEO 168",
+     "GEO 240",
+     "GEO 337"
+    ],
+    "id": "100",
+    "source": "environmental-science-ba:100"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "PHY 161",
+     "PHY 162"
+    ],
+    "id": "109",
+    "source": "environmental-science-ba:109"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "PHY 185",
+     "PHY 186"
+    ],
+    "id": "110",
+    "source": "environmental-science-ba:110"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "PHY 320",
+     "PHY 331"
+    ],
+    "id": "111",
+    "source": "environmental-science-ba:111"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "AST 166",
+     "PHY 332",
+     "PHY 341"
+    ],
+    "id": "112",
+    "source": "environmental-science-ba:112"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "GEO 324"
+    ],
+    "id": "113",
+    "source": "environmental-science-ba:113"
+   },
+   {
+    "type": "choose",
+    "n": 2,
+    "courses": [
+     "GEO 328",
+     "GEO 335",
+     "GEO 337"
+    ],
+    "id": "115",
+    "source": "environmental-science-ba:115"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "MAT 121"
+    ],
+    "id": "117",
+    "source": "environmental-science-ba:117"
+   }
+  ]
+ },
+ "unparsed": [
+  {
+   "groupId": "environmental-science-ba:71",
+   "text": "Geology cognate (choose 1) (course from another department): one of GEO 16X or GEO 222 Fundamentals of Geospatial Science or GEO 235 Earth Processes & Human Interaction.",
+   "reason": "course family written as 16X"
+  },
+  {
+   "groupId": "environmental-science-ba:80",
+   "text": "Introductory geology (any GEO 16X course): one of GEO 167 Our Dynamic Planet or GEO 168 Exploring the Geo of National Parks. Note: GEO 168 is itself a 16X course and is not open to students with prior credit in a GEO 16X course; the catalogue does not say whether it can also serve as the field cours",
+   "reason": "course family written as 16X"
+  },
+  {
+   "groupId": "environmental-science-ba:96",
+   "text": "One more chemistry (choose 1): one of CHE 311 Phys. Chem: Chemical Thermodynamics or CHE 324 Inorganic Chemistry: Structure or CHE 325 Instrumental Analysis or CHE 341 Biochemistry I or CHE 351. Note: CHE 351 has no course entry in the 2026-27 catalogue.",
+   "reason": "course not printed anywhere in the 2026-27 catalogue: ['CHE 351']"
+  }
+ ],
+ "approximations": []
+}

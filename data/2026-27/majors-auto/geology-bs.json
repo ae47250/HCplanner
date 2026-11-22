@@ -1,0 +1,121 @@
+{
+ "id": "geology-bs",
+ "name": "Geology (BS)",
+ "auto": true,
+ "source": "HC-PF card geology-bs, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "GEO 225"
+   ],
+   "id": "60",
+   "source": "geology-bs:60"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "GEO 235"
+   ],
+   "id": "61",
+   "source": "geology-bs:61"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "GEO 471"
+   ],
+   "id": "62",
+   "source": "geology-bs:62"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "GEO 337",
+    "GEO 240"
+   ],
+   "id": "63",
+   "source": "geology-bs:63"
+  },
+  {
+   "type": "choose",
+   "n": 4,
+   "departments": [
+    "GEO"
+   ],
+   "id": "64",
+   "source": "geology-bs:64"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "GEO 496"
+   ],
+   "id": "65",
+   "source": "geology-bs:65"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "BIO 161",
+    "CHE 161",
+    "CHE 185",
+    "CS 220"
+   ],
+   "id": "66",
+   "source": "geology-bs:66"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "MAT 121"
+   ],
+   "id": "67",
+   "source": "geology-bs:67"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "MAT 122",
+    "MAT 217",
+    "DSCI 110"
+   ],
+   "id": "68",
+   "source": "geology-bs:68"
+  },
+  {
+   "type": "choose_group",
+   "groups": [
+    [
+     [
+      "PHY 161"
+     ],
+     [
+      "PHY 185"
+     ]
+    ],
+    [
+     [
+      "PHY 162"
+     ],
+     [
+      "PHY 186"
+     ]
+    ]
+   ],
+   "id": "69",
+   "source": "geology-bs:69"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [
+  {
+   "groupId": "geology-bs:59",
+   "text": "Introductory 16X course (choose 1): one of GEO 167 Our Dynamic Planet or GEO 168 Exploring the Geo of National Parks. Note: The catalogue says \"one 16X course\" and names no courses; these are the 16X courses with a 2026-27 entry. GEO 168 needs the instructor's permission.",
+   "reason": "course family written as 16X"
+  }
+ ],
+ "approximations": []
+}

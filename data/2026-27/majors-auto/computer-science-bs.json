@@ -1,0 +1,164 @@
+{
+ "id": "computer-science-bs",
+ "name": "Computer Science (BS)",
+ "auto": true,
+ "source": "HC-PF card computer-science-bs, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "CS 220",
+    "CS 223",
+    "CS 231",
+    "CS 315",
+    "CS 321",
+    "CS 327"
+   ],
+   "id": "60",
+   "source": "computer-science-bs:60"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "CS 340",
+    "CS 345"
+   ],
+   "id": "61",
+   "source": "computer-science-bs:61"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "CS 229",
+    "CS 328"
+   ],
+   "id": "62",
+   "source": "computer-science-bs:62"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "CS 323",
+    "CS 325"
+   ],
+   "id": "63",
+   "source": "computer-science-bs:63"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "CS 461"
+   ],
+   "id": "64",
+   "source": "computer-science-bs:64"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "CS 497"
+   ],
+   "id": "65",
+   "source": "computer-science-bs:65"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "departments": [
+    "CS"
+   ],
+   "min_each_level": 200,
+   "id": "66",
+   "source": "computer-science-bs:66"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "MAT 121",
+    "MAT 122",
+    "MAT 243"
+   ],
+   "id": "67",
+   "source": "computer-science-bs:67"
+  },
+  {
+   "type": "choose",
+   "n": 2,
+   "courses": [
+    "MAT 224",
+    "MAT 320",
+    "MAT 327",
+    "MAT 343"
+   ],
+   "id": "68",
+   "source": "computer-science-bs:68"
+  },
+  {
+   "type": "choose_group",
+   "groups": [
+    [
+     [
+      "BIO 161"
+     ],
+     [
+      "BIO 185"
+     ]
+    ],
+    [
+     [
+      "CHE 161"
+     ],
+     [
+      "CHE 185"
+     ]
+    ],
+    [
+     [
+      "GEO 161",
+      "GEO 162",
+      "GEO 163"
+     ],
+     [
+      "GEO 224",
+      "GEO 323",
+      "GEO 327",
+      "GEO 328",
+      "GEO 334"
+     ]
+    ],
+    [
+     [
+      "BIO 165",
+      "BIO 185",
+      "KIP 161"
+     ],
+     [
+      "KIP 215"
+     ]
+    ],
+    [
+     [
+      "PHY 162"
+     ],
+     [
+      "PHY 186"
+     ]
+    ],
+    [
+     [
+      "PSY 162"
+     ],
+     [
+      "PSY 164"
+     ]
+    ]
+   ],
+   "id": "69",
+   "source": "computer-science-bs:69"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": []
+}

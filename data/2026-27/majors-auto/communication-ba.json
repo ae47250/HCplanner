@@ -1,0 +1,411 @@
+{
+ "id": "communication-ba",
+ "name": "Communication (BA)",
+ "auto": true,
+ "source": "HC-PF card communication-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "COM 212"
+   ],
+   "id": "69",
+   "source": "communication-ba:69"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "COM 330"
+   ],
+   "id": "70",
+   "source": "communication-ba:70"
+  }
+ ],
+ "tracks": {
+  "Communication (general)": [
+   {
+    "type": "all",
+    "courses": [
+     "COM 324"
+    ],
+    "id": "71",
+    "source": "communication-ba:71"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "COM 242",
+     "COM 243",
+     "COM 246",
+     "COM 251",
+     "COM 345",
+     "COM 351"
+    ],
+    "id": "72",
+    "source": "communication-ba:72"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "COM 323",
+     "COM 325",
+     "COM 328",
+     "COM 342",
+     "COM 350"
+    ],
+    "id": "73",
+    "source": "communication-ba:73"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "COM 318",
+     "COM 319",
+     "COM 320",
+     "COM 327",
+     "COM 346"
+    ],
+    "id": "74",
+    "source": "communication-ba:74"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "COM 461",
+     "COM 463"
+    ],
+    "id": "75",
+    "source": "communication-ba:75"
+   },
+   {
+    "type": "choose",
+    "n": 3,
+    "departments": [
+     "COM"
+    ],
+    "id": "76",
+    "source": "communication-ba:76"
+   }
+  ],
+  "Public Relations": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "COM 461",
+     "COM 463"
+    ],
+    "id": "75",
+    "source": "communication-ba:75"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "COM 246",
+     "COM 251",
+     "COM 320",
+     "COM 324"
+    ],
+    "id": "107",
+    "source": "communication-ba:107"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "COM 328",
+     "COM 350"
+    ],
+    "id": "108",
+    "source": "communication-ba:108"
+   },
+   {
+    "type": "choose",
+    "n": 3,
+    "courses": [
+     "COM 211",
+     "COM 242",
+     "COM 240",
+     "COM 243",
+     "COM 251",
+     "COM 318",
+     "COM 319",
+     "COM 323",
+     "COM 325",
+     "COM 327",
+     "COM 328",
+     "COM 342",
+     "COM 350",
+     "COM 351",
+     "COM 352",
+     "COM 357"
+    ],
+    "id": "109",
+    "source": "communication-ba:109"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "departments": [
+     "COM"
+    ],
+    "min_each_level": 300,
+    "id": "110",
+    "source": "communication-ba:110"
+   }
+  ],
+  "Media": [
+   {
+    "type": "all",
+    "courses": [
+     "COM 242"
+    ],
+    "id": "83",
+    "source": "communication-ba:83"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "COM 240",
+     "COM 318"
+    ],
+    "id": "84",
+    "source": "communication-ba:84"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "COM 342",
+     "COM 350"
+    ],
+    "id": "85",
+    "source": "communication-ba:85"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "COM 164",
+     "COM 240",
+     "COM 250",
+     "COM 318",
+     "COM 320",
+     "COM 321",
+     "COM 325",
+     "COM 350",
+     "ARTD 224",
+     "ENG 181",
+     "THR 115"
+    ],
+    "id": "86",
+    "source": "communication-ba:86"
+   },
+   {
+    "type": "choose",
+    "n": 4,
+    "courses": [
+     "COM 049",
+     "COM 101",
+     "COM 210",
+     "COM 243",
+     "COM 246",
+     "COM 251",
+     "COM 342",
+     "COM 345",
+     "COM 351",
+     "COM 357",
+     "ARTD 213",
+     "ARTD 237",
+     "ARTD 310",
+     "ARTD 313",
+     "ARTD 337",
+     "ARTD 410",
+     "ARTD 437",
+     "ENG 184",
+     "ENG 252",
+     "ENG 253",
+     "ENG 343",
+     "ENG 355",
+     "ENG 358",
+     "THR 125",
+     "THR 343"
+    ],
+    "id": "87",
+    "source": "communication-ba:87"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "departments": [
+     "COM"
+    ],
+    "min_each_level": 300,
+    "id": "88",
+    "source": "communication-ba:88"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "COM 463"
+    ],
+    "id": "89",
+    "source": "communication-ba:89"
+   }
+  ],
+  "Sports and Media": [
+   {
+    "type": "all",
+    "courses": [
+     "COM 240",
+     "COM 251",
+     "COM 351",
+     "COM 357"
+    ],
+    "id": "96",
+    "source": "communication-ba:96"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "COM 319",
+     "COM 346"
+    ],
+    "id": "97",
+    "source": "communication-ba:97"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "COM 328",
+     "COM 342"
+    ],
+    "id": "98",
+    "source": "communication-ba:98"
+   },
+   {
+    "type": "choose",
+    "n": 3,
+    "courses": [
+     "COM 049",
+     "COM 101",
+     "COM 210",
+     "COM 243",
+     "COM 246",
+     "COM 318",
+     "COM 319",
+     "COM 327",
+     "COM 342",
+     "COM 345",
+     "COM 346",
+     "COM 352",
+     "SOC 318",
+     "SOC 334",
+     "BUSN 216",
+     "BUSN 320"
+    ],
+    "id": "99",
+    "source": "communication-ba:99"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "COM 463"
+    ],
+    "id": "100",
+    "source": "communication-ba:100"
+   }
+  ],
+  "Law and Leadership": [
+   {
+    "type": "all",
+    "courses": [
+     "COM 319",
+     "COM 320",
+     "COM 324",
+     "COM 325",
+     "COM 350"
+    ],
+    "id": "118",
+    "source": "communication-ba:118"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "COM 251",
+     "COM 345"
+    ],
+    "id": "119",
+    "source": "communication-ba:119"
+   },
+   {
+    "type": "choose",
+    "n": 2,
+    "courses": [
+     "COM 163",
+     "COM 211",
+     "COM 319",
+     "COM 323",
+     "COM 325",
+     "COM 327",
+     "COM 328",
+     "COM 346",
+     "ANTH 259",
+     "ANTH 334",
+     "BUSN 215",
+     "BUSN 225",
+     "BUSN 333",
+     "ECO 221",
+     "ECO 224",
+     "ECO 234",
+     "ECO 331",
+     "ENV 265",
+     "PHI 237",
+     "PHI 234",
+     "HIS 223",
+     "HIS 230",
+     "HIS 330",
+     "HIS 334",
+     "HIS 337",
+     "THS 111"
+    ],
+    "id": "120",
+    "source": "communication-ba:120"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "departments": [
+     "COM"
+    ],
+    "id": "121",
+    "source": "communication-ba:121"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "COM 461"
+    ],
+    "id": "122",
+    "source": "communication-ba:122"
+   }
+  ]
+ },
+ "unparsed": [],
+ "approximations": [
+  {
+   "groupId": "communication-ba:76",
+   "notes": [
+    "department assumed to be the major's own"
+   ]
+  }
+ ]
+}

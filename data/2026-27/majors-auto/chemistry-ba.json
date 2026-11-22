@@ -1,0 +1,102 @@
+{
+ "id": "chemistry-ba",
+ "name": "Chemistry (BA)",
+ "auto": true,
+ "source": "HC-PF card chemistry-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "CHE 161",
+    "CHE 185",
+    "CHE 221",
+    "CHE 222",
+    "CHE 225"
+   ],
+   "id": "63",
+   "source": "chemistry-ba:63"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "CHE 311",
+    "CHE 312"
+   ],
+   "id": "64",
+   "source": "chemistry-ba:64"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "CHE 314",
+    "CHE 323"
+   ],
+   "id": "65",
+   "source": "chemistry-ba:65"
+  },
+  {
+   "type": "choose",
+   "n": 2,
+   "departments": [
+    "CHE"
+   ],
+   "exclude": [
+    "CHE 307",
+    "CHE 308",
+    "CHE 309"
+   ],
+   "id": "66",
+   "source": "chemistry-ba:66"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "CHE 471",
+    "CHE 472"
+   ],
+   "id": "67",
+   "source": "chemistry-ba:67"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "MAT 121"
+   ],
+   "id": "68",
+   "source": "chemistry-ba:68"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "PHY 161",
+    "PHY 162"
+   ],
+   "id": "69",
+   "source": "chemistry-ba:69"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "PHY 185",
+    "PHY 186"
+   ],
+   "id": "70",
+   "source": "chemistry-ba:70"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": [
+  {
+   "groupId": "chemistry-ba:66",
+   "notes": [
+    "department assumed to be the major's own"
+   ]
+  }
+ ]
+}

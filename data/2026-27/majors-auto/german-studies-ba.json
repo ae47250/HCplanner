@@ -1,0 +1,32 @@
+{
+ "id": "german-studies-ba",
+ "name": "German Studies (BA)",
+ "auto": true,
+ "source": "HC-PF card german-studies-ba, section 3",
+ "slots": [
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "GER 457",
+    "GER 471"
+   ],
+   "id": "51",
+   "source": "german-studies-ba:51"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [
+  {
+   "groupId": "german-studies-ba:50",
+   "text": "Number of courses: 8 courses.",
+   "reason": "total-count or department-judgement wording"
+  },
+  {
+   "groupId": "german-studies-ba:52",
+   "text": "German courses (a minimum of 5): a minimum of 5 in German, not including 115 and 116, at least 2 at the 300-level.",
+   "reason": "total-count or department-judgement wording"
+  }
+ ],
+ "approximations": []
+}

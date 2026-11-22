@@ -1,0 +1,37 @@
+{
+ "id": "history-ba",
+ "name": "History (BA)",
+ "auto": true,
+ "source": "HC-PF card history-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "HIS 372"
+   ],
+   "id": "53",
+   "source": "history-ba:53"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "HIS 471"
+   ],
+   "id": "54",
+   "source": "history-ba:54"
+  },
+  {
+   "type": "choose",
+   "n": 7,
+   "departments": [
+    "HIS"
+   ],
+   "max_100_level": 0,
+   "id": "55",
+   "source": "history-ba:55"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": []
+}

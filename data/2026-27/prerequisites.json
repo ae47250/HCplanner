@@ -2650,10 +2650,10 @@
   ]
  },
  "PHI 225": {
-  "text": "Sophomore standing or above or a 100- level Philosophy course",
+  "text": "Sophomore standing or above or a a 100-level Philosophy course",
   "all_of": [],
   "unparsed": [
-   "Sophomore standing or above or a 100- level Philosophy course"
+   "Sophomore standing or above or a a 100-level Philosophy course"
   ]
  },
  "PHI 244": {
@@ -2837,174 +2837,142 @@
  },
  "PLS 213": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [
-   [
-    "PLS 160"
-   ]
-  ],
-  "unparsed": []
+  "all_of": [],
+  "unparsed": [
+   "a 100-level Political Science course"
+  ]
  },
  "PLS 217": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [
-   [
-    "PLS 160"
-   ]
-  ],
-  "unparsed": []
+  "all_of": [],
+  "unparsed": [
+   "a 100-level Political Science course"
+  ]
  },
  "PLS 218": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [
-   [
-    "PLS 160"
-   ]
-  ],
-  "unparsed": []
+  "all_of": [],
+  "unparsed": [
+   "a 100-level Political Science course"
+  ]
  },
  "PLS 219": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [
-   [
-    "PLS 160"
-   ]
-  ],
-  "unparsed": []
+  "all_of": [],
+  "unparsed": [
+   "a 100-level Political Science course"
+  ]
  },
  "PLS 222": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [
-   [
-    "PLS 160"
-   ]
-  ],
-  "unparsed": []
+  "all_of": [],
+  "unparsed": [
+   "a 100-level Political Science course"
+  ]
  },
  "PLS 226": {
   "text": "a 100-level Political Science course except PLS 160",
-  "all_of": [
-   [
-    "PLS 160"
-   ]
-  ],
-  "unparsed": []
+  "all_of": [],
+  "unparsed": [
+   "a 100-level Political Science course"
+  ]
  },
  "PLS 231": {
-  "text": "Prerequisite: a 100 evel Political Science course (except PLS 160) or INS 161",
-  "all_of": [
-   [
-    "INS 161"
-   ]
-  ],
-  "unparsed": []
+  "text": "Prerequisite: a 100-level Political Science course (except PLS 160) or INS 161",
+  "all_of": [],
+  "unparsed": [
+   "Prerequisite: a 100-level Political Science course  or INS 161"
+  ]
  },
  "PLS 232": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [
-   [
-    "PLS 160"
-   ]
-  ],
-  "unparsed": []
+  "all_of": [],
+  "unparsed": [
+   "a 100-level Political Science course"
+  ]
  },
  "PLS 235": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [
-   [
-    "PLS 160"
-   ]
-  ],
-  "unparsed": []
+  "all_of": [],
+  "unparsed": [
+   "a 100-level Political Science course"
+  ]
  },
  "PLS 315": {
   "text": "a 100-level Political Science course except Pls 160 or a sociology gateway course",
   "all_of": [],
   "unparsed": [
-   "a 100-level Political Science course except Pls 160 or a sociology gateway course"
+   "a 100-level Political Science course  or a sociology gateway course"
   ]
  },
  "PLS 321": {
   "text": "any 100-level Political Science course except 160",
   "all_of": [],
   "unparsed": [
-   "any 100-level Political Science course except 160"
+   "any 100-level Political Science course"
   ]
  },
  "PLS 322": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [
-   [
-    "PLS 160"
-   ]
-  ],
-  "unparsed": []
+  "all_of": [],
+  "unparsed": [
+   "a 100-level Political Science course"
+  ]
  },
  "PLS 325": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [
-   [
-    "PLS 160"
-   ]
-  ],
-  "unparsed": []
+  "all_of": [],
+  "unparsed": [
+   "a 100-level Political Science course"
+  ]
  },
  "PLS 326": {
   "text": "a100-level Political Science course except Pls 160",
-  "all_of": [
-   [
-    "PLS 160"
-   ]
-  ],
-  "unparsed": []
+  "all_of": [],
+  "unparsed": [
+   "a100-level Political Science course"
+  ]
  },
  "PLS 327": {
   "text": "a 100-level Political Science course except PLS 160",
-  "all_of": [
-   [
-    "PLS 160"
-   ]
-  ],
-  "unparsed": []
+  "all_of": [],
+  "unparsed": [
+   "a 100-level Political Science course"
+  ]
  },
  "PLS 328": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [
-   [
-    "PLS 160"
-   ]
-  ],
-  "unparsed": []
+  "all_of": [],
+  "unparsed": [
+   "a 100-level Political Science course"
+  ]
  },
  "PLS 331": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [
-   [
-    "PLS 160"
-   ]
-  ],
-  "unparsed": []
- },
- "PLS 335": {
-  "text": "a 100- level Political Science course (except PLS 160) or INS 161",
   "all_of": [],
   "unparsed": [
-   "a 100- level Political Science course  or INS 161"
+   "a 100-level Political Science course"
+  ]
+ },
+ "PLS 335": {
+  "text": "a a 100-level Political Science course (except PLS 160) or INS 161",
+  "all_of": [],
+  "unparsed": [
+   "a a 100-level Political Science course  or INS 161"
   ]
  },
  "PLS 337": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [
-   [
-    "PLS 160"
-   ]
-  ],
-  "unparsed": []
+  "all_of": [],
+  "unparsed": [
+   "a 100-level Political Science course"
+  ]
  },
  "PLS 359": {
   "text": "a 100-level Political Science course except Pls 160 or a sociology gateway course",
   "all_of": [],
   "unparsed": [
-   "a 100-level Political Science course except Pls 160 or a sociology gateway course"
+   "a 100-level Political Science course  or a sociology gateway course"
   ]
  },
  "PSY 162": {

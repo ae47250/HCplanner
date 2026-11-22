@@ -1,0 +1,103 @@
+{
+ "id": "computer-science-ba",
+ "name": "Computer Science (BA)",
+ "auto": true,
+ "source": "HC-PF card computer-science-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "CS 220",
+    "CS 223"
+   ],
+   "id": "58",
+   "source": "computer-science-ba:58"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "CS 231"
+   ],
+   "id": "59",
+   "source": "computer-science-ba:59"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "CS 315"
+   ],
+   "id": "60",
+   "source": "computer-science-ba:60"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "CS 321"
+   ],
+   "id": "61",
+   "source": "computer-science-ba:61"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "CS 327"
+   ],
+   "id": "62",
+   "source": "computer-science-ba:62"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "CS 340",
+    "CS 345"
+   ],
+   "id": "63",
+   "source": "computer-science-ba:63"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "CS 461"
+   ],
+   "id": "64",
+   "source": "computer-science-ba:64"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "CS 497"
+   ],
+   "id": "65",
+   "source": "computer-science-ba:65"
+  },
+  {
+   "type": "choose",
+   "n": 3,
+   "departments": [
+    "CS"
+   ],
+   "min_at_level": [
+    {
+     "level": 300,
+     "n": 2
+    }
+   ],
+   "min_each_level": 200,
+   "id": "66",
+   "source": "computer-science-ba:66"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "MAT 243"
+   ],
+   "id": "67",
+   "source": "computer-science-ba:67"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": []
+}

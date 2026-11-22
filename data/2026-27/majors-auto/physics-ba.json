@@ -1,0 +1,79 @@
+{
+ "id": "physics-ba",
+ "name": "Physics (BA)",
+ "auto": true,
+ "source": "HC-PF card physics-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "PHY 162",
+    "PHY 186"
+   ],
+   "id": "57",
+   "source": "physics-ba:57"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "PHY 225",
+    "PHY 245",
+    "PHY 320",
+    "PHY 331",
+    "PHY 332",
+    "PHY 340",
+    "PHY 432"
+   ],
+   "id": "58",
+   "source": "physics-ba:58"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "PHY 301"
+   ],
+   "id": "59",
+   "source": "physics-ba:59"
+  },
+  {
+   "type": "choose_group",
+   "groups": [
+    [
+     [
+      "PHY 471"
+     ]
+    ],
+    [
+     [
+      "PHY 408"
+     ],
+     [
+      "PHY 409"
+     ]
+    ]
+   ],
+   "id": "60",
+   "source": "physics-ba:60"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "MAT 121",
+    "MAT 122"
+   ],
+   "id": "61",
+   "source": "physics-ba:61"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "PHY 499"
+   ],
+   "id": "62",
+   "source": "physics-ba:62"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": []
+}

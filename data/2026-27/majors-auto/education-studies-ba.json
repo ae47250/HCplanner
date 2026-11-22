@@ -1,0 +1,126 @@
+{
+ "id": "education-studies-ba",
+ "name": "Education Studies (BA)",
+ "auto": true,
+ "source": "HC-PF card education-studies-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "EDU 221"
+   ],
+   "id": "54",
+   "source": "education-studies-ba:54"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "EDU 231"
+   ],
+   "id": "55",
+   "source": "education-studies-ba:55"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "EDU 252"
+   ],
+   "id": "56",
+   "source": "education-studies-ba:56"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "EDU 330"
+   ],
+   "id": "57",
+   "source": "education-studies-ba:57"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "EDU 461"
+   ],
+   "id": "58",
+   "source": "education-studies-ba:58"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "PSY 244",
+    "PSY 247"
+   ],
+   "id": "60",
+   "source": "education-studies-ba:60"
+  }
+ ],
+ "tracks": {
+  "Social Justice theme": [
+   {
+    "type": "all",
+    "courses": [
+     "EDU 240",
+     "SOC 164",
+     "SOC 228",
+     "SOC 318"
+    ],
+    "id": "61",
+    "source": "education-studies-ba:61"
+   }
+  ],
+  "Learning theme": [
+   {
+    "type": "all",
+    "courses": [
+     "EDU 240",
+     "EDU 226",
+     "PSY 162"
+    ],
+    "id": "73",
+    "source": "education-studies-ba:73"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "PSY 231",
+     "PSY 233",
+     "PSY 347"
+    ],
+    "id": "74",
+    "source": "education-studies-ba:74"
+   }
+  ],
+  "Policy theme": [
+   {
+    "type": "all",
+    "courses": [
+     "EDU 254",
+     "PLS 161",
+     "PLS 213"
+    ],
+    "id": "86",
+    "source": "education-studies-ba:86"
+   },
+   {
+    "type": "choose",
+    "n": 1,
+    "departments": [
+     "PLS"
+    ],
+    "min_each_level": 200,
+    "id": "87",
+    "source": "education-studies-ba:87"
+   }
+  ]
+ },
+ "unparsed": [
+  {
+   "groupId": "education-studies-ba:59",
+   "text": "Cognate course: the catalog prints \u201cPSY 11\u201d; the catalog\u2019s course list has no PSY 11 entry. Other Education pathway text uses PSY 111, but this entry does not confirm the intended correction. The second cognate is one of PSY 244 or PSY 247.",
+   "reason": "the card marks this line as a gap in the source (catalogue text unclear); not guessed"
+  }
+ ],
+ "approximations": []
+}

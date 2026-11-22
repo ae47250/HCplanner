@@ -1,0 +1,123 @@
+{
+ "id": "engineering-bs",
+ "name": "Engineering (BS)",
+ "auto": true,
+ "source": "HC-PF card engineering-bs, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "CHE 161",
+    "CS 220",
+    "MAT 121",
+    "MAT 122",
+    "PHY 162",
+    "PHY 186",
+    "PHY 245"
+   ],
+   "id": "62",
+   "source": "engineering-bs:62"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "ENGR 190",
+    "ENGR 250"
+   ],
+   "id": "63",
+   "source": "engineering-bs:63"
+  },
+  {
+   "type": "choose_group",
+   "groups": [
+    [
+     [
+      "ENGR 471"
+     ]
+    ],
+    [
+     [
+      "ENGR 408"
+     ],
+     [
+      "ENGR 409"
+     ]
+    ]
+   ],
+   "id": "64",
+   "source": "engineering-bs:64"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "ENGR 311"
+   ],
+   "id": "65",
+   "source": "engineering-bs:65"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "ENGR 401"
+   ],
+   "id": "66",
+   "source": "engineering-bs:66"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ENGR 315",
+    "ENGR 321",
+    "ENGR 347",
+    "ENGR 414",
+    "ENGR 418",
+    "ENGR 422"
+   ],
+   "id": "67",
+   "source": "engineering-bs:67"
+  },
+  {
+   "type": "choose",
+   "n": 2,
+   "courses": [
+    "BIO 161",
+    "BIO 185",
+    "CHE 185",
+    "CHE 221",
+    "CHE 222",
+    "CHE 225",
+    "GEO 167",
+    "GEO 324",
+    "MAT 221",
+    "MAT 243",
+    "PHY 225",
+    "PHY 320",
+    "PHY 331",
+    "PHY 332",
+    "PHY 340",
+    "PHY 341",
+    "PHY 432"
+   ],
+   "id": "68",
+   "source": "engineering-bs:68"
+  },
+  {
+   "type": "choose",
+   "n": 4,
+   "courses": [
+    "CS 223",
+    "CS 231",
+    "CS 315",
+    "CS 340",
+    "CS 345",
+    "CS 362"
+   ],
+   "id": "69",
+   "source": "engineering-bs:69"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": []
+}

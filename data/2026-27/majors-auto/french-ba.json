@@ -1,0 +1,27 @@
+{
+ "id": "french-ba",
+ "name": "French (BA)",
+ "auto": true,
+ "source": "HC-PF card french-ba, section 3",
+ "slots": [
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "FRE 457",
+    "FRE 471"
+   ],
+   "id": "48",
+   "source": "french-ba:48"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [
+  {
+   "groupId": "french-ba:47",
+   "text": "French courses: 8 French courses, not including 115, 116, or 222, at least 3 of which must be at or above the 300 level.",
+   "reason": "unclear whether the count includes courses named elsewhere in the major"
+  }
+ ],
+ "approximations": []
+}

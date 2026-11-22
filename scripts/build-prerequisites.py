@@ -35,7 +35,9 @@ for i, m in enumerate(ms):
     r = re.search(r"Prerequisites?:\s*(.*?)(?:\.\s+(?=[A-Z])|\.$)", body)
     if not r: continue
     raw = r.group(1)
+    raw = re.sub(r"(?:\ba ?)?(\d00)[- ]*e?vel\b|(\d00)- level", lambda m: f"a {m.group(1) or m.group(2)}-level", raw)  # typos: "100 evel", "100- level"
     clean = re.sub(r"\((?:except|or above)[^)]*\)", "", raw)  # "(except PLS 160)", "(or above)"
+    clean = re.sub(r"\bexcept\s+(?:[A-Za-z]{2,4}\s+)?\d{3}\b", "", clean)  # "except Pls 160": a course that does NOT qualify, not one that is required
     all_of, unparsed = [], []
     if re.search(r";\s*or\b", raw):  # "X; or Y" = two whole alternatives: too complex, flag it
         result[code] = {"text": raw, "all_of": [], "unparsed": [raw]}; continue

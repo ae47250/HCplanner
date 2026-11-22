@@ -1,0 +1,92 @@
+{
+ "id": "nursing-bs",
+ "name": "Nursing (BS)",
+ "auto": true,
+ "source": "HC-PF card nursing-bs, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "NUR 111"
+   ],
+   "id": "50",
+   "source": "nursing-bs:50"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "NUR 310",
+    "NUR 311",
+    "NUR 312",
+    "NUR 313",
+    "NUR 314",
+    "NUR 315",
+    "NUR 316"
+   ],
+   "id": "51",
+   "source": "nursing-bs:51"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "NUR 462"
+   ],
+   "id": "52",
+   "source": "nursing-bs:52"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "KIP 162",
+    "KIP 186"
+   ],
+   "id": "53",
+   "source": "nursing-bs:53"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "KIP 230",
+    "APHY 201",
+    "KIP 162",
+    "KIP 186",
+    "KIP 215"
+   ],
+   "id": "54",
+   "source": "nursing-bs:54"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "CHE 161",
+    "BIOL 201",
+    "BIOL 211"
+   ],
+   "id": "55",
+   "source": "nursing-bs:55"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "COM 211",
+    "COM 327"
+   ],
+   "id": "56",
+   "source": "nursing-bs:56"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "PSY 111"
+   ],
+   "id": "57",
+   "source": "nursing-bs:57"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": []
+}

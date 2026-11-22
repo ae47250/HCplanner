@@ -1,0 +1,85 @@
+{
+ "id": "theatre-ba",
+ "name": "Theatre (BA)",
+ "auto": true,
+ "source": "HC-PF card theatre-ba, section 3",
+ "slots": [
+  {
+   "type": "all",
+   "courses": [
+    "THR 051"
+   ],
+   "id": "52",
+   "source": "theatre-ba:52"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "THR 114"
+   ],
+   "id": "53",
+   "source": "theatre-ba:53"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "THR 121"
+   ],
+   "id": "54",
+   "source": "theatre-ba:54"
+  },
+  {
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "THR 122",
+    "THR 222"
+   ],
+   "id": "55",
+   "source": "theatre-ba:55"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "THR 125"
+   ],
+   "id": "56",
+   "source": "theatre-ba:56"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "THR 305"
+   ],
+   "id": "57",
+   "source": "theatre-ba:57"
+  },
+  {
+   "type": "choose",
+   "n": 4,
+   "departments": [
+    "THR"
+   ],
+   "min_at_level": [
+    {
+     "level": 200,
+     "n": 3
+    }
+   ],
+   "min_each_level": 200,
+   "id": "58",
+   "source": "theatre-ba:58"
+  },
+  {
+   "type": "all",
+   "courses": [
+    "THR 471"
+   ],
+   "id": "59",
+   "source": "theatre-ba:59"
+  }
+ ],
+ "tracks": null,
+ "unparsed": [],
+ "approximations": []
+}
