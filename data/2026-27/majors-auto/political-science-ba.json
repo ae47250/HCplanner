@@ -7,14 +7,13 @@
   {
    "type": "choose",
    "n": 1,
-   "courses": [
-    "PLS 160",
-    "PLS 118",
-    "PLS 161",
-    "PLS 162",
-    "PLS 163",
-    "PLS 164"
+   "departments": [
+    "PLS"
    ],
+   "exclude": [
+    "PLS 160"
+   ],
+   "only_level": 100,
    "id": "53",
    "source": "political-science-ba:53"
   },
@@ -74,7 +73,8 @@
   {
    "groupId": "political-science-ba:58",
    "notes": [
-    "department assumed to be the major's own"
+    "department assumed to be the major's own",
+    "read 'at least three at the 300 level' as that level or above"
    ]
   }
  ]

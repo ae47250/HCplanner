@@ -90,7 +90,8 @@
     "MAT 113",
     "MAT 210",
     "MAT 212",
-    "MAT 217"
+    "MAT 217",
+    "MAT 243"
    ],
    "min_at_level": [
     {
@@ -98,7 +99,6 @@
      "n": 1
     }
    ],
-   "min_each_level": 300,
    "id": "68",
    "source": "mathematics-ba:68"
   },

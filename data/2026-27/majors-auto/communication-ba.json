@@ -236,6 +236,12 @@
      "THR 125",
      "THR 343"
     ],
+    "min_at_level": [
+     {
+      "level": 300,
+      "n": 2
+     }
+    ],
     "id": "87",
     "source": "communication-ba:87"
    },
@@ -405,6 +411,12 @@
    "groupId": "communication-ba:76",
    "notes": [
     "department assumed to be the major's own"
+   ]
+  },
+  {
+   "groupId": "communication-ba:87",
+   "notes": [
+    "read 'at least two at 300/400 level' as that level or above"
    ]
   }
  ]

@@ -39,6 +39,12 @@
     "THS 321",
     "THS 326"
    ],
+   "min_at_level": [
+    {
+     "level": 300,
+     "n": 1
+    }
+   ],
    "id": "47",
    "source": "gender-studies-ba:47"
   }

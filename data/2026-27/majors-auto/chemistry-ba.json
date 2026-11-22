@@ -45,8 +45,10 @@
    "exclude": [
     "CHE 307",
     "CHE 308",
-    "CHE 309"
+    "CHE 309",
+    "CHE 357"
    ],
+   "min_each_level": 300,
    "id": "66",
    "source": "chemistry-ba:66"
   },
@@ -95,7 +97,8 @@
   {
    "groupId": "chemistry-ba:66",
    "notes": [
-    "department assumed to be the major's own"
+    "department assumed to be the major's own",
+    "read 'electives at the 300-level' as that level or above"
    ]
   }
  ]

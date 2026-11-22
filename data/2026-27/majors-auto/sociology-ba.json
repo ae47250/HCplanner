@@ -58,17 +58,18 @@
    "departments": [
     "SOC"
    ],
-   "min_at_level": [
+   "min_at_exact_level": [
     {
      "level": 200,
      "n": 2
-    },
+    }
+   ],
+   "min_at_level": [
     {
      "level": 300,
      "n": 3
     }
    ],
-   "min_each_level": 300,
    "id": "61",
    "source": "sociology-ba:61"
   }

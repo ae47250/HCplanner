@@ -59,7 +59,8 @@
     "SPA"
    ],
    "exclude": [
-    "SPA 115"
+    "SPA 115",
+    "SPA 116"
    ],
    "id": "57",
    "source": "spanish-ba:57"
@@ -88,7 +89,9 @@
   {
    "groupId": "spanish-ba:56",
    "notes": [
-    "department assumed to be the major's own"
+    "department assumed to be the major's own",
+    "read 'course at the 400 level' as that level or above",
+    "read 'course at the 400 level' as that level or above"
    ]
   },
   {

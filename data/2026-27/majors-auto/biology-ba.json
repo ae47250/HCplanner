@@ -33,7 +33,8 @@
     "BIO 308",
     "BIO 309",
     "BIO 357",
-    "BIO 370"
+    "BIO 370",
+    "BIO 380"
    ],
    "min_at_level": [
     {
@@ -56,5 +57,12 @@
  ],
  "tracks": null,
  "unparsed": [],
- "approximations": []
+ "approximations": [
+  {
+   "groupId": "biology-ba:71",
+   "notes": [
+    "read 'two of which must be at the 300 level' as that level or above"
+   ]
+  }
+ ]
 }

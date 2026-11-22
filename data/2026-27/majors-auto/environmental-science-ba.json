@@ -71,6 +71,12 @@
      "BIO 333",
      "BIO 335"
     ],
+    "min_at_level": [
+     {
+      "level": 300,
+      "n": 2
+     }
+    ],
     "id": "69",
     "source": "environmental-science-ba:69"
    },
@@ -105,6 +111,12 @@
      "GEO 328",
      "GEO 335",
      "GEO 337"
+    ],
+    "min_at_level": [
+     {
+      "level": 300,
+      "n": 2
+     }
     ],
     "id": "82",
     "source": "environmental-science-ba:82"
@@ -177,6 +189,12 @@
      "GEO 328",
      "GEO 335",
      "GEO 337"
+    ],
+    "min_at_level": [
+     {
+      "level": 300,
+      "n": 1
+     }
     ],
     "id": "99",
     "source": "environmental-science-ba:99"
@@ -261,6 +279,12 @@
      "GEO 335",
      "GEO 337"
     ],
+    "min_at_level": [
+     {
+      "level": 300,
+      "n": 1
+     }
+    ],
     "id": "115",
     "source": "environmental-science-ba:115"
    },
@@ -291,5 +315,12 @@
    "reason": "course not printed anywhere in the 2026-27 catalogue: ['CHE 351']"
   }
  ],
- "approximations": []
+ "approximations": [
+  {
+   "groupId": "environmental-science-ba:69",
+   "notes": [
+    "read 'two at 300-level' as that level or above"
+   ]
+  }
+ ]
 }

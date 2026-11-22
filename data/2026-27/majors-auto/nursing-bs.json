@@ -15,20 +15,6 @@
   {
    "type": "all",
    "courses": [
-    "NUR 310",
-    "NUR 311",
-    "NUR 312",
-    "NUR 313",
-    "NUR 314",
-    "NUR 315",
-    "NUR 316"
-   ],
-   "id": "51",
-   "source": "nursing-bs:51"
-  },
-  {
-   "type": "all",
-   "courses": [
     "NUR 462"
    ],
    "id": "52",
@@ -87,6 +73,12 @@
   }
  ],
  "tracks": null,
- "unparsed": [],
+ "unparsed": [
+  {
+   "groupId": "nursing-bs:51",
+   "text": "Upper-level nursing courses (NUR 312, 313, 314 and 315 need admission to the post-licensure BSN program; NUR 310, 311 and 316 need permission of the instructor): NUR 310 Found. for Prof Nursing Practice, NUR 311 Nursing Leadership and Management, NUR 312 Translational Evidence-Based Practice, NUR 31",
+   "reason": "level condition the engine could not read"
+  }
+ ],
  "approximations": []
 }

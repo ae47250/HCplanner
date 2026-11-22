@@ -109,9 +109,12 @@ for s in major["slots"]:
         pool = [c for c in pool if c not in named and units(c) >= 1  # A5, A8
                 and not GENERIC_TITLE.search((CATALOGUE_COURSES.get(c) or {}).get("title") or "")
                 and c not in s.get("exclude", []) and level(c) >= s.get("min_each_level", 0)
+                and (s.get("only_level") is None or level(c) == s["only_level"])
                 and (CATALOGUE_COURSES.get(c) or CORE.get(c))]
     else:
         pool = list(s["courses"])
+    if s["type"] != "all":  # level filters apply to list slots too ("one 300-level course from the list")
+        pool = [c for c in pool if level(c) >= s.get("min_each_level", 0) and (s.get("only_level") is None or level(c) == s["only_level"])]
     for c in pool:
         m[(c, s["id"])] = pulp.LpVariable(f"m_{len(m)}", cat="Binary")
         P += m[(c, s["id"])] <= x[c]
@@ -122,8 +125,10 @@ for s in major["slots"]:
         P += pulp.lpSum(m[(c, s["id"])] for c in pool if dept(c) != o["department"]) >= o["n"]
     if s.get("max_100_level") is not None:
         P += pulp.lpSum(m[(c, s["id"])] for c in pool if level(c) == 100) <= s["max_100_level"]
-    for ml in s.get("min_at_level", []):
+    for ml in s.get("min_at_level", []):  # at least n courses at level L or above
         P += pulp.lpSum(m[(c, s["id"])] for c in pool if level(c) >= ml["level"]) >= ml["n"]
+    for ml in s.get("min_at_exact_level", []):  # at least n courses at exactly level L ("two at the 200 level")
+        P += pulp.lpSum(m[(c, s["id"])] for c in pool if level(c) == ml["level"]) >= ml["n"]
 for a, b in CROSS:  # the same course under two numbers can be taken only once
     if a in x and b in x:
         P += x[a] + x[b] <= 1

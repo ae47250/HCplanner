@@ -32,12 +32,14 @@
    "type": "choose",
    "n": 1,
    "departments": [
-    "BIO"
+    "CHE"
    ],
    "exclude": [
-    "BIO 308",
-    "BIO 309"
+    "CHE 308",
+    "CHE 309",
+    "CHE 372"
    ],
+   "min_each_level": 300,
    "id": "62",
    "source": "biochemistry-ba:62"
   },
@@ -122,7 +124,7 @@
   {
    "groupId": "biochemistry-ba:62",
    "notes": [
-    "department assumed to be the major's own"
+    "read 'elective at the 300 level' as that level or above"
    ]
   }
  ]
