@@ -1,0 +1,49 @@
+{
+  "id": "business-ba",
+  "name": "Business (BA)",
+  "source": "Catalogue 2026-27 p.69 Business major tracks; HC-PF card business-ba lines 68-147",
+  "common": [
+    {"id": "management-law", "type": "all", "courses": ["BUSN 211", "BUSN 215"], "source": "business-ba:68"},
+    {"id": "accounting-finance", "type": "all", "courses": ["BUSN 325", "BUSN 327"], "source": "business-ba:69"},
+    {"id": "culminating", "type": "all", "courses": ["BUSN 411"], "source": "business-ba:70"},
+    {"id": "eco-principles", "type": "all", "courses": ["ECO 113", "ECO 114"], "source": "business-ba:71"},
+    {"id": "internship-or-alternative", "type": "choose", "n": 1, "courses": ["BUSN 357", "BUSN 323", "BUSN 326", "BUSN 329", "BUSN 351"], "source": "business-ba:73"}
+  ],
+  "tracks": {
+    "Business (no track)": [
+      {"id": "marketing", "type": "choose", "n": 1, "courses": ["BUSN 335", "BUSN 352"], "source": "business-ba:72"},
+      {"id": "statistics", "type": "choose", "n": 1, "courses": ["MAT 217", "MAT 327", "ECO 257", "PSY 217"], "source": "business-ba:75"},
+      {"id": "busn-elective", "type": "choose", "n": 1, "department": "BUSN", "source": "business-ba:74"}
+    ],
+    "Analytics": [
+      {"id": "marketing", "type": "choose", "n": 1, "courses": ["BUSN 335", "BUSN 352"], "source": "business-ba:72"},
+      {"id": "statistics", "type": "choose", "n": 1, "courses": ["MAT 217", "ECO 257", "PSY 217"], "source": "business-ba:86"},
+      {"id": "track-three", "type": "choose", "n": 3, "courses": ["BUSN 351", "DSCI 110", "MAT 327", "CS 229"], "source": "business-ba:87"}
+    ],
+    "Finance": [
+      {"id": "marketing", "type": "choose", "n": 1, "courses": ["BUSN 335", "BUSN 352"], "source": "business-ba:72"},
+      {"id": "statistics", "type": "choose", "n": 1, "courses": ["MAT 217", "MAT 327", "ECO 257", "PSY 217"], "source": "business-ba:75"},
+      {"id": "track-three", "type": "choose", "n": 3, "courses": ["BUSN 323", "BUSN 351", "ECO 234", "ECO 321", "ECO 333"], "min_outside_department": {"department": "BUSN", "n": 1}, "source": "business-ba:99"}
+    ],
+    "International Business": [
+      {"id": "marketing", "type": "choose", "n": 1, "courses": ["BUSN 335", "BUSN 352"], "source": "business-ba:72"},
+      {"id": "statistics", "type": "choose", "n": 1, "courses": ["MAT 217", "MAT 327", "ECO 257", "PSY 217"], "source": "business-ba:75"},
+      {"id": "track-three", "type": "choose", "n": 3, "courses": ["ANTH 222", "ANTH 334", "ECO 333", "HIS 264", "INS 161", "PLS 217", "PLS 218", "PLS 231", "PLS 335"], "source": "business-ba:111"}
+    ],
+    "Management": [
+      {"id": "marketing", "type": "choose", "n": 1, "courses": ["BUSN 335", "BUSN 352"], "source": "business-ba:72"},
+      {"id": "statistics", "type": "choose", "n": 1, "courses": ["MAT 217", "MAT 327", "ECO 257", "PSY 217"], "source": "business-ba:75"},
+      {"id": "track-three", "type": "choose", "n": 3, "courses": ["BUSN 328", "BUSN 331", "BUSN 332", "BUSN 351", "COM 319", "ECO 331", "ECO 335", "PSY 231"], "min_outside_department": {"department": "BUSN", "n": 1}, "source": "business-ba:123"}
+    ],
+    "Marketing": [
+      {"id": "marketing", "type": "all", "courses": ["BUSN 335", "BUSN 352"], "source": "business-ba:132"},
+      {"id": "statistics", "type": "choose", "n": 1, "courses": ["MAT 217", "MAT 327", "ECO 257", "PSY 217"], "source": "business-ba:75"},
+      {"id": "track-two", "type": "choose", "n": 2, "courses": ["BUSN 331", "BUSN 351", "COM 242", "COM 246", "PSY 234", "PSY 344"], "min_outside_department": {"department": "BUSN", "n": 1}, "source": "business-ba:135"}
+    ],
+    "Technology & Design Management": [
+      {"id": "marketing", "type": "choose", "n": 1, "courses": ["BUSN 335", "BUSN 352"], "source": "business-ba:72"},
+      {"id": "statistics", "type": "choose", "n": 1, "courses": ["MAT 217", "MAT 327", "ECO 257", "PSY 217"], "source": "business-ba:75"},
+      {"id": "track-three", "type": "choose", "n": 3, "courses": ["ARTD 224", "CS 112", "CS 220", "ENGR 101", "ENGR 190", "ENGR 302"], "source": "business-ba:147"}
+    ]
+  }
+}

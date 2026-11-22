@@ -16,6 +16,10 @@ import json, sys, re, pulp
 CORE = json.load(open("data/2026-27/core-map.json"))["courses"]
 CATALOGUE_COURSES = json.load(open("data/2026-27/catalogue-courses.json"))
 major = json.load(open(sys.argv[1]))
+track = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--track=")), None)
+if "tracks" in major:  # a major with tracks: common slots + the chosen track's slots
+    track = track or next(iter(major["tracks"]))
+    major = {**major, "name": f"{major['name']} - {track}", "slots": major["common"] + major["tracks"][track]}
 A1 = "--no-major-knowledge-overlap" not in sys.argv
 
 def units(c):
@@ -43,11 +47,17 @@ m = {}
 for s in major["slots"]:
     pool = s.get("courses") or [c for c in universe if dept(c) == s["department"]]
     pool = [c for c in pool if units(c) >= 1]  # A5
+    if "department" in s:  # "an elective in X" = an X course not already named in another slot
+        named = {c for t in major["slots"] for c in t.get("courses", [])}
+        pool = [c for c in pool if c not in named]
     for c in pool:
         m[(c, s["id"])] = pulp.LpVariable(f"m_{len(m)}", cat="Binary")
         P += m[(c, s["id"])] <= x[c]
     need = len(pool) if s["type"] == "all" else s["n"]
     P += pulp.lpSum(m[(c, s["id"])] for c in pool) >= need
+    if s.get("min_outside_department"):
+        o = s["min_outside_department"]
+        P += pulp.lpSum(m[(c, s["id"])] for c in pool if dept(c) != o["department"]) >= o["n"]
     if s.get("max_100_level") is not None:
         P += pulp.lpSum(m[(c, s["id"])] for c in pool if level(c) == 100) <= s["max_100_level"]
 for c in universe:  # one course fills at most one major slot
