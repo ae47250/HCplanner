@@ -25,7 +25,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ANTH 222": {
       "title": "World Ethnographies",
@@ -46,7 +47,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ANTH 223": {
       "title": "Art & Social LIfe in Taiwan",
@@ -61,7 +63,8 @@
         "CP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ANTH 233": {
       "title": "Native North America:Peoples & Cult",
@@ -79,7 +82,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ANTH 238": {
       "title": "Middle East: Peoples and Cultures",
@@ -100,7 +104,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ANTH 242": {
       "title": "North & West Africa:Peoples & Cult.",
@@ -121,7 +126,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ANTH 243": {
       "title": "East & South Africa:Peoples & Cult.",
@@ -142,7 +148,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ANTH 259": {
       "title": "Immigration and Transnationalism",
@@ -160,7 +167,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ANTH 311": {
       "title": "The World of Islam",
@@ -181,7 +189,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ANTH 316": {
       "title": "Comparative Spiritual Traditions",
@@ -202,7 +211,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ANTH 325": {
       "title": "Methods in Anthropology",
@@ -217,7 +227,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ANTH 332": {
       "title": "Food, Body, and Culture",
@@ -238,7 +249,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ANTH 333": {
       "title": "Magic, Witchcraft and Religion",
@@ -259,7 +271,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ANTH 334": {
       "title": "International Development",
@@ -280,7 +293,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ANTH 336": {
       "title": "Gender in Cross-Cult. Perspective",
@@ -301,7 +315,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ANTH 424": {
       "title": "Theory in Anthropology",
@@ -319,7 +334,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ANTH 471": {
       "title": "Senior Thesis",
@@ -334,7 +350,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTD 126": {
       "title": "Drawing I",
@@ -349,7 +366,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTD 171": {
       "title": "2-D Design",
@@ -367,7 +385,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTD 172": {
       "title": "3-D Design",
@@ -382,7 +401,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTD 210": {
       "title": "Graphic Design I",
@@ -397,7 +417,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTD 213": {
       "title": "Illustration I",
@@ -415,7 +436,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTD 224": {
       "title": "Design Thinking and Problem Solving",
@@ -433,7 +455,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTD 227": {
       "title": "Ceramics I",
@@ -451,7 +474,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTD 231": {
       "title": "Sculpture I",
@@ -469,7 +493,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTD 236": {
       "title": "Printmaking I",
@@ -487,7 +512,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTD 237": {
       "title": "Photography I",
@@ -505,7 +531,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTD 248": {
       "title": "Painting I",
@@ -523,7 +550,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTD 310": {
       "title": "Graphic Design II",
@@ -538,7 +566,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTD 313": {
       "title": "Illustration II",
@@ -553,7 +582,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTD 327": {
       "title": "Ceramics II",
@@ -568,7 +598,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTD 331": {
       "title": "Sculpture II",
@@ -583,7 +614,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTD 336": {
       "title": "Printmaking II",
@@ -598,7 +630,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTD 337": {
       "title": "Photography II",
@@ -613,7 +646,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTD 348": {
       "title": "Painting II",
@@ -628,7 +662,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTH 111": {
       "title": "History of Eastern Art",
@@ -646,7 +681,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTH 112": {
       "title": "History of Western Art",
@@ -661,7 +697,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTH 171": {
       "title": "Beauty and Idea in Asian Art",
@@ -679,7 +716,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTH 210": {
       "title": "Arts & Culture of China",
@@ -700,7 +738,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTH 212": {
       "title": "Arts and Cultures of Japan",
@@ -721,7 +760,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTH 213": {
       "title": "Art for Death and Afterlife",
@@ -736,7 +776,8 @@
         "RP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTH 214": {
       "title": "Asian Art and Film",
@@ -754,7 +795,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTH 223": {
       "title": "Art and Social Life in Taiwan",
@@ -769,7 +811,8 @@
         "CP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTH 225": {
       "title": "Intro Classical Art & Archaeology",
@@ -787,7 +830,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTH 328": {
       "title": "Contemporary Art",
@@ -802,7 +846,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTH 335": {
       "title": "Archeology of East Asia",
@@ -817,7 +862,8 @@
         "CP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTH 339": {
       "title": null,
@@ -830,7 +876,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "ARTH 343": {
       "title": "Baroque & 18th Cent Art/Architectur",
@@ -845,7 +892,8 @@
       "catalogue_conflict": [
         "LA"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTH 344": {
       "title": "19th Century Art and Architecture",
@@ -860,7 +908,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTH 345": {
       "title": "Art in the United States",
@@ -875,7 +924,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTH 348": {
       "title": "Modern and Contemporary Chinese Art",
@@ -896,7 +946,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ARTH 362": {
       "title": "Theories and Methods in Art History",
@@ -911,7 +962,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "AST 165": {
       "title": "Stars and the Universe",
@@ -932,7 +984,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "AST 166": {
       "title": "The Solar System",
@@ -953,7 +1006,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "BIO 161": {
       "title": "Ecology and Evolution",
@@ -974,7 +1028,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "BIO 165": {
       "title": "Concepts of Biology",
@@ -992,7 +1047,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "BIO 185": {
       "title": "Cell and Molecular Biology",
@@ -1013,7 +1069,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "BIO 223": {
       "title": "General Microbiology",
@@ -1031,7 +1088,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "BIO 314": {
       "title": "Molecular Biology",
@@ -1046,7 +1104,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "BIO 316": {
       "title": "Animal Behavior",
@@ -1061,7 +1120,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "BIO 335": {
       "title": "Principles of Systematics",
@@ -1076,7 +1136,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "BIO 462": {
       "title": "Research Methods in Biology",
@@ -1091,7 +1152,8 @@
         "QL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "BUSN 212": {
       "title": "Ethics and Commerce",
@@ -1106,7 +1168,8 @@
         "PP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "BUSN 225": {
       "title": "Patents and Intellectual Property",
@@ -1121,7 +1184,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "CHE 161": {
       "title": "Principles of Chemistry I",
@@ -1139,7 +1203,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "CHE 314": {
       "title": "Computational Chemistry",
@@ -1154,7 +1219,8 @@
       "catalogue_conflict": [
         "W2"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "CHE 323": {
       "title": "Inorganic Chemistry: Reactivity",
@@ -1169,7 +1235,8 @@
       "catalogue_conflict": [
         "W2"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "CHE 344": {
       "title": "Neuropharmacology",
@@ -1184,7 +1251,8 @@
         "CP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "CHE 372": {
       "title": null,
@@ -1197,7 +1265,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "CLA 162": {
       "title": "Ancient Eurasia",
@@ -1218,7 +1287,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "CLA 163": {
       "title": "Argument & Persuasion in Antiquity",
@@ -1236,7 +1306,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "CLA 171": {
       "title": "Ancient Comedy and Tragedy",
@@ -1254,7 +1325,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "CLA 172": {
       "title": "Ancient Epic",
@@ -1272,7 +1344,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "CLA 173": {
       "title": "The Writing of History",
@@ -1290,7 +1363,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "CLA 224": {
       "title": "Topics in Classical Mythology",
@@ -1308,7 +1382,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "CLA 225": {
       "title": "Intro Classical Art & Archaeology",
@@ -1326,7 +1401,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "CLA 226": {
       "title": "Medieval Philosophy",
@@ -1345,7 +1421,8 @@
         "PP",
         "RP"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "CLA 234": {
       "title": "Classical Literature in Translation",
@@ -1363,7 +1440,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "CLA 251": {
       "title": "Greek History",
@@ -1378,7 +1456,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "CLA 252": {
       "title": "Roman History",
@@ -1393,7 +1472,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "CLA 253": {
       "title": "Roman Games",
@@ -1408,7 +1488,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "CLA 345": {
       "title": "Topics in Mediterranean Archaeology",
@@ -1423,7 +1504,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "CLA 346": {
       "title": "Society and Politics in Athens",
@@ -1438,7 +1520,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "CLA 351": {
       "title": "Alexander & the Hellenistic World",
@@ -1453,7 +1536,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "COM 161": {
       "title": "Rhetoric of American Identity",
@@ -1471,7 +1555,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "COM 163": {
       "title": "Argument & Persuasion in Antiquity",
@@ -1489,7 +1574,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "COM 164": {
       "title": "War & Upheaval through Film",
@@ -1507,7 +1593,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "COM 210": {
       "title": "Graphic Design I",
@@ -1522,7 +1609,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "COM 211": {
       "title": "Public Communication",
@@ -1537,7 +1625,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "COM 240": {
       "title": "Survey of Mass Media",
@@ -1552,7 +1641,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "COM 242": {
       "title": "Visual Communication",
@@ -1567,7 +1657,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "COM 243": {
       "title": "Video Production",
@@ -1582,7 +1673,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "COM 244": {
       "title": "Interviewing and Hosting",
@@ -1597,7 +1689,8 @@
       "catalogue_conflict": [
         "S"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "COM 251": {
       "title": "American Journalism",
@@ -1615,7 +1708,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "COM 323": {
       "title": "Gender and Communication",
@@ -1630,7 +1724,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "COM 324": {
       "title": "Rhetorical Theory",
@@ -1648,7 +1743,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "COM 325": {
       "title": "Political Rhetoric and Campaigns",
@@ -1663,7 +1759,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "COM 327": {
       "title": "Interpersonal Communication",
@@ -1678,7 +1775,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "COM 328": {
       "title": "Cross-Cultural Communication",
@@ -1699,7 +1797,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "COM 330": {
       "title": "Comm. Research & Methodology",
@@ -1714,7 +1813,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "COM 342": {
       "title": "Multimedia Journalism",
@@ -1729,7 +1829,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "COM 345": {
       "title": "Documentary Production",
@@ -1747,7 +1848,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "COM 346": {
       "title": "Health Communication",
@@ -1762,7 +1864,8 @@
         "CP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "CS 112": {
       "title": "Computer Science Principles",
@@ -1777,7 +1880,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "CS 220": {
       "title": "Fundamentals of Computer Science",
@@ -1792,7 +1896,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "CS 223": {
       "title": "Data Structures",
@@ -1807,7 +1912,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "CS 263": {
       "title": "Ethics of Computer Technology",
@@ -1825,7 +1931,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "DSCI 110": {
       "title": "Introduction to Data Science",
@@ -1843,7 +1950,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ECO 113": {
       "title": "Principles of Microeconomics",
@@ -1858,7 +1966,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ECO 114": {
       "title": "Principles of Macroeconomics",
@@ -1873,7 +1982,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ECO 161": {
       "title": "Foundations of Economics",
@@ -1888,7 +1998,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ECO 234": {
       "title": "Rational Choices",
@@ -1906,7 +2017,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ECO 461": {
       "title": "Senior Seminar",
@@ -1921,7 +2033,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "EDU 172": {
       "title": "Exploring the Arts",
@@ -1936,7 +2049,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "EDU 221": {
       "title": "Education & the American Culture",
@@ -1954,7 +2068,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "EDU 226": {
       "title": "Educational Technology",
@@ -1969,7 +2084,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "EDU 252": {
       "title": "Professional Collaboration",
@@ -1984,7 +2100,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "EDU 304": {
       "title": "Elementary Methods: Math",
@@ -1999,7 +2116,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "EDU 305": {
       "title": "Elementary Methods: Language Arts",
@@ -2014,7 +2132,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "EDU 314": {
       "title": "Sec Methods: Teaching Middle School",
@@ -2029,7 +2148,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "EDU 315": {
       "title": "Secondry Mthds:Teaching High School",
@@ -2044,7 +2164,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "EDU 332": {
       "title": "Secondary Methods: Art",
@@ -2059,7 +2180,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "EDU 333": {
       "title": "Secondary Methods: Language Arts",
@@ -2074,7 +2196,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "EDU 334": {
       "title": "Secondary Methods: World Languages",
@@ -2089,7 +2212,8 @@
       "catalogue_conflict": [
         "S"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "EDU 335": {
       "title": "Secondary Methods: Mathematics",
@@ -2104,7 +2228,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "EDU 336": {
       "title": "Secondary Methods:Phys Edu & Health",
@@ -2119,7 +2244,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "EDU 337": {
       "title": "Secondary Methods: Science",
@@ -2134,7 +2260,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 113": {
       "title": "Introduction to Poetry",
@@ -2149,7 +2276,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 161": {
       "title": null,
@@ -2164,7 +2292,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "ENG 172": {
       "title": "The Quest Archetype in Literature",
@@ -2182,7 +2311,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 173": {
       "title": "Fiction and Its Genres",
@@ -2200,7 +2330,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 175": {
       "title": "Journeys to the Underworld",
@@ -2218,7 +2349,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 176": {
       "title": "Medieval and Renaissance Eurasia",
@@ -2239,7 +2371,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 177": {
       "title": "Mythography of the Monstrous",
@@ -2257,7 +2390,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 178": {
       "title": "Beauty and the Beast in Literature",
@@ -2275,7 +2409,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 179": {
       "title": "Water",
@@ -2293,7 +2428,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 181": {
       "title": "Shakespeare and Film",
@@ -2311,7 +2447,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 182": {
       "title": "Satire & the American Personality",
@@ -2329,7 +2466,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 183": {
       "title": "Fiction in the American South",
@@ -2347,7 +2485,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 184": {
       "title": "Writing in the Digital Humanities",
@@ -2365,7 +2504,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 185": {
       "title": "American Nature Writing",
@@ -2383,7 +2523,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 186": {
       "title": "Fiction and Interfaith Perspectives",
@@ -2401,7 +2542,8 @@
         "RP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 217": {
       "title": "Fairy Tale Fictions",
@@ -2419,7 +2561,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 218": {
       "title": "Viking Myths & Legends",
@@ -2437,7 +2580,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 219": {
       "title": "Love and Death: Star-Crossed Lovers",
@@ -2452,7 +2596,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 243": {
       "title": "Survey I: Early Literature",
@@ -2470,7 +2615,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 244": {
       "title": "Survey II: Medieval Literature",
@@ -2488,7 +2634,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 245": {
       "title": "Survey III:Renaissance & Resto",
@@ -2506,7 +2653,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 246": {
       "title": "Survey IV: Eng. Lit. 1700-1900",
@@ -2524,7 +2672,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 247": {
       "title": "Survey V: American Lit to 1900",
@@ -2542,7 +2691,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 251": {
       "title": "American Journalism",
@@ -2560,7 +2710,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 253": {
       "title": "Creative Writing and the Podcast",
@@ -2575,7 +2726,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 321": {
       "title": "20th-Century Poetry",
@@ -2590,7 +2742,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 322": {
       "title": "20th-Century Fiction",
@@ -2608,7 +2761,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 324": {
       "title": "The Short Story",
@@ -2623,7 +2777,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 325": {
       "title": "African-American Literature",
@@ -2644,7 +2799,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 326": {
       "title": "Women in Fiction",
@@ -2662,7 +2818,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 327": {
       "title": "Arthurian Literature",
@@ -2680,7 +2837,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 334": {
       "title": "Shakespeare",
@@ -2695,7 +2853,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 336": {
       "title": "Modern Drama",
@@ -2710,7 +2869,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 338": {
       "title": null,
@@ -2723,7 +2883,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "ENG 347": {
       "title": "Chaucer",
@@ -2741,7 +2902,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 348": {
       "title": "Shakespeare in England",
@@ -2756,7 +2918,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 350": {
       "title": "Florence of Dante & Petrarch",
@@ -2771,7 +2934,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 353": {
       "title": "Studies in Poetry",
@@ -2786,7 +2950,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 354": {
       "title": "Studies in Fiction",
@@ -2801,7 +2966,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENG 356": {
       "title": "Studies in Drama",
@@ -2816,7 +2982,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENGR 225": {
       "title": "Patents and Intellectual Property",
@@ -2831,7 +2998,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENGR 226": {
       "title": "Project Management/Societal Impact",
@@ -2846,7 +3014,8 @@
         "CP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENGR 263": {
       "title": "Ethics of Computer Technology",
@@ -2864,7 +3033,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ENV 265": {
       "title": "Global Environmental Change",
@@ -2885,7 +3055,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "FRE 115": {
       "title": "Beginning French I",
@@ -2900,7 +3071,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "FRE 116": {
       "title": "Beginning French II",
@@ -2915,7 +3087,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "FRE 161": {
       "title": "Francophone Multiculturalism",
@@ -2933,7 +3106,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "FRE 217": {
       "title": "Intermediate French",
@@ -2948,7 +3122,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "FRE 218": {
       "title": "Advanced Intermediate French",
@@ -2963,7 +3138,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "FRE 222": {
       "title": "French Cinema",
@@ -2981,7 +3157,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "FRE 227": {
       "title": "Off-Campus French Conversation",
@@ -2996,7 +3173,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "FRE 228": {
       "title": "On-Campus French Conversation",
@@ -3011,7 +3189,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "FRE 239": {
       "title": "French Civ. & Culture before 1900",
@@ -3026,7 +3205,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "FRE 240": {
       "title": "Contemp. French Business & Culture",
@@ -3041,7 +3221,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "FRE 310": {
       "title": "Studies in French Lit & Culture",
@@ -3056,7 +3237,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "FRE 311": {
       "title": "Studies in Francophone Lit & Cult",
@@ -3071,7 +3253,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "FRE 312": {
       "title": "French Film Studies",
@@ -3089,7 +3272,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "FRE 320": {
       "title": "Introduction to French Literature",
@@ -3104,7 +3288,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "FRE 332": {
       "title": "17th and 18th Century French Lit.",
@@ -3119,7 +3304,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "FRE 335": {
       "title": "19th Century French Literature",
@@ -3134,7 +3320,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "FRE 336": {
       "title": "20th Century French Literature",
@@ -3149,7 +3336,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "FRE 423": {
       "title": "French Middle Ages & 16th Cent",
@@ -3164,7 +3352,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GEO 161": {
       "title": null,
@@ -3177,7 +3366,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "GEO 162": {
       "title": null,
@@ -3190,7 +3380,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "GEO 167": {
       "title": "Our Dynamic Planet",
@@ -3208,7 +3399,8 @@
         "SL",
         "SM"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GEO 168": {
       "title": "Exploring the Geo of National Parks",
@@ -3226,7 +3418,8 @@
         "SL",
         "SM"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GEO 221": {
       "title": null,
@@ -3239,7 +3432,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "GEO 222": {
       "title": "Fundamentals of Geospatial Science",
@@ -3254,7 +3448,8 @@
       "catalogue_conflict": [
         "QL"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GEO 235": {
       "title": "Earth Processes & Human Interaction",
@@ -3272,7 +3467,8 @@
         "SL",
         "SM"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GEO 236": {
       "title": null,
@@ -3285,7 +3481,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "GEO 239": {
       "title": null,
@@ -3298,7 +3495,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "GEO 240": {
       "title": "Field Studies in Historical Geology",
@@ -3316,7 +3514,8 @@
         "SL",
         "SM"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GEO 262": {
       "title": null,
@@ -3329,7 +3528,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "GEO 263": {
       "title": "Evolution and the Fossil Record",
@@ -3347,7 +3547,8 @@
         "SL",
         "SM"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GER 115": {
       "title": "Beginning German I",
@@ -3362,7 +3563,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GER 116": {
       "title": "Beginning German II",
@@ -3377,7 +3579,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GER 217": {
       "title": "Intermediate German",
@@ -3392,7 +3595,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GER 218": {
       "title": "Advanced Intermediate German",
@@ -3407,7 +3611,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GER 222": {
       "title": "German Cinema",
@@ -3425,7 +3630,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GER 223": {
       "title": "Cities and Regions",
@@ -3440,7 +3646,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GER 227": {
       "title": null,
@@ -3453,7 +3660,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "GER 228": {
       "title": "German Conversation",
@@ -3468,7 +3676,8 @@
       "catalogue_conflict": [
         "WL"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GER 241": {
       "title": "German Americans and Social Justice",
@@ -3486,7 +3695,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GER 243": {
       "title": "Interdisciplinary Works",
@@ -3504,7 +3714,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GER 244": {
       "title": "Intercultural Communication",
@@ -3522,7 +3733,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GER 245": {
       "title": "Crossing Boundaries",
@@ -3537,7 +3749,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GER 248": {
       "title": "German for the Professions",
@@ -3552,7 +3765,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GER 321": {
       "title": null,
@@ -3565,7 +3779,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "GER 322": {
       "title": "German Film Studies",
@@ -3583,7 +3798,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GER 323": {
       "title": "Advanced Cities and Regions",
@@ -3598,7 +3814,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GER 341": {
       "title": "Adv. German Americans/Social Justic",
@@ -3616,7 +3833,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GER 343": {
       "title": "Interdisciplinary Works in German",
@@ -3634,7 +3852,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GER 344": {
       "title": "Adv. Intercultural Communication",
@@ -3652,7 +3871,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GER 345": {
       "title": "Adv. Crossing Boundaries",
@@ -3667,7 +3887,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GER 348": {
       "title": "Adv. German for the Professions",
@@ -3682,7 +3903,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GRE 115": {
       "title": "Beginning Classical Greek I",
@@ -3697,7 +3919,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GRE 116": {
       "title": "Beginning Classical Greek II",
@@ -3712,7 +3935,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GRE 217": {
       "title": "Intermediate Greek I",
@@ -3727,7 +3951,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GRE 218": {
       "title": "Intermediate Greek II",
@@ -3745,7 +3970,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GRE 323": {
       "title": "Ancient Greek Poetry/Drama",
@@ -3760,7 +3986,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "GRE 324": {
       "title": "Ancient Greek Prose",
@@ -3775,7 +4002,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HF 105": {
       "title": null,
@@ -3788,10 +4016,11 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "HFA 043": {
-      "title": null,
+      "title": "Volleyball",
       "department": "HFA",
       "areas": [
         "HW"
@@ -3801,7 +4030,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": true,
+      "units": 0.25
     },
     "HFA 045": {
       "title": null,
@@ -3814,7 +4044,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "HFA 046": {
       "title": null,
@@ -3827,7 +4058,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "HFA 050": {
       "title": null,
@@ -3840,10 +4072,11 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "HFA 051": {
-      "title": null,
+      "title": "Ultimate Frisbee",
       "department": "HFA",
       "areas": [
         "HW"
@@ -3853,10 +4086,11 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": true,
+      "units": 0.25
     },
     "HFA 052": {
-      "title": null,
+      "title": "BOSU Ball",
       "department": "HFA",
       "areas": [
         "HW"
@@ -3866,7 +4100,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": true,
+      "units": 0.25
     },
     "HFA 060": {
       "title": null,
@@ -3879,10 +4114,11 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "HFA 066": {
-      "title": null,
+      "title": "Tennis",
       "department": "HFA",
       "areas": [
         "HW"
@@ -3892,10 +4128,11 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": true,
+      "units": 0.25
     },
     "HFA 067": {
-      "title": null,
+      "title": "Fitness Walking",
       "department": "HFA",
       "areas": [
         "HW"
@@ -3905,10 +4142,11 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": true,
+      "units": 0.25
     },
     "HFA 068": {
-      "title": null,
+      "title": "Fitness Running",
       "department": "HFA",
       "areas": [
         "HW"
@@ -3918,10 +4156,11 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": true,
+      "units": 0.25
     },
     "HFA 070": {
-      "title": null,
+      "title": "Aerobic Activities",
       "department": "HFA",
       "areas": [
         "HW"
@@ -3931,10 +4170,11 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": true,
+      "units": 0.25
     },
     "HFA 074": {
-      "title": null,
+      "title": "Weight Conditioning",
       "department": "HFA",
       "areas": [
         "HW"
@@ -3944,10 +4184,11 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": true,
+      "units": 0.25
     },
     "HFA 075": {
-      "title": null,
+      "title": "Racquetball",
       "department": "HFA",
       "areas": [
         "HW"
@@ -3957,10 +4198,11 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": true,
+      "units": 0.25
     },
     "HFA 076": {
-      "title": null,
+      "title": "Racquet Sports",
       "department": "HFA",
       "areas": [
         "HW"
@@ -3970,7 +4212,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": true,
+      "units": 0.25
     },
     "HFA 077": {
       "title": null,
@@ -3983,10 +4226,11 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "HFA 092": {
-      "title": null,
+      "title": "Bowling",
       "department": "HFA",
       "areas": [
         "HW"
@@ -3996,10 +4240,11 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": true,
+      "units": 0.25
     },
     "HFA 096": {
-      "title": null,
+      "title": "Beginning Golf",
       "department": "HFA",
       "areas": [
         "HW"
@@ -4009,7 +4254,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": true,
+      "units": 0.25
     },
     "HIS 161": {
       "title": "The Modern West",
@@ -4024,7 +4270,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 162": {
       "title": "Modern Politics: East Asia",
@@ -4042,7 +4289,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 167": {
       "title": "Speaking of American History",
@@ -4060,7 +4308,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 171": {
       "title": "World Civilizations to 1500",
@@ -4078,7 +4327,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 172": {
       "title": "World Civilizations since 1500",
@@ -4096,7 +4346,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 173": {
       "title": "Africa in World History",
@@ -4117,7 +4368,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 215": {
       "title": "The West: Ancient to Medieval",
@@ -4132,7 +4384,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 216": {
       "title": "The West: Renaissance to 1800",
@@ -4147,7 +4400,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 217": {
       "title": "The West: 1800 to the Present",
@@ -4162,7 +4416,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 218": {
       "title": null,
@@ -4175,7 +4430,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "HIS 219": {
       "title": "The History of Human Rights",
@@ -4190,7 +4446,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 223": {
       "title": "American Immigration History",
@@ -4205,7 +4462,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 224": {
       "title": "Photography and American Life",
@@ -4220,7 +4478,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 225": {
       "title": "The History of the American Midwest",
@@ -4235,7 +4494,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 226": {
       "title": "Abraham Lincoln and American Dream",
@@ -4250,7 +4510,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 229": {
       "title": "American Women's History",
@@ -4265,7 +4526,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 230": {
       "title": "American Military History 1600-1903",
@@ -4280,7 +4542,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 231": {
       "title": "American Military Hist:1903-Present",
@@ -4295,7 +4558,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 232": {
       "title": "Studies in American Indian History",
@@ -4316,7 +4580,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 234": {
       "title": "Studies in American Cult. Hist",
@@ -4331,7 +4596,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 236": {
       "title": "The Horror Story, 1818-1940",
@@ -4346,7 +4612,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 241": {
       "title": "Tsarist Russia",
@@ -4361,7 +4628,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 242": {
       "title": "The Soviet Union",
@@ -4379,7 +4647,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 243": {
       "title": "Tudor & Stuart England",
@@ -4397,7 +4666,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 244": {
       "title": null,
@@ -4410,7 +4680,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "HIS 248": {
       "title": "Britain in the 18th Century",
@@ -4425,7 +4696,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 249": {
       "title": "Victorian Britain",
@@ -4440,7 +4712,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 251": {
       "title": "Greek History",
@@ -4455,7 +4728,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 252": {
       "title": "Roman History",
@@ -4470,7 +4744,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 253": {
       "title": "Roman Games",
@@ -4485,7 +4760,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 254": {
       "title": "The Crusades",
@@ -4503,7 +4779,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 256": {
       "title": "The Vikings",
@@ -4521,7 +4798,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 264": {
       "title": "The World Since 1945",
@@ -4536,7 +4814,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 265": {
       "title": "Studies in World History:",
@@ -4551,7 +4830,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 266": {
       "title": "History of China",
@@ -4569,7 +4849,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 267": {
       "title": "History of Japan",
@@ -4587,7 +4868,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 268": {
       "title": "History of Modern Science",
@@ -4602,7 +4884,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 312": {
       "title": "Doing Genealogy as a Historian",
@@ -4617,7 +4900,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 325": {
       "title": null,
@@ -4630,7 +4914,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "HIS 326": {
       "title": null,
@@ -4643,7 +4928,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "HIS 327": {
       "title": null,
@@ -4656,7 +4942,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "HIS 330": {
       "title": "History of American Thought",
@@ -4671,7 +4958,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 333": {
       "title": "American Colonial History",
@@ -4686,7 +4974,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 334": {
       "title": "New American Nation 1750-1815",
@@ -4701,7 +4990,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 335": {
       "title": "Form a More Perfect Union,1815-1877",
@@ -4716,7 +5006,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 336": {
       "title": "The Search for Order 1877-1945",
@@ -4731,7 +5022,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 337": {
       "title": "Modern America 1945-Present",
@@ -4746,7 +5038,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 338": {
       "title": "Jazz Age:America in the 1920's",
@@ -4761,7 +5054,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 348": {
       "title": "French Revolution & Napoleon",
@@ -4779,7 +5073,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 349": {
       "title": "Nazi Germany",
@@ -4794,7 +5089,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 351": {
       "title": "Alexander & the Hellenistic World",
@@ -4809,7 +5105,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 354": {
       "title": "The World War 1914-1918",
@@ -4827,7 +5124,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 355": {
       "title": "The Second World War",
@@ -4849,7 +5147,8 @@
         "CP",
         "W2"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 358": {
       "title": null,
@@ -4862,7 +5161,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "HIS 359": {
       "title": "Medieval and Renaissance Florence",
@@ -4877,7 +5177,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 361": {
       "title": null,
@@ -4892,7 +5193,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "HIS 362": {
       "title": "Modern China",
@@ -4910,7 +5212,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 364": {
       "title": "Traditional China",
@@ -4928,7 +5231,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 365": {
       "title": "History of the Middle East",
@@ -4949,7 +5253,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 366": {
       "title": "Studies in Historiography",
@@ -4964,7 +5269,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "HIS 367": {
       "title": "China and Christianity",
@@ -4982,7 +5288,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ID 171": {
       "title": null,
@@ -4995,7 +5302,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "INS 161": {
       "title": "Modern Africa",
@@ -5013,7 +5321,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "INS 261": {
       "title": null,
@@ -5028,7 +5337,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "KIP 161": {
       "title": "Intro to Kinesiology & Intgrtv Phys",
@@ -5043,7 +5353,8 @@
       "catalogue_conflict": [
         "SM"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "KIP 162": {
       "title": "Anatomy & Physiology I",
@@ -5058,7 +5369,8 @@
       "catalogue_conflict": [
         "SM"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "KIP 327": {
       "title": "Physiology of Exercise",
@@ -5073,7 +5385,8 @@
       "catalogue_conflict": [
         "W2"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "LAT 115": {
       "title": "Introduction to Classical Latin I",
@@ -5088,7 +5401,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "LAT 116": {
       "title": "Introduction to Classical Latin II",
@@ -5103,7 +5417,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "LAT 217": {
       "title": "Intermediate Latin I",
@@ -5118,7 +5433,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "LAT 218": {
       "title": "Intermediate Latin II",
@@ -5136,7 +5452,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "LAT 320": {
       "title": "Medieval Latin",
@@ -5151,7 +5468,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "LAT 321": {
       "title": "Latin Poetry",
@@ -5166,7 +5484,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "LAT 324": {
       "title": "Latin Prose",
@@ -5181,7 +5500,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "MAT 121": {
       "title": "Calculus I",
@@ -5199,7 +5519,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "MAT 122": {
       "title": "Calculus II",
@@ -5217,7 +5538,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "MAT 210": {
       "title": "Math Topics for Liberal Arts",
@@ -5235,7 +5557,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "MAT 212": {
       "title": "Mathematics for Elementary Teachers",
@@ -5250,7 +5573,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "MAT 217": {
       "title": "Applied Statistics",
@@ -5268,7 +5592,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "MAT 220": {
       "title": "Logic, Sets and Relations",
@@ -5287,7 +5612,8 @@
       "catalogue_conflict": [
         "QL"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "MAT 243": {
       "title": "Discrete Mathematics I",
@@ -5302,7 +5628,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "ML 161": {
       "title": null,
@@ -5317,7 +5644,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "MUS 071": {
       "title": "Private Piano",
@@ -5332,7 +5660,8 @@
       "catalogue_conflict": [
         "LA"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "MUS 073": {
       "title": "Private Voice",
@@ -5347,7 +5676,8 @@
       "catalogue_conflict": [
         "LA"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "MUS 074": {
       "title": "Instrument",
@@ -5362,7 +5692,8 @@
       "catalogue_conflict": [
         "LA"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "MUS 101": {
       "title": "Concert Band",
@@ -5377,7 +5708,8 @@
       "catalogue_conflict": [
         "LA"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "MUS 102": {
       "title": "College Choir",
@@ -5392,7 +5724,8 @@
       "catalogue_conflict": [
         "LA"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "MUS 103": {
       "title": "Chamber Singers",
@@ -5407,7 +5740,8 @@
       "catalogue_conflict": [
         "LA"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "MUS 104": {
       "title": "Chamber Orchestra",
@@ -5422,7 +5756,8 @@
       "catalogue_conflict": [
         "LA"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "MUS 112": {
       "title": "Introduction to Music",
@@ -5440,7 +5775,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "MUS 121": {
       "title": "Music Theory I: Fundamentals",
@@ -5455,7 +5791,8 @@
         "QL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "MUS 218": {
       "title": "American Music",
@@ -5470,7 +5807,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "MUS 231": {
       "title": "History of Music I",
@@ -5485,7 +5823,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "MUS 301": {
       "title": "Advanced Private Piano",
@@ -5500,7 +5839,8 @@
       "catalogue_conflict": [
         "LA"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "MUS 303": {
       "title": "Advanced Private Voice",
@@ -5515,7 +5855,8 @@
       "catalogue_conflict": [
         "LA"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "MUS 304": {
       "title": "Advanced Instrument",
@@ -5530,7 +5871,8 @@
       "catalogue_conflict": [
         "LA"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "MUS 325": {
       "title": "Conducting and Literature",
@@ -5548,7 +5890,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "NUR 111": {
       "title": "Exploring Nursing",
@@ -5563,7 +5906,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "NUR 312": {
       "title": "Translational Evidence-Based Prac",
@@ -5578,7 +5922,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 161": {
       "title": "Philosophy and the Human Condition",
@@ -5593,7 +5938,8 @@
         "PP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 163": {
       "title": "Philosophical Issues & Classic Text",
@@ -5608,7 +5954,8 @@
         "PP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 164": {
       "title": "Philosophical Perspectives",
@@ -5623,7 +5970,8 @@
         "PP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 165": {
       "title": "Philosophy and Ethics",
@@ -5641,7 +5989,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 166": {
       "title": "Reason and Belief",
@@ -5656,7 +6005,8 @@
         "PP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 167": {
       "title": "Foundational Issues in Philosophy",
@@ -5671,7 +6021,8 @@
         "PP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 171": {
       "title": "Philosophy of Friendship",
@@ -5686,7 +6037,8 @@
         "PP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 211": {
       "title": "Classic Texts of Feminism",
@@ -5701,7 +6053,8 @@
       "catalogue_conflict": [
         "PP"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 212": {
       "title": "Ethics and Commerce",
@@ -5716,7 +6069,8 @@
         "PP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 222": {
       "title": "Classical Indian Philosophy",
@@ -5734,7 +6088,8 @@
         "PP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 223": {
       "title": "Mind and World",
@@ -5749,7 +6104,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 224": {
       "title": "Modern Philosophy",
@@ -5764,7 +6120,8 @@
         "PP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 225": {
       "title": "Classical Greek Philosophy",
@@ -5782,7 +6139,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 226": {
       "title": "Medieval Philosophy",
@@ -5797,7 +6155,8 @@
         "PP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 232": {
       "title": "Existentialism",
@@ -5812,7 +6171,8 @@
         "PP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 234": {
       "title": "Rational Choices",
@@ -5830,7 +6190,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 237": {
       "title": "Ethics: Theory and Practice",
@@ -5845,7 +6206,8 @@
         "PP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 240": {
       "title": null,
@@ -5860,7 +6222,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "PHI 242": {
       "title": null,
@@ -5875,7 +6238,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "PHI 244": {
       "title": "Daoism and Chan Buddhism",
@@ -5893,7 +6257,8 @@
         "PP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 246": {
       "title": "The Logic of Daoism",
@@ -5911,7 +6276,8 @@
         "PP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 247": {
       "title": null,
@@ -5926,7 +6292,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "PHI 251": {
       "title": "Science & Pseudoscience",
@@ -5941,7 +6308,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 263": {
       "title": "Ethics of Computer Technology",
@@ -5959,7 +6327,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 264": {
       "title": "Environmental Philosophy",
@@ -5974,7 +6343,8 @@
         "PP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 321": {
       "title": "Formal Logic",
@@ -5992,7 +6362,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 338": {
       "title": "History of Political Thought",
@@ -6007,7 +6378,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHI 351": {
       "title": "Philosophy Seminar",
@@ -6022,7 +6394,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHY 161": {
       "title": "General Physics I",
@@ -6043,7 +6416,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHY 162": {
       "title": "Introductory Mechanics",
@@ -6064,7 +6438,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHY 185": {
       "title": "General Physics II",
@@ -6085,7 +6460,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHY 186": {
       "title": "Introductory Electromagnetism",
@@ -6106,7 +6482,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHY 226": {
       "title": "Ancient Thought to Modern Science",
@@ -6121,7 +6498,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PHY 341": {
       "title": "Advanced Physics Laboratory",
@@ -6136,7 +6514,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PLS 161": {
       "title": "Democracy",
@@ -6151,7 +6530,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PLS 162": {
       "title": "Modern Politics: Power and Ideas",
@@ -6166,7 +6546,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PLS 163": {
       "title": "Politics, Society, and Film",
@@ -6181,7 +6562,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PLS 164": {
       "title": "Community, Environment and Politic",
@@ -6196,7 +6578,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PLS 212": {
       "title": "American Foreign Policy",
@@ -6215,7 +6598,8 @@
       "catalogue_conflict": [
         "HS"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PLS 219": {
       "title": "Middle Eastern Politics",
@@ -6236,7 +6620,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PLS 225": {
       "title": "Women in the Developing World",
@@ -6254,7 +6639,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PLS 231": {
       "title": "World Politics",
@@ -6272,7 +6658,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PLS 235": {
       "title": "History of Political Thought",
@@ -6287,7 +6674,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PLS 239": {
       "title": "Research Methods",
@@ -6302,7 +6690,8 @@
         "QL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PLS 331": {
       "title": "International Law & Organization",
@@ -6317,7 +6706,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PLS 335": {
       "title": "International Political Economy",
@@ -6332,7 +6722,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PSY 111": {
       "title": "Basic Principles of Psychology",
@@ -6347,7 +6738,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PSY 162": {
       "title": "Neuropsychology",
@@ -6365,7 +6757,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PSY 164": {
       "title": "Cognition and Perception",
@@ -6383,7 +6776,8 @@
         "SM"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PSY 217": {
       "title": "Statistical Analysis",
@@ -6402,7 +6796,8 @@
       "catalogue_conflict": [
         "QL"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PSY 220": {
       "title": "Research Design & Statistics",
@@ -6417,7 +6812,8 @@
         "QL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PSY 333": {
       "title": "Thinking",
@@ -6432,7 +6828,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PSY 336": {
       "title": "Gender Science",
@@ -6450,7 +6847,8 @@
         "HS",
         "W2"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PSY 344": {
       "title": "Social Psychology",
@@ -6465,7 +6863,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PSY 346": {
       "title": "Adulthood and Aging",
@@ -6480,7 +6879,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "PSY 348": {
       "title": "Death, Dying, & Bereavement",
@@ -6495,7 +6895,8 @@
       "catalogue_conflict": [
         "HW"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SJ 161": {
       "title": null,
@@ -6508,7 +6909,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "SOC 164": {
       "title": "Introduction to Sociology",
@@ -6523,7 +6925,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SOC 216": {
       "title": "Juvenile Delinquency",
@@ -6538,7 +6941,8 @@
         "CP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SOC 222": {
       "title": null,
@@ -6555,7 +6959,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "SOC 223": {
       "title": null,
@@ -6568,7 +6973,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "SOC 237": {
       "title": "Social Justice & Mass Incarceration",
@@ -6583,7 +6989,8 @@
         "CP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SOC 238": {
       "title": "Society and Social Movements",
@@ -6598,7 +7005,8 @@
         "CP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SOC 241": {
       "title": "Sociology of Appalachia",
@@ -6613,7 +7021,8 @@
         "CP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SOC 259": {
       "title": null,
@@ -6628,7 +7037,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "SOC 318": {
       "title": "Race & Ethnic Relations",
@@ -6643,7 +7053,8 @@
         "CP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SOC 327": {
       "title": null,
@@ -6656,7 +7067,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "SOC 333": {
       "title": "Self and Social Interaction",
@@ -6671,7 +7083,8 @@
         "CP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SOC 336": {
       "title": "Crime and Corrections",
@@ -6686,7 +7099,8 @@
         "CP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SOC 348": {
       "title": "Race, Gender and Sexuality",
@@ -6701,7 +7115,8 @@
         "CP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SPA 115": {
       "title": "Beginning Spanish I",
@@ -6716,7 +7131,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SPA 116": {
       "title": "Beginning Spanish II",
@@ -6731,7 +7147,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SPA 217": {
       "title": "Int. Spa. I: Spanish Speaking World",
@@ -6746,7 +7163,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SPA 219": {
       "title": "Int. Spa II: \"Hispanics\" in the U.S",
@@ -6764,7 +7182,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SPA 227": {
       "title": null,
@@ -6777,7 +7196,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false
+      "has_2026_27_description": false,
+      "units": null
     },
     "SPA 228": {
       "title": "On-Campus Convers.:Contemp Context",
@@ -6792,7 +7212,8 @@
       "catalogue_conflict": [
         "WL"
       ],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SPA 230": {
       "title": "Spanish Culture & Civilization",
@@ -6810,7 +7231,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SPA 231": {
       "title": "Spanish American Cult./Civil.",
@@ -6828,7 +7250,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SPA 319": {
       "title": "Stylistics and Composition",
@@ -6843,7 +7266,8 @@
         "WL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SPA 320": {
       "title": "Intro to Literature in Spanish",
@@ -6858,7 +7282,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SPA 321": {
       "title": "Latin American Society through Film",
@@ -6876,7 +7301,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SPA 330": {
       "title": "Latin American Identities/Cultures",
@@ -6894,7 +7320,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SPA 331": {
       "title": "Latin American Lit./Popular Culture",
@@ -6912,7 +7339,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SPA 336": {
       "title": "Medieval & Golden Age Spain",
@@ -6927,7 +7355,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SPA 337": {
       "title": "Latin American Lit. and Culture",
@@ -6942,7 +7371,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SPA 357": {
       "title": "Internship:",
@@ -6957,7 +7387,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SPA 430": {
       "title": "Adv. Latin Am. Identities/Cultures",
@@ -6975,7 +7406,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SPA 431": {
       "title": "Adv. Latin Am. Lit./Popular Culture",
@@ -6993,7 +7425,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SPA 436": {
       "title": "Adv. Medieval & Golden Age Spain",
@@ -7008,7 +7441,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SPA 457": {
       "title": "Internship:",
@@ -7023,7 +7457,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "SPA 471": {
       "title": "Senior Thesis",
@@ -7038,7 +7473,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THR 114": {
       "title": "Introduction to the Theatre",
@@ -7053,7 +7489,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THR 115": {
       "title": "Film As Art",
@@ -7071,7 +7508,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THR 121": {
       "title": "Elements of Stagecraft",
@@ -7086,7 +7524,8 @@
         "QL"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THR 122": {
       "title": "Theatre History and Culture I",
@@ -7104,7 +7543,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THR 125": {
       "title": "Acting: Principles",
@@ -7119,7 +7559,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THR 216": {
       "title": "Comedy",
@@ -7134,7 +7575,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THR 217": {
       "title": "Contemporary Playwrights of Color",
@@ -7149,7 +7591,8 @@
         "CP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THR 222": {
       "title": "Theatre History and Culture II",
@@ -7167,7 +7610,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THR 251": {
       "title": "World of Walt: Disney & the Arts",
@@ -7182,7 +7626,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THR 252": {
       "title": "The Great White Way: Broadway & Rac",
@@ -7200,7 +7645,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THR 253": {
       "title": "Arts Advocacy and the Community",
@@ -7215,7 +7661,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THR 311": {
       "title": "Global Theatre",
@@ -7230,7 +7677,8 @@
         "CP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THR 312": {
       "title": "Western Drama: Greeks to Realism",
@@ -7248,7 +7696,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THR 331": {
       "title": "Directing for the Stage",
@@ -7263,7 +7712,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THR 332": {
       "title": "Contemporary Theatre",
@@ -7281,7 +7731,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THR 345": {
       "title": "Playwriting",
@@ -7296,7 +7747,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THR 348": {
       "title": "Shakespeare in England",
@@ -7311,7 +7763,8 @@
         "LA"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THR 353": {
       "title": "Arts Administration and Marketing",
@@ -7326,7 +7779,8 @@
         "S"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THR 354": {
       "title": "Musicals and Their Forms",
@@ -7344,7 +7798,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THS 111": {
       "title": "The Theology and Ethics of MLK, Jr.",
@@ -7362,7 +7817,8 @@
         "RP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THS 112": {
       "title": "Death & the Afterlife",
@@ -7377,7 +7833,8 @@
         "RP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THS 161": {
       "title": "Theology and the Human Condition",
@@ -7392,7 +7849,8 @@
         "RP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THS 165": {
       "title": "Theology and Ethics",
@@ -7407,7 +7865,8 @@
         "RP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THS 171": {
       "title": "Interfaith Encounters",
@@ -7425,7 +7884,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THS 172": {
       "title": "Issues in Religious Ethics",
@@ -7443,7 +7903,8 @@
         "W1"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THS 173": {
       "title": "Food, Fitness & Faith",
@@ -7458,7 +7919,8 @@
         "RP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THS 222": {
       "title": "Medical Ethics",
@@ -7473,7 +7935,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THS 225": {
       "title": "Great Spiritual Questions",
@@ -7488,7 +7951,8 @@
         "RP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THS 226": {
       "title": "Theologies of Religious Encounter",
@@ -7503,7 +7967,8 @@
         "RP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THS 228": {
       "title": "Race, Ethnicity, and Religion",
@@ -7518,7 +7983,8 @@
         "CP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THS 229": {
       "title": "Comparative Religious Ethics",
@@ -7533,7 +7999,8 @@
         "W2"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THS 231": {
       "title": "Religion & Science",
@@ -7548,7 +8015,8 @@
         "RP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THS 232": {
       "title": "Introduction to the Old Testament",
@@ -7563,7 +8031,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THS 233": {
       "title": "Introduction to the New Testament",
@@ -7578,7 +8047,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THS 234": {
       "title": "The Problem of Suffering",
@@ -7593,7 +8063,8 @@
         "RP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THS 237": {
       "title": "Religion, Ethics & the Earth",
@@ -7608,7 +8079,8 @@
         "RP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THS 238": {
       "title": "Power to the People: Theology Today",
@@ -7623,7 +8095,8 @@
         "CP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THS 239": {
       "title": "Sorry, Not Sorry",
@@ -7641,7 +8114,8 @@
         "RP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THS 241": {
       "title": "Heroes & Villains in Sacred Texts",
@@ -7656,7 +8130,8 @@
         "RP"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     },
     "THS 331": {
       "title": "Religion in America",
@@ -7674,7 +8149,8 @@
         "HS"
       ],
       "catalogue_conflict": [],
-      "has_2026_27_description": true
+      "has_2026_27_description": true,
+      "units": 1.0
     }
   }
 }

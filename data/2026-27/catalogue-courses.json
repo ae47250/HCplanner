@@ -1,0 +1,3662 @@
+{
+ "ANTH 160": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "ANTH 162": {
+  "title": "World Cultures & Societies",
+  "units": 1.0
+ },
+ "ANTH 222": {
+  "title": "World Ethnographies",
+  "units": 1.0
+ },
+ "ANTH 223": {
+  "title": "Art & Social LIfe in Taiwan",
+  "units": 1.0
+ },
+ "ANTH 228": {
+  "title": "Archaeological Methods and Theory",
+  "units": 1.0
+ },
+ "ANTH 233": {
+  "title": "Native North America:Peoples & Cult",
+  "units": 1.0
+ },
+ "ANTH 238": {
+  "title": "Middle East: Peoples and Cultures",
+  "units": 1.0
+ },
+ "ANTH 242": {
+  "title": "North & West Africa:Peoples & Cult.",
+  "units": 1.0
+ },
+ "ANTH 243": {
+  "title": "East & South Africa:Peoples & Cult.",
+  "units": 1.0
+ },
+ "ANTH 259": {
+  "title": "Immigration and Transnationalism",
+  "units": 1.0
+ },
+ "ANTH 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ },
+ "ANTH 309": {
+  "title": "Research Practicum",
+  "units": 0.5
+ },
+ "ANTH 311": {
+  "title": "The World of Islam",
+  "units": 1.0
+ },
+ "ANTH 316": {
+  "title": "Comparative Spiritual Traditions",
+  "units": 1.0
+ },
+ "ANTH 325": {
+  "title": "Methods in Anthropology",
+  "units": 1.0
+ },
+ "ANTH 332": {
+  "title": "Food, Body, and Culture",
+  "units": 1.0
+ },
+ "ANTH 333": {
+  "title": "Magic, Witchcraft and Religion",
+  "units": 1.0
+ },
+ "ANTH 334": {
+  "title": "International Development",
+  "units": 1.0
+ },
+ "ANTH 336": {
+  "title": "Gender in Cross-Cult. Perspective",
+  "units": 1.0
+ },
+ "ANTH 357": {
+  "title": "Internship",
+  "units": 1.0
+ },
+ "ANTH 360": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "ANTH 370": {
+  "title": "Directed Study",
+  "units": 1.0
+ },
+ "ANTH 424": {
+  "title": "Theory in Anthropology",
+  "units": 1.0
+ },
+ "ANTH 461": {
+  "title": "Senior Seminar",
+  "units": 1.0
+ },
+ "ANTH 471": {
+  "title": "Senior Thesis",
+  "units": 1.0
+ },
+ "ARTD 126": {
+  "title": "Drawing I",
+  "units": 1.0
+ },
+ "ARTD 171": {
+  "title": "2-D Design",
+  "units": 1.0
+ },
+ "ARTD 172": {
+  "title": "3-D Design",
+  "units": 1.0
+ },
+ "ARTD 210": {
+  "title": "Graphic Design I",
+  "units": 1.0
+ },
+ "ARTD 213": {
+  "title": "Illustration I",
+  "units": 1.0
+ },
+ "ARTD 224": {
+  "title": "Design Thinking and Problem Solving",
+  "units": 1.0
+ },
+ "ARTD 226": {
+  "title": "Drawing II",
+  "units": 1.0
+ },
+ "ARTD 227": {
+  "title": "Ceramics I",
+  "units": 1.0
+ },
+ "ARTD 231": {
+  "title": "Sculpture I",
+  "units": 1.0
+ },
+ "ARTD 236": {
+  "title": "Printmaking I",
+  "units": 1.0
+ },
+ "ARTD 237": {
+  "title": "Photography I",
+  "units": 1.0
+ },
+ "ARTD 248": {
+  "title": "Painting I",
+  "units": 1.0
+ },
+ "ARTD 260": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "ARTD 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ },
+ "ARTD 310": {
+  "title": "Graphic Design II",
+  "units": 1.0
+ },
+ "ARTD 313": {
+  "title": "Illustration II",
+  "units": 1.0
+ },
+ "ARTD 326": {
+  "title": "Drawing III",
+  "units": 1.0
+ },
+ "ARTD 327": {
+  "title": "Ceramics II",
+  "units": 1.0
+ },
+ "ARTD 331": {
+  "title": "Sculpture II",
+  "units": 1.0
+ },
+ "ARTD 336": {
+  "title": "Printmaking II",
+  "units": 1.0
+ },
+ "ARTD 337": {
+  "title": "Photography II",
+  "units": 1.0
+ },
+ "ARTD 348": {
+  "title": "Painting II",
+  "units": 1.0
+ },
+ "ARTD 357": {
+  "title": "Internship:",
+  "units": 1.0
+ },
+ "ARTD 370": {
+  "title": "Directed Study",
+  "units": 1.0
+ },
+ "ARTD 402": {
+  "title": "Senior Workshops",
+  "units": 0.5
+ },
+ "ARTD 410": {
+  "title": "Graphic Design III",
+  "units": 1.0
+ },
+ "ARTD 413": {
+  "title": "Illustration III",
+  "units": 1.0
+ },
+ "ARTD 427": {
+  "title": "Ceramics III",
+  "units": 1.0
+ },
+ "ARTD 431": {
+  "title": "Sculpture III",
+  "units": 1.0
+ },
+ "ARTD 436": {
+  "title": "Printmaking III",
+  "units": 1.0
+ },
+ "ARTD 437": {
+  "title": "Photography III",
+  "units": 1.0
+ },
+ "ARTD 448": {
+  "title": "Painting III",
+  "units": 1.0
+ },
+ "ARTD 457": {
+  "title": "Art Internship",
+  "units": 1.0
+ },
+ "ARTH 111": {
+  "title": "History of Eastern Art",
+  "units": 1.0
+ },
+ "ARTH 112": {
+  "title": "History of Western Art",
+  "units": 1.0
+ },
+ "ARTH 171": {
+  "title": "Beauty and Idea in Asian Art",
+  "units": 1.0
+ },
+ "ARTH 210": {
+  "title": "Arts & Culture of China",
+  "units": 1.0
+ },
+ "ARTH 212": {
+  "title": "Arts and Cultures of Japan",
+  "units": 1.0
+ },
+ "ARTH 213": {
+  "title": "Art for Death and Afterlife",
+  "units": 1.0
+ },
+ "ARTH 214": {
+  "title": "Asian Art and Film",
+  "units": 1.0
+ },
+ "ARTH 223": {
+  "title": "Art and Social Life in Taiwan",
+  "units": 1.0
+ },
+ "ARTH 225": {
+  "title": "Intro Classical Art & Archaeology",
+  "units": 1.0
+ },
+ "ARTH 328": {
+  "title": "Contemporary Art",
+  "units": 1.0
+ },
+ "ARTH 335": {
+  "title": "Archeology of East Asia",
+  "units": 1.0
+ },
+ "ARTH 343": {
+  "title": "Baroque & 18th Cent Art/Architectur",
+  "units": 1.0
+ },
+ "ARTH 344": {
+  "title": "19th Century Art and Architecture",
+  "units": 1.0
+ },
+ "ARTH 345": {
+  "title": "Art in the United States",
+  "units": 1.0
+ },
+ "ARTH 348": {
+  "title": "Modern and Contemporary Chinese Art",
+  "units": 1.0
+ },
+ "ARTH 362": {
+  "title": "Theories and Methods in Art History",
+  "units": 1.0
+ },
+ "ARTH 457": {
+  "title": "Internship:",
+  "units": 1.0
+ },
+ "AST 165": {
+  "title": "Stars and the Universe",
+  "units": 1.0
+ },
+ "AST 166": {
+  "title": "The Solar System",
+  "units": 1.0
+ },
+ "BCH 260": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "BCH 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ },
+ "BCH 308": {
+  "title": "Directed Research",
+  "units": 0.25
+ },
+ "BCH 309": {
+  "title": "Directed Research",
+  "units": 0.5
+ },
+ "BCH 360": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "BCH 412": {
+  "title": "Biochemistry Seminar",
+  "units": 1.0
+ },
+ "BIO 160": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "BIO 161": {
+  "title": "Ecology and Evolution",
+  "units": 1.0
+ },
+ "BIO 165": {
+  "title": "Concepts of Biology",
+  "units": 1.0
+ },
+ "BIO 185": {
+  "title": "Cell and Molecular Biology",
+  "units": 1.0
+ },
+ "BIO 214": {
+  "title": "Tropical Biology",
+  "units": 1.0
+ },
+ "BIO 221": {
+  "title": "Genetics",
+  "units": 1.0
+ },
+ "BIO 223": {
+  "title": "General Microbiology",
+  "units": 1.0
+ },
+ "BIO 225": {
+  "title": "Entomology",
+  "units": 1.0
+ },
+ "BIO 227": {
+  "title": "Herpetology",
+  "units": 1.0
+ },
+ "BIO 231": {
+  "title": "Biodiversity",
+  "units": 1.0
+ },
+ "BIO 234": {
+  "title": "Plant Taxonomy",
+  "units": 1.0
+ },
+ "BIO 235": {
+  "title": "Comparative Anatomy & Physiology",
+  "units": 1.0
+ },
+ "BIO 260": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "BIO 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ },
+ "BIO 308": {
+  "title": "Directed Research",
+  "units": 0.25
+ },
+ "BIO 309": {
+  "title": "Directed Research",
+  "units": 0.5
+ },
+ "BIO 312": {
+  "title": "Conservation Biology",
+  "units": 1.0
+ },
+ "BIO 313": {
+  "title": "Plant Anatomy and Physiology",
+  "units": 1.0
+ },
+ "BIO 314": {
+  "title": "Molecular Biology",
+  "units": 1.0
+ },
+ "BIO 315": {
+  "title": "Ecology",
+  "units": 1.0
+ },
+ "BIO 316": {
+  "title": "Animal Behavior",
+  "units": 1.0
+ },
+ "BIO 317": {
+  "title": "Vertebrate Biology",
+  "units": 1.0
+ },
+ "BIO 326": {
+  "title": "Developmental Biology",
+  "units": 1.0
+ },
+ "BIO 332": {
+  "title": "Evolution",
+  "units": 1.0
+ },
+ "BIO 333": {
+  "title": "Microbiology",
+  "units": 1.0
+ },
+ "BIO 334": {
+  "title": "Virology",
+  "units": 1.0
+ },
+ "BIO 335": {
+  "title": "Principles of Systematics",
+  "units": 1.0
+ },
+ "BIO 336": {
+  "title": "Cell Biology",
+  "units": 1.0
+ },
+ "BIO 357": {
+  "title": "Internship:",
+  "units": 1.0
+ },
+ "BIO 360": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "BIO 370": {
+  "title": "Directed Study",
+  "units": 1.0
+ },
+ "BIO 380": {
+  "title": "Directed Research",
+  "units": 1.0
+ },
+ "BIO 462": {
+  "title": "Research Methods in Biology",
+  "units": 1.0
+ },
+ "BUSN 211": {
+  "title": "Management Concepts",
+  "units": 1.0
+ },
+ "BUSN 212": {
+  "title": "Ethics and Commerce",
+  "units": 1.0
+ },
+ "BUSN 215": {
+  "title": "Business Law and Ethics",
+  "units": 1.0
+ },
+ "BUSN 216": {
+  "title": "Introduction to Sports Management",
+  "units": 1.0
+ },
+ "BUSN 225": {
+  "title": "Patents and Intellectual Property",
+  "units": 1.0
+ },
+ "BUSN 257": {
+  "title": "Micro-Internship",
+  "units": 0.5
+ },
+ "BUSN 305": {
+  "title": "Student-Managed Investment Fund",
+  "units": 0.5
+ },
+ "BUSN 319": {
+  "title": "Organizational Communication",
+  "units": 1.0
+ },
+ "BUSN 320": {
+  "title": "Sports Marketing",
+  "units": 1.0
+ },
+ "BUSN 321": {
+  "title": "Marketing and Promotions",
+  "units": 1.0
+ },
+ "BUSN 322": {
+  "title": "Professional Selling",
+  "units": 1.0
+ },
+ "BUSN 323": {
+  "title": "Investments",
+  "units": 1.0
+ },
+ "BUSN 325": {
+  "title": "Financial Accounting",
+  "units": 1.0
+ },
+ "BUSN 326": {
+  "title": "Managerial Accounting",
+  "units": 1.0
+ },
+ "BUSN 327": {
+  "title": "Financial Management",
+  "units": 1.0
+ },
+ "BUSN 328": {
+  "title": "Managing Not-for-Profit Org.",
+  "units": 1.0
+ },
+ "BUSN 329": {
+  "title": "Personal Financial Management",
+  "units": 1.0
+ },
+ "BUSN 331": {
+  "title": "Human Resource Management",
+  "units": 1.0
+ },
+ "BUSN 332": {
+  "title": "Facilities Management",
+  "units": 1.0
+ },
+ "BUSN 333": {
+  "title": "Entrepreneurship",
+  "units": 1.0
+ },
+ "BUSN 335": {
+  "title": "Strategic Marketing Management",
+  "units": 1.0
+ },
+ "BUSN 351": {
+  "title": "Business Analytics",
+  "units": 1.0
+ },
+ "BUSN 352": {
+  "title": "Marketing and Promotions",
+  "units": 1.0
+ },
+ "BUSN 357": {
+  "title": "Project-Based Internship",
+  "units": 1.0
+ },
+ "BUSN 411": {
+  "title": "Business Strategy",
+  "units": 1.0
+ },
+ "CHE 160": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "CHE 161": {
+  "title": "Principles of Chemistry I",
+  "units": 1.0
+ },
+ "CHE 185": {
+  "title": "Principles of Chemistry II",
+  "units": 1.0
+ },
+ "CHE 221": {
+  "title": "Organic Chemistry I",
+  "units": 1.0
+ },
+ "CHE 222": {
+  "title": "Organic Chemistry II",
+  "units": 1.0
+ },
+ "CHE 225": {
+  "title": "Analytical Chemistry",
+  "units": 1.0
+ },
+ "CHE 243": {
+  "title": "Fermentation Science",
+  "units": 1.0
+ },
+ "CHE 260": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "CHE 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ },
+ "CHE 308": {
+  "title": "Directed Research",
+  "units": 0.25
+ },
+ "CHE 309": {
+  "title": "Directed Research",
+  "units": 0.5
+ },
+ "CHE 311": {
+  "title": "Phys. Chem: Chemical Thermodynamics",
+  "units": 1.0
+ },
+ "CHE 312": {
+  "title": "Phys. Chemistry: Quantum Chemistry",
+  "units": 1.0
+ },
+ "CHE 314": {
+  "title": "Computational Chemistry",
+  "units": 1.0
+ },
+ "CHE 323": {
+  "title": "Inorganic Chemistry: Reactivity",
+  "units": 1.0
+ },
+ "CHE 324": {
+  "title": "Inorganic Chemistry: Structure",
+  "units": 1.0
+ },
+ "CHE 325": {
+  "title": "Instrumental Analysis",
+  "units": 1.0
+ },
+ "CHE 341": {
+  "title": "Biochemistry I",
+  "units": 1.0
+ },
+ "CHE 342": {
+  "title": "Biochemistry II",
+  "units": 1.0
+ },
+ "CHE 344": {
+  "title": "Neuropharmacology",
+  "units": 1.0
+ },
+ "CHE 345": {
+  "title": "Medicinal Chemistry",
+  "units": 1.0
+ },
+ "CHE 357": {
+  "title": "Internship:",
+  "units": 1.0
+ },
+ "CHE 360": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "CHE 409": {
+  "title": "Senior Research",
+  "units": 0.5
+ },
+ "CHE 471": {
+  "title": "Senior Thesis",
+  "units": 1.0
+ },
+ "CHE 472": {
+  "title": "Senior Thesis",
+  "units": 1.0
+ },
+ "CLA 100": {
+  "title": "Mythology",
+  "units": 1.0
+ },
+ "CLA 162": {
+  "title": "Ancient Eurasia",
+  "units": 1.0
+ },
+ "CLA 163": {
+  "title": "Argument & Persuasion in Antiquity",
+  "units": 1.0
+ },
+ "CLA 171": {
+  "title": "Ancient Comedy and Tragedy",
+  "units": 1.0
+ },
+ "CLA 172": {
+  "title": "Ancient Epic",
+  "units": 1.0
+ },
+ "CLA 173": {
+  "title": "The Writing of History",
+  "units": 1.0
+ },
+ "CLA 224": {
+  "title": "Topics in Classical Mythology",
+  "units": 1.0
+ },
+ "CLA 225": {
+  "title": "Intro Classical Art & Archaeology",
+  "units": 1.0
+ },
+ "CLA 226": {
+  "title": "Medieval Philosophy",
+  "units": 1.0
+ },
+ "CLA 228": {
+  "title": "Archaeological Methods and Theory",
+  "units": 1.0
+ },
+ "CLA 234": {
+  "title": "Classical Literature in Translation",
+  "units": 1.0
+ },
+ "CLA 251": {
+  "title": "Greek History",
+  "units": 1.0
+ },
+ "CLA 252": {
+  "title": "Roman History",
+  "units": 1.0
+ },
+ "CLA 253": {
+  "title": "Roman Games",
+  "units": 1.0
+ },
+ "CLA 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ },
+ "CLA 345": {
+  "title": "Topics in Mediterranean Archaeology",
+  "units": 1.0
+ },
+ "CLA 346": {
+  "title": "Society and Politics in Athens",
+  "units": 1.0
+ },
+ "CLA 351": {
+  "title": "Alexander & the Hellenistic World",
+  "units": 1.0
+ },
+ "CLA 353": {
+  "title": "Advanced Topics in Ancient History",
+  "units": 1.0
+ },
+ "CLA 366": {
+  "title": "Studies in Historiography",
+  "units": 1.0
+ },
+ "CLA 401": {
+  "title": "Seminar for Majors",
+  "units": 0.5
+ },
+ "CLA 499": {
+  "title": "Major Comprehensive Evaluation",
+  "units": 1.0
+ },
+ "COM 049": {
+  "title": "Media Production Participation",
+  "units": 1.0
+ },
+ "COM 101": {
+  "title": "Media Production Skills",
+  "units": 0.5
+ },
+ "COM 161": {
+  "title": "Rhetoric of American Identity",
+  "units": 1.0
+ },
+ "COM 163": {
+  "title": "Argument & Persuasion in Antiquity",
+  "units": 1.0
+ },
+ "COM 164": {
+  "title": "War & Upheaval through Film",
+  "units": 1.0
+ },
+ "COM 210": {
+  "title": "Graphic Design I",
+  "units": 1.0
+ },
+ "COM 211": {
+  "title": "Public Communication",
+  "units": 1.0
+ },
+ "COM 212": {
+  "title": "Introduction to Communication",
+  "units": 1.0
+ },
+ "COM 240": {
+  "title": "Survey of Mass Media",
+  "units": 1.0
+ },
+ "COM 242": {
+  "title": "Visual Communication",
+  "units": 1.0
+ },
+ "COM 243": {
+  "title": "Video Production",
+  "units": 1.0
+ },
+ "COM 244": {
+  "title": "Interviewing and Hosting",
+  "units": 1.0
+ },
+ "COM 246": {
+  "title": "Writing for PR and Advertising",
+  "units": 1.0
+ },
+ "COM 250": {
+  "title": "The Rhetoric of Film",
+  "units": 1.0
+ },
+ "COM 251": {
+  "title": "American Journalism",
+  "units": 1.0
+ },
+ "COM 318": {
+  "title": "Media Literacy",
+  "units": 1.0
+ },
+ "COM 319": {
+  "title": "Organizational Communication",
+  "units": 1.0
+ },
+ "COM 320": {
+  "title": "Persuasive Communication",
+  "units": 1.0
+ },
+ "COM 321": {
+  "title": "Media Criticism",
+  "units": 1.0
+ },
+ "COM 323": {
+  "title": "Gender and Communication",
+  "units": 1.0
+ },
+ "COM 324": {
+  "title": "Rhetorical Theory",
+  "units": 1.0
+ },
+ "COM 325": {
+  "title": "Political Rhetoric and Campaigns",
+  "units": 1.0
+ },
+ "COM 327": {
+  "title": "Interpersonal Communication",
+  "units": 1.0
+ },
+ "COM 328": {
+  "title": "Cross-Cultural Communication",
+  "units": 1.0
+ },
+ "COM 330": {
+  "title": "Comm. Research & Methodology",
+  "units": 1.0
+ },
+ "COM 342": {
+  "title": "Multimedia Journalism",
+  "units": 1.0
+ },
+ "COM 345": {
+  "title": "Documentary Production",
+  "units": 1.0
+ },
+ "COM 346": {
+  "title": "Health Communication",
+  "units": 1.0
+ },
+ "COM 350": {
+  "title": "Communication Law & Public Policy",
+  "units": 1.0
+ },
+ "COM 351": {
+  "title": "Sports Journalism",
+  "units": 1.0
+ },
+ "COM 352": {
+  "title": "Marketing and Promotions",
+  "units": 1.0
+ },
+ "COM 357": {
+  "title": "Internship",
+  "units": 1.0
+ },
+ "COM 461": {
+  "title": "Senior Seminar",
+  "units": 1.0
+ },
+ "COM 463": {
+  "title": "Advanced Practicum",
+  "units": 1.0
+ },
+ "CS 112": {
+  "title": "Computer Science Principles",
+  "units": 1.0
+ },
+ "CS 160": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "CS 220": {
+  "title": "Fundamentals of Computer Science",
+  "units": 1.0
+ },
+ "CS 223": {
+  "title": "Data Structures",
+  "units": 1.0
+ },
+ "CS 229": {
+  "title": "Data Wrangling and Management",
+  "units": 1.0
+ },
+ "CS 231": {
+  "title": "System Fundamentals",
+  "units": 1.0
+ },
+ "CS 233": {
+  "title": "Introduction to Robotics",
+  "units": 1.0
+ },
+ "CS 260": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "CS 263": {
+  "title": "Ethics of Computer Technology",
+  "units": 1.0
+ },
+ "CS 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ },
+ "CS 315": {
+  "title": "Algorithmic Analysis",
+  "units": 1.0
+ },
+ "CS 320": {
+  "title": "Topics in Software Development",
+  "units": 1.0
+ },
+ "CS 321": {
+  "title": "Software Development Practicum",
+  "units": 1.0
+ },
+ "CS 323": {
+  "title": "Mobile Application Development",
+  "units": 1.0
+ },
+ "CS 325": {
+  "title": "Web Application Development",
+  "units": 1.0
+ },
+ "CS 326": {
+  "title": "Functional Programming",
+  "units": 1.0
+ },
+ "CS 327": {
+  "title": "Advanced Software Development",
+  "units": 1.0
+ },
+ "CS 328": {
+  "title": "Data Management and Web Services",
+  "units": 1.0
+ },
+ "CS 340": {
+  "title": "Computer Networks",
+  "units": 1.0
+ },
+ "CS 345": {
+  "title": "Operating Systems",
+  "units": 1.0
+ },
+ "CS 357": {
+  "title": "Internship",
+  "units": 1.0
+ },
+ "CS 360": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "CS 362": {
+  "title": "Foundations of Machine Learning",
+  "units": 1.0
+ },
+ "CS 408": {
+  "title": "Senior Thesis",
+  "units": 0.5
+ },
+ "CS 409": {
+  "title": "Senior Thesis",
+  "units": 0.5
+ },
+ "CS 461": {
+  "title": "Senior Seminar",
+  "units": 1.0
+ },
+ "CS 497": {
+  "title": "Major Comprehensive Evaluation",
+  "units": 0.5
+ },
+ "DSCI 110": {
+  "title": "Introduction to Data Science",
+  "units": 1.0
+ },
+ "DSCI 451": {
+  "title": "TDM Corporate Partners I",
+  "units": 1.0
+ },
+ "DSCI 452": {
+  "title": "TDM Corporate Partners II",
+  "units": 1.0
+ },
+ "ECO 113": {
+  "title": "Principles of Microeconomics",
+  "units": 1.0
+ },
+ "ECO 114": {
+  "title": "Principles of Macroeconomics",
+  "units": 1.0
+ },
+ "ECO 161": {
+  "title": "Foundations of Economics",
+  "units": 1.0
+ },
+ "ECO 213": {
+  "title": "Intermediate Microeconomics",
+  "units": 1.0
+ },
+ "ECO 214": {
+  "title": "Intermediate Macroeconomics",
+  "units": 1.0
+ },
+ "ECO 221": {
+  "title": "Environmental Economics",
+  "units": 1.0
+ },
+ "ECO 222": {
+  "title": "Economics of the European Union",
+  "units": 1.0
+ },
+ "ECO 223": {
+  "title": "Economics -Poverty & Discrimination",
+  "units": 1.0
+ },
+ "ECO 224": {
+  "title": "Introduction to Sustainability",
+  "units": 1.0
+ },
+ "ECO 234": {
+  "title": "Rational Choices",
+  "units": 1.0
+ },
+ "ECO 257": {
+  "title": "Quantitative Meth. for Bus/Eco",
+  "units": 1.0
+ },
+ "ECO 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ },
+ "ECO 321": {
+  "title": "Money & Financial Markets",
+  "units": 1.0
+ },
+ "ECO 331": {
+  "title": "Labor Economics",
+  "units": 1.0
+ },
+ "ECO 333": {
+  "title": "International Trade & Finance",
+  "units": 1.0
+ },
+ "ECO 335": {
+  "title": "Managerial Economics",
+  "units": 1.0
+ },
+ "ECO 337": {
+  "title": "Economic Development",
+  "units": 1.0
+ },
+ "ECO 357": {
+  "title": "Internship:",
+  "units": 1.0
+ },
+ "ECO 461": {
+  "title": "Senior Seminar",
+  "units": 1.0
+ },
+ "ECO 471": {
+  "title": "Senior Thesis",
+  "units": 1.0
+ },
+ "EDU 172": {
+  "title": "Exploring the Arts",
+  "units": 1.0
+ },
+ "EDU 203": {
+  "title": "Introduction to Assessment",
+  "units": 0.5
+ },
+ "EDU 206": {
+  "title": "Special Ed Assess: Literacy",
+  "units": 0.5
+ },
+ "EDU 207": {
+  "title": "Special Education Assessment: Math",
+  "units": 0.5
+ },
+ "EDU 213": {
+  "title": "Elementary Math Concepts",
+  "units": 1.0
+ },
+ "EDU 221": {
+  "title": "Education & the American Culture",
+  "units": 1.0
+ },
+ "EDU 226": {
+  "title": "Educational Technology",
+  "units": 1.0
+ },
+ "EDU 231": {
+  "title": "Education Law & Ethics",
+  "units": 1.0
+ },
+ "EDU 240": {
+  "title": "Children's Literature",
+  "units": 1.0
+ },
+ "EDU 241": {
+  "title": "The Science of Reading",
+  "units": 1.0
+ },
+ "EDU 252": {
+  "title": "Professional Collaboration",
+  "units": 1.0
+ },
+ "EDU 254": {
+  "title": "Special Education Law & Policy",
+  "units": 1.0
+ },
+ "EDU 255": {
+  "title": "Classroom Management & PBIS",
+  "units": 1.0
+ },
+ "EDU 256": {
+  "title": "Learning Environment & Transition",
+  "units": 1.0
+ },
+ "EDU 260": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "EDU 302": {
+  "title": "Elementary Methods: Social Studies",
+  "units": 1.0
+ },
+ "EDU 304": {
+  "title": "Elementary Methods: Math",
+  "units": 1.0
+ },
+ "EDU 305": {
+  "title": "Elementary Methods: Language Arts",
+  "units": 1.0
+ },
+ "EDU 308": {
+  "title": "Elementary Methods: Science & Engr",
+  "units": 0.5
+ },
+ "EDU 310": {
+  "title": "Elementary Urban Experience",
+  "units": 1.0
+ },
+ "EDU 312": {
+  "title": "Secondary Urban Experience",
+  "units": 1.0
+ },
+ "EDU 314": {
+  "title": "Sec Methods: Teaching Middle School",
+  "units": 1.0
+ },
+ "EDU 315": {
+  "title": "Secondry Mthds:Teaching High School",
+  "units": 1.0
+ },
+ "EDU 330": {
+  "title": "Developmental Inquiry",
+  "units": 1.0
+ },
+ "EDU 332": {
+  "title": "Secondary Methods: Art",
+  "units": 1.0
+ },
+ "EDU 333": {
+  "title": "Secondary Methods: Language Arts",
+  "units": 1.0
+ },
+ "EDU 334": {
+  "title": "Secondary Methods: World Languages",
+  "units": 1.0
+ },
+ "EDU 335": {
+  "title": "Secondary Methods: Mathematics",
+  "units": 1.0
+ },
+ "EDU 336": {
+  "title": "Secondary Methods:Phys Edu & Health",
+  "units": 1.0
+ },
+ "EDU 337": {
+  "title": "Secondary Methods: Science",
+  "units": 1.0
+ },
+ "EDU 338": {
+  "title": "Secondary Methods: Social Studies",
+  "units": 1.0
+ },
+ "EDU 341": {
+  "title": "Phonics and Phonological Awareness",
+  "units": 1.0
+ },
+ "EDU 403": {
+  "title": "Assessment in a Cultural Context",
+  "units": 0.5
+ },
+ "EDU 440": {
+  "title": "Advanced Reading Interventions",
+  "units": 1.0
+ },
+ "EDU 455": {
+  "title": "Student Teaching",
+  "units": 4.0
+ },
+ "EDU 456": {
+  "title": "Student Teaching -Elementary School",
+  "units": 4.0
+ },
+ "EDU 457": {
+  "title": "Internship in Education",
+  "units": 1.0
+ },
+ "EDU 458": {
+  "title": "Integrated Student Teaching",
+  "units": 4.0
+ },
+ "EDU 459": {
+  "title": "Student Teaching: P-12 Environment",
+  "units": 4.0
+ },
+ "EDU 461": {
+  "title": "Senior Seminar",
+  "units": 1.0
+ },
+ "EDU 499": {
+  "title": "Major Comprehensive Evaluation",
+  "units": 1.0
+ },
+ "ENGR 101": {
+  "title": "Exploring Engineering",
+  "units": 0.5
+ },
+ "ENGR 190": {
+  "title": "Introduction Engineering & Design",
+  "units": 1.0
+ },
+ "ENGR 207": {
+  "title": "Materials Science I",
+  "units": 1.0
+ },
+ "ENGR 208": {
+  "title": "Materials Science II",
+  "units": 1.0
+ },
+ "ENGR 225": {
+  "title": "Patents and Intellectual Property",
+  "units": 1.0
+ },
+ "ENGR 226": {
+  "title": "Project Management/Societal Impact",
+  "units": 1.0
+ },
+ "ENGR 250": {
+  "title": "Electrical Circuit Analysis",
+  "units": 1.0
+ },
+ "ENGR 260": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "ENGR 263": {
+  "title": "Ethics of Computer Technology",
+  "units": 1.0
+ },
+ "ENGR 302": {
+  "title": "Mechanical Engineering Tools",
+  "units": 1.0
+ },
+ "ENGR 311": {
+  "title": "Linear Systems and Signals",
+  "units": 1.0
+ },
+ "ENGR 315": {
+  "title": "Electronic Circuits and Design",
+  "units": 1.0
+ },
+ "ENGR 316": {
+  "title": "Digital Systems",
+  "units": 1.0
+ },
+ "ENGR 317": {
+  "title": "Semiconductor Electronics",
+  "units": 1.0
+ },
+ "ENGR 321": {
+  "title": "Instrumentation and Statistics",
+  "units": 1.0
+ },
+ "ENGR 323": {
+  "title": "Electronics Integration",
+  "units": 1.0
+ },
+ "ENGR 325": {
+  "title": "Embedded Microcomputer Systems",
+  "units": 1.0
+ },
+ "ENGR 328": {
+  "title": "Robotics",
+  "units": 1.0
+ },
+ "ENGR 330": {
+  "title": "Numerical Simulation",
+  "units": 1.0
+ },
+ "ENGR 334": {
+  "title": "Mechanics of Materials I",
+  "units": 1.0
+ },
+ "ENGR 336": {
+  "title": "Fluid Dynamics",
+  "units": 1.0
+ },
+ "ENGR 339": {
+  "title": "Thermodynamics",
+  "units": 1.0
+ },
+ "ENGR 342": {
+  "title": "Signal Processing",
+  "units": 1.0
+ },
+ "ENGR 347": {
+  "title": "Control Theory and Design",
+  "units": 1.0
+ },
+ "ENGR 350": {
+  "title": "Engineering Design & Manufacturing",
+  "units": 1.0
+ },
+ "ENGR 352": {
+  "title": "Engineering Electromagnetics",
+  "units": 1.0
+ },
+ "ENGR 357": {
+  "title": "Internship:",
+  "units": 1.0
+ },
+ "ENGR 360": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "ENGR 370": {
+  "title": "Directed Study",
+  "units": 1.0
+ },
+ "ENGR 401": {
+  "title": "Prep for Engineering Profession",
+  "units": 0.5
+ },
+ "ENGR 408": {
+  "title": "Senior Thesis",
+  "units": 0.5
+ },
+ "ENGR 409": {
+  "title": "Senior Thesis",
+  "units": 0.5
+ },
+ "ENGR 414": {
+  "title": "Mechanics of Materials II",
+  "units": 1.0
+ },
+ "ENGR 418": {
+  "title": "Communication Systems",
+  "units": 1.0
+ },
+ "ENGR 422": {
+  "title": "Heat Transfer",
+  "units": 1.0
+ },
+ "ENGR 471": {
+  "title": "Senior Thesis",
+  "units": 1.0
+ },
+ "ENG 113": {
+  "title": "Introduction to Poetry",
+  "units": 1.0
+ },
+ "ENG 172": {
+  "title": "The Quest Archetype in Literature",
+  "units": 1.0
+ },
+ "ENG 173": {
+  "title": "Fiction and Its Genres",
+  "units": 1.0
+ },
+ "ENG 175": {
+  "title": "Journeys to the Underworld",
+  "units": 1.0
+ },
+ "ENG 176": {
+  "title": "Medieval and Renaissance Eurasia",
+  "units": 1.0
+ },
+ "ENG 177": {
+  "title": "Mythography of the Monstrous",
+  "units": 1.0
+ },
+ "ENG 178": {
+  "title": "Beauty and the Beast in Literature",
+  "units": 1.0
+ },
+ "ENG 179": {
+  "title": "Water",
+  "units": 1.0
+ },
+ "ENG 181": {
+  "title": "Shakespeare and Film",
+  "units": 1.0
+ },
+ "ENG 182": {
+  "title": "Satire & the American Personality",
+  "units": 1.0
+ },
+ "ENG 183": {
+  "title": "Fiction in the American South",
+  "units": 1.0
+ },
+ "ENG 184": {
+  "title": "Writing in the Digital Humanities",
+  "units": 1.0
+ },
+ "ENG 185": {
+  "title": "American Nature Writing",
+  "units": 1.0
+ },
+ "ENG 186": {
+  "title": "Fiction and Interfaith Perspectives",
+  "units": 1.0
+ },
+ "ENG 217": {
+  "title": "Fairy Tale Fictions",
+  "units": 1.0
+ },
+ "ENG 218": {
+  "title": "Viking Myths & Legends",
+  "units": 1.0
+ },
+ "ENG 219": {
+  "title": "Love and Death: Star-Crossed Lovers",
+  "units": 1.0
+ },
+ "ENG 224": {
+  "title": "Grammar of the English Language",
+  "units": 1.0
+ },
+ "ENG 240": {
+  "title": "Literary Analysis",
+  "units": 1.0
+ },
+ "ENG 243": {
+  "title": "Survey I: Early Literature",
+  "units": 1.0
+ },
+ "ENG 244": {
+  "title": "Survey II: Medieval Literature",
+  "units": 1.0
+ },
+ "ENG 245": {
+  "title": "Survey III:Renaissance & Resto",
+  "units": 1.0
+ },
+ "ENG 246": {
+  "title": "Survey IV: Eng. Lit. 1700-1900",
+  "units": 1.0
+ },
+ "ENG 247": {
+  "title": "Survey V: American Lit to 1900",
+  "units": 1.0
+ },
+ "ENG 251": {
+  "title": "American Journalism",
+  "units": 1.0
+ },
+ "ENG 252": {
+  "title": "Creative Writng for the Digital Age",
+  "units": 1.0
+ },
+ "ENG 253": {
+  "title": "Creative Writing and the Podcast",
+  "units": 1.0
+ },
+ "ENG 321": {
+  "title": "20th-Century Poetry",
+  "units": 1.0
+ },
+ "ENG 322": {
+  "title": "20th-Century Fiction",
+  "units": 1.0
+ },
+ "ENG 324": {
+  "title": "The Short Story",
+  "units": 1.0
+ },
+ "ENG 325": {
+  "title": "African-American Literature",
+  "units": 1.0
+ },
+ "ENG 326": {
+  "title": "Women in Fiction",
+  "units": 1.0
+ },
+ "ENG 327": {
+  "title": "Arthurian Literature",
+  "units": 1.0
+ },
+ "ENG 332": {
+  "title": "Literary Genderquests",
+  "units": 1.0
+ },
+ "ENG 334": {
+  "title": "Shakespeare",
+  "units": 1.0
+ },
+ "ENG 336": {
+  "title": "Modern Drama",
+  "units": 1.0
+ },
+ "ENG 343": {
+  "title": "Screenwriting",
+  "units": 1.0
+ },
+ "ENG 347": {
+  "title": "Chaucer",
+  "units": 1.0
+ },
+ "ENG 348": {
+  "title": "Shakespeare in England",
+  "units": 1.0
+ },
+ "ENG 350": {
+  "title": "Florence of Dante & Petrarch",
+  "units": 1.0
+ },
+ "ENG 353": {
+  "title": "Studies in Poetry",
+  "units": 1.0
+ },
+ "ENG 354": {
+  "title": "Studies in Fiction",
+  "units": 1.0
+ },
+ "ENG 355": {
+  "title": "Advanced Creative Writing Workshop",
+  "units": 1.0
+ },
+ "ENG 356": {
+  "title": "Studies in Drama",
+  "units": 1.0
+ },
+ "ENG 357": {
+  "title": "Internship",
+  "units": 1.0
+ },
+ "ENG 358": {
+  "title": "Editing and Publishing Practicum",
+  "units": 1.0
+ },
+ "ENG 457": {
+  "title": "Internship",
+  "units": 1.0
+ },
+ "ENG 461": {
+  "title": "Senior Seminar",
+  "units": 1.0
+ },
+ "ENG 471": {
+  "title": "Senior Thesis",
+  "units": 1.0
+ },
+ "ENV 201": {
+  "title": "Environmental Science Seminar",
+  "units": 0.25
+ },
+ "ENV 265": {
+  "title": "Global Environmental Change",
+  "units": 1.0
+ },
+ "ENV 401": {
+  "title": "Environmental Science Seminar",
+  "units": 0.25
+ },
+ "ENV 408": {
+  "title": "Senior Thesis",
+  "units": 0.5
+ },
+ "ENV 409": {
+  "title": "Senior Thesis",
+  "units": 0.5
+ },
+ "ENV 457": {
+  "title": "Internship",
+  "units": 1.0
+ },
+ "ENV 471": {
+  "title": "Senior Thesis",
+  "units": 1.0
+ },
+ "ENV 496": {
+  "title": "Major Comprehensive Evaluation",
+  "units": 1.0
+ },
+ "FRE 115": {
+  "title": "Beginning French I",
+  "units": 1.0
+ },
+ "FRE 116": {
+  "title": "Beginning French II",
+  "units": 1.0
+ },
+ "FRE 161": {
+  "title": "Francophone Multiculturalism",
+  "units": 1.0
+ },
+ "FRE 217": {
+  "title": "Intermediate French",
+  "units": 1.0
+ },
+ "FRE 218": {
+  "title": "Advanced Intermediate French",
+  "units": 1.0
+ },
+ "FRE 222": {
+  "title": "French Cinema",
+  "units": 1.0
+ },
+ "FRE 227": {
+  "title": "Off-Campus French Conversation",
+  "units": 1.0
+ },
+ "FRE 228": {
+  "title": "On-Campus French Conversation",
+  "units": 1.0
+ },
+ "FRE 239": {
+  "title": "French Civ. & Culture before 1900",
+  "units": 1.0
+ },
+ "FRE 240": {
+  "title": "Contemp. French Business & Culture",
+  "units": 1.0
+ },
+ "FRE 310": {
+  "title": "Studies in French Lit & Culture",
+  "units": 1.0
+ },
+ "FRE 311": {
+  "title": "Studies in Francophone Lit & Cult",
+  "units": 1.0
+ },
+ "FRE 312": {
+  "title": "French Film Studies",
+  "units": 1.0
+ },
+ "FRE 320": {
+  "title": "Introduction to French Literature",
+  "units": 1.0
+ },
+ "FRE 332": {
+  "title": "17th and 18th Century French Lit.",
+  "units": 1.0
+ },
+ "FRE 335": {
+  "title": "19th Century French Literature",
+  "units": 1.0
+ },
+ "FRE 336": {
+  "title": "20th Century French Literature",
+  "units": 1.0
+ },
+ "FRE 423": {
+  "title": "French Middle Ages & 16th Cent",
+  "units": 1.0
+ },
+ "FRE 457": {
+  "title": "Internship",
+  "units": 1.0
+ },
+ "FRE 471": {
+  "title": "Senior Thesis",
+  "units": 1.0
+ },
+ "GNDS 111": {
+  "title": "Introduction to Gender Studies",
+  "units": 1.0
+ },
+ "GEO 167": {
+  "title": "Our Dynamic Planet",
+  "units": 1.0
+ },
+ "GEO 168": {
+  "title": "Exploring the Geo of National Parks",
+  "units": 1.0
+ },
+ "GEO 222": {
+  "title": "Fundamentals of Geospatial Science",
+  "units": 1.0
+ },
+ "GEO 225": {
+  "title": "Mineralogy and Petrology",
+  "units": 1.0
+ },
+ "GEO 235": {
+  "title": "Earth Processes & Human Interaction",
+  "units": 1.0
+ },
+ "GEO 240": {
+  "title": "Field Studies in Historical Geology",
+  "units": 1.0
+ },
+ "GEO 260": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "GEO 263": {
+  "title": "Evolution and the Fossil Record",
+  "units": 1.0
+ },
+ "GEO 321": {
+  "title": "Sedimentology and Stratigraphy",
+  "units": 1.0
+ },
+ "GEO 324": {
+  "title": "Structural Geology",
+  "units": 1.0
+ },
+ "GEO 328": {
+  "title": "Physical Hydrogeology",
+  "units": 1.0
+ },
+ "GEO 335": {
+  "title": "Geomorphology",
+  "units": 1.0
+ },
+ "GEO 337": {
+  "title": "Geological Field Methods",
+  "units": 1.0
+ },
+ "GEO 357": {
+  "title": "Internship",
+  "units": 1.0
+ },
+ "GEO 457": {
+  "title": "Internship",
+  "units": 1.0
+ },
+ "GEO 496": {
+  "title": "Major Comprehensive Evaluation",
+  "units": 1.0
+ },
+ "GER 115": {
+  "title": "Beginning German I",
+  "units": 1.0
+ },
+ "GER 116": {
+  "title": "Beginning German II",
+  "units": 1.0
+ },
+ "GER 201": {
+  "title": "German Immersion",
+  "units": 1.0
+ },
+ "GER 217": {
+  "title": "Intermediate German",
+  "units": 1.0
+ },
+ "GER 218": {
+  "title": "Advanced Intermediate German",
+  "units": 1.0
+ },
+ "GER 222": {
+  "title": "German Cinema",
+  "units": 1.0
+ },
+ "GER 223": {
+  "title": "Cities and Regions",
+  "units": 1.0
+ },
+ "GER 226": {
+  "title": "Off Campus German Conversation",
+  "units": 1.0
+ },
+ "GER 228": {
+  "title": "German Conversation",
+  "units": 1.0
+ },
+ "GER 241": {
+  "title": "German Americans and Social Justice",
+  "units": 1.0
+ },
+ "GER 243": {
+  "title": "Interdisciplinary Works",
+  "units": 1.0
+ },
+ "GER 244": {
+  "title": "Intercultural Communication",
+  "units": 1.0
+ },
+ "GER 245": {
+  "title": "Crossing Boundaries",
+  "units": 1.0
+ },
+ "GER 248": {
+  "title": "German for the Professions",
+  "units": 1.0
+ },
+ "GER 301": {
+  "title": "SPARK for German",
+  "units": 0.5
+ },
+ "GER 322": {
+  "title": "German Film Studies",
+  "units": 1.0
+ },
+ "GER 323": {
+  "title": "Advanced Cities and Regions",
+  "units": 1.0
+ },
+ "GER 326": {
+  "title": "Adv. Off Campus German Conversation",
+  "units": 1.0
+ },
+ "GER 328": {
+  "title": "Adv. On Campus German Conversation",
+  "units": 1.0
+ },
+ "GER 341": {
+  "title": "Adv. German Americans/Social Justic",
+  "units": 1.0
+ },
+ "GER 343": {
+  "title": "Interdisciplinary Works in German",
+  "units": 1.0
+ },
+ "GER 344": {
+  "title": "Adv. Intercultural Communication",
+  "units": 1.0
+ },
+ "GER 345": {
+  "title": "Adv. Crossing Boundaries",
+  "units": 1.0
+ },
+ "GER 348": {
+  "title": "Adv. German for the Professions",
+  "units": 1.0
+ },
+ "GER 357": {
+  "title": "Internshp",
+  "units": 1.0
+ },
+ "GER 360": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "GER 471": {
+  "title": "Senior Thesis",
+  "units": 1.0
+ },
+ "GRE 115": {
+  "title": "Beginning Classical Greek I",
+  "units": 1.0
+ },
+ "GRE 116": {
+  "title": "Beginning Classical Greek II",
+  "units": 1.0
+ },
+ "GRE 217": {
+  "title": "Intermediate Greek I",
+  "units": 1.0
+ },
+ "GRE 218": {
+  "title": "Intermediate Greek II",
+  "units": 1.0
+ },
+ "GRE 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ },
+ "GRE 323": {
+  "title": "Ancient Greek Poetry/Drama",
+  "units": 1.0
+ },
+ "GRE 324": {
+  "title": "Ancient Greek Prose",
+  "units": 1.0
+ },
+ "HMS 231": {
+  "title": "Personal and Community Health",
+  "units": 1.0
+ },
+ "HMS 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ },
+ "HMS 324": {
+  "title": "Motor Learning and Development",
+  "units": 1.0
+ },
+ "HMS 325": {
+  "title": "Care & Prevention",
+  "units": 1.0
+ },
+ "HMS 357": {
+  "title": "Internship",
+  "units": 1.0
+ },
+ "HMS 461": {
+  "title": "Senior Seminar",
+  "units": 1.0
+ },
+ "HIS 161": {
+  "title": "The Modern West",
+  "units": 1.0
+ },
+ "HIS 162": {
+  "title": "Modern Politics: East Asia",
+  "units": 1.0
+ },
+ "HIS 167": {
+  "title": "Speaking of American History",
+  "units": 1.0
+ },
+ "HIS 171": {
+  "title": "World Civilizations to 1500",
+  "units": 1.0
+ },
+ "HIS 172": {
+  "title": "World Civilizations since 1500",
+  "units": 1.0
+ },
+ "HIS 173": {
+  "title": "Africa in World History",
+  "units": 1.0
+ },
+ "HIS 215": {
+  "title": "The West: Ancient to Medieval",
+  "units": 1.0
+ },
+ "HIS 216": {
+  "title": "The West: Renaissance to 1800",
+  "units": 1.0
+ },
+ "HIS 217": {
+  "title": "The West: 1800 to the Present",
+  "units": 1.0
+ },
+ "HIS 219": {
+  "title": "The History of Human Rights",
+  "units": 1.0
+ },
+ "HIS 223": {
+  "title": "American Immigration History",
+  "units": 1.0
+ },
+ "HIS 224": {
+  "title": "Photography and American Life",
+  "units": 1.0
+ },
+ "HIS 225": {
+  "title": "The History of the American Midwest",
+  "units": 1.0
+ },
+ "HIS 226": {
+  "title": "Abraham Lincoln and American Dream",
+  "units": 1.0
+ },
+ "HIS 229": {
+  "title": "American Women's History",
+  "units": 1.0
+ },
+ "HIS 230": {
+  "title": "American Military History 1600-1903",
+  "units": 1.0
+ },
+ "HIS 231": {
+  "title": "American Military Hist:1903-Present",
+  "units": 1.0
+ },
+ "HIS 232": {
+  "title": "Studies in American Indian History",
+  "units": 1.0
+ },
+ "HIS 234": {
+  "title": "Studies in American Cult. Hist",
+  "units": 1.0
+ },
+ "HIS 236": {
+  "title": "The Horror Story, 1818-1940",
+  "units": 1.0
+ },
+ "HIS 241": {
+  "title": "Tsarist Russia",
+  "units": 1.0
+ },
+ "HIS 242": {
+  "title": "The Soviet Union",
+  "units": 1.0
+ },
+ "HIS 243": {
+  "title": "Tudor & Stuart England",
+  "units": 1.0
+ },
+ "HIS 248": {
+  "title": "Britain in the 18th Century",
+  "units": 1.0
+ },
+ "HIS 249": {
+  "title": "Victorian Britain",
+  "units": 1.0
+ },
+ "HIS 251": {
+  "title": "Greek History",
+  "units": 1.0
+ },
+ "HIS 252": {
+  "title": "Roman History",
+  "units": 1.0
+ },
+ "HIS 253": {
+  "title": "Roman Games",
+  "units": 1.0
+ },
+ "HIS 254": {
+  "title": "The Crusades",
+  "units": 1.0
+ },
+ "HIS 256": {
+  "title": "The Vikings",
+  "units": 1.0
+ },
+ "HIS 260": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "HIS 264": {
+  "title": "The World Since 1945",
+  "units": 1.0
+ },
+ "HIS 265": {
+  "title": "Studies in World History:",
+  "units": 1.0
+ },
+ "HIS 266": {
+  "title": "History of China",
+  "units": 1.0
+ },
+ "HIS 267": {
+  "title": "History of Japan",
+  "units": 1.0
+ },
+ "HIS 268": {
+  "title": "History of Modern Science",
+  "units": 1.0
+ },
+ "HIS 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ },
+ "HIS 312": {
+  "title": "Doing Genealogy as a Historian",
+  "units": 1.0
+ },
+ "HIS 330": {
+  "title": "History of American Thought",
+  "units": 1.0
+ },
+ "HIS 333": {
+  "title": "American Colonial History",
+  "units": 1.0
+ },
+ "HIS 334": {
+  "title": "New American Nation 1750-1815",
+  "units": 1.0
+ },
+ "HIS 335": {
+  "title": "Form a More Perfect Union,1815-1877",
+  "units": 1.0
+ },
+ "HIS 336": {
+  "title": "The Search for Order 1877-1945",
+  "units": 1.0
+ },
+ "HIS 337": {
+  "title": "Modern America 1945-Present",
+  "units": 1.0
+ },
+ "HIS 338": {
+  "title": "Jazz Age:America in the 1920's",
+  "units": 1.0
+ },
+ "HIS 348": {
+  "title": "French Revolution & Napoleon",
+  "units": 1.0
+ },
+ "HIS 349": {
+  "title": "Nazi Germany",
+  "units": 1.0
+ },
+ "HIS 351": {
+  "title": "Alexander & the Hellenistic World",
+  "units": 1.0
+ },
+ "HIS 353": {
+  "title": "Advanced Topics in Ancient History",
+  "units": 1.0
+ },
+ "HIS 354": {
+  "title": "The World War 1914-1918",
+  "units": 1.0
+ },
+ "HIS 355": {
+  "title": "The Second World War",
+  "units": 1.0
+ },
+ "HIS 357": {
+  "title": "Internship",
+  "units": 1.0
+ },
+ "HIS 359": {
+  "title": "Medieval and Renaissance Florence",
+  "units": 1.0
+ },
+ "HIS 362": {
+  "title": "Modern China",
+  "units": 1.0
+ },
+ "HIS 364": {
+  "title": "Traditional China",
+  "units": 1.0
+ },
+ "HIS 365": {
+  "title": "History of the Middle East",
+  "units": 1.0
+ },
+ "HIS 366": {
+  "title": "Studies in Historiography",
+  "units": 1.0
+ },
+ "HIS 367": {
+  "title": "China and Christianity",
+  "units": 1.0
+ },
+ "HIS 370": {
+  "title": "Directed Study",
+  "units": 1.0
+ },
+ "HIS 372": {
+  "title": "Historical Research",
+  "units": 1.0
+ },
+ "HIS 457": {
+  "title": "Internship",
+  "units": 1.0
+ },
+ "HIS 471": {
+  "title": "Senior Thesis",
+  "units": 1.0
+ },
+ "INS 161": {
+  "title": "Modern Africa",
+  "units": 1.0
+ },
+ "INS 357": {
+  "title": "Internship",
+  "units": 1.0
+ },
+ "INS 461": {
+  "title": "Senior Seminar",
+  "units": 1.0
+ },
+ "KIP 161": {
+  "title": "Intro to Kinesiology & Intgrtv Phys",
+  "units": 1.0
+ },
+ "KIP 162": {
+  "title": "Anatomy & Physiology I",
+  "units": 1.0
+ },
+ "KIP 186": {
+  "title": "Anatomy & Physiology II",
+  "units": 1.0
+ },
+ "KIP 215": {
+  "title": "Human Anatomy",
+  "units": 1.0
+ },
+ "KIP 225": {
+  "title": "Nutrition",
+  "units": 1.0
+ },
+ "KIP 230": {
+  "title": "Physiology",
+  "units": 1.0
+ },
+ "KIP 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ },
+ "KIP 322": {
+  "title": "Medical Imaging",
+  "units": 1.0
+ },
+ "KIP 323": {
+  "title": "Medical Terminology",
+  "units": 1.0
+ },
+ "KIP 324": {
+  "title": "Prin. of Strength and Conditioning",
+  "units": 1.0
+ },
+ "KIP 326": {
+  "title": "Biomechanics",
+  "units": 1.0
+ },
+ "KIP 327": {
+  "title": "Physiology of Exercise",
+  "units": 1.0
+ },
+ "KIP 328": {
+  "title": "Pathophysiology",
+  "units": 1.0
+ },
+ "KIP 330": {
+  "title": "Psychology of Human Performance",
+  "units": 1.0
+ },
+ "KIP 331": {
+  "title": "Exercise is Medicine",
+  "units": 1.0
+ },
+ "KIP 345": {
+  "title": "Exercise Testing and Prescription",
+  "units": 1.0
+ },
+ "KIP 355": {
+  "title": "Certified Nursing Assistant Prep",
+  "units": 1.0
+ },
+ "KIP 356": {
+  "title": "Medical Scholars Externship",
+  "units": 1.0
+ },
+ "KIP 357": {
+  "title": "Internship:",
+  "units": 1.0
+ },
+ "KIP 462": {
+  "title": "Research Methods and Data Analysis",
+  "units": 1.0
+ },
+ "KIP 463": {
+  "title": "Capstone Seminar",
+  "units": 1.0
+ },
+ "KIP 471": {
+  "title": "Senior Thesis",
+  "units": 1.0
+ },
+ "LAT 115": {
+  "title": "Introduction to Classical Latin I",
+  "units": 1.0
+ },
+ "LAT 116": {
+  "title": "Introduction to Classical Latin II",
+  "units": 1.0
+ },
+ "LAT 217": {
+  "title": "Intermediate Latin I",
+  "units": 1.0
+ },
+ "LAT 218": {
+  "title": "Intermediate Latin II",
+  "units": 1.0
+ },
+ "LAT 320": {
+  "title": "Medieval Latin",
+  "units": 1.0
+ },
+ "LAT 321": {
+  "title": "Latin Poetry",
+  "units": 1.0
+ },
+ "LAT 324": {
+  "title": "Latin Prose",
+  "units": 1.0
+ },
+ "MAT 101": {
+  "title": "Basic Mathematics for Science",
+  "units": 0.5
+ },
+ "MAT 113": {
+  "title": "Essential Precalculus",
+  "units": 1.0
+ },
+ "MAT 121": {
+  "title": "Calculus I",
+  "units": 1.0
+ },
+ "MAT 122": {
+  "title": "Calculus II",
+  "units": 1.0
+ },
+ "MAT 210": {
+  "title": "Math Topics for Liberal Arts",
+  "units": 1.0
+ },
+ "MAT 212": {
+  "title": "Mathematics for Elementary Teachers",
+  "units": 1.0
+ },
+ "MAT 217": {
+  "title": "Applied Statistics",
+  "units": 1.0
+ },
+ "MAT 220": {
+  "title": "Logic, Sets and Relations",
+  "units": 1.0
+ },
+ "MAT 221": {
+  "title": "Calculus III",
+  "units": 1.0
+ },
+ "MAT 224": {
+  "title": "Linear Algebra",
+  "units": 1.0
+ },
+ "MAT 231": {
+  "title": "Differential Equations",
+  "units": 1.0
+ },
+ "MAT 243": {
+  "title": "Discrete Mathematics I",
+  "units": 1.0
+ },
+ "MAT 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ },
+ "MAT 311": {
+  "title": "History of Mathematics",
+  "units": 1.0
+ },
+ "MAT 320": {
+  "title": "Introduction to Number Theory",
+  "units": 1.0
+ },
+ "MAT 324": {
+  "title": "Algebraic Systems",
+  "units": 1.0
+ },
+ "MAT 327": {
+  "title": "Probability & Statistics",
+  "units": 1.0
+ },
+ "MAT 337": {
+  "title": "Statistical Modeling",
+  "units": 1.0
+ },
+ "MAT 339": {
+  "title": "Foundations of Geometry",
+  "units": 1.0
+ },
+ "MAT 343": {
+  "title": "Discrete Mathematics II",
+  "units": 1.0
+ },
+ "MAT 357": {
+  "title": "Internship",
+  "units": 1.0
+ },
+ "MAT 360": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "MAT 370": {
+  "title": "Directed Study",
+  "units": 1.0
+ },
+ "MAT 437": {
+  "title": "Topics:Probability/Statistics",
+  "units": 1.0
+ },
+ "MAT 461": {
+  "title": "Advanced Seminar",
+  "units": 1.0
+ },
+ "MAT 496": {
+  "title": "Major Comprehensive Evaluation.",
+  "units": 0.25
+ },
+ "MRS 471": {
+  "title": "Senior Thesis",
+  "units": 1.0
+ },
+ "MUS 001": {
+  "title": "Instrument Ensemble",
+  "units": 1.0
+ },
+ "MUS 002": {
+  "title": "Choral Ensemble",
+  "units": 1.0
+ },
+ "MUS 003": {
+  "title": "Applied Music",
+  "units": 1.0
+ },
+ "MUS 071": {
+  "title": "Private Piano",
+  "units": 1.0
+ },
+ "MUS 073": {
+  "title": "Private Voice",
+  "units": 1.0
+ },
+ "MUS 074": {
+  "title": "Instrument",
+  "units": 1.0
+ },
+ "MUS 101": {
+  "title": "Concert Band",
+  "units": 1.0
+ },
+ "MUS 102": {
+  "title": "College Choir",
+  "units": 1.0
+ },
+ "MUS 103": {
+  "title": "Chamber Singers",
+  "units": 1.0
+ },
+ "MUS 104": {
+  "title": "Chamber Orchestra",
+  "units": 1.0
+ },
+ "MUS 112": {
+  "title": "Introduction to Music",
+  "units": 1.0
+ },
+ "MUS 121": {
+  "title": "Music Theory I: Fundamentals",
+  "units": 1.0
+ },
+ "MUS 122": {
+  "title": "Theory and Aural Skills II",
+  "units": 1.0
+ },
+ "MUS 218": {
+  "title": "American Music",
+  "units": 1.0
+ },
+ "MUS 221": {
+  "title": "Theory and Aural Skills III",
+  "units": 1.0
+ },
+ "MUS 231": {
+  "title": "History of Music I",
+  "units": 1.0
+ },
+ "MUS 232": {
+  "title": "History of Music II",
+  "units": 1.0
+ },
+ "MUS 233": {
+  "title": "History of Music III",
+  "units": 1.0
+ },
+ "MUS 301": {
+  "title": "Advanced Private Piano",
+  "units": 1.0
+ },
+ "MUS 303": {
+  "title": "Advanced Private Voice",
+  "units": 1.0
+ },
+ "MUS 304": {
+  "title": "Advanced Instrument",
+  "units": 1.0
+ },
+ "MUS 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ },
+ "MUS 325": {
+  "title": "Conducting and Literature",
+  "units": 1.0
+ },
+ "MUS 357": {
+  "title": "Internship",
+  "units": 1.0
+ },
+ "MUS 370": {
+  "title": "Directed Study",
+  "units": 1.0
+ },
+ "MUS 471": {
+  "title": "Senior Thesis",
+  "units": 1.0
+ },
+ "MUS 499": {
+  "title": "Major Comprehensive Evaluation",
+  "units": 1.0
+ },
+ "NUR 111": {
+  "title": "Exploring Nursing",
+  "units": 1.0
+ },
+ "NUR 310": {
+  "title": "Found. for Prof Nursing Practice",
+  "units": 1.0
+ },
+ "NUR 311": {
+  "title": "Nursing Leadership and Management",
+  "units": 1.0
+ },
+ "NUR 312": {
+  "title": "Translational Evidence-Based Prac",
+  "units": 1.0
+ },
+ "NUR 313": {
+  "title": "Nursing Informatics",
+  "units": 1.0
+ },
+ "NUR 314": {
+  "title": "Healthcare Policy",
+  "units": 1.0
+ },
+ "NUR 315": {
+  "title": "Interprof Com in Healthcare Setting",
+  "units": 1.0
+ },
+ "NUR 316": {
+  "title": "Community Health Nursing",
+  "units": 1.0
+ },
+ "NUR 462": {
+  "title": "Culm Exper for Nursing Professional",
+  "units": 1.0
+ },
+ "PHI 161": {
+  "title": "Philosophy and the Human Condition",
+  "units": 1.0
+ },
+ "PHI 163": {
+  "title": "Philosophical Issues & Classic Text",
+  "units": 1.0
+ },
+ "PHI 164": {
+  "title": "Philosophical Perspectives",
+  "units": 1.0
+ },
+ "PHI 165": {
+  "title": "Philosophy and Ethics",
+  "units": 1.0
+ },
+ "PHI 166": {
+  "title": "Reason and Belief",
+  "units": 1.0
+ },
+ "PHI 167": {
+  "title": "Foundational Issues in Philosophy",
+  "units": 1.0
+ },
+ "PHI 171": {
+  "title": "Philosophy of Friendship",
+  "units": 1.0
+ },
+ "PHI 211": {
+  "title": "Classic Texts of Feminism",
+  "units": 1.0
+ },
+ "PHI 212": {
+  "title": "Ethics and Commerce",
+  "units": 1.0
+ },
+ "PHI 213": {
+  "title": "Bioethics",
+  "units": 1.0
+ },
+ "PHI 214": {
+  "title": "Animal Philosophy",
+  "units": 1.0
+ },
+ "PHI 222": {
+  "title": "Classical Indian Philosophy",
+  "units": 1.0
+ },
+ "PHI 223": {
+  "title": "Mind and World",
+  "units": 1.0
+ },
+ "PHI 224": {
+  "title": "Modern Philosophy",
+  "units": 1.0
+ },
+ "PHI 225": {
+  "title": "Classical Greek Philosophy",
+  "units": 1.0
+ },
+ "PHI 226": {
+  "title": "Medieval Philosophy",
+  "units": 1.0
+ },
+ "PHI 232": {
+  "title": "Existentialism",
+  "units": 1.0
+ },
+ "PHI 234": {
+  "title": "Rational Choices",
+  "units": 1.0
+ },
+ "PHI 236": {
+  "title": "Contemporary Political Thought",
+  "units": 1.0
+ },
+ "PHI 237": {
+  "title": "Ethics: Theory and Practice",
+  "units": 1.0
+ },
+ "PHI 244": {
+  "title": "Daoism and Chan Buddhism",
+  "units": 1.0
+ },
+ "PHI 246": {
+  "title": "The Logic of Daoism",
+  "units": 1.0
+ },
+ "PHI 251": {
+  "title": "Science & Pseudoscience",
+  "units": 1.0
+ },
+ "PHI 263": {
+  "title": "Ethics of Computer Technology",
+  "units": 1.0
+ },
+ "PHI 264": {
+  "title": "Environmental Philosophy",
+  "units": 1.0
+ },
+ "PHI 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ },
+ "PHI 321": {
+  "title": "Formal Logic",
+  "units": 1.0
+ },
+ "PHI 325": {
+  "title": "Contemporary Continental Philosophy",
+  "units": 1.0
+ },
+ "PHI 338": {
+  "title": "History of Political Thought",
+  "units": 1.0
+ },
+ "PHI 351": {
+  "title": "Philosophy Seminar",
+  "units": 1.0
+ },
+ "PHI 357": {
+  "title": "Internship",
+  "units": 1.0
+ },
+ "PHI 457": {
+  "title": "Internship:",
+  "units": 1.0
+ },
+ "PHI 471": {
+  "title": "Senior Thesis",
+  "units": 1.0
+ },
+ "PHY 161": {
+  "title": "General Physics I",
+  "units": 1.0
+ },
+ "PHY 162": {
+  "title": "Introductory Mechanics",
+  "units": 1.0
+ },
+ "PHY 185": {
+  "title": "General Physics II",
+  "units": 1.0
+ },
+ "PHY 186": {
+  "title": "Introductory Electromagnetism",
+  "units": 1.0
+ },
+ "PHY 225": {
+  "title": "Modern Physics",
+  "units": 1.0
+ },
+ "PHY 226": {
+  "title": "Ancient Thought to Modern Science",
+  "units": 1.0
+ },
+ "PHY 245": {
+  "title": "Mathematical Methods",
+  "units": 1.0
+ },
+ "PHY 301": {
+  "title": "Physics Seminar",
+  "units": 0.25
+ },
+ "PHY 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ },
+ "PHY 320": {
+  "title": "Fluids and Thermal Physics",
+  "units": 1.0
+ },
+ "PHY 331": {
+  "title": "Classical Mechanics",
+  "units": 1.0
+ },
+ "PHY 332": {
+  "title": "Electromagnetic Theory",
+  "units": 1.0
+ },
+ "PHY 340": {
+  "title": "Optics",
+  "units": 1.0
+ },
+ "PHY 341": {
+  "title": "Advanced Physics Laboratory",
+  "units": 1.0
+ },
+ "PHY 357": {
+  "title": "Internship:",
+  "units": 1.0
+ },
+ "PHY 408": {
+  "title": "Senior Thesis",
+  "units": 0.5
+ },
+ "PHY 409": {
+  "title": "Senior Thesis",
+  "units": 0.5
+ },
+ "PHY 432": {
+  "title": "Quantum Mechanics",
+  "units": 1.0
+ },
+ "PHY 457": {
+  "title": "Internship:",
+  "units": 1.0
+ },
+ "PLS 118": {
+  "title": "Comparative Politics",
+  "units": 1.0
+ },
+ "PLS 161": {
+  "title": "Democracy",
+  "units": 1.0
+ },
+ "PLS 162": {
+  "title": "Modern Politics: Power and Ideas",
+  "units": 1.0
+ },
+ "PLS 163": {
+  "title": "Politics, Society, and Film",
+  "units": 1.0
+ },
+ "PLS 164": {
+  "title": "Community, Environment and Politic",
+  "units": 1.0
+ },
+ "PLS 212": {
+  "title": "American Foreign Policy",
+  "units": 1.0
+ },
+ "PLS 213": {
+  "title": "Introduction to Public Policy",
+  "units": 1.0
+ },
+ "PLS 215": {
+  "title": "American Political Thought",
+  "units": 1.0
+ },
+ "PLS 217": {
+  "title": "Latin American Politics",
+  "units": 1.0
+ },
+ "PLS 218": {
+  "title": "European Politics",
+  "units": 1.0
+ },
+ "PLS 219": {
+  "title": "Middle Eastern Politics",
+  "units": 1.0
+ },
+ "PLS 222": {
+  "title": "U.S. Legislative Process",
+  "units": 1.0
+ },
+ "PLS 225": {
+  "title": "Women in the Developing World",
+  "units": 1.0
+ },
+ "PLS 226": {
+  "title": "Urban Politics",
+  "units": 1.0
+ },
+ "PLS 231": {
+  "title": "World Politics",
+  "units": 1.0
+ },
+ "PLS 232": {
+  "title": "The Problem of Order: Law, Politics",
+  "units": 1.0
+ },
+ "PLS 235": {
+  "title": "History of Political Thought",
+  "units": 1.0
+ },
+ "PLS 236": {
+  "title": "Contemporary Political Thought",
+  "units": 1.0
+ },
+ "PLS 238": {
+  "title": "Tocqueville in America",
+  "units": 1.0
+ },
+ "PLS 239": {
+  "title": "Research Methods",
+  "units": 1.0
+ },
+ "PLS 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ },
+ "PLS 315": {
+  "title": "Political Sociology",
+  "units": 1.0
+ },
+ "PLS 320": {
+  "title": "American Pol. Thought, 1950 to Pres",
+  "units": 1.0
+ },
+ "PLS 321": {
+  "title": "Natural Resources Policy",
+  "units": 1.0
+ },
+ "PLS 322": {
+  "title": "Political Parties & Interest Groups",
+  "units": 1.0
+ },
+ "PLS 325": {
+  "title": "Campaigns and Elections",
+  "units": 1.0
+ },
+ "PLS 326": {
+  "title": "Constitutional Law",
+  "units": 1.0
+ },
+ "PLS 327": {
+  "title": "Field Study: Washington, DC",
+  "units": 1.0
+ },
+ "PLS 328": {
+  "title": "Challenge of the American Founding",
+  "units": 1.0
+ },
+ "PLS 331": {
+  "title": "International Law & Organization",
+  "units": 1.0
+ },
+ "PLS 335": {
+  "title": "International Political Economy",
+  "units": 1.0
+ },
+ "PLS 337": {
+  "title": "Field Study United Nations",
+  "units": 1.0
+ },
+ "PLS 357": {
+  "title": "Internship:",
+  "units": 1.0
+ },
+ "PLS 359": {
+  "title": "Social Movements",
+  "units": 1.0
+ },
+ "PLS 461": {
+  "title": "Senior Seminar",
+  "units": 1.0
+ },
+ "PLS 471": {
+  "title": "Senior Thesis",
+  "units": 1.0
+ },
+ "PSY 111": {
+  "title": "Basic Principles of Psychology",
+  "units": 1.0
+ },
+ "PSY 113": {
+  "title": "Psychology and Science Fiction",
+  "units": 1.0
+ },
+ "PSY 162": {
+  "title": "Neuropsychology",
+  "units": 1.0
+ },
+ "PSY 164": {
+  "title": "Cognition and Perception",
+  "units": 1.0
+ },
+ "PSY 201": {
+  "title": "Qualitative Research Methods",
+  "units": 0.5
+ },
+ "PSY 202": {
+  "title": "Adult Development",
+  "units": 1.0
+ },
+ "PSY 217": {
+  "title": "Statistical Analysis",
+  "units": 1.0
+ },
+ "PSY 220": {
+  "title": "Research Design & Statistics",
+  "units": 1.0
+ },
+ "PSY 231": {
+  "title": "Personality Theory",
+  "units": 1.0
+ },
+ "PSY 233": {
+  "title": "Psychology of Gender",
+  "units": 1.0
+ },
+ "PSY 234": {
+  "title": "Introduction to Social Psychology",
+  "units": 1.0
+ },
+ "PSY 240": {
+  "title": "Forensic Psychology",
+  "units": 1.0
+ },
+ "PSY 243": {
+  "title": "Behavior Disorders",
+  "units": 1.0
+ },
+ "PSY 244": {
+  "title": "Childhood and Adolescence",
+  "units": 1.0
+ },
+ "PSY 247": {
+  "title": "Lifespan Development",
+  "units": 1.0
+ },
+ "PSY 250": {
+  "title": "The Psychology of Film",
+  "units": 1.0
+ },
+ "PSY 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ },
+ "PSY 309": {
+  "title": "Research Practicum",
+  "units": 0.25
+ },
+ "PSY 332": {
+  "title": "Counseling & Psychotherapy",
+  "units": 1.0
+ },
+ "PSY 333": {
+  "title": "Thinking",
+  "units": 1.0
+ },
+ "PSY 334": {
+  "title": "Drugs and Behavior",
+  "units": 1.0
+ },
+ "PSY 336": {
+  "title": "Gender Science",
+  "units": 1.0
+ },
+ "PSY 337": {
+  "title": "Learning",
+  "units": 1.0
+ },
+ "PSY 344": {
+  "title": "Social Psychology",
+  "units": 1.0
+ },
+ "PSY 346": {
+  "title": "Adulthood and Aging",
+  "units": 1.0
+ },
+ "PSY 347": {
+  "title": "Educational Psychology",
+  "units": 1.0
+ },
+ "PSY 348": {
+  "title": "Death, Dying, & Bereavement",
+  "units": 1.0
+ },
+ "PSY 357": {
+  "title": "Internship",
+  "units": 1.0
+ },
+ "PSY 401": {
+  "title": "Advanced Research",
+  "units": 0.5
+ },
+ "PSY 462": {
+  "title": "Research Seminar",
+  "units": 1.0
+ },
+ "SOC 164": {
+  "title": "Introduction to Sociology",
+  "units": 1.0
+ },
+ "SOC 216": {
+  "title": "Juvenile Delinquency",
+  "units": 1.0
+ },
+ "SOC 217": {
+  "title": "Deviance and Social Control",
+  "units": 1.0
+ },
+ "SOC 228": {
+  "title": "Sociology of Gender",
+  "units": 1.0
+ },
+ "SOC 231": {
+  "title": "Sociology of Food",
+  "units": 1.0
+ },
+ "SOC 235": {
+  "title": "Confronting Addiction in Indiana",
+  "units": 1.0
+ },
+ "SOC 236": {
+  "title": "Social Justice in the Internet Age",
+  "units": 1.0
+ },
+ "SOC 237": {
+  "title": "Social Justice & Mass Incarceration",
+  "units": 1.0
+ },
+ "SOC 238": {
+  "title": "Society and Social Movements",
+  "units": 1.0
+ },
+ "SOC 241": {
+  "title": "Sociology of Appalachia",
+  "units": 1.0
+ },
+ "SOC 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ },
+ "SOC 309": {
+  "title": "Research Practicum",
+  "units": 0.5
+ },
+ "SOC 318": {
+  "title": "Race & Ethnic Relations",
+  "units": 1.0
+ },
+ "SOC 319": {
+  "title": "Urban Sociology",
+  "units": 1.0
+ },
+ "SOC 320": {
+  "title": "Research Methods & Statistics",
+  "units": 1.0
+ },
+ "SOC 328": {
+  "title": "Sociology of Mental Health",
+  "units": 1.0
+ },
+ "SOC 330": {
+  "title": "Sociological Theory",
+  "units": 1.0
+ },
+ "SOC 333": {
+  "title": "Self and Social Interaction",
+  "units": 1.0
+ },
+ "SOC 334": {
+  "title": "Sociology of Sport",
+  "units": 1.0
+ },
+ "SOC 336": {
+  "title": "Crime and Corrections",
+  "units": 1.0
+ },
+ "SOC 338": {
+  "title": "Social Class and Inequality",
+  "units": 1.0
+ },
+ "SOC 348": {
+  "title": "Race, Gender and Sexuality",
+  "units": 1.0
+ },
+ "SOC 357": {
+  "title": "Internship",
+  "units": 1.0
+ },
+ "SOC 360": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "SOC 370": {
+  "title": "Directed Study",
+  "units": 1.0
+ },
+ "SOC 461": {
+  "title": "Senior Seminar",
+  "units": 1.0
+ },
+ "SOC 471": {
+  "title": "Senior Thesis",
+  "units": 1.0
+ },
+ "SPA 115": {
+  "title": "Beginning Spanish I",
+  "units": 1.0
+ },
+ "SPA 116": {
+  "title": "Beginning Spanish II",
+  "units": 1.0
+ },
+ "SPA 217": {
+  "title": "Int. Spa. I: Spanish Speaking World",
+  "units": 1.0
+ },
+ "SPA 219": {
+  "title": "Int. Spa II: \"Hispanics\" in the U.S",
+  "units": 1.0
+ },
+ "SPA 228": {
+  "title": "On-Campus Convers.:Contemp Context",
+  "units": 1.0
+ },
+ "SPA 229": {
+  "title": "Off-Campus Spanish Conv. & Culture",
+  "units": 1.0
+ },
+ "SPA 230": {
+  "title": "Spanish Culture & Civilization",
+  "units": 1.0
+ },
+ "SPA 231": {
+  "title": "Spanish American Cult./Civil.",
+  "units": 1.0
+ },
+ "SPA 233": {
+  "title": "Spanish for Healthcare Providers",
+  "units": 1.0
+ },
+ "SPA 260": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "SPA 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ },
+ "SPA 319": {
+  "title": "Stylistics and Composition",
+  "units": 1.0
+ },
+ "SPA 320": {
+  "title": "Intro to Literature in Spanish",
+  "units": 1.0
+ },
+ "SPA 321": {
+  "title": "Latin American Society through Film",
+  "units": 1.0
+ },
+ "SPA 330": {
+  "title": "Latin American Identities/Cultures",
+  "units": 1.0
+ },
+ "SPA 331": {
+  "title": "Latin American Lit./Popular Culture",
+  "units": 1.0
+ },
+ "SPA 336": {
+  "title": "Medieval & Golden Age Spain",
+  "units": 1.0
+ },
+ "SPA 337": {
+  "title": "Latin American Lit. and Culture",
+  "units": 1.0
+ },
+ "SPA 357": {
+  "title": "Internship:",
+  "units": 1.0
+ },
+ "SPA 430": {
+  "title": "Adv. Latin Am. Identities/Cultures",
+  "units": 1.0
+ },
+ "SPA 431": {
+  "title": "Adv. Latin Am. Lit./Popular Culture",
+  "units": 1.0
+ },
+ "SPA 436": {
+  "title": "Adv. Medieval & Golden Age Spain",
+  "units": 1.0
+ },
+ "SPA 457": {
+  "title": "Internship:",
+  "units": 1.0
+ },
+ "SPA 471": {
+  "title": "Senior Thesis",
+  "units": 1.0
+ },
+ "SMGT 216": {
+  "title": "Introduction to Sports Management",
+  "units": 1.0
+ },
+ "SMGT 320": {
+  "title": "Sports Marketing",
+  "units": 1.0
+ },
+ "SMGT 332": {
+  "title": "Facilities Management",
+  "units": 1.0
+ },
+ "SMGT 357": {
+  "title": "Project-Based Internship",
+  "units": 1.0
+ },
+ "SMGT 412": {
+  "title": "Sports Management Seminar",
+  "units": 1.0
+ },
+ "THR 051": {
+  "title": "Theatre Laboratory",
+  "units": 1.0
+ },
+ "THR 114": {
+  "title": "Introduction to the Theatre",
+  "units": 1.0
+ },
+ "THR 115": {
+  "title": "Film As Art",
+  "units": 1.0
+ },
+ "THR 121": {
+  "title": "Elements of Stagecraft",
+  "units": 1.0
+ },
+ "THR 122": {
+  "title": "Theatre History and Culture I",
+  "units": 1.0
+ },
+ "THR 125": {
+  "title": "Acting: Principles",
+  "units": 1.0
+ },
+ "THR 216": {
+  "title": "Comedy",
+  "units": 1.0
+ },
+ "THR 217": {
+  "title": "Contemporary Playwrights of Color",
+  "units": 1.0
+ },
+ "THR 222": {
+  "title": "Theatre History and Culture II",
+  "units": 1.0
+ },
+ "THR 225": {
+  "title": "Advanced Acting: Scene Study",
+  "units": 1.0
+ },
+ "THR 232": {
+  "title": "Theatrical Design",
+  "units": 1.0
+ },
+ "THR 233": {
+  "title": "Voice & Movement for the Stage",
+  "units": 1.0
+ },
+ "THR 248": {
+  "title": "Acting and Stage Combat",
+  "units": 1.0
+ },
+ "THR 251": {
+  "title": "World of Walt: Disney & the Arts",
+  "units": 1.0
+ },
+ "THR 252": {
+  "title": "The Great White Way: Broadway & Rac",
+  "units": 1.0
+ },
+ "THR 253": {
+  "title": "Arts Advocacy and the Community",
+  "units": 1.0
+ },
+ "THR 305": {
+  "title": "Theatre: Professions and Pathways",
+  "units": 0.5
+ },
+ "THR 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ },
+ "THR 309": {
+  "title": "Stage Management Seminar",
+  "units": 0.5
+ },
+ "THR 311": {
+  "title": "Global Theatre",
+  "units": 1.0
+ },
+ "THR 312": {
+  "title": "Western Drama: Greeks to Realism",
+  "units": 1.0
+ },
+ "THR 325": {
+  "title": "Advanced Acting: Period Styles",
+  "units": 1.0
+ },
+ "THR 331": {
+  "title": "Directing for the Stage",
+  "units": 1.0
+ },
+ "THR 332": {
+  "title": "Contemporary Theatre",
+  "units": 1.0
+ },
+ "THR 343": {
+  "title": "Screenwriting",
+  "units": 1.0
+ },
+ "THR 345": {
+  "title": "Playwriting",
+  "units": 1.0
+ },
+ "THR 346": {
+  "title": "Advanced Playwriting",
+  "units": 1.0
+ },
+ "THR 348": {
+  "title": "Shakespeare in England",
+  "units": 1.0
+ },
+ "THR 349": {
+  "title": "Advanced Stage Combat",
+  "units": 1.0
+ },
+ "THR 353": {
+  "title": "Arts Administration and Marketing",
+  "units": 1.0
+ },
+ "THR 354": {
+  "title": "Musicals and Their Forms",
+  "units": 1.0
+ },
+ "THR 425": {
+  "title": "Advanced Acting: Musical Styles",
+  "units": 1.0
+ },
+ "THR 457": {
+  "title": "Internship",
+  "units": 1.0
+ },
+ "THR 471": {
+  "title": "Senior Thesis",
+  "units": 1.0
+ },
+ "THR 499": {
+  "title": "Major Comprehensive Evaluation",
+  "units": 1.0
+ },
+ "THS 111": {
+  "title": "The Theology and Ethics of MLK, Jr.",
+  "units": 1.0
+ },
+ "THS 112": {
+  "title": "Death & the Afterlife",
+  "units": 1.0
+ },
+ "THS 161": {
+  "title": "Theology and the Human Condition",
+  "units": 1.0
+ },
+ "THS 164": {
+  "title": "Theological Perspectives",
+  "units": 1.0
+ },
+ "THS 165": {
+  "title": "Theology and Ethics",
+  "units": 1.0
+ },
+ "THS 166": {
+  "title": "Theological Perspectives on Bodies",
+  "units": 1.0
+ },
+ "THS 171": {
+  "title": "Interfaith Encounters",
+  "units": 1.0
+ },
+ "THS 172": {
+  "title": "Issues in Religious Ethics",
+  "units": 1.0
+ },
+ "THS 173": {
+  "title": "Food, Fitness & Faith",
+  "units": 1.0
+ },
+ "THS 222": {
+  "title": "Medical Ethics",
+  "units": 1.0
+ },
+ "THS 223": {
+  "title": "Religious Autobiographies",
+  "units": 1.0
+ },
+ "THS 224": {
+  "title": "Great Spiritual Figures",
+  "units": 1.0
+ },
+ "THS 225": {
+  "title": "Great Spiritual Questions",
+  "units": 1.0
+ },
+ "THS 226": {
+  "title": "Theologies of Religious Encounter",
+  "units": 1.0
+ },
+ "THS 227": {
+  "title": "Feminist Theologies",
+  "units": 1.0
+ },
+ "THS 228": {
+  "title": "Race, Ethnicity, and Religion",
+  "units": 1.0
+ },
+ "THS 229": {
+  "title": "Comparative Religious Ethics",
+  "units": 1.0
+ },
+ "THS 231": {
+  "title": "Religion & Science",
+  "units": 1.0
+ },
+ "THS 232": {
+  "title": "Introduction to the Old Testament",
+  "units": 1.0
+ },
+ "THS 233": {
+  "title": "Introduction to the New Testament",
+  "units": 1.0
+ },
+ "THS 234": {
+  "title": "The Problem of Suffering",
+  "units": 1.0
+ },
+ "THS 235": {
+  "title": "Confronting Addiction in Indiana",
+  "units": 1.0
+ },
+ "THS 236": {
+  "title": "Social Justice in Internet Age",
+  "units": 1.0
+ },
+ "THS 237": {
+  "title": "Religion, Ethics & the Earth",
+  "units": 1.0
+ },
+ "THS 238": {
+  "title": "Power to the People: Theology Today",
+  "units": 1.0
+ },
+ "THS 239": {
+  "title": "Sorry, Not Sorry",
+  "units": 1.0
+ },
+ "THS 241": {
+  "title": "Heroes & Villains in Sacred Texts",
+  "units": 1.0
+ },
+ "THS 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ },
+ "THS 321": {
+  "title": "Gender/Sex/Fam Judeo-Christian Trad",
+  "units": 1.0
+ },
+ "THS 325": {
+  "title": "Contemporary Theology",
+  "units": 1.0
+ },
+ "THS 326": {
+  "title": "Sexual Ethics",
+  "units": 1.0
+ },
+ "THS 327": {
+  "title": "Faith, Hope, and Love",
+  "units": 1.0
+ },
+ "THS 331": {
+  "title": "Religion in America",
+  "units": 1.0
+ },
+ "THS 332": {
+  "title": "History of Christianity",
+  "units": 1.0
+ },
+ "THS 341": {
+  "title": "Early Christianity in Italy",
+  "units": 1.0
+ },
+ "THS 355": {
+  "title": "Jesus of Nazareth",
+  "units": 1.0
+ },
+ "THS 357": {
+  "title": "Internship",
+  "units": 1.0
+ },
+ "THS 412": {
+  "title": "Theological Studies Seminar",
+  "units": 1.0
+ },
+ "THS 471": {
+  "title": "Senior Thesis",
+  "units": 1.0
+ },
+ "HFA 028": {
+  "title": "Varsity Cheerleading",
+  "units": 0.25
+ },
+ "HFA 029": {
+  "title": "Varsity Swimming",
+  "units": 0.25
+ },
+ "HFA 030": {
+  "title": "Varsity Cross Country",
+  "units": 0.25
+ },
+ "HFA 031": {
+  "title": "Varsity Golf",
+  "units": 0.25
+ },
+ "HFA 032": {
+  "title": "Varsity Tennis",
+  "units": 0.25
+ },
+ "HFA 033": {
+  "title": "Varsity Track and Field",
+  "units": 0.25
+ },
+ "HFA 034": {
+  "title": "Varsity Baseball",
+  "units": 0.25
+ },
+ "HFA 035": {
+  "title": "Varsity Softball",
+  "units": 0.25
+ },
+ "HFA 036": {
+  "title": "Varsity Basketball",
+  "units": 0.25
+ },
+ "HFA 037": {
+  "title": "Varsity Football",
+  "units": 0.25
+ },
+ "HFA 038": {
+  "title": "Varsity Soccer",
+  "units": 0.25
+ },
+ "HFA 039": {
+  "title": "Varsity Volleyball",
+  "units": 0.25
+ },
+ "HFA 040": {
+  "title": "Varsity Lacrosse",
+  "units": 0.25
+ },
+ "HFA 043": {
+  "title": "Volleyball",
+  "units": 0.25
+ },
+ "HFA 051": {
+  "title": "Ultimate Frisbee",
+  "units": 0.25
+ },
+ "HFA 052": {
+  "title": "BOSU Ball",
+  "units": 0.25
+ },
+ "HFA 066": {
+  "title": "Tennis",
+  "units": 0.25
+ },
+ "HFA 067": {
+  "title": "Fitness Walking",
+  "units": 0.25
+ },
+ "HFA 068": {
+  "title": "Fitness Running",
+  "units": 0.25
+ },
+ "HFA 070": {
+  "title": "Aerobic Activities",
+  "units": 0.25
+ },
+ "HFA 074": {
+  "title": "Weight Conditioning",
+  "units": 0.25
+ },
+ "HFA 075": {
+  "title": "Racquetball",
+  "units": 0.25
+ },
+ "HFA 076": {
+  "title": "Racquet Sports",
+  "units": 0.25
+ },
+ "HFA 092": {
+  "title": "Bowling",
+  "units": 0.25
+ },
+ "HFA 096": {
+  "title": "Beginning Golf",
+  "units": 0.25
+ },
+ "ID 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ }
+}

@@ -1,0 +1,104 @@
+"""HCplanner prototype optimizer: fewest units to finish one major + the Hanover Core.
+
+Free courses = 35 - units used (incl. 0.5-unit First-Year Seminar).
+Assumptions (switchable, all labelled in output):
+  A1 a course may count toward the major AND a Core Knowledge area   (unconfirmed; Registrar)
+  A2 a course counts toward at most ONE Knowledge area               (conservative default)
+  A3 Skills (W1,W2,S,CP,QL,HW) overlap with anything                 (catalogue: Skills are met "in conjunction with Knowledge courses or their major requirements")
+  A4 no placement/transfer credit: World Language = the first two courses (115, 116) of one language
+  A5 a "course" in a major slot means a full-unit course; half- and quarter-unit courses are excluded
+     from course-count slots (the catalogue does not say whether they count; ask the department)
+  Tie-break: when two plans use the same units, prefer courses with no catalogue conflict.
+Usage: python3 engine/optimize.py data/2026-27/majors/economics-ba.json
+"""
+import json, sys, re, pulp
+
+CORE = json.load(open("data/2026-27/core-map.json"))["courses"]
+CATALOGUE_COURSES = json.load(open("data/2026-27/catalogue-courses.json"))
+major = json.load(open(sys.argv[1]))
+A1 = "--no-major-knowledge-overlap" not in sys.argv
+
+def units(c):
+    u = (CORE.get(c) or {}).get("units") or CATALOGUE_COURSES.get(c, {}).get("units")
+    return u if u else 1.0
+def dept(c): return c.split()[0]
+def level(c): return int(re.match(r"\d", c.split()[1]).group()) * 100
+
+# course universe: every Core-tagged course + every course a major slot can use
+universe = set(CORE)
+for s in major["slots"]:
+    universe |= set(s.get("courses", []))
+    if "department" in s:
+        universe |= {c for c in CATALOGUE_COURSES if dept(c) == s["department"]}
+universe = sorted(universe)
+areas = lambda c: (CORE.get(c) or {}).get("areas", [])
+
+P = pulp.LpProblem("hcplanner", pulp.LpMinimize)
+x = {c: pulp.LpVariable(f"x_{i}", cat="Binary") for i, c in enumerate(universe)}
+def conflicted(c): return bool((CORE.get(c) or {}).get("catalogue_conflict"))
+P += pulp.lpSum(units(c) * x[c] for c in universe) + 0.001 * pulp.lpSum(x[c] for c in universe if conflicted(c))
+
+# --- major slots -----------------------------------------------------------
+m = {}
+for s in major["slots"]:
+    pool = s.get("courses") or [c for c in universe if dept(c) == s["department"]]
+    pool = [c for c in pool if units(c) >= 1]  # A5
+    for c in pool:
+        m[(c, s["id"])] = pulp.LpVariable(f"m_{len(m)}", cat="Binary")
+        P += m[(c, s["id"])] <= x[c]
+    need = len(pool) if s["type"] == "all" else s["n"]
+    P += pulp.lpSum(m[(c, s["id"])] for c in pool) >= need
+    if s.get("max_100_level") is not None:
+        P += pulp.lpSum(m[(c, s["id"])] for c in pool if level(c) == 100) <= s["max_100_level"]
+for c in universe:  # one course fills at most one major slot
+    P += pulp.lpSum(v for (cc, _), v in m.items() if cc == c) <= 1
+in_major = {c: pulp.lpSum(v for (cc, _), v in m.items() if cc == c) for c in universe}
+
+# --- Core Knowledge ----------------------------------------------------------
+K = ["LA", "HS", "PP", "RP", "SMSL", "WL"]
+def k_ok(c, a):
+    t = areas(c)
+    return ("SM" in t or "SL" in t) if a == "SMSL" else a in t
+k = {(c, a): pulp.LpVariable(f"k_{i}_{a}", cat="Binary") for i, c in enumerate(universe) for a in K if k_ok(c, a)}
+for (c, a), v in k.items():
+    P += v <= x[c]
+    if not A1:
+        P += v + in_major[c] <= 1
+for c in universe:  # A2
+    P += pulp.lpSum(v for (cc, _), v in k.items() if cc == c) <= 1
+def kk(a): return [(c, v) for (c, aa), v in k.items() if aa == a]
+for a, n in [("LA", 2), ("HS", 2), ("PP", 1), ("RP", 1), ("SMSL", 3)]:
+    P += pulp.lpSum(v for _, v in kk(a)) >= n
+for a in ["LA", "HS", "SMSL"]:  # different disciplines
+    for d in {dept(c) for c, _ in kk(a)}:
+        P += pulp.lpSum(v for c, v in kk(a) if dept(c) == d) <= 1
+P += pulp.lpSum(v for c, v in kk("SMSL") if "SL" in areas(c)) >= 1
+langs = sorted({dept(c) for c, _ in kk("WL")})
+seq = {d: [f"{d} 115", f"{d} 116"] for d in langs if all(f"{d} {n}" in x for n in ("115", "116"))}
+z = {d: pulp.LpVariable(f"z_{d}", cat="Binary") for d in seq}
+P += pulp.lpSum(z.values()) == 1  # A4
+for d, pair in seq.items():
+    for c in pair:
+        P += k[(c, "WL")] >= z[d]
+P += pulp.lpSum(v for c, v in kk("WL")) <= 2
+
+# --- Core Skills -------------------------------------------------------------
+for sk in ["W1", "W2", "S", "CP", "QL", "HW"]:
+    P += pulp.lpSum(x[c] for c in universe if sk in areas(c)) >= 1
+
+P.solve(pulp.HiGHS(msg=False))
+assert pulp.LpStatus[P.status] == "Optimal", pulp.LpStatus[P.status]
+taken = [c for c in universe if x[c].value() > 0.5]
+used = sum(units(c) for c in taken) + 0.5
+rows = []
+for c in taken:
+    ms = [s for (cc, s), v in m.items() if cc == c and v.value() > 0.5]
+    ks = [a for (cc, a), v in k.items() if cc == c and v.value() > 0.5]
+    sk = [s for s in ["W1", "W2", "S", "CP", "QL", "HW"] if s in areas(c)]
+    conf = (CORE.get(c) or {}).get("catalogue_conflict", [])
+    rows.append((c, units(c), ms, ks, sk, conf))
+print(f"MAJOR: {major['name']}   assumption A1 (major+Knowledge overlap) = {A1}")
+print(f"{'course':10} {'units':5} major-slot            Knowledge  Skills            conflict")
+for c, u, ms, ks, sk, conf in sorted(rows, key=lambda r: (not r[2], r[0])):
+    print(f"{c:10} {u:<5} {','.join(ms):21} {','.join(ks):10} {','.join(sk):17} {','.join(conf)}")
+print(f"units used = {used:g} (incl. First-Year Seminar 0.5)   FREE COURSES = {35 - used:g}")

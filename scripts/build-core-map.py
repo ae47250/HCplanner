@@ -48,15 +48,24 @@ entry_re = re.compile(r"^\s*([A-Z]{2,4}) (\d{3}[A-Z]?) ([^\n]*?) - ", re.M)
 ms = list(entry_re.finditer(text))
 courses = {}
 for i, m in enumerate(ms):
-    body = " ".join(text[m.start(): ms[i + 1].start() if i + 1 < len(ms) else len(text)].split())
+    stop = ms[i + 1].start() if i + 1 < len(ms) else len(text)
+    para = text.find("\n\n", m.start())  # an entry is one paragraph; stop before the next section
+    if 0 <= para < stop:
+        stop = para
+    body = " ".join(text[m.start(): stop].split())
     code = f"{m.group(1)} {m.group(2)}"
     tags = {}
     for kind, a in re.findall(r"(Partially satisfies|Satisfies) (?:the )?([A-Z][A-Z0-9]?) (?:Knowledge|Skills) in the Hanover Core", body):
         if a in AREAS:
             tags[a] = "partial" if kind.startswith("Partially") else "full"
-    units = re.search(r"\((\.\d+|\d?\.\d+|\d) units?\)", body)
+    units = re.search(r"(?<![\d.])(0?\.\d+|\d) units?\b", body)
     courses[code] = {"title": m.group(3).strip(), "dept": m.group(1), "description_tags": tags,
-                     "units_note": units.group(1) if units else None}
+                     "units": float(units.group(1)) if units else 1.0}
+# Short-form entries, e.g. "HFA 074. Weight Conditioning. .25 unit."
+for m in re.finditer(r"^([A-Z]{2,4}) (\d{3}[A-Z]?)\. ([^.\n]+)\. (0?\.\d+|\d) units?\.", text, re.M):
+    code = f"{m.group(1)} {m.group(2)}"
+    courses.setdefault(code, {"title": m.group(3).strip(), "dept": m.group(1), "description_tags": {},
+                              "units": float(m.group(4)), "short_entry": True})
 
 # --- merge ---------------------------------------------------------------------
 out = {}
@@ -68,7 +77,7 @@ for code in sorted(set(courses) | set(listed)):
     areas = sorted(desc | lst)
     if not areas:
         continue
-    conflicts = sorted(a for a in areas if (a in desc) != (a in lst)) if code in courses else []
+    conflicts = sorted(a for a in areas if (a in desc) != (a in lst)) if code in courses and not courses[code].get("short_entry") else []
     out[code] = {
         "title": courses.get(code, {}).get("title"),
         "department": code.split()[0],
@@ -77,6 +86,7 @@ for code in sorted(set(courses) | set(listed)):
         "in_description": sorted(desc),
         "catalogue_conflict": conflicts,
         "has_2026_27_description": code in courses,
+        "units": courses.get(code, {}).get("units"),
     }
 
 meta = {"catalogue": "Hanover College 2026-27 catalogue",
