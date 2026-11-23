@@ -11,7 +11,15 @@ for i, m in enumerate(ms):
     body = " ".join(text[m.start():stop].split())
     u = re.search(r"(?<![\d.])(0?\.\d+|\d) units?\b", body)
     out[f"{m.group(1)} {m.group(2)}"] = {"title": m.group(3).strip(), "units": float(u.group(1)) if u else 1.0}
-for m in re.finditer(r"^([A-Z]{2,4}) (\d{3}[A-Z]?)\. ([^.\n]+)\. (0?\.\d+|\d) units?\.", text, re.M):
-    out.setdefault(f"{m.group(1)} {m.group(2)}", {"title": m.group(3).strip(), "units": float(m.group(4))})
+# Second entry style, e.g. "HF 101. Lifetime Health and Fitness. Examines ... .5 credit." (units may come at the end of
+# the paragraph and may be written "credit" instead of "unit"). Read the paragraph up to the next entry or blank line.
+alt = list(re.finditer(r"^([A-Z]{2,4}) (\d{3}[A-Z]?)\. ([^.\n]+)\.", text, re.M))
+for i, m in enumerate(alt):
+    stop = alt[i + 1].start() if i + 1 < len(alt) else len(text)
+    para = text.find("\n\n", m.start())
+    if 0 <= para < stop: stop = para
+    body = " ".join(text[m.start():stop].split())
+    u = re.search(r"(?<![\d.])(0?\.\d+|\d) (?:units?|credits?)\b", body)
+    out.setdefault(f"{m.group(1)} {m.group(2)}", {"title": m.group(3).strip(), "units": float(u.group(1)) if u else 1.0})
 json.dump(out, open(sys.argv[2], "w"), indent=1)
 print(len(out), "courses;", sum(v["units"] != 1 for v in out.values()), "with units other than 1")

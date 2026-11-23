@@ -177,6 +177,22 @@ P += pulp.lpSum(v for c, v in kk("WL")) <= 2
 for sk in ["W1", "W2", "S", "CP", "QL", "HW"]:
     P += pulp.lpSum(x[c] for c in universe if sk in areas(c)) >= 1
 
+# --- Term capacity --------------------------------------------------------------
+# Courses the catalogue does not list for the one-course May term can only go in Fall or Winter terms. If they take
+# more room than the plan leaves there, no four-year schedule exists (the scheduler then fails).
+# Source: catalogue Course Load (4 units Fall/Winter, 1 unit Spring); May-term offerings from data/2026-27/offerings.json.
+if not major.get("no_term_plan"):
+    _OFFER = json.load(open("data/2026-27/offerings.json"))
+    _OFFER.update({kk_: vv_ for kk_, vv_ in json.load(open("data/2026-27/offering-overrides.json")).items() if not kk_.startswith("_")})
+    def _may_ok(c):
+        o = _OFFER.get(c)
+        return bool(o and "MAY" in (o.get("terms") or []))
+    # 35 units in all; the four May terms take exactly 1 unit each (advisor decision), the First-Year Seminar takes 0.5,
+    # so non-May courses plus the extras (which also sit in Fall/Winter terms) get at most 35 - 4 - 0.5 = 30.5 units.
+    # Repeated courses (e.g. a 0.5-unit course taken for 2.0 units) and pathway extra units also take room.
+    _rep = sum(sl["total_units"] - units(sl["courses"][0]) for sl in major["slots"] if sl.get("total_units") and len(sl.get("courses") or []) == 1) + major.get("extra_units", 0)
+    P += pulp.lpSum(units(c) * x[c] for c in universe if not _may_ok(c)) <= 30.5 - _rep
+
 P.solve(pulp.HiGHS(msg=False))
 assert pulp.LpStatus[P.status] == "Optimal", pulp.LpStatus[P.status]
 taken = [c for c in universe if x[c].value() > 0.5]

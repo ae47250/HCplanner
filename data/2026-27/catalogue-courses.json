@@ -3611,6 +3611,14 @@
   "title": "Volleyball",
   "units": 0.25
  },
+ "HFA 046": {
+  "title": "Beginning Lacrosse",
+  "units": 0.25
+ },
+ "HFA 050": {
+  "title": "Adapted Fitness Activities",
+  "units": 0.25
+ },
  "HFA 051": {
   "title": "Ultimate Frisbee",
   "units": 0.25
@@ -3618,6 +3626,10 @@
  "HFA 052": {
   "title": "BOSU Ball",
   "units": 0.25
+ },
+ "HFA 060": {
+  "title": "Special Topics",
+  "units": 1.0
  },
  "HFA 066": {
   "title": "Tennis",
@@ -3647,6 +3659,10 @@
   "title": "Racquet Sports",
   "units": 0.25
  },
+ "HFA 077": {
+  "title": "Circuit Training",
+  "units": 0.25
+ },
  "HFA 092": {
   "title": "Bowling",
   "units": 0.25
@@ -3655,8 +3671,68 @@
   "title": "Beginning Golf",
   "units": 0.25
  },
+ "HF 101": {
+  "title": "Lifetime Health and Fitness",
+  "units": 0.5
+ },
+ "HF 105": {
+  "title": "Essential Movement for Elementary Children",
+  "units": 0.5
+ },
+ "HF 260": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "HF 307": {
+  "title": "Directed Study",
+  "units": 0.5
+ },
+ "HF 360": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "HF 370": {
+  "title": "Directed Study",
+  "units": 1.0
+ },
+ "ID 101": {
+  "title": "Student Success Seminar",
+  "units": 0.25
+ },
+ "ID 160": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "ID 171": {
+  "title": "Literature and Politics",
+  "units": 1.0
+ },
+ "ID 260": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
  "ID 307": {
   "title": "Directed Study",
   "units": 0.5
+ },
+ "ID 360": {
+  "title": "Special Topics",
+  "units": 1.0
+ },
+ "PLS 160": {
+  "title": "Offered in alternate years",
+  "units": 1.0
+ },
+ "SJ 161": {
+  "title": "Introduction to Social Justice",
+  "units": 1.0
+ },
+ "SJ 257": {
+  "title": "Social Justice Internship",
+  "units": 1.0
+ },
+ "SJ 412": {
+  "title": "Project Implementation",
+  "units": 1.0
  }
 }

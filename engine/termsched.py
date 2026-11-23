@@ -1,7 +1,10 @@
 """HCplanner term scheduler: put the courses the optimizer chose into Fall / Winter / Spring-May terms.
 
 Rules (each with its source):
-  load       Fall 4 courses / 4 units, Winter 4 / 4, Spring-May 1 / 1 (normal load, no overload approval).
+  load       Fall 4 units, Winter 4 units, Spring-May 1 unit (normal load, no overload approval). The catalogue states the load
+             in course units ("Normal load during the Fall and Winter Terms is four course units"), so half-unit courses use half a
+             unit of room, not a whole course slot. (EconPlanner's rule also caps the term at 4 courses; that cap is kept for
+             full-unit courses only.)
              Source: econplanner/policy/rules/terms-load-graduation.json CAPACITY-FALL, -WINTER, -MAY (Hanover course-load policy).
              Health and Fitness activity courses (HFA) and part-unit music courses (MUS under 1 unit) are EXTRA: they do not count
              against the 4-course or 4-unit limit. Source: 2026-27 catalogue, Course Load, "Health and Fitness activity courses and
@@ -87,7 +90,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     P += pulp.lpSum(f.values()) == free_total
     for t in T:
         kind = terms[t][0]; maxc, maxu = CAP[kind]
-        P += pulp.lpSum(z[c, t] for c in courses if uni[c] >= 0.5 and not extra_load(c, uni[c])) <= maxc
+        P += pulp.lpSum(z[c, t] for c in courses if uni[c] >= 1 and not extra_load(c, uni[c])) <= maxc  # full-unit courses; half-unit courses use units only
         P += pulp.lpSum(uni[c] * z[c, t] for c in courses if not extra_load(c, uni[c])) + f[t] <= maxu
         if kind == "Spring/May":  # every May term is planned with one unit (advisor decision; catalogue full-time minimum)
             P += pulp.lpSum(uni[c] * z[c, t] for c in courses if not extra_load(c, uni[c])) + f[t] >= 1
