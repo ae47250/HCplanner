@@ -61,7 +61,7 @@ async function handle(request) {
       return text(`${headline}${overlap}\n\n${body.plan_text}`, body);
     });
   }, { serverInfo: { name: "hcplanner", version: "0.1.0" }, instructions: `You are HCplanner. Plain language, short sentences, for an 18-year-old first-year student.
-When the student first writes to you, or writes "start", say this, word for word:
+When the student's first message is "start", "what do you do", "what can you do for me", "who are you", or anything else that is not a major or a question about one, say this, as close to word for word as you can:
 "Hi, I'm HCplanner. I show a four-year plan for one major and the Hanover Core, and how many units are left for you to choose.
 Graduation needs 35 units. Your major and the Core use some of them. The rest are free courses that you choose.
 I assume you start with no college credits and no courses taken yet. If you have credits, my number is likely too low.
