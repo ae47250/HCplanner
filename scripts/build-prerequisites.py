@@ -12,11 +12,14 @@ import re, sys, json
 text = open(sys.argv[1]).read()
 ms = list(re.finditer(r"^\s*([A-Z]{2,4}) (\d{3}[A-Z]?) ([^\n]*?) - ", text, re.M))
 known = set(re.findall(r"\b([A-Z]{2,4} \d{3}[A-Z]?)\b", text))  # every code printed anywhere in the catalogue
-PERMISSION = re.compile(r"permission|consent|approval|equivalent|placement via|placement test|transfer", re.I)  # alternatives a no-transfer, no-permission plan cannot use
-SOFT = re.compile(r"permission|consent|approval|standing|junior|senior|sophomore|first-year|declared|major|minor|gpa|grade|level|gateway|two of|three of|any one of|one of:|equivalent|experience|audition|interview", re.I)
+PERMISSION = re.compile(r"permission|consent|approval|equivalent|placement via|placement test|placement into|transfer", re.I)  # alternatives a no-transfer, no-permission plan cannot use
+SOFT = re.compile(r"admission|admitted|permission|consent|approval|standing|junior|senior|sophomore|first-year|declared|major|minor|gpa|grade|level|gateway|two of|three of|any one of|one of:|equivalent|experience|audition|interview", re.I)
+
+DEPTS = {c.split()[0] for c in known}  # real department prefixes, so words like "of" in "any of 242" are not read as one
 
 def norm_codes(seg, own):
-    seg = re.sub(r"\b([A-Za-z]{2,4})\s?(\d{3})\b", lambda m: f"{m.group(1).upper()} {m.group(2)}", seg)
+    seg = re.sub(r"\bCHEM\s?(\d{3})", r"CHE \1", seg)  # catalogue typo "CHEM 161" (BIO 223): the prefix is CHE
+    seg = re.sub(r"\b([A-Za-z]{2,4})\s?(\d{3})\b", lambda m: f"{m.group(1).upper()} {m.group(2)}" if m.group(1).upper() in DEPTS else m.group(0), seg)
     out, cur = [], own
     for tok in re.finditer(r"\b([A-Z]{2,4}) (\d{3}[A-Z]?)\b|\b(\d{3})\b", seg):
         if tok.group(1):
@@ -32,11 +35,12 @@ for i, m in enumerate(ms):
     para = text.find("\n\n", m.start())
     if 0 <= para < stop: stop = para
     body = " ".join(text[m.start():stop].split())
-    r = re.search(r"Prerequisites?(?::|(?=\s+(?:[A-Z]{2,4}\s)?\d{3}))\s*(.*?)(?:\.\s+(?=[A-Z])|\.$|$)", body)  # also "Prerequisite CHE 341." printed without a colon
+    r = re.search(r"Pre-?requisites?(?::|(?=\s+(?:[A-Z]{2,4}\s)?\d{3}))\s*(.*?)(?:\.\s+(?=[A-Z])|\.$|$)", body)  # also "Prerequisite CHE 341." printed without a colon
     if not r: continue
-    raw = r.group(1)
+    raw = re.sub(r"\.?\s*\d?\.\d+ units?\.?$", "", r.group(1)).strip()  # the course's own credit ("0.50 unit") is not a condition
     raw = re.sub(r"(?:\ba ?)?(\d00)[- ]*e?vel\b|(\d00)- level", lambda m: f"a {m.group(1) or m.group(2)}-level", raw)  # typos: "100 evel", "100- level"
-    clean = re.sub(r"\((?:except|or above)[^)]*\)", "", raw)  # "(except PLS 160)", "(or above)"
+    raw_np = re.sub(r"\s*\bor\s+placement into\s+\d{3}\b", "", raw, flags=re.I)  # "Fre 115 or placement into 116": placement is not planned
+    clean = re.sub(r"\((?:except|or above)[^)]*\)", "", raw_np)  # "(except PLS 160)", "(or above)"
     clean = re.sub(r"\bexcept\s+(?:[A-Za-z]{2,4}\s+)?\d{3}\b", "", clean)  # "except Pls 160": a course that does NOT qualify, not one that is required
     all_of, unparsed = [], []
     if re.search(r";\s*or\b", raw):  # "X; or Y" = two whole alternatives: too complex, flag it
@@ -48,10 +52,13 @@ for i, m in enumerate(ms):
         if re.search(r"Ready for Calculus", part, re.I): options.append("placement:calc")
         if re.search(r"Ready for Precalculus", part, re.I): options.append("placement:precalc")
         has_or = " or " in f" {part} "
+        if re.search(r"at least one more|one more upper|additional \d00-level|one additional", part, re.I):
+            unparsed.append(part); continue  # "one more 200-level course above 218": a level rule, not a named course
         if re.search(r"two of|three of", part, re.I) or (re.search(r"\blevel\b|gateway", part, re.I) and not norm_codes(part, own)):
             unparsed.append(part); continue
         alts = re.split(r"\bor\b", part) if has_or else [part]
         soft_alt = False
+        prev = own  # "PLS 115, 117, or 161": the department named last carries across "or"
         for alt in alts:
             if re.search(r"Ready for (Pre)?calculus", alt, re.I) and not norm_codes(alt, own):
                 continue  # placement option already recorded above
@@ -61,7 +68,8 @@ for i, m in enumerate(ms):
                 soft_alt = True; continue  # e.g. "or a 100-level PLS course": can't enforce this part
             if re.search(r"\blevel\b|gateway|\(or above\)", alt, re.I) and not norm_codes(alt, own):
                 soft_alt = True; continue
-            codes = norm_codes(alt, own)
+            codes = norm_codes(alt, prev)
+            if codes: prev = codes[-1].split()[0]
             if has_or:
                 options += codes  # "A, B or C" -> any one
             elif codes:
@@ -102,6 +110,48 @@ for _code, _pre in (("EDU 213", "MAT 212"), ("THR 233", "THR 125")):
         result[_code] = {"text": _pre, "all_of": [[_pre]], "unparsed": [], "assumed": [f"Read by hand: the catalogue entry for {_code} names {_pre} as its prerequisite in nonstandard wording."]}
 if "MAT 212" in CAT and "MAT 212" not in result:
     result["MAT 212"] = {"text": "EDU 221", "all_of": [["EDU 221"]], "unparsed": [], "assumed": ["The catalogue paragraph for MAT 212 is garbled; its only course code in the prerequisite spot is EDU 221, which is used."]}
+# --- Hand corrections, each checked against the catalogue text (line numbers in the 2026-27 catalogue text file) ---
+# Found by four blind reviews (Nov 2026). Each replaces or completes what the reader could not get from the wording.
+def _above(prefix, low, high, exclude=("Directed Study", "Internship", "Special Topics", "Immersion")):
+    return sorted(c for c, v in CAT.items() if c.startswith(prefix + " ") and low < int(c.split()[1][:3]) < high and not any(x.lower() in v.get("title", "").lower() for x in exclude))
+GEO16X = _above("GEO", 159, 170)
+HAND = {
+    # "a 16X course" (L5802 GEO 225, L5838 GEO 321, L5845 GEO 324, L5852 GEO 328, L5858 GEO 335, L5864 GEO 337)
+    **{c: {"all_of": [GEO16X], "unparsed_add": []} for c in ["GEO 225", "GEO 321", "GEO 324", "GEO 335"]},
+    **{c: {"all_of": [GEO16X], "unparsed_add": ["permission of instructor"]} for c in ["GEO 328", "GEO 337"]},
+    "BIO 221": {"all_of": [["BIO 185"], ["CHE 161"]], "assumed": ["Catalogue (L3236) allows CHE 161 at the same time; the plan puts it earlier."]},
+    "CHE 409": {"all_of": [["CHE 308", "CHE 309"]], "unparsed_add": ["senior standing", "0.50 unit of 308 or 309 (CHE 308 is 0.25 unit, so two terms of 308 or one of 309)"]},
+    "CHE 472": {"unparsed_add": ["senior standing"]},
+    "ANTH 360": {"unparsed_add": ["one other anthropology course"]},
+    "BCH 412": {"unparsed_add": ["four courses each in Chemistry and Biology"]},
+    "COM 461": {"unparsed_add": ["Communication major"]},
+    "ENGR 250": {"unparsed_add": ["grade of C or higher in MAT 122 and PHY 186"]},
+    "SOC 357": {"all_of": [], "unparsed_add": ["four sociology courses"]},
+    "SOC 238": {"text": "SOC 164", "all_of": [["SOC 164"]]},   # "Pre-requisite: SOC 164" (L8140)
+    "SOC 241": {"text": "SOC 164", "all_of": [["SOC 164"]]},   # (L8144)
+    "THS 326": {"text": "One previous THS course and sophomore standing", "all_of": [], "unparsed_add": ["one previous THS course", "sophomore standing"]},  # (L9133)
+    # "one more 200-level course above GER 218" / "one additional 300-level course in Spanish above 320"
+    **{c: {"all_of": [["GER 218"], _above("GER", 218, 300)]} for c in ["GER 323", "GER 326", "GER 328", "GER 341", "GER 344", "GER 345", "GER 348"]},
+    **{c: {"all_of": [["SPA 320"], _above("SPA", 320, 400)]} for c in ["SPA 430", "SPA 431", "SPA 436"]},
+    # The catalogue names a course that has no entry anywhere in it; the plan cannot use it.
+    "ECO 335": {"assumed": ["Catalogue (L4469) also allows MAT 112, which has no entry in this catalogue."]},
+    "ENGR 325": {"assumed": ["Catalogue (L5036) also names ENGR 305, which has no entry in this catalogue; only ENGR 316 is required."]},
+    "EDU 440": {"all_of": [], "unparsed_add": ["EDU 340 (named by the catalogue, L4861, but it has no catalogue entry: confirm with the department)"], "assumed": ["EDU 340 has no entry in this catalogue, so it cannot be planned; shown as a note instead."]},
+    "PHI 338": {"all_of": [["PLS 118", "PLS 161"]], "assumed": ["Catalogue (L7562) also names PLS 115 and PLS 117, which have no entry in this catalogue."]},
+    # Permission-only entries, listed so a plan flags them
+    **{c: {"text": "permission of instructor", "all_of": [], "unparsed_add": ["permission of instructor"]} for c in ["ID 101", "SJ 161", "SJ 257", "SJ 412", "THR 051", "THR 348"]},
+}
+for code, h in HAND.items():
+    if code not in CAT: continue
+    v = result.setdefault(code, {"text": h.get("text", ""), "all_of": [], "unparsed": []})
+    if "text" in h and not v.get("text"): v["text"] = h["text"]
+    if "all_of" in h: v["all_of"] = [g for g in h["all_of"] if g]
+    v["unparsed"] = [u for u in v["unparsed"] if not re.search(r"one more|one additional|^one other|four ", u, re.I)] + [u for u in h.get("unparsed_add", []) if not any(re.sub(r"\bthe\b|\s+", "", u.lower()) == re.sub(r"\bthe\b|\s+", "", x.lower()) for x in v["unparsed"])]
+    if h.get("assumed"): v["assumed"] = v.get("assumed", []) + h["assumed"]
+    if code.startswith(("GEO 2", "GEO 3")) or code in ("GER 323", "GER 326", "GER 328", "GER 341", "GER 344", "GER 345", "GER 348", "SPA 430", "SPA 431", "SPA 436"):
+        v["assumed"] = v.get("assumed", []) + ["Special Topics, Internship and Directed Study courses also satisfy this wording but are not planned for a new student."]
+    v["hand_checked"] = True
+
 json.dump(result, open(sys.argv[2], "w"), indent=1)
 n_un = sum(1 for v in result.values() if v["unparsed"])
 print(len(result), "courses with a prerequisite;", n_un, "with a piece not enforced (standing/permission/etc.)")

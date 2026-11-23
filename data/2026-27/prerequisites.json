@@ -109,7 +109,9 @@
     "ANTH 162"
    ]
   ],
-  "unparsed": []
+  "unparsed": [
+   "one additional anthropology course"
+  ]
  },
  "ANTH 332": {
   "text": "Anth 162 or a Soc gateway course",
@@ -173,7 +175,10 @@
     "ANTH 162"
    ]
   ],
-  "unparsed": []
+  "unparsed": [
+   "one other anthropology course"
+  ],
+  "hand_checked": true
  },
  "ANTH 424": {
   "text": "162 and one additional anthropology course",
@@ -182,7 +187,9 @@
     "ANTH 162"
    ]
   ],
-  "unparsed": []
+  "unparsed": [
+   "one additional anthropology course"
+  ]
  },
  "ARTD 210": {
   "text": "Sophomore standing or above or instructor permission",
@@ -419,8 +426,10 @@
   "text": "Four courses each in Chemistry and Biology, and senior standing",
   "all_of": [],
   "unparsed": [
-   "senior standing"
-  ]
+   "senior standing",
+   "four courses each in Chemistry and Biology"
+  ],
+  "hand_checked": true
  },
  "BIO 185": {
   "text": "BIO 161",
@@ -445,15 +454,22 @@
   "all_of": [
    [
     "BIO 185"
+   ],
+   [
+    "CHE 161"
    ]
   ],
-  "unparsed": []
+  "unparsed": [],
+  "assumed": [
+   "Catalogue (L3236) allows CHE 161 at the same time; the plan puts it earlier."
+  ],
+  "hand_checked": true
  },
  "BIO 223": {
   "text": "CHEM 161 and one of BIO 185 or KIP 161",
   "all_of": [
    [
-    "CHEM 161"
+    "CHE 161"
    ],
    [
     "BIO 185",
@@ -959,7 +975,7 @@
   ]
  },
  "CHE 409": {
-  "text": "0.50 unit of either 308 or 309, senior standing, and consent of project advisor. 0.50 unit",
+  "text": "0.50 unit of either 308 or 309, senior standing, and consent of project advisor",
   "all_of": [
    [
     "CHE 308",
@@ -967,8 +983,11 @@
    ]
   ],
   "unparsed": [
-   "consent of project advisor. 0.50 unit"
-  ]
+   "consent of project advisor",
+   "senior standing",
+   "0.50 unit of 308 or 309 (CHE 308 is 0.25 unit, so two terms of 308 or one of 309)"
+  ],
+  "hand_checked": true
  },
  "CHE 471": {
   "text": "Senior standing and consent of project advisor",
@@ -986,8 +1005,10 @@
    ]
   ],
   "unparsed": [
-   "consent of project advisor"
-  ]
+   "consent of project advisor",
+   "senior standing"
+  ],
+  "hand_checked": true
  },
  "CLA 224": {
   "text": "CLA 100 or permission of the instructor",
@@ -1053,6 +1074,9 @@
   "text": "any of 242, 243, 244, or 251, or permission of instructor",
   "all_of": [
    [
+    "COM 242",
+    "COM 243",
+    "COM 244",
     "COM 251"
    ]
   ],
@@ -1091,8 +1115,10 @@
    ]
   ],
   "unparsed": [
-   "senior standing"
-  ]
+   "senior standing",
+   "Communication major"
+  ],
+  "hand_checked": true
  },
  "COM 463": {
   "text": "two of 210, 242, 243, 244, 246 and 352; or one of: 342, 345, or 351",
@@ -1264,21 +1290,21 @@
   "unparsed": []
  },
  "CS 408": {
-  "text": "permission of the supervising instructor. 0.50 unit",
+  "text": "permission of the supervising instructor",
   "all_of": [],
   "unparsed": [
-   "permission of the supervising instructor. 0.50 unit"
+   "permission of the supervising instructor"
   ]
  },
  "CS 409": {
-  "text": "408 and permission of the supervising instructor. 0.50 unit",
+  "text": "408 and permission of the supervising instructor",
   "all_of": [
    [
     "CS 408"
    ]
   ],
   "unparsed": [
-   "permission of the supervising instructor. 0.50 unit"
+   "permission of the supervising instructor"
   ]
  },
  "CS 461": {
@@ -1294,7 +1320,7 @@
   ]
  },
  "CS 497": {
-  "text": "461. 0.50 unit",
+  "text": "461",
   "all_of": [
    [
     "CS 461"
@@ -1438,7 +1464,11 @@
     "MAT 121"
    ]
   ],
-  "unparsed": []
+  "unparsed": [],
+  "assumed": [
+   "Catalogue (L4469) also allows MAT 112, which has no entry in this catalogue."
+  ],
+  "hand_checked": true
  },
  "ECO 337": {
   "text": "113 or 114",
@@ -1496,22 +1526,26 @@
   "unparsed": []
  },
  "EDU 206": {
-  "text": "203 and admission to the EPP. 0.50 unit",
+  "text": "203 and admission to the EPP",
   "all_of": [
    [
     "EDU 203"
    ]
   ],
-  "unparsed": []
+  "unparsed": [
+   "admission to the EPP"
+  ]
  },
  "EDU 207": {
-  "text": "203 and admission to the EPP. 0.50 unit",
+  "text": "203 and admission to the EPP",
   "all_of": [
    [
     "EDU 203"
    ]
   ],
-  "unparsed": []
+  "unparsed": [
+   "admission to the EPP"
+  ]
  },
  "EDU 226": {
   "text": "EDU 221",
@@ -1525,27 +1559,37 @@
  "EDU 302": {
   "text": "Admission to the Program",
   "all_of": [],
-  "unparsed": []
+  "unparsed": [
+   "Admission to the Program"
+  ]
  },
  "EDU 304": {
   "text": "admission to the Program",
   "all_of": [],
-  "unparsed": []
+  "unparsed": [
+   "admission to the Program"
+  ]
  },
  "EDU 305": {
   "text": "admission to the program",
   "all_of": [],
-  "unparsed": []
+  "unparsed": [
+   "admission to the program"
+  ]
  },
  "EDU 314": {
   "text": "Admission to the Program",
   "all_of": [],
-  "unparsed": []
+  "unparsed": [
+   "Admission to the Program"
+  ]
  },
  "EDU 315": {
   "text": "Admission to the Program",
   "all_of": [],
-  "unparsed": []
+  "unparsed": [
+   "Admission to the Program"
+  ]
  },
  "EDU 330": {
   "text": "EDU 221 and permission of instructor",
@@ -1579,7 +1623,9 @@
  "EDU 334": {
   "text": "Admission to the EPP required",
   "all_of": [],
-  "unparsed": []
+  "unparsed": [
+   "Admission to the EPP required"
+  ]
  },
  "EDU 335": {
   "text": "315",
@@ -1620,24 +1666,28 @@
  "EDU 341": {
   "text": "Admission to the EPP required",
   "all_of": [],
-  "unparsed": []
+  "unparsed": [
+   "Admission to the EPP required"
+  ]
  },
  "EDU 403": {
-  "text": "3.0 Major GPA and permission of instructor. 0.50 unit",
+  "text": "3.0 Major GPA and permission of instructor",
   "all_of": [],
   "unparsed": [
    "3.0 Major GPA",
-   "permission of instructor. 0.50 unit"
+   "permission of instructor"
   ]
  },
  "EDU 440": {
   "text": "EDU 340",
-  "all_of": [
-   [
-    "EDU 340"
-   ]
+  "all_of": [],
+  "unparsed": [
+   "EDU 340 (named by the catalogue, L4861, but it has no catalogue entry: confirm with the department)"
   ],
-  "unparsed": []
+  "assumed": [
+   "EDU 340 has no entry in this catalogue, so it cannot be planned; shown as a note instead."
+  ],
+  "hand_checked": true
  },
  "EDU 455": {
   "text": "3.0 Major GPA and permission of instructor",
@@ -1713,7 +1763,10 @@
     "PHY 186"
    ]
   ],
-  "unparsed": []
+  "unparsed": [
+   "grade of C or higher in MAT 122 and PHY 186"
+  ],
+  "hand_checked": true
  },
  "ENGR 263": {
   "text": "Sophomore standing",
@@ -1807,7 +1860,11 @@
     "ENGR 316"
    ]
   ],
-  "unparsed": []
+  "unparsed": [],
+  "assumed": [
+   "Catalogue (L5036) also names ENGR 305, which has no entry in this catalogue; only ENGR 316 is required."
+  ],
+  "hand_checked": true
  },
  "ENGR 328": {
   "text": "311, CS 220",
@@ -1924,11 +1981,11 @@
   "unparsed": []
  },
  "ENGR 401": {
-  "text": "Senior standing and declared major in Engineering or Engineering Science. 0.50 unit",
+  "text": "Senior standing and declared major in Engineering or Engineering Science",
   "all_of": [],
   "unparsed": [
    "Senior standing",
-   "declared major in Engineering or Engineering Science. 0.50 unit"
+   "declared major in Engineering or Engineering Science"
   ]
  },
  "ENGR 414": {
@@ -2059,14 +2116,22 @@
  },
  "FRE 227": {
   "text": "successful completion of 218 and permission of instructor",
-  "all_of": [],
+  "all_of": [
+   [
+    "FRE 218"
+   ]
+  ],
   "unparsed": [
    "permission of instructor"
   ]
  },
  "FRE 228": {
   "text": "successful completion of 218",
-  "all_of": [],
+  "all_of": [
+   [
+    "FRE 218"
+   ]
+  ],
   "unparsed": []
  },
  "GEO 168": {
@@ -2078,8 +2143,17 @@
  },
  "GEO 225": {
   "text": "a 16X course",
-  "all_of": [],
-  "unparsed": []
+  "all_of": [
+   [
+    "GEO 167",
+    "GEO 168"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "Special Topics, Internship and Directed Study courses also satisfy this wording but are not planned for a new student."
+  ],
+  "hand_checked": true
  },
  "GEO 240": {
   "text": "Permission of instructor",
@@ -2090,32 +2164,77 @@
  },
  "GEO 321": {
   "text": "a Geo 16X course",
-  "all_of": [],
-  "unparsed": []
+  "all_of": [
+   [
+    "GEO 167",
+    "GEO 168"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "Special Topics, Internship and Directed Study courses also satisfy this wording but are not planned for a new student."
+  ],
+  "hand_checked": true
  },
  "GEO 324": {
   "text": "a 16X course",
-  "all_of": [],
-  "unparsed": []
+  "all_of": [
+   [
+    "GEO 167",
+    "GEO 168"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "Special Topics, Internship and Directed Study courses also satisfy this wording but are not planned for a new student."
+  ],
+  "hand_checked": true
  },
  "GEO 328": {
   "text": "a Geo 16X course and permission of the instructor",
-  "all_of": [],
+  "all_of": [
+   [
+    "GEO 167",
+    "GEO 168"
+   ]
+  ],
   "unparsed": [
    "permission of the instructor"
-  ]
+  ],
+  "assumed": [
+   "Special Topics, Internship and Directed Study courses also satisfy this wording but are not planned for a new student."
+  ],
+  "hand_checked": true
  },
  "GEO 335": {
   "text": "a 16X course",
-  "all_of": [],
-  "unparsed": []
+  "all_of": [
+   [
+    "GEO 167",
+    "GEO 168"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "Special Topics, Internship and Directed Study courses also satisfy this wording but are not planned for a new student."
+  ],
+  "hand_checked": true
  },
  "GEO 337": {
   "text": "a 16X course and permission of instructor",
-  "all_of": [],
+  "all_of": [
+   [
+    "GEO 167",
+    "GEO 168"
+   ]
+  ],
   "unparsed": [
    "permission of instructor"
-  ]
+  ],
+  "assumed": [
+   "Special Topics, Internship and Directed Study courses also satisfy this wording but are not planned for a new student."
+  ],
+  "hand_checked": true
  },
  "GEO 457": {
   "text": "Permission of instructor",
@@ -2248,43 +2367,94 @@
     "GER 218"
    ],
    [
-    "GER 218"
+    "GER 222",
+    "GER 223",
+    "GER 226",
+    "GER 228",
+    "GER 241",
+    "GER 243",
+    "GER 244",
+    "GER 245",
+    "GER 248"
    ]
   ],
-  "unparsed": []
+  "unparsed": [],
+  "assumed": [
+   "Special Topics, Internship and Directed Study courses also satisfy this wording but are not planned for a new student."
+  ],
+  "hand_checked": true
  },
  "GER 326": {
   "text": "GER 218 and at least one more upper-division courses at the 200-level",
   "all_of": [
    [
     "GER 218"
+   ],
+   [
+    "GER 222",
+    "GER 223",
+    "GER 226",
+    "GER 228",
+    "GER 241",
+    "GER 243",
+    "GER 244",
+    "GER 245",
+    "GER 248"
    ]
   ],
-  "unparsed": [
-   "at least one more upper-division courses at the 200-level"
-  ]
+  "unparsed": [],
+  "assumed": [
+   "Special Topics, Internship and Directed Study courses also satisfy this wording but are not planned for a new student."
+  ],
+  "hand_checked": true
  },
  "GER 328": {
   "text": "GER 218 and at least one more upper-division course at the 200-level above 218 May be repeated for credit with permission of instructor",
   "all_of": [
    [
     "GER 218"
+   ],
+   [
+    "GER 222",
+    "GER 223",
+    "GER 226",
+    "GER 228",
+    "GER 241",
+    "GER 243",
+    "GER 244",
+    "GER 245",
+    "GER 248"
    ]
   ],
-  "unparsed": [
-   "at least one more upper-division course at the 200-level above 218 May be repeated for credit with permission of instructor"
-  ]
+  "unparsed": [],
+  "assumed": [
+   "Special Topics, Internship and Directed Study courses also satisfy this wording but are not planned for a new student."
+  ],
+  "hand_checked": true
  },
  "GER 341": {
   "text": "GER 218 and at least one more upper-division course at the 200-level above 218",
   "all_of": [
    [
     "GER 218"
+   ],
+   [
+    "GER 222",
+    "GER 223",
+    "GER 226",
+    "GER 228",
+    "GER 241",
+    "GER 243",
+    "GER 244",
+    "GER 245",
+    "GER 248"
    ]
   ],
-  "unparsed": [
-   "at least one more upper-division course at the 200-level above 218"
-  ]
+  "unparsed": [],
+  "assumed": [
+   "Special Topics, Internship and Directed Study courses also satisfy this wording but are not planned for a new student."
+  ],
+  "hand_checked": true
  },
  "GER 343": {
   "text": "GER 218",
@@ -2302,10 +2472,22 @@
     "GER 218"
    ],
    [
-    "GER 218"
+    "GER 222",
+    "GER 223",
+    "GER 226",
+    "GER 228",
+    "GER 241",
+    "GER 243",
+    "GER 244",
+    "GER 245",
+    "GER 248"
    ]
   ],
-  "unparsed": []
+  "unparsed": [],
+  "assumed": [
+   "Special Topics, Internship and Directed Study courses also satisfy this wording but are not planned for a new student."
+  ],
+  "hand_checked": true
  },
  "GER 345": {
   "text": "GER 218, and at least one more 200-level course above GER 218",
@@ -2314,10 +2496,22 @@
     "GER 218"
    ],
    [
-    "GER 218"
+    "GER 222",
+    "GER 223",
+    "GER 226",
+    "GER 228",
+    "GER 241",
+    "GER 243",
+    "GER 244",
+    "GER 245",
+    "GER 248"
    ]
   ],
-  "unparsed": []
+  "unparsed": [],
+  "assumed": [
+   "Special Topics, Internship and Directed Study courses also satisfy this wording but are not planned for a new student."
+  ],
+  "hand_checked": true
  },
  "GER 348": {
   "text": "GER 218, and at least one more 200-level course above GER 218",
@@ -2326,10 +2520,22 @@
     "GER 218"
    ],
    [
-    "GER 218"
+    "GER 222",
+    "GER 223",
+    "GER 226",
+    "GER 228",
+    "GER 241",
+    "GER 243",
+    "GER 244",
+    "GER 245",
+    "GER 248"
    ]
   ],
-  "unparsed": []
+  "unparsed": [],
+  "assumed": [
+   "Special Topics, Internship and Directed Study courses also satisfy this wording but are not planned for a new student."
+  ],
+  "hand_checked": true
  },
  "GRE 116": {
   "text": "Gre 115",
@@ -2824,22 +3030,30 @@
  "NUR 312": {
   "text": "Admission to the post- licensure BSN program",
   "all_of": [],
-  "unparsed": []
+  "unparsed": [
+   "Admission to the post- licensure BSN program"
+  ]
  },
  "NUR 313": {
   "text": "Admission to the post-licensure BSN program",
   "all_of": [],
-  "unparsed": []
+  "unparsed": [
+   "Admission to the post-licensure BSN program"
+  ]
  },
  "NUR 314": {
   "text": "Admission to the post-licensure BSN program",
   "all_of": [],
-  "unparsed": []
+  "unparsed": [
+   "Admission to the post-licensure BSN program"
+  ]
  },
  "NUR 315": {
   "text": "Admission to the post-licensure BSN program",
   "all_of": [],
-  "unparsed": []
+  "unparsed": [
+   "Admission to the post-licensure BSN program"
+  ]
  },
  "NUR 316": {
   "text": "Permission of instructor",
@@ -2851,7 +3065,9 @@
  "NUR 462": {
   "text": "Admission to the post-licensure BSN program",
   "all_of": [],
-  "unparsed": []
+  "unparsed": [
+   "Admission to the post-licensure BSN program"
+  ]
  },
  "PHI 213": {
   "text": "sophomore standing",
@@ -2906,12 +3122,15 @@
   "text": "PLS 115, 117, 118, or 161",
   "all_of": [
    [
-    "PHI 161",
-    "PLS 115",
-    "PLS 118"
+    "PLS 118",
+    "PLS 161"
    ]
   ],
-  "unparsed": []
+  "unparsed": [],
+  "assumed": [
+   "Catalogue (L7562) also names PLS 115 and PLS 117, which have no entry in this catalogue."
+  ],
+  "hand_checked": true
  },
  "PHI 351": {
   "text": "philosophy major or minor",
@@ -3353,7 +3572,7 @@
   "unparsed": []
  },
  "PSY 201": {
-  "text": "Psy 111 and Psy 220. 0.50 unit",
+  "text": "Psy 111 and Psy 220",
   "all_of": [
    [
     "PSY 111"
@@ -3461,7 +3680,7 @@
   "unparsed": []
  },
  "PSY 309": {
-  "text": "Permission of instructor. ",
+  "text": "Permission of instructor.",
   "all_of": [],
   "unparsed": [
    "Permission of instructor."
@@ -3639,6 +3858,26 @@
   ],
   "unparsed": []
  },
+ "SOC 238": {
+  "text": "SOC 164",
+  "all_of": [
+   [
+    "SOC 164"
+   ]
+  ],
+  "unparsed": [],
+  "hand_checked": true
+ },
+ "SOC 241": {
+  "text": "SOC 164",
+  "all_of": [
+   [
+    "SOC 164"
+   ]
+  ],
+  "unparsed": [],
+  "hand_checked": true
+ },
  "SOC 309": {
   "text": "permission of instructor",
   "all_of": [],
@@ -3740,7 +3979,10 @@
  "SOC 357": {
   "text": "Four sociology courses",
   "all_of": [],
-  "unparsed": []
+  "unparsed": [
+   "four sociology courses"
+  ],
+  "hand_checked": true
  },
  "SOC 461": {
   "text": "SOC 164, 320, 330, and senior major status",
@@ -3926,10 +4168,18 @@
     "SPA 320"
    ],
    [
-    "SPA 320"
+    "SPA 321",
+    "SPA 330",
+    "SPA 331",
+    "SPA 336",
+    "SPA 337"
    ]
   ],
-  "unparsed": []
+  "unparsed": [],
+  "assumed": [
+   "Special Topics, Internship and Directed Study courses also satisfy this wording but are not planned for a new student."
+  ],
+  "hand_checked": true
  },
  "SPA 431": {
   "text": "SPA 320 and one additional 300-level course in Spanish above 320",
@@ -3938,10 +4188,18 @@
     "SPA 320"
    ],
    [
-    "SPA 320"
+    "SPA 321",
+    "SPA 330",
+    "SPA 331",
+    "SPA 336",
+    "SPA 337"
    ]
   ],
-  "unparsed": []
+  "unparsed": [],
+  "assumed": [
+   "Special Topics, Internship and Directed Study courses also satisfy this wording but are not planned for a new student."
+  ],
+  "hand_checked": true
  },
  "SPA 436": {
   "text": "Spa 320 and one additional course above Spa 320",
@@ -3950,10 +4208,18 @@
     "SPA 320"
    ],
    [
-    "SPA 320"
+    "SPA 321",
+    "SPA 330",
+    "SPA 331",
+    "SPA 336",
+    "SPA 337"
    ]
   ],
-  "unparsed": []
+  "unparsed": [],
+  "assumed": [
+   "Special Topics, Internship and Directed Study courses also satisfy this wording but are not planned for a new student."
+  ],
+  "hand_checked": true
  },
  "SMGT 216": {
   "text": "BUSN 211",
@@ -4008,14 +4274,14 @@
   "unparsed": []
  },
  "THR 309": {
-  "text": "THR 121 and permission of instructor. 0.50 unit",
+  "text": "THR 121 and permission of instructor",
   "all_of": [
    [
     "THR 121"
    ]
   ],
   "unparsed": [
-   "permission of instructor. 0.50 unit"
+   "permission of instructor"
   ]
  },
  "THR 325": {
@@ -4134,5 +4400,62 @@
   "assumed": [
    "The catalogue paragraph for MAT 212 is garbled; its only course code in the prerequisite spot is EDU 221, which is used."
   ]
+ },
+ "THS 326": {
+  "text": "One previous THS course and sophomore standing",
+  "all_of": [],
+  "unparsed": [
+   "one previous THS course",
+   "sophomore standing"
+  ],
+  "hand_checked": true
+ },
+ "ID 101": {
+  "text": "permission of instructor",
+  "all_of": [],
+  "unparsed": [
+   "permission of instructor"
+  ],
+  "hand_checked": true
+ },
+ "SJ 161": {
+  "text": "permission of instructor",
+  "all_of": [],
+  "unparsed": [
+   "permission of instructor"
+  ],
+  "hand_checked": true
+ },
+ "SJ 257": {
+  "text": "permission of instructor",
+  "all_of": [],
+  "unparsed": [
+   "permission of instructor"
+  ],
+  "hand_checked": true
+ },
+ "SJ 412": {
+  "text": "permission of instructor",
+  "all_of": [],
+  "unparsed": [
+   "permission of instructor"
+  ],
+  "hand_checked": true
+ },
+ "THR 051": {
+  "text": "permission of instructor",
+  "all_of": [],
+  "unparsed": [
+   "permission of instructor"
+  ],
+  "hand_checked": true
+ },
+ "THR 348": {
+  "text": "permission of instructor",
+  "all_of": [],
+  "unparsed": [
+   "permission of instructor"
+  ],
+  "hand_checked": true
  }
 }
