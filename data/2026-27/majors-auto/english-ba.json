@@ -15,7 +15,8 @@
     "ENG 247"
    ],
    "id": "57",
-   "source": "english-ba:57"
+   "source": "english-ba:57",
+   "label": "Surveys, first two (both tracks; Creative Writin"
   }
  ],
  "tracks": {
@@ -26,7 +27,8 @@
      "ENG 240"
     ],
     "id": "58",
-    "source": "english-ba:58"
+    "source": "english-ba:58",
+    "label": "Literary analysis"
    },
    {
     "type": "choose",
@@ -39,7 +41,8 @@
      "ENG 247"
     ],
     "id": "59",
-    "source": "english-ba:59"
+    "source": "english-ba:59",
+    "label": "Surveys, third and optional fourth (the catalogu"
    },
    {
     "type": "choose",
@@ -50,7 +53,8 @@
      "ENG 356"
     ],
     "id": "60",
-    "source": "english-ba:60"
+    "source": "english-ba:60",
+    "label": "Junior seminar (choose 1)"
    },
    {
     "type": "choose",
@@ -60,7 +64,8 @@
      "ENG 471"
     ],
     "id": "61",
-    "source": "english-ba:61"
+    "source": "english-ba:61",
+    "label": "Senior seminar or senior thesis (choose 1)"
    }
   ],
   "Creative Writing": [
@@ -71,7 +76,8 @@
      "ENG 355"
     ],
     "id": "68",
-    "source": "english-ba:68"
+    "source": "english-ba:68",
+    "label": "Creative writing core"
    },
    {
     "type": "choose",
@@ -88,7 +94,8 @@
      "THR 346"
     ],
     "id": "69",
-    "source": "english-ba:69"
+    "source": "english-ba:69",
+    "label": "Writing and media courses (choose 2)"
    },
    {
     "type": "choose",
@@ -99,7 +106,8 @@
      "ENG 336"
     ],
     "id": "70",
-    "source": "english-ba:70"
+    "source": "english-ba:70",
+    "label": "Modern and contemporary literature (choose 1)"
    },
    {
     "type": "all",
@@ -107,7 +115,8 @@
      "ENG 471"
     ],
     "id": "71",
-    "source": "english-ba:71"
+    "source": "english-ba:71",
+    "label": "Senior thesis"
    },
    {
     "type": "choose",
@@ -117,7 +126,8 @@
     ],
     "max_100_level": 1,
     "id": "72",
-    "source": "english-ba:72"
+    "source": "english-ba:72",
+    "label": "Two other English courses"
    }
   ]
  },

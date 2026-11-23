@@ -11,7 +11,8 @@
     "BUSN 215"
    ],
    "id": "68",
-   "source": "business-ba:68"
+   "source": "business-ba:68",
+   "label": "Management and law"
   },
   {
    "type": "all",
@@ -20,7 +21,8 @@
     "BUSN 327"
    ],
    "id": "69",
-   "source": "business-ba:69"
+   "source": "business-ba:69",
+   "label": "Accounting and finance"
   },
   {
    "type": "all",
@@ -28,7 +30,8 @@
     "BUSN 411"
    ],
    "id": "70",
-   "source": "business-ba:70"
+   "source": "business-ba:70",
+   "label": "Culminating experience"
   },
   {
    "type": "all",
@@ -37,7 +40,8 @@
     "ECO 114"
    ],
    "id": "71",
-   "source": "business-ba:71"
+   "source": "business-ba:71",
+   "label": "Economics principles (course from another depart"
   },
   {
    "type": "choose",
@@ -50,7 +54,8 @@
     "BUSN 351"
    ],
    "id": "73",
-   "source": "business-ba:73"
+   "source": "business-ba:73",
+   "label": "Internship or alternative (choose 1)"
   }
  ],
  "tracks": {
@@ -63,7 +68,8 @@
      "BUSN 352"
     ],
     "id": "72",
-    "source": "business-ba:72"
+    "source": "business-ba:72",
+    "label": "Marketing (choose 1)"
    },
    {
     "type": "choose",
@@ -72,7 +78,8 @@
      "BUSN"
     ],
     "id": "74",
-    "source": "business-ba:74"
+    "source": "business-ba:74",
+    "label": "One more BUSN elective"
    },
    {
     "type": "choose",
@@ -84,7 +91,8 @@
      "PSY 217"
     ],
     "id": "75",
-    "source": "business-ba:75"
+    "source": "business-ba:75",
+    "label": "Statistics (choose 1) (course from another depar"
    }
   ],
   "Analytics": [
@@ -96,7 +104,8 @@
      "BUSN 352"
     ],
     "id": "72",
-    "source": "business-ba:72"
+    "source": "business-ba:72",
+    "label": "Marketing (choose 1)"
    },
    {
     "type": "choose",
@@ -107,7 +116,8 @@
      "PSY 217"
     ],
     "id": "86",
-    "source": "business-ba:86"
+    "source": "business-ba:86",
+    "label": "Statistics (choose 1) (course from another depar"
    },
    {
     "type": "choose",
@@ -119,7 +129,8 @@
      "CS 229"
     ],
     "id": "87",
-    "source": "business-ba:87"
+    "source": "business-ba:87",
+    "label": "Three of (choose 3)"
    }
   ],
   "Finance": [
@@ -131,7 +142,8 @@
      "BUSN 352"
     ],
     "id": "72",
-    "source": "business-ba:72"
+    "source": "business-ba:72",
+    "label": "Marketing (choose 1)"
    },
    {
     "type": "choose",
@@ -143,7 +155,8 @@
      "PSY 217"
     ],
     "id": "75",
-    "source": "business-ba:75"
+    "source": "business-ba:75",
+    "label": "Statistics (choose 1) (course from another depar"
    }
   ],
   "International Business": [
@@ -155,7 +168,8 @@
      "BUSN 352"
     ],
     "id": "72",
-    "source": "business-ba:72"
+    "source": "business-ba:72",
+    "label": "Marketing (choose 1)"
    },
    {
     "type": "choose",
@@ -167,7 +181,8 @@
      "PSY 217"
     ],
     "id": "75",
-    "source": "business-ba:75"
+    "source": "business-ba:75",
+    "label": "Statistics (choose 1) (course from another depar"
    },
    {
     "type": "choose",
@@ -184,7 +199,8 @@
      "PLS 335"
     ],
     "id": "111",
-    "source": "business-ba:111"
+    "source": "business-ba:111",
+    "label": "Three of (choose 3)"
    }
   ],
   "Management": [
@@ -196,7 +212,8 @@
      "BUSN 352"
     ],
     "id": "72",
-    "source": "business-ba:72"
+    "source": "business-ba:72",
+    "label": "Marketing (choose 1)"
    },
    {
     "type": "choose",
@@ -208,7 +225,8 @@
      "PSY 217"
     ],
     "id": "75",
-    "source": "business-ba:75"
+    "source": "business-ba:75",
+    "label": "Statistics (choose 1) (course from another depar"
    }
   ],
   "Technology & Design Management": [
@@ -220,7 +238,8 @@
      "BUSN 352"
     ],
     "id": "72",
-    "source": "business-ba:72"
+    "source": "business-ba:72",
+    "label": "Marketing (choose 1)"
    },
    {
     "type": "choose",
@@ -232,7 +251,8 @@
      "PSY 217"
     ],
     "id": "75",
-    "source": "business-ba:75"
+    "source": "business-ba:75",
+    "label": "Statistics (choose 1) (course from another depar"
    },
    {
     "type": "choose",
@@ -246,7 +266,8 @@
      "ENGR 302"
     ],
     "id": "147",
-    "source": "business-ba:147"
+    "source": "business-ba:147",
+    "label": "Three of (choose 3)"
    }
   ],
   "Marketing": [
@@ -260,7 +281,8 @@
      "PSY 217"
     ],
     "id": "75",
-    "source": "business-ba:75"
+    "source": "business-ba:75",
+    "label": "Statistics (choose 1) (course from another depar"
    },
    {
     "type": "all",
@@ -269,7 +291,8 @@
      "BUSN 352"
     ],
     "id": "132",
-    "source": "business-ba:132"
+    "source": "business-ba:132",
+    "label": "Marketing (both required)"
    }
   ]
  },

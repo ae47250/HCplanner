@@ -11,6 +11,10 @@ CAT = json.load(open(courses_path)); PRINTED = set(json.load(open(printed_path))
 # hand corrections: each one names the card line it replaces (text must still start the same way) and cites why
 OVERRIDES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(courses_path)), "slot-overrides.json")))
 USED_OVERRIDES = set()
+def label_of(txt):
+    """Short readable name of a requirement line: the words before the first colon (or the start of the line)."""
+    head = txt.split(":", 1)[0] if ":" in txt[:70] else txt[:50]
+    return re.sub(r"\s+", " ", head).strip(" .")[:48]
 NUM = {"nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "1": 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8}
 WORD_DEPT = {"history": "HIS", "economics": "ECO", "biology": "BIO", "psychology": "PSY", "communication": "COM", "english": "ENG",
     "sociology": "SOC", "political science": "PLS", "philosophy": "PHI", "mathematics": "MAT", "chemistry": "CHE", "physics": "PHY",
@@ -229,20 +233,20 @@ for f in sorted(glob.glob(os.path.join(cards, "*.md"))):
                 unparsed.append({"groupId": mk["groupId"], "text": txt[:300], "reason": ov["still_unmodelled"]})
             gid = mk["groupId"].split(":")[1]; sls = ov.get("slots", [])
             for i, sl in enumerate(sls):
-                sl = dict(sl); sl["id"] = gid + (chr(97 + i) if len(sls) > 1 else ""); sl["source"] = mk["groupId"]; sl["_ov"] = True
+                sl = dict(sl); sl["id"] = gid + (chr(97 + i) if len(sls) > 1 else ""); sl["source"] = mk["groupId"]; sl["_ov"] = True; sl["label"] = label_of(txt)
                 if isinstance(mk["tracks"], list):
                     for t in mk["tracks"]: tracks.setdefault(t, []).append(dict(sl))
                 else: base.append(sl)
             for t, tsls in (ov.get("tracks") or {}).items():
                 for i, sl in enumerate(tsls):
-                    sl = dict(sl); sl["id"] = gid + "-" + re.sub(r"\W+", "", t)[:6] + (chr(97 + i) if len(tsls) > 1 else ""); sl["source"] = mk["groupId"]; sl["_ov"] = True
+                    sl = dict(sl); sl["id"] = gid + "-" + re.sub(r"\W+", "", t)[:6] + (chr(97 + i) if len(tsls) > 1 else ""); sl["source"] = mk["groupId"]; sl["_ov"] = True; sl["label"] = label_of(txt)
                     tracks.setdefault(t, []).append(sl)
             continue
         if "[gap in the source]" in ln:
             unparsed.append({"groupId": mk["groupId"], "text": txt[:300], "reason": "the card marks this line as a gap in the source (catalogue text unclear); not guessed"}); continue
         slot, why, note = parse_line(mk["type"], txt, primary)
         if slot is None: unparsed.append({"groupId": mk["groupId"], "text": txt[:300], "reason": why}); continue
-        slot["id"] = mk["groupId"].split(":")[1]; slot["source"] = mk["groupId"]; slot["_text"] = txt
+        slot["id"] = mk["groupId"].split(":")[1]; slot["source"] = mk["groupId"]; slot["_text"] = txt; slot["label"] = label_of(txt)
         if note: approx.append({"groupId": mk["groupId"], "notes": note})
         if ln.lstrip().startswith("- [website]"): approx.append({"groupId": mk["groupId"], "notes": ["the course list comes from the department web page, not the catalogue requirement"]})
         if re.search(r"our interpretation|our reading", txt): approx.append({"groupId": mk["groupId"], "notes": ["the card itself says this line rests on its own interpretation of the catalogue (see the line text)"]})

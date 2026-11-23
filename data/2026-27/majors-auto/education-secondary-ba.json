@@ -10,7 +10,8 @@
     "EDU 221"
    ],
    "id": "54",
-   "source": "education-secondary-ba:54"
+   "source": "education-secondary-ba:54",
+   "label": "Gateway course to the program (admission needs i"
   },
   {
    "type": "all",
@@ -20,7 +21,8 @@
     "EDU 231"
    ],
    "id": "55",
-   "source": "education-secondary-ba:55"
+   "source": "education-secondary-ba:55",
+   "label": "Assessment, technology, law and ethics"
   },
   {
    "type": "all",
@@ -28,7 +30,8 @@
     "EDU 241"
    ],
    "id": "56",
-   "source": "education-secondary-ba:56"
+   "source": "education-secondary-ba:56",
+   "label": "Science of reading"
   },
   {
    "type": "all",
@@ -37,7 +40,8 @@
     "EDU 255"
    ],
    "id": "57",
-   "source": "education-secondary-ba:57"
+   "source": "education-secondary-ba:57",
+   "label": "Professional collaboration and classroom managem"
   },
   {
    "type": "all",
@@ -46,7 +50,8 @@
     "EDU 315"
    ],
    "id": "58",
-   "source": "education-secondary-ba:58"
+   "source": "education-secondary-ba:58",
+   "label": "Methods for middle school and high school"
   },
   {
    "type": "choose",
@@ -61,7 +66,8 @@
     "EDU 338"
    ],
    "id": "59",
-   "source": "education-secondary-ba:59"
+   "source": "education-secondary-ba:59",
+   "label": "Content-area methods \"33X\" (choose 1)"
   },
   {
    "type": "all",
@@ -69,7 +75,8 @@
     "EDU 403"
    ],
    "id": "60",
-   "source": "education-secondary-ba:60"
+   "source": "education-secondary-ba:60",
+   "label": "Assessment in a cultural context (taken with stu"
   },
   {
    "type": "all",
@@ -77,7 +84,8 @@
     "EDU 461"
    ],
    "id": "61",
-   "source": "education-secondary-ba:61"
+   "source": "education-secondary-ba:61",
+   "label": "Culminating experience"
   },
   {
    "type": "all",
@@ -85,7 +93,8 @@
     "PSY 111"
    ],
    "id": "62",
-   "source": "education-secondary-ba:62"
+   "source": "education-secondary-ba:62",
+   "label": "Psychology cognate (course from another departme"
   },
   {
    "type": "choose",
@@ -95,7 +104,8 @@
     "PSY 247"
    ],
    "id": "63",
-   "source": "education-secondary-ba:63"
+   "source": "education-secondary-ba:63",
+   "label": "Child or lifespan development cognate (choose 1)"
   }
  ],
  "tracks": {
@@ -106,7 +116,8 @@
      "EDU 312"
     ],
     "id": "65",
-    "source": "education-secondary-ba:65"
+    "source": "education-secondary-ba:65",
+    "label": "Added for 5-12 licensure only (the catalogue cal"
    },
    {
     "type": "all",
@@ -114,7 +125,8 @@
      "EDU 455"
     ],
     "id": "66-512lic",
-    "source": "education-secondary-ba:66"
+    "source": "education-secondary-ba:66",
+    "label": "Student teaching"
    }
   ],
   "P-12 licensure": [
@@ -124,7 +136,8 @@
      "EDU 459"
     ],
     "id": "66-P12lic",
-    "source": "education-secondary-ba:66"
+    "source": "education-secondary-ba:66",
+    "label": "Student teaching"
    }
   ]
  },

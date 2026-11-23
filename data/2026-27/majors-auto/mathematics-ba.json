@@ -10,7 +10,8 @@
     "MAT 121"
    ],
    "id": "59",
-   "source": "mathematics-ba:59"
+   "source": "mathematics-ba:59",
+   "label": "Calculus I (121 or equivalent)"
   },
   {
    "type": "all",
@@ -18,7 +19,8 @@
     "MAT 122"
    ],
    "id": "60",
-   "source": "mathematics-ba:60"
+   "source": "mathematics-ba:60",
+   "label": "Calculus II"
   },
   {
    "type": "all",
@@ -26,7 +28,8 @@
     "MAT 220"
    ],
    "id": "61",
-   "source": "mathematics-ba:61"
+   "source": "mathematics-ba:61",
+   "label": "Logic, sets and proofs"
   },
   {
    "type": "all",
@@ -34,7 +37,8 @@
     "MAT 221"
    ],
    "id": "62",
-   "source": "mathematics-ba:62"
+   "source": "mathematics-ba:62",
+   "label": "Calculus III"
   },
   {
    "type": "all",
@@ -42,7 +46,8 @@
     "MAT 224"
    ],
    "id": "63",
-   "source": "mathematics-ba:63"
+   "source": "mathematics-ba:63",
+   "label": "Linear algebra"
   },
   {
    "type": "all",
@@ -50,7 +55,8 @@
     "MAT 324"
    ],
    "id": "64",
-   "source": "mathematics-ba:64"
+   "source": "mathematics-ba:64",
+   "label": "Algebraic systems"
   },
   {
    "type": "all",
@@ -59,7 +65,8 @@
     "MAT 337"
    ],
    "id": "65",
-   "source": "mathematics-ba:65"
+   "source": "mathematics-ba:65",
+   "label": "Probability and statistics"
   },
   {
    "type": "choose",
@@ -69,7 +76,8 @@
     "MAT 471"
    ],
    "id": "66",
-   "source": "mathematics-ba:66"
+   "source": "mathematics-ba:66",
+   "label": "Culminating experience (choose 1)"
   },
   {
    "type": "all",
@@ -77,7 +85,8 @@
     "MAT 496"
    ],
    "id": "67",
-   "source": "mathematics-ba:67"
+   "source": "mathematics-ba:67",
+   "label": "Major comprehensive evaluation (0.25 unit)"
   },
   {
    "type": "choose",
@@ -100,7 +109,8 @@
     }
    ],
    "id": "68",
-   "source": "mathematics-ba:68"
+   "source": "mathematics-ba:68",
+   "label": "Electives"
   },
   {
    "type": "all",
@@ -108,7 +118,8 @@
     "CS 220"
    ],
    "id": "69",
-   "source": "mathematics-ba:69"
+   "source": "mathematics-ba:69",
+   "label": "Computer science cognate (course from another de"
   }
  ],
  "tracks": null,

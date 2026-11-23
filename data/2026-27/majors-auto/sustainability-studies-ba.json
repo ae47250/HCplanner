@@ -12,7 +12,8 @@
     "BIO 165"
    ],
    "id": "60",
-   "source": "sustainability-studies-ba:60"
+   "source": "sustainability-studies-ba:60",
+   "label": "Biology (choose 1)"
   },
   {
    "type": "all",
@@ -23,7 +24,8 @@
     "SJ 161"
    ],
    "id": "61",
-   "source": "sustainability-studies-ba:61"
+   "source": "sustainability-studies-ba:61",
+   "label": "Sustainability"
   },
   {
    "type": "choose",
@@ -35,7 +37,8 @@
     "BIO 462"
    ],
    "id": "62",
-   "source": "sustainability-studies-ba:62"
+   "source": "sustainability-studies-ba:62",
+   "label": "Methods (choose 1)"
   },
   {
    "type": "choose",
@@ -45,7 +48,8 @@
     "SUST 471"
    ],
    "id": "63",
-   "source": "sustainability-studies-ba:63"
+   "source": "sustainability-studies-ba:63",
+   "label": "Culminating experience (choose 1)"
   },
   {
    "type": "choose",
@@ -62,7 +66,8 @@
    ],
    "only_level": 300,
    "id": "64",
-   "source": "sustainability-studies-ba:64"
+   "source": "sustainability-studies-ba:64",
+   "label": "Elective"
   }
  ],
  "tracks": null,

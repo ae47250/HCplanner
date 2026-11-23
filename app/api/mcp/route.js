@@ -1,5 +1,6 @@
 import { createMcpHandler } from "mcp-handler";
 import { z } from "zod";
+import { checkRateLimit } from "@vercel/firewall";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -15,6 +16,11 @@ async function getJson(origin, path, init) {
 }
 
 async function handle(request) {
+  // Rate limit: active only once a rule with this id exists in the Vercel dashboard (Firewall > Rules). Until then requests pass.
+  try {
+    const { rateLimited } = await checkRateLimit("hcplanner-mcp", { request, timeout: 2000 });
+    if (rateLimited) return Response.json({ error: "Too many planning requests. Try again shortly." }, { status: 429 });
+  } catch { /* no rule configured yet: allow */ }
   const origin = new URL(request.url).origin;
   const handler = createMcpHandler(server => {
     server.registerTool("list_majors", {

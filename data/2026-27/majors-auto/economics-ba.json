@@ -11,7 +11,8 @@
     "ECO 114"
    ],
    "id": "72",
-   "source": "economics-ba:72"
+   "source": "economics-ba:72",
+   "label": "Principles"
   },
   {
    "type": "all",
@@ -20,7 +21,8 @@
     "ECO 214"
    ],
    "id": "73",
-   "source": "economics-ba:73"
+   "source": "economics-ba:73",
+   "label": "Intermediate theory"
   },
   {
    "type": "choose",
@@ -31,7 +33,8 @@
     "PSY 217"
    ],
    "id": "74",
-   "source": "economics-ba:74"
+   "source": "economics-ba:74",
+   "label": "Statistics (choose 1)"
   },
   {
    "type": "choose",
@@ -41,7 +44,8 @@
     "BUSN 323"
    ],
    "id": "75",
-   "source": "economics-ba:75"
+   "source": "economics-ba:75",
+   "label": "Money/finance (choose 1)"
   },
   {
    "type": "all",
@@ -49,7 +53,8 @@
     "ECO 461"
    ],
    "id": "76",
-   "source": "economics-ba:76"
+   "source": "economics-ba:76",
+   "label": "Culminating experience"
   },
   {
    "type": "choose",
@@ -59,7 +64,8 @@
    ],
    "max_100_level": 1,
    "id": "77",
-   "source": "economics-ba:77"
+   "source": "economics-ba:77",
+   "label": "Electives"
   },
   {
    "type": "choose",
@@ -69,7 +75,8 @@
     "MAT 121"
    ],
    "id": "78",
-   "source": "economics-ba:78"
+   "source": "economics-ba:78",
+   "label": "Cognate (math) (course from another department)"
   }
  ],
  "tracks": null,

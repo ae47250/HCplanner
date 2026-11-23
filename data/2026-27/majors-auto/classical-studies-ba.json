@@ -12,7 +12,8 @@
     "CLA 252"
    ],
    "id": "57",
-   "source": "classical-studies-ba:57"
+   "source": "classical-studies-ba:57",
+   "label": "Greek or Roman history (choose one)"
   },
   {
    "type": "all",
@@ -20,7 +21,8 @@
     "CLA 401"
    ],
    "id": "58",
-   "source": "classical-studies-ba:58"
+   "source": "classical-studies-ba:58",
+   "label": "Seminar for Majors"
   },
   {
    "type": "all",
@@ -28,7 +30,8 @@
     "CLA 471"
    ],
    "id": "59",
-   "source": "classical-studies-ba:59"
+   "source": "classical-studies-ba:59",
+   "label": "Culminating experience"
   },
   {
    "type": "all",
@@ -36,7 +39,8 @@
     "CLA 499"
    ],
    "id": "60",
-   "source": "classical-studies-ba:60"
+   "source": "classical-studies-ba:60",
+   "label": "Major Comprehensive Evaluation"
   }
  ],
  "tracks": {
@@ -49,7 +53,8 @@
      "LAT 218"
     ],
     "id": "61",
-    "source": "classical-studies-ba:61"
+    "source": "classical-studies-ba:61",
+    "label": "Intermediate Greek II or Intermediate Latin II ("
    },
    {
     "type": "choose",
@@ -59,7 +64,8 @@
      "CLA 228"
     ],
     "id": "62",
-    "source": "classical-studies-ba:62"
+    "source": "classical-studies-ba:62",
+    "label": "Classical art and archaeology or archaeological "
    }
   ],
   "Classics: Language and Literature": [
@@ -72,7 +78,8 @@
     ],
     "only_level": 300,
     "id": "73",
-    "source": "classical-studies-ba:73"
+    "source": "classical-studies-ba:73",
+    "label": "Two 300-level courses in Greek and/or Latin. The"
    }
   ]
  },

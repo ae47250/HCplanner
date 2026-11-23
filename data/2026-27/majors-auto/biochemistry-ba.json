@@ -15,7 +15,8 @@
     "CHE 342"
    ],
    "id": "60",
-   "source": "biochemistry-ba:60"
+   "source": "biochemistry-ba:60",
+   "label": "Chemistry core"
   },
   {
    "type": "choose",
@@ -26,7 +27,8 @@
     "CHE 324"
    ],
    "id": "61",
-   "source": "biochemistry-ba:61"
+   "source": "biochemistry-ba:61",
+   "label": "Chemistry elective (choose 1)"
   },
   {
    "type": "choose",
@@ -41,7 +43,8 @@
    ],
    "only_level": 300,
    "id": "62",
-   "source": "biochemistry-ba:62"
+   "source": "biochemistry-ba:62",
+   "label": "One additional chemistry elective"
   },
   {
    "type": "all",
@@ -51,7 +54,8 @@
     "BIO 221"
    ],
    "id": "63",
-   "source": "biochemistry-ba:63"
+   "source": "biochemistry-ba:63",
+   "label": "Biology core"
   },
   {
    "type": "choose",
@@ -61,7 +65,8 @@
     "BIO 336"
    ],
    "id": "64",
-   "source": "biochemistry-ba:64"
+   "source": "biochemistry-ba:64",
+   "label": "Biology elective (choose 1)"
   },
   {
    "type": "choose",
@@ -79,7 +84,8 @@
     "BIO 336"
    ],
    "id": "65",
-   "source": "biochemistry-ba:65"
+   "source": "biochemistry-ba:65",
+   "label": "Additional biology elective (choose 1)"
   },
   {
    "type": "all",
@@ -87,7 +93,8 @@
     "BCH 412"
    ],
    "id": "66",
-   "source": "biochemistry-ba:66"
+   "source": "biochemistry-ba:66",
+   "label": "Culminating experience"
   },
   {
    "type": "all",
@@ -95,7 +102,8 @@
     "MAT 121"
    ],
    "id": "67",
-   "source": "biochemistry-ba:67"
+   "source": "biochemistry-ba:67",
+   "label": "Math cognate (course from another department)"
   },
   {
    "type": "choose",
@@ -105,7 +113,8 @@
     "PHY 162"
    ],
    "id": "68",
-   "source": "biochemistry-ba:68"
+   "source": "biochemistry-ba:68",
+   "label": "Physics cognate, first course (choose 1) (course"
   },
   {
    "type": "choose",
@@ -115,7 +124,8 @@
     "PHY 186"
    ],
    "id": "69",
-   "source": "biochemistry-ba:69"
+   "source": "biochemistry-ba:69",
+   "label": "Physics cognate, second course (choose 1) (cours"
   }
  ],
  "tracks": null,

@@ -13,7 +13,8 @@
     "BIO 231"
    ],
    "id": "69",
-   "source": "biology-bs:69"
+   "source": "biology-bs:69",
+   "label": "Core biology"
   },
   {
    "type": "all",
@@ -21,7 +22,8 @@
     "BIO 462"
    ],
    "id": "70",
-   "source": "biology-bs:70"
+   "source": "biology-bs:70",
+   "label": "Culminating experience"
   },
   {
    "type": "choose",
@@ -45,7 +47,8 @@
     }
    ],
    "id": "71",
-   "source": "biology-bs:71"
+   "source": "biology-bs:71",
+   "label": "Electives"
   },
   {
    "type": "all",
@@ -56,7 +59,8 @@
     "CHE 222"
    ],
    "id": "72",
-   "source": "biology-bs:72"
+   "source": "biology-bs:72",
+   "label": "Chemistry cognates (course from another departme"
   },
   {
    "type": "all",
@@ -64,7 +68,8 @@
     "MAT 121"
    ],
    "id": "73",
-   "source": "biology-bs:73"
+   "source": "biology-bs:73",
+   "label": "Math cognate (course from another department)"
   },
   {
    "type": "choose_group",
@@ -112,7 +117,8 @@
     ]
    ],
    "id": "74",
-   "source": "biology-bs:74"
+   "source": "biology-bs:74",
+   "label": "Cognate pair (choose 1 pair) (course from anothe"
   }
  ],
  "tracks": null,

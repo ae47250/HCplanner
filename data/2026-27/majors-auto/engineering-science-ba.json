@@ -16,7 +16,8 @@
     "PHY 245"
    ],
    "id": "62",
-   "source": "engineering-science-ba:62"
+   "source": "engineering-science-ba:62",
+   "label": "Core science and math (7 courses) (course from a"
   },
   {
    "type": "all",
@@ -25,7 +26,8 @@
     "ENGR 250"
    ],
    "id": "63",
-   "source": "engineering-science-ba:63"
+   "source": "engineering-science-ba:63",
+   "label": "Core engineering (2 courses)"
   },
   {
    "type": "choose_group",
@@ -45,7 +47,8 @@
     ]
    ],
    "id": "64",
-   "source": "engineering-science-ba:64"
+   "source": "engineering-science-ba:64",
+   "label": "Culminating experience (choose 1 route)"
   },
   {
    "type": "choose",
@@ -70,7 +73,8 @@
     "PHY 432"
    ],
    "id": "65",
-   "source": "engineering-science-ba:65"
+   "source": "engineering-science-ba:65",
+   "label": "Math and Basic Science elective (choose 1)"
   }
  ],
  "tracks": null,

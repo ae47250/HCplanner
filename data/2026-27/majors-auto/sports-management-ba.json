@@ -12,7 +12,8 @@
     "BUSN 325"
    ],
    "id": "58",
-   "source": "sports-management-ba:58"
+   "source": "sports-management-ba:58",
+   "label": "Business courses"
   },
   {
    "type": "all",
@@ -24,7 +25,8 @@
     "SMGT 412"
    ],
    "id": "59",
-   "source": "sports-management-ba:59"
+   "source": "sports-management-ba:59",
+   "label": "Sports Management courses"
   },
   {
    "type": "all",
@@ -32,7 +34,8 @@
     "COM 319"
    ],
    "id": "60",
-   "source": "sports-management-ba:60"
+   "source": "sports-management-ba:60",
+   "label": "Organizational communication"
   },
   {
    "type": "all",
@@ -40,7 +43,8 @@
     "KIP 330"
    ],
    "id": "61",
-   "source": "sports-management-ba:61"
+   "source": "sports-management-ba:61",
+   "label": "Psychology of human performance"
   },
   {
    "type": "choose",
@@ -52,7 +56,8 @@
     "PSY 217"
    ],
    "id": "62",
-   "source": "sports-management-ba:62"
+   "source": "sports-management-ba:62",
+   "label": "Statistics (choose 1)"
   },
   {
    "type": "choose",
@@ -66,7 +71,8 @@
     "KIP 324"
    ],
    "id": "63",
-   "source": "sports-management-ba:63"
+   "source": "sports-management-ba:63",
+   "label": "One more course (choose 1)"
   }
  ],
  "tracks": null,

@@ -174,9 +174,10 @@ taken = [c for c in universe if x[c].value() > 0.5]
 # a course taken more than once (e.g. a 0.25-unit seminar for two terms) adds its extra units
 EXTRA = sum(sl["total_units"] - units(sl["courses"][0]) for sl in major["slots"] if sl.get("total_units") and len(sl.get("courses") or []) == 1)
 used = sum(units(c) for c in taken) + 0.5 + EXTRA
+LABEL = {sl["id"]: sl.get("label", sl["id"]) for sl in major["slots"]}
 rows = []
 for c in taken:
-    ms = [s for (cc, s), v in m.items() if cc == c and v.value() > 0.5]
+    ms = [LABEL.get(s, s) for (cc, s), v in m.items() if cc == c and v.value() > 0.5]
     ks = [a for (cc, a), v in k.items() if cc == c and v.value() > 0.5]
     sk = [s for s in ["W1", "W2", "S", "CP", "QL", "HW"] if s in areas(c)]
     conf = (CORE.get(c) or {}).get("catalogue_conflict", [])
@@ -184,9 +185,9 @@ for c in taken:
         conf = conf + ["check prereq: " + "; ".join(PREREQ[c]["unparsed"])]
     rows.append((c, units(c), ms, ks, sk, conf))
 print(f"MAJOR: {major['name']}   A1 (major+Knowledge overlap) = {A1}   math placement = {MATH}")
-print(f"{'course':10} {'units':5} major-slot            Knowledge  Skills            conflict")
+print(f"{'course':10} {'units':5} {'major-slot':36} Knowledge  Skills            conflict")
 for c, u, ms, ks, sk, conf in sorted(rows, key=lambda r: (not r[2], r[0])):
-    print(f"{c:10} {u:<5} {','.join(ms):21} {','.join(ks):10} {','.join(sk):17} {','.join(conf)}")
+    print(f"{c:10} {u:<5} {','.join(ms)[:35]:36} {','.join(ks):10} {','.join(sk):17} {','.join(conf)}")
 print(f"units used = {used:g} (incl. First-Year Seminar 0.5)   FREE COURSES = {35 - used:g}")
 
 # --- Term schedule (engine/termsched.py) ---

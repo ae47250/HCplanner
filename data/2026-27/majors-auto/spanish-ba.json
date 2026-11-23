@@ -12,7 +12,8 @@
     "SPA 228"
    ],
    "id": "50",
-   "source": "spanish-ba:50"
+   "source": "spanish-ba:50",
+   "label": "Conversation (choose 1)"
   },
   {
    "type": "choose",
@@ -22,7 +23,8 @@
     "SPA 231"
    ],
    "id": "51",
-   "source": "spanish-ba:51"
+   "source": "spanish-ba:51",
+   "label": "Culture and civilization (choose 1)"
   },
   {
    "type": "all",
@@ -30,7 +32,8 @@
     "SPA 319"
    ],
    "id": "52",
-   "source": "spanish-ba:52"
+   "source": "spanish-ba:52",
+   "label": "Stylistics and Composition"
   },
   {
    "type": "all",
@@ -38,7 +41,8 @@
     "SPA 320"
    ],
    "id": "53",
-   "source": "spanish-ba:53"
+   "source": "spanish-ba:53",
+   "label": "Introduction to Literature"
   },
   {
    "type": "choose",
@@ -50,7 +54,8 @@
     "EDU 456"
    ],
    "id": "54",
-   "source": "spanish-ba:54"
+   "source": "spanish-ba:54",
+   "label": "Culminating experience (choose 1)"
   },
   {
    "type": "choose",
@@ -65,7 +70,8 @@
     "SPA 320"
    ],
    "id": "55",
-   "source": "spanish-ba:55"
+   "source": "spanish-ba:55",
+   "label": "One course above 320"
   },
   {
    "type": "choose",
@@ -75,7 +81,8 @@
    ],
    "only_level": 400,
    "id": "56",
-   "source": "spanish-ba:56"
+   "source": "spanish-ba:56",
+   "label": "One course at the 400 level"
   },
   {
    "type": "choose",
@@ -88,7 +95,8 @@
     "SPA 116"
    ],
    "id": "57",
-   "source": "spanish-ba:57"
+   "source": "spanish-ba:57",
+   "label": "Two others"
   }
  ],
  "tracks": null,

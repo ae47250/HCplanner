@@ -12,7 +12,8 @@
     "MUS 221"
    ],
    "id": "47",
-   "source": "music-ba:47"
+   "source": "music-ba:47",
+   "label": "Music theory and aural skills"
   },
   {
    "type": "all",
@@ -22,7 +23,8 @@
     "MUS 233"
    ],
    "id": "48",
-   "source": "music-ba:48"
+   "source": "music-ba:48",
+   "label": "History of music"
   },
   {
    "type": "all",
@@ -30,7 +32,8 @@
     "MUS 471"
    ],
    "id": "49",
-   "source": "music-ba:49"
+   "source": "music-ba:49",
+   "label": "Culminating experience (Full Senior Recital in t"
   },
   {
    "type": "all",
@@ -38,7 +41,8 @@
     "MUS 499"
    ],
    "id": "50",
-   "source": "music-ba:50"
+   "source": "music-ba:50",
+   "label": "Major Comprehensive Evaluation (oral, aural, and"
   }
  ],
  "tracks": null,

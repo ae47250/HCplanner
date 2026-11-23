@@ -10,7 +10,8 @@
     "ENV 201"
    ],
    "id": "64",
-   "source": "environmental-science-ba:64"
+   "source": "environmental-science-ba:64",
+   "label": "Seminar (first or second year, Winter Term only)"
   },
   {
    "type": "all",
@@ -18,7 +19,8 @@
     "ENV 265"
    ],
    "id": "65",
-   "source": "environmental-science-ba:65"
+   "source": "environmental-science-ba:65",
+   "label": "Foundation"
   },
   {
    "type": "all",
@@ -26,7 +28,8 @@
     "ENV 401"
    ],
    "id": "66",
-   "source": "environmental-science-ba:66"
+   "source": "environmental-science-ba:66",
+   "label": "Senior seminar (senior year, Winter Term only)"
   },
   {
    "type": "choose",
@@ -36,7 +39,8 @@
     "ENV 471"
    ],
    "id": "67",
-   "source": "environmental-science-ba:67"
+   "source": "environmental-science-ba:67",
+   "label": "Culminating experience (choose 1)"
   }
  ],
  "tracks": {
@@ -50,7 +54,8 @@
      "BIO 231"
     ],
     "id": "68",
-    "source": "environmental-science-ba:68"
+    "source": "environmental-science-ba:68",
+    "label": "Core biology"
    },
    {
     "type": "choose",
@@ -78,7 +83,8 @@
      }
     ],
     "id": "69",
-    "source": "environmental-science-ba:69"
+    "source": "environmental-science-ba:69",
+    "label": "Four more biology (choose 4, two at 300-level)"
    },
    {
     "type": "all",
@@ -86,7 +92,8 @@
      "CHE 161"
     ],
     "id": "70",
-    "source": "environmental-science-ba:70"
+    "source": "environmental-science-ba:70",
+    "label": "Chemistry cognate (course from another departmen"
    },
    {
     "type": "choose",
@@ -98,7 +105,8 @@
      "GEO 235"
     ],
     "id": "71",
-    "source": "environmental-science-ba:71"
+    "source": "environmental-science-ba:71",
+    "label": "Geology cognate (choose 1) (course from another "
    }
   ],
   "Environmental Geology": [
@@ -110,7 +118,8 @@
      "GEO 168"
     ],
     "id": "80",
-    "source": "environmental-science-ba:80"
+    "source": "environmental-science-ba:80",
+    "label": "Introductory geology (any GEO 16X course)"
    },
    {
     "type": "all",
@@ -118,7 +127,8 @@
      "GEO 235"
     ],
     "id": "81",
-    "source": "environmental-science-ba:81"
+    "source": "environmental-science-ba:81",
+    "label": "Earth processes"
    },
    {
     "type": "choose",
@@ -141,7 +151,8 @@
      }
     ],
     "id": "82",
-    "source": "environmental-science-ba:82"
+    "source": "environmental-science-ba:82",
+    "label": "Five more geology (choose 5, two at 300+)"
    },
    {
     "type": "choose",
@@ -152,7 +163,8 @@
      "GEO 240"
     ],
     "id": "83",
-    "source": "environmental-science-ba:83"
+    "source": "environmental-science-ba:83",
+    "label": "Field course (choose 1)"
    },
    {
     "type": "all",
@@ -160,7 +172,8 @@
      "CHE 161"
     ],
     "id": "84",
-    "source": "environmental-science-ba:84"
+    "source": "environmental-science-ba:84",
+    "label": "Chemistry cognate (course from another departmen"
    },
    {
     "type": "choose",
@@ -170,7 +183,8 @@
      "BIO 165"
     ],
     "id": "85",
-    "source": "environmental-science-ba:85"
+    "source": "environmental-science-ba:85",
+    "label": "Biology cognate (choose 1) (course from another "
    },
    {
     "type": "all",
@@ -178,7 +192,8 @@
      "ENV 496"
     ],
     "id": "86",
-    "source": "environmental-science-ba:86"
+    "source": "environmental-science-ba:86",
+    "label": "Comprehensive evaluation"
    }
   ],
   "Geochemistry": [
@@ -190,7 +205,8 @@
      "GEO 168"
     ],
     "id": "80",
-    "source": "environmental-science-ba:80"
+    "source": "environmental-science-ba:80",
+    "label": "Introductory geology (any GEO 16X course)"
    },
    {
     "type": "all",
@@ -202,7 +218,8 @@
      "CHE 225"
     ],
     "id": "95",
-    "source": "environmental-science-ba:95"
+    "source": "environmental-science-ba:95",
+    "label": "Chemistry core"
    },
    {
     "type": "choose",
@@ -214,7 +231,8 @@
      "CHE 341"
     ],
     "id": "96",
-    "source": "environmental-science-ba:96"
+    "source": "environmental-science-ba:96",
+    "label": "One more chemistry (choose 1)"
    },
    {
     "type": "all",
@@ -222,7 +240,8 @@
      "GEO 225"
     ],
     "id": "97",
-    "source": "environmental-science-ba:97"
+    "source": "environmental-science-ba:97",
+    "label": "Geology"
    },
    {
     "type": "choose",
@@ -241,7 +260,8 @@
      }
     ],
     "id": "99",
-    "source": "environmental-science-ba:99"
+    "source": "environmental-science-ba:99",
+    "label": "Two more geology (choose 2, one at 300+)"
    },
    {
     "type": "choose",
@@ -252,7 +272,8 @@
      "GEO 337"
     ],
     "id": "100",
-    "source": "environmental-science-ba:100"
+    "source": "environmental-science-ba:100",
+    "label": "Field course (choose 1)"
    }
   ],
   "Geophysics": [
@@ -264,7 +285,8 @@
      "GEO 168"
     ],
     "id": "80",
-    "source": "environmental-science-ba:80"
+    "source": "environmental-science-ba:80",
+    "label": "Introductory geology (any GEO 16X course)"
    },
    {
     "type": "choose",
@@ -275,7 +297,8 @@
      "GEO 337"
     ],
     "id": "100",
-    "source": "environmental-science-ba:100"
+    "source": "environmental-science-ba:100",
+    "label": "Field course (choose 1)"
    },
    {
     "type": "choose",
@@ -285,7 +308,8 @@
      "PHY 162"
     ],
     "id": "109",
-    "source": "environmental-science-ba:109"
+    "source": "environmental-science-ba:109",
+    "label": "Physics I (choose 1)"
    },
    {
     "type": "choose",
@@ -295,7 +319,8 @@
      "PHY 186"
     ],
     "id": "110",
-    "source": "environmental-science-ba:110"
+    "source": "environmental-science-ba:110",
+    "label": "Physics II (choose 1)"
    },
    {
     "type": "all",
@@ -304,7 +329,8 @@
      "PHY 331"
     ],
     "id": "111",
-    "source": "environmental-science-ba:111"
+    "source": "environmental-science-ba:111",
+    "label": "Upper physics"
    },
    {
     "type": "choose",
@@ -315,7 +341,8 @@
      "PHY 341"
     ],
     "id": "112",
-    "source": "environmental-science-ba:112"
+    "source": "environmental-science-ba:112",
+    "label": "One of (choose 1)"
    },
    {
     "type": "all",
@@ -323,7 +350,8 @@
      "GEO 324"
     ],
     "id": "113",
-    "source": "environmental-science-ba:113"
+    "source": "environmental-science-ba:113",
+    "label": "Geology"
    },
    {
     "type": "choose",
@@ -340,7 +368,8 @@
      }
     ],
     "id": "115",
-    "source": "environmental-science-ba:115"
+    "source": "environmental-science-ba:115",
+    "label": "Two more geology (choose 2, one at 300+)"
    },
    {
     "type": "all",
@@ -348,7 +377,8 @@
      "MAT 121"
     ],
     "id": "117",
-    "source": "environmental-science-ba:117"
+    "source": "environmental-science-ba:117",
+    "label": "Math cognate (course from another department)"
    }
   ]
  },

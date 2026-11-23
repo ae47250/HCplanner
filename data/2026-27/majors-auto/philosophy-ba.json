@@ -10,7 +10,8 @@
     "PHI 224"
    ],
    "id": "47",
-   "source": "philosophy-ba:47"
+   "source": "philosophy-ba:47",
+   "label": "Modern philosophy"
   },
   {
    "type": "all",
@@ -18,7 +19,8 @@
     "PHI 225"
    ],
    "id": "48",
-   "source": "philosophy-ba:48"
+   "source": "philosophy-ba:48",
+   "label": "Classical Greek philosophy"
   },
   {
    "type": "all",
@@ -26,7 +28,8 @@
     "PHI 351"
    ],
    "id": "49",
-   "source": "philosophy-ba:49"
+   "source": "philosophy-ba:49",
+   "label": "Philosophy seminar"
   },
   {
    "type": "choose",
@@ -36,7 +39,8 @@
     "PHI 471"
    ],
    "id": "50",
-   "source": "philosophy-ba:50"
+   "source": "philosophy-ba:50",
+   "label": "Culminating experience (choose 1)"
   },
   {
    "type": "choose",
@@ -46,7 +50,8 @@
    ],
    "max_100_level": 1,
    "id": "51",
-   "source": "philosophy-ba:51"
+   "source": "philosophy-ba:51",
+   "label": "Electives"
   }
  ],
  "tracks": null,

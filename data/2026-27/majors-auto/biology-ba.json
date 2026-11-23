@@ -12,7 +12,8 @@
     "BIO 221"
    ],
    "id": "69",
-   "source": "biology-ba:69"
+   "source": "biology-ba:69",
+   "label": "Core biology"
   },
   {
    "type": "all",
@@ -20,7 +21,8 @@
     "BIO 462"
    ],
    "id": "70",
-   "source": "biology-ba:70"
+   "source": "biology-ba:70",
+   "label": "Culminating experience"
   },
   {
    "type": "choose",
@@ -43,7 +45,8 @@
     }
    ],
    "id": "71",
-   "source": "biology-ba:71"
+   "source": "biology-ba:71",
+   "label": "Electives"
   },
   {
    "type": "all",
@@ -52,7 +55,8 @@
     "CHE 185"
    ],
    "id": "72",
-   "source": "biology-ba:72"
+   "source": "biology-ba:72",
+   "label": "Chemistry cognates (course from another departme"
   }
  ],
  "tracks": null,

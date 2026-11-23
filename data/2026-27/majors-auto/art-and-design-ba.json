@@ -12,7 +12,8 @@
     "ARTD 172"
    ],
    "id": "58",
-   "source": "art-and-design-ba:58"
+   "source": "art-and-design-ba:58",
+   "label": "Foundation courses"
   },
   {
    "type": "choose_group",
@@ -107,7 +108,8 @@
     ]
    ],
    "id": "59",
-   "source": "art-and-design-ba:59"
+   "source": "art-and-design-ba:59",
+   "label": "Studio sequence"
   },
   {
    "type": "all",
@@ -115,7 +117,8 @@
     "ARTD 402"
    ],
    "id": "60",
-   "source": "art-and-design-ba:60"
+   "source": "art-and-design-ba:60",
+   "label": "Senior workshops (0.5 unit)"
   },
   {
    "type": "all",
@@ -123,7 +126,8 @@
     "ARTD 471"
    ],
    "id": "61",
-   "source": "art-and-design-ba:61"
+   "source": "art-and-design-ba:61",
+   "label": "Culminating experience"
   },
   {
    "type": "choose",
@@ -132,7 +136,8 @@
     "ARTD 307"
    ],
    "id": "62",
-   "source": "art-and-design-ba:62"
+   "source": "art-and-design-ba:62",
+   "label": "Art electives"
   },
   {
    "type": "choose",
@@ -146,7 +151,8 @@
     "ARTH 345"
    ],
    "id": "63",
-   "source": "art-and-design-ba:63"
+   "source": "art-and-design-ba:63",
+   "label": "Western Art History course (choose 1) (course fr"
   },
   {
    "type": "choose",
@@ -157,7 +163,8 @@
     "ARTH 212"
    ],
    "id": "64",
-   "source": "art-and-design-ba:64"
+   "source": "art-and-design-ba:64",
+   "label": "Eastern Art History course (choose 1) (course fr"
   }
  ],
  "tracks": null,

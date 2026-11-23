@@ -12,7 +12,8 @@
     "GEO 168"
    ],
    "id": "59",
-   "source": "geology-bs:59"
+   "source": "geology-bs:59",
+   "label": "Introductory 16X course (choose 1)"
   },
   {
    "type": "all",
@@ -20,7 +21,8 @@
     "GEO 225"
    ],
    "id": "60",
-   "source": "geology-bs:60"
+   "source": "geology-bs:60",
+   "label": "Mineralogy and Petrology"
   },
   {
    "type": "all",
@@ -28,7 +30,8 @@
     "GEO 235"
    ],
    "id": "61",
-   "source": "geology-bs:61"
+   "source": "geology-bs:61",
+   "label": "Earth Processes & Human Interaction"
   },
   {
    "type": "all",
@@ -36,7 +39,8 @@
     "GEO 471"
    ],
    "id": "62",
-   "source": "geology-bs:62"
+   "source": "geology-bs:62",
+   "label": "Culminating experience"
   },
   {
    "type": "choose",
@@ -46,7 +50,8 @@
     "GEO 240"
    ],
    "id": "63",
-   "source": "geology-bs:63"
+   "source": "geology-bs:63",
+   "label": "Field course (at least one; choose 1)"
   },
   {
    "type": "choose",
@@ -55,7 +60,8 @@
     "GEO"
    ],
    "id": "64",
-   "source": "geology-bs:64"
+   "source": "geology-bs:64",
+   "label": "Additional courses"
   },
   {
    "type": "all",
@@ -63,7 +69,8 @@
     "GEO 496"
    ],
    "id": "65",
-   "source": "geology-bs:65"
+   "source": "geology-bs:65",
+   "label": "Comprehensive evaluation (grade C- or higher)"
   },
   {
    "type": "all",
@@ -74,7 +81,8 @@
     "CS 220"
    ],
    "id": "66",
-   "source": "geology-bs:66"
+   "source": "geology-bs:66",
+   "label": "Biology, chemistry and computer science cognates"
   },
   {
    "type": "all",
@@ -82,7 +90,8 @@
     "MAT 121"
    ],
    "id": "67",
-   "source": "geology-bs:67"
+   "source": "geology-bs:67",
+   "label": "Calculus cognate (course from another department"
   },
   {
    "type": "choose",
@@ -93,7 +102,8 @@
     "DSCI 110"
    ],
    "id": "68",
-   "source": "geology-bs:68"
+   "source": "geology-bs:68",
+   "label": "Second math or data cognate (choose 1) (course f"
   },
   {
    "type": "choose_group",
@@ -116,7 +126,8 @@
     ]
    ],
    "id": "69",
-   "source": "geology-bs:69"
+   "source": "geology-bs:69",
+   "label": "Physics cognate pair (choose 1 pair) (course fro"
   }
  ],
  "tracks": null,

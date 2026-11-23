@@ -10,7 +10,8 @@
     "SOC 164"
    ],
    "id": "56",
-   "source": "sociology-ba:56"
+   "source": "sociology-ba:56",
+   "label": "Introduction to Sociology"
   },
   {
    "type": "choose",
@@ -22,7 +23,8 @@
     "SOC 348"
    ],
    "id": "57",
-   "source": "sociology-ba:57"
+   "source": "sociology-ba:57",
+   "label": "Social inequality course (choose 1)"
   },
   {
    "type": "choose",
@@ -32,7 +34,8 @@
     "PLS 239"
    ],
    "id": "58",
-   "source": "sociology-ba:58"
+   "source": "sociology-ba:58",
+   "label": "Research methods (choose 1)"
   },
   {
    "type": "all",
@@ -40,7 +43,8 @@
     "SOC 330"
    ],
    "id": "59",
-   "source": "sociology-ba:59"
+   "source": "sociology-ba:59",
+   "label": "Sociological theory"
   },
   {
    "type": "choose",
@@ -50,7 +54,8 @@
     "SOC 471"
    ],
    "id": "60",
-   "source": "sociology-ba:60"
+   "source": "sociology-ba:60",
+   "label": "Culminating experience (choose 1)"
   },
   {
    "type": "choose",
@@ -71,7 +76,8 @@
     }
    ],
    "id": "61",
-   "source": "sociology-ba:61"
+   "source": "sociology-ba:61",
+   "label": "Electives"
   }
  ],
  "tracks": null,

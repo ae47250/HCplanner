@@ -10,7 +10,8 @@
     "EDU 221"
    ],
    "id": "54",
-   "source": "education-studies-ba:54"
+   "source": "education-studies-ba:54",
+   "label": "Gateway course"
   },
   {
    "type": "all",
@@ -18,7 +19,8 @@
     "EDU 231"
    ],
    "id": "55",
-   "source": "education-studies-ba:55"
+   "source": "education-studies-ba:55",
+   "label": "Education law and ethics"
   },
   {
    "type": "all",
@@ -26,7 +28,8 @@
     "EDU 252"
    ],
    "id": "56",
-   "source": "education-studies-ba:56"
+   "source": "education-studies-ba:56",
+   "label": "Professional collaboration"
   },
   {
    "type": "all",
@@ -34,7 +37,8 @@
     "EDU 330"
    ],
    "id": "57",
-   "source": "education-studies-ba:57"
+   "source": "education-studies-ba:57",
+   "label": "Developmental inquiry"
   },
   {
    "type": "all",
@@ -42,7 +46,8 @@
     "EDU 461"
    ],
    "id": "58",
-   "source": "education-studies-ba:58"
+   "source": "education-studies-ba:58",
+   "label": "Culminating experience"
   },
   {
    "type": "choose",
@@ -52,7 +57,8 @@
     "PSY 247"
    ],
    "id": "60",
-   "source": "education-studies-ba:60"
+   "source": "education-studies-ba:60",
+   "label": "Child or lifespan development cognate (choose 1)"
   }
  ],
  "tracks": {
@@ -66,7 +72,8 @@
      "SOC 318"
     ],
     "id": "61",
-    "source": "education-studies-ba:61"
+    "source": "education-studies-ba:61",
+    "label": "Social Justice theme"
    }
   ],
   "Learning theme": [
@@ -78,7 +85,8 @@
      "PSY 162"
     ],
     "id": "73",
-    "source": "education-studies-ba:73"
+    "source": "education-studies-ba:73",
+    "label": "Learning theme"
    },
    {
     "type": "choose",
@@ -89,7 +97,8 @@
      "PSY 347"
     ],
     "id": "74",
-    "source": "education-studies-ba:74"
+    "source": "education-studies-ba:74",
+    "label": "Learning theme"
    }
   ],
   "Policy theme": [
@@ -101,7 +110,8 @@
      "PLS 213"
     ],
     "id": "86",
-    "source": "education-studies-ba:86"
+    "source": "education-studies-ba:86",
+    "label": "Policy theme"
    },
    {
     "type": "choose",
@@ -111,7 +121,8 @@
     ],
     "min_each_level": 200,
     "id": "87",
-    "source": "education-studies-ba:87"
+    "source": "education-studies-ba:87",
+    "label": "One more Political Science course at the 200 lev"
    }
   ]
  },

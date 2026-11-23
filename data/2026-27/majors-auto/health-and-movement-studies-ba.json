@@ -12,7 +12,8 @@
     "KIP 327"
    ],
    "id": "63",
-   "source": "health-and-movement-studies-ba:63"
+   "source": "health-and-movement-studies-ba:63",
+   "label": "Introduction to Kinesiology or Physiology of Exe"
   },
   {
    "type": "choose_group",
@@ -35,7 +36,8 @@
     ]
    ],
    "id": "64",
-   "source": "health-and-movement-studies-ba:64"
+   "source": "health-and-movement-studies-ba:64",
+   "label": "Anatomy and physiology (choose 1 pair)"
   },
   {
    "type": "all",
@@ -43,7 +45,8 @@
     "KIP 225"
    ],
    "id": "65",
-   "source": "health-and-movement-studies-ba:65"
+   "source": "health-and-movement-studies-ba:65",
+   "label": "Nutrition"
   },
   {
    "type": "all",
@@ -51,7 +54,8 @@
     "KIP 345"
    ],
    "id": "66",
-   "source": "health-and-movement-studies-ba:66"
+   "source": "health-and-movement-studies-ba:66",
+   "label": "Exercise testing and prescription"
   },
   {
    "type": "all",
@@ -59,7 +63,8 @@
     "HMS 231"
    ],
    "id": "67",
-   "source": "health-and-movement-studies-ba:67"
+   "source": "health-and-movement-studies-ba:67",
+   "label": "Personal and community health"
   },
   {
    "type": "all",
@@ -67,7 +72,8 @@
     "HMS 324"
    ],
    "id": "68",
-   "source": "health-and-movement-studies-ba:68"
+   "source": "health-and-movement-studies-ba:68",
+   "label": "Motor learning and development"
   },
   {
    "type": "choose",
@@ -78,7 +84,8 @@
     "HMS 471"
    ],
    "id": "69",
-   "source": "health-and-movement-studies-ba:69"
+   "source": "health-and-movement-studies-ba:69",
+   "label": "Culminating experience (choose 1)"
   },
   {
    "type": "all",
@@ -86,7 +93,8 @@
     "PSY 111"
    ],
    "id": "70",
-   "source": "health-and-movement-studies-ba:70"
+   "source": "health-and-movement-studies-ba:70",
+   "label": "Introductory psychology (course from another dep"
   },
   {
    "type": "choose",
@@ -96,7 +104,8 @@
     "PSY 247"
    ],
    "id": "71",
-   "source": "health-and-movement-studies-ba:71"
+   "source": "health-and-movement-studies-ba:71",
+   "label": "Developmental psychology (choose 1; course from "
   }
  ],
  "tracks": null,

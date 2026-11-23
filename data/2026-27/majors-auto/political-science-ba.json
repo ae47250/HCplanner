@@ -15,7 +15,8 @@
    ],
    "only_level": 100,
    "id": "53",
-   "source": "political-science-ba:53"
+   "source": "political-science-ba:53",
+   "label": "Introductory course"
   },
   {
    "type": "choose",
@@ -25,7 +26,8 @@
     "PLS 231"
    ],
    "id": "54",
-   "source": "political-science-ba:54"
+   "source": "political-science-ba:54",
+   "label": "American foreign policy or world politics (choos"
   },
   {
    "type": "all",
@@ -33,7 +35,8 @@
     "PLS 235"
    ],
    "id": "55",
-   "source": "political-science-ba:55"
+   "source": "political-science-ba:55",
+   "label": "Political thought"
   },
   {
    "type": "all",
@@ -41,7 +44,8 @@
     "PLS 239"
    ],
    "id": "56",
-   "source": "political-science-ba:56"
+   "source": "political-science-ba:56",
+   "label": "Research methods"
   },
   {
    "type": "all",
@@ -49,7 +53,8 @@
     "PLS 461"
    ],
    "id": "57",
-   "source": "political-science-ba:57"
+   "source": "political-science-ba:57",
+   "label": "Culminating experience"
   },
   {
    "type": "choose",
@@ -64,7 +69,8 @@
     }
    ],
    "id": "58",
-   "source": "political-science-ba:58"
+   "source": "political-science-ba:58",
+   "label": "Electives"
   }
  ],
  "tracks": null,

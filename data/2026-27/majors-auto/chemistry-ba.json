@@ -14,7 +14,8 @@
     "CHE 225"
    ],
    "id": "63",
-   "source": "chemistry-ba:63"
+   "source": "chemistry-ba:63",
+   "label": "Core chemistry"
   },
   {
    "type": "choose",
@@ -24,7 +25,8 @@
     "CHE 312"
    ],
    "id": "64",
-   "source": "chemistry-ba:64"
+   "source": "chemistry-ba:64",
+   "label": "Physical chemistry (choose 1)"
   },
   {
    "type": "choose",
@@ -34,7 +36,8 @@
     "CHE 323"
    ],
    "id": "65",
-   "source": "chemistry-ba:65"
+   "source": "chemistry-ba:65",
+   "label": "Computational or inorganic chemistry (choose 1)"
   },
   {
    "type": "choose",
@@ -50,7 +53,8 @@
    ],
    "only_level": 300,
    "id": "66",
-   "source": "chemistry-ba:66"
+   "source": "chemistry-ba:66",
+   "label": "Electives"
   },
   {
    "type": "choose",
@@ -60,7 +64,8 @@
     "CHE 472"
    ],
    "id": "67",
-   "source": "chemistry-ba:67"
+   "source": "chemistry-ba:67",
+   "label": "Senior thesis (choose 1)"
   },
   {
    "type": "all",
@@ -68,7 +73,8 @@
     "MAT 121"
    ],
    "id": "68",
-   "source": "chemistry-ba:68"
+   "source": "chemistry-ba:68",
+   "label": "Math cognate (course from another department)"
   },
   {
    "type": "choose",
@@ -78,7 +84,8 @@
     "PHY 162"
    ],
    "id": "69",
-   "source": "chemistry-ba:69"
+   "source": "chemistry-ba:69",
+   "label": "Physics cognate, first course (choose 1) (course"
   },
   {
    "type": "choose",
@@ -88,7 +95,8 @@
     "PHY 186"
    ],
    "id": "70",
-   "source": "chemistry-ba:70"
+   "source": "chemistry-ba:70",
+   "label": "Physics cognate, second course (choose 1) (cours"
   }
  ],
  "tracks": null,

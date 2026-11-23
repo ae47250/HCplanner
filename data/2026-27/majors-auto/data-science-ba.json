@@ -10,7 +10,8 @@
     "DSCI 110"
    ],
    "id": "60",
-   "source": "data-science-ba:60"
+   "source": "data-science-ba:60",
+   "label": "Introduction to data science"
   },
   {
    "type": "choose",
@@ -20,7 +21,8 @@
     "DSCI 471"
    ],
    "id": "61",
-   "source": "data-science-ba:61"
+   "source": "data-science-ba:61",
+   "label": "Corporate partners project or senior thesis (cho"
   },
   {
    "type": "all",
@@ -29,7 +31,8 @@
     "CS 223"
    ],
    "id": "62",
-   "source": "data-science-ba:62"
+   "source": "data-science-ba:62",
+   "label": "Computer science core"
   },
   {
    "type": "choose",
@@ -39,7 +42,8 @@
     "CS 328"
    ],
    "id": "63",
-   "source": "data-science-ba:63"
+   "source": "data-science-ba:63",
+   "label": "Data management (choose 1)"
   },
   {
    "type": "all",
@@ -47,7 +51,8 @@
     "CS 362"
    ],
    "id": "64",
-   "source": "data-science-ba:64"
+   "source": "data-science-ba:64",
+   "label": "Machine learning"
   },
   {
    "type": "all",
@@ -56,7 +61,8 @@
     "MAT 122"
    ],
    "id": "65",
-   "source": "data-science-ba:65"
+   "source": "data-science-ba:65",
+   "label": "Calculus"
   },
   {
    "type": "all",
@@ -64,7 +70,8 @@
     "MAT 217"
    ],
    "id": "66",
-   "source": "data-science-ba:66"
+   "source": "data-science-ba:66",
+   "label": "Applied statistics"
   },
   {
    "type": "all",
@@ -72,7 +79,8 @@
     "MAT 224"
    ],
    "id": "67",
-   "source": "data-science-ba:67"
+   "source": "data-science-ba:67",
+   "label": "Linear algebra"
   },
   {
    "type": "all",
@@ -81,7 +89,8 @@
     "MAT 337"
    ],
    "id": "68",
-   "source": "data-science-ba:68"
+   "source": "data-science-ba:68",
+   "label": "Probability and statistical modeling"
   },
   {
    "type": "choose",
@@ -94,7 +103,8 @@
     "MAT 437"
    ],
    "id": "69",
-   "source": "data-science-ba:69"
+   "source": "data-science-ba:69",
+   "label": "Elective (choose 1)"
   }
  ],
  "tracks": null,

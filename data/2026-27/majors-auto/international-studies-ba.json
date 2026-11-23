@@ -10,7 +10,8 @@
     "PLS 231"
    ],
    "id": "55",
-   "source": "international-studies-ba:55"
+   "source": "international-studies-ba:55",
+   "label": "(1) World politics"
   },
   {
    "type": "all",
@@ -18,7 +19,8 @@
     "ECO 114"
    ],
    "id": "56",
-   "source": "international-studies-ba:56"
+   "source": "international-studies-ba:56",
+   "label": "(2) Economics sequence"
   },
   {
    "type": "all",
@@ -26,7 +28,8 @@
     "ANTH 162"
    ],
    "id": "58",
-   "source": "international-studies-ba:58"
+   "source": "international-studies-ba:58",
+   "label": "(3) Anthropology sequence"
   },
   {
    "type": "choose",
@@ -38,7 +41,8 @@
     "ANTH 243"
    ],
    "id": "59",
-   "source": "international-studies-ba:59"
+   "source": "international-studies-ba:59",
+   "label": "(3) Area studies course"
   },
   {
    "type": "all",
@@ -46,7 +50,8 @@
     "HIS 264"
    ],
    "id": "60",
-   "source": "international-studies-ba:60"
+   "source": "international-studies-ba:60",
+   "label": "(4) World history"
   },
   {
    "type": "choose",
@@ -59,7 +64,8 @@
     "SOC 320"
    ],
    "id": "61",
-   "source": "international-studies-ba:61"
+   "source": "international-studies-ba:61",
+   "label": "(5) Research methods (choose 1)"
   },
   {
    "type": "all",
@@ -67,7 +73,8 @@
     "INS 461"
    ],
    "id": "62",
-   "source": "international-studies-ba:62"
+   "source": "international-studies-ba:62",
+   "label": "(6) Culminating experience"
   }
  ],
  "tracks": null,

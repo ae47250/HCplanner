@@ -12,7 +12,8 @@
     "ARTH 362"
    ],
    "id": "53",
-   "source": "art-history-ba:53"
+   "source": "art-history-ba:53",
+   "label": "Required Art History courses"
   },
   {
    "type": "choose",
@@ -34,7 +35,8 @@
     "ARTH 348"
    ],
    "id": "54",
-   "source": "art-history-ba:54"
+   "source": "art-history-ba:54",
+   "label": "Art History electives (choose 4)"
   },
   {
    "type": "choose",
@@ -44,7 +46,8 @@
     "ARTH 471"
    ],
    "id": "55",
-   "source": "art-history-ba:55"
+   "source": "art-history-ba:55",
+   "label": "Culminating experience (choose 1)"
   },
   {
    "type": "choose",
@@ -53,7 +56,8 @@
     "ARTD"
    ],
    "id": "56",
-   "source": "art-history-ba:56"
+   "source": "art-history-ba:56",
+   "label": "Art and Design course (course from another depar"
   }
  ],
  "tracks": null,

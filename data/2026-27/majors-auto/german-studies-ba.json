@@ -12,7 +12,8 @@
     "GER 471"
    ],
    "id": "51",
-   "source": "german-studies-ba:51"
+   "source": "german-studies-ba:51",
+   "label": "Culminating experience"
   },
   {
    "type": "choose",
@@ -31,7 +32,8 @@
     }
    ],
    "id": "52",
-   "source": "german-studies-ba:52"
+   "source": "german-studies-ba:52",
+   "label": "German courses (a minimum of 5)"
   }
  ],
  "tracks": null,

@@ -10,7 +10,8 @@
     "GNDS 111"
    ],
    "id": "45",
-   "source": "gender-studies-ba:45"
+   "source": "gender-studies-ba:45",
+   "label": "Introduction"
   },
   {
    "type": "all",
@@ -18,7 +19,8 @@
     "GNDS 471"
    ],
    "id": "46",
-   "source": "gender-studies-ba:46"
+   "source": "gender-studies-ba:46",
+   "label": "Senior thesis"
   },
   {
    "type": "choose",
@@ -46,7 +48,8 @@
     }
    ],
    "id": "47",
-   "source": "gender-studies-ba:47"
+   "source": "gender-studies-ba:47",
+   "label": "Seven others from the catalogue course list (at "
   }
  ],
  "tracks": null,

@@ -12,7 +12,8 @@
     "PHI 226"
    ],
    "id": "49",
-   "source": "medieval-renaissance-studies-ba:49"
+   "source": "medieval-renaissance-studies-ba:49",
+   "label": "Philosophy (choose 1)"
   },
   {
    "type": "all",
@@ -20,7 +21,8 @@
     "HIS 215"
    ],
    "id": "50",
-   "source": "medieval-renaissance-studies-ba:50"
+   "source": "medieval-renaissance-studies-ba:50",
+   "label": "History survey"
   },
   {
    "type": "choose",
@@ -36,7 +38,8 @@
     "HIS 252"
    ],
    "id": "51",
-   "source": "medieval-renaissance-studies-ba:51"
+   "source": "medieval-renaissance-studies-ba:51",
+   "label": "One more History course (choose 1; CLA/HIS 252 i"
   },
   {
    "type": "choose_group",
@@ -103,7 +106,8 @@
     ]
    ],
    "id": "52",
-   "source": "medieval-renaissance-studies-ba:52"
+   "source": "medieval-renaissance-studies-ba:52",
+   "label": "Two literature or language courses, in two diffe"
   },
   {
    "type": "all",
@@ -111,7 +115,8 @@
     "MRS 471"
    ],
    "id": "53",
-   "source": "medieval-renaissance-studies-ba:53"
+   "source": "medieval-renaissance-studies-ba:53",
+   "label": "Culminating experience (Senior Thesis)"
   }
  ],
  "tracks": null,

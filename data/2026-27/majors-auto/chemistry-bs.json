@@ -14,7 +14,8 @@
     "CHE 225"
    ],
    "id": "65",
-   "source": "chemistry-bs:65"
+   "source": "chemistry-bs:65",
+   "label": "Core chemistry"
   },
   {
    "type": "choose",
@@ -24,7 +25,8 @@
     "CHE 309"
    ],
    "id": "66",
-   "source": "chemistry-bs:66"
+   "source": "chemistry-bs:66",
+   "label": "Directed research (choose 1)"
   },
   {
    "type": "choose",
@@ -34,7 +36,8 @@
     "CHE 323"
    ],
    "id": "67",
-   "source": "chemistry-bs:67"
+   "source": "chemistry-bs:67",
+   "label": "Computational or inorganic chemistry (choose 1)"
   },
   {
    "type": "choose",
@@ -47,7 +50,8 @@
     "CHE 341"
    ],
    "id": "68",
-   "source": "chemistry-bs:68"
+   "source": "chemistry-bs:68",
+   "label": "Four electives from this list"
   },
   {
    "type": "choose",
@@ -63,7 +67,8 @@
    ],
    "only_level": 300,
    "id": "69",
-   "source": "chemistry-bs:69"
+   "source": "chemistry-bs:69",
+   "label": "One additional elective"
   },
   {
    "type": "all",
@@ -71,7 +76,8 @@
     "CHE 409"
    ],
    "id": "70",
-   "source": "chemistry-bs:70"
+   "source": "chemistry-bs:70",
+   "label": "Senior research"
   },
   {
    "type": "all",
@@ -79,7 +85,8 @@
     "CHE 472"
    ],
    "id": "71",
-   "source": "chemistry-bs:71"
+   "source": "chemistry-bs:71",
+   "label": "Senior thesis"
   },
   {
    "type": "all",
@@ -88,7 +95,8 @@
     "MAT 122"
    ],
    "id": "72",
-   "source": "chemistry-bs:72"
+   "source": "chemistry-bs:72",
+   "label": "Math cognates (course from another department)"
   },
   {
    "type": "choose",
@@ -98,7 +106,8 @@
     "PHY 162"
    ],
    "id": "73",
-   "source": "chemistry-bs:73"
+   "source": "chemistry-bs:73",
+   "label": "Physics cognate, first course (choose 1) (course"
   },
   {
    "type": "choose",
@@ -108,7 +117,8 @@
     "PHY 186"
    ],
    "id": "74",
-   "source": "chemistry-bs:74"
+   "source": "chemistry-bs:74",
+   "label": "Physics cognate, second course (choose 1) (cours"
   }
  ],
  "tracks": null,

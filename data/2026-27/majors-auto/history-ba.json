@@ -10,7 +10,8 @@
     "HIS 372"
    ],
    "id": "53",
-   "source": "history-ba:53"
+   "source": "history-ba:53",
+   "label": "Historical research seminar"
   },
   {
    "type": "all",
@@ -18,7 +19,8 @@
     "HIS 471"
    ],
    "id": "54",
-   "source": "history-ba:54"
+   "source": "history-ba:54",
+   "label": "Culminating experience (Senior Thesis)"
   },
   {
    "type": "choose",
@@ -28,7 +30,8 @@
    ],
    "max_100_level": 0,
    "id": "55",
-   "source": "history-ba:55"
+   "source": "history-ba:55",
+   "label": "Electives"
   }
  ],
  "tracks": null,

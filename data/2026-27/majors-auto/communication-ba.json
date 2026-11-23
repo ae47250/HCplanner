@@ -10,7 +10,8 @@
     "COM 212"
    ],
    "id": "69",
-   "source": "communication-ba:69"
+   "source": "communication-ba:69",
+   "label": "Introduction"
   },
   {
    "type": "all",
@@ -18,7 +19,8 @@
     "COM 330"
    ],
    "id": "70",
-   "source": "communication-ba:70"
+   "source": "communication-ba:70",
+   "label": "Research methods (junior or senior standing)"
   }
  ],
  "tracks": {
@@ -29,7 +31,8 @@
      "COM 324"
     ],
     "id": "71",
-    "source": "communication-ba:71"
+    "source": "communication-ba:71",
+    "label": "Rhetorical theory"
    },
    {
     "type": "choose",
@@ -43,7 +46,8 @@
      "COM 351"
     ],
     "id": "72",
-    "source": "communication-ba:72"
+    "source": "communication-ba:72",
+    "label": "Applied media (choose 1)"
    },
    {
     "type": "choose",
@@ -56,7 +60,8 @@
      "COM 350"
     ],
     "id": "73",
-    "source": "communication-ba:73"
+    "source": "communication-ba:73",
+    "label": "Citizenship (choose 1)"
    },
    {
     "type": "choose",
@@ -69,7 +74,8 @@
      "COM 346"
     ],
     "id": "74",
-    "source": "communication-ba:74"
+    "source": "communication-ba:74",
+    "label": "Core discipline (choose 1)"
    },
    {
     "type": "choose",
@@ -79,7 +85,8 @@
      "COM 463"
     ],
     "id": "75",
-    "source": "communication-ba:75"
+    "source": "communication-ba:75",
+    "label": "Culminating experience (choose 1)"
    },
    {
     "type": "choose",
@@ -88,7 +95,8 @@
      "COM"
     ],
     "id": "76",
-    "source": "communication-ba:76"
+    "source": "communication-ba:76",
+    "label": "Electives"
    }
   ],
   "Public Relations": [
@@ -100,7 +108,8 @@
      "COM 463"
     ],
     "id": "75",
-    "source": "communication-ba:75"
+    "source": "communication-ba:75",
+    "label": "Culminating experience (choose 1)"
    },
    {
     "type": "all",
@@ -111,7 +120,8 @@
      "COM 324"
     ],
     "id": "107",
-    "source": "communication-ba:107"
+    "source": "communication-ba:107",
+    "label": "Required"
    },
    {
     "type": "choose",
@@ -121,7 +131,8 @@
      "COM 350"
     ],
     "id": "108",
-    "source": "communication-ba:108"
+    "source": "communication-ba:108",
+    "label": "Choose 1"
    },
    {
     "type": "choose",
@@ -145,7 +156,8 @@
      "COM 357"
     ],
     "id": "109",
-    "source": "communication-ba:109"
+    "source": "communication-ba:109",
+    "label": "Three more courses (choose 3)"
    },
    {
     "type": "choose",
@@ -155,7 +167,8 @@
     ],
     "only_level": 300,
     "id": "110",
-    "source": "communication-ba:110"
+    "source": "communication-ba:110",
+    "label": "One more 300-level Communication elective (COM 3"
    }
   ],
   "Media": [
@@ -165,7 +178,8 @@
      "COM 242"
     ],
     "id": "83",
-    "source": "communication-ba:83"
+    "source": "communication-ba:83",
+    "label": "Visual communication"
    },
    {
     "type": "choose",
@@ -175,7 +189,8 @@
      "COM 318"
     ],
     "id": "84",
-    "source": "communication-ba:84"
+    "source": "communication-ba:84",
+    "label": "Choose 1"
    },
    {
     "type": "choose",
@@ -185,7 +200,8 @@
      "COM 350"
     ],
     "id": "85",
-    "source": "communication-ba:85"
+    "source": "communication-ba:85",
+    "label": "Choose 1"
    },
    {
     "type": "choose",
@@ -204,7 +220,8 @@
      "THR 115"
     ],
     "id": "86",
-    "source": "communication-ba:86"
+    "source": "communication-ba:86",
+    "label": "One of"
    },
    {
     "type": "choose",
@@ -243,7 +260,8 @@
      }
     ],
     "id": "87",
-    "source": "communication-ba:87"
+    "source": "communication-ba:87",
+    "label": "Four more units (four units, at least two at 300"
    },
    {
     "type": "choose",
@@ -253,7 +271,8 @@
     ],
     "only_level": 300,
     "id": "88",
-    "source": "communication-ba:88"
+    "source": "communication-ba:88",
+    "label": "One more 300-level Communication elective"
    },
    {
     "type": "all",
@@ -261,7 +280,8 @@
      "COM 463"
     ],
     "id": "89",
-    "source": "communication-ba:89"
+    "source": "communication-ba:89",
+    "label": "Culminating experience"
    }
   ],
   "Sports and Media": [
@@ -274,7 +294,8 @@
      "COM 357"
     ],
     "id": "96",
-    "source": "communication-ba:96"
+    "source": "communication-ba:96",
+    "label": "Required"
    },
    {
     "type": "choose",
@@ -284,7 +305,8 @@
      "COM 346"
     ],
     "id": "97",
-    "source": "communication-ba:97"
+    "source": "communication-ba:97",
+    "label": "Choose 1"
    },
    {
     "type": "choose",
@@ -294,7 +316,8 @@
      "COM 342"
     ],
     "id": "98",
-    "source": "communication-ba:98"
+    "source": "communication-ba:98",
+    "label": "Choose 1"
    },
    {
     "type": "choose",
@@ -318,7 +341,8 @@
      "BUSN 320"
     ],
     "id": "99",
-    "source": "communication-ba:99"
+    "source": "communication-ba:99",
+    "label": "Three more units"
    },
    {
     "type": "all",
@@ -326,7 +350,8 @@
      "COM 463"
     ],
     "id": "100",
-    "source": "communication-ba:100"
+    "source": "communication-ba:100",
+    "label": "Culminating experience"
    }
   ],
   "Law and Leadership": [
@@ -340,7 +365,8 @@
      "COM 350"
     ],
     "id": "118",
-    "source": "communication-ba:118"
+    "source": "communication-ba:118",
+    "label": "Required"
    },
    {
     "type": "choose",
@@ -350,7 +376,8 @@
      "COM 345"
     ],
     "id": "119",
-    "source": "communication-ba:119"
+    "source": "communication-ba:119",
+    "label": "Choose 1"
    },
    {
     "type": "choose",
@@ -384,7 +411,8 @@
      "THS 111"
     ],
     "id": "120",
-    "source": "communication-ba:120"
+    "source": "communication-ba:120",
+    "label": "Two more courses (choose 2; also any Political S"
    },
    {
     "type": "choose",
@@ -393,7 +421,8 @@
      "COM"
     ],
     "id": "121",
-    "source": "communication-ba:121"
+    "source": "communication-ba:121",
+    "label": "One more Communication elective"
    },
    {
     "type": "all",
@@ -401,7 +430,8 @@
      "COM 461"
     ],
     "id": "122",
-    "source": "communication-ba:122"
+    "source": "communication-ba:122",
+    "label": "Culminating experience"
    }
   ]
  },

@@ -15,7 +15,8 @@
     "KIP 327"
    ],
    "id": "63",
-   "source": "kinesiology-integrative-physiology-ba:63"
+   "source": "kinesiology-integrative-physiology-ba:63",
+   "label": "Introduction, anatomy, nutrition, physiology, bi"
   },
   {
    "type": "all",
@@ -23,7 +24,8 @@
     "KIP 463"
    ],
    "id": "64",
-   "source": "kinesiology-integrative-physiology-ba:64"
+   "source": "kinesiology-integrative-physiology-ba:64",
+   "label": "Capstone Seminar (the catalogue does not call it"
   },
   {
    "type": "choose",
@@ -34,7 +36,8 @@
    ],
    "min_each_level": 300,
    "id": "65",
-   "source": "kinesiology-integrative-physiology-ba:65"
+   "source": "kinesiology-integrative-physiology-ba:65",
+   "label": "Additional units at or above the 300 level in KI"
   },
   {
    "type": "choose_group",
@@ -157,7 +160,8 @@
     ]
    ],
    "id": "66",
-   "source": "kinesiology-integrative-physiology-ba:66"
+   "source": "kinesiology-integrative-physiology-ba:66",
+   "label": "Cognates"
   }
  ],
  "tracks": null,

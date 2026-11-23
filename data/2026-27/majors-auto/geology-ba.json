@@ -12,7 +12,8 @@
     "GEO 168"
    ],
    "id": "59",
-   "source": "geology-ba:59"
+   "source": "geology-ba:59",
+   "label": "Introductory 16X course (choose 1)"
   },
   {
    "type": "all",
@@ -20,7 +21,8 @@
     "GEO 225"
    ],
    "id": "60",
-   "source": "geology-ba:60"
+   "source": "geology-ba:60",
+   "label": "Mineralogy and Petrology"
   },
   {
    "type": "all",
@@ -28,7 +30,8 @@
     "GEO 235"
    ],
    "id": "61",
-   "source": "geology-ba:61"
+   "source": "geology-ba:61",
+   "label": "Earth Processes & Human Interaction"
   },
   {
    "type": "all",
@@ -36,7 +39,8 @@
     "GEO 471"
    ],
    "id": "62",
-   "source": "geology-ba:62"
+   "source": "geology-ba:62",
+   "label": "Culminating experience"
   },
   {
    "type": "choose",
@@ -46,7 +50,8 @@
     "GEO 240"
    ],
    "id": "63",
-   "source": "geology-ba:63"
+   "source": "geology-ba:63",
+   "label": "Field course (at least one; choose 1)"
   },
   {
    "type": "choose",
@@ -55,7 +60,8 @@
     "GEO"
    ],
    "id": "64",
-   "source": "geology-ba:64"
+   "source": "geology-ba:64",
+   "label": "Additional courses"
   },
   {
    "type": "all",
@@ -63,7 +69,8 @@
     "GEO 496"
    ],
    "id": "65",
-   "source": "geology-ba:65"
+   "source": "geology-ba:65",
+   "label": "Comprehensive evaluation (grade C- or higher)"
   },
   {
    "type": "all",
@@ -71,7 +78,8 @@
     "CHE 161"
    ],
    "id": "66",
-   "source": "geology-ba:66"
+   "source": "geology-ba:66",
+   "label": "Chemistry cognate (course from another departmen"
   },
   {
    "type": "choose",
@@ -83,7 +91,8 @@
     "PHY 162"
    ],
    "id": "67",
-   "source": "geology-ba:67"
+   "source": "geology-ba:67",
+   "label": "Physics, astronomy or biology cognate (choose 1)"
   },
   {
    "type": "choose",
@@ -94,7 +103,8 @@
     "PSY 217"
    ],
    "id": "68",
-   "source": "geology-ba:68"
+   "source": "geology-ba:68",
+   "label": "Math or statistics cognate (choose 1) (course fr"
   }
  ],
  "tracks": null,

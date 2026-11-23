@@ -15,7 +15,8 @@
     "CS 327"
    ],
    "id": "60",
-   "source": "computer-science-bs:60"
+   "source": "computer-science-bs:60",
+   "label": "Core computer science"
   },
   {
    "type": "all",
@@ -24,7 +25,8 @@
     "CS 345"
    ],
    "id": "61",
-   "source": "computer-science-bs:61"
+   "source": "computer-science-bs:61",
+   "label": "Networks and operating systems (both required)"
   },
   {
    "type": "choose",
@@ -34,7 +36,8 @@
     "CS 328"
    ],
    "id": "62",
-   "source": "computer-science-bs:62"
+   "source": "computer-science-bs:62",
+   "label": "Data (choose 1)"
   },
   {
    "type": "choose",
@@ -44,7 +47,8 @@
     "CS 325"
    ],
    "id": "63",
-   "source": "computer-science-bs:63"
+   "source": "computer-science-bs:63",
+   "label": "Apps (choose 1)"
   },
   {
    "type": "all",
@@ -52,7 +56,8 @@
     "CS 461"
    ],
    "id": "64",
-   "source": "computer-science-bs:64"
+   "source": "computer-science-bs:64",
+   "label": "Culminating experience"
   },
   {
    "type": "all",
@@ -60,7 +65,8 @@
     "CS 497"
    ],
    "id": "65",
-   "source": "computer-science-bs:65"
+   "source": "computer-science-bs:65",
+   "label": "Comprehensive evaluation (passing grade, 0.5 uni"
   },
   {
    "type": "choose",
@@ -70,7 +76,8 @@
    ],
    "min_each_level": 200,
    "id": "66",
-   "source": "computer-science-bs:66"
+   "source": "computer-science-bs:66",
+   "label": "One more computer science course"
   },
   {
    "type": "all",
@@ -80,7 +87,8 @@
     "MAT 243"
    ],
    "id": "67",
-   "source": "computer-science-bs:67"
+   "source": "computer-science-bs:67",
+   "label": "Math cognates (course from another department)"
   },
   {
    "type": "choose",
@@ -92,7 +100,8 @@
     "MAT 343"
    ],
    "id": "68",
-   "source": "computer-science-bs:68"
+   "source": "computer-science-bs:68",
+   "label": "Two more math cognates (choose 2) (course from a"
   },
   {
    "type": "choose_group",
@@ -155,7 +164,8 @@
     ]
    ],
    "id": "69",
-   "source": "computer-science-bs:69"
+   "source": "computer-science-bs:69",
+   "label": "Science pair (choose 1 pair) (course from anothe"
   }
  ],
  "tracks": null,

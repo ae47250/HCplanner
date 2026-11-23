@@ -10,7 +10,8 @@
     "NUR 111"
    ],
    "id": "50",
-   "source": "nursing-bs:50"
+   "source": "nursing-bs:50",
+   "label": "Exploring Nursing (first-year course)"
   },
   {
    "type": "all",
@@ -24,7 +25,8 @@
     "NUR 316"
    ],
    "id": "51",
-   "source": "nursing-bs:51"
+   "source": "nursing-bs:51",
+   "label": "Upper-level nursing courses (NUR 312, 313, 314 a"
   },
   {
    "type": "all",
@@ -32,7 +34,8 @@
     "NUR 462"
    ],
    "id": "52",
-   "source": "nursing-bs:52"
+   "source": "nursing-bs:52",
+   "label": "Culminating experience (needs admission to the p"
   },
   {
    "type": "all",
@@ -41,7 +44,8 @@
     "KIP 186"
    ],
    "id": "53",
-   "source": "nursing-bs:53"
+   "source": "nursing-bs:53",
+   "label": "Anatomy and physiology cognate (course from anot"
   },
   {
    "type": "choose",
@@ -51,7 +55,8 @@
     "APHY 201"
    ],
    "id": "54",
-   "source": "nursing-bs:54"
+   "source": "nursing-bs:54",
+   "label": "Physiology cognate"
   },
   {
    "type": "choose",
@@ -62,7 +67,8 @@
     "BIOL 211"
    ],
    "id": "55",
-   "source": "nursing-bs:55"
+   "source": "nursing-bs:55",
+   "label": "Chemistry or biology cognate"
   },
   {
    "type": "choose",
@@ -72,7 +78,8 @@
     "COM 327"
    ],
    "id": "56",
-   "source": "nursing-bs:56"
+   "source": "nursing-bs:56",
+   "label": "Communication cognate (choose 1) (course from an"
   },
   {
    "type": "all",
@@ -80,7 +87,8 @@
     "PSY 111"
    ],
    "id": "57",
-   "source": "nursing-bs:57"
+   "source": "nursing-bs:57",
+   "label": "Psychology cognate (course from another departme"
   }
  ],
  "tracks": null,

@@ -10,7 +10,8 @@
     "PSY 111"
    ],
    "id": "64",
-   "source": "psychology-bs:64"
+   "source": "psychology-bs:64",
+   "label": "Basic Principles of Psychology"
   },
   {
    "type": "choose",
@@ -20,7 +21,8 @@
     "PSY 164"
    ],
    "id": "65",
-   "source": "psychology-bs:65"
+   "source": "psychology-bs:65",
+   "label": "Neuropsychology or Cognition and Perception (cho"
   },
   {
    "type": "choose",
@@ -30,7 +32,8 @@
     "MAT 217"
    ],
    "id": "66",
-   "source": "psychology-bs:66"
+   "source": "psychology-bs:66",
+   "label": "Statistics (choose 1)"
   },
   {
    "type": "all",
@@ -38,7 +41,8 @@
     "PSY 220"
    ],
    "id": "67",
-   "source": "psychology-bs:67"
+   "source": "psychology-bs:67",
+   "label": "Research Design & Statistics (\"before the end of"
   },
   {
    "type": "choose",
@@ -51,7 +55,8 @@
     "PSY 247"
    ],
    "id": "68",
-   "source": "psychology-bs:68"
+   "source": "psychology-bs:68",
+   "label": "One course from 231, 233, 234, 244 or 247 (\"befo"
   },
   {
    "type": "choose",
@@ -62,7 +67,8 @@
     "PSY 337"
    ],
    "id": "69",
-   "source": "psychology-bs:69"
+   "source": "psychology-bs:69",
+   "label": "One course from 333, 334 or 337"
   },
   {
    "type": "choose",
@@ -75,7 +81,8 @@
     "PSY 348"
    ],
    "id": "70",
-   "source": "psychology-bs:70"
+   "source": "psychology-bs:70",
+   "label": "One course from 332, 336, 346, 347 or 348"
   },
   {
    "type": "choose",
@@ -84,7 +91,8 @@
     "PSY"
    ],
    "id": "71",
-   "source": "psychology-bs:71"
+   "source": "psychology-bs:71",
+   "label": "Any other two PSY courses"
   },
   {
    "type": "all",
@@ -92,7 +100,8 @@
     "PSY 401"
    ],
    "id": "72",
-   "source": "psychology-bs:72"
+   "source": "psychology-bs:72",
+   "label": "Advanced Research (0.5 unit)"
   },
   {
    "type": "all",
@@ -100,7 +109,8 @@
     "PSY 462"
    ],
    "id": "73",
-   "source": "psychology-bs:73"
+   "source": "psychology-bs:73",
+   "label": "Culminating experience (the catalogue entry call"
   },
   {
    "type": "all",
@@ -109,7 +119,8 @@
     "BIO 185"
    ],
    "id": "74",
-   "source": "psychology-bs:74"
+   "source": "psychology-bs:74",
+   "label": "Biology cognates (course from another department"
   },
   {
    "type": "choose_group",
@@ -144,7 +155,8 @@
     ]
    ],
    "id": "75",
-   "source": "psychology-bs:75"
+   "source": "psychology-bs:75",
+   "label": "One more pair of cognates (choose 1 pair) (cours"
   }
  ],
  "tracks": null,

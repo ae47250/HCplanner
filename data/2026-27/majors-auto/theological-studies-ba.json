@@ -14,7 +14,8 @@
     "THS 355"
    ],
    "id": "49",
-   "source": "theological-studies-ba:49"
+   "source": "theological-studies-ba:49",
+   "label": "Biblical studies (choose 1)"
   },
   {
    "type": "choose",
@@ -26,7 +27,8 @@
     "THS 325"
    ],
    "id": "50",
-   "source": "theological-studies-ba:50"
+   "source": "theological-studies-ba:50",
+   "label": "Contemporary theology (choose 1)"
   },
   {
    "type": "choose",
@@ -39,7 +41,8 @@
     "THS 327"
    ],
    "id": "51",
-   "source": "theological-studies-ba:51"
+   "source": "theological-studies-ba:51",
+   "label": "Ethics (choose 1)"
   },
   {
    "type": "choose",
@@ -50,7 +53,8 @@
     "THS 332"
    ],
    "id": "52",
-   "source": "theological-studies-ba:52"
+   "source": "theological-studies-ba:52",
+   "label": "Historical theology (choose 1)"
   },
   {
    "type": "all",
@@ -58,7 +62,8 @@
     "THS 412"
    ],
    "id": "53",
-   "source": "theological-studies-ba:53"
+   "source": "theological-studies-ba:53",
+   "label": "Culminating experience"
   },
   {
    "type": "choose",
@@ -68,7 +73,8 @@
    ],
    "max_100_level": 2,
    "id": "54",
-   "source": "theological-studies-ba:54"
+   "source": "theological-studies-ba:54",
+   "label": "Electives"
   }
  ],
  "tracks": null,

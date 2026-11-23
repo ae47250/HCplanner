@@ -16,7 +16,8 @@
     "PHY 245"
    ],
    "id": "62",
-   "source": "engineering-bs:62"
+   "source": "engineering-bs:62",
+   "label": "Core science and math (7 courses) (course from a"
   },
   {
    "type": "all",
@@ -25,7 +26,8 @@
     "ENGR 250"
    ],
    "id": "63",
-   "source": "engineering-bs:63"
+   "source": "engineering-bs:63",
+   "label": "Core engineering (2 courses)"
   },
   {
    "type": "choose_group",
@@ -45,7 +47,8 @@
     ]
    ],
    "id": "64",
-   "source": "engineering-bs:64"
+   "source": "engineering-bs:64",
+   "label": "Culminating experience (choose 1 route)"
   },
   {
    "type": "all",
@@ -53,7 +56,8 @@
     "ENGR 311"
    ],
    "id": "65",
-   "source": "engineering-bs:65"
+   "source": "engineering-bs:65",
+   "label": "Linear Systems and Signals"
   },
   {
    "type": "all",
@@ -61,7 +65,8 @@
     "ENGR 401"
    ],
    "id": "66",
-   "source": "engineering-bs:66"
+   "source": "engineering-bs:66",
+   "label": "Preparation for the Engineering Profession (0.50"
   },
   {
    "type": "choose",
@@ -75,7 +80,8 @@
     "ENGR 422"
    ],
    "id": "67",
-   "source": "engineering-bs:67"
+   "source": "engineering-bs:67",
+   "label": "One of these engineering courses (choose 1)"
   },
   {
    "type": "choose",
@@ -100,7 +106,8 @@
     "PHY 432"
    ],
    "id": "68",
-   "source": "engineering-bs:68"
+   "source": "engineering-bs:68",
+   "label": "Math and Basic Science electives (choose 2)"
   }
  ],
  "tracks": null,

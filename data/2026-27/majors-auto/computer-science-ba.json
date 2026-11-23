@@ -11,7 +11,8 @@
     "CS 223"
    ],
    "id": "58",
-   "source": "computer-science-ba:58"
+   "source": "computer-science-ba:58",
+   "label": "Programming and data structures"
   },
   {
    "type": "all",
@@ -19,7 +20,8 @@
     "CS 231"
    ],
    "id": "59",
-   "source": "computer-science-ba:59"
+   "source": "computer-science-ba:59",
+   "label": "Systems"
   },
   {
    "type": "all",
@@ -27,7 +29,8 @@
     "CS 315"
    ],
    "id": "60",
-   "source": "computer-science-ba:60"
+   "source": "computer-science-ba:60",
+   "label": "Algorithms"
   },
   {
    "type": "all",
@@ -35,7 +38,8 @@
     "CS 321"
    ],
    "id": "61",
-   "source": "computer-science-ba:61"
+   "source": "computer-science-ba:61",
+   "label": "Software development"
   },
   {
    "type": "choose",
@@ -44,7 +48,8 @@
     "CS 327"
    ],
    "id": "62",
-   "source": "computer-science-ba:62"
+   "source": "computer-science-ba:62",
+   "label": "Advanced software (catalogue text"
   },
   {
    "type": "choose",
@@ -54,7 +59,8 @@
     "CS 345"
    ],
    "id": "63",
-   "source": "computer-science-ba:63"
+   "source": "computer-science-ba:63",
+   "label": "Networks or operating systems (choose 1)"
   },
   {
    "type": "all",
@@ -62,7 +68,8 @@
     "CS 461"
    ],
    "id": "64",
-   "source": "computer-science-ba:64"
+   "source": "computer-science-ba:64",
+   "label": "Culminating experience"
   },
   {
    "type": "all",
@@ -70,7 +77,8 @@
     "CS 497"
    ],
    "id": "65",
-   "source": "computer-science-ba:65"
+   "source": "computer-science-ba:65",
+   "label": "Comprehensive evaluation (passing grade, 0.5 uni"
   },
   {
    "type": "choose",
@@ -86,7 +94,8 @@
    ],
    "min_each_level": 200,
    "id": "66",
-   "source": "computer-science-ba:66"
+   "source": "computer-science-ba:66",
+   "label": "Additional computer science courses"
   },
   {
    "type": "all",
@@ -94,7 +103,8 @@
     "MAT 243"
    ],
    "id": "67",
-   "source": "computer-science-ba:67"
+   "source": "computer-science-ba:67",
+   "label": "Math cognate (course from another department)"
   }
  ],
  "tracks": null,

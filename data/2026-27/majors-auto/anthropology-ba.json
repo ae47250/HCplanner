@@ -10,7 +10,8 @@
     "ANTH 162"
    ],
    "id": "47",
-   "source": "anthropology-ba:47"
+   "source": "anthropology-ba:47",
+   "label": "Introductory course"
   },
   {
    "type": "all",
@@ -18,7 +19,8 @@
     "ANTH 325"
    ],
    "id": "48",
-   "source": "anthropology-ba:48"
+   "source": "anthropology-ba:48",
+   "label": "Research methods"
   },
   {
    "type": "all",
@@ -26,7 +28,8 @@
     "ANTH 424"
    ],
    "id": "49",
-   "source": "anthropology-ba:49"
+   "source": "anthropology-ba:49",
+   "label": "Theory"
   },
   {
    "type": "choose",
@@ -36,7 +39,8 @@
     "ANTH 471"
    ],
    "id": "50",
-   "source": "anthropology-ba:50"
+   "source": "anthropology-ba:50",
+   "label": "Culminating experience (choose 1)"
   },
   {
    "type": "choose",
@@ -49,7 +53,8 @@
     "ANTH 243"
    ],
    "id": "51",
-   "source": "anthropology-ba:51"
+   "source": "anthropology-ba:51",
+   "label": "Geographical area courses (at least 2 of the six"
   },
   {
    "type": "choose",
@@ -64,7 +69,8 @@
     "ANTH 336"
    ],
    "id": "52",
-   "source": "anthropology-ba:52"
+   "source": "anthropology-ba:52",
+   "label": "Comparative topics courses (at least 2 of the si"
   }
  ],
  "tracks": null,

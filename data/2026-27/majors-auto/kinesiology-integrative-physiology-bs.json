@@ -15,7 +15,8 @@
     "KIP 327"
    ],
    "id": "63",
-   "source": "kinesiology-integrative-physiology-bs:63"
+   "source": "kinesiology-integrative-physiology-bs:63",
+   "label": "Introduction, anatomy, nutrition, physiology, bi"
   },
   {
    "type": "all",
@@ -23,7 +24,8 @@
     "KIP 462"
    ],
    "id": "64",
-   "source": "kinesiology-integrative-physiology-bs:64"
+   "source": "kinesiology-integrative-physiology-bs:64",
+   "label": "Research Methods and Data Analysis (the catalogu"
   },
   {
    "type": "choose",
@@ -34,7 +36,8 @@
    ],
    "min_each_level": 300,
    "id": "65",
-   "source": "kinesiology-integrative-physiology-bs:65"
+   "source": "kinesiology-integrative-physiology-bs:65",
+   "label": "Additional units at or above the 300 level in KI"
   },
   {
    "type": "all",
@@ -45,7 +48,8 @@
     "CHE 185"
    ],
    "id": "66",
-   "source": "kinesiology-integrative-physiology-bs:66"
+   "source": "kinesiology-integrative-physiology-bs:66",
+   "label": "Biology and chemistry cognates (course from anot"
   },
   {
    "type": "choose",
@@ -55,7 +59,8 @@
     "PSY 217"
    ],
    "id": "67",
-   "source": "kinesiology-integrative-physiology-bs:67"
+   "source": "kinesiology-integrative-physiology-bs:67",
+   "label": "Statistics cognate (choose 1) (course from anoth"
   },
   {
    "type": "choose_group",
@@ -78,7 +83,8 @@
     ]
    ],
    "id": "68",
-   "source": "kinesiology-integrative-physiology-bs:68"
+   "source": "kinesiology-integrative-physiology-bs:68",
+   "label": "Organic chemistry or physics (choose 1 pair) (co"
   }
  ],
  "tracks": null,
