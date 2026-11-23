@@ -757,6 +757,17 @@
   ],
   "unparsed": []
  },
+ "BUSN 351": {
+  "text": "One course in statistics (MAT 217, MAT 327, or ECO 257),",
+  "all_of": [
+   [
+    "ECO 257",
+    "MAT 217",
+    "MAT 327"
+   ]
+  ],
+  "unparsed": []
+ },
  "BUSN 352": {
   "text": "COM 212 or BUSN 211",
   "all_of": [
@@ -1322,6 +1333,19 @@
   "all_of": [
    [
     "ECO 113"
+   ],
+   [
+    "MAT 113",
+    "MAT 121"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ECO 214": {
+  "text": "114; MAT 113 or MAT 121",
+  "all_of": [
+   [
+    "ECO 114"
    ],
    [
     "MAT 113",
@@ -2802,12 +2826,32 @@
   "all_of": [],
   "unparsed": []
  },
+ "NUR 313": {
+  "text": "Admission to the post-licensure BSN program",
+  "all_of": [],
+  "unparsed": []
+ },
+ "NUR 314": {
+  "text": "Admission to the post-licensure BSN program",
+  "all_of": [],
+  "unparsed": []
+ },
+ "NUR 315": {
+  "text": "Admission to the post-licensure BSN program",
+  "all_of": [],
+  "unparsed": []
+ },
  "NUR 316": {
   "text": "Permission of instructor",
   "all_of": [],
   "unparsed": [
    "Permission of instructor"
   ]
+ },
+ "NUR 462": {
+  "text": "Admission to the post-licensure BSN program",
+  "all_of": [],
+  "unparsed": []
  },
  "PHI 213": {
   "text": "sophomore standing",
@@ -3945,6 +3989,15 @@
    "Senior Standing"
   ]
  },
+ "THR 225": {
+  "text": "THR125",
+  "all_of": [
+   [
+    "THR 125"
+   ]
+  ],
+  "unparsed": []
+ },
  "THR 248": {
   "text": "125",
   "all_of": [
@@ -3992,6 +4045,15 @@
   ],
   "unparsed": []
  },
+ "THR 349": {
+  "text": "248",
+  "all_of": [
+   [
+    "THR 248"
+   ]
+  ],
+  "unparsed": []
+ },
  "THR 425": {
   "text": "THR 125",
   "all_of": [
@@ -4035,6 +4097,30 @@
   "all_of": [],
   "unparsed": [
    "senior standing"
+  ]
+ },
+ "EDU 213": {
+  "text": "MAT 212",
+  "all_of": [
+   [
+    "MAT 212"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "Read by hand: the catalogue entry for EDU 213 names MAT 212 as its prerequisite in nonstandard wording."
+  ]
+ },
+ "THR 233": {
+  "text": "THR 125",
+  "all_of": [
+   [
+    "THR 125"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "Read by hand: the catalogue entry for THR 233 names THR 125 as its prerequisite in nonstandard wording."
   ]
  },
  "MAT 212": {

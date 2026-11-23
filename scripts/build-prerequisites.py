@@ -32,7 +32,7 @@ for i, m in enumerate(ms):
     para = text.find("\n\n", m.start())
     if 0 <= para < stop: stop = para
     body = " ".join(text[m.start():stop].split())
-    r = re.search(r"Prerequisites?(?::|(?=\s+(?:[A-Z]{2,4}\s)?\d{3}))\s*(.*?)(?:\.\s+(?=[A-Z])|\.$)", body)  # also "Prerequisite CHE 341." printed without a colon
+    r = re.search(r"Prerequisites?(?::|(?=\s+(?:[A-Z]{2,4}\s)?\d{3}))\s*(.*?)(?:\.\s+(?=[A-Z])|\.$|$)", body)  # also "Prerequisite CHE 341." printed without a colon
     if not r: continue
     raw = r.group(1)
     raw = re.sub(r"(?:\ba ?)?(\d00)[- ]*e?vel\b|(\d00)- level", lambda m: f"a {m.group(1) or m.group(2)}-level", raw)  # typos: "100 evel", "100- level"
@@ -95,6 +95,11 @@ for code, v in result.items():
     v["unparsed"] = keep
     if assumed: v["assumed"] = assumed
 # One catalogue paragraph is garbled: MAT 212 prints ". : EDU 221." where the prerequisite belongs.
+# Two entries word the prerequisite without the usual pattern (checked by hand against the catalogue text):
+#   EDU 213: "Prerequisite Mat 212."   THR 233: "Prerequisite of THR125."
+for _code, _pre in (("EDU 213", "MAT 212"), ("THR 233", "THR 125")):
+    if _code in CAT and _code not in result:
+        result[_code] = {"text": _pre, "all_of": [[_pre]], "unparsed": [], "assumed": [f"Read by hand: the catalogue entry for {_code} names {_pre} as its prerequisite in nonstandard wording."]}
 if "MAT 212" in CAT and "MAT 212" not in result:
     result["MAT 212"] = {"text": "EDU 221", "all_of": [["EDU 221"]], "unparsed": [], "assumed": ["The catalogue paragraph for MAT 212 is garbled; its only course code in the prerequisite spot is EDU 221, which is used."]}
 json.dump(result, open(sys.argv[2], "w"), indent=1)
