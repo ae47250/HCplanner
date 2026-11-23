@@ -46,7 +46,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if multi_knowledge: cmd.append("--multi-knowledge")
     if not schedule: cmd.append("--no-schedule")
     try:
-        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=55)
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=55, env={**os.environ, "PYTHONHASHSEED": "0"})  # same inputs -> same plan every time
     except subprocess.TimeoutExpired:
         return 504, {"error": "The planner took too long for this major. Try again."}
     m = re.search(r"units used = ([\d.]+).*FREE COURSES = ([\d.-]+)", r.stdout)

@@ -1,0 +1,31 @@
+{
+ "_note": "Courses a major's catalogue entry lists as 'Recommended'. Used only as a tie-break among equally good choices; never adds a course or changes the free-course count.",
+ "history-ba": {
+  "courses": [
+   "HIS 215",
+   "HIS 216",
+   "HIS 217"
+  ],
+  "source": "2026-27 catalogue line 6311: 'Recommended: 215, 216, 217.'"
+ },
+ "political-science-ba": {
+  "courses": [
+   "MAT 217"
+  ],
+  "source": "2026-27 catalogue line 7711: 'Recommended: MAT 217.'"
+ },
+ "mathematics-ba": {
+  "courses": [
+   "PHY 162",
+   "PHI 321"
+  ],
+  "source": "2026-27 catalogue line 6935: 'Recommended: PHY 162, PHI 321.'"
+ },
+ "geology-ba": {
+  "courses": [
+   "CS 220",
+   "MAT 122"
+  ],
+  "source": "2026-27 catalogue line 5763: 'Recommended: CS 220, MAT 122.'"
+ }
+}

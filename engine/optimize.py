@@ -144,6 +144,14 @@ for a, b in CROSS:  # the same course under two numbers can be taken only once
 for c in universe:  # one course fills at most one major slot
     P += pulp.lpSum(v for (cc, _), v in m.items() if cc == c) <= 1
 in_major = {c: pulp.lpSum(v for (cc, _), v in m.items() if cc == c) for c in universe}
+# Tie-breaks among equally good choices (tiny weights: they never change the number of units used):
+#  - prefer courses the major's catalogue entry lists as "Recommended" (data/2026-27/major-recommended.json);
+#  - avoid filling a major slot with a course offered only in the one-course May term (advisor preference, Nov 2026).
+_REC = json.load(open("data/2026-27/major-recommended.json")).get(major.get("id", ""), {}).get("courses", [])
+_OFF = json.load(open("data/2026-27/offerings.json"))
+_OFF.update({kk_: vv_ for kk_, vv_ in json.load(open("data/2026-27/offering-overrides.json")).items() if not kk_.startswith("_")})
+_may_only = {c for c, o in _OFF.items() if isinstance(o, dict) and (o.get("terms") or []) == ["MAY"]}
+P.setObjective(P.objective - 0.0004 * pulp.lpSum(x[c] for c in _REC if c in x) + 0.0003 * pulp.lpSum(v for (cc, _), v in m.items() if cc in _may_only))
 
 # --- Core Knowledge ----------------------------------------------------------
 K = ["LA", "HS", "PP", "RP", "SMSL", "WL"]
@@ -193,7 +201,7 @@ if not major.get("no_term_plan"):
     _rep = sum(sl["total_units"] - units(sl["courses"][0]) for sl in major["slots"] if sl.get("total_units") and len(sl.get("courses") or []) == 1) + major.get("extra_units", 0)
     P += pulp.lpSum(units(c) * x[c] for c in universe if not _may_ok(c)) <= 30.5 - _rep
 
-P.solve(pulp.HiGHS(msg=False))
+P.solve(pulp.HiGHS(msg=False, gapRel=0))  # gapRel=0: solve to the true best, so the small tie-breaks are honoured
 assert pulp.LpStatus[P.status] == "Optimal", pulp.LpStatus[P.status]
 taken = [c for c in universe if x[c].value() > 0.5]
 # a course taken more than once (e.g. a 0.25-unit seminar for two terms) adds its extra units
@@ -228,7 +236,8 @@ if major.get("no_term_plan"): print("\n(No term plan: this pathway has its own s
 if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     from termsched import schedule as _schedule
     ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
-    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, 35 - EXTRA)
+    _major_set = [c for c in taken if sum(v.value() for (cc, _), v in m.items() if cc == c) > 0.5]
+    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, 35 - EXTRA, _major_set, [c for c in _REC if c in _major_set])
     print("\nTERM PLAN (courses by term; where a Core area has many options the course shown is one example choice; 'free' = units left for the student's own choices, spread so each Fall and Winter has at least 3 units)")
     if sched_rows:
         for (kind, yr, cal), here, fr in sched_rows:

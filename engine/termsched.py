@@ -52,7 +52,7 @@ def standing_year(text):
         if t.startswith(word): return yr
     return None
 
-def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35):
+def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=()):
     """taken: list of course codes; returns (rows, notes) or (None, notes) when no schedule exists."""
     terms = term_list(entry_year)
     T = range(len(terms))
@@ -126,8 +126,44 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
             pen.append(abs(terms[t][1] + 1 - min(lvl, 4)) * z[c, t])
     for t in T:
         if terms[t][0] != "Spring/May": P += pulp.lpSum(uni[c] * z[c, t] for c in courses) + f[t] <= Lmax
+    # Major-course pacing (soft preferences, adapted from EconPlanner's owner-approved strategies, Nov 2026 advisor decision):
+    #   Year 1: at least one, ideally two, intro major courses (the major's lowest level, usually 100); no 300/400-level ones.
+    #   Major courses spread evenly over the four years, with at least two in Year 4.
+    #   Avoid major courses in May (a course offered only in May still goes there).
+    #   Within a year, spread major courses between Fall and Winter.
+    M = [c for c in courses if c in set(major) and c != "FY 101"]
+    pace = []
+    if M:
+        lvl = {c: int(re.search(r"\d{3}", c).group()[0]) for c in M}
+        yr_count = [pulp.lpSum(uni[c] * z[c, t] for c in M for t in T if terms[t][1] == y) for y in range(4)]  # in units, so a 0.25-unit exam is not a full course
+        low = min(lvl.values())  # majors with no 100-level course (e.g. History) start with their lowest level
+        # intro courses: the catalogue's "Recommended" major courses when it names some (History: 215-217), else the lowest level
+        intro = [c for c in M if c in set(recommended)] or [c for c in M if lvl[c] == low]
+        want1 = min(2, len(intro))
+        s1 = pulp.LpVariable("short_intro", lowBound=0)
+        P += s1 >= want1 - pulp.lpSum(z[c, t] for c in intro for t in T if terms[t][1] == 0)
+        pace.append(6.0 * s1)
+        pace.append(4.0 * pulp.lpSum(z[c, t] for c in M if lvl[c] >= 3 and lvl[c] > low for t in T if terms[t][1] == 0))
+        want4 = min(2, len(M))
+        s4 = pulp.LpVariable("short_final", lowBound=0)
+        P += s4 >= want4 - yr_count[3]
+        pace.append(3.0 * s4)
+        avg = sum(uni[c] for c in M) / 4.0
+        for y in range(4):
+            d = pulp.LpVariable(f"dev_{y}", lowBound=0)
+            P += d >= yr_count[y] - avg
+            P += d >= avg - yr_count[y]
+            pace.append(1.0 * d)
+        pace.append(3.0 * pulp.lpSum(z[c, t] for c in M for t in T if terms[t][0] == "Spring/May"))
+        for y in range(4):
+            tf = [t for t in T if terms[t][1] == y and terms[t][0] == "Fall"][0]
+            tw = [t for t in T if terms[t][1] == y and terms[t][0] == "Winter"][0]
+            e = pulp.LpVariable(f"fw_{y}", lowBound=0)
+            P += e >= pulp.lpSum(z[c, tf] for c in M) - pulp.lpSum(z[c, tw] for c in M)
+            P += e >= pulp.lpSum(z[c, tw] for c in M) - pulp.lpSum(z[c, tf] for c in M)
+            pace.append(0.5 * e)
     # free courses go to Fall/Winter first; the one-course Spring/May terms only take what does not fit (my preference)
-    P += pulp.lpSum(pen) + 0.3 * pulp.lpSum(gap) + 2.0 * Lmax + 0.3 * pulp.lpSum(f[t] for t in T if terms[t][0] == "Spring/May")
+    P += pulp.lpSum(pen) + 0.3 * pulp.lpSum(gap) + 2.0 * Lmax + 0.3 * pulp.lpSum(f[t] for t in T if terms[t][0] == "Spring/May") + pulp.lpSum(pace)
     P.solve(pulp.HiGHS(msg=False))
     if pulp.LpStatus[P.status] != "Optimal":
         return None, ["SCHEDULE: no four-year placement satisfies the load limits, prerequisite order and term limits for this course set. "
