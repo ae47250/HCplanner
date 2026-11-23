@@ -59,6 +59,7 @@ document.body.append(root);
 const $ = (id) => root.querySelector("#" + id);
 let majors = [];
 let prefill = "";
+let candidates = [];
 
 function esc(s) {
   return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -66,7 +67,11 @@ function esc(s) {
 
 function fillMajors() {
   const sel = $("major");
-  sel.innerHTML = `<option value="">Choose a major</option>` + majors.map((m) => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join("");
+  const top = majors.filter((m) => candidates.includes(m.id));
+  const rest = majors.filter((m) => !candidates.includes(m.id));
+  const opt = (m) => `<option value="${esc(m.id)}">${esc(m.name)}</option>`;
+  sel.innerHTML = `<option value="">${top.length ? "Pick your major (closest matches first)" : "Choose a major"}</option>` +
+    (top.length ? `<optgroup label="Closest to what you typed">${top.map(opt).join("")}</optgroup><optgroup label="All majors">${rest.map(opt).join("")}</optgroup>` : majors.map(opt).join(""));
   if (prefill && majors.some((m) => m.id === prefill)) sel.value = prefill;
   onMajor();
 }
@@ -137,6 +142,7 @@ app.ontoolresult = (result) => {
   if (Array.isArray(d.majors)) {
     majors = d.majors;
     prefill = d.prefill_major || "";
+    candidates = Array.isArray(d.major_candidates) ? d.major_candidates : [];
     fillMajors();
   }
 };

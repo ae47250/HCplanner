@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v2.html";
+const FORM_URI = "ui://hcplanner/planner-v3.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -11,6 +11,26 @@ export const maxDuration = 60;
 
 function text(message, data, isError = false) {
   return { content: [{ type: "text", text: message }], structuredContent: data, isError };
+}
+
+// Match what the model passed ("business", "Business (BA)", "economics-ba", "computer science") to one major id.
+function matchMajor(majors, raw) {
+  if (!raw) return "";
+  const norm = x => String(x).toLowerCase().replace(/\(.*?\)/g, " ").replace(/[^a-z0-9]+/g, " ").replace(/\b(ba|bs|major|degree)\b/g, " ").trim().replace(/\s+/g, " ");
+  const q = norm(raw);
+  if (!q) return "";
+  const exact = majors.find(m => m.id === raw);
+  if (exact) return exact.id;
+  const same = majors.filter(m => norm(m.name) === q || norm(m.id) === q);
+  if (same.length === 1) return same[0].id;
+  const starts = majors.filter(m => norm(m.name).startsWith(q) || norm(m.id).startsWith(q));
+  return starts.length === 1 ? starts[0].id : "";
+}
+function majorCandidates(majors, raw) {
+  if (!raw || matchMajor(majors, raw)) return [];
+  const norm = x => String(x).toLowerCase().replace(/\(.*?\)/g, " ").replace(/[^a-z0-9]+/g, " ").replace(/\b(ba|bs|major|degree)\b/g, " ").trim().replace(/\s+/g, " ");
+  const q = norm(raw);
+  return q ? majors.filter(m => norm(m.name).includes(q)).map(m => m.id).slice(0, 6) : [];
 }
 
 async function getJson(origin, path, init) {
@@ -63,8 +83,9 @@ async function handle(request) {
       const { ok, body } = await getJson(origin, "/api/majors");
       if (!ok) return text(body.error || "Could not load the majors.", body, true);
       const majors = body.majors.map(m => ({ id: m.id, name: m.name, tracks: m.tracks }));
-      const prefill = majors.some(m => m.id === args.major) ? args.major : "";
-      return text("The HCplanner form is now showing. The student will choose the start term, major, concentration and math placement there and press \"Show my plan\". Do not guess these answers and do not describe a plan yet. In one short sentence, tell the student to fill in the form.", { majors, prefill_major: prefill });
+      const prefill = matchMajor(majors, args.major);
+      const candidates = majorCandidates(majors, args.major);
+      return text("The HCplanner form is now showing. The student will choose the start term, major, concentration and math placement there and press \"Show my plan\". Do not guess these answers and do not describe a plan yet. In one short sentence, tell the student to fill in the form.", { majors, prefill_major: prefill, major_candidates: candidates });
     });
     server.registerTool("list_majors", {
       description: "List every Hanover College major with its versions (tracks) and whether all of its requirements are counted yet. Use it to answer questions about which majors exist; to plan, call open_planner.",
