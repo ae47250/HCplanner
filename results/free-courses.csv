@@ -1,6 +1,6 @@
 major,track,source,unmodelled_lines,free_overlap_basic,free_overlap_precalc,free_overlap_calc,free_noverlap_basic,free_noverlap_precalc,free_noverlap_calc,free_multiknowledge_precalc,schedulable,error
 anthropology-ba,,auto,1,17.25,17.25,17.25,15.25,15.25,15.25,18.25,True,
-art-and-design-ba,,auto,0,15.25,15.25,15.25,13.25,13.25,13.25,16.25,True,
+art-and-design-ba,,auto,0,12.75,12.75,12.75,10.75,10.75,10.75,13.75,True,
 art-history-ba,,auto,0,18.25,18.25,18.25,14.25,14.25,14.25,18.25,True,
 biochemistry-ba,,auto,0,7.75,8.25,9.25,4.75,5.25,6.25,10.25,True,
 biology-ba,,auto,0,14.25,14.25,14.25,12.25,12.25,12.25,16.25,True,

@@ -55,7 +55,10 @@ async function handle(request) {
       const headline = upper
         ? `${body.name}${body.track ? " - " + body.track : ""}: AT MOST ${body.free_courses} free courses of 35. This is an upper limit, not an estimate: ${why}, so the real number is lower (see ADVISOR NOTES).${second}`
         : `${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} free courses of 35.`;
-      return text(`${headline}\n\n${body.plan_text}`, body);
+      const overlap = /toward the major AND a Core Knowledge area/.test(body.plan_text)
+        ? "\n\nThis number assumes a course may count toward both the major and a Core Knowledge area; the catalogue does not say whether that is allowed. Ask again with major_knowledge_overlap = false to see the lower number, and tell the student both."
+        : "";
+      return text(`${headline}${overlap}\n\n${body.plan_text}`, body);
     });
   }, { serverInfo: { name: "hcplanner", version: "0.1.0" } });
   return handler(request);

@@ -404,5 +404,22 @@
     ]
    }
   ]
+ },
+ "art-and-design-ba:62": {
+  "starts": "Art electives",
+  "note": "Judgement: 'art electives' is read as three more full-unit ARTD courses (not ARTD 307, which the catalogue says does not count). The catalogue total of 12.5 major courses fits this reading.",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 3,
+    "departments": [
+     "ARTD"
+    ],
+    "exclude": [
+     "ARTD 307"
+    ],
+    "include_named": true
+   }
+  ]
  }
 }

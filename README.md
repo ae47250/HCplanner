@@ -81,3 +81,11 @@ When the automatic converter cannot read a card line but the card text plainly s
 - Language majors: advisor notes now say the Core language may be met by the major's own language (open rule) and that the plan assumes a student who places at the major's first course.
 - Secondary Education: headline and plan say a second (teaching) major is required and not included.
 - Known limits, not fixed: EDU 403 is placed a term before student teaching (catalogue says it runs alongside); CS 220/223 are not forced into Years 1-2 (catalogue recommendation); alternate-year courses may share a term; every Fall and Winter is filled to 4 units, so a plan has no slack.
+
+## Fixes after the third "is it any good" review (Nov 2026)
+- Courses whose description says "Does not count toward the major" (12, in data/2026-27/not-for-major.json, built by scripts/build-not-for-major.py) are never used to fill an open department slot (GER 201, ARTD 307 were being chosen).
+- Art and Design: "3 additional art electives" is now three full-unit ARTD courses (hand correction); free courses 15.25 -> 12.75, matching the catalogue's 12.5 major courses.
+- Any course in a plan without a 2026-27 catalogue entry now gets a NO CATALOGUE ENTRY note (PHY 499, GER 457, ARTD 471 ...). The Physics catalogue lists 3 cognates but counts 2 ("10.5 + 2 = 12.5"): unresolved, ask the Registrar.
+- PHY 408 and 409 (two halves of one thesis) are planned in separate terms.
+- The term-plan heading says Core courses shown are one example choice; the Education Program note appears only for education majors; the tool headline repeats that the number assumes major courses may also count toward Core Knowledge areas.
+- Not fixed: ECO 113/114 "recommended by sophomore year" and CS 220/223 recommendations are not forced; stacked alternate-year courses (Anthropology) are flagged one by one only; Music, English, Anthropology still have unmodelled "N other courses" lines (headline says AT MOST).

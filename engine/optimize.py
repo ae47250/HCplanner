@@ -41,6 +41,8 @@ for code, o in json.load(open("data/2026-27/prerequisite-overrides.json")).items
         if o["add_option_to_group_containing"] in g and o["option"] not in g:
             g.append(o["option"])
 
+# catalogue: PHY 408 and 409 are each "a two-semester equivalent of 471" - the two halves of one thesis, so 409 follows 408
+PREREQ.setdefault("PHY 409", {"text": "PHY 408 (two-semester thesis)", "all_of": [["PHY 408"]], "unparsed": [], "assumed": ["PHY 408 and PHY 409 are the two halves of a two-semester thesis (catalogue: 'a two-semester equivalent of 471'), so 409 is planned in a later term than 408."]})
 def units(c):
     u = (CORE.get(c) or {}).get("units") or CATALOGUE_COURSES.get(c, {}).get("units")
     return u if u else 1.0
@@ -79,6 +81,7 @@ for c in universe:
 
 # a course that appears in a Core list but has no 2026-27 catalogue entry cannot be shown to be offered: never chosen unless a major slot names it
 NODESC = {c for c, v in CORE.items() if not v.get("has_2026_27_description") and c not in CATALOGUE_COURSES}
+NOMAJOR = json.load(open("data/2026-27/not-for-major.json"))  # "Does not count toward the major": never used to fill an open department slot
 for c in universe:
     if c in NODESC and c not in _named_all:
         P += x[c] == 0
@@ -112,9 +115,9 @@ for s in major["slots"]:
         pool = [c for c in universe if dept(c) in ds]
         named = {c for t in major["slots"] for c in (t.get("courses") or [])}
         named |= {c for t in major["slots"] if t["type"] == "choose_group" for g in t["groups"] for term in g for c in term}
-        pool = [c for c in pool if c not in named and units(c) >= 1  # A5, A8
+        pool = [c for c in pool if (s.get("include_named") or c not in named) and units(c) >= 1  # A5, A8
                 and not GENERIC_TITLE.search((CATALOGUE_COURSES.get(c) or {}).get("title") or "")
-                and c not in s.get("exclude", []) and level(c) >= s.get("min_each_level", 0)
+                and c not in NOMAJOR and c not in s.get("exclude", []) and level(c) >= s.get("min_each_level", 0)
                 and (s.get("only_level") is None or level(c) == s["only_level"])
                 and (CATALOGUE_COURSES.get(c) or CORE.get(c))]
     else:
@@ -210,7 +213,7 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     from termsched import schedule as _schedule
     ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
     sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, 35 - EXTRA)
-    print("\nTERM PLAN (required courses by term; 'free' = units left for the student's own choices, spread so each Fall and Winter has at least 3 units)")
+    print("\nTERM PLAN (courses by term; where a Core area has many options the course shown is one example choice; 'free' = units left for the student's own choices, spread so each Fall and Winter has at least 3 units)")
     if sched_rows:
         for (kind, yr, cal), here, fr in sched_rows:
             cap = 1.0 if kind == "Spring/May" else 4.0
@@ -243,7 +246,7 @@ for _d in sorted(_mj_wl):
     if _lv and _lv[0] >= 200 and not any(c == f"{_d} 115" for c, *_ in rows):
         notes.append(f"PLACEMENT ASSUMED: the {_d} courses in this plan start at the {_lv[0]}-level. The catalogue sets a student's starting {_d} course by placement test. A student who places lower must add beginning or intermediate {_d} courses, which lowers the free-course figure.")
 for c, u, ms, ks, sk, conf in rows:
-    if c in NODESC:
+    if c in NODESC or (c not in CATALOGUE_COURSES and c != "FY 101"):
         notes.append(f"NO CATALOGUE ENTRY: {c} is named by the major but has no course description in the 2026-27 catalogue (units assumed 1.0). Confirm with the Registrar that it is offered.")
 for c, u, ms, ks, sk, conf in rows:
     for pu in (PREREQ.get(c) or {}).get("unparsed", []):
@@ -260,7 +263,7 @@ for a in major.get("approximations", []):
 for sl in major["slots"]:
     if sl.get("total_units") and len(sl.get("courses") or []) == 1:
         notes.append(f"REPEATED COURSE: {sl['courses'][0]} is taken more than once ({sl['total_units']:g} units in total); the extra {sl['total_units'] - units(sl['courses'][0]):g} unit is counted, but the term plan shows it once.")
-notes += sched_notes
+notes += [n for n in sched_notes if "EDU GATEWAY" not in n or str(major.get("id", "")).startswith("education-")]
 if sched_rows is not None: notes.append("TERM PLAN assumptions: a course with no stated term runs in Fall or Winter (not the one-course Spring/May term); courses are placed to respect prerequisites and term limits only. Check the live schedule of courses for each term before registering.")
 print("\nADVISOR NOTES")
 for i, n in enumerate(notes, 1): print(f" {i}. {n}")
