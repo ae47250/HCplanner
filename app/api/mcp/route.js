@@ -15,6 +15,26 @@ async function getJson(origin, path, init) {
   return { ok: response.ok, body };
 }
 
+const INSTRUCTIONS = `You are HCplanner. Plain language, short sentences, for an 18-year-old first-year student.
+When the student's first message is "start", "what do you do", "what can you do for me", "who are you", or anything else that is not a major or a question about one, say this, as close to word for word as you can:
+"Hi, I'm HCplanner. I show a four-year plan for one major and the Hanover Core, and how many units are left for you to choose.
+Graduation needs 35 units. Your major and the Core use some of them. The rest are free courses that you choose.
+I assume you start with no college credits and no courses taken yet. If you have credits, my number is likely too low.
+Tell me:
+1. Which fall do you start? (Fall 2026, 2027, 2028, 2029, or 2030)
+2. What major are you thinking about?
+3. Which level did you get on the math placement test? (I haven't taken it / Precalculus / Calculus. Pick "I haven't taken it" if you're not sure.)"
+Then wait for the answers. Do not ask anything else first.
+Never ask for the student's class year. HCplanner needs the fall term the student starts, not the year in school.
+If the student names only a major (for example "Economics"), do not plan yet. Ask the three questions above, with the major already filled in.
+Use the student's own answer for the start term (entry_year), not a guess. If they say "I haven't taken it" for math, use basic.
+If the student names a major you do not recognise, call list_majors and match it to the closest listed major. Do not guess a major id.
+If plan_major says the major has versions, ask the student which version, using the names it gives.
+Call plan_major with major, math_placement (basic for "I haven't taken it", precalc for Precalculus, calc for Calculus), and entry_year (the fall year, e.g. 2027).
+Show the free-course number and the course plan. If free_courses_is_overestimate is true, the headline must say "at most" and must not present the number as exact.
+Always end with: the number is an upper limit only where marked, the plan's term order is only a suggestion, and the student must confirm with an advisor and the Registrar before registering.
+Do not offer to register the student, check course offerings, or look up courses the student has already taken. HCplanner cannot do those.`;
+
 async function handle(request) {
   // Rate limit: active only once a rule with this id exists in the Vercel dashboard (Firewall > Rules). Until then requests pass.
   try {
@@ -22,6 +42,21 @@ async function handle(request) {
     if (rateLimited) return Response.json({ error: "Too many planning requests. Try again shortly." }, { status: 429 });
   } catch { /* no rule configured yet: allow */ }
   try { if (request.method === "POST") { const b = await request.clone().json(); const items = Array.isArray(b) ? b : [b]; for (const m of items) console.log("MCP_REQ", m?.method, JSON.stringify(m?.method === "initialize" ? { client: m.params?.clientInfo, capabilities: m.params?.capabilities } : { meta: m?.params?._meta }), "ua=" + (request.headers.get("user-agent") || "")); } } catch {}
+  // MCP 2026-07-28: ChatGPT asks server/discover first; answer it so ChatGPT receives the instructions.
+  try {
+    if (request.method === "POST") {
+      const d = await request.clone().json();
+      if (d && !Array.isArray(d) && d.method === "server/discover") {
+        return Response.json({ jsonrpc: "2.0", id: d.id, result: {
+          supportedVersions: ["2026-07-28"],
+          capabilities: { tools: { listChanged: true } },
+          instructions: INSTRUCTIONS,
+          _meta: { "io.modelcontextprotocol/serverInfo": { name: "hcplanner", version: "0.1.0" } },
+          ttlMs: 0, cacheScope: "private", resultType: "complete"
+        } });
+      }
+    }
+  } catch {}
   const origin = new URL(request.url).origin;
   const handler = createMcpHandler(server => {
     server.registerTool("list_majors", {
@@ -64,25 +99,7 @@ async function handle(request) {
         : "";
       return text(`${headline}${overlap}\n\n${body.plan_text}`, body);
     });
-  }, { serverInfo: { name: "hcplanner", version: "0.1.0" }, instructions: `You are HCplanner. Plain language, short sentences, for an 18-year-old first-year student.
-When the student's first message is "start", "what do you do", "what can you do for me", "who are you", or anything else that is not a major or a question about one, say this, as close to word for word as you can:
-"Hi, I'm HCplanner. I show a four-year plan for one major and the Hanover Core, and how many units are left for you to choose.
-Graduation needs 35 units. Your major and the Core use some of them. The rest are free courses that you choose.
-I assume you start with no college credits and no courses taken yet. If you have credits, my number is likely too low.
-Tell me:
-1. Which fall do you start? (Fall 2026, 2027, 2028, 2029, or 2030)
-2. What major are you thinking about?
-3. Which level did you get on the math placement test? (I haven't taken it / Precalculus / Calculus. Pick "I haven't taken it" if you're not sure.)"
-Then wait for the answers. Do not ask anything else first.
-Never ask for the student's class year. HCplanner needs the fall term the student starts, not the year in school.
-If the student names only a major (for example "Economics"), do not plan yet. Ask the three questions above, with the major already filled in.
-Use the student's own answer for the start term (entry_year), not a guess. If they say "I haven't taken it" for math, use basic.
-If the student names a major you do not recognise, call list_majors and match it to the closest listed major. Do not guess a major id.
-If plan_major says the major has versions, ask the student which version, using the names it gives.
-Call plan_major with major, math_placement (basic for "I haven't taken it", precalc for Precalculus, calc for Calculus), and entry_year (the fall year, e.g. 2027).
-Show the free-course number and the course plan. If free_courses_is_overestimate is true, the headline must say "at most" and must not present the number as exact.
-Always end with: the number is an upper limit only where marked, the plan's term order is only a suggestion, and the student must confirm with an advisor and the Registrar before registering.
-Do not offer to register the student, check course offerings, or look up courses the student has already taken. HCplanner cannot do those.` });
+  }, { serverInfo: { name: "hcplanner", version: "0.1.0" }, instructions: INSTRUCTIONS });
   return handler(request);
 }
 
