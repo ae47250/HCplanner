@@ -7,7 +7,9 @@ Rules (each with its source):
              against the 4-course or 4-unit limit. Source: 2026-27 catalogue, Course Load, "Health and Fitness activity courses and
              music courses may be taken in addition to the standard course load in any term."
              Totals including extras stay under the extra-tuition lines: 4.50 units in Fall, 5.50 in Winter plus Spring.
-             MY READING: "music courses" means part-unit music (ensembles, lessons), not full-unit MUS classes.
+             "Music courses" means part-unit music (ensembles, lessons), not full-unit MUS classes (confirmed by the faculty advisor, Nov 2026).
+  May term       every Spring/May term gets one unit (a required course or a free choice). Source: catalogue full-time status needs at
+                 least one course unit in Spring Term; the faculty advisor confirmed every May term should be planned (Nov 2026).
   prerequisites  a prerequisite must be completed in an EARLIER term (no same-term). Same prerequisite data as the optimizer.
   term limits    from the catalogue's own offering sentence (data/2026-27/offerings.json); a course with no
                  stated term is assumed to run in Fall or Winter, NOT in the one-course Spring/May term (my assumption, flagged).
@@ -87,6 +89,8 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         kind = terms[t][0]; maxc, maxu = CAP[kind]
         P += pulp.lpSum(z[c, t] for c in courses if uni[c] >= 0.5 and not extra_load(c, uni[c])) <= maxc
         P += pulp.lpSum(uni[c] * z[c, t] for c in courses if not extra_load(c, uni[c])) + f[t] <= maxu
+        if kind == "Spring/May":  # every May term is planned with one unit (advisor decision; catalogue full-time minimum)
+            P += pulp.lpSum(uni[c] * z[c, t] for c in courses if not extra_load(c, uni[c])) + f[t] >= 1
         if kind == "Fall":  # catalogue: more than 4.50 units in Fall brings extra tuition, extras included
             P += pulp.lpSum(uni[c] * z[c, t] for c in courses) + f[t] <= 4.5
         if kind != "Spring/May":  # catalogue: full-time status needs at least 3 units in Fall and in Winter
