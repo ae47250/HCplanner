@@ -41,7 +41,6 @@ async function handle(request) {
     const { rateLimited } = await checkRateLimit("hcplanner-mcp", { request, timeout: 2000 });
     if (rateLimited) return Response.json({ error: "Too many planning requests. Try again shortly." }, { status: 429 });
   } catch { /* no rule configured yet: allow */ }
-  try { if (request.method === "POST") { const b = await request.clone().json(); const items = Array.isArray(b) ? b : [b]; for (const m of items) console.log("MCP_REQ", m?.method, JSON.stringify(m?.method === "initialize" ? { client: m.params?.clientInfo, capabilities: m.params?.capabilities } : { meta: m?.params?._meta }), "ua=" + (request.headers.get("user-agent") || "")); } } catch {}
   // MCP 2026-07-28: ChatGPT asks server/discover first; answer it so ChatGPT receives the instructions.
   try {
     if (request.method === "POST") {
