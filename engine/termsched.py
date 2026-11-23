@@ -3,7 +3,11 @@
 Rules (each with its source):
   load       Fall 4 courses / 4 units, Winter 4 / 4, Spring-May 1 / 1 (normal load, no overload approval).
              Source: econplanner/policy/rules/terms-load-graduation.json CAPACITY-FALL, -WINTER, -MAY (Hanover course-load policy).
-             MY READING: quarter-unit courses count against the 4 units but not the 4-course limit.
+             Health and Fitness activity courses (HFA) and part-unit music courses (MUS under 1 unit) are EXTRA: they do not count
+             against the 4-course or 4-unit limit. Source: 2026-27 catalogue, Course Load, "Health and Fitness activity courses and
+             music courses may be taken in addition to the standard course load in any term."
+             Totals including extras stay under the extra-tuition lines: 4.50 units in Fall, 5.50 in Winter plus Spring.
+             MY READING: "music courses" means part-unit music (ensembles, lessons), not full-unit MUS classes.
   prerequisites  a prerequisite must be completed in an EARLIER term (no same-term). Same prerequisite data as the optimizer.
   term limits    from the catalogue's own offering sentence (data/2026-27/offerings.json); a course with no
                  stated term is assumed to run in Fall or Winter, NOT in the one-course Spring/May term (my assumption, flagged).
@@ -18,6 +22,10 @@ OFFER = json.load(open("data/2026-27/offerings.json"))
 OFFER.update({k: v for k, v in json.load(open("data/2026-27/offering-overrides.json")).items() if not k.startswith("_")})
 NAMES = {"FALL": "Fall", "WINTER": "Winter", "MAY": "Spring/May"}
 CAP = {"Fall": (4, 4.0), "Winter": (4, 4.0), "Spring/May": (1, 1.0)}   # (courses, units)
+
+def extra_load(code, units):
+    # Catalogue, Course Load: activity and music courses may be taken in addition to the standard load.
+    return code.startswith("HFA ") or (code.startswith("MUS ") and units < 1)
 
 def term_list(entry_year):
     out = []
@@ -77,10 +85,15 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     P += pulp.lpSum(f.values()) == free_total
     for t in T:
         kind = terms[t][0]; maxc, maxu = CAP[kind]
-        P += pulp.lpSum(z[c, t] for c in courses if uni[c] >= 0.5) <= maxc
-        P += pulp.lpSum(uni[c] * z[c, t] for c in courses) + f[t] <= maxu
+        P += pulp.lpSum(z[c, t] for c in courses if uni[c] >= 0.5 and not extra_load(c, uni[c])) <= maxc
+        P += pulp.lpSum(uni[c] * z[c, t] for c in courses if not extra_load(c, uni[c])) + f[t] <= maxu
+        if kind == "Fall":  # catalogue: more than 4.50 units in Fall brings extra tuition, extras included
+            P += pulp.lpSum(uni[c] * z[c, t] for c in courses) + f[t] <= 4.5
         if kind != "Spring/May":  # catalogue: full-time status needs at least 3 units in Fall and in Winter
             P += pulp.lpSum(uni[c] * z[c, t] for c in courses) + f[t] >= 3
+    for t in T:  # catalogue: more than 5.50 units across Winter and the following Spring brings extra tuition
+        if terms[t][0] == "Winter" and t + 1 in T and terms[t + 1][0] == "Spring/May":
+            P += pulp.lpSum(uni[c] * (z[c, t] + z[c, t + 1]) for c in courses) + f[t] + f[t + 1] <= 5.5
     tt = {c: pulp.lpSum(t * z[c, t] for t in T) for c in courses}
     for c in taken:  # prerequisites: some option completed in an earlier term
         for gi, group in enumerate(prereq.get(c, {}).get("all_of", [])):
