@@ -73,3 +73,11 @@ When the automatic converter cannot read a card line but the card text plainly s
 - Term plan: EDU 221 is placed in Year 1 (catalogue: entry course; apply by Oct 1 of sophomore year); a course with one prerequisite now follows it closely (language 115 then 116).
 - Card notes that say a printed course has no catalogue entry (e.g. MAT 213, HIS 227) now appear as CARD NOTE in the advisor notes.
 - Advisor note texts use the web-tool setting names (major_knowledge_overlap = false) instead of command-line flags.
+
+## Fixes after the second "is it any good" review (Nov 2026)
+- Courses that are in a Core list but have no 2026-27 catalogue entry (37) are never chosen unless the major names them; when a major names one, the plan says so (NO CATALOGUE ENTRY).
+- Prerequisites printed without a colon ("Prerequisite CHE 341.") are now read (13 more courses, e.g. CHE 344, CHE 225, BIO 214, GER 322, MAT 243); MAT 212's garbled paragraph is handled by hand.
+- Chemistry BS research line: one CHE 309 (0.50 unit) is planned, which also satisfies CHE 409's prerequisite.
+- Language majors: advisor notes now say the Core language may be met by the major's own language (open rule) and that the plan assumes a student who places at the major's first course.
+- Secondary Education: headline and plan say a second (teaching) major is required and not included.
+- Known limits, not fixed: EDU 403 is placed a term before student teaching (catalogue says it runs alongside); CS 220/223 are not forced into Years 1-2 (catalogue recommendation); alternate-year courses may share a term; every Fall and Winter is filled to 4 units, so a plan has no slack.

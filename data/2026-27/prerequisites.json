@@ -305,11 +305,65 @@
   ],
   "unparsed": []
  },
+ "ARTD 348": {
+  "text": "ARTD 248",
+  "all_of": [
+   [
+    "ARTD 248"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ARTD 410": {
+  "text": "ARTD 310",
+  "all_of": [
+   [
+    "ARTD 310"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ARTD 413": {
+  "text": "ARTD 313",
+  "all_of": [
+   [
+    "ARTD 313"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ARTD 427": {
+  "text": "ARTD 327",
+  "all_of": [
+   [
+    "ARTD 327"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ARTD 431": {
+  "text": "ARTD 331",
+  "all_of": [
+   [
+    "ARTD 331"
+   ]
+  ],
+  "unparsed": []
+ },
  "ARTD 436": {
   "text": "ARTD 336",
   "all_of": [
    [
     "ARTD 336"
+   ]
+  ],
+  "unparsed": []
+ },
+ "ARTD 437": {
+  "text": "ARTD 337",
+  "all_of": [
+   [
+    "ARTD 337"
    ]
   ],
   "unparsed": []
@@ -373,6 +427,15 @@
   "all_of": [
    [
     "BIO 161"
+   ]
+  ],
+  "unparsed": []
+ },
+ "BIO 214": {
+  "text": "BIO 221",
+  "all_of": [
+   [
+    "BIO 221"
    ]
   ],
   "unparsed": []
@@ -749,6 +812,15 @@
   ],
   "unparsed": []
  },
+ "CHE 225": {
+  "text": "CHE 185",
+  "all_of": [
+   [
+    "CHE 185"
+   ]
+  ],
+  "unparsed": []
+ },
  "CHE 308": {
   "text": "permission of directing professor",
   "all_of": [],
@@ -843,6 +915,15 @@
  },
  "CHE 342": {
   "text": "341",
+  "all_of": [
+   [
+    "CHE 341"
+   ]
+  ],
+  "unparsed": []
+ },
+ "CHE 344": {
+  "text": "CHE 341",
   "all_of": [
    [
     "CHE 341"
@@ -962,6 +1043,18 @@
   "all_of": [
    [
     "COM 251"
+   ]
+  ],
+  "unparsed": []
+ },
+ "COM 345": {
+  "text": "049, 101, 242, 243, or permission of the instructor",
+  "all_of": [
+   [
+    "COM 049",
+    "COM 101",
+    "COM 242",
+    "COM 243"
    ]
   ],
   "unparsed": []
@@ -2115,6 +2208,15 @@
   ],
   "unparsed": []
  },
+ "GER 322": {
+  "text": "218",
+  "all_of": [
+   [
+    "GER 218"
+   ]
+  ],
+  "unparsed": []
+ },
  "GER 323": {
   "text": "GER 218, and at least one more 200-level course above GER 218",
   "all_of": [
@@ -2518,6 +2620,18 @@
   "all_of": [
    [
     "MAT 122"
+   ]
+  ],
+  "unparsed": []
+ },
+ "MAT 243": {
+  "text": "MAT 101 MAT 113, MAT 121 (or above), or placement at the Ready for Precalculus level or above, or concurrent enrollment in MAT 101",
+  "all_of": [
+   [
+    "MAT 101",
+    "MAT 113",
+    "MAT 121",
+    "placement:precalc"
    ]
   ],
   "unparsed": []
@@ -3921,6 +4035,18 @@
   "all_of": [],
   "unparsed": [
    "senior standing"
+  ]
+ },
+ "MAT 212": {
+  "text": "EDU 221",
+  "all_of": [
+   [
+    "EDU 221"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "The catalogue paragraph for MAT 212 is garbled; its only course code in the prerequisite spot is EDU 221, which is used."
   ]
  }
 }

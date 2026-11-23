@@ -18,10 +18,8 @@
    "label": "Core chemistry"
   },
   {
-   "type": "choose",
-   "n": 1,
+   "type": "all",
    "courses": [
-    "CHE 308",
     "CHE 309"
    ],
    "id": "66",
@@ -124,6 +122,12 @@
  "tracks": null,
  "unparsed": [],
  "approximations": [
+  {
+   "groupId": "chemistry-bs:66",
+   "notes": [
+    "HAND CORRECTION (not read by the converter): Judgement: the card allows two semesters of CHE 308 (0.25 unit each) or one semester of CHE 309 (0.50 unit). Both give 0.50 unit, and CHE 409 needs 0.50 unit of 308 or 309, so one CHE 309 is planned (one course instead of two)."
+   ]
+  },
   {
    "groupId": "chemistry-bs:69",
    "notes": [

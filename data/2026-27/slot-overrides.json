@@ -392,5 +392,17 @@
     ]
    }
   ]
+ },
+ "chemistry-bs:66": {
+  "starts": "Directed research (choose 1)",
+  "note": "Judgement: the card allows two semesters of CHE 308 (0.25 unit each) or one semester of CHE 309 (0.50 unit). Both give 0.50 unit, and CHE 409 needs 0.50 unit of 308 or 309, so one CHE 309 is planned (one course instead of two).",
+  "slots": [
+   {
+    "type": "all",
+    "courses": [
+     "CHE 309"
+    ]
+   }
+  ]
  }
 }

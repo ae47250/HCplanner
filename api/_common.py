@@ -59,5 +59,6 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     return 200, {"major": major, "name": spec.get("name", major), "track": track, "math_placement": math,
                  "units_used": float(m.group(1)), "free_courses": float(m.group(2)),
                  "requirement_lines_not_modelled": unmodelled,
-                 "free_courses_is_overestimate": unmodelled > 0,
+                 "requires_second_major": major == "education-secondary-ba",
+                 "free_courses_is_overestimate": unmodelled > 0 or major == "education-secondary-ba",
                  "plan_text": plan_text}

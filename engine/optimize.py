@@ -77,6 +77,12 @@ for c in universe:
     if (OFFER.get(c) or {}).get("pattern") == "rare" and c not in _named_all:
         P += x[c] == 0
 
+# a course that appears in a Core list but has no 2026-27 catalogue entry cannot be shown to be offered: never chosen unless a major slot names it
+NODESC = {c for c, v in CORE.items() if not v.get("has_2026_27_description") and c not in CATALOGUE_COURSES}
+for c in universe:
+    if c in NODESC and c not in _named_all:
+        P += x[c] == 0
+
 # --- prerequisites (A7) ---------------------------------------------------------
 for c in universe:
     for group in (PREREQ.get(c) or {}).get("all_of", []):
@@ -187,6 +193,8 @@ for c in taken:
     rows.append((c, units(c), ms, ks, sk, conf))
 if major.get("unparsed"):
     print(f"WARNING: {len(major['unparsed'])} requirement line(s) of this major are NOT modelled, so the free-course figure below is an UPPER LIMIT, not an estimate. Details under ADVISOR NOTES.")
+if major.get("id") == "education-secondary-ba":
+    print("WARNING: the catalogue requires a second major in a liberal arts teaching subject for Secondary Education. That second major is NOT included, so the free-course figure below is an UPPER LIMIT for the education courses alone (a second major of about 10 courses would reduce it, less any overlap).")
 print(f"MAJOR: {major['name']}   A1 (major+Knowledge overlap) = {A1}   math placement = {MATH}")
 print(f"{'course':10} {'units':5} {'major-slot':36} Knowledge  Skills            conflict")
 for c, u, ms, ks, sk, conf in sorted(rows, key=lambda r: (not r[2], r[0])):
@@ -224,12 +232,27 @@ elif not A2:
 tagfix = [(c, (CORE.get(c) or {}).get("catalogue_conflict")) for c, *_ in rows if (CORE.get(c) or {}).get("catalogue_conflict")]
 for c, a in tagfix:
     notes.append(f"CATALOGUE CONFLICT: {c} - the catalogue's Core list and its course description disagree about {', '.join(a)}. Confirm with the Registrar before relying on it.")
+_mj_wl = {dept(c) for c, u, ms, ks, sk, conf in rows if ms and "WL" in areas(c)}
+_pl_wl = {dept(c) for c, u, ms, ks, sk, conf in rows if "WL" in ks}
+if _mj_wl and _pl_wl and not (_pl_wl & _mj_wl):
+    notes.append(f"OPEN RULE (Registrar): this plan meets the Core World Language with {', '.join(sorted(_pl_wl))} 115 and 116, a language that is not the major's. "
+                 f"The catalogue also lists {', '.join(sorted(_mj_wl))} courses beyond 116 as World Language courses, so a two-course sequence in the major's own language may count. "
+                 "If it does, the free-course figure is up to 2 courses higher. The catalogue does not say which pairs form a sequence.")
+for _d in sorted(_mj_wl):
+    _lv = sorted(level(c) for c, *_ in rows if dept(c) == _d and "WL" in areas(c))
+    if _lv and _lv[0] >= 200 and not any(c == f"{_d} 115" for c, *_ in rows):
+        notes.append(f"PLACEMENT ASSUMED: the {_d} courses in this plan start at the {_lv[0]}-level. The catalogue sets a student's starting {_d} course by placement test. A student who places lower must add beginning or intermediate {_d} courses, which lowers the free-course figure.")
+for c, u, ms, ks, sk, conf in rows:
+    if c in NODESC:
+        notes.append(f"NO CATALOGUE ENTRY: {c} is named by the major but has no course description in the 2026-27 catalogue (units assumed 1.0). Confirm with the Registrar that it is offered.")
 for c, u, ms, ks, sk, conf in rows:
     for pu in (PREREQ.get(c) or {}).get("unparsed", []):
         notes.append(f"PREREQUISITE NOT CHECKED: {c} - {pu}. Student must confirm they qualify.")
 for c, u, ms, ks, sk, conf in rows:
     for a in (PREREQ.get(c) or {}).get("assumed", []):
         notes.append(f"PREREQUISITE ASSUMED: {c} - {a}")
+if major.get("id") == "education-secondary-ba":
+    notes.append("SECOND MAJOR REQUIRED: the catalogue says 'A dual major in a liberal arts teaching content is required' for Secondary Education (5-12 licensure also needs EDU 312 and EDU 455 student teaching, 4 units, as modelled by the version chosen). The second major is not in this plan.")
 for u in major.get("unparsed", []):
     notes.append(f"MAJOR REQUIREMENT NOT MODELLED: {u['text'][:140]} (reason: {u['reason']}). Free-course figure is an OVERESTIMATE until this is added.")
 for a in major.get("approximations", []):

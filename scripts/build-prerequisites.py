@@ -32,7 +32,7 @@ for i, m in enumerate(ms):
     para = text.find("\n\n", m.start())
     if 0 <= para < stop: stop = para
     body = " ".join(text[m.start():stop].split())
-    r = re.search(r"Prerequisites?:\s*(.*?)(?:\.\s+(?=[A-Z])|\.$)", body)
+    r = re.search(r"Prerequisites?(?::|(?=\s+(?:[A-Z]{2,4}\s)?\d{3}))\s*(.*?)(?:\.\s+(?=[A-Z])|\.$)", body)  # also "Prerequisite CHE 341." printed without a colon
     if not r: continue
     raw = r.group(1)
     raw = re.sub(r"(?:\ba ?)?(\d00)[- ]*e?vel\b|(\d00)- level", lambda m: f"a {m.group(1) or m.group(2)}-level", raw)  # typos: "100 evel", "100- level"
@@ -94,6 +94,9 @@ for code, v in result.items():
             keep.append(u)
     v["unparsed"] = keep
     if assumed: v["assumed"] = assumed
+# One catalogue paragraph is garbled: MAT 212 prints ". : EDU 221." where the prerequisite belongs.
+if "MAT 212" in CAT and "MAT 212" not in result:
+    result["MAT 212"] = {"text": "EDU 221", "all_of": [["EDU 221"]], "unparsed": [], "assumed": ["The catalogue paragraph for MAT 212 is garbled; its only course code in the prerequisite spot is EDU 221, which is used."]}
 json.dump(result, open(sys.argv[2], "w"), indent=1)
 n_un = sum(1 for v in result.values() if v["unparsed"])
 print(len(result), "courses with a prerequisite;", n_un, "with a piece not enforced (standing/permission/etc.)")

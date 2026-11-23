@@ -48,8 +48,12 @@ async function handle(request) {
       });
       if (!ok) return text(body.error || "The planner could not run.", body, true);
       const upper = body.free_courses_is_overestimate;
+      const second = body.requires_second_major ? " This major also requires a second major in a teaching subject, which is not included." : "";
+      const why = body.requirement_lines_not_modelled > 0
+        ? `${body.requirement_lines_not_modelled} requirement line(s) of this major are not modelled`
+        : "part of what this major requires is not in the plan";
       const headline = upper
-        ? `${body.name}${body.track ? " - " + body.track : ""}: AT MOST ${body.free_courses} free courses of 35. This is an upper limit, not an estimate: ${body.requirement_lines_not_modelled} requirement line(s) of this major are not modelled, so the real number is lower (see ADVISOR NOTES).`
+        ? `${body.name}${body.track ? " - " + body.track : ""}: AT MOST ${body.free_courses} free courses of 35. This is an upper limit, not an estimate: ${why}, so the real number is lower (see ADVISOR NOTES).${second}`
         : `${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} free courses of 35.`;
       return text(`${headline}\n\n${body.plan_text}`, body);
     });
