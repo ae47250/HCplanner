@@ -111,7 +111,7 @@ function termRows(planText) {
   const re = /Year (\d) (Fall|Winter|Spring\/May)\s+(\d{4}): (.*?)\s{2,}([\d.]+) required \+ ([\d.]+) free/g;
   let m;
   while ((m = re.exec(planText))) {
-    const courses = m[4].trim() === "-" ? [] : m[4].split(",").map((x) => x.trim()).filter((x) => x && x !== "FY 101");
+    const courses = m[4].trim() === "-" ? [] : m[4].split(",").map((x) => x.trim()).filter(Boolean);
     const free = Math.floor(parseFloat(m[6]) + 1e-9);
     if (!courses.length && !free) continue;
     rows.push({ year: Number(m[1]), term: m[2] === "Spring/May" ? "May" : m[2], courses, free });
