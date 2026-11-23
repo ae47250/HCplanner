@@ -92,18 +92,12 @@
   }
  ],
  "tracks": null,
- "unparsed": [
-  {
-   "groupId": "nursing-bs:51",
-   "text": "Upper-level nursing courses (NUR 312, 313, 314 and 315 need admission to the post-licensure BSN program; NUR 310, 311 and 316 need permission of the instructor): NUR 310 Found. for Prof Nursing Practice, NUR 311 Nursing Leadership and Management, NUR 312 Translational Evidence-Based Practice, NUR 31",
-   "reason": "the major is a 1+2+1 pathway that also requires Ivy Tech's Associate of Science in Nursing (18 NSGA courses, 8.75 units) on top of these 15 units; those units are not modelled, so the free-course figure is an OVERESTIMATE and the term plan is not meaningful for this pathway"
-  }
- ],
+ "unparsed": [],
  "approximations": [
   {
    "groupId": "nursing-bs:51",
    "notes": [
-    "HAND CORRECTION (not read by the converter): The card marks this line 'required' and lists seven courses with no count. All seven read as required: 1 (NUR 111) + 7 + 1 (NUR 462) + 6 cognates = 15 units, which matches the catalogue total 'of 15 units in addition to the 8.75 ASN units'."
+    "HAND CORRECTION (not read by the converter): The card marks this line 'required' and lists seven courses with no count. All seven read as required: 1 (NUR 111) + 7 + 1 (NUR 462) + 6 cognates = 15 units, which matches the catalogue total 'of 15 units in addition to the 8.75 ASN units'. The 1+2+1 pathway also needs Ivy Tech's Associate of Science in Nursing: its 8.75 units are counted as 8.75 of the 35 and assumed to satisfy NO Hanover Core area (the catalogue does not say), so the free-course figure may be slightly low. No term plan is shown because the pathway has its own sequence."
    ]
   },
   {
@@ -112,5 +106,7 @@
     "the card itself says this line rests on its own interpretation of the catalogue (see the line text)"
    ]
   }
- ]
+ ],
+ "extra_units": 8.75,
+ "no_term_plan": true
 }

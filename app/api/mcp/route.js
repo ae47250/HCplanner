@@ -33,7 +33,7 @@ async function handle(request) {
       return text(lines.join("\n"), body);
     });
     server.registerTool("plan_major", {
-      description: "Plan one Hanover major plus the Hanover Core to finish in 35 units, maximizing the free courses left for the student's own choices. Returns the course list, the free-course count, a term-by-term plan and advisor notes. If free_courses_is_overestimate is true, tell the student some requirement lines are not modelled. Always tell the student to confirm with an advisor and the Registrar.",
+      description: "Plan one Hanover major plus the Hanover Core to finish in 35 units, maximizing the free courses left for the student's own choices. Returns the course list, the free-course count, a term-by-term plan and advisor notes. If free_courses_is_overestimate is true, tell the student some requirement lines are not modelled. When free_courses_is_overestimate is true, say \"at most\" and never present the number as exact. Always tell the student to confirm with an advisor and the Registrar. Terms and course order are a suggestion, not a registration plan.",
       inputSchema: z.object({
         major: z.string().describe("Major id from list_majors, e.g. economics-ba"),
         track: z.string().optional().describe("Version of the major, exactly as listed by list_majors; required when the major has versions"),
@@ -47,8 +47,11 @@ async function handle(request) {
         body: JSON.stringify({ major: args.major, track: args.track, math: args.math_placement, major_knowledge_overlap: args.major_knowledge_overlap, entry_year: args.entry_year })
       });
       if (!ok) return text(body.error || "The planner could not run.", body, true);
-      const warn = body.free_courses_is_overestimate ? `\n\nWARNING: ${body.requirement_lines_not_modelled} requirement line(s) of this major are not modelled, so the free-course figure is an OVERESTIMATE (see ADVISOR NOTES).` : "";
-      return text(`${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} free courses of 35.${warn}\n\n${body.plan_text}`, body);
+      const upper = body.free_courses_is_overestimate;
+      const headline = upper
+        ? `${body.name}${body.track ? " - " + body.track : ""}: AT MOST ${body.free_courses} free courses of 35. This is an upper limit, not an estimate: ${body.requirement_lines_not_modelled} requirement line(s) of this major are not modelled, so the real number is lower (see ADVISOR NOTES).`
+        : `${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} free courses of 35.`;
+      return text(`${headline}\n\n${body.plan_text}`, body);
     });
   }, { serverInfo: { name: "hcplanner", version: "0.1.0" } });
   return handler(request);

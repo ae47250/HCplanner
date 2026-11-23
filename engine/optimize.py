@@ -173,6 +173,7 @@ assert pulp.LpStatus[P.status] == "Optimal", pulp.LpStatus[P.status]
 taken = [c for c in universe if x[c].value() > 0.5]
 # a course taken more than once (e.g. a 0.25-unit seminar for two terms) adds its extra units
 EXTRA = sum(sl["total_units"] - units(sl["courses"][0]) for sl in major["slots"] if sl.get("total_units") and len(sl.get("courses") or []) == 1)
+EXTRA += major.get("extra_units", 0)
 used = sum(units(c) for c in taken) + 0.5 + EXTRA
 LABEL = {sl["id"]: sl.get("label", sl["id"]) for sl in major["slots"]}
 rows = []
@@ -184,16 +185,20 @@ for c in taken:
     if (PREREQ.get(c) or {}).get("unparsed"):
         conf = conf + ["check prereq: " + "; ".join(PREREQ[c]["unparsed"])]
     rows.append((c, units(c), ms, ks, sk, conf))
+if major.get("unparsed"):
+    print(f"WARNING: {len(major['unparsed'])} requirement line(s) of this major are NOT modelled, so the free-course figure below is an UPPER LIMIT, not an estimate. Details under ADVISOR NOTES.")
 print(f"MAJOR: {major['name']}   A1 (major+Knowledge overlap) = {A1}   math placement = {MATH}")
 print(f"{'course':10} {'units':5} {'major-slot':36} Knowledge  Skills            conflict")
 for c, u, ms, ks, sk, conf in sorted(rows, key=lambda r: (not r[2], r[0])):
     print(f"{c:10} {u:<5} {','.join(ms)[:35]:36} {','.join(ks):10} {','.join(sk):17} {','.join(conf)}")
-print(f"units used = {used:g} (incl. First-Year Seminar 0.5)   FREE COURSES = {35 - used:g}")
+NOTMOD = len(major.get("unparsed", []))
+print(f"units used = {used:g} (incl. First-Year Seminar 0.5)   FREE COURSES = {35 - used:g}" + (f"  (AT MOST: {NOTMOD} requirement line(s) of this major are NOT modelled - see ADVISOR NOTES)" if NOTMOD else ""))
 
 # --- Term schedule (engine/termsched.py) ---
 sys.path.insert(0, "engine")
 sched_rows, sched_notes = None, []
-if "--no-schedule" not in sys.argv:
+if major.get("no_term_plan"): print("\n(No term plan: this pathway has its own sequence; see ADVISOR NOTES.)")
+if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     from termsched import schedule as _schedule
     ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
     sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, 35 - EXTRA)
@@ -222,6 +227,9 @@ for c, a in tagfix:
 for c, u, ms, ks, sk, conf in rows:
     for pu in (PREREQ.get(c) or {}).get("unparsed", []):
         notes.append(f"PREREQUISITE NOT CHECKED: {c} - {pu}. Student must confirm they qualify.")
+for c, u, ms, ks, sk, conf in rows:
+    for a in (PREREQ.get(c) or {}).get("assumed", []):
+        notes.append(f"PREREQUISITE ASSUMED: {c} - {a}")
 for u in major.get("unparsed", []):
     notes.append(f"MAJOR REQUIREMENT NOT MODELLED: {u['text'][:140]} (reason: {u['reason']}). Free-course figure is an OVERESTIMATE until this is added.")
 for a in major.get("approximations", []):

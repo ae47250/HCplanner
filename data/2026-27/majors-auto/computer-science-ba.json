@@ -109,5 +109,12 @@
  ],
  "tracks": null,
  "unparsed": [],
- "approximations": []
+ "approximations": [
+  {
+   "groupId": "computer-science-ba:62",
+   "notes": [
+    "CARD NOTE: The catalogue text says \"327 or 335\", but the 2026-27 course list has no CS 335, so only CS 327 can be shown here. See Conflicts and gaps."
+   ]
+  }
+ ]
 }

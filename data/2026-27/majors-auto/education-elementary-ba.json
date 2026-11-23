@@ -159,5 +159,18 @@
    "reason": "needs a second major or minor chosen by the student"
   }
  ],
- "approximations": []
+ "approximations": [
+  {
+   "groupId": "education-elementary-ba:67",
+   "notes": [
+    "CARD NOTE: The catalogue list also names HIS 227, which has no 2026-27 course entry, and allows \"other U.S. history courses by petition\"."
+   ]
+  },
+  {
+   "groupId": "education-elementary-ba:68",
+   "notes": [
+    "CARD NOTE: The same sentence also names MAT 213 Elementary Math Concepts, which has no 2026-27 course entry."
+   ]
+  }
+ ]
 }

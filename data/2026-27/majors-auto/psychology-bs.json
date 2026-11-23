@@ -163,6 +163,12 @@
  "unparsed": [],
  "approximations": [
   {
+   "groupId": "psychology-bs:65",
+   "notes": [
+    "CARD NOTE: The catalogue prints \"162 or 164\" for the BS as for the BA, but its own total of 12.5 major courses and the psychology department site point to both courses; see the conflicts section."
+   ]
+  },
+  {
    "groupId": "psychology-bs:75",
    "notes": [
     "dropped unreadable group(s): ['two of KIP 215, 322, 330, HMS 324.']"

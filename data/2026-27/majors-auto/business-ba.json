@@ -313,5 +313,12 @@
    "reason": "mixed-department condition (hand-written spec needed)"
   }
  ],
- "approximations": []
+ "approximations": [
+  {
+   "groupId": "business-ba:73",
+   "notes": [
+    "CARD NOTE: BUSN 357 itself needs a 2.50 career GPA at the end of the fall term of junior year (catalogue course entry); the Business program text says 3.0 for the paid internship. See the conflict note."
+   ]
+  }
+ ]
 }

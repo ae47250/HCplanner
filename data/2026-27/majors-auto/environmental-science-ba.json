@@ -409,6 +409,12 @@
    ]
   },
   {
+   "groupId": "environmental-science-ba:83",
+   "notes": [
+    "CARD NOTE: The catalogue does not say whether the field course counts as one of the geology courses already listed or as an extra course; ask the department."
+   ]
+  },
+  {
    "groupId": "environmental-science-ba:85",
    "notes": [
     "the text also allows something outside the listed courses (e.g. 'or equivalent', 'also any ...', 'may instead take ...'); only the listed courses are modelled, so this plan may be stricter than needed"
@@ -418,6 +424,12 @@
    "groupId": "environmental-science-ba:96",
    "notes": [
     "HAND CORRECTION (not read by the converter): CHE 351 is printed but has no 2026-27 catalogue entry; it is left out and the four other options are modelled. If CHE 351 exists it could only add an option."
+   ]
+  },
+  {
+   "groupId": "environmental-science-ba:100",
+   "notes": [
+    "CARD NOTE: The catalogue does not say whether the field course counts as one of the geology courses already listed or as an extra course; ask the department."
    ]
   }
  ]

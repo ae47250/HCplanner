@@ -54,8 +54,10 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         return 500, {"error": "The planner could not solve this major.", "detail": r.stderr.strip().split("\n")[-1][:200]}
     auto = json.load(open(AUTO[major]))
     unmodelled = 0 if major in HAND else len(auto.get("unparsed", []))
+    plan_text = "\n".join(l for l in r.stdout.split("\n") if not l.startswith(("Running HiGHS", "Includes third-party")))
+    plan_text = plan_text.replace("re-run with --no-major-knowledge-overlap", "ask again with major_knowledge_overlap = false").replace("--multi-knowledge", "multi_knowledge = true")
     return 200, {"major": major, "name": spec.get("name", major), "track": track, "math_placement": math,
                  "units_used": float(m.group(1)), "free_courses": float(m.group(2)),
                  "requirement_lines_not_modelled": unmodelled,
                  "free_courses_is_overestimate": unmodelled > 0,
-                 "plan_text": "\n".join(l for l in r.stdout.split("\n") if not l.startswith(("Running HiGHS", "Includes third-party")))}
+                 "plan_text": plan_text}

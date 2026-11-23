@@ -75,6 +75,25 @@ for i, m in enumerate(ms):
             unparsed.append(part)
     result[code] = {"text": raw, "all_of": all_of, "unparsed": unparsed}
 
+# Two kinds of "or a gateway/100-level course" alternatives CAN be handled without guessing:
+#  - "ANTH 162 or a sociology gateway course": any gateway course costs one unit, the same as ANTH 162, so ANTH 162 is required (note recorded);
+#  - "a 100-level Political Science course (except PLS 160) [or INS 161]": any full-unit PLS 100-level course will do.
+CAT = json.load(open("data/2026-27/catalogue-courses.json"))
+pls100 = sorted(c for c, v in CAT.items() if c.startswith("PLS 1") and c != "PLS 160" and float(v.get("units", 1)) >= 1 and not re.search(r"special topics|independent|internship", v.get("title", ""), re.I))
+for code, v in result.items():
+    keep, assumed = [], v.get("assumed", [])
+    for u in v["unparsed"]:
+        if re.search(r"\b162 or an? (?:soc|sociology) gateway course", u, re.I) and "ANTH 162" in CAT:
+            v["all_of"].append(["ANTH 162"])
+            assumed.append("The catalogue also allows 'a sociology gateway course' instead of ANTH 162; both cost one unit, so ANTH 162 is planned.")
+        elif re.search(r"100-?level Political Science course", u, re.I) and pls100:
+            opts = pls100 + (["INS 161"] if "INS 161" in u and "INS 161" in CAT else [])
+            v["all_of"].append(sorted(set(opts)))
+            if re.search(r"gateway", u, re.I): assumed.append("A sociology gateway course is also allowed instead; it costs the same one unit, so a PLS 100-level course is planned.")
+        else:
+            keep.append(u)
+    v["unparsed"] = keep
+    if assumed: v["assumed"] = assumed
 json.dump(result, open(sys.argv[2], "w"), indent=1)
 n_un = sum(1 for v in result.values() if v["unparsed"])
 print(len(result), "courses with a prerequisite;", n_un, "with a piece not enforced (standing/permission/etc.)")

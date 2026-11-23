@@ -63,3 +63,13 @@ When the automatic converter cannot read a card line but the card text plainly s
 - Sustainability BA: SUST 457 / 471 have no catalogue entry; modelled as one course of an assumed 1 unit.
 - Geology BA / BS: the field course counts as one of the four additional courses (the card's own reading, from the 8.25 total), so three more are needed.
 - Nursing BS: all seven NUR courses required (the card marks the line "required"; the 15-unit total checks). The 8.75 Ivy Tech ASN units are NOT modelled, so its free-course figure is an overestimate.
+
+## Fixes after the "is it any good" review (Nov 2026)
+
+- Headline: a major with unmodelled lines now says "AT MOST" with a WARNING above the table (API and ChatGPT tool too).
+- Nursing: the 8.75 Ivy Tech ASN units are counted (free figure 3.5, was 12.25); no term plan (own pathway).
+- French BA: the "8 French courses" line is now modelled (judgement; total 9 fits).
+- Prerequisites: "ANTH 162 or a sociology gateway course" plans ANTH 162 (same unit cost); "a 100-level Political Science course" accepts any full-unit PLS 100-level course. Recorded as "PREREQUISITE ASSUMED".
+- Term plan: EDU 221 is placed in Year 1 (catalogue: entry course; apply by Oct 1 of sophomore year); a course with one prerequisite now follows it closely (language 115 then 116).
+- Card notes that say a printed course has no catalogue entry (e.g. MAT 213, HIS 227) now appear as CARD NOTE in the advisor notes.
+- Advisor note texts use the web-tool setting names (major_knowledge_overlap = false) instead of command-line flags.

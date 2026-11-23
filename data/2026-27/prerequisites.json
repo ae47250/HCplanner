@@ -1,44 +1,74 @@
 {
  "ANTH 222": {
   "text": "ANTH 162 or a sociology gateway course",
-  "all_of": [],
-  "unparsed": [
-   "ANTH 162 or a sociology gateway course"
+  "all_of": [
+   [
+    "ANTH 162"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "The catalogue also allows 'a sociology gateway course' instead of ANTH 162; both cost one unit, so ANTH 162 is planned."
   ]
  },
  "ANTH 233": {
   "text": "Anth 162 or a Soc gateway course",
-  "all_of": [],
-  "unparsed": [
-   "Anth 162 or a Soc gateway course"
+  "all_of": [
+   [
+    "ANTH 162"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "The catalogue also allows 'a sociology gateway course' instead of ANTH 162; both cost one unit, so ANTH 162 is planned."
   ]
  },
  "ANTH 238": {
   "text": "Anth 162 or a Soc gateway course",
-  "all_of": [],
-  "unparsed": [
-   "Anth 162 or a Soc gateway course"
+  "all_of": [
+   [
+    "ANTH 162"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "The catalogue also allows 'a sociology gateway course' instead of ANTH 162; both cost one unit, so ANTH 162 is planned."
   ]
  },
  "ANTH 242": {
   "text": "Anth 162 or a Soc gateway course",
-  "all_of": [],
-  "unparsed": [
-   "Anth 162 or a Soc gateway course"
+  "all_of": [
+   [
+    "ANTH 162"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "The catalogue also allows 'a sociology gateway course' instead of ANTH 162; both cost one unit, so ANTH 162 is planned."
   ]
  },
  "ANTH 243": {
   "text": "Anth 162 or a Soc gateway course",
-  "all_of": [],
-  "unparsed": [
-   "Anth 162 or a Soc gateway course"
+  "all_of": [
+   [
+    "ANTH 162"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "The catalogue also allows 'a sociology gateway course' instead of ANTH 162; both cost one unit, so ANTH 162 is planned."
   ]
  },
  "ANTH 259": {
   "text": "162 or a sociology gateway course",
-  "all_of": [],
-  "unparsed": [
-   "162 or a sociology gateway course"
+  "all_of": [
+   [
+    "ANTH 162"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "The catalogue also allows 'a sociology gateway course' instead of ANTH 162; both cost one unit, so ANTH 162 is planned."
   ]
  },
  "ANTH 309": {
@@ -50,16 +80,26 @@
  },
  "ANTH 311": {
   "text": "Anth 162 or a Soc gateway course",
-  "all_of": [],
-  "unparsed": [
-   "Anth 162 or a Soc gateway course"
+  "all_of": [
+   [
+    "ANTH 162"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "The catalogue also allows 'a sociology gateway course' instead of ANTH 162; both cost one unit, so ANTH 162 is planned."
   ]
  },
  "ANTH 316": {
   "text": "Anth 162 or a Soc gateway course",
-  "all_of": [],
-  "unparsed": [
-   "Anth 162 or a Soc gateway course"
+  "all_of": [
+   [
+    "ANTH 162"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "The catalogue also allows 'a sociology gateway course' instead of ANTH 162; both cost one unit, so ANTH 162 is planned."
   ]
  },
  "ANTH 325": {
@@ -73,30 +113,50 @@
  },
  "ANTH 332": {
   "text": "Anth 162 or a Soc gateway course",
-  "all_of": [],
-  "unparsed": [
-   "Anth 162 or a Soc gateway course"
+  "all_of": [
+   [
+    "ANTH 162"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "The catalogue also allows 'a sociology gateway course' instead of ANTH 162; both cost one unit, so ANTH 162 is planned."
   ]
  },
  "ANTH 333": {
   "text": "Anth 162 or a Soc gateway course",
-  "all_of": [],
-  "unparsed": [
-   "Anth 162 or a Soc gateway course"
+  "all_of": [
+   [
+    "ANTH 162"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "The catalogue also allows 'a sociology gateway course' instead of ANTH 162; both cost one unit, so ANTH 162 is planned."
   ]
  },
  "ANTH 334": {
   "text": "Anth 162 or a Soc gateway course",
-  "all_of": [],
-  "unparsed": [
-   "Anth 162 or a Soc gateway course"
+  "all_of": [
+   [
+    "ANTH 162"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "The catalogue also allows 'a sociology gateway course' instead of ANTH 162; both cost one unit, so ANTH 162 is planned."
   ]
  },
  "ANTH 336": {
   "text": "Anth 162 or a Soc gateway course",
-  "all_of": [],
-  "unparsed": [
-   "Anth 162 or a Soc gateway course"
+  "all_of": [
+   [
+    "ANTH 162"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "The catalogue also allows 'a sociology gateway course' instead of ANTH 162; both cost one unit, so ANTH 162 is planned."
   ]
  },
  "ANTH 357": {
@@ -2830,149 +2890,284 @@
  },
  "PLS 212": {
   "text": "a 100-level Political Science course (except PLS 160) or INS 161",
-  "all_of": [],
-  "unparsed": [
-   "a 100-level Political Science course  or INS 161"
-  ]
+  "all_of": [
+   [
+    "INS 161",
+    "PLS 118",
+    "PLS 161",
+    "PLS 162",
+    "PLS 163",
+    "PLS 164"
+   ]
+  ],
+  "unparsed": []
  },
  "PLS 213": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [],
-  "unparsed": [
-   "a 100-level Political Science course"
-  ]
+  "all_of": [
+   [
+    "PLS 118",
+    "PLS 161",
+    "PLS 162",
+    "PLS 163",
+    "PLS 164"
+   ]
+  ],
+  "unparsed": []
  },
  "PLS 217": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [],
-  "unparsed": [
-   "a 100-level Political Science course"
-  ]
+  "all_of": [
+   [
+    "PLS 118",
+    "PLS 161",
+    "PLS 162",
+    "PLS 163",
+    "PLS 164"
+   ]
+  ],
+  "unparsed": []
  },
  "PLS 218": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [],
-  "unparsed": [
-   "a 100-level Political Science course"
-  ]
+  "all_of": [
+   [
+    "PLS 118",
+    "PLS 161",
+    "PLS 162",
+    "PLS 163",
+    "PLS 164"
+   ]
+  ],
+  "unparsed": []
  },
  "PLS 219": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [],
-  "unparsed": [
-   "a 100-level Political Science course"
-  ]
+  "all_of": [
+   [
+    "PLS 118",
+    "PLS 161",
+    "PLS 162",
+    "PLS 163",
+    "PLS 164"
+   ]
+  ],
+  "unparsed": []
  },
  "PLS 222": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [],
-  "unparsed": [
-   "a 100-level Political Science course"
-  ]
+  "all_of": [
+   [
+    "PLS 118",
+    "PLS 161",
+    "PLS 162",
+    "PLS 163",
+    "PLS 164"
+   ]
+  ],
+  "unparsed": []
  },
  "PLS 226": {
   "text": "a 100-level Political Science course except PLS 160",
-  "all_of": [],
-  "unparsed": [
-   "a 100-level Political Science course"
-  ]
+  "all_of": [
+   [
+    "PLS 118",
+    "PLS 161",
+    "PLS 162",
+    "PLS 163",
+    "PLS 164"
+   ]
+  ],
+  "unparsed": []
  },
  "PLS 231": {
   "text": "Prerequisite: a 100-level Political Science course (except PLS 160) or INS 161",
-  "all_of": [],
-  "unparsed": [
-   "Prerequisite: a 100-level Political Science course  or INS 161"
-  ]
+  "all_of": [
+   [
+    "INS 161",
+    "PLS 118",
+    "PLS 161",
+    "PLS 162",
+    "PLS 163",
+    "PLS 164"
+   ]
+  ],
+  "unparsed": []
  },
  "PLS 232": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [],
-  "unparsed": [
-   "a 100-level Political Science course"
-  ]
+  "all_of": [
+   [
+    "PLS 118",
+    "PLS 161",
+    "PLS 162",
+    "PLS 163",
+    "PLS 164"
+   ]
+  ],
+  "unparsed": []
  },
  "PLS 235": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [],
-  "unparsed": [
-   "a 100-level Political Science course"
-  ]
+  "all_of": [
+   [
+    "PLS 118",
+    "PLS 161",
+    "PLS 162",
+    "PLS 163",
+    "PLS 164"
+   ]
+  ],
+  "unparsed": []
  },
  "PLS 315": {
   "text": "a 100-level Political Science course except Pls 160 or a sociology gateway course",
-  "all_of": [],
-  "unparsed": [
-   "a 100-level Political Science course  or a sociology gateway course"
+  "all_of": [
+   [
+    "PLS 118",
+    "PLS 161",
+    "PLS 162",
+    "PLS 163",
+    "PLS 164"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "A sociology gateway course is also allowed instead; it costs the same one unit, so a PLS 100-level course is planned."
   ]
  },
  "PLS 321": {
   "text": "any 100-level Political Science course except 160",
-  "all_of": [],
-  "unparsed": [
-   "any 100-level Political Science course"
-  ]
+  "all_of": [
+   [
+    "PLS 118",
+    "PLS 161",
+    "PLS 162",
+    "PLS 163",
+    "PLS 164"
+   ]
+  ],
+  "unparsed": []
  },
  "PLS 322": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [],
-  "unparsed": [
-   "a 100-level Political Science course"
-  ]
+  "all_of": [
+   [
+    "PLS 118",
+    "PLS 161",
+    "PLS 162",
+    "PLS 163",
+    "PLS 164"
+   ]
+  ],
+  "unparsed": []
  },
  "PLS 325": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [],
-  "unparsed": [
-   "a 100-level Political Science course"
-  ]
+  "all_of": [
+   [
+    "PLS 118",
+    "PLS 161",
+    "PLS 162",
+    "PLS 163",
+    "PLS 164"
+   ]
+  ],
+  "unparsed": []
  },
  "PLS 326": {
   "text": "a100-level Political Science course except Pls 160",
-  "all_of": [],
-  "unparsed": [
-   "a100-level Political Science course"
-  ]
+  "all_of": [
+   [
+    "PLS 118",
+    "PLS 161",
+    "PLS 162",
+    "PLS 163",
+    "PLS 164"
+   ]
+  ],
+  "unparsed": []
  },
  "PLS 327": {
   "text": "a 100-level Political Science course except PLS 160",
-  "all_of": [],
-  "unparsed": [
-   "a 100-level Political Science course"
-  ]
+  "all_of": [
+   [
+    "PLS 118",
+    "PLS 161",
+    "PLS 162",
+    "PLS 163",
+    "PLS 164"
+   ]
+  ],
+  "unparsed": []
  },
  "PLS 328": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [],
-  "unparsed": [
-   "a 100-level Political Science course"
-  ]
+  "all_of": [
+   [
+    "PLS 118",
+    "PLS 161",
+    "PLS 162",
+    "PLS 163",
+    "PLS 164"
+   ]
+  ],
+  "unparsed": []
  },
  "PLS 331": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [],
-  "unparsed": [
-   "a 100-level Political Science course"
-  ]
+  "all_of": [
+   [
+    "PLS 118",
+    "PLS 161",
+    "PLS 162",
+    "PLS 163",
+    "PLS 164"
+   ]
+  ],
+  "unparsed": []
  },
  "PLS 335": {
   "text": "a a 100-level Political Science course (except PLS 160) or INS 161",
-  "all_of": [],
-  "unparsed": [
-   "a a 100-level Political Science course  or INS 161"
-  ]
+  "all_of": [
+   [
+    "INS 161",
+    "PLS 118",
+    "PLS 161",
+    "PLS 162",
+    "PLS 163",
+    "PLS 164"
+   ]
+  ],
+  "unparsed": []
  },
  "PLS 337": {
   "text": "a 100-level Political Science course except Pls 160",
-  "all_of": [],
-  "unparsed": [
-   "a 100-level Political Science course"
-  ]
+  "all_of": [
+   [
+    "PLS 118",
+    "PLS 161",
+    "PLS 162",
+    "PLS 163",
+    "PLS 164"
+   ]
+  ],
+  "unparsed": []
  },
  "PLS 359": {
   "text": "a 100-level Political Science course except Pls 160 or a sociology gateway course",
-  "all_of": [],
-  "unparsed": [
-   "a 100-level Political Science course  or a sociology gateway course"
+  "all_of": [
+   [
+    "PLS 118",
+    "PLS 161",
+    "PLS 162",
+    "PLS 163",
+    "PLS 164"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "A sociology gateway course is also allowed instead; it costs the same one unit, so a PLS 100-level course is planned."
   ]
  },
  "PSY 162": {

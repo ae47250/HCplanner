@@ -135,6 +135,12 @@
  ],
  "approximations": [
   {
+   "groupId": "education-studies-ba:57",
+   "notes": [
+    "CARD NOTE: Its entry says \"Course work is done in conjunction with EDU 315\" and the prerequisite is \"EDU 221 and permission of instructor\". EDU 315 requires admission to the Education program, which this major says it does not need; ask the Education Department how to enroll."
+   ]
+  },
+  {
    "groupId": "education-studies-ba:59",
    "notes": [
     "HAND CORRECTION (not read by the converter): The second cognate (PSY 244 or PSY 247) is already modelled by the next card line (60); nothing added here to avoid counting it twice."

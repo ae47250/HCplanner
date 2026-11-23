@@ -233,7 +233,7 @@
  },
  "nursing-bs:51": {
   "starts": "Upper-level nursing courses",
-  "note": "The card marks this line 'required' and lists seven courses with no count. All seven read as required: 1 (NUR 111) + 7 + 1 (NUR 462) + 6 cognates = 15 units, which matches the catalogue total 'of 15 units in addition to the 8.75 ASN units'.",
+  "note": "The card marks this line 'required' and lists seven courses with no count. All seven read as required: 1 (NUR 111) + 7 + 1 (NUR 462) + 6 cognates = 15 units, which matches the catalogue total 'of 15 units in addition to the 8.75 ASN units'. The 1+2+1 pathway also needs Ivy Tech's Associate of Science in Nursing: its 8.75 units are counted as 8.75 of the 35 and assumed to satisfy NO Hanover Core area (the catalogue does not say), so the free-course figure may be slightly low. No term plan is shown because the pathway has its own sequence.",
   "slots": [
    {
     "type": "all",
@@ -248,7 +248,8 @@
     ]
    }
   ],
-  "still_unmodelled": "the major is a 1+2+1 pathway that also requires Ivy Tech's Associate of Science in Nursing (18 NSGA courses, 8.75 units) on top of these 15 units; those units are not modelled, so the free-course figure is an OVERESTIMATE and the term plan is not meaningful for this pathway"
+  "extra_units": 8.75,
+  "no_term_plan": true
  },
  "sustainability-studies-ba:63": {
   "starts": "Culminating experience (choose 1)",
@@ -367,5 +368,29 @@
   "starts": "Any two of the following",
   "note": "Reason corrected only; nothing modelled.",
   "still_unmodelled": "the line mixes one named course (PSY 231) with two department-level pools (300-level KIP, 300-level HMS); the engine cannot yet combine a named course with department pools in one choice"
+ },
+ "french-ba:47": {
+  "starts": "French courses: 8 French courses",
+  "note": "Judgement: modelled as 8 French courses (not 115, 116 or 222), at least 3 numbered 300 or above, separate from the culminating FRE 457/471 line. The catalogue total of 9 major courses fits this reading (8 + culminating). French courses taught in English, if any, may be counted by the pool.",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 8,
+    "departments": [
+     "FRE"
+    ],
+    "exclude": [
+     "FRE 115",
+     "FRE 116",
+     "FRE 222"
+    ],
+    "min_at_level": [
+     {
+      "level": 300,
+      "n": 3
+     }
+    ]
+   }
+  ]
  }
 }

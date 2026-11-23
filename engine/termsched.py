@@ -25,6 +25,11 @@ def term_list(entry_year):
         out += [("Fall", y, entry_year + y), ("Winter", y, entry_year + y + 1), ("Spring/May", y, entry_year + y + 1)]
     return out  # (kind, year index 0-3, calendar year of the term)
 
+# Courses that must be finished by the end of Year 1 (index 0). Source: the 2026-27 catalogue, Education Program: EDU 221 is the
+# "Education Program gateway course" / "entry level course"; students "may apply as early as the winter of their first year with
+# the deadline being October 1 of their sophomore year", and formal admission is required for 300- and 400-level EDU courses.
+GATEWAY = {"EDU 221": 0}
+
 def standing_year(text):
     t = text.strip().lower()
     if re.search(r"permission|\bor a\b|\bor above or\b|major", t) and not re.match(r"^senior major status$", t): return None
@@ -53,6 +58,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
             if kind == "Spring/May": return False  # no stated term: assumed Fall or Winter
         if o and o.get("parity") and kind == "Spring/May" and (cal % 2 == 0) != (o["parity"] == "even"): return False
         if o and o.get("standing") == "senior" and yr < 3: return False
+        if c in GATEWAY and yr > GATEWAY[c]: return False
         for piece in (prereq.get(c) or {}).get("unparsed", []):
             sy = standing_year(piece)
             if sy is not None and yr < sy: return False
@@ -82,6 +88,11 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
             P += pulp.lpSum(sel.values()) >= 1
             for o in opts:
                 P += tt[c] >= tt[o] + 1 - 20 * (1 - sel[o])
+    gap = []
+    for c in taken:
+        for group in prereq.get(c, {}).get("all_of", []):
+            opts = [o for o in group if o in taken]
+            if len(group) == 1 and len(opts) == 1: gap.append(tt[c] - tt[opts[0]] - 1)  # always >= 0
     # objective: level ordering heuristic + even load
     Lmax = pulp.LpVariable("Lmax", lowBound=0)
     pen = []
@@ -93,7 +104,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     for t in T:
         if terms[t][0] != "Spring/May": P += pulp.lpSum(uni[c] * z[c, t] for c in courses) + f[t] <= Lmax
     # free courses go to Fall/Winter first; the one-course Spring/May terms only take what does not fit (my preference)
-    P += pulp.lpSum(pen) + 2.0 * Lmax + 0.3 * pulp.lpSum(f[t] for t in T if terms[t][0] == "Spring/May")
+    P += pulp.lpSum(pen) + 0.3 * pulp.lpSum(gap) + 2.0 * Lmax + 0.3 * pulp.lpSum(f[t] for t in T if terms[t][0] == "Spring/May")
     P.solve(pulp.HiGHS(msg=False))
     if pulp.LpStatus[P.status] != "Optimal":
         return None, ["SCHEDULE: no four-year placement satisfies the load limits, prerequisite order and term limits for this course set. "
@@ -103,6 +114,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         here = [c for c in courses if z[c, t].value() > 0.5]
         rows.append((terms[t], here, round(f[t].value() * 4) / 4))
     for c in taken:
+        if c in GATEWAY: notes.append(f"EDU GATEWAY: {c} is placed in Year 1 because the catalogue makes it the Education Program entry course and sets the application deadline at October 1 of sophomore year; 300- and 400-level EDU courses need formal admission first.")
         o = OFFER.get(c)
         if not o: continue
         t = next(t for t in T if z[c, t].value() > 0.5)

@@ -214,6 +214,7 @@ for f in sorted(glob.glob(os.path.join(cards, "*.md"))):
     cnt = collections.Counter(c.split()[0] for ln, _ in sec3 for c in expand_codes(re.sub(r"\(source:[^)]*\)", "", re.sub(r"<!--.*", "", ln))))
     primary = cnt.most_common(1)[0][0] if cnt else "?"
     base, tracks, unparsed, approx, seen = [], {}, [], [], set()
+    extras = {}
     for ln, mk in sec3:
         txt = re.sub(r"\s*<!--.*$", "", ln).strip()
         txt = re.sub(r"\s*\(source:[^)]*\)\s*$", "", txt).replace("- [catalogue] ", "").strip()
@@ -229,6 +230,8 @@ for f in sorted(glob.glob(os.path.join(cards, "*.md"))):
             if not txt.startswith(ov["starts"]): sys.exit(f"slot-overrides.json: {mk['groupId']} no longer matches the card text; review it")
             USED_OVERRIDES.add(mk["groupId"])
             approx.append({"groupId": mk["groupId"], "notes": ["HAND CORRECTION (not read by the converter): " + ov["note"]]})
+            if ov.get("extra_units"): extras["extra_units"] = extras.get("extra_units", 0) + ov["extra_units"]
+            if ov.get("no_term_plan"): extras["no_term_plan"] = True
             if ov.get("still_unmodelled"):
                 unparsed.append({"groupId": mk["groupId"], "text": txt[:300], "reason": ov["still_unmodelled"]})
             gid = mk["groupId"].split(":")[1]; sls = ov.get("slots", [])
@@ -249,6 +252,9 @@ for f in sorted(glob.glob(os.path.join(cards, "*.md"))):
         slot["id"] = mk["groupId"].split(":")[1]; slot["source"] = mk["groupId"]; slot["_text"] = txt; slot["label"] = label_of(txt)
         if note: approx.append({"groupId": mk["groupId"], "notes": note})
         if ln.lstrip().startswith("- [website]"): approx.append({"groupId": mk["groupId"], "notes": ["the course list comes from the department web page, not the catalogue requirement"]})
+        mnote = re.search(r"\bNote:\s*(.+?)\s*(?:\(source:|$)", txt)
+        if mnote and re.search(r"no 2026-27|not in the|does not|do not|conflict|unclear|differs|disagree|ambiguous|cannot|unable", mnote.group(1), re.I):
+            approx.append({"groupId": mk["groupId"], "notes": ["CARD NOTE: " + mnote.group(1)[:300]]})
         if re.search(r"our interpretation|our reading", txt): approx.append({"groupId": mk["groupId"], "notes": ["the card itself says this line rests on its own interpretation of the catalogue (see the line text)"]})
         if isinstance(mk["tracks"], list):
             for t in mk["tracks"]: tracks.setdefault(t, []).append(slot)
@@ -262,7 +268,7 @@ for f in sorted(glob.glob(os.path.join(cards, "*.md"))):
     for group in [base] + list(tracks.values()):
         for sl in group: sl.pop("_text", None); sl.pop("_ov", None)
     spec = {"id": cid, "name": name, "auto": True, "source": f"HC-PF card {cid}, section 3", "slots": base,
-            "tracks": tracks or None, "unparsed": unparsed, "approximations": approx}
+            "tracks": tracks or None, "unparsed": unparsed, "approximations": approx, **extras}
     json.dump(spec, open(os.path.join(outdir, cid + ".json"), "w"), indent=1)
     summary.append((cid, len(unparsed)))
 clean = sum(1 for s in summary if s[1] == 0)

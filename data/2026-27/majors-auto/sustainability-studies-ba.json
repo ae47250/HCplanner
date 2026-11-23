@@ -80,6 +80,12 @@
  ],
  "approximations": [
   {
+   "groupId": "sustainability-studies-ba:60",
+   "notes": [
+    "CARD NOTE: BIO 161 is open only to first-year students. BIO 165 does not lead on: BIO 185 needs BIO 161, and BIO 231, 312 and 315 need BIO 185, so with BIO 165 the biology electives BIO 312 and 315 are out of reach unless the department waives BIO 161."
+   ]
+  },
+  {
    "groupId": "sustainability-studies-ba:63",
    "notes": [
     "HAND CORRECTION (not read by the converter): SUST 457 and SUST 471 are printed here but have no 2026-27 catalogue entry. Modelled as one course of an ASSUMED 1 unit, offered Fall or Winter; the real unit value and term are unknown."
