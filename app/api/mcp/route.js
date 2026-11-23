@@ -21,7 +21,7 @@ async function handle(request) {
     const { rateLimited } = await checkRateLimit("hcplanner-mcp", { request, timeout: 2000 });
     if (rateLimited) return Response.json({ error: "Too many planning requests. Try again shortly." }, { status: 429 });
   } catch { /* no rule configured yet: allow */ }
-  try { if (request.method === "POST") { const b = await request.clone().json(); if (b && b.method === "initialize") console.log("MCP_INIT_CLIENT", JSON.stringify({ client: b.params?.clientInfo, capabilities: b.params?.capabilities })); } } catch {}
+  try { if (request.method === "POST") { const b = await request.clone().json(); const items = Array.isArray(b) ? b : [b]; for (const m of items) console.log("MCP_REQ", m?.method, m?.method === "initialize" ? JSON.stringify({ client: m.params?.clientInfo, capabilities: m.params?.capabilities }) : "", "ua=" + (request.headers.get("user-agent") || "")); } } catch {}
   const origin = new URL(request.url).origin;
   const handler = createMcpHandler(server => {
     server.registerTool("list_majors", {
