@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v1.html";
+const FORM_URI = "ui://hcplanner/planner-v2.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -67,7 +67,7 @@ async function handle(request) {
       return text("The HCplanner form is now showing. The student will choose the start term, major, concentration and math placement there and press \"Show my plan\". Do not guess these answers and do not describe a plan yet. In one short sentence, tell the student to fill in the form.", { majors, prefill_major: prefill });
     });
     server.registerTool("list_majors", {
-      description: "List every Hanover College major with its versions (tracks) and whether all of its requirements are counted yet. Call this first to get valid major ids.",
+      description: "List every Hanover College major with its versions (tracks) and whether all of its requirements are counted yet. Use it to answer questions about which majors exist; to plan, call open_planner.",
       inputSchema: z.object({})
     }, async () => {
       const { ok, body } = await getJson(origin, "/api/majors");

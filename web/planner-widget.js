@@ -33,8 +33,8 @@ const root = document.createElement("div");
 root.className = "wrap";
 root.innerHTML = `
   <h2>HCplanner</h2>
-  <p>I show a four-year plan for one Hanover major plus the Hanover Core, and how many classes you get to pick yourself.</p>
-  <p class="muted">You need 35 course units to graduate. Your major and the Core use some. The rest are free: classes you choose. I assume no college credits yet; if you have AP or dual credit, your real number may be higher.</p>
+  <p>See a four-year plan for one Hanover major plus the Hanover Core (the classes every Hanover student takes), and how many classes you get to pick yourself.</p>
+  <p class="muted">You need 35 classes (course units) to graduate. Your major and the Core use some. The rest are your choice. I assume no college credits yet; if you have AP or dual credit, your real number may be higher.</p>
   <label for="term">Which fall do you start?</label>
   <select id="term">
     <option value="2026">Fall 2026</option><option value="2027">Fall 2027</option><option value="2028">Fall 2028</option><option value="2029">Fall 2029</option><option value="2030">Fall 2030</option>
@@ -85,17 +85,17 @@ function termRows(planText) {
   const re = /Year (\d) (Fall|Winter|Spring\/May)\s+(\d{4}): (.*?)\s{2,}([\d.]+) required \+ ([\d.]+) free/g;
   let m;
   while ((m = re.exec(planText))) {
-    const season = m[2] === "Spring/May" ? "May" : m[2];
+    const season = m[2] === "Spring/May" ? "Spring (May)" : m[2];
     const courses = m[4].trim() === "-" ? "" : m[4].trim();
     const free = parseFloat(m[6]);
-    const freeTxt = free > 0 ? `${free} free` : "";
+    const freeTxt = free > 0 ? `${free} your choice` : "";
     rows.push({ term: `${season} ${m[3]}`, text: [courses, freeTxt].filter(Boolean).join(" + ") || "—" });
   }
   return rows;
 }
 
 function notes(planText) {
-  const i = planText.indexOf("ADVISOR NOTES");
+  const i = planText.search(/^ADVISOR NOTES\s*$/m);
   if (i < 0) return [];
   return planText.slice(i).split("\n").slice(1).map((l) => l.replace(/^\s*\d+\.\s*/, "").trim()).filter(Boolean);
 }
@@ -114,9 +114,10 @@ function render(result) {
   $("out").innerHTML = `
     <p class="big">${upper ? "At most " : ""}${esc(n)} of 35</p>
     <p>classes are yours to choose in <b>${esc(d.name)}${d.track ? " – " + esc(d.track) : ""}</b>. The rest go to the major and the Core.</p>
-    <p class="muted">This is the careful number: it counts each class toward only one requirement.</p>
-    ${upper ? `<div class="warn">Some requirements of this major are not counted yet, so your real number is lower.</div>` : ""}
+    <p class="muted">Some classes may count twice (major and Core). If the Registrar allows that, you get a few more choices than this.</p>
+    ${upper ? `<div class="warn">This planner doesn't include every requirement for this major yet. Expect fewer choices than shown.</div>` : ""}
     ${d.requires_second_major ? `<div class="warn">This major also needs a second major in a teaching subject. That is not in this plan.</div>` : ""}
+    ${rows.length ? "" : `<div class="warn">No four-year schedule fits this plan. See the notes below and talk to your advisor.</div>`}
     <table>${rows.map((r) => `<tr><td class="t">${esc(r.term)}</td><td>${esc(r.text)}</td></tr>`).join("")}</table>
     <p class="muted">The order of classes is a suggestion. Where the Core offers many choices, the class shown is one example.</p>
     ${ns.length ? `<details><summary>Notes to check with your advisor (${ns.length})</summary><ol>${ns.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></details>` : ""}
@@ -128,6 +129,11 @@ const app = new App({ name: "HCplanner form", version: "1.0.0" });
 
 app.ontoolresult = (result) => {
   const d = (result && result.structuredContent) || {};
+  if (result && result.isError) {
+    $("major").innerHTML = `<option value="">Could not load majors</option>`;
+    $("out").innerHTML = `<p class="err">Could not load the majors. Ask ChatGPT to open the planner again.</p>`;
+    return;
+  }
   if (Array.isArray(d.majors)) {
     majors = d.majors;
     prefill = d.prefill_major || "";
