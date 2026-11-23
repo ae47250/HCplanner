@@ -14,7 +14,24 @@ const css = `
   .radios label { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; margin: 2px 14px 2px 0; }
   button { margin-top: 14px; padding: 9px 16px; font: inherit; font-weight: 600; border: 0; border-radius: 999px; background: #0b6b3a; color: #fff; cursor: pointer; }
   button:disabled { opacity: .5; cursor: default; }
-  .big { font-size: 28px; font-weight: 700; margin: 10px 0 0; }
+  .big { font-size: 26px; font-weight: 700; margin: 8px 0 6px; }
+  .bigsub { font-size: 15px; font-weight: 400; }
+  #summary { margin: 4px 0 0; font-size: 14px; }
+  #summary a { margin-left: 6px; color: inherit; }
+  .year { margin-top: 10px; }
+  .yh { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
+  .term { display: flex; gap: 10px; font-size: 14px; padding: 2px 0; }
+  .tn { width: 52px; flex: none; opacity: .72; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 13px; line-height: 20px; white-space: nowrap; }
+  .chip.major { background: rgba(11,107,58,.16); border: 1px solid rgba(11,107,58,.45); }
+  .chip.core { background: rgba(37,99,235,.13); border: 1px solid rgba(37,99,235,.4); }
+  .chip.free { border: 1px dashed rgba(128,128,128,.7); opacity: .8; }
+  .legend { display: flex; gap: 6px; margin-top: 8px; font-size: 12px; }
+  .term { align-items: flex-start; }
+  .tn { padding-top: 1px; }
+  button.link { background: none; color: inherit; padding: 0; margin-top: 8px; font-weight: 600; text-decoration: underline; border-radius: 0; }
+  .next { margin-top: 10px; font-size: 14px; }
   .warn { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: rgba(230,160,0,.15); font-size: 14px; }
   .err { margin-top: 10px; color: #c0392b; }
   table { border-collapse: collapse; width: 100%; margin-top: 10px; font-size: 14px; }
@@ -33,8 +50,9 @@ const root = document.createElement("div");
 root.className = "wrap";
 root.innerHTML = `
   <h2>HCplanner</h2>
-  <p>See a four-year plan for one Hanover major plus the Hanover Core (the classes every Hanover student takes), and how many classes you get to pick yourself.</p>
-  <p class="muted">You need 35 classes (course units) to graduate. Your major and the Core use some. The rest are your choice. I assume no college credits yet; if you have AP or dual credit, your real number may be higher.</p>
+  <p class="formpart">See a four-year plan for one Hanover major plus the Hanover Core (the classes every Hanover student takes), and how many classes you get to pick yourself.</p>
+  <p class="muted formpart">You need 35 classes (course units) to graduate. Your major and the Core use some. The rest are your choice. I assume no college credits yet; if you have AP or dual credit, your real number may be higher.</p>
+  <div class="formpart">
   <label for="term">Which fall do you start?</label>
   <select id="term">
     <option value="2026">Fall 2026</option><option value="2027">Fall 2027</option><option value="2028">Fall 2028</option><option value="2029">Fall 2029</option><option value="2030">Fall 2030</option>
@@ -52,6 +70,8 @@ root.innerHTML = `
     <label><input type="radio" name="math" value="calc"> Calculus</label>
   </div>
   <button id="go" disabled>Show my plan</button>
+  </div>
+  <p id="summary" hidden></p>
   <div id="out"></div>
 `;
 document.body.append(root);
@@ -86,17 +106,43 @@ function onMajor() {
 $("major").addEventListener("change", onMajor);
 
 function termRows(planText) {
+  // One entry per term: { year, term, courses, free }. Fractions under 1 free unit are dropped (they come from quarter-unit courses).
   const rows = [];
   const re = /Year (\d) (Fall|Winter|Spring\/May)\s+(\d{4}): (.*?)\s{2,}([\d.]+) required \+ ([\d.]+) free/g;
   let m;
   while ((m = re.exec(planText))) {
-    const season = m[2] === "Spring/May" ? "Spring (May)" : m[2];
-    const courses = m[4].trim() === "-" ? "" : m[4].trim();
-    const free = parseFloat(m[6]);
-    const freeTxt = free > 0 ? `${free} your choice` : "";
-    rows.push({ term: `${season} ${m[3]}`, text: [courses, freeTxt].filter(Boolean).join(" + ") || "—" });
+    const courses = m[4].trim() === "-" ? [] : m[4].split(",").map((x) => x.trim()).filter((x) => x && x !== "FY 101");
+    const free = Math.floor(parseFloat(m[6]) + 1e-9);
+    if (!courses.length && !free) continue;
+    rows.push({ year: Number(m[1]), term: m[2] === "Spring/May" ? "May" : m[2], courses, free });
   }
   return rows;
+}
+
+function courseKinds(planText) {
+  // From the course table: a course with an entry in the "major-slot" column counts toward the major; the rest are Core.
+  const kinds = {};
+  const lines = planText.split("\n");
+  const h = lines.findIndex((l) => l.startsWith("course") && l.includes("major-slot"));
+  if (h < 0) return kinds;
+  const a = lines[h].indexOf("major-slot"), b = lines[h].indexOf("Knowledge");
+  for (const l of lines.slice(h + 1)) {
+    const m = l.match(/^([A-Z]{2,5} \d{3}[A-Z]?)\s/);
+    if (!m) { if (l.startsWith("units used")) break; continue; }
+    kinds[m[1]] = l.slice(a, b).trim() ? "major" : "core";
+  }
+  return kinds;
+}
+
+function yearBlock(rows, y, startYear, kinds) {
+  const r = rows.filter((x) => x.year === y);
+  if (!r.length) return "";
+  const line = (x) => {
+    const chips = x.courses.map((c) => `<span class="chip ${kinds[c] || "core"}">${esc(c)}</span>`);
+    for (let i = 0; i < x.free; i++) chips.push(`<span class="chip free">your choice</span>`);
+    return `<div class="term"><span class="tn">${x.term}</span><span class="chips">${chips.join("")}</span></div>`;
+  };
+  return `<div class="year"><div class="yh">Year ${y} <span class="muted">${startYear + y - 1}–${String(startYear + y).slice(2)}</span></div>${r.map(line).join("")}</div>`;
 }
 
 function notes(planText) {
@@ -105,28 +151,38 @@ function notes(planText) {
   return planText.slice(i).split("\n").slice(1).map((l) => l.replace(/^\s*\d+\.\s*/, "").trim()).filter(Boolean);
 }
 
-function render(result) {
+function showForm(show) {
+  root.querySelectorAll(".formpart").forEach((el) => { el.hidden = !show; });
+  $("summary").hidden = show;
+}
+
+function render(result, args) {
   const d = result.structuredContent || {};
   if (result.isError || d.error) {
     const msg = d.error || (result.content && result.content[0] && result.content[0].text) || "The planner could not run.";
     $("out").innerHTML = `<p class="err">${esc(msg)}</p>`;
     return;
   }
-  const n = d.free_courses;
   const upper = d.free_courses_is_overestimate;
   const rows = termRows(d.plan_text || "");
   const ns = notes(d.plan_text || "");
+  const mathName = { basic: "math not taken / not sure", precalc: "Precalculus", calc: "Calculus" }[args.math_placement];
+  $("summary").innerHTML = `<b>${esc(d.name)}${d.track ? " – " + esc(d.track) : ""}</b> · Fall ${args.entry_year} · ${mathName} <a href="#" id="edit">Change</a>`;
+  showForm(false);
+  $("edit").onclick = (e) => { e.preventDefault(); showForm(true); };
+  const kinds = courseKinds(d.plan_text || "");
+  const years = [1, 2, 3, 4].map((y) => yearBlock(rows, y, args.entry_year, kinds)).join("");
   $("out").innerHTML = `
-    <p class="big">${upper ? "At most " : ""}${esc(n)} of 35</p>
-    <p>classes are yours to choose in <b>${esc(d.name)}${d.track ? " – " + esc(d.track) : ""}</b>. The rest go to the major and the Core.</p>
-    <p class="muted">Some classes may count twice (major and Core). If the Registrar allows that, you get a few more choices than this.</p>
+    <p class="big">${upper ? "At most " : ""}${esc(d.free_courses)} of 35 <span class="bigsub">classes are your choice</span></p>
     ${upper ? `<div class="warn">This planner doesn't include every requirement for this major yet. Expect fewer choices than shown.</div>` : ""}
     ${d.requires_second_major ? `<div class="warn">This major also needs a second major in a teaching subject. That is not in this plan.</div>` : ""}
-    ${rows.length ? "" : `<div class="warn">No four-year schedule fits this plan. See the notes below and talk to your advisor.</div>`}
-    <table>${rows.map((r) => `<tr><td class="t">${esc(r.term)}</td><td>${esc(r.text)}</td></tr>`).join("")}</table>
-    <p class="muted">The order of classes is a suggestion. Where the Core offers many choices, the class shown is one example.</p>
-    ${ns.length ? `<details><summary>Notes to check with your advisor (${ns.length})</summary><ol>${ns.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></details>` : ""}
-    <p><b>Next step:</b> take this plan to your advisor and confirm it with the Registrar before you register. You can change any answer above and press the button again.</p>
+    ${rows.length ? `<div class="legend"><span class="chip major">Major</span><span class="chip core">Core</span><span class="chip free">your choice</span></div>` + years
+      : `<div class="warn">No four-year schedule fits this plan. See the notes below and talk to your advisor.</div>`}
+    <details><summary>Fine print${ns.length ? " and advisor notes (" + ns.length + ")" : ""}</summary>
+      <p class="muted">The order of classes is a suggestion. Where the Core offers many choices, the class shown is one example. This number counts each class once; if the Registrar lets some classes count for both the major and the Core, you get a few more choices.</p>
+      ${ns.length ? `<ol>${ns.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
+    </details>
+    <p class="next"><b>Next step:</b> take this to your advisor before you register.</p>
   `;
 }
 
@@ -162,7 +218,7 @@ $("go").addEventListener("click", async () => {
   $("out").innerHTML = "";
   try {
     const result = await app.callServerTool({ name: "plan_major", arguments: args });
-    render(result);
+    render(result, args);
     const text = (result.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n");
     await app.updateModelContext({
       content: [{ type: "text", text: `The student filled in the HCplanner form: start Fall ${args.entry_year}, major ${major}${args.track ? " (" + args.track + ")" : ""}, math placement ${args.math_placement}. The card is showing this result:\n\n${text}` }]
