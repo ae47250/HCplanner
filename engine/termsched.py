@@ -29,6 +29,8 @@ def term_list(entry_year):
 # "Education Program gateway course" / "entry level course"; students "may apply as early as the winter of their first year with
 # the deadline being October 1 of their sophomore year", and formal admission is required for 300- and 400-level EDU courses.
 GATEWAY = {"EDU 221": 0}
+# catalogue: ECO 113 and 114 are "highly recommended by the end of sophomore year" (year index 0 = Year 1, 1 = Year 2)
+LATEST = {"ECO 113": 1, "ECO 114": 1}
 
 def standing_year(text):
     t = text.strip().lower()
@@ -59,6 +61,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         if o and o.get("parity") and kind == "Spring/May" and (cal % 2 == 0) != (o["parity"] == "even"): return False
         if o and o.get("standing") == "senior" and yr < 3: return False
         if c in GATEWAY and yr > GATEWAY[c]: return False
+        if c in LATEST and yr > LATEST[c]: return False
         for piece in (prereq.get(c) or {}).get("unparsed", []):
             sy = standing_year(piece)
             if sy is not None and yr < sy: return False
