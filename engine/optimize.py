@@ -259,6 +259,21 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
             u = sum(0.5 if c == "FY 101" else units(c) for c in here)
             print(f"  Year {yr + 1} {kind:10} {cal}: {', '.join(here) or '-':58} {u:g} required + {fr:g} free = {u + fr:g} of {cap:g}")
 
+# --- Machine-readable plan for the independent oracle (tests/oracle/check_plan.py) ---
+_PJ = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--plan-json=")), None)
+if _PJ:
+    json.dump({
+        "major_spec": sys.argv[1], "major_id": major.get("id"), "track": track, "math": MATH,
+        "major_knowledge_overlap": A1, "multi_knowledge": not A2,
+        "entry_year": int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026)),
+        "taken": taken,
+        "major_slots": [[cc, s] for (cc, s), v in m.items() if v.value() > 0.5],
+        "knowledge": [[cc, a] for (cc, a), v in k.items() if v.value() > 0.5],
+        "units_used": used, "extra_units": EXTRA,
+        "terms": None if sched_rows is None else [{"kind": kind, "year": yr + 1, "calendar": cal, "courses": here, "free": fr} for (kind, yr, cal), here, fr in sched_rows],
+        "no_term_plan": bool(major.get("no_term_plan")) or "--no-schedule" in sys.argv,
+    }, open(_PJ, "w"), indent=1)
+
 # --- Advisor notes: everything in this plan that rests on an assumption or an open question ---
 notes = []
 used_a1 = [c for c, u, ms, ks, sk, conf in rows if ms and ks]

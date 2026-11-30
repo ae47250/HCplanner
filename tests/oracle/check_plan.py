@@ -1,0 +1,286 @@
+"""HCplanner oracle: an independent check of one finished plan.
+
+Written separately from engine/optimize.py and engine/termsched.py and never imports them. It reads only the
+2026-27 data files and the plan file the engine writes (--plan-json). It re-derives every rule from the data and
+the catalogue rules listed below, and reports each broken rule with the course, requirement and source.
+
+The planner hands over its course list and which requirement each course fills; the oracle checks that this
+hand-over really meets every requirement (a "certifying" check: Mehlhorn and colleagues, "Certifying algorithms",
+Computer Science Review 2011). It does not search for a better plan.
+
+Rules checked (source in brackets):
+  Major / minor  every requirement line met with eligible courses; a course fills at most one line per program
+                 (program data built from HC-PF cards and the catalogue)
+  Minors         at least 3 courses of each minor used for no other program; minor overlap limits; no minor in the
+                 major's discipline; at most two minors (catalogue p.11-12, "Opportunity for a Minor", "Completing
+                 Multiple Programs", and each minor's own sentence)
+  Core           LA 2, HS 2 (different disciplines), PP 1, RP 1, SM/SL 3 in different disciplines with at least 1 SL,
+                 WL two-course sequence in one language; W1, W2, S, CP, QL, HW; First-Year Seminar 0.5
+                 ("The Hanover Core Curriculum", Summary)
+  Units          units used = courses + seminar + repeats; free = 35 - used (Graduation Requirements: 35 units)
+  Term plan      every course once; prerequisites in an earlier term; catalogue term limits; loads (4 units Fall and
+                 Winter, 1 in Spring/May, at least 3 in Fall and Winter, 4.5 Fall and 5.5 Winter+Spring including
+                 extras) (Course Load); seminar first Fall; standing; owner rules: 100-level language in Years 1-2,
+                 Core HFA course in Year 3
+  Choices        no course needing permission, taught off campus or abroad, with travel, or in another language,
+                 unless the program names it or draws from its department (restricted-courses.json)
+Usage: python3 tests/oracle/check_plan.py plan.json   (exit 0 = no problems)
+"""
+import json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+D = os.path.join(ROOT, "data", "2026-27")
+def load(name): return json.load(open(os.path.join(D, name)))
+
+CORE = load("core-map.json")["courses"]
+CAT = load("catalogue-courses.json")
+PRE = load("prerequisites.json")
+for code, o in load("prerequisite-overrides.json").items():
+    if code.startswith("_"): continue
+    PRE[code] = {**PRE[code], "all_of": [g + [o["option"]] if o["add_option_to_group_containing"] in g and o["option"] not in g else g for g in PRE[code]["all_of"]]}
+OFF = load("offerings.json")
+OFF.update({k: v for k, v in load("offering-overrides.json").items() if not k.startswith("_")})
+CROSS = [tuple(p["courses"]) for p in load("cross-listed.json")]
+TWINS = {}
+for a, b in CROSS:
+    TWINS.setdefault(a, set()).add(b); TWINS.setdefault(b, set()).add(a)
+for a, b in CROSS:  # a cross-listed course shares its prerequisite
+    if a not in PRE and b in PRE: PRE[a] = PRE[b]
+    if b not in PRE and a in PRE: PRE[b] = PRE[a]
+NOT_FOR_MAJOR = load("not-for-major.json")
+RESTRICTED = {c for c in load("restricted-courses.json") if not c.startswith("_")}
+GENERIC = re.compile(r"directed study|internship|special topics|senior thesis|independent study|research|practicum|student teaching|tutorial|topics in", re.I)
+
+def units(c):
+    if c == "FY 101": return 0.5
+    return (CORE.get(c) or {}).get("units") or (CAT.get(c) or {}).get("units") or 1.0
+def dept(c): return c.split()[0]
+def depts(c): return {dept(c)} | {dept(t) for t in TWINS.get(c, ())}
+def level(c): return int(re.search(r"\d", c.split()[1]).group()) * 100
+def areas(c): return set((CORE.get(c) or {}).get("areas") or [])
+def extra_load(c): return c.startswith("HFA ") or (c.startswith("MUS ") and units(c) < 1)
+
+def program_slots(spec, track):
+    if spec.get("tracks"):
+        base = spec["common"] if "common" in spec else spec.get("slots", [])
+        return base + spec["tracks"][track]
+    return spec.get("slots", [])
+
+def named_courses(slots):
+    out = set()
+    for s in slots:
+        out |= set(s.get("courses") or [])
+        for g in s.get("groups", []):
+            for term in g: out |= set(term)
+    return out
+
+def eligible(s, c, named):
+    """Can course c count toward slot s? Re-derived from the slot's own fields."""
+    if s["type"] == "choose_group":
+        return any(c in term for g in s["groups"] for term in g)
+    if "departments" in s or "department" in s:
+        ds = s.get("departments") or [s["department"]]
+        if not (depts(c) & set(ds)) and dept(c) not in ds: return False
+        if not s.get("include_named") and c in named: return False
+        if units(c) < 1: return False
+        if GENERIC.search((CAT.get(c) or {}).get("title") or ""): return False
+        if c in NOT_FOR_MAJOR or c in s.get("exclude", []): return False
+        if not (CAT.get(c) or CORE.get(c)): return False
+    elif c not in (s.get("courses") or []):
+        return False
+    if s["type"] != "all" or ("departments" in s or "department" in s):
+        if level(c) < s.get("min_each_level", 0): return False
+        if s.get("only_level") is not None and level(c) != s["only_level"]: return False
+    return True
+
+def check_program(label, spec, track, assign, problems):
+    """assign: {course: slot_id} for this program."""
+    slots = program_slots(spec, track)
+    by_id = {s["id"]: s for s in slots}
+    named = named_courses(slots)
+    for c, sid in assign.items():
+        if sid not in by_id: problems.append(f"{label}: {c} is assigned to unknown requirement '{sid}'"); continue
+        if not eligible(by_id[sid], c, named): problems.append(f"{label}: {c} does not count toward '{sid}' ({by_id[sid].get('source')})")
+    for s in slots:
+        got = [c for c, sid in assign.items() if sid == s["id"] and eligible(s, c, named)]
+        src = s.get("source", "")
+        if s["type"] == "all":
+            missing = [c for c in s["courses"] if c not in got]
+            if missing: problems.append(f"{label}: requirement '{s['id']}' needs {', '.join(missing)} ({src})")
+        elif s["type"] == "choose":
+            if len(got) < s["n"]: problems.append(f"{label}: requirement '{s['id']}' needs {s['n']} courses, has {len(got)} ({src})")
+        elif s["type"] == "choose_group":
+            if not any(all(any(c in got for c in term) for term in g) for g in s["groups"]):
+                problems.append(f"{label}: requirement '{s['id']}' has no complete option ({src})")
+        if s.get("min_outside_department"):
+            o = s["min_outside_department"]
+            if sum(1 for c in got if dept(c) != o["department"]) < o["n"]:
+                problems.append(f"{label}: '{s['id']}' needs {o['n']} course(s) outside {o['department']} ({src})")
+        if s.get("max_100_level") is not None and sum(1 for c in got if level(c) == 100) > s["max_100_level"]:
+            problems.append(f"{label}: '{s['id']}' allows at most {s['max_100_level']} 100-level course(s) ({src})")
+        for ml in s.get("min_at_level", []):
+            if sum(1 for c in got if level(c) >= ml["level"]) < ml["n"]:
+                problems.append(f"{label}: '{s['id']}' needs {ml['n']} at {ml['level']}-level or above ({src})")
+        for ml in s.get("min_at_exact_level", []):
+            if sum(1 for c in got if level(c) == ml["level"]) < ml["n"]:
+                problems.append(f"{label}: '{s['id']}' needs {ml['n']} at the {ml['level']} level ({src})")
+    return named
+
+def check(plan):
+    p = []
+    taken = list(plan["taken"])
+    tset = set(taken)
+    if len(tset) != len(taken): p.append("a course appears twice in the course list")
+    for a, b in CROSS:
+        if a in tset and b in tset: p.append(f"{a} and {b} are the same course under two numbers; both are listed")
+
+    # --- programs ---
+    major_spec = json.load(open(os.path.join(ROOT, plan["major_spec"])))
+    m_assign = {}
+    for c, sid in plan["major_slots"]:
+        if c in m_assign: p.append(f"major: {c} fills two requirement lines ('{m_assign[c]}' and '{sid}')")
+        m_assign[c] = sid
+        if c not in tset: p.append(f"major: {c} is counted but not in the course list")
+    named = check_program("major", major_spec, plan.get("track"), m_assign, p)
+    allowed_named = set(named)
+    allowed_depts = {d for s in program_slots(major_spec, plan.get("track")) for d in (s.get("departments") or ([s["department"]] if s.get("department") else []))}
+
+    minors = plan.get("minors") or []
+    if len(minors) > 2: p.append("more than two minors (catalogue: up to two minors)")
+    minor_assigns = []
+    for mn in minors:
+        spec = json.load(open(os.path.join(ROOT, mn["spec"])))
+        lab = f"minor {spec['id']}"
+        a = {}
+        for c, sid in mn["slots"]:
+            if c in a: p.append(f"{lab}: {c} fills two requirement lines")
+            a[c] = sid
+            if c not in tset: p.append(f"{lab}: {c} is counted but not in the course list")
+        allowed_named |= check_program(lab, spec, None, a, p)
+        allowed_depts |= {d for s in spec.get("slots", []) for d in (s.get("departments") or ([s["department"]] if s.get("department") else []))}
+        minor_assigns.append((spec, a))
+        if plan["major_id"] in spec.get("not_with_majors", []):
+            p.append(f"{lab}: the catalogue does not allow this minor with the {plan['major_id']} major ({spec.get('not_with_majors_source', '')})")
+    for i, (spec, a) in enumerate(minor_assigns):
+        others = set(m_assign) | {c for j, (_, b) in enumerate(minor_assigns) if j != i for c in b}
+        unique = [c for c in a if c not in others]
+        if len(unique) < 3: p.append(f"minor {spec['id']}: only {len(unique)} course(s) used for no other program; the catalogue requires 3 (Completing Multiple Programs)")
+        lim = spec.get("max_shared")
+        if lim is not None:
+            req_by_major = named_courses([s for s in program_slots(major_spec, plan.get("track")) if s["type"] == "all"])
+            shared = [c for c in a if c in others and c not in req_by_major]
+            if len(shared) > lim: p.append(f"minor {spec['id']}: {len(shared)} courses shared with another program; its catalogue sentence allows {lim} ({spec.get('max_shared_source', '')})")
+
+    # --- Core ---
+    kn = {}
+    for c, ar in plan["knowledge"]:
+        kn.setdefault(c, []).append(ar)
+        if c not in tset: p.append(f"Core: {c} is counted for {ar} but not in the course list")
+        ok = ("SM" in areas(c) or "SL" in areas(c)) if ar == "SMSL" else ar in areas(c)
+        if not ok: p.append(f"Core: {c} does not carry {ar} (core-map.json)")
+    if not plan.get("multi_knowledge"):
+        for c, ars in kn.items():
+            if len(ars) > 1: p.append(f"Core: {c} counted for two Knowledge areas {ars}")
+    if not plan.get("major_knowledge_overlap"):
+        for c in kn:
+            if c in m_assign: p.append(f"Core: {c} counted for both the major and the Core (plan says no overlap)")
+    need = {"LA": 2, "HS": 2, "PP": 1, "RP": 1, "SMSL": 3, "WL": 2}
+    for ar, n in need.items():
+        cs = [c for c, ars in kn.items() if ar in ars]
+        if len(cs) < n: p.append(f"Core: {ar} needs {n}, has {len(cs)}")
+        if ar in ("LA", "HS", "SMSL"):
+            seen = {}
+            for c in cs:
+                for d in depts(c):
+                    if d in seen: p.append(f"Core: {ar} courses {seen[d]} and {c} are from the same discipline ({d})")
+                    seen[d] = c
+    if not any("SL" in areas(c) for c, ars in kn.items() if "SMSL" in ars): p.append("Core: no lab science (SL) among the Scientific courses")
+    wl = [c for c, ars in kn.items() if "WL" in ars]
+    if wl and (len({dept(c) for c in wl}) != 1 or sorted(c.split()[1] for c in wl) != ["115", "116"]):
+        p.append(f"Core: World Language should be 115 and 116 in one language, got {wl} (planner assumption A4; catalogue: two-course sequence)")
+    for sk in ["W1", "W2", "S", "CP", "QL", "HW"]:
+        if not any(sk in areas(c) for c in taken): p.append(f"Core: no course meets {sk}")
+
+    # --- units ---
+    used = sum(units(c) for c in taken) + 0.5 + plan.get("extra_units", 0)
+    if abs(used - plan["units_used"]) > 1e-6: p.append(f"units: oracle counts {used:g}, plan says {plan['units_used']:g}")
+
+    # --- prerequisites (whole plan) ---
+    plc = {"placement:precalc": plan["math"] in ("precalc", "calc"), "placement:calc": plan["math"] == "calc"}
+    for c in taken:
+        for g in (PRE.get(c) or {}).get("all_of", []):
+            if any(plc.get(o) for o in g): continue
+            if not any(o in tset for o in g): p.append(f"prerequisite: {c} needs one of {g}, none is in the plan")
+
+    # --- choices the student cannot simply make ---
+    for c in taken:
+        if c in RESTRICTED and c not in allowed_named and dept(c) not in allowed_depts:
+            p.append(f"choice: {c} needs permission, travel, off-campus study or another language, and no program names it")
+        o = OFF.get(c) or {}
+        if o.get("pattern") == "rare" and c not in allowed_named: p.append(f"choice: {c} is rarely offered and no program names it")
+
+    # --- term plan ---
+    terms = plan.get("terms")
+    if terms is None:
+        if not plan.get("no_term_plan"): p.append("term plan: missing")
+        return p
+    when = {}
+    for i, t in enumerate(terms):
+        for c in t["courses"]:
+            if c in when: p.append(f"term plan: {c} placed twice")
+            when[c] = (i, t)
+    for c in taken + ["FY 101"]:
+        if c not in when: p.append(f"term plan: {c} is not placed in any term")
+    for c in when:
+        if c not in tset and c != "FY 101": p.append(f"term plan: {c} is placed but not in the course list")
+    free_total = 0.0
+    for i, t in enumerate(terms):
+        here = t["courses"]; free = t["free"]; free_total += free
+        core_units = sum(units(c) for c in here if not extra_load(c))
+        all_units = sum(units(c) for c in here)
+        if t["kind"] == "Spring/May":
+            if core_units > 1 + 1e-9: p.append(f"load: {t['kind']} {t['calendar']} has {core_units:g} units (limit 1)")
+            if core_units + free < 1 - 1e-9: p.append(f"load: {t['kind']} {t['calendar']} is not planned (every May term has 1 unit)")
+        else:
+            if core_units + free > 4 + 1e-9: p.append(f"load: {t['kind']} {t['calendar']} has {core_units + free:g} units (limit 4)")
+            if sum(1 for c in here if units(c) >= 1 and not extra_load(c)) > 4: p.append(f"load: {t['kind']} {t['calendar']} has more than 4 full courses")
+            if all_units + free < 3 - 1e-9: p.append(f"load: {t['kind']} {t['calendar']} has {all_units + free:g} units (full time needs 3)")
+            if t["kind"] == "Fall" and all_units + free > 4.5 + 1e-9: p.append(f"load: Fall {t['calendar']} over 4.5 units (extra tuition)")
+        if t["kind"] == "Winter" and i + 1 < len(terms) and terms[i + 1]["kind"] == "Spring/May":
+            nx = terms[i + 1]
+            if all_units + free + sum(units(c) for c in nx["courses"]) + nx["free"] > 5.5 + 1e-9: p.append(f"load: Winter+Spring {t['calendar']} over 5.5 units (extra tuition)")
+    if abs((free_total + sum(units(c) for c in when)) - (35 - plan.get("extra_units", 0))) > 0.01:
+        p.append(f"term plan: courses plus free units add to {free_total + sum(units(c) for c in when):g}, not {35 - plan.get('extra_units', 0):g}")
+    if "FY 101" in when and when["FY 101"][0] != 0: p.append("term plan: First-Year Seminar is not in the first Fall")
+    names = {"FALL": "Fall", "WINTER": "Winter", "MAY": "Spring/May"}
+    for c, (i, t) in when.items():
+        if c == "FY 101": continue
+        o = OFF.get(c) or {}
+        if o.get("terms"):
+            if t["kind"] not in {names[x] for x in o["terms"]}: p.append(f"term: {c} is in {t['kind']} but the catalogue limits it to {o['terms']} ('{o.get('text', '').strip()}')")
+        elif t["kind"] == "Spring/May":
+            p.append(f"term: {c} is in Spring/May but the catalogue names no term for it (planner rule: Fall or Winter)")
+        if o.get("parity") and t["kind"] == "Spring/May" and (t["calendar"] % 2 == 0) != (o["parity"] == "even"):
+            p.append(f"term: {c} runs only in {o['parity']}-numbered years; placed in {t['calendar']}")
+        if o.get("standing") == "senior" and t["year"] < 4: p.append(f"term: {c} needs senior standing; placed in Year {t['year']}")
+        for piece in (PRE.get(c) or {}).get("unparsed", []):
+            low = piece.strip().lower()
+            if re.search(r"permission|\bor a\b|\bor above or\b|major", low) and low != "senior major status": continue
+            for word, yr in (("senior", 4), ("junior", 3), ("sophomore", 2)):
+                if low.startswith(word) and t["year"] < yr: p.append(f"term: {c} needs {word} standing; placed in Year {t['year']}")
+        for g in (PRE.get(c) or {}).get("all_of", []):
+            if any(plc.get(o2) for o2 in g): continue
+            opts = [o2 for o2 in g if o2 in when]
+            if opts and not any(when[o2][0] < i for o2 in opts):
+                p.append(f"prerequisite order: {c} ({t['kind']} {t['calendar']}) comes before or with its prerequisite {opts}")
+        if c.startswith("HFA ") and c not in m_assign and t["year"] != 3: p.append(f"owner rule: Core HFA course {c} should be in Year 3, is in Year {t['year']}")
+        if c in kn and "WL" in kn[c] and level(c) == 100 and t["year"] > 2: p.append(f"owner rule: language course {c} should be in Years 1-2, is in Year {t['year']}")
+        if c in ("ECO 113", "ECO 114") and t["year"] > 2: p.append(f"term: {c} should be done by the end of Year 2 (catalogue: 'highly recommended by the end of sophomore year')")
+        if c == "EDU 221" and t["year"] > 1: p.append("term: EDU 221 (Education gateway) should be in Year 1")
+    return p
+
+if __name__ == "__main__":
+    probs = check(json.load(open(sys.argv[1])))
+    for x in probs: print(x)
+    print("OK" if not probs else f"{len(probs)} problem(s)")
+    sys.exit(1 if probs else 0)

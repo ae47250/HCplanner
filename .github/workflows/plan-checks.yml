@@ -1,0 +1,25 @@
+name: Plan checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plans:
+    name: Every plan through the engine and the independent oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Plan checks (restricted courses, Finance, timing rules)
+        run: python3 tests/check_plans.py
+      - name: Independent oracle (all plans + planted faults)
+        run: python3 tests/oracle/run_all.py

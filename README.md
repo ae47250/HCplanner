@@ -110,3 +110,6 @@ When the automatic converter cannot read a card line but the card text plainly s
 - A W1 course in the first Fall where possible (catalogue line 1974); 100-level Core courses preferably in Years 1-2 (catalogue line 2589).
 - The form asks about years of one language in high school; 2 years adds a placement-test note, 3 or more says the student starts at 116 or above (catalogue, French, German and Spanish sections).
 - The 2026-27 catalogue sets no year deadline for the language requirement (searched; Nov 29, 2026).
+
+## Independent oracle (tests/oracle/)
+`tests/oracle/check_plan.py` re-checks a finished plan from the data files alone, without importing the engine: every major and minor requirement, the Core, units, prerequisites and their order, catalogue term limits, term loads, the seminar, standing, the owner's timing rules and restricted courses. `tests/oracle/run_all.py` runs every major and concentration (basic and calculus placement) and also plants known faults to prove the oracle catches them. GitHub runs both test files on every push (`.github/workflows/plan-checks.yml`). Modelled on EconPlanner's Independent Oracle: if the engine and the oracle disagree, settle it from the catalogue, never by bending one to match the other.
