@@ -119,7 +119,7 @@ async function handle(request) {
     }, async args => {
       const { ok, body } = await getJson(origin, "/api/majors");
       if (!ok) return text(body.error || "Could not load the majors.", body, true);
-      const majors = body.majors.map(m => ({ id: m.id, name: m.name, tracks: m.tracks }));
+      const majors = body.majors.map(m => ({ id: m.id, name: m.name, tracks: m.tracks, track_labels: m.track_labels || {} }));
       const minors = (body.minors || []).map(m => ({ id: m.id, name: m.name, not_with_majors: m.not_with_majors }));
       const prefillMinors = (args.minors || []).map(r => matchMinor(minors, r)).filter(Boolean).slice(0, 2);
       const unmatchedMinors = (args.minors || []).filter(r => !matchMinor(minors, r));
@@ -197,9 +197,10 @@ async function handle(request) {
       const over = body.free_courses < 0 ? `${body.name}${body.track ? " - " + body.track : ""}: this plan counts ${body.units_used} units, ${-body.free_courses} more than the 35 needed to graduate, so no classes are left for the student's own choice. The advisor notes explain what is counted; the student should ask the advisor how this fits.` : "";
       const mins = (body.minor_names || []).length ? ` with the ${body.minor_names.join(" and ")} minor${body.minor_names.length > 1 ? "s" : ""}` : "";
       const tooMuch = body.over_four_years > 0 ? ` These programs need about ${body.over_four_years} more units than fit in four years at a normal load, so no four-year schedule is shown; the student should talk to the advisor.` : "";
+      const altTxt = body.if_core_overlap_allowed ? ` If the Registrar allows a major or minor course to also count for the Core, it leaves ${body.if_core_overlap_allowed.free_courses} free courses${body.if_core_overlap_allowed.fits_four_years ? " and fits in four years" : ""}; the plan shown uses the cautious reading.` : "";
       const headline = (over ? over : upper
         ? `${body.name}${body.track ? " - " + body.track : ""}: AT MOST ${body.free_courses} free courses of 35. This is an upper limit, not an estimate: ${why}, so the real number is lower (see the notes below).${second}`
-        : `${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} free courses of 35.`).replace(`${body.name}${body.track ? " - " + body.track : ""}:`, `${body.name}${body.track ? " - " + body.track : ""}${mins}:`) + tooMuch;
+        : `${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} free courses of 35.`).replace(`${body.name}${body.track ? " - " + body.track : ""}:`, `${body.name}${body.track ? " - " + body.track : ""}${mins}:`) + tooMuch + altTxt;
       const overlap = args.major_knowledge_overlap === true
         ? "\n\nThis number may be higher than you will get. It assumes one course can count toward both the major and a Core Knowledge area, and the catalogue does not say whether that is allowed."
         : "";

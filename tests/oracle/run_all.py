@@ -75,6 +75,8 @@ faults = {
     "overloaded Fall": lambda d: d["terms"][0].update(free=d["terms"][0]["free"] + 2),
     "BUSN 411 before senior year": lambda d: move(d, "BUSN 411", 3),
     "prerequisite missing (BUSN 211 removed)": lambda d: d.update(taken=[c for c in d["taken"] if c != "BUSN 211"]),
+    "BIO 161 and BIO 165 together": lambda d: (d.update(taken=d["taken"] + ["BIO 161", "BIO 165"]), d["terms"][0]["courses"].append("BIO 161"), d["terms"][1]["courses"].append("BIO 165")),
+    "first-year-only course in Year 2": lambda d: (d.update(taken=d["taken"] + ["BIO 161"]), d["terms"][3]["courses"].append("BIO 161")),
 }
 mbase, _ = plan_for("data/2026-27/majors/business-ba.json", "Finance", "basic", ["data/2026-27/minors/economics-minor.json"])
 def drop_unique(d):

@@ -9,12 +9,13 @@ MATH = ("basic", "precalc", "calc")
 ADDITIONS = json.load(open(os.path.join(ROOT, "data/2026-27/major-additions.json")))
 
 
-def unmodelled_lines(mid, track=None):
-    """Requirement lines the planner still cannot count, after hand additions."""
+def unmodelled_lines(mid, track=None, minors=()):
+    """Requirement lines the planner still cannot count, after hand additions (a chosen minor meets a 'Minor in ...' line)."""
     if mid in HAND: return 0
     add = ADDITIONS.get(mid, {})
     covered = set(add.get("covers", [])) if (not add.get("tracks") or track is None or track in add["tracks"]) else set()
-    return len([u for u in json.load(open(AUTO[mid])).get("unparsed", []) if u.get("groupId") not in covered])
+    return len([u for u in json.load(open(AUTO[mid])).get("unparsed", []) if u.get("groupId") not in covered
+                and not (minors and u.get("text", "").lower().startswith("minor"))])
 
 
 _TITLES = None
@@ -39,6 +40,7 @@ def list_majors():
         auto = json.load(open(AUTO[mid]))
         unmodelled = unmodelled_lines(mid)
         out.append({"id": mid, "name": spec.get("name", mid), "tracks": list((spec.get("tracks") or {}).keys()),
+                    "track_labels": ADDITIONS.get(mid, {}).get("track_labels", {}),
                     "requirement_lines_not_modelled": unmodelled, "fully_modelled": unmodelled == 0})
     return out
 
@@ -116,7 +118,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         return 500, {"error": "The planner made a plan that the independent checker rejects, so it is not shown. Please tell your advisor or try another choice.",
                      "checker_problems": oracle_problems[:10]}
     auto = json.load(open(AUTO[major]))
-    unmodelled = unmodelled_lines(major, track)
+    unmodelled = unmodelled_lines(major, track, minors)
     titles = course_titles(re.findall(r"^([A-Z]{2,5} \d{3}[A-Z]?)\s", r.stdout, re.M))
     for code, lab in re.findall(r"^PLACEHOLDER ([A-Z]{2,5} \d{3}): (.*)$", r.stdout, re.M):
         titles[code] = lab
@@ -127,7 +129,14 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         n = len(re.findall(r"^ \d+\. ", plan_text, re.M)) + 1
         plan_text = plan_text.rstrip("\n") + f"\n {n}. {LANG_NOTES[hs_language]}\n"
     plan_text = plan_text.replace("re-run with --no-major-knowledge-overlap", "ask again with major_knowledge_overlap = false").replace("--multi-knowledge", "multi_knowledge = true")
-    return 200, {"major": major, "name": spec.get("name", major), "track": track, "math_placement": math,
+    alt = None
+    free_now = float(m.group(2)); over_now = float(over.group(1)) if over else 0
+    if (free_now < 0 or over_now > 0) and not major_knowledge_overlap:
+        # the cautious reading does not fit: also show what happens if the Registrar lets courses count for both
+        st2, b2 = run_plan(major, track, math, True, multi_knowledge, entry_year, schedule, hs_language, minors)
+        if st2 == 200:
+            alt = {"free_courses": b2["free_courses"], "fits_four_years": b2["over_four_years"] == 0 and b2["free_courses"] >= 0}
+    return 200, {"major": major, "name": spec.get("name", major), "track": track, "math_placement": math, "if_core_overlap_allowed": alt,
                  "units_used": float(m.group(1)), "free_courses": float(m.group(2)),
                  "requirement_lines_not_modelled": unmodelled,
                  "requires_second_major": major == "education-secondary-ba",

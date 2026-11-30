@@ -845,7 +845,7 @@ Catalogue total: "Total of 11 major courses." · planned: 11 units
 
 ### Music (BA)
 
-Catalogue total: "Total of 11 major course" · planned: 11 units
+Catalogue total: "Total of 11 major course" · planned: 15 units · **differs by +4; check**
 
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
@@ -853,8 +853,11 @@ Catalogue total: "Total of 11 major course" · planned: 11 units
 | History of music: MUS 231 History of Music I, MUS 232 History of Music II, MUS 233 History of Music III. | all of MUS 231, MUS 232, MUS 233 | 142 | counted |
 | Culminating experience (Full Senior Recital in the major applied area): MUS 471 Senior Thesis. | all of MUS 471 | 142 | counted |
 | Major Comprehensive Evaluation (oral, aural, and written; grade of C or better): MUS 499 Major Comprehensive Evaluation. | all of MUS 499 | 142 | counted |
-| Three others (choose 3): three others from 218, 325, one course credit in major applied area, or one course credit in ensembles. | all of MUS 218, MUS 325 | 142 | approximated — Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles. |
-| one course credit in your applied area or in ensembles (four 0.25-unit terms) | 1 unnamed course(s), chosen with the department | catalogue p.142 | unnamed — Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles. |
+| Three others (choose 3): three others from 218, 325, one course credit in major applied area, or one course credit in ensembles. | all of MUS 218, MUS 325 | 142 | approximated — Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles. Applied music (six to eight terms in the major area, four in a minor area) and ensem |
+| applied lessons in a minor area: four terms at 0.25 unit | 1 unnamed course(s), chosen with the department | catalogue p.142 | unnamed — Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles. Applied music (six to eight terms in the major area, four in a minor area) and ensem |
+| applied lessons in your major area: six terms at 0.25 unit (catalogue: six to eight terms) | 1 unnamed course(s), chosen with the department | catalogue p.142 | unnamed — Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles. Applied music (six to eight terms in the major area, four in a minor area) and ensem |
+| ensemble: six terms at 0.25 unit (catalogue: six to eight terms) | 1 unnamed course(s), chosen with the department | catalogue p.142 | unnamed — Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles. Applied music (six to eight terms in the major area, four in a minor area) and ensem |
+| one course credit in your applied area or in ensembles (four 0.25-unit terms) | 1 unnamed course(s), chosen with the department | catalogue p.142 | unnamed — Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles. Applied music (six to eight terms in the major area, four in a minor area) and ensem |
 
 ### Nursing (BS)
 
@@ -1146,7 +1149,7 @@ Catalogue total: "Total of 9 courses (9 course units)." · planned: 9 units
 |---|---|---|
 | CLA 225 | all of CLA 225 | counted |
 | CLA 251 or CLA 252 | 1 of CLA 251, CLA 252 | counted |
-| three more Classical Studies, Latin or Greek courses, one at the 300 level | 3 CLA/LAT/GRE course(s), not LAT 115, LAT 116, GRE 115, GRE 116 (at least 1 at the 300 level or above) | counted |
+| three more Classical Studies, Latin or Greek courses, one at the 300 level | 3 CLA/LAT/GRE course(s), not LAT 115, LAT 116, GRE 115, GRE 116, CLA 225 (at least 1 at the 300 level or above) | counted |
 
 - Overlap limit: Except for courses specifically required for the student’s major, no more than one of these courses may be counted toward this minor and either a major or another minor.
 - Not offered with: classical-studies-ba
@@ -1171,6 +1174,7 @@ Catalogue total: "Total of 9 courses (9 course units)." · planned: 9 units
 | three more CS units at the 200 level or above (one may be GEO 221, MAT 220 or MAT 243) | 3 of CS 229, CS 231, CS 233, CS 263, CS 315, CS 323, CS 325, CS 326, CS 327, CS 328, CS 340, CS 345, CS 362, CS 461 … (at most 1 of GEO 221, MAT 220, MAT 243) | counted |
 
 - Not offered with: computer-science-ba, computer-science-bs
+- Approximation: Special topics, directed study, internship and thesis courses (CS 260, 307, 357, 360, 370, 408, 409, 471) are not planned; they need permission or a topic decision.
 - Listed courses with no 2026-27 catalogue entry (kept, flagged in plans): GEO 221
 
 ### Creative Writing minor (p.87)
@@ -1307,8 +1311,8 @@ Catalogue total: "Total of 9 courses (9 course units)." · planned: 9 units
 
 | Requirement | Planner reads it as | Status |
 |---|---|---|
-| four courses taught in German, not 115 or 116 | 4 of GER 201, GER 217, GER 218, GER 223, GER 226, GER 228, GER 241, GER 244, GER 245, GER 248, GER 322, GER 323, GER 326, GER 328 … | counted |
-| one more, in German or from the English list | 1 of GER 201, GER 217, GER 218, GER 223, GER 226, GER 228, GER 241, GER 244, GER 245, GER 248, GER 322, GER 323, GER 326, GER 328 … | counted |
+| four courses taught in German, not 115 or 116 | 4 of GER 217, GER 218, GER 223, GER 226, GER 228, GER 241, GER 244, GER 245, GER 248, GER 323, GER 326, GER 328, GER 341, GER 344 … | counted |
+| one more, in German or from the English list | 1 of GER 217, GER 218, GER 223, GER 226, GER 228, GER 241, GER 244, GER 245, GER 248, GER 323, GER 326, GER 328, GER 341, GER 344 … | counted |
 
 - Not offered with: german-ba
 - Approximation: 'Other courses by petition' are not planned.
@@ -1320,8 +1324,8 @@ Catalogue total: "Total of 9 courses (9 course units)." · planned: 9 units
 
 | Requirement | Planner reads it as | Status |
 |---|---|---|
-| three courses taught in German, not 115 or 116 | 3 of GER 201, GER 217, GER 218, GER 223, GER 226, GER 228, GER 241, GER 244, GER 245, GER 248, GER 322, GER 323, GER 326, GER 328 … | counted |
-| two more, in German or from the English list | 2 of GER 201, GER 217, GER 218, GER 223, GER 226, GER 228, GER 241, GER 244, GER 245, GER 248, GER 322, GER 323, GER 326, GER 328 … | counted |
+| three courses taught in German, not 115 or 116 | 3 of GER 217, GER 218, GER 223, GER 226, GER 228, GER 241, GER 244, GER 245, GER 248, GER 323, GER 326, GER 328, GER 341, GER 344 … | counted |
+| two more, in German or from the English list | 2 of GER 217, GER 218, GER 223, GER 226, GER 228, GER 241, GER 244, GER 245, GER 248, GER 323, GER 326, GER 328, GER 341, GER 344 … | counted |
 
 - Not offered with: german-studies-ba
 - Approximation: 'Other courses by petition' are not planned.
@@ -1343,12 +1347,13 @@ Catalogue total: "Total of 9 courses (9 course units)." · planned: 9 units
 
 | Requirement | Planner reads it as | Status |
 |---|---|---|
-| KIP 161, KIP 327, KIP 345, HMS 231 | all of KIP 161, KIP 327, KIP 345, HMS 231 | counted |
+| KIP 161 or KIP 327 | 1 of KIP 161, KIP 327 | counted |
+| KIP 345 and HMS 231 | all of KIP 345, HMS 231 | counted |
 | KIP 162 and 186, or KIP 215 and 230 | one of: KIP 162 + KIP 186 | KIP 215 + KIP 230 | counted |
 | KIP 225 or any 300-level KIP or HMS course | 1 of KIP 225, KIP 322, KIP 323, KIP 324, KIP 326, KIP 327, KIP 328, KIP 330, KIP 331, KIP 345, KIP 355, KIP 356, HMS 324, HMS 325 | counted |
 
 - Not offered with: health-and-movement-studies-ba
-- Approximation: The catalogue lists 'KIP 161; KIP 161 or KIP 327'. Read as KIP 161 and KIP 327 (161 cannot count twice). Ask the department.
+- Approximation: The catalogue lists 'KIP 161; KIP 161 or KIP 327' and 'Total of 6 minor courses'. Read as one requirement, KIP 161 or KIP 327, which gives the stated 6. Ask the department.
 
 ### History minor (p.126)
 
@@ -1379,7 +1384,9 @@ Catalogue total: "Total of 9 courses (9 course units)." · planned: 9 units
 
 | Requirement | Planner reads it as | Status |
 |---|---|---|
-| ENG/COM 251, COM 342, COM 350, ENG/COM 357 | all of COM 251, COM 342, COM 350, COM 357 | counted |
+| ENG/COM 251 American Journalism | 1 of COM 251, ENG 251 | counted |
+| COM 342 and COM 350 | all of COM 342, COM 350 | counted |
+| ENG/COM 357 Internship | 1 of COM 357, ENG 357 | counted |
 | one of COM 240, 246, 351, ENG 252, 253 | 1 of COM 240, COM 246, COM 351, ENG 252, ENG 253 | counted |
 
 - Approximation: The 'one from' list repeats COM 342, already required; it is left out of that list.
@@ -1442,6 +1449,7 @@ Catalogue total: "Total of 9 courses (9 course units)." · planned: 9 units
 
 - Not offered with: music-ba
 - Approximation: Applied lessons and ensembles are 0.25-unit courses (MUS 071/073/074, MUS 101-104); four terms of each are planned as one unit each.
+- Approximation: The catalogue says 'Total of 7 minor courses' (the seven named courses) and then lists four terms of applied lessons and, on its own line, four terms of ensemble. Both are planned (9 units in all, the cautious reading). Ask the department whether the ensemble line belongs to the minor.
 
 ### Philosophy minor (p.148)
 

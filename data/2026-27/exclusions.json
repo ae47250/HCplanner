@@ -1,0 +1,212 @@
+{
+ "_note": "Built by scripts/build-exclusions.py from the 2026-27 catalogue. Engine and oracle: at most one course of each pair; 'before' order; 'first_year' courses in Year 1.",
+ "pairs": [
+  {
+   "courses": [
+    "BIO 161",
+    "BIO 165"
+   ],
+   "catalogue": "Not open to students with prior credit in Bio 161 or equivalent.",
+   "entry": "BIO 165"
+  },
+  {
+   "courses": [
+    "BIO 223",
+    "BIO 333"
+   ],
+   "catalogue": "Not open to students with prior credit in BIO 333.",
+   "entry": "BIO 223"
+  },
+  {
+   "courses": [
+    "BUSN 321",
+    "BUSN 352"
+   ],
+   "catalogue": "Not open to students with credit in BUSN 321.",
+   "entry": "BUSN 352"
+  },
+  {
+   "courses": [
+    "CS 112",
+    "CS 220"
+   ],
+   "catalogue": "Not open to students with prior credit in 220 or the equivalent.",
+   "entry": "CS 112"
+  },
+  {
+   "courses": [
+    "CS 229",
+    "CS 328"
+   ],
+   "catalogue": "Not open to students with prior credit in 328.",
+   "entry": "CS 229"
+  },
+  {
+   "courses": [
+    "FRE 222",
+    "FRE 312"
+   ],
+   "catalogue": "cannot receive credit for both 222 and 312",
+   "entry": "FRE 222"
+  },
+  {
+   "courses": [
+    "GEO 167",
+    "GEO 168"
+   ],
+   "catalogue": "Not open to students with prior credit in a Geo16X course.",
+   "entry": "GEO 168"
+  },
+  {
+   "courses": [
+    "GER 222",
+    "GER 322"
+   ],
+   "catalogue": "cannot receive credit for both 222 and 322",
+   "entry": "GER 322"
+  },
+  {
+   "courses": [
+    "KIP 162",
+    "KIP 215"
+   ],
+   "catalogue": "Not open to students with prior credit in KIP 215 or KIP 230.",
+   "entry": "KIP 162"
+  },
+  {
+   "courses": [
+    "KIP 162",
+    "KIP 230"
+   ],
+   "catalogue": "Not open to students with prior credit in KIP 215 or KIP 230.",
+   "entry": "KIP 162"
+  },
+  {
+   "courses": [
+    "KIP 186",
+    "KIP 215"
+   ],
+   "catalogue": "Not open to students with prior credit in KIP 215 or KIP 230.",
+   "entry": "KIP 186"
+  },
+  {
+   "courses": [
+    "KIP 186",
+    "KIP 230"
+   ],
+   "catalogue": "Not open to students with prior credit in KIP 215 or KIP 230.",
+   "entry": "KIP 186"
+  },
+  {
+   "courses": [
+    "PHY 161",
+    "PHY 162"
+   ],
+   "catalogue": "Not open to students with prior credit in Phy 162 or equivalent.",
+   "entry": "PHY 161"
+  },
+  {
+   "courses": [
+    "PHY 185",
+    "PHY 186"
+   ],
+   "catalogue": "Not open to students with prior credit in Phy 186 or equivalent.",
+   "entry": "PHY 185"
+  },
+  {
+   "courses": [
+    "PSY 202",
+    "PSY 346"
+   ],
+   "catalogue": "Not open to students with prior credit in Psy 346.",
+   "entry": "PSY 202"
+  },
+  {
+   "courses": [
+    "PSY 234",
+    "PSY 344"
+   ],
+   "catalogue": "Not open to students with prior credit in PSY 344 or equivalent.",
+   "entry": "PSY 234"
+  },
+  {
+   "courses": [
+    "PSY 244",
+    "PSY 247"
+   ],
+   "catalogue": "Not open to students with prior credit in PSY 244, PSY 202 or PSY 346.",
+   "entry": "PSY 247"
+  },
+  {
+   "courses": [
+    "PSY 202",
+    "PSY 247"
+   ],
+   "catalogue": "Not open to students with prior credit in PSY 244, PSY 202 or PSY 346.",
+   "entry": "PSY 247"
+  },
+  {
+   "courses": [
+    "PSY 247",
+    "PSY 346"
+   ],
+   "catalogue": "Not open to students with prior credit in PSY 244, PSY 202 or PSY 346.",
+   "entry": "PSY 247"
+  },
+  {
+   "courses": [
+    "SPA 330",
+    "SPA 430"
+   ],
+   "catalogue": "Not open to students with prior credit in 430.",
+   "entry": "SPA 330"
+  },
+  {
+   "courses": [
+    "SPA 331",
+    "SPA 431"
+   ],
+   "catalogue": "Not open to students with prior credit in 431.",
+   "entry": "SPA 331"
+  },
+  {
+   "courses": [
+    "SPA 336",
+    "SPA 436"
+   ],
+   "catalogue": "Not open to students with prior credit in 436.",
+   "entry": "SPA 336"
+  }
+ ],
+ "before": [
+  {
+   "first": "FRE 228",
+   "then": "FRE 227",
+   "catalogue": "may not be taken after Fre 227"
+  }
+ ],
+ "first_year": [
+  {
+   "course": "BIO 161",
+   "catalogue": "This class is open only to first-year students."
+  }
+ ],
+ "dropped_because_one_leads_to_the_other": [
+  {
+   "courses": [
+    "MAT 101",
+    "MAT 113"
+   ],
+   "catalogue": "Not open to students with prior credit in MAT113 or MAT121 or above.",
+   "entry": "MAT 101"
+  },
+  {
+   "courses": [
+    "MAT 101",
+    "MAT 121"
+   ],
+   "catalogue": "Not open to students with prior credit in MAT113 or MAT121 or above.",
+   "entry": "MAT 101"
+  }
+ ]
+}

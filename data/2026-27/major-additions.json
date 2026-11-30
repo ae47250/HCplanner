@@ -1,5 +1,5 @@
 {
- "_note": "Hand additions that model major requirement lines the converter left unmodelled. Each names the card line it covers ('covers'), its catalogue page, and any approximation. Read by engine/optimize.py and tests/oracle/check_plan.py. A slot with pool_only: true lists eligible courses without making them 'named' (so other department lines may still use them).",
+ "_note": "Hand additions that model major requirement lines the converter left unmodelled. Each names the card line it covers ('covers'), its catalogue page, and any approximation. Read by engine/optimize.py and tests/oracle/check_plan.py. A slot with pool_only: true lists eligible courses without making them 'named' (so other department lines may still use them). track_labels: the name the form shows for a track (the data key stays the same).",
  "anthropology-ba": {
   "covers": [
    "anthropology-ba:53"
@@ -431,7 +431,9 @@
   ],
   "source": "catalogue p.142",
   "approximations": [
-   "Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles."
+   "Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles.",
+   "Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses; planned at the minimum, 4 units in all, as unnamed items. They should run every term from Year 1; the term plan shows them as single items.",
+   "Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
   ],
   "slots": [
    {
@@ -450,6 +452,21 @@
     "dept": "MUS",
     "label": "one course credit in your applied area or in ensembles (four 0.25-unit terms)",
     "units": 1.0
+   },
+   {
+    "dept": "MUS",
+    "label": "applied lessons in your major area: six terms at 0.25 unit (catalogue: six to eight terms)",
+    "units": 1.5
+   },
+   {
+    "dept": "MUS",
+    "label": "applied lessons in a minor area: four terms at 0.25 unit",
+    "units": 1.0
+   },
+   {
+    "dept": "MUS",
+    "label": "ensemble: six terms at 0.25 unit (catalogue: six to eight terms)",
+    "units": 1.5
    }
   ]
  },
@@ -496,5 +513,10 @@
     "source": "sustainability-studies-ba:65"
    }
   ]
+ },
+ "education-elementary-ba": {
+  "track_labels": {
+   "K-6 licensure without a second major or Teaching Diverse Learners": "No teaching licence (no student teaching; a minor is required)"
+  }
  }
 }

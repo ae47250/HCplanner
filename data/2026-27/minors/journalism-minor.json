@@ -6,15 +6,35 @@
  "quote": "Minor: ENG/COM 251 American Journalism; COM 342 Multimedia Journalism; COM 350 Communication Law and Public Policy; and ENG/COM 357 Internship; and one from: COM 240 Survey of Mass Media; COM 342 Multimedia Journalism; COM 246 Writing for PR and Advertising; COM 351 Sports Journalism; ENG 252 Creative Writing for the Digital Age; or ENG 253 Creative Writing and the Podcast. Total of five courses.",
  "slots": [
   {
+   "id": "journalism",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "COM 251",
+    "ENG 251"
+   ],
+   "label": "ENG/COM 251 American Journalism",
+   "source": "journalism-minor: catalogue p.134"
+  },
+  {
    "id": "required",
    "type": "all",
    "courses": [
-    "COM 251",
     "COM 342",
-    "COM 350",
-    "COM 357"
+    "COM 350"
    ],
-   "label": "ENG/COM 251, COM 342, COM 350, ENG/COM 357",
+   "label": "COM 342 and COM 350",
+   "source": "journalism-minor: catalogue p.134"
+  },
+  {
+   "id": "internship",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "COM 357",
+    "ENG 357"
+   ],
+   "label": "ENG/COM 357 Internship",
    "source": "journalism-minor: catalogue p.134"
   },
   {

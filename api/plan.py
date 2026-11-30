@@ -22,7 +22,7 @@ class handler(BaseHTTPRequestHandler):
 
     def _run(self, p):
         status, body = run_plan(p.get("major"), p.get("track"), p.get("math") or "basic",
-                                _bool(p.get("major_knowledge_overlap"), True), _bool(p.get("multi_knowledge"), False),
+                                _bool(p.get("major_knowledge_overlap"), False), _bool(p.get("multi_knowledge"), False),
                                 p.get("entry_year") or 2026, _bool(p.get("schedule"), True), p.get("hs_language"), p.get("minors"))
         self._send(status, body)
 

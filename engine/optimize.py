@@ -37,6 +37,8 @@ if _ADD and (not _ADD.get("tracks") or track in _ADD["tracks"]):
              "placeholders": [ph for ph in _ADD.get("placeholders", []) if _ok(ph)],
              "unparsed": [u for u in major.get("unparsed", []) if u.get("groupId") not in _ADD.get("covers", [])],
              "approximations": major.get("approximations", []) + [{"groupId": g, "notes": _ADD.get("approximations", [])} for g in _ADD.get("covers", [])[:1] if _ADD.get("approximations")]}
+if any(a.startswith("--minor=") for a in sys.argv):  # a chosen minor meets a major's "Minor in an approved area" line
+    major = {**major, "unparsed": [u for u in major.get("unparsed", []) if not u.get("text", "").lower().startswith("minor")]}
 A1 = "--no-major-knowledge-overlap" not in sys.argv
 A2 = "--multi-knowledge" not in sys.argv  # default: one Knowledge area per course; --multi-knowledge lets one course fill two (e.g. LA and HS)
 MATH = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--math=")), "basic")  # basic | precalc | calc
@@ -103,7 +105,10 @@ for c in universe:
 # courses a student cannot simply sign up for (instructor's permission, taught abroad or off campus, travel, done in another
 # language; data/2026-27/restricted-courses.json, built from the catalogue) are never chosen unless a major slot names them
 # or comes from their department
-RESTRICTED = {c for c in json.load(open("data/2026-27/restricted-courses.json")) if not c.startswith("_")}
+GENERIC_CHOICE = re.compile(r"directed study|internship|special topics|senior thesis|independent study|practicum|student teaching|tutorial", re.I)
+_RJ = json.load(open("data/2026-27/restricted-courses.json"))
+RESTRICTED = {c for c in _RJ if not c.startswith("_")}
+OFFCAMPUS = {c for c in RESTRICTED if set(_RJ[c]["why"]) & {"off_campus", "travel"}}
 _major_depts = {d for t in ALL_SLOTS for d in (t.get("departments") or ([t["department"]] if t.get("department") else []))}
 for c in universe:  # a course in a department the major draws from stays allowed (a German major takes courses taught in German)
     if c in RESTRICTED and c not in _named_all and dept(c) not in _major_depts:
@@ -114,6 +119,14 @@ P.setObjective(P.objective + 0.0002 * pulp.lpSum((level(c) // 100 - 1) * x[c] fo
 # tie-break: a course a program names but that is restricted, or missing from the 2026-27 catalogue, is used only when no
 # same-cost alternative exists (e.g. a Film Studies minor prefers a course taught in English over FRE 312)
 P.setObjective(P.objective + 0.0005 * pulp.lpSum(x[c] for c in universe if c in _named_all and (c in RESTRICTED or (c not in CATALOGUE_COURSES and c not in PH))))
+# tie-break: prefer an option open to everyone over one with a permission, GPA or admission condition (e.g. BUSN 329 over BUSN 357)
+_COND = re.compile(r"permission|gpa|admission|admitted|consent|approval|scholar", re.I)
+P.setObjective(P.objective + 0.0003 * pulp.lpSum(x[c] for c in universe if any(_COND.search(u_) for u_ in (PREREQ.get(c) or {}).get("unparsed", []))))
+
+# special topics, directed study, internships and similar courses need a topic or a placement: never chosen unless a program names them
+for c in universe:
+    if c not in _named_all and c not in PH and GENERIC_CHOICE.search((CATALOGUE_COURSES.get(c) or CORE.get(c) or {}).get("title") or ""):
+        P += x[c] == 0
 
 # a course that appears in a Core list but has no 2026-27 catalogue entry cannot be shown to be offered: never chosen unless a major slot names it
 NODESC = {c for c, v in CORE.items() if not v.get("has_2026_27_description") and c not in CATALOGUE_COURSES}
@@ -133,6 +146,7 @@ for c in universe:
 # --- program requirement slots (major, then each minor) ---------------------------------------
 GENERIC_TITLE = re.compile(r"directed study|internship|special topics|senior thesis|independent study|research|practicum|student teaching|tutorial|topics in", re.I)
 gy = {}
+DROPPED = []  # courses left out of a choice because a real, on-campus alternative exists
 def build_slots(slots, tag):
     """One binary per (course, slot): the course counts toward that requirement line. Returns {(course, slot id): var}."""
     global P
@@ -163,6 +177,12 @@ def build_slots(slots, tag):
             pool = list(s["courses"])
         if s["type"] != "all":  # level filters apply to list slots too ("one 300-level course from the list")
             pool = [c for c in pool if level(c) >= s.get("min_each_level", 0) and (s.get("only_level") is None or level(c) == s["only_level"])]
+            # a course with no 2026-27 catalogue entry, or one taught off campus / with travel, or one the catalogue says
+            # "does not count toward the major or minor", is used only when the line cannot be met without it
+            hard = [c for c in pool if (c not in CATALOGUE_COURSES and c not in PH) or c in OFFCAMPUS or c in NOMAJOR]
+            if hard and len(pool) - len(hard) >= s.get("n", 1) and "--keep-hard" not in sys.argv:
+                pool = [c for c in pool if c not in hard]
+                DROPPED.extend(hard)
         for c in pool:
             m[(c, s["id"])] = pulp.LpVariable(f"m_{tag}_{len(m)}", cat="Binary")
             P += m[(c, s["id"])] <= x[c]
@@ -200,6 +220,10 @@ def build_slots(slots, tag):
 
 m = build_slots(major["slots"], "M")
 MM = [build_slots(mn["slots"], f"N{i}") for i, mn in enumerate(MINORS)]
+EXCL = json.load(open("data/2026-27/exclusions.json"))
+for pr in EXCL["pairs"]:  # catalogue "Not open to students with prior credit in ..." / "cannot receive credit for both"
+    a_, b_ = pr["courses"]
+    if a_ in x and b_ in x: P += x[a_] + x[b_] <= 1
 for a, b in CROSS:  # the same course under two numbers can be taken only once
     if a in x and b in x:
         P += x[a] + x[b] <= 1
@@ -223,8 +247,9 @@ for i, mn in enumerate(MINORS):
             if c in _major_required: continue
             v_ = pulp.LpVariable(f"sh_{i}_{universe.index(c)}", cat="Binary")
             P += v_ >= in_minor[i][c] + in_major[c] - 1
-            for j in range(len(MINORS)):
-                if j != i: P += v_ >= in_minor[i][c] + in_minor[j][c] - 1
+            if mn.get("max_shared_with") != "major":
+                for j in range(len(MINORS)):
+                    if j != i: P += v_ >= in_minor[i][c] + in_minor[j][c] - 1
             sh.append(v_)
         P += pulp.lpSum(sh) <= mn["max_shared"]
 # Tie-breaks among equally good choices (tiny weights: they never change the number of units used):
@@ -292,6 +317,11 @@ if not major.get("no_term_plan"):
     P.setObjective(P.objective + 100 * OVER)
 
 P.solve(pulp.HiGHS(msg=False, gapRel=0))  # gapRel=0: solve to the true best, so the small tie-breaks are honoured
+if pulp.LpStatus[P.status] != "Optimal" and DROPPED and "--keep-hard" not in sys.argv:
+    # leaving those courses out made the plan impossible (e.g. Nursing needs APHY 201 because KIP 230 clashes with KIP 162):
+    # plan again with them allowed; they are then flagged in the notes
+    import os as _os
+    _os.execv(sys.executable, [sys.executable] + sys.argv + ["--keep-hard"])
 assert pulp.LpStatus[P.status] == "Optimal", pulp.LpStatus[P.status]
 taken = [c for c in universe if x[c].value() > 0.5]
 # a course taken more than once (e.g. a 0.25-unit seminar for two terms) adds its extra units
@@ -389,8 +419,13 @@ for _d in sorted(_mj_wl):
     if _lv and _lv[0] >= 200 and not any(c == f"{_d} 115" for c, *_ in rows):
         notes.append(f"PLACEMENT ASSUMED: the {_d} courses in this plan start at the {_lv[0]}-level. The catalogue sets a student's starting {_d} course by placement test. A student who places lower must add beginning or intermediate {_d} courses, which lowers the free-course figure.")
 for c, u, ms, ks, sk, conf in rows:
-    if c in NODESC or (c not in CATALOGUE_COURSES and c != "FY 101"):
+    if c in PH:
+        notes.append(f"COURSE TO CHOOSE: {c} stands for '{PH[c]['label']}'; the catalogue names no course, so choose it with the department.")
+    elif c in NODESC or (c not in CATALOGUE_COURSES and c != "FY 101"):
         notes.append(f"NO CATALOGUE ENTRY: {c} is named by the major but has no course description in the 2026-27 catalogue (units assumed 1.0). Confirm with the Registrar that it is offered.")
+for c, u, ms, ks, sk, conf in rows:
+    if c in OFFCAMPUS:
+        notes.append(f"OFF-CAMPUS / TRAVEL: {c} - catalogue: \"{'; '.join(_RJ[c]['why'].values())[:180]}\". It costs travel and may need an application; the program names it and no campus course fills the same line.")
 for c, u, ms, ks, sk, conf in rows:
     for pu in (PREREQ.get(c) or {}).get("unparsed", []):
         notes.append(f"PREREQUISITE NOT CHECKED: {c} - {pu}. Student must confirm they qualify.")

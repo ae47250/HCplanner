@@ -3873,19 +3873,40 @@
        "page": "142",
        "status": "approximated",
        "source": "music-ba:51",
-       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles."
+       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles. Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses; planned at the minimum, 4 units in all, as unnamed items. They should run every term from Year 1; the term plan shows them as single items. Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
+      },
+      {
+       "requirement": "applied lessons in a minor area: four terms at 0.25 unit",
+       "planner_reads_it_as": "1 unnamed course(s), chosen with the department",
+       "page": "catalogue p.142",
+       "status": "unnamed",
+       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles. Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses; planned at the minimum, 4 units in all, as unnamed items. They should run every term from Year 1; the term plan shows them as single items. Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
+      },
+      {
+       "requirement": "applied lessons in your major area: six terms at 0.25 unit (catalogue: six to eight terms)",
+       "planner_reads_it_as": "1 unnamed course(s), chosen with the department",
+       "page": "catalogue p.142",
+       "status": "unnamed",
+       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles. Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses; planned at the minimum, 4 units in all, as unnamed items. They should run every term from Year 1; the term plan shows them as single items. Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
+      },
+      {
+       "requirement": "ensemble: six terms at 0.25 unit (catalogue: six to eight terms)",
+       "planner_reads_it_as": "1 unnamed course(s), chosen with the department",
+       "page": "catalogue p.142",
+       "status": "unnamed",
+       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles. Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses; planned at the minimum, 4 units in all, as unnamed items. They should run every term from Year 1; the term plan shows them as single items. Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
       },
       {
        "requirement": "one course credit in your applied area or in ensembles (four 0.25-unit terms)",
        "planner_reads_it_as": "1 unnamed course(s), chosen with the department",
        "page": "catalogue p.142",
        "status": "unnamed",
-       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles."
+       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles. Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses; planned at the minimum, 4 units in all, as unnamed items. They should run every term from Year 1; the term plan shows them as single items. Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
       }
      ],
      "catalogue_total": "Total of 11 major course",
-     "planned_units": 11.0,
-     "total_difference": 0.0
+     "planned_units": 15.0,
+     "total_difference": 4.0
     }
    ]
   },
@@ -5004,7 +5025,7 @@
     },
     {
      "requirement": "three more Classical Studies, Latin or Greek courses, one at the 300 level",
-     "planner_reads_it_as": "3 CLA/LAT/GRE course(s), not LAT 115, LAT 116, GRE 115, GRE 116 (at least 1 at the 300 level or above)",
+     "planner_reads_it_as": "3 CLA/LAT/GRE course(s), not LAT 115, LAT 116, GRE 115, GRE 116, CLA 225 (at least 1 at the 300 level or above)",
      "page": "76",
      "status": "counted"
     }
@@ -5060,7 +5081,9 @@
     "computer-science-ba",
     "computer-science-bs"
    ],
-   "approximations": [],
+   "approximations": [
+    "Special topics, directed study, internship and thesis courses (CS 260, 307, 357, 360, 370, 408, 409, 471) are not planned; they need permission or a topic decision."
+   ],
    "courses_not_in_catalogue": [
     "GEO 221"
    ]
@@ -5381,13 +5404,13 @@
    "lines": [
     {
      "requirement": "four courses taught in German, not 115 or 116",
-     "planner_reads_it_as": "4 of GER 201, GER 217, GER 218, GER 223, GER 226, GER 228, GER 241, GER 244, GER 245, GER 248, GER 322, GER 323, GER 326, GER 328 …",
+     "planner_reads_it_as": "4 of GER 217, GER 218, GER 223, GER 226, GER 228, GER 241, GER 244, GER 245, GER 248, GER 323, GER 326, GER 328, GER 341, GER 344 …",
      "page": "118",
      "status": "counted"
     },
     {
      "requirement": "one more, in German or from the English list",
-     "planner_reads_it_as": "1 of GER 201, GER 217, GER 218, GER 223, GER 226, GER 228, GER 241, GER 244, GER 245, GER 248, GER 322, GER 323, GER 326, GER 328 …",
+     "planner_reads_it_as": "1 of GER 217, GER 218, GER 223, GER 226, GER 228, GER 241, GER 244, GER 245, GER 248, GER 323, GER 326, GER 328, GER 341, GER 344 …",
      "page": "118",
      "status": "counted"
     }
@@ -5411,13 +5434,13 @@
    "lines": [
     {
      "requirement": "three courses taught in German, not 115 or 116",
-     "planner_reads_it_as": "3 of GER 201, GER 217, GER 218, GER 223, GER 226, GER 228, GER 241, GER 244, GER 245, GER 248, GER 322, GER 323, GER 326, GER 328 …",
+     "planner_reads_it_as": "3 of GER 217, GER 218, GER 223, GER 226, GER 228, GER 241, GER 244, GER 245, GER 248, GER 323, GER 326, GER 328, GER 341, GER 344 …",
      "page": "119",
      "status": "counted"
     },
     {
      "requirement": "two more, in German or from the English list",
-     "planner_reads_it_as": "2 of GER 201, GER 217, GER 218, GER 223, GER 226, GER 228, GER 241, GER 244, GER 245, GER 248, GER 322, GER 323, GER 326, GER 328 …",
+     "planner_reads_it_as": "2 of GER 217, GER 218, GER 223, GER 226, GER 228, GER 241, GER 244, GER 245, GER 248, GER 323, GER 326, GER 328, GER 341, GER 344 …",
      "page": "119",
      "status": "counted"
     }
@@ -5458,8 +5481,14 @@
    "catalogue_text": "Minor: KIP 161; KIP 161 or KIP 327; either KIP 162 and 186 or KIP 215 and 230; KIP 345; HMS 231; and either KIP 225 or any 300-level KIP or HMS course. Total of 6 minor courses.",
    "lines": [
     {
-     "requirement": "KIP 161, KIP 327, KIP 345, HMS 231",
-     "planner_reads_it_as": "all of KIP 161, KIP 327, KIP 345, HMS 231",
+     "requirement": "KIP 161 or KIP 327",
+     "planner_reads_it_as": "1 of KIP 161, KIP 327",
+     "page": "125",
+     "status": "counted"
+    },
+    {
+     "requirement": "KIP 345 and HMS 231",
+     "planner_reads_it_as": "all of KIP 345, HMS 231",
      "page": "125",
      "status": "counted"
     },
@@ -5481,7 +5510,7 @@
     "health-and-movement-studies-ba"
    ],
    "approximations": [
-    "The catalogue lists 'KIP 161; KIP 161 or KIP 327'. Read as KIP 161 and KIP 327 (161 cannot count twice). Ask the department."
+    "The catalogue lists 'KIP 161; KIP 161 or KIP 327' and 'Total of 6 minor courses'. Read as one requirement, KIP 161 or KIP 327, which gives the stated 6. Ask the department."
    ],
    "courses_not_in_catalogue": []
   },
@@ -5546,8 +5575,20 @@
    "catalogue_text": "Minor: ENG/COM 251 American Journalism; COM 342 Multimedia Journalism; COM 350 Communication Law and Public Policy; and ENG/COM 357 Internship; and one from: COM 240 Survey of Mass Media; COM 342 Multimedia Journalism; COM 246 Writing for PR and Advertising; COM 351 Sports Journalism; ENG 252 Creative Writing for the Digital Age; or ENG 253 Creative Writing and the Podcast. Total of five courses.",
    "lines": [
     {
-     "requirement": "ENG/COM 251, COM 342, COM 350, ENG/COM 357",
-     "planner_reads_it_as": "all of COM 251, COM 342, COM 350, COM 357",
+     "requirement": "ENG/COM 251 American Journalism",
+     "planner_reads_it_as": "1 of COM 251, ENG 251",
+     "page": "134",
+     "status": "counted"
+    },
+    {
+     "requirement": "COM 342 and COM 350",
+     "planner_reads_it_as": "all of COM 342, COM 350",
+     "page": "134",
+     "status": "counted"
+    },
+    {
+     "requirement": "ENG/COM 357 Internship",
+     "planner_reads_it_as": "1 of COM 357, ENG 357",
      "page": "134",
      "status": "counted"
     },
@@ -5707,7 +5748,8 @@
     "music-ba"
    ],
    "approximations": [
-    "Applied lessons and ensembles are 0.25-unit courses (MUS 071/073/074, MUS 101-104); four terms of each are planned as one unit each."
+    "Applied lessons and ensembles are 0.25-unit courses (MUS 071/073/074, MUS 101-104); four terms of each are planned as one unit each.",
+    "The catalogue says 'Total of 7 minor courses' (the seven named courses) and then lists four terms of applied lessons and, on its own line, four terms of ensemble. Both are planned (9 units in all, the cautious reading). Ask the department whether the ensemble line belongs to the minor."
    ],
    "courses_not_in_catalogue": []
   },

@@ -22,6 +22,7 @@ TEXT = " ".join(open(os.path.join(D, "catalogue-2026-27.txt")).read().split())
 CAT = json.load(open(os.path.join(D, "catalogue-courses.json")))
 GENERIC = re.compile(r"directed study|internship|special topics|senior thesis|independent study|research|practicum|student teaching|tutorial|topics in", re.I)
 OUT = os.path.join(D, "minors"); os.makedirs(OUT, exist_ok=True)
+NOT_FOR = json.load(open(os.path.join(D, "not-for-major.json")))  # "Does not count toward the major or minor"
 
 def quote(start, end):
     """The catalogue words from `start` through `end` (both must occur; the first `start` after the minors list)."""
@@ -34,7 +35,7 @@ def quote(start, end):
 def level_list(dept, min_level=0, max_level=999, extra=(), exclude=()):
     """Full-unit, non-generic catalogue courses of one department in a level range (for lists like "CS 200+ or GEO 221")."""
     out = [c for c, v in CAT.items() if c.split()[0] == dept and min_level <= int(c.split()[1][0]) * 100 <= max_level
-           and v["units"] >= 1 and not GENERIC.search(v["title"]) and c not in exclude]
+           and v["units"] >= 1 and not GENERIC.search(v["title"]) and c not in exclude and c not in NOT_FOR]
     return sorted(out) + [c for c in extra if c not in out]
 
 def all_(sid, courses, label, **kw): return {"id": sid, "type": "all", "courses": courses, "label": label, **kw}
@@ -109,7 +110,7 @@ minor("classics-minor", "Classics", 76, quote("Minor: CLA 225; CLA 251 or CLA 25
     all_("required", ["CLA 225"], "CLA 225"),
     choose("history", 1, ["CLA 251", "CLA 252"], "CLA 251 or CLA 252"),
     dept("more", 3, ["CLA", "LAT", "GRE"], "three more Classical Studies, Latin or Greek courses, one at the 300 level",
-         exclude=["LAT 115", "LAT 116", "GRE 115", "GRE 116"], min_at_level=[{"level": 300, "n": 1}])],
+         exclude=["LAT 115", "LAT 116", "GRE 115", "GRE 116", "CLA 225"], include_named=True, min_at_level=[{"level": 300, "n": 1}])],
     max_shared=1, max_shared_source=SAME, not_with_majors=["classical-studies-ba"])
 
 minor("communication-minor", "Communication", 80, quote("Minor: Any five Communication units.", "Minor: Any five Communication units."), [
@@ -119,8 +120,9 @@ minor("communication-minor", "Communication", 80, quote("Minor: Any five Communi
 CSALT = ["GEO 221", "MAT 220", "MAT 243"]
 minor("computer-science-minor", "Computer Science", 84, quote("Minor: Computer Science courses—220; 223", "Total of 5 minor courses."), [
     all_("required", ["CS 220", "CS 223"], "CS 220 and 223"),
-    choose("more", 3, level_list("CS", 200, 400, extra=CSALT, exclude=["CS 220", "CS 223"]), "three more CS units at the 200 level or above (one may be GEO 221, MAT 220 or MAT 243)",
+    choose("more", 3, level_list("CS", 200, 400, extra=["CS 320", "CS 321"] + CSALT, exclude=["CS 220", "CS 223"]), "three more CS units at the 200 level or above (one may be GEO 221, MAT 220 or MAT 243)",
            max_from={"courses": CSALT, "n": 1})],
+    approximations=["Special topics, directed study, internship and thesis courses (CS 260, 307, 357, 360, 370, 408, 409, 471) are not planned; they need permission or a topic decision."],
     not_with_majors=["computer-science-ba", "computer-science-bs"])
 
 minor("creative-writing-minor", "Creative Writing", 87, quote("Minor: One course in modern and contemporary literature", "Total of five courses."), [
@@ -181,7 +183,7 @@ minor("geology-minor", "Geology", 116, quote("Minor: Geology courses: one of a 1
     not_with_majors=["geology-ba", "geology-bs"])
 
 GER_ENGLISH = ["GER 222", "GER 243", "HIS 327", "HIS 349", "HIS 354", "HIS 355", "MUS 232", "PHI 163", "PHI 224", "PHI 246", "PHI 325"]
-GER_IN_GERMAN = level_list("GER", 100, 400, exclude=["GER 115", "GER 116", "GER 222", "GER 243"])
+GER_IN_GERMAN = level_list("GER", 100, 400, exclude=["GER 115", "GER 116", "GER 222", "GER 243", "GER 322", "GER 343"])  # 322 and 343 are "Taught in English"
 minor("german-minor", "German", 118, quote("German Minor: 5 courses, a minimum of 4 in German", "Total of 5 minor courses."), [
     choose("german", 4, GER_IN_GERMAN, "four courses taught in German, not 115 or 116"),
     choose("one-more", 1, GER_IN_GERMAN + GER_ENGLISH, "one more, in German or from the English list")],
@@ -196,14 +198,15 @@ minor("german-studies-minor", "German Studies", 119, quote("German Studies Minor
 
 minor("greek-minor", "Greek", 122, quote("Minor: Any five courses in Greek.", "Total of 5 minor courses."), [
     dept("five", 5, ["GRE"], "any five Greek courses")],
-    max_shared=0, max_shared_source="With the exception of courses specifically required for a student’s major, no other Greek language course may be counted both toward this minor and toward the student’s major itself.")
+    max_shared=0, max_shared_with="major", max_shared_source="With the exception of courses specifically required for a student’s major, no other Greek language course may be counted both toward this minor and toward the student’s major itself.")
 
 minor("health-and-movement-studies-minor", "Health and Movement Studies", 125, quote("Minor: KIP 161; KIP 161 or KIP 327", "Total of 6 minor courses."), [
-    all_("required", ["KIP 161", "KIP 327", "KIP 345", "HMS 231"], "KIP 161, KIP 327, KIP 345, HMS 231"),
+    choose("first", 1, ["KIP 161", "KIP 327"], "KIP 161 or KIP 327"),
+    all_("required", ["KIP 345", "HMS 231"], "KIP 345 and HMS 231"),
     {"id": "pair", "type": "choose_group", "groups": [[["KIP 162"], ["KIP 186"]], [["KIP 215"], ["KIP 230"]]], "label": "KIP 162 and 186, or KIP 215 and 230"},
     choose("last", 1, ["KIP 225"] + [c for c in level_list("KIP", 300, 300) + level_list("HMS", 300, 300)], "KIP 225 or any 300-level KIP or HMS course")],
     not_with_majors=["health-and-movement-studies-ba"],
-    approximations=["The catalogue lists 'KIP 161; KIP 161 or KIP 327'. Read as KIP 161 and KIP 327 (161 cannot count twice). Ask the department."])
+    approximations=["The catalogue lists 'KIP 161; KIP 161 or KIP 327' and 'Total of 6 minor courses'. Read as one requirement, KIP 161 or KIP 327, which gives the stated 6. Ask the department."])
 
 minor("history-minor", "History", 126, quote("Minor: History courses – Five.", "Minor: History courses – Five."), [
     dept("five", 5, ["HIS"], "any five History courses")],
@@ -221,7 +224,9 @@ minor("international-studies-minor", "International Studies", 133, quote("Minor:
     approximations=["'A course with an emphasis in international economics' is read as ECO 333 or ECO 337; the three department-approved courses are placeholders."])
 
 minor("journalism-minor", "Journalism", 134, quote("Minor: ENG/COM 251 American Journalism", "Total of five courses."), [
-    all_("required", ["COM 251", "COM 342", "COM 350", "COM 357"], "ENG/COM 251, COM 342, COM 350, ENG/COM 357"),
+    choose("journalism", 1, ["COM 251", "ENG 251"], "ENG/COM 251 American Journalism"),
+    all_("required", ["COM 342", "COM 350"], "COM 342 and COM 350"),
+    choose("internship", 1, ["COM 357", "ENG 357"], "ENG/COM 357 Internship"),
     choose("one", 1, ["COM 240", "COM 246", "COM 351", "ENG 252", "ENG 253"], "one of COM 240, 246, 351, ENG 252, 253")],
     approximations=["The 'one from' list repeats COM 342, already required; it is left out of that list."])
 
@@ -232,7 +237,7 @@ minor("kinesiology-integrative-physiology-minor", "Kinesiology and Integrative P
 
 minor("latin-minor", "Latin", 137, quote("Minor: Any four courses in Latin beyond LAT 115", "Total of 4 minor courses."), [
     dept("four", 4, ["LAT"], "four Latin courses beyond LAT 115", exclude=["LAT 115"])],
-    max_shared=0, max_shared_source="With the exception of courses specifically required for a student’s major, no other Latin course may be counted both toward this minor and toward the student’s major itself.",
+    max_shared=0, max_shared_with="major", max_shared_source="With the exception of courses specifically required for a student’s major, no other Latin course may be counted both toward this minor and toward the student’s major itself.",
     not_with_majors=["latin-ba"])
 
 minor("mathematics-minor", "Mathematics", 138, quote("Mathematics minor: Mathematics courses – 121 or equivalent", "Total of 5 minor courses."), [
@@ -256,7 +261,8 @@ minor("music-minor", "Music", 142, quote("Minor: Music courses – 121; 122; 221
     placeholders=[{"dept": "MUS", "label": "four terms of lessons in one applied area (0.25 unit each)", "units": 1.0},
                   {"dept": "MUS", "label": "four terms of ensemble (0.25 unit each)", "units": 1.0}],
     not_with_majors=["music-ba"],
-    approximations=["Applied lessons and ensembles are 0.25-unit courses (MUS 071/073/074, MUS 101-104); four terms of each are planned as one unit each."])
+    approximations=["Applied lessons and ensembles are 0.25-unit courses (MUS 071/073/074, MUS 101-104); four terms of each are planned as one unit each.",
+                    "The catalogue says 'Total of 7 minor courses' (the seven named courses) and then lists four terms of applied lessons and, on its own line, four terms of ensemble. Both are planned (9 units in all, the cautious reading). Ask the department whether the ensemble line belongs to the minor."])
 
 minor("philosophy-minor", "Philosophy", 148, quote("Minor: Philosophy courses – any five", "Total of 5 minor courses."), [
     dept("five", 5, ["PHI"], "any five Philosophy courses above the 100 level", min_each_level=200)],

@@ -114,7 +114,7 @@ function onMajor() {
   const tracks = m ? m.tracks || [] : [];
   $("trackBox").hidden = tracks.length === 0;
   // no concentration is chosen for the student: they pick one (or ChatGPT passes the one they named)
-  $("track").innerHTML = `<option value="">Choose a concentration</option>` + tracks.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+  $("track").innerHTML = `<option value="">Choose a concentration</option>` + tracks.map((t) => `<option value="${esc(t)}">${esc((m.track_labels || {})[t] || t)}</option>`).join("");
   if (prefillTrack && tracks.includes(prefillTrack)) $("track").value = prefillTrack;
   prefillTrack = "";
   fillMinors();
@@ -219,8 +219,9 @@ function render(result, args) {
   const kinds = courseKinds(d.plan_text || "");
   const years = [1, 2, 3, 4].map((y) => yearBlock(rows, y, args.entry_year, kinds)).join("");
   $("out").innerHTML = `
+    ${d.if_core_overlap_allowed ? `<div class="warn">Read the cautious way (a major or minor course does not also count for the Core), this plan ${Number(d.free_courses) < 0 ? "needs more than 35 units" : "does not fit in four years"}. If the Registrar allows a course to count for both, it leaves ${esc(d.if_core_overlap_allowed.free_courses)} classes of your choice${d.if_core_overlap_allowed.fits_four_years ? " and fits in four years" : ""}. Ask your advisor which rule applies.</div>` : ""}
     ${Number(d.free_courses) < 0
-      ? `<p class="big">0 of 35 <span class="bigsub">classes are your choice</span></p><div class="warn">This plan counts ${esc(d.units_used)} units, ${esc(-Number(d.free_courses))} more than the 35 you need to graduate, so no classes are left for your own choice. Ask your advisor how this fits; the notes below explain what is counted.</div>`
+      ? `<p class="big">No room <span class="bigsub">for classes of your choice</span></p><div class="warn">This plan counts ${esc(d.units_used)} units, ${esc(-Number(d.free_courses))} more than the 35 you need to graduate, so no classes are left for your own choice. Ask your advisor how this fits; the notes below explain what is counted.</div>`
       : `<p class="big">${upper ? "At most " : ""}${esc(d.free_courses)} of 35 <span class="bigsub">classes are your choice</span></p>`}
     ${(() => { const fr = Math.round((Number(d.free_courses) % 1) * 100) / 100; return fr > 0 ? `<p class="muted">The extra ${String(fr).replace(/^0/, "")} is room for short part-unit classes, such as fitness or music.</p>` : ""; })()}
     ${upper ? `<div class="warn">This planner doesn't include every requirement for this major yet. Expect fewer choices than shown.</div>` : ""}

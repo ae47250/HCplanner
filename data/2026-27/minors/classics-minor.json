@@ -39,8 +39,10 @@
     "LAT 115",
     "LAT 116",
     "GRE 115",
-    "GRE 116"
+    "GRE 116",
+    "CLA 225"
    ],
+   "include_named": true,
    "min_at_level": [
     {
      "level": 300,

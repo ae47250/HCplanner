@@ -6,15 +6,24 @@
  "quote": "Minor: KIP 161; KIP 161 or KIP 327; either KIP 162 and 186 or KIP 215 and 230; KIP 345; HMS 231; and either KIP 225 or any 300-level KIP or HMS course. Total of 6 minor courses.",
  "slots": [
   {
+   "id": "first",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "KIP 161",
+    "KIP 327"
+   ],
+   "label": "KIP 161 or KIP 327",
+   "source": "health-and-movement-studies-minor: catalogue p.125"
+  },
+  {
    "id": "required",
    "type": "all",
    "courses": [
-    "KIP 161",
-    "KIP 327",
     "KIP 345",
     "HMS 231"
    ],
-   "label": "KIP 161, KIP 327, KIP 345, HMS 231",
+   "label": "KIP 345 and HMS 231",
    "source": "health-and-movement-studies-minor: catalogue p.125"
   },
   {
@@ -69,7 +78,7 @@
   "health-and-movement-studies-ba"
  ],
  "approximations": [
-  "The catalogue lists 'KIP 161; KIP 161 or KIP 327'. Read as KIP 161 and KIP 327 (161 cannot count twice). Ask the department."
+  "The catalogue lists 'KIP 161; KIP 161 or KIP 327' and 'Total of 6 minor courses'. Read as one requirement, KIP 161 or KIP 327, which gives the stated 6. Ask the department."
  ],
  "courses_not_in_catalogue": []
 }

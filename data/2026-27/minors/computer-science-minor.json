@@ -34,6 +34,8 @@
     "CS 345",
     "CS 362",
     "CS 461",
+    "CS 320",
+    "CS 321",
     "GEO 221",
     "MAT 220",
     "MAT 243"
@@ -49,6 +51,9 @@
    },
    "source": "computer-science-minor: catalogue p.84"
   }
+ ],
+ "approximations": [
+  "Special topics, directed study, internship and thesis courses (CS 260, 307, 357, 360, 370, 408, 409, 471) are not planned; they need permission or a topic decision."
  ],
  "not_with_majors": [
   "computer-science-ba",

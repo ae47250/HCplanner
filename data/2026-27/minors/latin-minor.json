@@ -20,6 +20,7 @@
   }
  ],
  "max_shared": 0,
+ "max_shared_with": "major",
  "max_shared_source": "With the exception of courses specifically required for a student’s major, no other Latin course may be counted both toward this minor and toward the student’s major itself.",
  "not_with_majors": [
   "latin-ba"

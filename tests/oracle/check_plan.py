@@ -22,6 +22,8 @@ Rules checked (source in brackets):
                  Winter, 1 in Spring/May, at least 3 in Fall and Winter, 4.5 Fall and 5.5 Winter+Spring including
                  extras) (Course Load); seminar first Fall; standing; owner rules: 100-level language in Years 1-2,
                  Core HFA course in Year 3
+  Pairs          at most one course of each catalogue "not open to students with prior credit in" / "cannot receive credit for
+                 both" pair; "open only to first-year students" in Year 1; "may not be taken after" order (exclusions.json)
   Choices        no course needing permission, taught off campus or abroad, with travel, or in another language,
                  unless the program names it or draws from its department (restricted-courses.json)
 Usage: python3 tests/oracle/check_plan.py plan.json   (exit 0 = no problems)
@@ -49,6 +51,7 @@ for a, b in CROSS:  # a cross-listed course shares its prerequisite
     if b not in PRE and a in PRE: PRE[b] = PRE[a]
 NOT_FOR_MAJOR = load("not-for-major.json")
 RESTRICTED = {c for c in load("restricted-courses.json") if not c.startswith("_")}
+EXCL = load("exclusions.json")
 GENERIC = re.compile(r"directed study|internship|special topics|senior thesis|independent study|research|practicum|student teaching|tutorial|topics in", re.I)
 
 PLACEHOLDERS = {}  # set per plan: unnamed required courses ("INS 901"), with their units
@@ -152,6 +155,10 @@ def check(plan):
     for a, b in CROSS:
         if a in tset and b in tset: p.append(f"{a} and {b} are the same course under two numbers; both are listed")
 
+    for pr in EXCL["pairs"]:
+        a_, b_ = pr["courses"]
+        if a_ in tset and b_ in tset: p.append(f"pair: {a_} and {b_} cannot both count (catalogue, {pr['entry']}: \"{pr['catalogue']}\")")
+
     # --- programs ---
     major_spec = json.load(open(os.path.join(ROOT, plan["major_spec"])))
     m_assign = {}
@@ -189,7 +196,8 @@ def check(plan):
         lim = spec.get("max_shared")
         if lim is not None:
             req_by_major = named_courses([s for s in program_slots(major_spec, plan.get("track")) if s["type"] == "all"])
-            shared = [c for c in a if c in others and c not in req_by_major]
+            pool = set(m_assign) if spec.get("max_shared_with") == "major" else others
+            shared = [c for c in a if c in pool and c not in req_by_major]
             if len(shared) > lim: p.append(f"minor {spec['id']}: {len(shared)} courses shared with another program; its catalogue sentence allows {lim} ({spec.get('max_shared_source', '')})")
 
     # --- Core ---
@@ -297,6 +305,10 @@ def check(plan):
                 p.append(f"prerequisite order: {c} ({t['kind']} {t['calendar']}) comes before or with its prerequisite {opts}")
         if c.startswith("HFA ") and c not in m_assign and t["year"] != 3: p.append(f"owner rule: Core HFA course {c} should be in Year 3, is in Year {t['year']}")
         if c in kn and "WL" in kn[c] and level(c) == 100 and t["year"] > 2: p.append(f"owner rule: language course {c} should be in Years 1-2, is in Year {t['year']}")
+        if c in {e["course"] for e in EXCL["first_year"]} and t["year"] != 1: p.append(f"term: {c} is open only to first-year students; placed in Year {t['year']}")
+        for e in EXCL["before"]:
+            if c == e["first"] and e["then"] in when and when[e["then"]][0] <= i: p.append(f"order: {c} may not be taken after {e['then']} (catalogue)")
+        if c == "PSY 220" and t["year"] > 2: p.append("term: PSY 220 should be completed before junior year (catalogue)")
         if c in ("ECO 113", "ECO 114") and t["year"] > 2: p.append(f"term: {c} should be done by the end of Year 2 (catalogue: 'highly recommended by the end of sophomore year')")
         if c == "EDU 221" and t["year"] > 1: p.append("term: EDU 221 (Education gateway) should be in Year 1")
     return p

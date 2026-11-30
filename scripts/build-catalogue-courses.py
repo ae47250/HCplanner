@@ -21,6 +21,7 @@ for i, m in enumerate(alt):
     if 0 <= para < stop: stop = para
     body = " ".join(text[m.start():stop].split())
     u = re.search(r"(?<![\d.])(0?\.\d+|\d) (?:units?|credits?)\b", body)
+    if re.match(r"(Offered|Prerequisite|Partially|Satisfies)\b", m.group(3).strip()): continue  # a note line ("PLS 160. Offered in alternate years."), not a title
     out.setdefault(f"{m.group(1)} {m.group(2)}", {"title": m.group(3).strip(), "units": float(u.group(1)) if u else 1.0})
 json.dump(out, open(sys.argv[2], "w"), indent=1)
 print(len(out), "courses;", sum(v["units"] != 1 for v in out.values()), "with units other than 1")

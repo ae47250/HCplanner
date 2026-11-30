@@ -22,7 +22,9 @@ Rules (each with its source):
   World Language     a 100-level sequence (e.g. SPA 115, 116) is placed in Years 1-2 (hard), preferably Year 1 Fall then Winter (owner rule, Nov 29, 2026).
   HFA                a Health and Fitness activity course chosen for the Core goes in Year 3 (owner rule, Nov 29, 2026).
   W1                 a W1 course in the first Fall where possible (catalogue: "should be taken in a student's first semester ... if at all possible").
-  100-level Core     Core courses at the 100 level preferably in Years 1-2 (catalogue: 100/200-level courses are "intended primarily for first-year students and sophomores").
+  first-year only    courses the catalogue opens "only to first-year students" go in Year 1 (data/2026-27/exclusions.json)
+  order              "may not be taken after X": planned before X when both are in the plan
+  100-level Core     Core courses at the 100 level preferably in Years 1-2 (light weight, so the major's first courses come first) (catalogue: 100/200-level courses are "intended primarily for first-year students and sophomores").
   ordering heuristic (MY OWN, not a Hanover rule): prefer 100-level courses in year 1, 200 in year 2, 300 in year 3, 400 in year 4; spread the load evenly.
 """
 import json, re, pulp
@@ -47,7 +49,10 @@ def term_list(entry_year):
 # the deadline being October 1 of their sophomore year", and formal admission is required for 300- and 400-level EDU courses.
 GATEWAY = {"EDU 221": 0}
 # catalogue: ECO 113 and 114 are "highly recommended by the end of sophomore year" (year index 0 = Year 1, 1 = Year 2)
-LATEST = {"ECO 113": 1, "ECO 114": 1}
+LATEST = {"ECO 113": 1, "ECO 114": 1, "PSY 220": 1}  # PSY 220 entry: "Should be completed before junior year."
+_EX = json.load(open("data/2026-27/exclusions.json"))
+FIRST_YEAR = {e["course"] for e in _EX["first_year"]}  # "This class is open only to first-year students"
+BEFORE = [(e["first"], e["then"]) for e in _EX["before"]]  # "may not be taken after ..."
 MAJOR_SET = set()
 WL100 = set()  # set per call: the plan's 100-level World Language courses
 
@@ -86,6 +91,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         if c.startswith("HFA ") and c not in MAJOR_SET and yr != 2: return False  # owner rule (Nov 29, 2026): the Core's Health and Fitness activity course goes in Year 3
         if c in WL100 and yr > 1: return False  # owner rule (Nov 29, 2026): a 100-level World Language sequence is finished in the first two years
         if c in LATEST and yr > LATEST[c]: return False
+        if c in FIRST_YEAR and yr > 0: return False
         for piece in (prereq.get(c) or {}).get("unparsed", []):
             sy = standing_year(piece)
             if sy is not None and yr < sy: return False
@@ -122,6 +128,8 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
             P += pulp.lpSum(sel.values()) >= 1
             for o in opts:
                 P += tt[c] >= tt[o] + 1 - 20 * (1 - sel[o])
+    for a_, b_ in BEFORE:  # catalogue: a_ "may not be taken after" b_
+        if a_ in taken and b_ in taken: P += tt[a_] + 1 <= tt[b_]
     gap = []
     for c in taken:
         for group in prereq.get(c, {}).get("all_of", []):
@@ -193,8 +201,14 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     for c in courses:
         if c == "FY 101" or c in set(major): continue
         if int(re.search(r"\d{3}", c).group()[0]) == 1:
-            wlpen.append(3.0 * pulp.lpSum(z[c, t] for t in T if terms[t][1] >= 2))
+            wlpen.append(0.5 * pulp.lpSum(z[c, t] for t in T if terms[t][1] >= 2))
     pace += wlpen
+    # a course that opens other planned courses (a prerequisite) is placed early, so the chain after it is not squeezed into
+    # the last years (e.g. BUSN 211 -> 325 -> 327 -> 411, PSY 111 -> 220, MAT 101 -> 113 -> 121)
+    opens = {c: sum(1 for d in taken for g in prereq.get(d, {}).get("all_of", []) if c in g) for c in taken}
+    pace.append(0.15 * pulp.lpSum(opens[c] * tt[c] for c in taken if opens[c]))
+    # 100-level math (the placement sequence MAT 101 -> 113 -> 121) is finished in Years 1-2 where possible
+    pace.append(2.0 * pulp.lpSum(z[c, t] for c in courses if c.startswith("MAT 1") for t in T if terms[t][1] >= 2))
     # free courses go to Fall/Winter first; the one-course Spring/May terms only take what does not fit (my preference)
     P += pulp.lpSum(pen) + 0.3 * pulp.lpSum(gap) + 2.0 * Lmax + 0.3 * pulp.lpSum(f[t] for t in T if terms[t][0] == "Spring/May") + pulp.lpSum(pace)
     P.solve(pulp.HiGHS(msg=False))

@@ -90,6 +90,12 @@
    "permission": "Prerequisite: Permission of instructor."
   }
  },
+ "ECO 331": {
+  "title": "Labor Economics",
+  "why": {
+   "travel": "Offered Spring Term with a one-week field trip in Washington, D."
+  }
+ },
  "EDU 310": {
   "title": "Elementary Urban Experience",
   "why": {
@@ -605,6 +611,12 @@
   "title": "Internship",
   "why": {
    "off_campus": "THS 357 Internship - Off-campus supervised experience in theology."
+  }
+ },
+ "BIO 214": {
+  "title": "",
+  "why": {
+   "off_campus": "Belizean biodiversity ... immerse students in the cultural aspects of Belizean living (judgement: the course is taught in Belize)"
   }
  }
 }
