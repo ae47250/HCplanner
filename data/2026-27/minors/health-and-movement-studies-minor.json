@@ -1,0 +1,75 @@
+{
+ "id": "health-and-movement-studies-minor",
+ "name": "Health and Movement Studies",
+ "source": "Catalogue 2026-27 p.125",
+ "page": 125,
+ "quote": "Minor: KIP 161; KIP 161 or KIP 327; either KIP 162 and 186 or KIP 215 and 230; KIP 345; HMS 231; and either KIP 225 or any 300-level KIP or HMS course. Total of 6 minor courses.",
+ "slots": [
+  {
+   "id": "required",
+   "type": "all",
+   "courses": [
+    "KIP 161",
+    "KIP 327",
+    "KIP 345",
+    "HMS 231"
+   ],
+   "label": "KIP 161, KIP 327, KIP 345, HMS 231",
+   "source": "health-and-movement-studies-minor: catalogue p.125"
+  },
+  {
+   "id": "pair",
+   "type": "choose_group",
+   "groups": [
+    [
+     [
+      "KIP 162"
+     ],
+     [
+      "KIP 186"
+     ]
+    ],
+    [
+     [
+      "KIP 215"
+     ],
+     [
+      "KIP 230"
+     ]
+    ]
+   ],
+   "label": "KIP 162 and 186, or KIP 215 and 230",
+   "source": "health-and-movement-studies-minor: catalogue p.125"
+  },
+  {
+   "id": "last",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "KIP 225",
+    "KIP 322",
+    "KIP 323",
+    "KIP 324",
+    "KIP 326",
+    "KIP 327",
+    "KIP 328",
+    "KIP 330",
+    "KIP 331",
+    "KIP 345",
+    "KIP 355",
+    "KIP 356",
+    "HMS 324",
+    "HMS 325"
+   ],
+   "label": "KIP 225 or any 300-level KIP or HMS course",
+   "source": "health-and-movement-studies-minor: catalogue p.125"
+  }
+ ],
+ "not_with_majors": [
+  "health-and-movement-studies-ba"
+ ],
+ "approximations": [
+  "The catalogue lists 'KIP 161; KIP 161 or KIP 327'. Read as KIP 161 and KIP 327 (161 cannot count twice). Ask the department."
+ ],
+ "courses_not_in_catalogue": []
+}

@@ -1,0 +1,66 @@
+{
+ "id": "gender-studies-minor",
+ "name": "Gender Studies",
+ "source": "Catalogue 2026-27 p.114",
+ "page": 114,
+ "quote": "Minor: GNDS 111; at least five units in three different disciplines from the list below, four of which must be at or above the 200-level. Total of five courses. No more than one course may be counted toward both a major and a minor or toward any two minors.",
+ "slots": [
+  {
+   "id": "intro",
+   "type": "all",
+   "courses": [
+    "GNDS 111"
+   ],
+   "label": "GNDS 111",
+   "source": "gender-studies-minor: catalogue p.114"
+  },
+  {
+   "id": "five",
+   "type": "choose",
+   "n": 5,
+   "courses": [
+    "ANTH 336",
+    "COM 323",
+    "ENG 326",
+    "ENG 332",
+    "HIS 229",
+    "HIS 255",
+    "PHI 211",
+    "PLS 225",
+    "PSY 233",
+    "PSY 336",
+    "SPA 329",
+    "SPA 429",
+    "SOC 225",
+    "SOC 228",
+    "SOC 348",
+    "THS 227",
+    "THS 321",
+    "THS 326"
+   ],
+   "label": "five courses in three disciplines, four at the 200 level or above",
+   "min_departments": 3,
+   "min_at_level": [
+    {
+     "level": 200,
+     "n": 4
+    }
+   ],
+   "source": "gender-studies-minor: catalogue p.114"
+  }
+ ],
+ "max_shared": 1,
+ "max_shared_source": "No more than one course may be counted toward both a major and a minor or toward any two minors.",
+ "not_with_majors": [
+  "gender-studies-ba"
+ ],
+ "approximations": [
+  "The catalogue says 'GNDS 111; at least five units' and also 'Total of five courses'. Planned the cautious way: GNDS 111 plus five (6 courses). Ask the department."
+ ],
+ "courses_not_in_catalogue": [
+  "HIS 255",
+  "SOC 225",
+  "SPA 329",
+  "SPA 429"
+ ]
+}

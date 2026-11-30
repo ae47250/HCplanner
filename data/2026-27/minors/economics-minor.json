@@ -1,0 +1,50 @@
+{
+ "id": "economics-minor",
+ "name": "Economics",
+ "source": "Catalogue 2026-27 p.89",
+ "page": 89,
+ "quote": "Minor: Economics courses – 113 and 114 (by end of sophomore year), 213 or 214, and any three others excluding 257 and MAT 217. Total of 6 minor courses.",
+ "slots": [
+  {
+   "id": "principles",
+   "type": "all",
+   "courses": [
+    "ECO 113",
+    "ECO 114"
+   ],
+   "label": "ECO 113 and 114 (by end of sophomore year)",
+   "source": "economics-minor: catalogue p.89"
+  },
+  {
+   "id": "intermediate",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ECO 213",
+    "ECO 214"
+   ],
+   "label": "ECO 213 or 214",
+   "source": "economics-minor: catalogue p.89"
+  },
+  {
+   "id": "more",
+   "type": "choose",
+   "n": 3,
+   "departments": [
+    "ECO"
+   ],
+   "label": "three more Economics courses, not ECO 257",
+   "include_named": true,
+   "exclude": [
+    "ECO 113",
+    "ECO 114",
+    "ECO 257"
+   ],
+   "source": "economics-minor: catalogue p.89"
+  }
+ ],
+ "not_with_majors": [
+  "economics-ba"
+ ],
+ "courses_not_in_catalogue": []
+}

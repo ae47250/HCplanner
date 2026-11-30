@@ -1,0 +1,63 @@
+{
+ "id": "world-religions-minor",
+ "name": "World Religions",
+ "source": "Catalogue 2026-27 p.182",
+ "page": 182,
+ "quote": "Minor: This minor requires 5 of the following courses. At least four of the five courses must be at the 200-level or above, with no more than three courses in any single discipline.",
+ "slots": [
+  {
+   "id": "five",
+   "type": "choose",
+   "n": 5,
+   "courses": [
+    "ANTH 232",
+    "ANTH 311",
+    "ANTH 316",
+    "ANTH 333",
+    "CLA 100",
+    "HIS 346",
+    "HIS 367",
+    "PHI 221",
+    "PHI 222",
+    "PHI 226",
+    "PHI 241",
+    "PHI 244",
+    "PHI 246",
+    "PHI 322",
+    "PHI 337",
+    "SOC 335",
+    "THS 229",
+    "THS 325",
+    "THS 331",
+    "THS 332",
+    "THS 354",
+    "THS 355"
+   ],
+   "label": "five from the list, four at the 200 level or above, at most three per discipline",
+   "max_per_department": 3,
+   "min_at_level": [
+    {
+     "level": 200,
+     "n": 4
+    }
+   ],
+   "source": "world-religions-minor: catalogue p.182"
+  }
+ ],
+ "not_with_majors": [
+  "theological-studies-ba"
+ ],
+ "approximations": [
+  "The catalogue lists 'theological studies and world religions' as one minor discipline, so this minor is not offered with the Theological Studies major (judgement)."
+ ],
+ "courses_not_in_catalogue": [
+  "ANTH 232",
+  "HIS 346",
+  "PHI 221",
+  "PHI 241",
+  "PHI 322",
+  "PHI 337",
+  "SOC 335",
+  "THS 354"
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "id": "environmental-science-minor",
+ "name": "Environmental Science",
+ "source": "Catalogue 2026-27 p.109",
+ "page": 109,
+ "quote": "Minor: ENV 201(must first be taken in the freshman or sophomore year); ENV 265; ENV 401 (must be taken in the senior year). In consultation with an environmental Science Minor faculty member, take at least four other courses in the natural sciences; no more than two 16X courses from the natural science disciplines may be counted toward the minor. Students interested in the Environmental Science Minor who are majoring in a natural science discipline must focus coursework for the minor in natural science disciplines other than the major discipline. Total of 5.5 courses.",
+ "slots": [
+  {
+   "id": "seminars",
+   "type": "all",
+   "courses": [
+    "ENV 201",
+    "ENV 265",
+    "ENV 401"
+   ],
+   "label": "ENV 201, 265, 401",
+   "source": "environmental-science-minor: catalogue p.109"
+  },
+  {
+   "id": "science",
+   "type": "choose",
+   "n": 4,
+   "departments": [
+    "BIO",
+    "CHE",
+    "GEO",
+    "PHY",
+    "AST"
+   ],
+   "label": "four natural science courses, at most two 16X",
+   "max_100_level": 2,
+   "source": "environmental-science-minor: catalogue p.109"
+  }
+ ],
+ "not_with_majors": [
+  "environmental-science-ba"
+ ],
+ "unparsed": [
+  {
+   "text": "Students majoring in a natural science must take the minor's courses outside their major's discipline.",
+   "reason": "not modelled; the advisor checks it"
+  }
+ ],
+ "approximations": [
+  "'No more than two 16X courses' is modelled as no more than two 100-level courses.",
+  "ENV 401 must be taken in the senior year and ENV 201 in Years 1-2; the term plan does not enforce these."
+ ],
+ "courses_not_in_catalogue": []
+}

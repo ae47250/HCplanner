@@ -1,6 +1,7 @@
 """Run every major and concentration through the engine (basic and calculus placement, Fall 2026, the form's settings)
 and check each plan with the independent oracle. Then plant known faults in one plan and confirm the oracle catches
 each of them (a checker that passes everything proves nothing).
+Also runs every minor with a major, and six pairs of minors.
 Usage: python3 tests/oracle/run_all.py      exit 0 = every plan clean and every planted fault caught
 """
 import copy, glob, json, os, subprocess, sys, tempfile
@@ -34,6 +35,26 @@ for mid in sorted(auto):
             if d is None: fails.append(f"{label}: engine failed: {err}"); continue
             for x in check(d): fails.append(f"{label}: {x}")
 
+# every minor with a major it is allowed with, plus pairs of minors
+for f in sorted(glob.glob("data/2026-27/minors/*.json")):
+    mn = json.load(open(f))
+    maj = "data/2026-27/majors-auto/history-ba.json" if "history-ba" not in mn["not_with_majors"] else "data/2026-27/majors/economics-ba.json"
+    n += 1
+    d, err = plan_for(maj, None, "basic", [f])
+    if d is None: fails.append(f"{os.path.basename(maj)} + {mn['id']}: engine failed: {err}"); continue
+    for x in check(d): fails.append(f"{os.path.basename(maj)} + {mn['id']}: {x}")
+PAIRS = [("data/2026-27/majors/business-ba.json", "Finance", ["economics-minor", "statistics-minor"]),
+         ("data/2026-27/majors-auto/english-ba.json", "Literary Studies", ["music-minor", "theatre-minor"]),
+         ("data/2026-27/majors-auto/psychology-ba.json", None, ["sociology-minor", "gender-studies-minor"]),
+         ("data/2026-27/majors-auto/biology-ba.json", None, ["chemistry-minor", "biochemistry-minor"]),
+         ("data/2026-27/majors-auto/political-science-ba.json", None, ["international-studies-minor", "spanish-minor"]),
+         ("data/2026-27/majors/economics-ba.json", None, ["business-minor", "mathematics-minor"])]
+for maj, t, ms in PAIRS:
+    n += 1
+    d, err = plan_for(maj, t, "basic", [f"data/2026-27/minors/{m}.json" for m in ms])
+    if d is None: fails.append(f"{os.path.basename(maj)} + {ms}: engine failed: {err}"); continue
+    for x in check(d): fails.append(f"{os.path.basename(maj)} + {ms}: {x}")
+
 # planted faults on Business - Finance
 base, _ = plan_for("data/2026-27/majors/business-ba.json", "Finance", "basic")
 def term_index(d, c): return next(i for i, t in enumerate(d["terms"]) if c in t["courses"])
@@ -55,9 +76,20 @@ faults = {
     "BUSN 411 before senior year": lambda d: move(d, "BUSN 411", 3),
     "prerequisite missing (BUSN 211 removed)": lambda d: d.update(taken=[c for c in d["taken"] if c != "BUSN 211"]),
 }
+mbase, _ = plan_for("data/2026-27/majors/business-ba.json", "Finance", "basic", ["data/2026-27/minors/economics-minor.json"])
+def drop_unique(d):
+    shared = {c for c, _ in d["major_slots"]}
+    d["minors"][0]["slots"] = [x for x in d["minors"][0]["slots"] if x[0] in shared] + [x for x in d["minors"][0]["slots"] if x[0] not in shared][:1]
+minor_faults = {
+    "minor missing a required course": lambda d: d["minors"][0].update(slots=[x for x in d["minors"][0]["slots"] if x[0] != "ECO 113"]),
+    "minor with fewer than 3 unique courses": drop_unique,
+    "minor in the major's own discipline": lambda d: d.update(major_id="economics-ba"),
+    "three minors": lambda d: d.update(minors=d["minors"] * 3),
+}
+faults.update({k: (lambda f: (lambda d: f(d)))(v) for k, v in minor_faults.items()})
 missed = []
 for name, f in faults.items():
-    d = copy.deepcopy(base); f(d)
+    d = copy.deepcopy(mbase if name in minor_faults else base); f(d)
     if not check(d): missed.append(name)
 print(f"{n} plans checked; {len(fails)} problem(s); planted faults caught {len(faults) - len(missed)} of {len(faults)}")
 for x in fails[:60]: print("  " + x)

@@ -1,0 +1,36 @@
+{
+ "id": "design-minor",
+ "name": "Design",
+ "source": "Catalogue 2026-27 p.58",
+ "page": 58,
+ "quote": "Design minor: 171, 210; three of the following courses: 224, 310, 410, COM 242. Total of 5 minor courses.",
+ "slots": [
+  {
+   "id": "required",
+   "type": "all",
+   "courses": [
+    "ARTD 171",
+    "ARTD 210"
+   ],
+   "label": "ARTD 171 and 210",
+   "source": "design-minor: catalogue p.58"
+  },
+  {
+   "id": "three",
+   "type": "choose",
+   "n": 3,
+   "courses": [
+    "ARTD 224",
+    "ARTD 310",
+    "ARTD 410",
+    "COM 242"
+   ],
+   "label": "three of ARTD 224, 310, 410, COM 242",
+   "source": "design-minor: catalogue p.58"
+  }
+ ],
+ "not_with_majors": [
+  "art-and-design-ba"
+ ],
+ "courses_not_in_catalogue": []
+}

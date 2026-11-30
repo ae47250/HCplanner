@@ -1,0 +1,23 @@
+{
+ "id": "greek-minor",
+ "name": "Greek",
+ "source": "Catalogue 2026-27 p.122",
+ "page": 122,
+ "quote": "Minor: Any five courses in Greek. With the exception of courses specifically required for a student’s major, no other Greek language course may be counted both toward this minor and toward the student’s major itself. Total of 5 minor courses.",
+ "slots": [
+  {
+   "id": "five",
+   "type": "choose",
+   "n": 5,
+   "departments": [
+    "GRE"
+   ],
+   "label": "any five Greek courses",
+   "source": "greek-minor: catalogue p.122"
+  }
+ ],
+ "max_shared": 0,
+ "max_shared_source": "With the exception of courses specifically required for a student’s major, no other Greek language course may be counted both toward this minor and toward the student’s major itself.",
+ "courses_not_in_catalogue": [],
+ "not_with_majors": []
+}

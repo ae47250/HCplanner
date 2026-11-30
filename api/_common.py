@@ -4,7 +4,17 @@ import glob, json, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUTO = {os.path.basename(f)[:-5]: f for f in glob.glob(os.path.join(ROOT, "data/2026-27/majors-auto/*.json"))}
 HAND = {os.path.basename(f)[:-5]: f for f in glob.glob(os.path.join(ROOT, "data/2026-27/majors/*.json"))}
+MINORS = {os.path.basename(f)[:-5]: f for f in glob.glob(os.path.join(ROOT, "data/2026-27/minors/*.json"))}
 MATH = ("basic", "precalc", "calc")
+ADDITIONS = json.load(open(os.path.join(ROOT, "data/2026-27/major-additions.json")))
+
+
+def unmodelled_lines(mid, track=None):
+    """Requirement lines the planner still cannot count, after hand additions."""
+    if mid in HAND: return 0
+    add = ADDITIONS.get(mid, {})
+    covered = set(add.get("covers", [])) if (not add.get("tracks") or track is None or track in add["tracks"]) else set()
+    return len([u for u in json.load(open(AUTO[mid])).get("unparsed", []) if u.get("groupId") not in covered])
 
 
 _TITLES = None
@@ -27,7 +37,7 @@ def list_majors():
     for mid in sorted(AUTO):
         spec = json.load(open(spec_path(mid)))
         auto = json.load(open(AUTO[mid]))
-        unmodelled = 0 if mid in HAND else len(auto.get("unparsed", []))
+        unmodelled = unmodelled_lines(mid)
         out.append({"id": mid, "name": spec.get("name", mid), "tracks": list((spec.get("tracks") or {}).keys()),
                     "requirement_lines_not_modelled": unmodelled, "fully_modelled": unmodelled == 0})
     return out
@@ -39,7 +49,16 @@ LANG_NOTES = {
 }
 
 
-def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, multi_knowledge=False, entry_year=2026, schedule=True, hs_language=None):
+def list_minors():
+    out = []
+    for mid in sorted(MINORS):
+        d = json.load(open(MINORS[mid]))
+        out.append({"id": mid, "name": d["name"], "not_with_majors": d.get("not_with_majors", []),
+                    "unmodelled": len(d.get("unparsed", [])), "source": d.get("source")})
+    return out
+
+
+def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, multi_knowledge=False, entry_year=2026, schedule=True, hs_language=None, minors=None):
     """Run the engine for one major. Returns (http_status, dict). Every input is checked against a fixed list before it reaches the engine."""
     if major not in AUTO:
         return 400, {"error": f"Unknown major '{major}'. Call the majors list for valid ids."}
@@ -57,7 +76,19 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         return 400, {"error": "entry_year must be a year such as 2026"}
     if not 2026 <= entry_year <= 2030:
         return 400, {"error": "entry_year must be between 2026 and 2030 (the 2026-27 catalogue rules apply)"}
-    cmd = [sys.executable, "engine/optimize.py", spec_path(major), f"--math={math}", f"--entry-year={entry_year}"]
+    minors = [m for m in (minors or []) if m]
+    if isinstance(minors, str): minors = [minors]
+    if len(minors) > 2:
+        return 400, {"error": "The catalogue allows up to two minors."}
+    if len(set(minors)) != len(minors):
+        return 400, {"error": "The same minor was chosen twice."}
+    for mn in minors:
+        if mn not in MINORS:
+            return 400, {"error": f"Unknown minor '{mn}'. Valid minors: {sorted(MINORS)}"}
+        d = json.load(open(MINORS[mn]))
+        if major in d.get("not_with_majors", []):
+            return 400, {"error": f"The {d['name']} minor is in the same discipline as this major. The catalogue says: \"A student may not elect a minor in the discipline in which he or she is majoring.\" (p.12)"}
+    cmd = [sys.executable, "engine/optimize.py", spec_path(major), f"--math={math}", f"--entry-year={entry_year}"] + [f"--minor={MINORS[m]}" for m in minors]
     if track: cmd.append(f"--track={track}")
     if not major_knowledge_overlap: cmd.append("--no-major-knowledge-overlap")
     if multi_knowledge: cmd.append("--multi-knowledge")
@@ -70,8 +101,12 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if not m:
         return 500, {"error": "The planner could not solve this major.", "detail": r.stderr.strip().split("\n")[-1][:200]}
     auto = json.load(open(AUTO[major]))
-    unmodelled = 0 if major in HAND else len(auto.get("unparsed", []))
+    unmodelled = unmodelled_lines(major, track)
     titles = course_titles(re.findall(r"^([A-Z]{2,5} \d{3}[A-Z]?)\s", r.stdout, re.M))
+    for code, lab in re.findall(r"^PLACEHOLDER ([A-Z]{2,5} \d{3}): (.*)$", r.stdout, re.M):
+        titles[code] = lab
+    over = re.search(r"need about ([\d.]+) more Fall/Winter units", r.stdout)
+    minor_names = [json.load(open(MINORS[m]))["name"] for m in minors]
     plan_text = "\n".join(l for l in r.stdout.split("\n") if not l.startswith(("Running HiGHS", "Includes third-party")))
     if hs_language in LANG_NOTES and re.search(r"^ADVISOR NOTES\s*$", plan_text, re.M):
         n = len(re.findall(r"^ \d+\. ", plan_text, re.M)) + 1
@@ -82,4 +117,5 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
                  "requirement_lines_not_modelled": unmodelled,
                  "requires_second_major": major == "education-secondary-ba",
                  "free_courses_is_overestimate": unmodelled > 0 or major == "education-secondary-ba",
-                 "titles": titles, "hs_language": hs_language if hs_language in LANG_NOTES else None, "plan_text": plan_text}
+                 "titles": titles, "minors": minors, "minor_names": minor_names,
+                 "over_four_years": float(over.group(1)) if over else 0, "hs_language": hs_language if hs_language in LANG_NOTES else None, "plan_text": plan_text}

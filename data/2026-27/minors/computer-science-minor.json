@@ -1,0 +1,60 @@
+{
+ "id": "computer-science-minor",
+ "name": "Computer Science",
+ "source": "Catalogue 2026-27 p.84",
+ "page": 84,
+ "quote": "Minor: Computer Science courses—220; 223; three additional computer science units at the 200 level or above, one of which may be replaced by one of the following: GEO 221, MAT 220, MAT 243. Total of 5 minor courses.",
+ "slots": [
+  {
+   "id": "required",
+   "type": "all",
+   "courses": [
+    "CS 220",
+    "CS 223"
+   ],
+   "label": "CS 220 and 223",
+   "source": "computer-science-minor: catalogue p.84"
+  },
+  {
+   "id": "more",
+   "type": "choose",
+   "n": 3,
+   "courses": [
+    "CS 229",
+    "CS 231",
+    "CS 233",
+    "CS 263",
+    "CS 315",
+    "CS 323",
+    "CS 325",
+    "CS 326",
+    "CS 327",
+    "CS 328",
+    "CS 340",
+    "CS 345",
+    "CS 362",
+    "CS 461",
+    "GEO 221",
+    "MAT 220",
+    "MAT 243"
+   ],
+   "label": "three more CS units at the 200 level or above (one may be GEO 221, MAT 220 or MAT 243)",
+   "max_from": {
+    "courses": [
+     "GEO 221",
+     "MAT 220",
+     "MAT 243"
+    ],
+    "n": 1
+   },
+   "source": "computer-science-minor: catalogue p.84"
+  }
+ ],
+ "not_with_majors": [
+  "computer-science-ba",
+  "computer-science-bs"
+ ],
+ "courses_not_in_catalogue": [
+  "GEO 221"
+ ]
+}

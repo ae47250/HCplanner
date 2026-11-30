@@ -1,0 +1,68 @@
+{
+ "id": "business-minor",
+ "name": "Business",
+ "source": "Catalogue 2026-27 p.69",
+ "page": 69,
+ "quote": "Minor: Business courses – 211; 325; 327; 357 or one of 323, 326, 329, or 351; 411; and one additional business program elective. Cognate course: One course in Economics: ECO 113, 114 or 161.",
+ "slots": [
+  {
+   "id": "required",
+   "type": "all",
+   "courses": [
+    "BUSN 211",
+    "BUSN 325",
+    "BUSN 327",
+    "BUSN 411"
+   ],
+   "label": "BUSN 211, 325, 327, 411",
+   "source": "business-minor: catalogue p.69"
+  },
+  {
+   "id": "internship-or-alternative",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "BUSN 357",
+    "BUSN 323",
+    "BUSN 326",
+    "BUSN 329",
+    "BUSN 351"
+   ],
+   "label": "BUSN 357 or one of 323, 326, 329, 351",
+   "source": "business-minor: catalogue p.69"
+  },
+  {
+   "id": "elective",
+   "type": "choose",
+   "n": 1,
+   "departments": [
+    "BUSN"
+   ],
+   "label": "one more Business elective",
+   "include_named": true,
+   "exclude": [
+    "BUSN 211",
+    "BUSN 325",
+    "BUSN 327",
+    "BUSN 411"
+   ],
+   "source": "business-minor: catalogue p.69"
+  },
+  {
+   "id": "eco-cognate",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ECO 113",
+    "ECO 114",
+    "ECO 161"
+   ],
+   "label": "one of ECO 113, 114 or 161",
+   "source": "business-minor: catalogue p.69"
+  }
+ ],
+ "not_with_majors": [
+  "business-ba"
+ ],
+ "courses_not_in_catalogue": []
+}

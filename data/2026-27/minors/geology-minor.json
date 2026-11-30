@@ -1,0 +1,35 @@
+{
+ "id": "geology-minor",
+ "name": "Geology",
+ "source": "Catalogue 2026-27 p.116",
+ "page": 116,
+ "quote": "Minor: Geology courses: one of a 16X; any five others. Total of 6 minor courses.",
+ "slots": [
+  {
+   "id": "intro",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "GEO 167",
+    "GEO 168"
+   ],
+   "label": "one GEO 16X course",
+   "source": "geology-minor: catalogue p.116"
+  },
+  {
+   "id": "more",
+   "type": "choose",
+   "n": 5,
+   "departments": [
+    "GEO"
+   ],
+   "label": "five more Geology courses",
+   "source": "geology-minor: catalogue p.116"
+  }
+ ],
+ "not_with_majors": [
+  "geology-ba",
+  "geology-bs"
+ ],
+ "courses_not_in_catalogue": []
+}

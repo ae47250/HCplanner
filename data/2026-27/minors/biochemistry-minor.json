@@ -1,0 +1,39 @@
+{
+ "id": "biochemistry-minor",
+ "name": "Biochemistry",
+ "source": "Catalogue 2026-27 p.65",
+ "page": 65,
+ "quote": "Minor: CHE 225; CHE 341; CHE 342; BIO 221; BIO 336; and one of BIO 314 or BIO 333. Except for courses specifically required for the student’s major, no more than one of these courses may be counted toward this minor and either a major or another minor. Total of 6 minor courses.",
+ "slots": [
+  {
+   "id": "required",
+   "type": "all",
+   "courses": [
+    "CHE 225",
+    "CHE 341",
+    "CHE 342",
+    "BIO 221",
+    "BIO 336"
+   ],
+   "label": "CHE 225, 341, 342, BIO 221, 336",
+   "source": "biochemistry-minor: catalogue p.65"
+  },
+  {
+   "id": "bio",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "BIO 314",
+    "BIO 333"
+   ],
+   "label": "BIO 314 or BIO 333",
+   "source": "biochemistry-minor: catalogue p.65"
+  }
+ ],
+ "max_shared": 1,
+ "max_shared_source": "Except for courses specifically required for the student’s major, no more than one of these courses may be counted toward this minor and either a major or another minor.",
+ "not_with_majors": [
+  "biochemistry-ba"
+ ],
+ "courses_not_in_catalogue": []
+}

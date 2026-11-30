@@ -1,0 +1,88 @@
+{
+ "id": "environmental-studies-minor",
+ "name": "Environmental Studies",
+ "source": "Catalogue 2026-27 p.110",
+ "page": 110,
+ "quote": "Minor: Six course units: ENV 265 Global Environmental Change; one from Social Sciences Core - ECO 221, PLS 213, or SOC 231; one from Natural Sciences Core - BIO 161, BIO 165, GEO 167, GEO 168; three electives from at least two different academic divisions from the list below. Elective courses can also include courses from those listed above, but the same course cannot be counted in both the core and elective categories. ANTH 334. International Development BIO 214. Tropical Biology BIO 225. Entomology BIO 227. Herpetology BIO 234. Plant Taxonomy BUSN 328. Managing a Not-for-Profit Organization ECO 337. Economic Development ECO 224. Introduction to Sustainability GEO 222. Fundamentals of Geospatial Science GEO 235. Earth Processes & Human Interaction GEO 240. Field Studies in Historical Geology GEO 335. Geomorphology GEO 337. Geological Field Methods ENG 179. Water PHI 214. Animal Philosophy PHI 264. Environmental Philosophy PLS 321. Natural Resources Policy In addition to these courses, students are encouraged to petition SAAC with other courses, including special topics courses, substantially related to environmental studies. No more than two elective courses in the minor can also meet the student’s Hanover Core or CCRs/ACEs courses.",
+ "slots": [
+  {
+   "id": "core",
+   "type": "all",
+   "courses": [
+    "ENV 265"
+   ],
+   "label": "ENV 265",
+   "source": "environmental-studies-minor: catalogue p.110"
+  },
+  {
+   "id": "social",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ECO 221",
+    "PLS 213",
+    "SOC 231"
+   ],
+   "label": "one of ECO 221, PLS 213, SOC 231",
+   "source": "environmental-studies-minor: catalogue p.110"
+  },
+  {
+   "id": "natural",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "BIO 161",
+    "BIO 165",
+    "GEO 167",
+    "GEO 168"
+   ],
+   "label": "one of BIO 161, BIO 165, GEO 167, GEO 168",
+   "source": "environmental-studies-minor: catalogue p.110"
+  },
+  {
+   "id": "electives",
+   "type": "choose",
+   "n": 3,
+   "courses": [
+    "ANTH 334",
+    "BIO 214",
+    "BIO 225",
+    "BIO 227",
+    "BIO 234",
+    "BUSN 328",
+    "ECO 337",
+    "ECO 224",
+    "GEO 222",
+    "GEO 235",
+    "GEO 240",
+    "GEO 335",
+    "GEO 337",
+    "ENG 179",
+    "PHI 214",
+    "PHI 264",
+    "PLS 321",
+    "ECO 221",
+    "PLS 213",
+    "SOC 231",
+    "BIO 161",
+    "BIO 165",
+    "GEO 167",
+    "GEO 168"
+   ],
+   "label": "three electives from at least two departments",
+   "min_departments": 2,
+   "source": "environmental-studies-minor: catalogue p.110"
+  }
+ ],
+ "unparsed": [
+  {
+   "text": "No more than two elective courses in the minor can also meet the student's Hanover Core or CCRs/ACEs courses.",
+   "reason": "not modelled; the advisor checks it"
+  }
+ ],
+ "approximations": [
+  "'At least two different academic divisions' is modelled as at least two departments."
+ ],
+ "courses_not_in_catalogue": [],
+ "not_with_majors": []
+}

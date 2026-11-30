@@ -1,0 +1,63 @@
+{
+ "id": "medieval-renaissance-studies-minor",
+ "name": "Medieval-Renaissance Studies",
+ "source": "Catalogue 2026-27 p.141",
+ "page": 141,
+ "quote": "Minor: HIS 215; one from ENG 327, ENG 334, ENG 347, ENG/THR 348, FRE 423, LAT 320, SPA 336, SPA 436; and three others drawn from the list below. Total of five minor courses.",
+ "slots": [
+  {
+   "id": "history",
+   "type": "all",
+   "courses": [
+    "HIS 215"
+   ],
+   "label": "HIS 215",
+   "source": "medieval-renaissance-studies-minor: catalogue p.141"
+  },
+  {
+   "id": "literature",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ENG 327",
+    "ENG 334",
+    "ENG 347",
+    "ENG 348",
+    "THR 348",
+    "FRE 423",
+    "LAT 320",
+    "SPA 336",
+    "SPA 436"
+   ],
+   "label": "one literature course from the list",
+   "source": "medieval-renaissance-studies-minor: catalogue p.141"
+  }
+ ],
+ "placeholders": [
+  {
+   "dept": "MRS",
+   "label": "Medieval-Renaissance course from the department's list",
+   "units": 1.0
+  },
+  {
+   "dept": "MRS",
+   "label": "Medieval-Renaissance course from the department's list",
+   "units": 1.0
+  },
+  {
+   "dept": "MRS",
+   "label": "Medieval-Renaissance course from the department's list",
+   "units": 1.0
+  }
+ ],
+ "not_with_majors": [
+  "medieval-renaissance-studies-ba"
+ ],
+ "unparsed": [
+  {
+   "text": "three others drawn from the list below",
+   "reason": "the catalogue prints no list after this sentence; planned as three unnamed courses"
+  }
+ ],
+ "courses_not_in_catalogue": []
+}

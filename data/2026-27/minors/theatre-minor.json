@@ -1,0 +1,63 @@
+{
+ "id": "theatre-minor",
+ "name": "Theatre",
+ "source": "Catalogue 2026-27 p.173",
+ "page": 173,
+ "quote": "Minor: 051 (.25; must take two times for a total of .5 unit); choice of 114, 122 or 222; 121; 125; 305 (0.5 unit); one other Theatre course.",
+ "slots": [
+  {
+   "id": "lab",
+   "type": "all",
+   "courses": [
+    "THR 051"
+   ],
+   "label": "THR 051 twice (0.5 unit)",
+   "total_units": 0.5,
+   "source": "theatre-minor: catalogue p.173"
+  },
+  {
+   "id": "history",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "THR 114",
+    "THR 122",
+    "THR 222"
+   ],
+   "label": "THR 114, 122 or 222",
+   "source": "theatre-minor: catalogue p.173"
+  },
+  {
+   "id": "required",
+   "type": "all",
+   "courses": [
+    "THR 121",
+    "THR 125",
+    "THR 305"
+   ],
+   "label": "THR 121, 125, 305",
+   "source": "theatre-minor: catalogue p.173"
+  },
+  {
+   "id": "other",
+   "type": "choose",
+   "n": 1,
+   "departments": [
+    "THR"
+   ],
+   "label": "one other Theatre course",
+   "include_named": true,
+   "exclude": [
+    "THR 051",
+    "THR 121",
+    "THR 125",
+    "THR 305"
+   ],
+   "source": "theatre-minor: catalogue p.173"
+  }
+ ],
+ "not_with_majors": [
+  "theatre-ba"
+ ],
+ "courses_not_in_catalogue": []
+}

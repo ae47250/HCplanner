@@ -1,0 +1,24 @@
+{
+ "id": "statistics-minor",
+ "name": "Statistics",
+ "source": "Catalogue 2026-27 p.138",
+ "page": 138,
+ "quote": "Statistics minor: Mathematics courses – 121 or equivalent; 122; 217; 327; 337. Total of 5 minor courses.",
+ "slots": [
+  {
+   "id": "required",
+   "type": "all",
+   "courses": [
+    "MAT 121",
+    "MAT 122",
+    "MAT 217",
+    "MAT 327",
+    "MAT 337"
+   ],
+   "label": "MAT 121, 122, 217, 327, 337",
+   "source": "statistics-minor: catalogue p.138"
+  }
+ ],
+ "courses_not_in_catalogue": [],
+ "not_with_majors": []
+}

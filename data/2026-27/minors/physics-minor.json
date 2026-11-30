@@ -1,0 +1,36 @@
+{
+ "id": "physics-minor",
+ "name": "Physics",
+ "source": "Catalogue 2026-27 p.151",
+ "page": 151,
+ "quote": "Minor: Physics courses – Any five other than Phy 226; Mat 121; Mat 122. Total of 7 minor courses",
+ "slots": [
+  {
+   "id": "five",
+   "type": "choose",
+   "n": 5,
+   "departments": [
+    "PHY"
+   ],
+   "label": "any five Physics courses other than PHY 226",
+   "exclude": [
+    "PHY 226"
+   ],
+   "source": "physics-minor: catalogue p.151"
+  },
+  {
+   "id": "math",
+   "type": "all",
+   "courses": [
+    "MAT 121",
+    "MAT 122"
+   ],
+   "label": "MAT 121 and 122",
+   "source": "physics-minor: catalogue p.151"
+  }
+ ],
+ "not_with_majors": [
+  "physics-ba"
+ ],
+ "courses_not_in_catalogue": []
+}

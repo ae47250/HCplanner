@@ -1,0 +1,40 @@
+{
+ "id": "journalism-minor",
+ "name": "Journalism",
+ "source": "Catalogue 2026-27 p.134",
+ "page": 134,
+ "quote": "Minor: ENG/COM 251 American Journalism; COM 342 Multimedia Journalism; COM 350 Communication Law and Public Policy; and ENG/COM 357 Internship; and one from: COM 240 Survey of Mass Media; COM 342 Multimedia Journalism; COM 246 Writing for PR and Advertising; COM 351 Sports Journalism; ENG 252 Creative Writing for the Digital Age; or ENG 253 Creative Writing and the Podcast. Total of five courses.",
+ "slots": [
+  {
+   "id": "required",
+   "type": "all",
+   "courses": [
+    "COM 251",
+    "COM 342",
+    "COM 350",
+    "COM 357"
+   ],
+   "label": "ENG/COM 251, COM 342, COM 350, ENG/COM 357",
+   "source": "journalism-minor: catalogue p.134"
+  },
+  {
+   "id": "one",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "COM 240",
+    "COM 246",
+    "COM 351",
+    "ENG 252",
+    "ENG 253"
+   ],
+   "label": "one of COM 240, 246, 351, ENG 252, 253",
+   "source": "journalism-minor: catalogue p.134"
+  }
+ ],
+ "approximations": [
+  "The 'one from' list repeats COM 342, already required; it is left out of that list."
+ ],
+ "courses_not_in_catalogue": [],
+ "not_with_majors": []
+}

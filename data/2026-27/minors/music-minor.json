@@ -1,0 +1,43 @@
+{
+ "id": "music-minor",
+ "name": "Music",
+ "source": "Catalogue 2026-27 p.142",
+ "page": 142,
+ "quote": "Minor: Music courses – 121; 122; 221; 231; 232; 233; 325. – At least four terms of registration in one applied area. Total of 7 minor courses. Ensemble music – At least four terms of registration.",
+ "slots": [
+  {
+   "id": "required",
+   "type": "all",
+   "courses": [
+    "MUS 121",
+    "MUS 122",
+    "MUS 221",
+    "MUS 231",
+    "MUS 232",
+    "MUS 233",
+    "MUS 325"
+   ],
+   "label": "MUS 121, 122, 221, 231, 232, 233, 325",
+   "source": "music-minor: catalogue p.142"
+  }
+ ],
+ "placeholders": [
+  {
+   "dept": "MUS",
+   "label": "four terms of lessons in one applied area (0.25 unit each)",
+   "units": 1.0
+  },
+  {
+   "dept": "MUS",
+   "label": "four terms of ensemble (0.25 unit each)",
+   "units": 1.0
+  }
+ ],
+ "not_with_majors": [
+  "music-ba"
+ ],
+ "approximations": [
+  "Applied lessons and ensembles are 0.25-unit courses (MUS 071/073/074, MUS 101-104); four terms of each are planned as one unit each."
+ ],
+ "courses_not_in_catalogue": []
+}

@@ -757,7 +757,7 @@
  },
  "COM 049": {
   "title": "Media Production Participation",
-  "units": 1.0
+  "units": 0.25
  },
  "COM 101": {
   "title": "Media Production Skills",
@@ -2433,31 +2433,31 @@
  },
  "MUS 071": {
   "title": "Private Piano",
-  "units": 1.0
+  "units": 0.25
  },
  "MUS 073": {
   "title": "Private Voice",
-  "units": 1.0
+  "units": 0.25
  },
  "MUS 074": {
   "title": "Instrument",
-  "units": 1.0
+  "units": 0.25
  },
  "MUS 101": {
   "title": "Concert Band",
-  "units": 1.0
+  "units": 0.25
  },
  "MUS 102": {
   "title": "College Choir",
-  "units": 1.0
+  "units": 0.25
  },
  "MUS 103": {
   "title": "Chamber Singers",
-  "units": 1.0
+  "units": 0.25
  },
  "MUS 104": {
   "title": "Chamber Orchestra",
-  "units": 1.0
+  "units": 0.25
  },
  "MUS 112": {
   "title": "Introduction to Music",
@@ -2493,15 +2493,15 @@
  },
  "MUS 301": {
   "title": "Advanced Private Piano",
-  "units": 1.0
+  "units": 0.5
  },
  "MUS 303": {
   "title": "Advanced Private Voice",
-  "units": 1.0
+  "units": 0.5
  },
  "MUS 304": {
   "title": "Advanced Instrument",
-  "units": 1.0
+  "units": 0.5
  },
  "MUS 307": {
   "title": "Directed Study",
@@ -3261,7 +3261,7 @@
  },
  "THR 051": {
   "title": "Theatre Laboratory",
-  "units": 1.0
+  "units": 0.25
  },
  "THR 114": {
   "title": "Introduction to the Theatre",

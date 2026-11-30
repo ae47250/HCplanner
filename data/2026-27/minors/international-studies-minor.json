@@ -1,0 +1,181 @@
+{
+ "id": "international-studies-minor",
+ "name": "International Studies",
+ "source": "Catalogue 2026-27 p.133",
+ "page": 133,
+ "quote": "Minor: Any two of the items (1)-(5) listed in the major requirements; three other courses, approved by the Department and including at least one course at or above the 300 level. Total of 5, 6, or 7 minor courses.",
+ "slots": [
+  {
+   "id": "two-items",
+   "type": "choose_group",
+   "groups": [
+    [
+     [
+      "PLS 231"
+     ],
+     [
+      "ECO 114"
+     ],
+     [
+      "ECO 333",
+      "ECO 337"
+     ]
+    ],
+    [
+     [
+      "PLS 231"
+     ],
+     [
+      "ANTH 162"
+     ],
+     [
+      "ANTH 223",
+      "ANTH 233",
+      "ANTH 238",
+      "ANTH 242",
+      "ANTH 243"
+     ]
+    ],
+    [
+     [
+      "PLS 231"
+     ],
+     [
+      "HIS 264"
+     ]
+    ],
+    [
+     [
+      "PLS 231"
+     ],
+     [
+      "ANTH 325",
+      "ECO 257",
+      "HIS 372",
+      "PLS 239",
+      "SOC 320"
+     ]
+    ],
+    [
+     [
+      "ECO 114"
+     ],
+     [
+      "ECO 333",
+      "ECO 337"
+     ],
+     [
+      "ANTH 162"
+     ],
+     [
+      "ANTH 223",
+      "ANTH 233",
+      "ANTH 238",
+      "ANTH 242",
+      "ANTH 243"
+     ]
+    ],
+    [
+     [
+      "ECO 114"
+     ],
+     [
+      "ECO 333",
+      "ECO 337"
+     ],
+     [
+      "HIS 264"
+     ]
+    ],
+    [
+     [
+      "ECO 114"
+     ],
+     [
+      "ECO 333",
+      "ECO 337"
+     ],
+     [
+      "ANTH 325",
+      "ECO 257",
+      "HIS 372",
+      "PLS 239",
+      "SOC 320"
+     ]
+    ],
+    [
+     [
+      "ANTH 162"
+     ],
+     [
+      "ANTH 223",
+      "ANTH 233",
+      "ANTH 238",
+      "ANTH 242",
+      "ANTH 243"
+     ],
+     [
+      "HIS 264"
+     ]
+    ],
+    [
+     [
+      "ANTH 162"
+     ],
+     [
+      "ANTH 223",
+      "ANTH 233",
+      "ANTH 238",
+      "ANTH 242",
+      "ANTH 243"
+     ],
+     [
+      "ANTH 325",
+      "ECO 257",
+      "HIS 372",
+      "PLS 239",
+      "SOC 320"
+     ]
+    ],
+    [
+     [
+      "HIS 264"
+     ],
+     [
+      "ANTH 325",
+      "ECO 257",
+      "HIS 372",
+      "PLS 239",
+      "SOC 320"
+     ]
+    ]
+   ],
+   "label": "two of: PLS 231; ECO 114 + an international economics course; ANTH 162 + an area course; HIS 264; a research methods course",
+   "source": "international-studies-minor: catalogue p.133"
+  }
+ ],
+ "placeholders": [
+  {
+   "dept": "INS",
+   "label": "International Studies course approved by the department",
+   "units": 1.0
+  },
+  {
+   "dept": "INS",
+   "label": "International Studies course approved by the department",
+   "units": 1.0
+  },
+  {
+   "dept": "INS",
+   "label": "International Studies course approved by the department (one of the three at the 300 level or above)",
+   "units": 1.0
+  }
+ ],
+ "not_with_majors": [
+  "international-studies-ba"
+ ],
+ "approximations": [
+  "'A course with an emphasis in international economics' is read as ECO 333 or ECO 337; the three department-approved courses are placeholders."
+ ],
+ "courses_not_in_catalogue": []
+}

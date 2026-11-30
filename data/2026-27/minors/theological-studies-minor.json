@@ -1,0 +1,24 @@
+{
+ "id": "theological-studies-minor",
+ "name": "Theological Studies",
+ "source": "Catalogue 2026-27 p.177",
+ "page": 177,
+ "quote": "Minor: Theological Studies courses — completion of five courses in the department, no more than two of which may be at the 1xx level.",
+ "slots": [
+  {
+   "id": "five",
+   "type": "choose",
+   "n": 5,
+   "departments": [
+    "THS"
+   ],
+   "label": "five Theological Studies courses, at most two at the 100 level",
+   "max_100_level": 2,
+   "source": "theological-studies-minor: catalogue p.177"
+  }
+ ],
+ "not_with_majors": [
+  "theological-studies-ba"
+ ],
+ "courses_not_in_catalogue": []
+}

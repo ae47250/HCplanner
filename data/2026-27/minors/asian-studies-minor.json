@@ -1,0 +1,46 @@
+{
+ "id": "asian-studies-minor",
+ "name": "Asian Studies",
+ "source": "Catalogue 2026-27 p.64",
+ "page": 64,
+ "quote": "Minor: At least five course units, selected from among the following, no more than two of which can be from the same department: ARTH 111: History of Eastern Art; ARTH 210: Arts and Cultures of China; ARTH 212: Arts and Cultures of Japan; ARTH 348: Modern & Contemporary Chinese Art; HIS 266: History of China; HIS 267: History of Japan; HIS 362: Modern China; HIS 364: Traditional China; HIS 367: China and Christianity; PHI 222: Classical Indian Philosophy; PHI 240: Philosophy and the Martial Arts; PHI 241: Prana, Qi and Ki; PHI 242: Taoism and Cooking; PHI 244: Taoism and Zen Buddhism; PHI 246: The Logic of Daoism; PHI 247: Wisdom Traditions of Ancient China; PHI 322: Classical Chinese Philosophy. Total of 5 courses. Except for minor courses specifically required for a student’s major, no more than one course may be counted toward both a major and a minor or to any two minors.",
+ "slots": [
+  {
+   "id": "five",
+   "type": "choose",
+   "n": 5,
+   "courses": [
+    "ARTH 111",
+    "ARTH 210",
+    "ARTH 212",
+    "ARTH 348",
+    "HIS 266",
+    "HIS 267",
+    "HIS 362",
+    "HIS 364",
+    "HIS 367",
+    "PHI 222",
+    "PHI 240",
+    "PHI 241",
+    "PHI 242",
+    "PHI 244",
+    "PHI 246",
+    "PHI 247",
+    "PHI 322"
+   ],
+   "label": "five courses from the list, no more than two from one department",
+   "max_per_department": 2,
+   "source": "asian-studies-minor: catalogue p.64"
+  }
+ ],
+ "max_shared": 1,
+ "max_shared_source": "Except for minor courses specifically required for a student’s major, no more than one course may be counted toward both a major and a minor or to any two minors.",
+ "courses_not_in_catalogue": [
+  "PHI 240",
+  "PHI 241",
+  "PHI 242",
+  "PHI 247",
+  "PHI 322"
+ ],
+ "not_with_majors": []
+}

@@ -1,0 +1,614 @@
+[
+ {
+  "major": "anthropology-ba",
+  "track": null,
+  "planned_units": 10.0,
+  "catalogue_total": 10.0,
+  "catalogue_text": "Total of 10 major courses.",
+  "page": "54)",
+  "difference": 0.0
+ },
+ {
+  "major": "art-and-design-ba",
+  "track": null,
+  "planned_units": 12.5,
+  "catalogue_total": 12.5,
+  "catalogue_text": "Total of 12.5 major courses.",
+  "page": "58)",
+  "difference": 0.0
+ },
+ {
+  "major": "art-history-ba",
+  "track": null,
+  "planned_units": 9.0,
+  "catalogue_total": 9.0,
+  "catalogue_text": "Total of 9 major courses.",
+  "page": "61)",
+  "difference": 0.0
+ },
+ {
+  "major": "biochemistry-ba",
+  "track": null,
+  "planned_units": 17.0,
+  "catalogue_total": 17.0,
+  "catalogue_text": "Total of 14 major courses, plus 3 cognates = 17.",
+  "page": "65)",
+  "difference": 0.0
+ },
+ {
+  "major": "biology-ba",
+  "track": null,
+  "planned_units": 11.0,
+  "catalogue_total": 11.0,
+  "catalogue_text": "Total of 9 major course credits, plus 2 cognates = 11 units.",
+  "page": "65)",
+  "difference": 0.0
+ },
+ {
+  "major": "biology-bs",
+  "track": null,
+  "planned_units": 18.0,
+  "catalogue_total": 18.0,
+  "catalogue_text": "Total of 11 major courses, plus 7 cognates = 18 units. No more than 1 credit of any combination of BIO 308, 309 and 380 can count towards graduation.",
+  "page": "66)",
+  "difference": 0.0
+ },
+ {
+  "major": "business-ba",
+  "track": "Business (no track)",
+  "planned_units": 11.0,
+  "catalogue_total": 11.0,
+  "catalogue_text": "Total of 11 units.",
+  "page": "69)",
+  "difference": 0.0
+ },
+ {
+  "major": "business-ba",
+  "track": "Analytics",
+  "planned_units": 13.0,
+  "catalogue_total": 13.0,
+  "catalogue_text": "Total of 13 units.",
+  "page": "69)",
+  "difference": 0.0
+ },
+ {
+  "major": "business-ba",
+  "track": "Finance",
+  "planned_units": 13.0,
+  "catalogue_total": 13.0,
+  "catalogue_text": "Total of 13 units.",
+  "page": "69)",
+  "difference": 0.0
+ },
+ {
+  "major": "business-ba",
+  "track": "International Business",
+  "planned_units": 13.0,
+  "catalogue_total": 13.0,
+  "catalogue_text": "A modern language double-major or minor is strongly recommended. Total of 13 units.",
+  "page": "69)",
+  "difference": 0.0
+ },
+ {
+  "major": "business-ba",
+  "track": "Management",
+  "planned_units": 13.0,
+  "catalogue_total": 13.0,
+  "catalogue_text": "Total of 13 units.",
+  "page": "69)",
+  "difference": 0.0
+ },
+ {
+  "major": "business-ba",
+  "track": "Marketing",
+  "planned_units": 13.0,
+  "catalogue_total": 13.0,
+  "catalogue_text": "Total of 13 units.",
+  "page": "69)",
+  "difference": 0.0
+ },
+ {
+  "major": "business-ba",
+  "track": "Technology & Design Management",
+  "planned_units": 12.5,
+  "catalogue_total": 13.0,
+  "catalogue_text": "Total of 13 units.",
+  "page": "69)",
+  "difference": -0.5
+ },
+ {
+  "major": "chemistry-ba",
+  "track": null,
+  "planned_units": 13.0,
+  "catalogue_total": 13.0,
+  "catalogue_text": "Total of 10 major courses, plus 3 cognates = 13.",
+  "page": "73)",
+  "difference": 0.0
+ },
+ {
+  "major": "chemistry-bs",
+  "track": null,
+  "planned_units": 17.0,
+  "catalogue_total": 17.0,
+  "catalogue_text": "Total of 13 major courses, plus 4 cognates = 17.",
+  "page": "73)",
+  "difference": 0.0
+ },
+ {
+  "major": "classical-studies-ba",
+  "track": "Classics: Archaeology and History",
+  "planned_units": 10.5,
+  "catalogue_total": null,
+  "catalogue_text": null,
+  "page": null,
+  "difference": null
+ },
+ {
+  "major": "classical-studies-ba",
+  "track": "Classics: Language and Literature",
+  "planned_units": 9.5,
+  "catalogue_total": null,
+  "catalogue_text": null,
+  "page": null,
+  "difference": null
+ },
+ {
+  "major": "communication-ba",
+  "track": "Communication (general)",
+  "planned_units": 10.0,
+  "catalogue_total": 10.0,
+  "catalogue_text": "Total of 10 units.",
+  "page": "",
+  "difference": 0.0
+ },
+ {
+  "major": "communication-ba",
+  "track": "Public Relations",
+  "planned_units": 12.0,
+  "catalogue_total": 12.0,
+  "catalogue_text": "Total of 12 units.",
+  "page": "",
+  "difference": 0.0
+ },
+ {
+  "major": "communication-ba",
+  "track": "Media",
+  "planned_units": 12.0,
+  "catalogue_total": 12.0,
+  "catalogue_text": "Total of 12 units.",
+  "page": "",
+  "difference": 0.0
+ },
+ {
+  "major": "communication-ba",
+  "track": "Sports and Media",
+  "planned_units": 12.0,
+  "catalogue_total": 12.0,
+  "catalogue_text": "Total of 12 units.",
+  "page": "",
+  "difference": 0.0
+ },
+ {
+  "major": "communication-ba",
+  "track": "Law and Leadership",
+  "planned_units": 12.0,
+  "catalogue_total": 12.0,
+  "catalogue_text": "Total of 12 units.",
+  "page": "",
+  "difference": 0.0
+ },
+ {
+  "major": "computer-science-ba",
+  "track": null,
+  "planned_units": 12.5,
+  "catalogue_total": 12.5,
+  "catalogue_text": "Total of 11.5 major courses plus 1 cognate = 12.5 units.",
+  "page": "",
+  "difference": 0.0
+ },
+ {
+  "major": "computer-science-bs",
+  "track": null,
+  "planned_units": 19.5,
+  "catalogue_total": 19.5,
+  "catalogue_text": "Total of 12.5 major courses plus 7 cognates = 19.5 units..",
+  "page": "",
+  "difference": 0.0
+ },
+ {
+  "major": "data-science-ba",
+  "track": null,
+  "planned_units": 13.0,
+  "catalogue_total": 13.0,
+  "catalogue_text": "Total of 13 courses.",
+  "page": "",
+  "difference": 0.0
+ },
+ {
+  "major": "economics-ba",
+  "track": null,
+  "planned_units": 12.0,
+  "catalogue_total": 12.0,
+  "catalogue_text": "Total of 11 major courses, plus 1 cognate = 12.",
+  "page": "89)",
+  "difference": 0.0
+ },
+ {
+  "major": "education-elementary-ba",
+  "track": "K-6 licensure",
+  "planned_units": 22.5,
+  "catalogue_total": 16.5,
+  "catalogue_text": "Total of 15 units in major plus 1 cognate courses = 16.5 units for the major.",
+  "page": "93)",
+  "difference": 6.0
+ },
+ {
+  "major": "education-elementary-ba",
+  "track": "K-6 licensure without a second major or Teaching Diverse Learners",
+  "planned_units": 16.5,
+  "catalogue_total": 16.5,
+  "catalogue_text": "Total of 15 units in major plus 1 cognate courses = 16.5 units for the major.",
+  "page": "93)",
+  "difference": 0.0
+ },
+ {
+  "major": "education-secondary-ba",
+  "track": "5-12 licensure",
+  "planned_units": 18.0,
+  "catalogue_total": 13.0,
+  "catalogue_text": "Total of 11 units in major plus 2 cognate courses = 13 units for the major.",
+  "page": "93)",
+  "difference": 5.0
+ },
+ {
+  "major": "education-secondary-ba",
+  "track": "P-12 licensure",
+  "planned_units": 17.0,
+  "catalogue_total": 13.0,
+  "catalogue_text": "Total of 11 units in major plus 2 cognate courses = 13 units for the major.",
+  "page": "93)",
+  "difference": 4.0
+ },
+ {
+  "major": "education-studies-ba",
+  "track": "Social Justice theme",
+  "planned_units": 10.0,
+  "catalogue_total": 11.0,
+  "catalogue_text": "Total of 11 units.",
+  "page": "94)",
+  "difference": -1.0
+ },
+ {
+  "major": "education-studies-ba",
+  "track": "Learning theme",
+  "planned_units": 10.0,
+  "catalogue_total": 11.0,
+  "catalogue_text": "Total of 11 units.",
+  "page": "94)",
+  "difference": -1.0
+ },
+ {
+  "major": "education-studies-ba",
+  "track": "Policy theme",
+  "planned_units": 10.0,
+  "catalogue_total": 11.0,
+  "catalogue_text": "Total of 11 units.",
+  "page": "94)",
+  "difference": -1.0
+ },
+ {
+  "major": "engineering-bs",
+  "track": null,
+  "planned_units": 25.5,
+  "catalogue_total": 10.0,
+  "catalogue_text": "Core Engineering Requirements Science \u2013 CHE 161; CS 220; MAT 121; MAT 122; PHY 162; PHY 186; PHY 245 Engineering \u2013 190; 250; 408-409 or 471 (culminating experience). Total of 10 units.",
+  "page": "38, 99)",
+  "difference": 15.5
+ },
+ {
+  "major": "engineering-science-ba",
+  "track": null,
+  "planned_units": 16.0,
+  "catalogue_total": 16.0,
+  "catalogue_text": "Total of 16 units.",
+  "page": "99)",
+  "difference": 0.0
+ },
+ {
+  "major": "english-ba",
+  "track": "Literary Studies",
+  "planned_units": 10.0,
+  "catalogue_total": 10.0,
+  "catalogue_text": "Total of 10 English courses.",
+  "page": "103)",
+  "difference": 0.0
+ },
+ {
+  "major": "english-ba",
+  "track": "Creative Writing",
+  "planned_units": 10.0,
+  "catalogue_total": 10.0,
+  "catalogue_text": "Total of 10 courses.",
+  "page": "103)",
+  "difference": 0.0
+ },
+ {
+  "major": "environmental-science-ba",
+  "track": "Environmental Biology",
+  "planned_units": 12.5,
+  "catalogue_total": 12.5,
+  "catalogue_text": "Total of 8 Biology courses, 2.5 Environmental Science courses, plus 2 cognates = 12.5.",
+  "page": "109)",
+  "difference": 0.0
+ },
+ {
+  "major": "environmental-science-ba",
+  "track": "Environmental Geology",
+  "planned_units": 13.5,
+  "catalogue_total": 11.75,
+  "catalogue_text": "Total of 7.25 Geology courses, 2.5 Environmental Science courses, plus 2 cognates = 11.75.",
+  "page": "109)",
+  "difference": 1.75
+ },
+ {
+  "major": "environmental-science-ba",
+  "track": "Geochemistry",
+  "planned_units": 13.5,
+  "catalogue_total": 12.5,
+  "catalogue_text": "Total of 6.0 Chemistry courses, 4 Geology courses, and 2.5 Environmental Science courses = 12.5.",
+  "page": "109)",
+  "difference": 1.0
+ },
+ {
+  "major": "environmental-science-ba",
+  "track": "Geophysics",
+  "planned_units": 13.5,
+  "catalogue_total": 12.5,
+  "catalogue_text": "Total of 5 Physics courses, 4 Geology courses, and 2.5 Environmental Science courses, plus 1 cognate = 12.5.",
+  "page": "109)",
+  "difference": 1.0
+ },
+ {
+  "major": "french-ba",
+  "track": null,
+  "planned_units": 9.0,
+  "catalogue_total": 9.0,
+  "catalogue_text": "Total of 9 major courses.",
+  "page": "112)",
+  "difference": 0.0
+ },
+ {
+  "major": "gender-studies-ba",
+  "track": null,
+  "planned_units": 9.0,
+  "catalogue_total": 9.0,
+  "catalogue_text": "Total of 9 major courses.",
+  "page": "114)",
+  "difference": 0.0
+ },
+ {
+  "major": "geology-ba",
+  "track": null,
+  "planned_units": 12.0,
+  "catalogue_total": 11.25,
+  "catalogue_text": "Total of 8.25 major courses, plus 3 cognates = 11.25.",
+  "page": "115)",
+  "difference": 0.75
+ },
+ {
+  "major": "geology-bs",
+  "track": null,
+  "planned_units": 17.0,
+  "catalogue_total": 16.25,
+  "catalogue_text": "Total of 8.25 major courses, plus 8 cognate courses = 16.25 units.",
+  "page": "115)",
+  "difference": 0.75
+ },
+ {
+  "major": "german-ba",
+  "track": null,
+  "planned_units": 9.0,
+  "catalogue_total": 9.0,
+  "catalogue_text": "Total of 9 major courses.",
+  "page": "118)",
+  "difference": 0.0
+ },
+ {
+  "major": "german-studies-ba",
+  "track": null,
+  "planned_units": 9.0,
+  "catalogue_total": 9.0,
+  "catalogue_text": "Total of 9 major courses.",
+  "page": "44)",
+  "difference": 0.0
+ },
+ {
+  "major": "health-and-movement-studies-ba",
+  "track": null,
+  "planned_units": 12.0,
+  "catalogue_total": 12.0,
+  "catalogue_text": "Total of 12 major courses.",
+  "page": "125)",
+  "difference": 0.0
+ },
+ {
+  "major": "history-ba",
+  "track": null,
+  "planned_units": 9.0,
+  "catalogue_total": null,
+  "catalogue_text": null,
+  "page": null,
+  "difference": null
+ },
+ {
+  "major": "international-studies-ba",
+  "track": null,
+  "planned_units": 12.0,
+  "catalogue_total": 12.0,
+  "catalogue_text": "Total of 12 major courses.",
+  "page": "133)",
+  "difference": 0.0
+ },
+ {
+  "major": "kinesiology-integrative-physiology-ba",
+  "track": null,
+  "planned_units": 12.0,
+  "catalogue_total": 12.0,
+  "catalogue_text": "Total of 9 units in the major plus 3 cognate units = 12 units.",
+  "page": "134)",
+  "difference": 0.0
+ },
+ {
+  "major": "kinesiology-integrative-physiology-bs",
+  "track": null,
+  "planned_units": 17.0,
+  "catalogue_total": 17.0,
+  "catalogue_text": "Total of 10 major courses, plus 7 cognates = 17 units.",
+  "page": "134)",
+  "difference": 0.0
+ },
+ {
+  "major": "latin-ba",
+  "track": null,
+  "planned_units": 9.5,
+  "catalogue_total": 9.5,
+  "catalogue_text": "Total of 9.5 major courses.",
+  "page": "137)",
+  "difference": 0.0
+ },
+ {
+  "major": "mathematics-ba",
+  "track": null,
+  "planned_units": 12.25,
+  "catalogue_total": 12.25,
+  "catalogue_text": "Total of 11.25 major courses, plus 1 cognate = 12.25.",
+  "page": "138)",
+  "difference": 0.0
+ },
+ {
+  "major": "medieval-renaissance-studies-ba",
+  "track": null,
+  "planned_units": 11.0,
+  "catalogue_total": 11.0,
+  "catalogue_text": "Total of 11 major courses.",
+  "page": "141)",
+  "difference": 0.0
+ },
+ {
+  "major": "music-ba",
+  "track": null,
+  "planned_units": 11.0,
+  "catalogue_total": 11.0,
+  "catalogue_text": "Total of 11 major course",
+  "page": "141, 142)",
+  "difference": 0.0
+ },
+ {
+  "major": "nursing-bs",
+  "track": null,
+  "planned_units": 23.75,
+  "catalogue_total": 15.0,
+  "catalogue_text": "Total of 15 units in addition to the 8.75 ASN units.",
+  "page": "146)",
+  "difference": 8.75
+ },
+ {
+  "major": "philosophy-ba",
+  "track": null,
+  "planned_units": 9.0,
+  "catalogue_total": 9.0,
+  "catalogue_text": "Total of 9 major courses.",
+  "page": "148)",
+  "difference": 0.0
+ },
+ {
+  "major": "physics-ba",
+  "track": null,
+  "planned_units": 13.5,
+  "catalogue_total": 12.5,
+  "catalogue_text": "Total of 10.5 major units plus 2 cognates = 12.5 units",
+  "page": "151)",
+  "difference": 1.0
+ },
+ {
+  "major": "political-science-ba",
+  "track": null,
+  "planned_units": 10.0,
+  "catalogue_total": 10.0,
+  "catalogue_text": "Total of 10 major courses.",
+  "page": "153)",
+  "difference": 0.0
+ },
+ {
+  "major": "psychology-ba",
+  "track": null,
+  "planned_units": 11.5,
+  "catalogue_total": 11.5,
+  "catalogue_text": "Total of 10.5 major courses plus one cognate = 11.5 units.",
+  "page": "156)",
+  "difference": 0.0
+ },
+ {
+  "major": "psychology-bs",
+  "track": null,
+  "planned_units": 14.5,
+  "catalogue_total": 16.5,
+  "catalogue_text": "Total of 12.5 major courses plus three cognates = 16.5 units.",
+  "page": "156)",
+  "difference": -2.0
+ },
+ {
+  "major": "sociology-ba",
+  "track": null,
+  "planned_units": 10.0,
+  "catalogue_total": 10.0,
+  "catalogue_text": "Total of 10 major courses.",
+  "page": "161)",
+  "difference": 0.0
+ },
+ {
+  "major": "spanish-ba",
+  "track": null,
+  "planned_units": 9.0,
+  "catalogue_total": 9.0,
+  "catalogue_text": "Total of 9 major courses.",
+  "page": "168)",
+  "difference": 0.0
+ },
+ {
+  "major": "sports-management-ba",
+  "track": null,
+  "planned_units": 12.0,
+  "catalogue_total": 12.0,
+  "catalogue_text": "Total of 12 courses.",
+  "page": "171)",
+  "difference": 0.0
+ },
+ {
+  "major": "sustainability-studies-ba",
+  "track": null,
+  "planned_units": 11.0,
+  "catalogue_total": 12.0,
+  "catalogue_text": "Total of 12-15 units.",
+  "page": "172)",
+  "difference": -1.0
+ },
+ {
+  "major": "theatre-ba",
+  "track": null,
+  "planned_units": 10.5,
+  "catalogue_total": 10.5,
+  "catalogue_text": "Total of 10.5 major courses.",
+  "page": "173)",
+  "difference": 0.0
+ },
+ {
+  "major": "theological-studies-ba",
+  "track": null,
+  "planned_units": 9.0,
+  "catalogue_total": 9.0,
+  "catalogue_text": "Total of 9 courses (9 course units).",
+  "page": "177)",
+  "difference": 0.0
+ }
+]

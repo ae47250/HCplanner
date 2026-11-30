@@ -1,0 +1,29 @@
+{
+ "id": "education-minor",
+ "name": "Education",
+ "source": "Catalogue 2026-27 p.94",
+ "page": 94,
+ "quote": "Minor: EDU 221; EDU 231; EDU 252; PSY 111; PSY 244; and SOC 164. Total of 6 minor courses",
+ "slots": [
+  {
+   "id": "required",
+   "type": "all",
+   "courses": [
+    "EDU 221",
+    "EDU 231",
+    "EDU 252",
+    "PSY 111",
+    "PSY 244",
+    "SOC 164"
+   ],
+   "label": "EDU 221, 231, 252, PSY 111, 244, SOC 164",
+   "source": "education-minor: catalogue p.94"
+  }
+ ],
+ "not_with_majors": [
+  "education-elementary-ba",
+  "education-secondary-ba",
+  "education-studies-ba"
+ ],
+ "courses_not_in_catalogue": []
+}

@@ -26,6 +26,7 @@ const css = `
   .chip { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 13px; line-height: 20px; white-space: nowrap; }
   .chip.major { background: rgba(11,107,58,.16); border: 1px solid rgba(11,107,58,.45); }
   .chip.core { background: rgba(37,99,235,.13); border: 1px solid rgba(37,99,235,.4); }
+  .chip.minor { background: rgba(160,90,200,.15); border: 1px solid rgba(160,90,200,.45); }
   .chip.free { border: 1px dashed rgba(128,128,128,.7); opacity: .8; }
   .legend { display: flex; gap: 6px; margin-top: 8px; font-size: 12px; }
   .term { align-items: flex-start; }
@@ -50,7 +51,7 @@ const root = document.createElement("div");
 root.className = "wrap";
 root.innerHTML = `
   <h2>HCplanner</h2>
-  <p class="formpart">See a four-year plan for one Hanover major plus the Hanover Core (the classes every Hanover student takes), and how many classes you get to pick yourself.</p>
+  <p class="formpart">See a four-year plan for one Hanover major, up to two minors, and the Hanover Core (the classes every Hanover student takes), and how many classes you get to pick yourself.</p>
   <p class="muted formpart">You need 35 classes (course units) to graduate. Your major and the Core use some. The rest are your choice. I assume no college credits yet; if you have AP or dual credit, your real number may be higher.</p>
   <div class="formpart">
   <label for="term">Which fall do you start?</label>
@@ -63,6 +64,9 @@ root.innerHTML = `
     <label for="track">Which concentration (track)?</label>
     <select id="track"></select>
   </div>
+  <label for="minor1">Minors <span class="hint">(optional, up to two)</span></label>
+  <select id="minor1"><option value="">No minor</option></select>
+  <select id="minor2" style="margin-top:6px"><option value="">No second minor</option></select>
   <label>Math placement level <span class="hint">(from the placement test; changes which math classes are in the plan)</span></label>
   <div class="radios">
     <label><input type="radio" name="math" value="basic" checked> I haven't taken it / not sure</label>
@@ -86,6 +90,8 @@ const $ = (id) => root.querySelector("#" + id);
 let majors = [];
 let prefill = "";
 let prefillTrack = "";
+let minorsList = [];
+let prefillMinors = [];
 let candidates = [];
 
 function esc(s) {
@@ -111,7 +117,20 @@ function onMajor() {
   $("track").innerHTML = `<option value="">Choose a concentration</option>` + tracks.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
   if (prefillTrack && tracks.includes(prefillTrack)) $("track").value = prefillTrack;
   prefillTrack = "";
+  fillMinors();
   checkReady();
+}
+function fillMinors() {
+  // a minor in the major's own discipline is not offered (catalogue p.12)
+  const major = $("major").value;
+  const keep = [$("minor1").value || prefillMinors[0] || "", $("minor2").value || prefillMinors[1] || ""];
+  prefillMinors = [];
+  const ok = minorsList.filter((m) => !(m.not_with_majors || []).includes(major));
+  const opts = (none) => `<option value="">${none}</option>` + ok.map((m) => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join("");
+  $("minor1").innerHTML = opts("No minor");
+  $("minor2").innerHTML = opts("No second minor");
+  if (ok.some((m) => m.id === keep[0])) $("minor1").value = keep[0];
+  if (ok.some((m) => m.id === keep[1]) && keep[1] !== keep[0]) $("minor2").value = keep[1];
 }
 function checkReady() {
   const m = majors.find((x) => x.id === $("major").value);
@@ -145,7 +164,8 @@ function courseKinds(planText) {
   for (const l of lines.slice(h + 1)) {
     const m = l.match(/^([A-Z]{2,5} \d{3}[A-Z]?)\s/);
     if (!m) { if (l.startsWith("units used")) break; continue; }
-    kinds[m[1]] = l.slice(a, b).trim() ? "major" : "core";
+    const slot = l.slice(a, b).trim();
+    kinds[m[1]] = !slot ? "core" : /^minor /.test(slot) ? "minor" : "major";
   }
   return kinds;
 }
@@ -171,9 +191,9 @@ function courseList(d, kinds) {
   const t = d.titles || {};
   const codes = Object.keys(kinds);
   if (!codes.length) return "";
-  const row = (c) => `<tr><td class="t">${esc(c)}</td><td>${esc(t[c] || "")}</td><td class="muted">${kinds[c] === "major" ? "Major" : "Core"}</td></tr>`;
-  const major = codes.filter((c) => kinds[c] === "major"), core = codes.filter((c) => kinds[c] !== "major");
-  return `<details><summary>Course names (${codes.length})</summary><table>${major.concat(core).map(row).join("")}</table></details>`;
+  const row = (c) => `<tr><td class="t">${esc(c)}</td><td>${esc(t[c] || "")}</td><td class="muted">${kinds[c] === "major" ? "Major" : kinds[c] === "minor" ? "Minor" : "Core"}</td></tr>`;
+  const order = (k) => codes.filter((c) => kinds[c] === k);
+  return `<details><summary>Course names (${codes.length})</summary><table>${order("major").concat(order("minor"), order("core")).map(row).join("")}</table></details>`;
 }
 
 function showForm(show) {
@@ -192,7 +212,8 @@ function render(result, args) {
   const rows = termRows(d.plan_text || "");
   const ns = notes(d.plan_text || "");
   const mathName = { basic: "math not taken / not sure", precalc: "Precalculus", calc: "Calculus" }[args.math_placement];
-  $("summary").innerHTML = `<b>${esc(d.name)}${d.track ? " – " + esc(d.track) : ""}</b> · Fall ${args.entry_year} · ${mathName} <a href="#" id="edit">Change</a>`;
+  const minorTxt = (d.minor_names || []).length ? ` + ${esc(d.minor_names.join(" and "))} minor${d.minor_names.length > 1 ? "s" : ""}` : "";
+  $("summary").innerHTML = `<b>${esc(d.name)}${d.track ? " – " + esc(d.track) : ""}${minorTxt}</b> · Fall ${args.entry_year} · ${mathName} <a href="#" id="edit">Change</a>`;
   showForm(false);
   $("edit").onclick = (e) => { e.preventDefault(); showForm(true); };
   const kinds = courseKinds(d.plan_text || "");
@@ -204,8 +225,9 @@ function render(result, args) {
     ${(() => { const fr = Math.round((Number(d.free_courses) % 1) * 100) / 100; return fr > 0 ? `<p class="muted">The extra ${String(fr).replace(/^0/, "")} is room for short part-unit classes, such as fitness or music.</p>` : ""; })()}
     ${upper ? `<div class="warn">This planner doesn't include every requirement for this major yet. Expect fewer choices than shown.</div>` : ""}
     ${d.hs_language === "three_plus" ? `<div class="warn">You took 3 or more years of a language. To continue it, you start at 116 or higher, set by the placement test. The language courses below are an example.</div>` : d.hs_language === "some" ? `<div class="warn">To continue your high-school language, take the placement test first. You may start above the first course shown below.</div>` : ""}
+    ${Number(d.over_four_years) > 0 ? `<div class="warn">These programs need about ${esc(d.over_four_years)} more units than fit in four years at a normal load. Talk to your advisor: it can mean an overload, a summer course, or dropping a minor.</div>` : ""}
     ${d.requires_second_major ? `<div class="warn">This major also needs a second major in a teaching subject. That is not in this plan.</div>` : ""}
-    ${rows.length ? `<div class="legend"><span class="chip major">Major</span><span class="chip core">Core</span><span class="chip free">your choice</span></div>` + years
+    ${rows.length ? `<div class="legend"><span class="chip major">Major</span>${Object.values(kinds).includes("minor") ? '<span class="chip minor">Minor</span>' : ""}<span class="chip core">Core</span><span class="chip free">your choice</span></div>` + years
       : /No term plan: this pathway has its own sequence/.test(d.plan_text || "")
         ? `<div class="warn">This program has its own course sequence, so no term-by-term plan is shown. See the notes below and ask your advisor.</div>`
         : `<div class="warn">No four-year schedule fits this plan. See the notes below and talk to your advisor.</div>`}
@@ -231,6 +253,8 @@ app.ontoolresult = (result) => {
     majors = d.majors;
     prefill = d.prefill_major || "";
     prefillTrack = d.prefill_track || "";
+    minorsList = Array.isArray(d.minors) ? d.minors : [];
+    prefillMinors = Array.isArray(d.prefill_minors) ? d.prefill_minors : [];
     if (d.prefill_entry_year) $("term").value = String(d.prefill_entry_year);
     if (d.prefill_math) { const r = root.querySelector(`input[name="math"][value="${d.prefill_math}"]`); if (r) r.checked = true; }
     candidates = Array.isArray(d.major_candidates) ? d.major_candidates : [];
@@ -246,7 +270,8 @@ $("go").addEventListener("click", async () => {
     major,
     entry_year: Number($("term").value),
     math_placement: root.querySelector('input[name="math"]:checked').value,
-    hs_language: root.querySelector('input[name="lang"]:checked').value
+    hs_language: root.querySelector('input[name="lang"]:checked').value,
+    minors: [...new Set([$("minor1").value, $("minor2").value].filter(Boolean))]
   };
   if (m && m.tracks && m.tracks.length) {
     if (!$("track").value) return;  // a concentration must be chosen
@@ -260,7 +285,7 @@ $("go").addEventListener("click", async () => {
     render(result, args);
     const text = (result.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n");
     await app.updateModelContext({
-      content: [{ type: "text", text: `The student filled in the HCplanner form: start Fall ${args.entry_year}, major ${major}${args.track ? " (" + args.track + ")" : ""}, math placement ${args.math_placement}. The card is showing this result:\n\n${text}` }]
+      content: [{ type: "text", text: `The student filled in the HCplanner form: start Fall ${args.entry_year}, major ${major}${args.track ? " (" + args.track + ")" : ""}${args.minors.length ? ", minors " + args.minors.join(", ") : ""}, math placement ${args.math_placement}. The card is showing this result:\n\n${text}` }]
     }).catch(() => {});
   } catch (e) {
     $("out").innerHTML = `<p class="err">Something went wrong. Try again in a moment.</p>`;

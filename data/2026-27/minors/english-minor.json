@@ -1,0 +1,34 @@
+{
+ "id": "english-minor",
+ "name": "English",
+ "source": "Catalogue 2026-27 p.103",
+ "page": 103,
+ "quote": "Minor: English courses – Five courses. No more than one 100-level course may count toward the minor. No more than two courses may be from 243, 244, 245, 246 and 247. Total of 5 minor courses.",
+ "slots": [
+  {
+   "id": "five",
+   "type": "choose",
+   "n": 5,
+   "departments": [
+    "ENG"
+   ],
+   "label": "five English courses, at most one 100-level, at most two of 243-247",
+   "max_100_level": 1,
+   "max_from": {
+    "courses": [
+     "ENG 243",
+     "ENG 244",
+     "ENG 245",
+     "ENG 246",
+     "ENG 247"
+    ],
+    "n": 2
+   },
+   "source": "english-minor: catalogue p.103"
+  }
+ ],
+ "not_with_majors": [
+  "english-ba"
+ ],
+ "courses_not_in_catalogue": []
+}

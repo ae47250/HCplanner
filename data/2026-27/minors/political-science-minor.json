@@ -1,0 +1,44 @@
+{
+ "id": "political-science-minor",
+ "name": "Political Science",
+ "source": "Catalogue 2026-27 p.153",
+ "page": 153,
+ "quote": "Minor: A 100-level Political Science course except PLS 160; four other courses with at least one at the 300 level. Total of 5 minor courses.",
+ "slots": [
+  {
+   "id": "intro",
+   "type": "choose",
+   "n": 1,
+   "departments": [
+    "PLS"
+   ],
+   "label": "a 100-level Political Science course (not PLS 160)",
+   "only_level": 100,
+   "exclude": [
+    "PLS 160"
+   ],
+   "source": "political-science-minor: catalogue p.153"
+  },
+  {
+   "id": "four",
+   "type": "choose",
+   "n": 4,
+   "departments": [
+    "PLS"
+   ],
+   "label": "four more, one at the 300 level",
+   "include_named": true,
+   "min_at_level": [
+    {
+     "level": 300,
+     "n": 1
+    }
+   ],
+   "source": "political-science-minor: catalogue p.153"
+  }
+ ],
+ "not_with_majors": [
+  "political-science-ba"
+ ],
+ "courses_not_in_catalogue": []
+}

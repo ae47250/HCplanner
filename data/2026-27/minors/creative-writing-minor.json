@@ -1,0 +1,48 @@
+{
+ "id": "creative-writing-minor",
+ "name": "Creative Writing",
+ "source": "Catalogue 2026-27 p.87",
+ "page": 87,
+ "quote": "Minor: One course in modern and contemporary literature, choosing from ENG 321 20th Century Poetry, ENG 322 20th Century Fiction, or ENG 336 Modern and Contemporary Drama. At least four course units from the following COM 246 Writing for PR and Advertising, ENG 161 Poetry: The Spoken Word, ENG 252 Creative Writing for the Digital Age, ENG 253 Creative Writing and the Podcast, ENG 355 Advanced Creative Writing Workshop, ENG/ THR 343 Screenwriting, ENG 358 Editing and Publishing Practicum, THR 345 Playwriting, THR 346 Advanced Playwriting, ENG/COM 251 American Journalism. No more than one course may be counted toward both a major and a minor or towards any two minors. Total of five courses.",
+ "slots": [
+  {
+   "id": "modern",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ENG 321",
+    "ENG 322",
+    "ENG 336"
+   ],
+   "label": "one of ENG 321, 322, 336",
+   "source": "creative-writing-minor: catalogue p.87"
+  },
+  {
+   "id": "writing",
+   "type": "choose",
+   "n": 4,
+   "courses": [
+    "COM 246",
+    "ENG 161",
+    "ENG 252",
+    "ENG 253",
+    "ENG 355",
+    "ENG 343",
+    "THR 343",
+    "ENG 358",
+    "THR 345",
+    "THR 346",
+    "ENG 251",
+    "COM 251"
+   ],
+   "label": "four writing courses from the list",
+   "source": "creative-writing-minor: catalogue p.87"
+  }
+ ],
+ "max_shared": 1,
+ "max_shared_source": "No more than one course may be counted toward both a major and a minor or towards any two minors.",
+ "courses_not_in_catalogue": [
+  "ENG 161"
+ ],
+ "not_with_majors": []
+}

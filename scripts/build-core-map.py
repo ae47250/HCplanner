@@ -58,7 +58,7 @@ for i, m in enumerate(ms):
     for kind, a in re.findall(r"(Partially satisfies|Satisfies) (?:the )?([A-Z][A-Z0-9]?) (?:Knowledge|Skills) in the Hanover Core", body):
         if a in AREAS:
             tags[a] = "partial" if kind.startswith("Partially") else "full"
-    units = re.search(r"(?<![\d.])(0?\.\d+|\d) units?\b", body)
+    units = (list(re.finditer(r"(?:^|[.] )(0?\.\d+|\d) units?\.", body)) or [None])[-1] or re.search(r"(?<![\d.])(0?\.\d+|\d) units?\b", body)  # standalone "0.25 unit." wins
     courses[code] = {"title": m.group(3).strip(), "dept": m.group(1), "description_tags": tags,
                      "units": float(units.group(1)) if units else 1.0}
 # Short-form entries, e.g. "HFA 074. Weight Conditioning. .25 unit."

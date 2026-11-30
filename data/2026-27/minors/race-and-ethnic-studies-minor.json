@@ -1,0 +1,56 @@
+{
+ "id": "race-and-ethnic-studies-minor",
+ "name": "Race and Ethnic Studies",
+ "source": "Catalogue 2026-27 p.160",
+ "page": 160,
+ "quote": "Minor: This interdisciplinary minor requires 5 of the following courses. At least four of the five courses must be at the 200-level or above, with no more than two courses in any single discipline.",
+ "slots": [
+  {
+   "id": "five",
+   "type": "choose",
+   "n": 5,
+   "courses": [
+    "ANTH 238",
+    "ANTH 242",
+    "ANTH 311",
+    "ANTH 316",
+    "ANTH 424",
+    "ECO 223",
+    "EDU 230",
+    "ENG 325",
+    "FRE 161",
+    "HIS 223",
+    "HIS 325",
+    "HIS 349",
+    "HIS 361",
+    "HIS 365",
+    "PLS 219",
+    "SOC 318",
+    "SOC 327",
+    "SOC 348",
+    "SPA 219",
+    "SPA 231",
+    "SPA 439",
+    "THR 217",
+    "THS 228"
+   ],
+   "label": "five from the list, four at the 200 level or above, at most two per discipline",
+   "max_per_department": 2,
+   "min_at_level": [
+    {
+     "level": 200,
+     "n": 4
+    }
+   ],
+   "source": "race-and-ethnic-studies-minor: catalogue p.160"
+  }
+ ],
+ "courses_not_in_catalogue": [
+  "EDU 230",
+  "HIS 325",
+  "HIS 361",
+  "SOC 327",
+  "SPA 439"
+ ],
+ "not_with_majors": []
+}

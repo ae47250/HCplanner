@@ -1,0 +1,81 @@
+{
+ "id": "psychology-minor",
+ "name": "Psychology",
+ "source": "Catalogue 2026-27 p.156",
+ "page": 156,
+ "quote": "Minor: Psychology courses – 111; 220; either 162 or 164; one of 231, 233, 234, 244, or 247; one of 332, 333, 334, 336, 337, 346, 347, or 348; one other psychology course. Total of 6 minor courses.",
+ "slots": [
+  {
+   "id": "required",
+   "type": "all",
+   "courses": [
+    "PSY 111",
+    "PSY 220"
+   ],
+   "label": "PSY 111 and 220",
+   "source": "psychology-minor: catalogue p.156"
+  },
+  {
+   "id": "cognitive",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "PSY 162",
+    "PSY 164"
+   ],
+   "label": "PSY 162 or 164",
+   "source": "psychology-minor: catalogue p.156"
+  },
+  {
+   "id": "200s",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "PSY 231",
+    "PSY 233",
+    "PSY 234",
+    "PSY 244",
+    "PSY 247"
+   ],
+   "label": "one of 231, 233, 234, 244, 247",
+   "source": "psychology-minor: catalogue p.156"
+  },
+  {
+   "id": "300s",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "PSY 332",
+    "PSY 333",
+    "PSY 334",
+    "PSY 336",
+    "PSY 337",
+    "PSY 346",
+    "PSY 347",
+    "PSY 348"
+   ],
+   "label": "one of 332, 333, 334, 336, 337, 346, 347, 348",
+   "source": "psychology-minor: catalogue p.156"
+  },
+  {
+   "id": "other",
+   "type": "choose",
+   "n": 1,
+   "departments": [
+    "PSY"
+   ],
+   "label": "one more Psychology course",
+   "include_named": true,
+   "exclude": [
+    "PSY 111",
+    "PSY 220"
+   ],
+   "source": "psychology-minor: catalogue p.156"
+  }
+ ],
+ "not_with_majors": [
+  "psychology-ba",
+  "psychology-bs"
+ ],
+ "courses_not_in_catalogue": []
+}

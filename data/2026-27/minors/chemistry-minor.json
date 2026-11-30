@@ -1,0 +1,38 @@
+{
+ "id": "chemistry-minor",
+ "name": "Chemistry",
+ "source": "Catalogue 2026-27 p.73",
+ "page": 73,
+ "quote": "Minor - Chemistry: Chemistry courses – 161; 185; 221; 222; 225; any one other at the 300 level. Total of 6 minor courses.",
+ "slots": [
+  {
+   "id": "required",
+   "type": "all",
+   "courses": [
+    "CHE 161",
+    "CHE 185",
+    "CHE 221",
+    "CHE 222",
+    "CHE 225"
+   ],
+   "label": "CHE 161, 185, 221, 222, 225",
+   "source": "chemistry-minor: catalogue p.73"
+  },
+  {
+   "id": "300",
+   "type": "choose",
+   "n": 1,
+   "departments": [
+    "CHE"
+   ],
+   "label": "one more at the 300 level",
+   "only_level": 300,
+   "source": "chemistry-minor: catalogue p.73"
+  }
+ ],
+ "not_with_majors": [
+  "chemistry-ba",
+  "chemistry-bs"
+ ],
+ "courses_not_in_catalogue": []
+}

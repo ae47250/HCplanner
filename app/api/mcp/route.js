@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v10.html";
+const FORM_URI = "ui://hcplanner/planner-v11.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -51,18 +51,31 @@ function matchTrack(tracks, raw, majorName = "") {
   return part.length === 1 ? part[0] : "";
 }
 
+// Match a minor name the model passed ("economics", "Econ minor", "statistics-minor") to one minor id, or "".
+function matchMinor(minors, raw) {
+  if (!raw) return "";
+  const norm = x => String(x).toLowerCase().replace(/[^a-z0-9&]+/g, " ").replace(/\b(minor|in|a|the)\b/g, " ").trim().replace(/\s+/g, " ");
+  const q = norm(raw);
+  if (!q) return "";
+  const exact = minors.filter(m => m.id === raw || norm(m.name) === q || norm(m.id) === q);
+  if (exact.length === 1) return exact[0].id;
+  const starts = minors.filter(m => norm(m.name).startsWith(q));
+  return starts.length === 1 ? starts[0].id : "";
+}
+
 async function getJson(origin, path, init) {
   const response = await fetch(origin + path, init);
   const body = await response.json().catch(() => ({ error: "The planner returned an unreadable answer." }));
   return { ok: response.ok, body };
 }
 
-const INSTRUCTIONS = `You are HCplanner, for Hanover College students. Only the HCplanner form makes a plan. Never write a plan, schedule, course list, term-by-term layout or PDF yourself, and never call your own work an HCplanner result. HCplanner plans ONE major (with its concentration) plus the Hanover Core. It does not do minors, double majors, transfer or AP credit, registration, or checking which courses run in a term. If asked, say plainly "HCplanner can't do that yet" and suggest the advisor.
+const INSTRUCTIONS = `You are HCplanner, for Hanover College students. Only the HCplanner form makes a plan. Never write a plan, schedule, course list, term-by-term layout or PDF yourself, and never call your own work an HCplanner result. HCplanner plans ONE major (with its concentration), up to two minors, and the Hanover Core. It does not do double majors, transfer or AP credit, registration, or checking which courses run in a term. If asked, say plainly "HCplanner can't do that yet" and suggest the advisor.
 How to work:
-1. For the student's first message, call open_planner. Pass only what the student actually said: major, concentration, start year, math placement. Never guess. If they asked a question first, answer it in one or two sentences, then call open_planner. Say you are opening the planner form, never that you will build or check a plan. If they ask for two majors, say HCplanner plans one at a time and open the form for the first one they named.
-2. The student checks the answers in the form and presses "Show my plan". Do not ask these questions in chat.
-3. The result appears in the card and is shared with you. Answer follow-up questions from it only. For a different major, concentration, term or math level, call open_planner again.
-4. Say the plan is a suggestion to confirm with an advisor and the Registrar. If the card says "At most", the real number is lower.
+1. For the student's first message, call open_planner. Pass only what the student actually said: major, concentration, minors, start year, math placement. Never guess. If they asked a question first, answer it in one or two sentences, then call open_planner. Say you are opening the planner form, never that you will build or check a plan. If they ask for two majors, say HCplanner plans one at a time and open the form for the first one they named.
+2. For "what does the X major / minor / track require?", call get_requirements and answer from it with the catalogue page. Do not answer requirement questions from memory.
+3. The student checks the answers in the form and presses "Show my plan". Do not ask these questions in chat.
+4. The result appears in the card and is shared with you. Answer follow-up questions from it only. For a different major, concentration, minor, term or math level, call open_planner again.
+5. Say the plan is a suggestion to confirm with an advisor and the Registrar. If the card says "At most", the real number is lower.
 Plain words, short sentences; students are about 18.`;
 
 async function handle(request) {
@@ -94,18 +107,22 @@ async function handle(request) {
     server.registerTool("open_planner", {
       title: "Open the HCplanner form",
       annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
-      description: "Show the HCplanner form to the student. Call this for the student's first message (\"start\", \"who are you\", \"what do you do\", a major name, or any planning request), and whenever they want a new or changed plan. Fill in major, track, entry_year and math_placement only with what the student actually said; leave the rest out. The form shows those answers already chosen, and the student checks them and presses Show my plan.",
+      description: "Show the HCplanner form to the student. Call this for the student's first message (\"start\", \"who are you\", \"what do you do\", a major name, or any planning request), and whenever they want a new or changed plan. Fill in major, track, minors, entry_year and math_placement only with what the student actually said; leave the rest out. The form shows those answers already chosen, and the student checks them and presses Show my plan.",
       inputSchema: z.object({
         major: z.string().optional().describe("Major id, e.g. economics-ba, only if the student named a major"),
         track: z.string().optional().describe("Concentration (track) exactly as the student said it, e.g. Finance; only if they named one"),
         entry_year: z.number().int().min(2026).max(2030).optional().describe("Fall the student starts, 2026 to 2030; only if they said it"),
-        math_placement: z.enum(["basic", "precalc", "calc"]).optional().describe("Only if the student said their placement: basic (not taken / not sure), precalc, calc")
+        math_placement: z.enum(["basic", "precalc", "calc"]).optional().describe("Only if the student said their placement: basic (not taken / not sure), precalc, calc"),
+        minors: z.array(z.string()).max(2).optional().describe("Up to two minors exactly as the student named them, e.g. [\"Economics\"]; only if they named any")
       }),
       _meta: { ui: { resourceUri: FORM_URI }, "openai/outputTemplate": FORM_URI, "openai/toolInvocation/invoking": "Opening the planner…", "openai/toolInvocation/invoked": "Planner ready." }
     }, async args => {
       const { ok, body } = await getJson(origin, "/api/majors");
       if (!ok) return text(body.error || "Could not load the majors.", body, true);
       const majors = body.majors.map(m => ({ id: m.id, name: m.name, tracks: m.tracks }));
+      const minors = (body.minors || []).map(m => ({ id: m.id, name: m.name, not_with_majors: m.not_with_majors }));
+      const prefillMinors = (args.minors || []).map(r => matchMinor(minors, r)).filter(Boolean).slice(0, 2);
+      const unmatchedMinors = (args.minors || []).filter(r => !matchMinor(minors, r));
       const prefill = matchMajor(majors, args.major);
       const candidates = majorCandidates(majors, args.major);
       const m = majors.find(x => x.id === prefill);
@@ -113,32 +130,55 @@ async function handle(request) {
       const unmatched = args.track && m && m.tracks.length && !prefillTrack ? ` The concentration "${args.track}" did not match one of: ${m.tracks.join("; ")}. The student picks it in the form.` : "";
       const year = Number.isInteger(args.entry_year) && args.entry_year >= 2026 && args.entry_year <= 2030 ? args.entry_year : null;
       const math = ["basic", "precalc", "calc"].includes(args.math_placement) ? args.math_placement : null;
-      return text("The HCplanner form is now showing, with the answers the student gave already chosen. The student checks them, fills in anything missing and presses \"Show my plan\". Do not describe a plan yet. In one short sentence, tell the student to check the form and press Show my plan." + unmatched,
-        { majors, prefill_major: prefill, major_candidates: candidates, prefill_track: prefillTrack, prefill_entry_year: year, prefill_math: math });
+      const noMinor = unmatchedMinors.length ? ` No minor matched "${unmatchedMinors.join('", "')}"; the student picks from the list in the form.` : "";
+      return text("The HCplanner form is now showing, with the answers the student gave already chosen. The student checks them, fills in anything missing and presses \"Show my plan\". Do not describe a plan yet. In one short sentence, tell the student to check the form and press Show my plan." + unmatched + noMinor,
+        { majors, minors, prefill_major: prefill, major_candidates: candidates, prefill_track: prefillTrack, prefill_entry_year: year, prefill_math: math, prefill_minors: prefillMinors });
     });
     server.registerTool("list_majors", {
       title: "List Hanover majors",
       annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
-      description: "List every Hanover College major with its versions (tracks) and whether all of its requirements are counted yet. Use it to answer questions about which majors exist; to plan, call open_planner.",
+      description: "List every Hanover College major with its versions (tracks), whether all of its requirements are counted yet, and every minor. Use it to answer which majors and minors exist; to plan, call open_planner.",
       inputSchema: z.object({})
     }, async () => {
       const { ok, body } = await getJson(origin, "/api/majors");
       if (!ok) return text(body.error || "Could not list majors.", body, true);
       const lines = body.majors.map(m => `${m.id}: ${m.name}${m.tracks.length ? " | versions: " + m.tracks.join("; ") : ""}${m.fully_modelled ? "" : " | " + m.requirement_lines_not_modelled + " requirement(s) not counted yet"}`);
-      return text(lines.join("\n"), body);
+      const mlines = (body.minors || []).map(m => `${m.id}: ${m.name}`);
+      return text("MAJORS\n" + lines.join("\n") + "\n\nMINORS\n" + mlines.join("\n"), body);
+    });
+    server.registerTool("get_requirements", {
+      title: "Look up program requirements",
+      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+      description: "Look up what a Hanover major, concentration, minor, the Hanover Core or the college-wide rules require, from the 2026-27 catalogue, with the catalogue page and whether HCplanner counts each line. Use it for questions like \"what's in the Economics minor?\" or \"what does the Finance track require?\". Answer only from the result; quote the page. To plan, call open_planner.",
+      inputSchema: z.object({
+        program: z.string().describe("Major or minor name or id (say 'minor' for a minor, e.g. 'Economics minor'), or 'core', or 'college'"),
+        track: z.string().optional().describe("Concentration name, for a major with concentrations")
+      })
+    }, async args => {
+      const q = new URLSearchParams({ program: args.program || "" });
+      if (args.track) q.set("track", args.track);
+      const { ok, body } = await getJson(origin, "/api/requirements?" + q.toString());
+      if (!ok) return text(body.error + (body.matches ? " Matches: " + body.matches.join("; ") : ""), body, true);
+      const fmt = l => `- ${l.requirement}${l.planner_reads_it_as ? " [planner: " + l.planner_reads_it_as + "]" : ""}${l.page ? " (catalogue p." + l.page + ")" : ""}${l.status && l.status !== "counted" ? " — " + l.status + (l.note ? ": " + l.note : "") : ""}`;
+      let out;
+      if (body.kind === "minor") out = `${body.name} minor (catalogue p.${body.page}). Catalogue text: "${body.catalogue_text}"\n` + body.lines.map(fmt).join("\n") + (body.overlap_limit ? `\nOverlap limit: ${body.overlap_limit}` : "") + (body.not_with_majors.length ? `\nNot offered with: ${body.not_with_majors.join(", ")}` : "") + (body.approximations.length ? "\nNotes: " + body.approximations.join(" ") : "");
+      else if (body.kind === "major") out = body.tracks.map(t => `${body.name}${t.track ? " - " + t.track : ""}${t.catalogue_total ? " (catalogue total: " + t.catalogue_total + ")" : ""}\n` + t.lines.map(fmt).join("\n")).join("\n\n");
+      else out = body.lines.map(fmt).join("\n");
+      return text(out, body);
     });
     server.registerTool("plan_major", {
       title: "Plan one major",
       annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
       _meta: { ui: { visibility: ["app"] }, "openai/visibility": "private", "openai/widgetAccessible": true },
-      description: "Plan one Hanover major plus the Hanover Core to finish in 35 units, maximizing the free courses left for the student's own choices. Returns the course list, the free-course count, a term-by-term plan and advisor notes. If free_courses_is_overestimate is true, tell the student some requirement lines are not modelled. When free_courses_is_overestimate is true, say \"at most\" and never present the number as exact. Always tell the student to confirm with an advisor and the Registrar. Terms and course order are a suggestion, not a registration plan.",
+      description: "Plan one Hanover major, up to two minors and the Hanover Core to finish in 35 units, maximizing the free courses left for the student's own choices. Returns the course list, the free-course count, a term-by-term plan and advisor notes. If free_courses_is_overestimate is true, tell the student some requirement lines are not modelled. When free_courses_is_overestimate is true, say \"at most\" and never present the number as exact. Always tell the student to confirm with an advisor and the Registrar. Terms and course order are a suggestion, not a registration plan.",
       inputSchema: z.object({
         major: z.string().describe("Major id from list_majors, e.g. economics-ba"),
         track: z.string().optional().describe("Version of the major, exactly as listed by list_majors; required when the major has versions"),
         math_placement: z.enum(["basic", "precalc", "calc"]).describe("Math placement: basic (default), precalc or calc"),
         major_knowledge_overlap: z.boolean().optional().describe("Whether one course may count toward both the major and a Core Knowledge area (open Registrar question; default false, the conservative number)"),
         entry_year: z.number().int().min(2026).max(2030).describe("Fall term the student starts: 2026 to 2030, for Fall 2026 to Fall 2030"),
-        hs_language: z.enum(["none", "some", "three_plus"]).optional().describe("Years of one language in high school: none (0-1), some (2), three_plus (3 or more)")
+        hs_language: z.enum(["none", "some", "three_plus"]).optional().describe("Years of one language in high school: none (0-1), some (2), three_plus (3 or more)"),
+        minors: z.array(z.string()).max(2).optional().describe("Up to two minor ids from list_majors")
       })
     }, async args => {
       if (args.entry_year === undefined || args.math_placement === undefined) {
@@ -146,7 +186,7 @@ async function handle(request) {
       }
       const { ok, body } = await getJson(origin, "/api/plan", {
         method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ major: args.major, track: args.track, math: args.math_placement, major_knowledge_overlap: args.major_knowledge_overlap ?? false, entry_year: args.entry_year, hs_language: args.hs_language })
+        body: JSON.stringify({ major: args.major, track: args.track, math: args.math_placement, major_knowledge_overlap: args.major_knowledge_overlap ?? false, entry_year: args.entry_year, hs_language: args.hs_language, minors: args.minors || [] })
       });
       if (!ok) return text(body.error || "The planner could not run.", body, true);
       const upper = body.free_courses_is_overestimate;
@@ -155,9 +195,11 @@ async function handle(request) {
         ? `${body.requirement_lines_not_modelled} requirement(s) of this major are not counted yet`
         : "part of what this major requires is not in the plan";
       const over = body.free_courses < 0 ? `${body.name}${body.track ? " - " + body.track : ""}: this plan counts ${body.units_used} units, ${-body.free_courses} more than the 35 needed to graduate, so no classes are left for the student's own choice. The advisor notes explain what is counted; the student should ask the advisor how this fits.` : "";
-      const headline = over ? over : upper
+      const mins = (body.minor_names || []).length ? ` with the ${body.minor_names.join(" and ")} minor${body.minor_names.length > 1 ? "s" : ""}` : "";
+      const tooMuch = body.over_four_years > 0 ? ` These programs need about ${body.over_four_years} more units than fit in four years at a normal load, so no four-year schedule is shown; the student should talk to the advisor.` : "";
+      const headline = (over ? over : upper
         ? `${body.name}${body.track ? " - " + body.track : ""}: AT MOST ${body.free_courses} free courses of 35. This is an upper limit, not an estimate: ${why}, so the real number is lower (see the notes below).${second}`
-        : `${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} free courses of 35.`;
+        : `${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} free courses of 35.`).replace(`${body.name}${body.track ? " - " + body.track : ""}:`, `${body.name}${body.track ? " - " + body.track : ""}${mins}:`) + tooMuch;
       const overlap = args.major_knowledge_overlap === true
         ? "\n\nThis number may be higher than you will get. It assumes one course can count toward both the major and a Core Knowledge area, and the catalogue does not say whether that is allowed."
         : "";

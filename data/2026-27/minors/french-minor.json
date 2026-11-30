@@ -1,0 +1,28 @@
+{
+ "id": "french-minor",
+ "name": "French",
+ "source": "Catalogue 2026-27 p.112",
+ "page": 112,
+ "quote": "Minor: 5 French courses, not including 115, 116, or 222. Total of 5 minor courses.",
+ "slots": [
+  {
+   "id": "five",
+   "type": "choose",
+   "n": 5,
+   "departments": [
+    "FRE"
+   ],
+   "label": "five French courses, not 115, 116 or 222",
+   "exclude": [
+    "FRE 115",
+    "FRE 116",
+    "FRE 222"
+   ],
+   "source": "french-minor: catalogue p.112"
+  }
+ ],
+ "not_with_majors": [
+  "french-ba"
+ ],
+ "courses_not_in_catalogue": []
+}

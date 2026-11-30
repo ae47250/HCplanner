@@ -9,7 +9,8 @@ for i, m in enumerate(ms):
     para = text.find("\n\n", m.start())
     if 0 <= para < stop: stop = para
     body = " ".join(text[m.start():stop].split())
-    u = re.search(r"(?<![\d.])(0?\.\d+|\d) units?\b", body)
+    # a standalone sentence "0.25 unit." states the course's own units; prefer it over "May be repeated for up to 1 unit"
+    u = (list(re.finditer(r"(?:^|[.] )(0?\.\d+|\d) units?\.", body)) or [None])[-1] or re.search(r"(?<![\d.])(0?\.\d+|\d) units?\b", body)
     out[f"{m.group(1)} {m.group(2)}"] = {"title": m.group(3).strip(), "units": float(u.group(1)) if u else 1.0}
 # Second entry style, e.g. "HF 101. Lifetime Health and Fitness. Examines ... .5 credit." (units may come at the end of
 # the paragraph and may be written "credit" instead of "unit"). Read the paragraph up to the next entry or blank line.

@@ -1,0 +1,78 @@
+{
+ "id": "anthropology-minor",
+ "name": "Anthropology",
+ "source": "Catalogue 2026-27 p.54",
+ "page": 54,
+ "quote": "Minor: Anthropology courses – 162; either 222, 325 or 424; three other courses, including at least one comparative topics course (259, 311, 316, 332, 333, 334, 336) and one geographical area course (223, 233, 238, 242, 243). Total of 5 minor courses.",
+ "slots": [
+  {
+   "id": "intro",
+   "type": "all",
+   "courses": [
+    "ANTH 162"
+   ],
+   "label": "ANTH 162",
+   "source": "anthropology-minor: catalogue p.54"
+  },
+  {
+   "id": "theory",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ANTH 222",
+    "ANTH 325",
+    "ANTH 424"
+   ],
+   "label": "one of 222, 325 or 424",
+   "source": "anthropology-minor: catalogue p.54"
+  },
+  {
+   "id": "comparative",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ANTH 259",
+    "ANTH 311",
+    "ANTH 316",
+    "ANTH 332",
+    "ANTH 333",
+    "ANTH 334",
+    "ANTH 336"
+   ],
+   "label": "a comparative topics course",
+   "source": "anthropology-minor: catalogue p.54"
+  },
+  {
+   "id": "area",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "ANTH 223",
+    "ANTH 233",
+    "ANTH 238",
+    "ANTH 242",
+    "ANTH 243"
+   ],
+   "label": "a geographical area course",
+   "source": "anthropology-minor: catalogue p.54"
+  },
+  {
+   "id": "other",
+   "type": "choose",
+   "n": 1,
+   "departments": [
+    "ANTH"
+   ],
+   "label": "one more Anthropology course",
+   "include_named": true,
+   "exclude": [
+    "ANTH 162"
+   ],
+   "source": "anthropology-minor: catalogue p.54"
+  }
+ ],
+ "not_with_majors": [
+  "anthropology-ba"
+ ],
+ "courses_not_in_catalogue": []
+}

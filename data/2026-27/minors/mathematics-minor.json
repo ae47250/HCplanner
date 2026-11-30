@@ -1,0 +1,47 @@
+{
+ "id": "mathematics-minor",
+ "name": "Mathematics",
+ "source": "Catalogue 2026-27 p.138",
+ "page": 138,
+ "quote": "Mathematics minor: Mathematics courses – 121 or equivalent; 122; three others at the 200 level or above, not to include 210, 212, 217 or 337. Either 243 or 220 (not both) may count toward the minor. Total of 5 minor courses.",
+ "slots": [
+  {
+   "id": "calculus",
+   "type": "all",
+   "courses": [
+    "MAT 121",
+    "MAT 122"
+   ],
+   "label": "MAT 121 and 122",
+   "source": "mathematics-minor: catalogue p.138"
+  },
+  {
+   "id": "three",
+   "type": "choose",
+   "n": 3,
+   "departments": [
+    "MAT"
+   ],
+   "label": "three at the 200 level or above, not 210, 212, 217, 337; 243 or 220, not both",
+   "min_each_level": 200,
+   "exclude": [
+    "MAT 210",
+    "MAT 212",
+    "MAT 217",
+    "MAT 337"
+   ],
+   "max_from": {
+    "courses": [
+     "MAT 243",
+     "MAT 220"
+    ],
+    "n": 1
+   },
+   "source": "mathematics-minor: catalogue p.138"
+  }
+ ],
+ "not_with_majors": [
+  "mathematics-ba"
+ ],
+ "courses_not_in_catalogue": []
+}

@@ -29,6 +29,14 @@ if major.get("tracks"):  # a major with tracks: common slots + the chosen track'
     track = track or next(iter(major["tracks"]))
     base = major.get("common") if "common" in major else major.get("slots", [])
     major = {**major, "name": f"{major['name']} - {track}", "slots": base + major["tracks"][track]}
+# hand additions for lines the converter left unmodelled (data/2026-27/major-additions.json): extra slots and unnamed courses
+_ADD = json.load(open("data/2026-27/major-additions.json")).get(major.get("id"), {})
+if _ADD and (not _ADD.get("tracks") or track in _ADD["tracks"]):
+    _ok = lambda o: not o.get("tracks") or track in o["tracks"]
+    major = {**major, "slots": major["slots"] + [s_ for s_ in _ADD.get("slots", []) if _ok(s_)],
+             "placeholders": [ph for ph in _ADD.get("placeholders", []) if _ok(ph)],
+             "unparsed": [u for u in major.get("unparsed", []) if u.get("groupId") not in _ADD.get("covers", [])],
+             "approximations": major.get("approximations", []) + [{"groupId": g, "notes": _ADD.get("approximations", [])} for g in _ADD.get("covers", [])[:1] if _ADD.get("approximations")]}
 A1 = "--no-major-knowledge-overlap" not in sys.argv
 A2 = "--multi-knowledge" not in sys.argv  # default: one Knowledge area per course; --multi-knowledge lets one course fill two (e.g. LA and HS)
 MATH = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--math=")), "basic")  # basic | precalc | calc
@@ -43,7 +51,18 @@ for code, o in json.load(open("data/2026-27/prerequisite-overrides.json")).items
 
 # catalogue: PHY 408 and 409 are each "a two-semester equivalent of 471" - the two halves of one thesis, so 409 follows 408
 PREREQ.setdefault("PHY 409", {"text": "PHY 408 (two-semester thesis)", "all_of": [["PHY 408"]], "unparsed": [], "assumed": ["PHY 408 and PHY 409 are the two halves of a two-semester thesis (catalogue: 'a two-semester equivalent of 471'), so 409 is planned in a later term than 408."]})
+# minors (up to two): --minor=data/2026-27/minors/<id>.json
+MINOR_PATHS = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--minor=")]
+MINORS = [json.load(open(p_)) for p_ in MINOR_PATHS]
+# placeholders: courses a program requires but does not name ("three others drawn from the list below"); each becomes
+# an item like "INS 901" so it is counted in the units and shown in the term plan
+PH = {}
+for prog in [major] + MINORS:
+    for i_, ph in enumerate(prog.get("placeholders", [])):
+        code_ = f"{ph['dept']} {901 + sum(1 for c_ in PH if c_.startswith(ph['dept'] + ' '))}"
+        PH[code_] = {**ph, "program": prog["id"]}
 def units(c):
+    if c in PH: return PH[c]["units"]
     u = (CORE.get(c) or {}).get("units") or CATALOGUE_COURSES.get(c, {}).get("units")
     return u if u else 1.0
 CROSS = [p["courses"] for p in json.load(open("data/2026-27/cross-listed.json"))]  # one course, two codes
@@ -58,8 +77,9 @@ def depts(c): return {dept(c)} | {dept(t) for t in TWIN.get(c, ())}  # a cross-l
 def level(c): return int(re.match(r"\d", c.split()[1]).group()) * 100
 
 # course universe: every Core-tagged course + every course a major slot can use
-universe = set(CORE) | set(CATALOGUE_COURSES)  # any course may be needed as a prerequisite
-for s in major["slots"]:
+universe = set(CORE) | set(CATALOGUE_COURSES) | set(PH)  # any course may be needed as a prerequisite
+ALL_SLOTS = major["slots"] + [s_ for mn in MINORS for s_ in mn["slots"]]
+for s in ALL_SLOTS:
     universe |= set(s.get("courses", []))
     for g in s.get("groups", []):
         universe |= {c for term in g for c in term}
@@ -70,11 +90,12 @@ P = pulp.LpProblem("hcplanner", pulp.LpMinimize)
 x = {c: pulp.LpVariable(f"x_{i}", cat="Binary") for i, c in enumerate(universe)}
 def conflicted(c): return bool((CORE.get(c) or {}).get("catalogue_conflict"))
 P += pulp.lpSum(units(c) * x[c] for c in universe) + 0.001 * pulp.lpSum(x[c] for c in universe if conflicted(c))
+for c in PH: P += x[c] == 1  # placeholders are required units
 
 # rarely offered courses ("on demand", "every third year", "trial basis") are never chosen unless a major slot names them
 OFFER = json.load(open("data/2026-27/offerings.json"))
-_named_all = {c for t in major["slots"] for c in (t.get("courses") or [])}
-_named_all |= {c for t in major["slots"] if t["type"] == "choose_group" for g in t["groups"] for term in g for c in term}
+_named_all = {c for t in ALL_SLOTS for c in (t.get("courses") or [])}
+_named_all |= {c for t in ALL_SLOTS if t["type"] == "choose_group" for g in t["groups"] for term in g for c in term}
 for c in universe:
     if (OFFER.get(c) or {}).get("pattern") == "rare" and c not in _named_all:
         P += x[c] == 0
@@ -83,13 +104,16 @@ for c in universe:
 # language; data/2026-27/restricted-courses.json, built from the catalogue) are never chosen unless a major slot names them
 # or comes from their department
 RESTRICTED = {c for c in json.load(open("data/2026-27/restricted-courses.json")) if not c.startswith("_")}
-_major_depts = {d for t in major["slots"] for d in (t.get("departments") or ([t["department"]] if t.get("department") else []))}
+_major_depts = {d for t in ALL_SLOTS for d in (t.get("departments") or ([t["department"]] if t.get("department") else []))}
 for c in universe:  # a course in a department the major draws from stays allowed (a German major takes courses taught in German)
     if c in RESTRICTED and c not in _named_all and dept(c) not in _major_depts:
         P += x[c] == 0
 # tie-break: among courses that cost the same, prefer lower-level ones for the Core and other open choices
 # (a first-year student is better served by a 100-level Core course than a 300-level one; tiny weight, never changes the units used)
-P.setObjective(P.objective + 0.0002 * pulp.lpSum((level(c) // 100 - 1) * x[c] for c in universe if c not in _named_all))
+P.setObjective(P.objective + 0.0002 * pulp.lpSum((level(c) // 100 - 1) * x[c] for c in universe if c not in _named_all and c not in PH))
+# tie-break: a course a program names but that is restricted, or missing from the 2026-27 catalogue, is used only when no
+# same-cost alternative exists (e.g. a Film Studies minor prefers a course taught in English over FRE 312)
+P.setObjective(P.objective + 0.0005 * pulp.lpSum(x[c] for c in universe if c in _named_all and (c in RESTRICTED or (c not in CATALOGUE_COURSES and c not in PH))))
 
 # a course that appears in a Core list but has no 2026-27 catalogue entry cannot be shown to be offered: never chosen unless a major slot names it
 NODESC = {c for c, v in CORE.items() if not v.get("has_2026_27_description") and c not in CATALOGUE_COURSES}
@@ -106,56 +130,103 @@ for c in universe:
         opts = [o for o in group if o in x]
         P += x[c] <= pulp.lpSum(x[o] for o in opts)  # no options available -> course cannot be taken
 
-# --- major slots -----------------------------------------------------------
+# --- program requirement slots (major, then each minor) ---------------------------------------
 GENERIC_TITLE = re.compile(r"directed study|internship|special topics|senior thesis|independent study|research|practicum|student teaching|tutorial|topics in", re.I)
-m = {}
 gy = {}
-for s in major["slots"]:
-    if s["type"] == "choose_group":  # "choose one pair / sequence": all terms of ONE group
-        ys = [pulp.LpVariable(f"y_{s['id']}_{i}", cat="Binary") for i in range(len(s["groups"]))]
-        P += pulp.lpSum(ys) == 1
-        for g, y in zip(s["groups"], ys):
-            for term in g:
-                for c in term:
-                    if (c, s["id"]) not in m:
-                        m[(c, s["id"])] = pulp.LpVariable(f"m_{len(m)}", cat="Binary")
-                        P += m[(c, s["id"])] <= x[c]
-                P += pulp.lpSum(m[(c, s["id"])] for c in term) >= y
-        continue
-    if "departments" in s or "department" in s:
-        ds = s.get("departments") or [s["department"]]
-        pool = [c for c in universe if dept(c) in ds]
-        named = {c for t in major["slots"] for c in (t.get("courses") or [])}
-        named |= {c for t in major["slots"] if t["type"] == "choose_group" for g in t["groups"] for term in g for c in term}
-        pool = [c for c in pool if (s.get("include_named") or c not in named) and units(c) >= 1  # A5, A8
-                and not GENERIC_TITLE.search((CATALOGUE_COURSES.get(c) or {}).get("title") or "")
-                and c not in NOMAJOR and c not in s.get("exclude", []) and level(c) >= s.get("min_each_level", 0)
-                and (s.get("only_level") is None or level(c) == s["only_level"])
-                and (CATALOGUE_COURSES.get(c) or CORE.get(c))]
-    else:
-        pool = list(s["courses"])
-    if s["type"] != "all":  # level filters apply to list slots too ("one 300-level course from the list")
-        pool = [c for c in pool if level(c) >= s.get("min_each_level", 0) and (s.get("only_level") is None or level(c) == s["only_level"])]
-    for c in pool:
-        m[(c, s["id"])] = pulp.LpVariable(f"m_{len(m)}", cat="Binary")
-        P += m[(c, s["id"])] <= x[c]
-    need = len(pool) if s["type"] == "all" else s["n"]
-    P += pulp.lpSum(m[(c, s["id"])] for c in pool) >= need
-    if s.get("min_outside_department"):
-        o = s["min_outside_department"]
-        P += pulp.lpSum(m[(c, s["id"])] for c in pool if dept(c) != o["department"]) >= o["n"]
-    if s.get("max_100_level") is not None:
-        P += pulp.lpSum(m[(c, s["id"])] for c in pool if level(c) == 100) <= s["max_100_level"]
-    for ml in s.get("min_at_level", []):  # at least n courses at level L or above
-        P += pulp.lpSum(m[(c, s["id"])] for c in pool if level(c) >= ml["level"]) >= ml["n"]
-    for ml in s.get("min_at_exact_level", []):  # at least n courses at exactly level L ("two at the 200 level")
-        P += pulp.lpSum(m[(c, s["id"])] for c in pool if level(c) == ml["level"]) >= ml["n"]
+def build_slots(slots, tag):
+    """One binary per (course, slot): the course counts toward that requirement line. Returns {(course, slot id): var}."""
+    global P
+    m = {}
+    named = {c for t in slots if not t.get("pool_only") for c in (t.get("courses") or [])}
+    named |= {c for t in slots if t["type"] == "choose_group" for g in t["groups"] for term in g for c in term}
+    for s in slots:
+        if s["type"] == "choose_group":  # "choose one pair / sequence": all terms of ONE group
+            ys = [pulp.LpVariable(f"y_{tag}_{s['id']}_{i}", cat="Binary") for i in range(len(s["groups"]))]
+            P += pulp.lpSum(ys) == 1
+            for g, y in zip(s["groups"], ys):
+                for term in g:
+                    for c in term:
+                        if (c, s["id"]) not in m:
+                            m[(c, s["id"])] = pulp.LpVariable(f"m_{tag}_{len(m)}", cat="Binary")
+                            P += m[(c, s["id"])] <= x[c]
+                    P += pulp.lpSum(m[(c, s["id"])] for c in term) >= y
+            continue
+        if "departments" in s or "department" in s:
+            ds = s.get("departments") or [s["department"]]
+            pool = [c for c in universe if dept(c) in ds and c not in PH]
+            pool = [c for c in pool if (s.get("include_named") or c not in named) and units(c) >= 1  # A5, A8
+                    and not GENERIC_TITLE.search((CATALOGUE_COURSES.get(c) or {}).get("title") or "")
+                    and c not in NOMAJOR and c not in s.get("exclude", []) and level(c) >= s.get("min_each_level", 0)
+                    and (s.get("only_level") is None or level(c) == s["only_level"])
+                    and (CATALOGUE_COURSES.get(c) or CORE.get(c))]
+        else:
+            pool = list(s["courses"])
+        if s["type"] != "all":  # level filters apply to list slots too ("one 300-level course from the list")
+            pool = [c for c in pool if level(c) >= s.get("min_each_level", 0) and (s.get("only_level") is None or level(c) == s["only_level"])]
+        for c in pool:
+            m[(c, s["id"])] = pulp.LpVariable(f"m_{tag}_{len(m)}", cat="Binary")
+            P += m[(c, s["id"])] <= x[c]
+        need = len(pool) if s["type"] == "all" else s["n"]
+        if s["type"] == "choose" and re.search(r"\bunits?\b", s.get("label", ""), re.I):
+            # the catalogue counts this line in units ("four units from ..."), so a 0.25-unit course is a quarter of one
+            P += pulp.lpSum(units(c) * m[(c, s["id"])] for c in pool) >= need
+        elif s["type"] == "choose":  # exactly n courses count toward a "choose n" line (extra courses are not labelled as filling it)
+            P += pulp.lpSum(m[(c, s["id"])] for c in pool) == need
+        else:
+            P += pulp.lpSum(m[(c, s["id"])] for c in pool) >= need
+        if s.get("min_outside_department"):
+            o = s["min_outside_department"]
+            P += pulp.lpSum(m[(c, s["id"])] for c in pool if dept(c) != o["department"]) >= o["n"]
+        if s.get("max_100_level") is not None:
+            P += pulp.lpSum(m[(c, s["id"])] for c in pool if level(c) == 100) <= s["max_100_level"]
+        for ml in s.get("min_at_level", []):  # at least n courses at level L or above
+            P += pulp.lpSum(m[(c, s["id"])] for c in pool if level(c) >= ml["level"]) >= ml["n"]
+        for ml in s.get("min_at_exact_level", []):  # at least n courses at exactly level L ("two at the 200 level")
+            P += pulp.lpSum(m[(c, s["id"])] for c in pool if level(c) == ml["level"]) >= ml["n"]
+        if s.get("max_per_department"):  # "no more than two of which can be from the same department"
+            for d_ in {dept(c) for c in pool}:
+                P += pulp.lpSum(m[(c, s["id"])] for c in pool if dept(c) == d_) <= s["max_per_department"]
+        if s.get("min_departments"):  # "in three different disciplines"
+            dz = {d_: pulp.LpVariable(f"dz_{tag}_{s['id']}_{d_}", cat="Binary") for d_ in {dept(c) for c in pool}}
+            for d_, z_ in dz.items():
+                P += z_ <= pulp.lpSum(m[(c, s["id"])] for c in pool if dept(c) == d_)
+            P += pulp.lpSum(dz.values()) >= s["min_departments"]
+        if s.get("max_from"):  # "Either 243 or 220 (not both)"
+            P += pulp.lpSum(m[(c, s["id"])] for c in pool if c in s["max_from"]["courses"]) <= s["max_from"]["n"]
+    for c in universe:  # one course fills at most one line of this program
+        vs = [v for (cc, _), v in m.items() if cc == c]
+        if len(vs) > 1: P += pulp.lpSum(vs) <= 1
+    return m
+
+m = build_slots(major["slots"], "M")
+MM = [build_slots(mn["slots"], f"N{i}") for i, mn in enumerate(MINORS)]
 for a, b in CROSS:  # the same course under two numbers can be taken only once
     if a in x and b in x:
         P += x[a] + x[b] <= 1
-for c in universe:  # one course fills at most one major slot
-    P += pulp.lpSum(v for (cc, _), v in m.items() if cc == c) <= 1
 in_major = {c: pulp.lpSum(v for (cc, _), v in m.items() if cc == c) for c in universe}
+in_minor = [{c: pulp.lpSum(v for (cc, _), v in mm.items() if cc == c) for c in universe} for mm in MM]
+# Completing Multiple Programs (catalogue p.12): at least 3 courses of each minor are used for no other program
+_major_required = {c for s_ in major["slots"] if s_["type"] == "all" for c in s_["courses"]}
+for i, mn in enumerate(MINORS):
+    mine = {cc for (cc, _) in MM[i]}
+    uq = {}
+    for c in mine:
+        uq[c] = pulp.LpVariable(f"uq_{i}_{universe.index(c)}", cat="Binary")
+        P += uq[c] <= in_minor[i][c]
+        P += uq[c] <= 1 - in_major[c]
+        for j in range(len(MINORS)):
+            if j != i: P += uq[c] <= 1 - in_minor[j][c]
+    P += pulp.lpSum(uq.values()) + sum(1 for ph in PH.values() if ph["program"] == mn["id"]) >= 3  # unnamed courses of this minor are its own
+    if mn.get("max_shared") is not None:  # the minor's own limit; courses the major itself requires do not count against it
+        sh = []
+        for c in mine:
+            if c in _major_required: continue
+            v_ = pulp.LpVariable(f"sh_{i}_{universe.index(c)}", cat="Binary")
+            P += v_ >= in_minor[i][c] + in_major[c] - 1
+            for j in range(len(MINORS)):
+                if j != i: P += v_ >= in_minor[i][c] + in_minor[j][c] - 1
+            sh.append(v_)
+        P += pulp.lpSum(sh) <= mn["max_shared"]
 # Tie-breaks among equally good choices (tiny weights: they never change the number of units used):
 #  - prefer courses the major's catalogue entry lists as "Recommended" (data/2026-27/major-recommended.json);
 #  - avoid filling a major slot with a course offered only in the one-course May term (advisor preference, Nov 2026).
@@ -170,11 +241,14 @@ K = ["LA", "HS", "PP", "RP", "SMSL", "WL"]
 def k_ok(c, a):
     t = areas(c)
     return ("SM" in t or "SL" in t) if a == "SMSL" else a in t
-k = {(c, a): pulp.LpVariable(f"k_{i}_{a}", cat="Binary") for i, c in enumerate(universe) for a in K if k_ok(c, a)}
+# a part-unit course (e.g. 0.25-unit applied music) cannot fill a Knowledge course on its own: the catalogue needs
+# "a unit's worth" of them; combining them is not modelled, so they are left out of Knowledge areas (cautious)
+k = {(c, a): pulp.LpVariable(f"k_{i}_{a}", cat="Binary") for i, c in enumerate(universe) for a in K if k_ok(c, a) and units(c) >= 1}
 for (c, a), v in k.items():
     P += v <= x[c]
     if not A1:
         P += v + in_major[c] <= 1
+        for im in in_minor: P += v + im[c] <= 1  # same cautious rule for minor courses
 for c in universe:  # A2
     if A2: P += pulp.lpSum(v for (cc, _), v in k.items() if cc == c) <= 1
 def kk(a): return [(c, v) for (c, aa), v in k.items() if aa == a]
@@ -201,6 +275,7 @@ for sk in ["W1", "W2", "S", "CP", "QL", "HW"]:
 # Courses the catalogue does not list for the one-course May term can only go in Fall or Winter terms. If they take
 # more room than the plan leaves there, no four-year schedule exists (the scheduler then fails).
 # Source: catalogue Course Load (4 units Fall/Winter, 1 unit Spring); May-term offerings from data/2026-27/offerings.json.
+OVER = None
 if not major.get("no_term_plan"):
     _OFFER = json.load(open("data/2026-27/offerings.json"))
     _OFFER.update({kk_: vv_ for kk_, vv_ in json.load(open("data/2026-27/offering-overrides.json")).items() if not kk_.startswith("_")})
@@ -210,31 +285,42 @@ if not major.get("no_term_plan"):
     # 35 units in all; the four May terms take exactly 1 unit each (advisor decision), the First-Year Seminar takes 0.5,
     # so non-May courses plus the extras (which also sit in Fall/Winter terms) get at most 35 - 4 - 0.5 = 30.5 units.
     # Repeated courses (e.g. a 0.5-unit course taken for 2.0 units) and pathway extra units also take room.
-    _rep = sum(sl["total_units"] - units(sl["courses"][0]) for sl in major["slots"] if sl.get("total_units") and len(sl.get("courses") or []) == 1) + major.get("extra_units", 0)
-    P += pulp.lpSum(units(c) * x[c] for c in universe if not _may_ok(c)) <= 30.5 - _rep
+    _rep = sum(sl["total_units"] - units(sl["courses"][0]) for sl in ALL_SLOTS if sl.get("total_units") and len(sl.get("courses") or []) == 1) + major.get("extra_units", 0)
+    # soft limit: if the programs need more than fits in four years, plan anyway and say so (heavy penalty per unit over)
+    OVER = pulp.LpVariable("over_four_years", lowBound=0)
+    P += pulp.lpSum(units(c) * x[c] for c in universe if not _may_ok(c)) <= 30.5 - _rep + OVER
+    P.setObjective(P.objective + 100 * OVER)
 
 P.solve(pulp.HiGHS(msg=False, gapRel=0))  # gapRel=0: solve to the true best, so the small tie-breaks are honoured
 assert pulp.LpStatus[P.status] == "Optimal", pulp.LpStatus[P.status]
 taken = [c for c in universe if x[c].value() > 0.5]
 # a course taken more than once (e.g. a 0.25-unit seminar for two terms) adds its extra units
-EXTRA = sum(sl["total_units"] - units(sl["courses"][0]) for sl in major["slots"] if sl.get("total_units") and len(sl.get("courses") or []) == 1)
+EXTRA = sum(sl["total_units"] - units(sl["courses"][0]) for sl in ALL_SLOTS if sl.get("total_units") and len(sl.get("courses") or []) == 1)
 EXTRA += major.get("extra_units", 0)
 used = sum(units(c) for c in taken) + 0.5 + EXTRA
 LABEL = {sl["id"]: sl.get("label", sl["id"]) for sl in major["slots"]}
 rows = []
 for c in taken:
     ms = [LABEL.get(s, s) for (cc, s), v in m.items() if cc == c and v.value() > 0.5]
+    for i_, mn in enumerate(MINORS):
+        lab_ = {sl["id"]: sl.get("label", sl["id"]) for sl in mn["slots"]}
+        ms += [f"minor {mn['name']}: {lab_.get(s, s)}" for (cc, s), v in MM[i_].items() if cc == c and v.value() > 0.5]
+    if c in PH: ms.append(("minor " if PH[c]["program"] != major.get("id") else "") + f"{PH[c]['program']}: {PH[c]['label']}")
     ks = [a for (cc, a), v in k.items() if cc == c and v.value() > 0.5]
     sk = [s for s in ["W1", "W2", "S", "CP", "QL", "HW"] if s in areas(c)]
     conf = (CORE.get(c) or {}).get("catalogue_conflict", [])
     if (PREREQ.get(c) or {}).get("unparsed"):
         conf = conf + ["check prereq: " + "; ".join(PREREQ[c]["unparsed"])]
     rows.append((c, units(c), ms, ks, sk, conf))
+if OVER is not None and OVER.value() and OVER.value() > 1e-6:
+    print(f"WARNING: these programs need about {OVER.value():g} more Fall/Winter units than fit in four years at a normal load. No four-year schedule exists without an overload, a summer course or dropping a program.")
 if major.get("unparsed"):
     print(f"WARNING: {len(major['unparsed'])} requirement line(s) of this major are NOT modelled, so the free-course figure below is an UPPER LIMIT, not an estimate. Details under ADVISOR NOTES.")
 if major.get("id") == "education-secondary-ba":
     print("WARNING: the catalogue requires a second major in a liberal arts teaching subject for Secondary Education. That second major is NOT included, so the free-course figure below is an UPPER LIMIT for the education courses alone (a second major of about 10 courses would reduce it, less any overlap).")
 print(f"MAJOR: {major['name']}   A1 (major+Knowledge overlap) = {A1}   math placement = {MATH}")
+for mn in MINORS: print(f"MINOR: {mn['name']}")
+for c_, ph in PH.items(): print(f"PLACEHOLDER {c_}: {ph['label']}")
 print(f"{'course':10} {'units':5} {'major-slot':36} Knowledge  Skills            conflict")
 for c, u, ms, ks, sk, conf in sorted(rows, key=lambda r: (not r[2], r[0])):
     print(f"{c:10} {u:<5} {','.join(ms)[:35]:36} {','.join(ks):10} {','.join(sk):17} {','.join(conf)}")
@@ -268,10 +354,13 @@ if _PJ:
         "entry_year": int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026)),
         "taken": taken,
         "major_slots": [[cc, s] for (cc, s), v in m.items() if v.value() > 0.5],
+        "minors": [{"spec": MINOR_PATHS[i_], "id": mn["id"], "slots": [[cc, s] for (cc, s), v in MM[i_].items() if v.value() > 0.5]} for i_, mn in enumerate(MINORS)],
+        "placeholders": {c_: ph for c_, ph in PH.items()},
         "knowledge": [[cc, a] for (cc, a), v in k.items() if v.value() > 0.5],
         "units_used": used, "extra_units": EXTRA,
         "terms": None if sched_rows is None else [{"kind": kind, "year": yr + 1, "calendar": cal, "courses": here, "free": fr} for (kind, yr, cal), here, fr in sched_rows],
         "no_term_plan": bool(major.get("no_term_plan")) or "--no-schedule" in sys.argv,
+        "over_four_years": (OVER.value() or 0) if OVER is not None else 0,
     }, open(_PJ, "w"), indent=1)
 
 # --- Advisor notes: everything in this plan that rests on an assumption or an open question ---

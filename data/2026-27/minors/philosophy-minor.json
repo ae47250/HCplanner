@@ -1,0 +1,24 @@
+{
+ "id": "philosophy-minor",
+ "name": "Philosophy",
+ "source": "Catalogue 2026-27 p.148",
+ "page": 148,
+ "quote": "Minor: Philosophy courses – any five, not including 100-level courses. Recommended: 224 and 225. Total of 5 minor courses.",
+ "slots": [
+  {
+   "id": "five",
+   "type": "choose",
+   "n": 5,
+   "departments": [
+    "PHI"
+   ],
+   "label": "any five Philosophy courses above the 100 level",
+   "min_each_level": 200,
+   "source": "philosophy-minor: catalogue p.148"
+  }
+ ],
+ "not_with_majors": [
+  "philosophy-ba"
+ ],
+ "courses_not_in_catalogue": []
+}

@@ -1,0 +1,59 @@
+{
+ "id": "classics-minor",
+ "name": "Classics",
+ "source": "Catalogue 2026-27 p.76",
+ "page": 76,
+ "quote": "Minor: CLA 225; CLA 251 or CLA 252; three additional Classical Studies, Latin, or Greek courses (not including LAT 115-116 or GRE 115-116), one of which must be at the 300-level. Except for courses specifically required for the student’s major, no more than one of these courses may be counted toward this minor and either a major or another minor. Total of 5 minor courses.",
+ "slots": [
+  {
+   "id": "required",
+   "type": "all",
+   "courses": [
+    "CLA 225"
+   ],
+   "label": "CLA 225",
+   "source": "classics-minor: catalogue p.76"
+  },
+  {
+   "id": "history",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "CLA 251",
+    "CLA 252"
+   ],
+   "label": "CLA 251 or CLA 252",
+   "source": "classics-minor: catalogue p.76"
+  },
+  {
+   "id": "more",
+   "type": "choose",
+   "n": 3,
+   "departments": [
+    "CLA",
+    "LAT",
+    "GRE"
+   ],
+   "label": "three more Classical Studies, Latin or Greek courses, one at the 300 level",
+   "exclude": [
+    "LAT 115",
+    "LAT 116",
+    "GRE 115",
+    "GRE 116"
+   ],
+   "min_at_level": [
+    {
+     "level": 300,
+     "n": 1
+    }
+   ],
+   "source": "classics-minor: catalogue p.76"
+  }
+ ],
+ "max_shared": 1,
+ "max_shared_source": "Except for courses specifically required for the student’s major, no more than one of these courses may be counted toward this minor and either a major or another minor.",
+ "not_with_majors": [
+  "classical-studies-ba"
+ ],
+ "courses_not_in_catalogue": []
+}

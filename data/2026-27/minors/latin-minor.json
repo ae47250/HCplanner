@@ -1,0 +1,28 @@
+{
+ "id": "latin-minor",
+ "name": "Latin",
+ "source": "Catalogue 2026-27 p.137",
+ "page": 137,
+ "quote": "Minor: Any four courses in Latin beyond LAT 115 or its equivalent. With the exception of courses specifically required for a student’s major, no other Latin course may be counted both toward this minor and toward the student’s major itself. Total of 4 minor courses.",
+ "slots": [
+  {
+   "id": "four",
+   "type": "choose",
+   "n": 4,
+   "departments": [
+    "LAT"
+   ],
+   "label": "four Latin courses beyond LAT 115",
+   "exclude": [
+    "LAT 115"
+   ],
+   "source": "latin-minor: catalogue p.137"
+  }
+ ],
+ "max_shared": 0,
+ "max_shared_source": "With the exception of courses specifically required for a student’s major, no other Latin course may be counted both toward this minor and toward the student’s major itself.",
+ "not_with_majors": [
+  "latin-ba"
+ ],
+ "courses_not_in_catalogue": []
+}

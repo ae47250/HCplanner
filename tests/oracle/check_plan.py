@@ -51,8 +51,10 @@ NOT_FOR_MAJOR = load("not-for-major.json")
 RESTRICTED = {c for c in load("restricted-courses.json") if not c.startswith("_")}
 GENERIC = re.compile(r"directed study|internship|special topics|senior thesis|independent study|research|practicum|student teaching|tutorial|topics in", re.I)
 
+PLACEHOLDERS = {}  # set per plan: unnamed required courses ("INS 901"), with their units
 def units(c):
     if c == "FY 101": return 0.5
+    if c in PLACEHOLDERS: return PLACEHOLDERS[c]["units"]
     return (CORE.get(c) or {}).get("units") or (CAT.get(c) or {}).get("units") or 1.0
 def dept(c): return c.split()[0]
 def depts(c): return {dept(c)} | {dept(t) for t in TWINS.get(c, ())}
@@ -60,16 +62,22 @@ def level(c): return int(re.search(r"\d", c.split()[1]).group()) * 100
 def areas(c): return set((CORE.get(c) or {}).get("areas") or [])
 def extra_load(c): return c.startswith("HFA ") or (c.startswith("MUS ") and units(c) < 1)
 
+ADDITIONS = load("major-additions.json")
 def program_slots(spec, track):
     if spec.get("tracks"):
         base = spec["common"] if "common" in spec else spec.get("slots", [])
-        return base + spec["tracks"][track]
-    return spec.get("slots", [])
+        slots = base + spec["tracks"][track]
+    else:
+        slots = list(spec.get("slots", []))
+    add = ADDITIONS.get(spec.get("id"), {}) if not spec.get("id", "").endswith("-minor") else {}
+    if add and (not add.get("tracks") or track in add["tracks"]):
+        slots += [s for s in add.get("slots", []) if not s.get("tracks") or track in s["tracks"]]
+    return slots
 
 def named_courses(slots):
     out = set()
     for s in slots:
-        out |= set(s.get("courses") or [])
+        if not s.get("pool_only"): out |= set(s.get("courses") or [])
         for g in s.get("groups", []):
             for term in g: out |= set(term)
     return out
@@ -107,6 +115,8 @@ def check_program(label, spec, track, assign, problems):
         if s["type"] == "all":
             missing = [c for c in s["courses"] if c not in got]
             if missing: problems.append(f"{label}: requirement '{s['id']}' needs {', '.join(missing)} ({src})")
+        elif s["type"] == "choose" and re.search(r"\bunits?\b", s.get("label", ""), re.I):
+            if sum(units(c) for c in got) < s["n"] - 1e-9: problems.append(f"{label}: requirement '{s['id']}' needs {s['n']} units, has {sum(units(c) for c in got):g} ({src})")
         elif s["type"] == "choose":
             if len(got) < s["n"]: problems.append(f"{label}: requirement '{s['id']}' needs {s['n']} courses, has {len(got)} ({src})")
         elif s["type"] == "choose_group":
@@ -121,6 +131,13 @@ def check_program(label, spec, track, assign, problems):
         for ml in s.get("min_at_level", []):
             if sum(1 for c in got if level(c) >= ml["level"]) < ml["n"]:
                 problems.append(f"{label}: '{s['id']}' needs {ml['n']} at {ml['level']}-level or above ({src})")
+        if s.get("max_per_department"):
+            for d_ in {dept(c) for c in got}:
+                if sum(1 for c in got if dept(c) == d_) > s["max_per_department"]: problems.append(f"{label}: '{s['id']}' has more than {s['max_per_department']} from {d_} ({src})")
+        if s.get("min_departments") and len({dept(c) for c in got}) < s["min_departments"]:
+            problems.append(f"{label}: '{s['id']}' needs courses from {s['min_departments']} departments ({src})")
+        if s.get("max_from") and sum(1 for c in got if c in s["max_from"]["courses"]) > s["max_from"]["n"]:
+            problems.append(f"{label}: '{s['id']}' counts more than {s['max_from']['n']} of {s['max_from']['courses']} ({src})")
         for ml in s.get("min_at_exact_level", []):
             if sum(1 for c in got if level(c) == ml["level"]) < ml["n"]:
                 problems.append(f"{label}: '{s['id']}' needs {ml['n']} at the {ml['level']} level ({src})")
@@ -128,6 +145,7 @@ def check_program(label, spec, track, assign, problems):
 
 def check(plan):
     p = []
+    PLACEHOLDERS.clear(); PLACEHOLDERS.update(plan.get("placeholders") or {})
     taken = list(plan["taken"])
     tset = set(taken)
     if len(tset) != len(taken): p.append("a course appears twice in the course list")
@@ -147,6 +165,7 @@ def check(plan):
 
     minors = plan.get("minors") or []
     if len(minors) > 2: p.append("more than two minors (catalogue: up to two minors)")
+    if len({mn["id"] for mn in minors}) != len(minors): p.append("the same minor twice")
     minor_assigns = []
     for mn in minors:
         spec = json.load(open(os.path.join(ROOT, mn["spec"])))
@@ -159,11 +178,13 @@ def check(plan):
         allowed_named |= check_program(lab, spec, None, a, p)
         allowed_depts |= {d for s in spec.get("slots", []) for d in (s.get("departments") or ([s["department"]] if s.get("department") else []))}
         minor_assigns.append((spec, a))
+        if sum(1 for c, ph in PLACEHOLDERS.items() if ph["program"] == spec["id"]) != len(spec.get("placeholders", [])):
+            p.append(f"{lab}: the catalogue requires {len(spec.get('placeholders', []))} unnamed course(s); the plan has a different number")
         if plan["major_id"] in spec.get("not_with_majors", []):
             p.append(f"{lab}: the catalogue does not allow this minor with the {plan['major_id']} major ({spec.get('not_with_majors_source', '')})")
     for i, (spec, a) in enumerate(minor_assigns):
         others = set(m_assign) | {c for j, (_, b) in enumerate(minor_assigns) if j != i for c in b}
-        unique = [c for c in a if c not in others]
+        unique = [c for c in a if c not in others] + [c for c, ph in PLACEHOLDERS.items() if ph["program"] == spec["id"]]
         if len(unique) < 3: p.append(f"minor {spec['id']}: only {len(unique)} course(s) used for no other program; the catalogue requires 3 (Completing Multiple Programs)")
         lim = spec.get("max_shared")
         if lim is not None:
@@ -178,6 +199,7 @@ def check(plan):
         if c not in tset: p.append(f"Core: {c} is counted for {ar} but not in the course list")
         ok = ("SM" in areas(c) or "SL" in areas(c)) if ar == "SMSL" else ar in areas(c)
         if not ok: p.append(f"Core: {c} does not carry {ar} (core-map.json)")
+        if units(c) < 1: p.append(f"Core: {c} is a {units(c):g}-unit course; one alone cannot fill a Knowledge course")
     if not plan.get("multi_knowledge"):
         for c, ars in kn.items():
             if len(ars) > 1: p.append(f"Core: {c} counted for two Knowledge areas {ars}")
@@ -222,7 +244,7 @@ def check(plan):
     # --- term plan ---
     terms = plan.get("terms")
     if terms is None:
-        if not plan.get("no_term_plan"): p.append("term plan: missing")
+        if not plan.get("no_term_plan") and not plan.get("over_four_years"): p.append("term plan: missing")
         return p
     when = {}
     for i, t in enumerate(terms):

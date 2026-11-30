@@ -1,0 +1,87 @@
+{
+ "id": "german-minor",
+ "name": "German",
+ "source": "Catalogue 2026-27 p.118",
+ "page": 118,
+ "quote": "German Minor: 5 courses, a minimum of 4 in German, not including 115 and 116. 1 course may be taken in English from the following: GER 222, GER 243, HIS 327, HIS 349, HIS 354, HIS 355, MUS 232, PHI 163, PHI 224, PHI 246, PHI 325, and other courses by petition. Total of 5 minor courses.",
+ "slots": [
+  {
+   "id": "german",
+   "type": "choose",
+   "n": 4,
+   "courses": [
+    "GER 201",
+    "GER 217",
+    "GER 218",
+    "GER 223",
+    "GER 226",
+    "GER 228",
+    "GER 241",
+    "GER 244",
+    "GER 245",
+    "GER 248",
+    "GER 322",
+    "GER 323",
+    "GER 326",
+    "GER 328",
+    "GER 341",
+    "GER 343",
+    "GER 344",
+    "GER 345",
+    "GER 348",
+    "GER 357"
+   ],
+   "label": "four courses taught in German, not 115 or 116",
+   "source": "german-minor: catalogue p.118"
+  },
+  {
+   "id": "one-more",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "GER 201",
+    "GER 217",
+    "GER 218",
+    "GER 223",
+    "GER 226",
+    "GER 228",
+    "GER 241",
+    "GER 244",
+    "GER 245",
+    "GER 248",
+    "GER 322",
+    "GER 323",
+    "GER 326",
+    "GER 328",
+    "GER 341",
+    "GER 343",
+    "GER 344",
+    "GER 345",
+    "GER 348",
+    "GER 357",
+    "GER 222",
+    "GER 243",
+    "HIS 327",
+    "HIS 349",
+    "HIS 354",
+    "HIS 355",
+    "MUS 232",
+    "PHI 163",
+    "PHI 224",
+    "PHI 246",
+    "PHI 325"
+   ],
+   "label": "one more, in German or from the English list",
+   "source": "german-minor: catalogue p.118"
+  }
+ ],
+ "not_with_majors": [
+  "german-ba"
+ ],
+ "approximations": [
+  "'Other courses by petition' are not planned."
+ ],
+ "courses_not_in_catalogue": [
+  "HIS 327"
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "art-history-minor",
+ "name": "Art History",
+ "source": "Catalogue 2026-27 p.61",
+ "page": 61,
+ "quote": "Minor: ARTH 112; plus four additional art history courses. Total of 5 minor courses.",
+ "slots": [
+  {
+   "id": "required",
+   "type": "all",
+   "courses": [
+    "ARTH 112"
+   ],
+   "label": "ARTH 112",
+   "source": "art-history-minor: catalogue p.61"
+  },
+  {
+   "id": "more",
+   "type": "choose",
+   "n": 4,
+   "departments": [
+    "ARTH"
+   ],
+   "label": "four more art history courses",
+   "source": "art-history-minor: catalogue p.61"
+  }
+ ],
+ "not_with_majors": [
+  "art-history-ba"
+ ],
+ "courses_not_in_catalogue": []
+}

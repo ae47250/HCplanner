@@ -1,0 +1,500 @@
+{
+ "_note": "Hand additions that model major requirement lines the converter left unmodelled. Each names the card line it covers ('covers'), its catalogue page, and any approximation. Read by engine/optimize.py and tests/oracle/check_plan.py. A slot with pool_only: true lists eligible courses without making them 'named' (so other department lines may still use them).",
+ "anthropology-ba": {
+  "covers": [
+   "anthropology-ba:53"
+  ],
+  "source": "catalogue p.54",
+  "slots": [
+   {
+    "id": "add-two-more",
+    "type": "choose",
+    "n": 2,
+    "departments": [
+     "ANTH"
+    ],
+    "label": "two more Anthropology courses",
+    "source": "anthropology-ba:53"
+   }
+  ]
+ },
+ "classical-studies-ba": {
+  "covers": [
+   "classical-studies-ba:63",
+   "classical-studies-ba:64",
+   "classical-studies-ba:74"
+  ],
+  "source": "catalogue p.75-76",
+  "approximations": [
+   "The catalogue prints no list for these lines; they are planned as unnamed courses chosen with the Classical Studies Department."
+  ],
+  "placeholders": [
+   {
+    "dept": "CLA",
+    "label": "300-level ancient art, archaeology or history course (department's choice)",
+    "units": 1.0,
+    "tracks": [
+     "Classics: Archaeology and History"
+    ]
+   },
+   {
+    "dept": "CLA",
+    "label": "300-level ancient art, archaeology or history course (department's choice)",
+    "units": 1.0,
+    "tracks": [
+     "Classics: Archaeology and History"
+    ]
+   },
+   {
+    "dept": "CLA",
+    "label": "other appropriate course set by the Classical Studies Department",
+    "units": 1.0,
+    "tracks": [
+     "Classics: Archaeology and History"
+    ]
+   },
+   {
+    "dept": "CLA",
+    "label": "other appropriate course set by the Classical Studies Department",
+    "units": 1.0,
+    "tracks": [
+     "Classics: Archaeology and History"
+    ]
+   },
+   {
+    "dept": "CLA",
+    "label": "other appropriate course set by the Classical Studies Department",
+    "units": 1.0,
+    "tracks": [
+     "Classics: Archaeology and History"
+    ]
+   },
+   {
+    "dept": "CLA",
+    "label": "other appropriate course set by the Classical Studies Department",
+    "units": 1.0,
+    "tracks": [
+     "Classics: Language and Literature"
+    ]
+   },
+   {
+    "dept": "CLA",
+    "label": "other appropriate course set by the Classical Studies Department",
+    "units": 1.0,
+    "tracks": [
+     "Classics: Language and Literature"
+    ]
+   },
+   {
+    "dept": "CLA",
+    "label": "other appropriate course set by the Classical Studies Department",
+    "units": 1.0,
+    "tracks": [
+     "Classics: Language and Literature"
+    ]
+   },
+   {
+    "dept": "CLA",
+    "label": "other appropriate course set by the Classical Studies Department",
+    "units": 1.0,
+    "tracks": [
+     "Classics: Language and Literature"
+    ]
+   }
+  ]
+ },
+ "engineering-bs": {
+  "covers": [
+   "engineering-bs:69"
+  ],
+  "source": "catalogue (Engineering BS)",
+  "approximations": [
+   "The requirement sentence says eleven additional units; the next sentence calls them 'those twelve additional units'. Planned as eleven. Up to four may be Math and Basic Science electives instead; not modelled.",
+   "Without counting major courses toward the Core, this major needs more than 35 units; ask the Registrar whether major courses may also count for the Core."
+  ],
+  "slots": [
+   {
+    "id": "add-engineering-units",
+    "type": "choose",
+    "n": 11,
+    "courses": [
+     "ENGR 190",
+     "ENGR 207",
+     "ENGR 208",
+     "ENGR 225",
+     "ENGR 226",
+     "ENGR 250",
+     "ENGR 263",
+     "ENGR 302",
+     "ENGR 311",
+     "ENGR 315",
+     "ENGR 316",
+     "ENGR 317",
+     "ENGR 321",
+     "ENGR 323",
+     "ENGR 325",
+     "ENGR 328",
+     "ENGR 330",
+     "ENGR 334",
+     "ENGR 336",
+     "ENGR 339",
+     "ENGR 342",
+     "ENGR 347",
+     "ENGR 350",
+     "ENGR 352",
+     "ENGR 414",
+     "ENGR 418",
+     "ENGR 422",
+     "CS 223",
+     "CS 231",
+     "CS 315",
+     "CS 340",
+     "CS 345",
+     "CS 362"
+    ],
+    "label": "eleven more Engineering units (or the listed CS courses)",
+    "source": "engineering-bs:69"
+   }
+  ]
+ },
+ "engineering-science-ba": {
+  "covers": [
+   "engineering-science-ba:66"
+  ],
+  "source": "catalogue (Engineering Science BA)",
+  "approximations": [
+   "'Four of the six elective units at the 300 level or above' is planned as at least three of these five at the 300 level."
+  ],
+  "slots": [
+   {
+    "id": "add-engineering-units",
+    "type": "choose",
+    "n": 5,
+    "departments": [
+     "ENGR"
+    ],
+    "label": "five more Engineering units",
+    "min_at_level": [
+     {
+      "level": 300,
+      "n": 3
+     }
+    ],
+    "source": "engineering-science-ba:66"
+   }
+  ]
+ },
+ "english-ba": {
+  "covers": [
+   "english-ba:62"
+  ],
+  "source": "catalogue p.103",
+  "tracks": [
+   "Literary Studies"
+  ],
+  "approximations": [
+   "Planned as four more English courses (with three surveys); a student who takes a fourth survey needs three."
+  ],
+  "slots": [
+   {
+    "id": "add-other-english",
+    "type": "choose",
+    "n": 4,
+    "departments": [
+     "ENG"
+    ],
+    "max_100_level": 1,
+    "label": "other English courses to reach ten",
+    "source": "english-ba:62",
+    "tracks": [
+     "Literary Studies"
+    ]
+   }
+  ]
+ },
+ "german-ba": {
+  "covers": [
+   "german-ba:50"
+  ],
+  "source": "catalogue p.118",
+  "slots": [
+   {
+    "id": "add-eighth",
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "GER 201",
+     "GER 217",
+     "GER 218",
+     "GER 223",
+     "GER 226",
+     "GER 228",
+     "GER 241",
+     "GER 244",
+     "GER 245",
+     "GER 248",
+     "GER 322",
+     "GER 323",
+     "GER 326",
+     "GER 328",
+     "GER 341",
+     "GER 343",
+     "GER 344",
+     "GER 345",
+     "GER 348",
+     "GER 357",
+     "GER 222",
+     "GER 243",
+     "HIS 327",
+     "HIS 349",
+     "HIS 354",
+     "HIS 355",
+     "MUS 232",
+     "PHI 163",
+     "PHI 224",
+     "PHI 246",
+     "PHI 325"
+    ],
+    "label": "one more course, in German or from the English list",
+    "source": "german-ba:50",
+    "pool_only": true
+   }
+  ]
+ },
+ "german-studies-ba": {
+  "covers": [
+   "german-studies-ba:50"
+  ],
+  "source": "catalogue p.119",
+  "slots": [
+   {
+    "id": "add-three",
+    "type": "choose",
+    "n": 3,
+    "courses": [
+     "GER 201",
+     "GER 217",
+     "GER 218",
+     "GER 223",
+     "GER 226",
+     "GER 228",
+     "GER 241",
+     "GER 244",
+     "GER 245",
+     "GER 248",
+     "GER 322",
+     "GER 323",
+     "GER 326",
+     "GER 328",
+     "GER 341",
+     "GER 343",
+     "GER 344",
+     "GER 345",
+     "GER 348",
+     "GER 357",
+     "GER 222",
+     "GER 243",
+     "HIS 327",
+     "HIS 349",
+     "HIS 354",
+     "HIS 355",
+     "MUS 232",
+     "PHI 163",
+     "PHI 224",
+     "PHI 246",
+     "PHI 325"
+    ],
+    "label": "three more courses, in German or from the English list",
+    "source": "german-studies-ba:50",
+    "pool_only": true
+   }
+  ]
+ },
+ "health-and-movement-studies-ba": {
+  "covers": [
+   "health-and-movement-studies-ba:72"
+  ],
+  "source": "catalogue p.125",
+  "approximations": [
+   "'Any two of: PSY 231; a 300-level KIP course; a 300-level HMS course' is planned as any two from that combined list."
+  ],
+  "slots": [
+   {
+    "id": "add-two",
+    "type": "choose",
+    "n": 2,
+    "courses": [
+     "PSY 231",
+     "KIP 322",
+     "KIP 323",
+     "KIP 324",
+     "KIP 326",
+     "KIP 327",
+     "KIP 328",
+     "KIP 330",
+     "KIP 331",
+     "KIP 345",
+     "KIP 355",
+     "KIP 356",
+     "HMS 324",
+     "HMS 325"
+    ],
+    "label": "two of PSY 231, a 300-level KIP or HMS course",
+    "source": "health-and-movement-studies-ba:72"
+   }
+  ]
+ },
+ "international-studies-ba": {
+  "covers": [
+   "international-studies-ba:57",
+   "international-studies-ba:63"
+  ],
+  "source": "catalogue p.133",
+  "approximations": [
+   "'A course with an emphasis in international economics' is read as ECO 333 or ECO 337; the four focus courses are unnamed, chosen with the department."
+  ],
+  "slots": [
+   {
+    "id": "add-intl-econ",
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "ECO 333",
+     "ECO 337"
+    ],
+    "label": "international economics course after ECO 114",
+    "source": "international-studies-ba:57"
+   }
+  ],
+  "placeholders": [
+   {
+    "dept": "INS",
+    "label": "focus course approved by the department (two of the four at the 300 level or above)",
+    "units": 1.0
+   },
+   {
+    "dept": "INS",
+    "label": "focus course approved by the department (two of the four at the 300 level or above)",
+    "units": 1.0
+   },
+   {
+    "dept": "INS",
+    "label": "focus course approved by the department (two of the four at the 300 level or above)",
+    "units": 1.0
+   },
+   {
+    "dept": "INS",
+    "label": "focus course approved by the department (two of the four at the 300 level or above)",
+    "units": 1.0
+   }
+  ]
+ },
+ "medieval-renaissance-studies-ba": {
+  "covers": [
+   "medieval-renaissance-studies-ba:54"
+  ],
+  "source": "catalogue p.141",
+  "approximations": [
+   "The catalogue prints no list; planned as five unnamed courses chosen with the Medieval-Renaissance Committee."
+  ],
+  "placeholders": [
+   {
+    "dept": "MRS",
+    "label": "Medieval-Renaissance course from the committee's list",
+    "units": 1.0
+   },
+   {
+    "dept": "MRS",
+    "label": "Medieval-Renaissance course from the committee's list",
+    "units": 1.0
+   },
+   {
+    "dept": "MRS",
+    "label": "Medieval-Renaissance course from the committee's list",
+    "units": 1.0
+   },
+   {
+    "dept": "MRS",
+    "label": "Medieval-Renaissance course from the committee's list",
+    "units": 1.0
+   },
+   {
+    "dept": "MRS",
+    "label": "Medieval-Renaissance course from the committee's list",
+    "units": 1.0
+   }
+  ]
+ },
+ "music-ba": {
+  "covers": [
+   "music-ba:51"
+  ],
+  "source": "catalogue p.142",
+  "approximations": [
+   "Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles."
+  ],
+  "slots": [
+   {
+    "id": "add-two",
+    "type": "all",
+    "courses": [
+     "MUS 218",
+     "MUS 325"
+    ],
+    "label": "MUS 218 and 325",
+    "source": "music-ba:51"
+   }
+  ],
+  "placeholders": [
+   {
+    "dept": "MUS",
+    "label": "one course credit in your applied area or in ensembles (four 0.25-unit terms)",
+    "units": 1.0
+   }
+  ]
+ },
+ "sustainability-studies-ba": {
+  "covers": [
+   "sustainability-studies-ba:65"
+  ],
+  "source": "catalogue p.117, 161, 172-173",
+  "approximations": [
+   "'The four electives must come from at least two different disciplines' is planned as these three from at least two departments.",
+   "The line prints GEO 336 for Geomorphology; the course entry is GEO 335, used here."
+  ],
+  "slots": [
+   {
+    "id": "add-three-electives",
+    "type": "choose",
+    "n": 3,
+    "courses": [
+     "ARTD 224",
+     "BIO 225",
+     "BIO 227",
+     "BIO 234",
+     "BIO 312",
+     "BIO 315",
+     "ECO 221",
+     "ECO 337",
+     "GEO 222",
+     "GEO 335",
+     "HIS 225",
+     "INS 161",
+     "PLS 213",
+     "PLS 321",
+     "PLS 359",
+     "SOC 217",
+     "SOC 231",
+     "SOC 235",
+     "SOC 236",
+     "SOC 238",
+     "SOC 338",
+     "THS 237"
+    ],
+    "min_departments": 2,
+    "label": "three more electives from the list",
+    "source": "sustainability-studies-ba:65"
+   }
+  ]
+ }
+}

@@ -5661,7 +5661,7 @@
         "LA"
       ],
       "has_2026_27_description": true,
-      "units": 1.0
+      "units": 0.25
     },
     "MUS 073": {
       "title": "Private Voice",
@@ -5677,7 +5677,7 @@
         "LA"
       ],
       "has_2026_27_description": true,
-      "units": 1.0
+      "units": 0.25
     },
     "MUS 074": {
       "title": "Instrument",
@@ -5693,7 +5693,7 @@
         "LA"
       ],
       "has_2026_27_description": true,
-      "units": 1.0
+      "units": 0.25
     },
     "MUS 101": {
       "title": "Concert Band",
@@ -5709,7 +5709,7 @@
         "LA"
       ],
       "has_2026_27_description": true,
-      "units": 1.0
+      "units": 0.25
     },
     "MUS 102": {
       "title": "College Choir",
@@ -5725,7 +5725,7 @@
         "LA"
       ],
       "has_2026_27_description": true,
-      "units": 1.0
+      "units": 0.25
     },
     "MUS 103": {
       "title": "Chamber Singers",
@@ -5741,7 +5741,7 @@
         "LA"
       ],
       "has_2026_27_description": true,
-      "units": 1.0
+      "units": 0.25
     },
     "MUS 104": {
       "title": "Chamber Orchestra",
@@ -5757,7 +5757,7 @@
         "LA"
       ],
       "has_2026_27_description": true,
-      "units": 1.0
+      "units": 0.25
     },
     "MUS 112": {
       "title": "Introduction to Music",
@@ -5840,7 +5840,7 @@
         "LA"
       ],
       "has_2026_27_description": true,
-      "units": 1.0
+      "units": 0.5
     },
     "MUS 303": {
       "title": "Advanced Private Voice",
@@ -5856,7 +5856,7 @@
         "LA"
       ],
       "has_2026_27_description": true,
-      "units": 1.0
+      "units": 0.5
     },
     "MUS 304": {
       "title": "Advanced Instrument",
@@ -5872,7 +5872,7 @@
         "LA"
       ],
       "has_2026_27_description": true,
-      "units": 1.0
+      "units": 0.5
     },
     "MUS 325": {
       "title": "Conducting and Literature",

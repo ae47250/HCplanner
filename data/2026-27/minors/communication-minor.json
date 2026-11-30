@@ -1,0 +1,23 @@
+{
+ "id": "communication-minor",
+ "name": "Communication",
+ "source": "Catalogue 2026-27 p.80",
+ "page": 80,
+ "quote": "Minor: Any five Communication units.",
+ "slots": [
+  {
+   "id": "five",
+   "type": "choose",
+   "n": 5,
+   "departments": [
+    "COM"
+   ],
+   "label": "any five Communication units",
+   "source": "communication-minor: catalogue p.80"
+  }
+ ],
+ "not_with_majors": [
+  "communication-ba"
+ ],
+ "courses_not_in_catalogue": []
+}

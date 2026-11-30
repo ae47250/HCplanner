@@ -1,0 +1,39 @@
+{
+ "id": "spanish-minor",
+ "name": "Spanish",
+ "source": "Catalogue 2026-27 p.168",
+ "page": 168,
+ "quote": "Minor: 319 or 320; five additional Spanish courses above 116. Total of 6 minor courses.",
+ "slots": [
+  {
+   "id": "culture",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "SPA 319",
+    "SPA 320"
+   ],
+   "label": "SPA 319 or 320",
+   "source": "spanish-minor: catalogue p.168"
+  },
+  {
+   "id": "five",
+   "type": "choose",
+   "n": 5,
+   "departments": [
+    "SPA"
+   ],
+   "label": "five more Spanish courses above 116",
+   "include_named": true,
+   "exclude": [
+    "SPA 115",
+    "SPA 116"
+   ],
+   "source": "spanish-minor: catalogue p.168"
+  }
+ ],
+ "not_with_majors": [
+  "spanish-ba"
+ ],
+ "courses_not_in_catalogue": []
+}

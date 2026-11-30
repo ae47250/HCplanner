@@ -1,0 +1,51 @@
+{
+ "id": "sociology-minor",
+ "name": "Sociology",
+ "source": "Catalogue 2026-27 p.161",
+ "page": 161,
+ "quote": "Minor: Sociology courses – 164; at least one social inequality course (228, 318, 338, or 348); any four others, not including 461 or 471. Total of 6 minor courses.",
+ "slots": [
+  {
+   "id": "intro",
+   "type": "all",
+   "courses": [
+    "SOC 164"
+   ],
+   "label": "SOC 164",
+   "source": "sociology-minor: catalogue p.161"
+  },
+  {
+   "id": "inequality",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "SOC 228",
+    "SOC 318",
+    "SOC 338",
+    "SOC 348"
+   ],
+   "label": "a social inequality course",
+   "source": "sociology-minor: catalogue p.161"
+  },
+  {
+   "id": "four",
+   "type": "choose",
+   "n": 4,
+   "departments": [
+    "SOC"
+   ],
+   "label": "four more Sociology courses, not 461 or 471",
+   "include_named": true,
+   "exclude": [
+    "SOC 164",
+    "SOC 461",
+    "SOC 471"
+   ],
+   "source": "sociology-minor: catalogue p.161"
+  }
+ ],
+ "not_with_majors": [
+  "sociology-ba"
+ ],
+ "courses_not_in_catalogue": []
+}

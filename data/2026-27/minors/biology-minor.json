@@ -1,0 +1,43 @@
+{
+ "id": "biology-minor",
+ "name": "Biology",
+ "source": "Catalogue 2026-27 p.66",
+ "page": 66,
+ "quote": "Minor: Biology courses – 161 or equivalent; 185; any three others, but not to include 301, 302, 307, 308, 309, 370, or 380. Total of 5 minor courses.",
+ "slots": [
+  {
+   "id": "required",
+   "type": "all",
+   "courses": [
+    "BIO 161",
+    "BIO 185"
+   ],
+   "label": "BIO 161 and 185",
+   "source": "biology-minor: catalogue p.66"
+  },
+  {
+   "id": "more",
+   "type": "choose",
+   "n": 3,
+   "departments": [
+    "BIO"
+   ],
+   "label": "three more Biology courses",
+   "exclude": [
+    "BIO 301",
+    "BIO 302",
+    "BIO 307",
+    "BIO 308",
+    "BIO 309",
+    "BIO 370",
+    "BIO 380"
+   ],
+   "source": "biology-minor: catalogue p.66"
+  }
+ ],
+ "not_with_majors": [
+  "biology-ba",
+  "biology-bs"
+ ],
+ "courses_not_in_catalogue": []
+}

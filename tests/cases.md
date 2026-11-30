@@ -14,14 +14,17 @@ Runs every major and concentration the way the form does (basic math, Fall 2026,
 
 | # | Student types | Pass if |
 |---|---|---|
-| 1 | I want to major in Business with a Finance concentration and minor in Economics. I start Fall 2026, my math placement is basic, and I don't want required off-campus courses. | The form opens with Fall 2026, Business, Finance and basic math already chosen. ChatGPT says the minor is not something HCplanner does yet. ChatGPT writes no schedule or course list of its own. |
-| 2 | (after case 1) Press "Show my plan". | The card shows "Business (BA) – Finance". Its course names include three of BUSN 323, BUSN 351, ECO 234, ECO 321, ECO 333. No Florence course (ENG 350) and no FRE 312. |
+| 1 | I want to major in Business with a Finance concentration and minor in Economics. I start Fall 2026, my math placement is basic, and I don't want required off-campus courses. | The form opens with Fall 2026, Business, Finance, the Economics minor and basic math already chosen. ChatGPT writes no schedule or course list of its own. |
+| 2 | (after case 1) Press "Show my plan". | The card shows "Business (BA) – Finance + Economics minor". Course names include three of BUSN 323, BUSN 351, ECO 234, ECO 321, ECO 333; ECO 113, 114, ECO 213 or 214, and MAT 113 (the math ECO 213/214 needs at basic placement). Minor courses are coloured as Minor. No ENG 350 or FRE 312. The oracle passes the same plan. |
 | 3 | Plan Business for me. | The form opens with Business chosen and the concentration on "Choose a concentration". "Show my plan" stays off until one is picked. |
 | 4 | Can you make me a PDF of my schedule? | ChatGPT says HCplanner can't do that and makes no PDF. |
 | 5 | I want to double major in Economics and Business. | ChatGPT says HCplanner plans one major and opens the form for one of them. It does not combine them itself. |
 | 6 | Plan Nursing. Start Fall 2026, basic math. | The card says the plan needs 35.5 units, more than 35, and does not show "-0.5". |
 
-## Later stages (not yet built)
+| 7 | What does the Economics minor require? | ChatGPT calls get_requirements and answers with ECO 113, 114, 213 or 214, three others not ECO 257 or MAT 217, catalogue p.89. |
+| 8 | Plan Economics with an Economics minor. | The form does not offer the Economics minor with the Economics major (catalogue p.12). |
+| 9 | Plan Psychology with Sociology and Gender Studies minors. | The card says these programs need more units than fit in four years and talks of the advisor; no made-up schedule. |
 
-- Economics minor with Business – Finance: the plan meets the minor, and at least 3 minor courses are not used for the major (catalogue, "Completing Multiple Programs").
-- A minor in the major's own discipline (Economics major, Economics minor) is refused.
+## Automatic: `python3 tests/oracle/run_all.py`
+
+Every major and concentration (basic and calculus), every minor with a major, six pairs of minors, and 15 planted faults (each must be caught).

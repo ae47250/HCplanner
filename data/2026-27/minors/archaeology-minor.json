@@ -1,0 +1,62 @@
+{
+ "id": "archaeology-minor",
+ "name": "Archaeology",
+ "source": "Catalogue 2026-27 p.57",
+ "page": 57,
+ "quote": "Minor: Required courses – CLA 228; GEO 167 or GEO 168; ANTH 162; two electives, one of which must be a 300-level course. Possible elective courses include but are not limited to: ARTH 210, ARTH 335, ARTH 339, CLA 225, CLA 345, GEO 222, GEO 240,\\ and GEO 337. Special Topics courses will be considered on a case-by- case basis. Except for courses specifically required for the student’s major, no more than one of these courses may be counted toward this minor and either a major or another minor. Total of 5 minor courses.",
+ "slots": [
+  {
+   "id": "required",
+   "type": "all",
+   "courses": [
+    "CLA 228",
+    "ANTH 162"
+   ],
+   "label": "CLA 228 and ANTH 162",
+   "source": "archaeology-minor: catalogue p.57"
+  },
+  {
+   "id": "geology",
+   "type": "choose",
+   "n": 1,
+   "courses": [
+    "GEO 167",
+    "GEO 168"
+   ],
+   "label": "GEO 167 or GEO 168",
+   "source": "archaeology-minor: catalogue p.57"
+  },
+  {
+   "id": "electives",
+   "type": "choose",
+   "n": 2,
+   "courses": [
+    "ARTH 210",
+    "ARTH 335",
+    "ARTH 339",
+    "CLA 225",
+    "CLA 345",
+    "GEO 222",
+    "GEO 240",
+    "GEO 337"
+   ],
+   "label": "two electives, one at the 300 level",
+   "min_at_level": [
+    {
+     "level": 300,
+     "n": 1
+    }
+   ],
+   "source": "archaeology-minor: catalogue p.57"
+  }
+ ],
+ "max_shared": 1,
+ "max_shared_source": "Except for courses specifically required for the student’s major, no more than one of these courses may be counted toward this minor and either a major or another minor.",
+ "approximations": [
+  "Electives: the catalogue's list 'includes but is not limited to' these courses; only the listed ones are planned."
+ ],
+ "courses_not_in_catalogue": [
+  "ARTH 339"
+ ],
+ "not_with_majors": []
+}

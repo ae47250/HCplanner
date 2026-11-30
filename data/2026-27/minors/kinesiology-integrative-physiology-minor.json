@@ -1,0 +1,37 @@
+{
+ "id": "kinesiology-integrative-physiology-minor",
+ "name": "Kinesiology and Integrative Physiology",
+ "source": "Catalogue 2026-27 p.134",
+ "page": 134,
+ "quote": "Minor: KIP 161; 215; 230; 327; and one unit at or above the 200-level.",
+ "slots": [
+  {
+   "id": "required",
+   "type": "all",
+   "courses": [
+    "KIP 161",
+    "KIP 215",
+    "KIP 230",
+    "KIP 327"
+   ],
+   "label": "KIP 161, 215, 230, 327",
+   "source": "kinesiology-integrative-physiology-minor: catalogue p.134"
+  },
+  {
+   "id": "one",
+   "type": "choose",
+   "n": 1,
+   "departments": [
+    "KIP"
+   ],
+   "label": "one more KIP unit at the 200 level or above",
+   "min_each_level": 200,
+   "source": "kinesiology-integrative-physiology-minor: catalogue p.134"
+  }
+ ],
+ "not_with_majors": [
+  "kinesiology-integrative-physiology-ba",
+  "kinesiology-integrative-physiology-bs"
+ ],
+ "courses_not_in_catalogue": []
+}

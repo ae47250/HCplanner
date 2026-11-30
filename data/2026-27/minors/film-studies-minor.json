@@ -1,0 +1,44 @@
+{
+ "id": "film-studies-minor",
+ "name": "Film Studies",
+ "source": "Catalogue 2026-27 p.111",
+ "page": 111,
+ "quote": "Minor: At least five course units from among the following COM 164 War and Upheaval through Film the US 1950-1975; COM 242 Visual Communication; COM 250 Rhetoric of Film or PSY 250 Psychology of Film; COM 243 Video Production; FRE 222 French Cinema; FRE 312 French Film Studies; GER 222 German Cinema; GER 322 German Film Studies; ML 161 Latin American Cinema; SPA 321 Latin American Society through Film; THR 115 Film as Art; THR 215 World Cinema, THR 343 Screenwriting; or other film courses by petition. Com/PSY 250 has prerequisite of COM 212 or COM 242 or PSY 111. Total of 5 courses.",
+ "slots": [
+  {
+   "id": "five",
+   "type": "choose",
+   "n": 5,
+   "courses": [
+    "COM 164",
+    "COM 242",
+    "COM 250",
+    "PSY 250",
+    "COM 243",
+    "FRE 222",
+    "FRE 312",
+    "GER 222",
+    "GER 322",
+    "ML 161",
+    "SPA 321",
+    "THR 115",
+    "THR 215",
+    "THR 343"
+   ],
+   "label": "five film courses from the list",
+   "max_from": {
+    "courses": [
+     "COM 250",
+     "PSY 250"
+    ],
+    "n": 1
+   },
+   "source": "film-studies-minor: catalogue p.111"
+  }
+ ],
+ "courses_not_in_catalogue": [
+  "ML 161",
+  "THR 215"
+ ],
+ "not_with_majors": []
+}

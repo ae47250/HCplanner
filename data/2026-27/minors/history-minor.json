@@ -1,0 +1,23 @@
+{
+ "id": "history-minor",
+ "name": "History",
+ "source": "Catalogue 2026-27 p.126",
+ "page": 126,
+ "quote": "Minor: History courses – Five.",
+ "slots": [
+  {
+   "id": "five",
+   "type": "choose",
+   "n": 5,
+   "departments": [
+    "HIS"
+   ],
+   "label": "any five History courses",
+   "source": "history-minor: catalogue p.126"
+  }
+ ],
+ "not_with_majors": [
+  "history-ba"
+ ],
+ "courses_not_in_catalogue": []
+}
