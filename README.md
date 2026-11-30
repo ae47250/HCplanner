@@ -103,3 +103,10 @@ When the automatic converter cannot read a card line but the card text plainly s
 - The card lists course names, and a plan over 35 units (Nursing, 35.5) says so in words instead of "-0.5 of 35".
 - Solver versions fixed (requirements.txt) so the server picks the same courses as the tests.
 - Tests: `python3 tests/check_plans.py` (every plan) and `tests/cases.md` (cases to replay in ChatGPT after each release).
+
+## Term-plan timing rules (Nov 29, 2026)
+- A 100-level World Language sequence is placed in Years 1-2 (hard), preferably the first course in Year 1 Fall and the second in Year 1 Winter (owner rule).
+- A Core Health and Fitness activity course (HFA) goes in Year 3 (owner rule).
+- A W1 course in the first Fall where possible (catalogue line 1974); 100-level Core courses preferably in Years 1-2 (catalogue line 2589).
+- The form asks about years of one language in high school; 2 years adds a placement-test note, 3 or more says the student starts at 116 or above (catalogue, French, German and Spanish sections).
+- The 2026-27 catalogue sets no year deadline for the language requirement (searched; Nov 29, 2026).

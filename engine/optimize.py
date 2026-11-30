@@ -249,7 +249,9 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     from termsched import schedule as _schedule
     ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
     _major_set = [c for c in taken if sum(v.value() for (cc, _), v in m.items() if cc == c) > 0.5]
-    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, 35 - EXTRA, _major_set, [c for c in _REC if c in _major_set])
+    _wl = [cc for (cc, a), v in k.items() if a == "WL" and v.value() > 0.5]
+    _w1 = [cc for cc in taken if "W1" in areas(cc)]
+    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, 35 - EXTRA, _major_set, [c for c in _REC if c in _major_set], _wl, _w1)
     print("\nTERM PLAN (courses by term; where a Core area has many options the course shown is one example choice; 'free' = units left for the student's own choices, spread so each Fall and Winter has at least 3 units)")
     if sched_rows:
         for (kind, yr, cal), here, fr in sched_rows:

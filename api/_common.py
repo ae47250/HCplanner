@@ -33,7 +33,13 @@ def list_majors():
     return out
 
 
-def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, multi_knowledge=False, entry_year=2026, schedule=True):
+LANG_NOTES = {
+    "some": "LANGUAGE PLACEMENT: you studied a language in high school. To continue that language you MUST take the Modern Languages placement test before enrolling, and you may place above the first course (catalogue: French, German, Spanish sections). The plan shows the first two courses as an example; your real starting course comes from the test. Starting a new language at 115 also meets the requirement.",
+    "three_plus": "LANGUAGE PLACEMENT: with three or more years of one language in high school, the catalogue says you must start that language at 116 or above, set by the placement test (French, German, Spanish sections). The plan's 115 course does not apply if you continue that language; the placement test decides your two courses. Starting a new language at 115 also meets the requirement.",
+}
+
+
+def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, multi_knowledge=False, entry_year=2026, schedule=True, hs_language=None):
     """Run the engine for one major. Returns (http_status, dict). Every input is checked against a fixed list before it reaches the engine."""
     if major not in AUTO:
         return 400, {"error": f"Unknown major '{major}'. Call the majors list for valid ids."}
@@ -67,10 +73,13 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     unmodelled = 0 if major in HAND else len(auto.get("unparsed", []))
     titles = course_titles(re.findall(r"^([A-Z]{2,5} \d{3}[A-Z]?)\s", r.stdout, re.M))
     plan_text = "\n".join(l for l in r.stdout.split("\n") if not l.startswith(("Running HiGHS", "Includes third-party")))
+    if hs_language in LANG_NOTES and re.search(r"^ADVISOR NOTES\s*$", plan_text, re.M):
+        n = len(re.findall(r"^ \d+\. ", plan_text, re.M)) + 1
+        plan_text = plan_text.rstrip("\n") + f"\n {n}. {LANG_NOTES[hs_language]}\n"
     plan_text = plan_text.replace("re-run with --no-major-knowledge-overlap", "ask again with major_knowledge_overlap = false").replace("--multi-knowledge", "multi_knowledge = true")
     return 200, {"major": major, "name": spec.get("name", major), "track": track, "math_placement": math,
                  "units_used": float(m.group(1)), "free_courses": float(m.group(2)),
                  "requirement_lines_not_modelled": unmodelled,
                  "requires_second_major": major == "education-secondary-ba",
                  "free_courses_is_overestimate": unmodelled > 0 or major == "education-secondary-ba",
-                 "titles": titles, "plan_text": plan_text}
+                 "titles": titles, "hs_language": hs_language if hs_language in LANG_NOTES else None, "plan_text": plan_text}

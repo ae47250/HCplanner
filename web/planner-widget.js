@@ -69,6 +69,12 @@ root.innerHTML = `
     <label><input type="radio" name="math" value="precalc"> Precalculus</label>
     <label><input type="radio" name="math" value="calc"> Calculus</label>
   </div>
+  <label>Language in high school <span class="hint">(years of one language; changes where your language courses start)</span></label>
+  <div class="radios">
+    <label><input type="radio" name="lang" value="none" checked> None or 1 year</label>
+    <label><input type="radio" name="lang" value="some"> 2 years</label>
+    <label><input type="radio" name="lang" value="three_plus"> 3 or more years</label>
+  </div>
   <button id="go" disabled>Show my plan</button>
   </div>
   <p id="summary" hidden></p>
@@ -197,6 +203,7 @@ function render(result, args) {
       : `<p class="big">${upper ? "At most " : ""}${esc(d.free_courses)} of 35 <span class="bigsub">classes are your choice</span></p>`}
     ${(() => { const fr = Math.round((Number(d.free_courses) % 1) * 100) / 100; return fr > 0 ? `<p class="muted">The extra ${String(fr).replace(/^0/, "")} is room for short part-unit classes, such as fitness or music.</p>` : ""; })()}
     ${upper ? `<div class="warn">This planner doesn't include every requirement for this major yet. Expect fewer choices than shown.</div>` : ""}
+    ${d.hs_language === "three_plus" ? `<div class="warn">You took 3 or more years of a language. To continue it, you start at 116 or higher, set by the placement test. The language courses below are an example.</div>` : d.hs_language === "some" ? `<div class="warn">To continue your high-school language, take the placement test first. You may start above the first course shown below.</div>` : ""}
     ${d.requires_second_major ? `<div class="warn">This major also needs a second major in a teaching subject. That is not in this plan.</div>` : ""}
     ${rows.length ? `<div class="legend"><span class="chip major">Major</span><span class="chip core">Core</span><span class="chip free">your choice</span></div>` + years
       : /No term plan: this pathway has its own sequence/.test(d.plan_text || "")
@@ -238,7 +245,8 @@ $("go").addEventListener("click", async () => {
   const args = {
     major,
     entry_year: Number($("term").value),
-    math_placement: root.querySelector('input[name="math"]:checked').value
+    math_placement: root.querySelector('input[name="math"]:checked').value,
+    hs_language: root.querySelector('input[name="lang"]:checked').value
   };
   if (m && m.tracks && m.tracks.length) {
     if (!$("track").value) return;  // a concentration must be chosen

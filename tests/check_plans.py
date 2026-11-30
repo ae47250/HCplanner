@@ -5,6 +5,9 @@ Checks (each one names the student problem it guards against):
   2. no restricted course is chosen unless the major names it or draws from its department
                                               - a first-year should not be sent to Florence or a class taught in German by default
   3. Core courses chosen by the engine are 100- or 200-level where a same-cost choice exists (reported, not failed)
+  5. a 100-level World Language course is in Years 1-2 (fail otherwise); report plans where it is not Year 1 Fall then Winter
+  6. a Core Health and Fitness activity course (HFA) is in Year 3 (owner rule)
+  7. report plans with no W1 course in the first Fall (catalogue: "if at all possible")
   4. the original failure: Business - Finance returns the Finance electives (3 of BUSN 323, BUSN 351, ECO 234, ECO 321,
      ECO 333, at least one outside Business)
 Usage (from the project folder): python3 tests/check_plans.py [--math=basic] [--entry-year=2026]
@@ -30,6 +33,25 @@ def course_rows(stdout):
         if l.startswith("units used"): break
         m = row_re.match(l)
         if m: out.append((m.group(1), l[a:b].strip()))
+    return out
+
+def term_of(stdout):
+    """course -> (year, term) from the TERM PLAN lines."""
+    out = {}
+    for m in re.finditer(r"^\s+Year (\d) (Fall|Winter|Spring/May)\s+\d{4}: (.*?)\s{2,}[\d.]+ required", stdout, re.M):
+        for c in [x.strip() for x in m.group(3).split(",") if x.strip() and x.strip() != "-"]:
+            out[c] = (int(m.group(1)), m.group(2))
+    return out
+
+def knowledge_and_skills(stdout):
+    lines = stdout.split("\n")
+    h = next(i for i, l in enumerate(lines) if l.startswith("course") and "major-slot" in l)
+    b, c2 = lines[h].index("Knowledge"), lines[h].index("Skills")
+    out = {}
+    for l in lines[h + 1:]:
+        if l.startswith("units used"): break
+        m = row_re.match(l)
+        if m: out[m.group(1)] = (l[b:c2].strip(), l[c2:c2 + 17].strip())
     return out
 
 def major_depts(spec, track):
@@ -62,7 +84,15 @@ for mid in sorted(auto):
         bad = [c for c, _ in taken if c in RESTRICTED and c not in nm and c.split()[0] not in md]
         if bad: failures.append(f"{label}: restricted course chosen though the major does not name it: {', '.join(bad)}")
         high = [c for c, slot in taken if not slot and int(c.split()[1][0]) >= 3]  # chosen for the Core or as a prerequisite
-        results.append({"plan": label, "solved": True, "units": float(m.group(1)), "free": float(m.group(2)), "secs": secs,
+        terms = term_of(r.stdout); ks = knowledge_and_skills(r.stdout)
+        wl100 = sorted(c for c, (k, _) in ks.items() if "WL" in k.split(",") and c.split()[1][0] == "1")
+        wl_late = [c for c in wl100 if c in terms and terms[c][0] > 2]
+        if wl_late: failures.append(f"{label}: 100-level language course after Year 2: {wl_late}")
+        wl_not_ideal = bool(terms) and len(wl100) == 2 and not (terms.get(wl100[0]) == (1, "Fall") and terms.get(wl100[1]) == (1, "Winter"))
+        hfa_bad = [c for c, slot in taken if c.startswith("HFA ") and not slot and c in terms and terms[c][0] != 3]
+        if hfa_bad: failures.append(f"{label}: Health and Fitness course not in Year 3: {hfa_bad}")
+        no_w1_first = bool(terms) and not any("W1" in ks.get(c, ("", ""))[1] and terms[c] == (1, "Fall") for c in terms)
+        results.append({"plan": label, "solved": True, "wl_not_year1_fall_winter": wl_not_ideal, "no_w1_first_fall": no_w1_first, "units": float(m.group(1)), "free": float(m.group(2)), "secs": secs,
                         "restricted": bad, "upper_level_open_choices": high, "no_schedule": "no four-year placement" in r.stdout})
         if mid == "business-ba" and t == "Finance":
             fin = {"BUSN 323", "BUSN 351", "ECO 234", "ECO 321", "ECO 333"}
@@ -77,6 +107,8 @@ print(f"open choices at 300/400 level: {sum(1 for x in ok if x['upper_level_open
       f"({', '.join(sorted({c for x in ok for c in x['upper_level_open_choices']}))})")
 print(f"over 35 units: {', '.join(x['plan'] for x in ok if x['free'] < 0) or 'none'}")
 print(f"no four-year schedule: {', '.join(x['plan'] for x in ok if x['no_schedule']) or 'none'}")
+print(f"language not in Year 1 Fall then Winter: {', '.join(x['plan'] for x in ok if x.get('wl_not_year1_fall_winter')) or 'none'}")
+print(f"no W1 course in the first Fall: {', '.join(x['plan'] for x in ok if x.get('no_w1_first_fall')) or 'none'}")
 print("FAILURES:" if failures else "All checks passed.")
 for f in failures: print("  " + f)
 sys.exit(1 if failures else 0)

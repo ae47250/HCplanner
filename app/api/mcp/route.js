@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v9.html";
+const FORM_URI = "ui://hcplanner/planner-v10.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -132,7 +132,8 @@ async function handle(request) {
         track: z.string().optional().describe("Version of the major, exactly as listed by list_majors; required when the major has versions"),
         math_placement: z.enum(["basic", "precalc", "calc"]).describe("Math placement: basic (default), precalc or calc"),
         major_knowledge_overlap: z.boolean().optional().describe("Whether one course may count toward both the major and a Core Knowledge area (open Registrar question; default false, the conservative number)"),
-        entry_year: z.number().int().min(2026).max(2030).describe("Fall term the student starts: 2026 to 2030, for Fall 2026 to Fall 2030")
+        entry_year: z.number().int().min(2026).max(2030).describe("Fall term the student starts: 2026 to 2030, for Fall 2026 to Fall 2030"),
+        hs_language: z.enum(["none", "some", "three_plus"]).optional().describe("Years of one language in high school: none (0-1), some (2), three_plus (3 or more)")
       })
     }, async args => {
       if (args.entry_year === undefined || args.math_placement === undefined) {
@@ -140,7 +141,7 @@ async function handle(request) {
       }
       const { ok, body } = await getJson(origin, "/api/plan", {
         method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ major: args.major, track: args.track, math: args.math_placement, major_knowledge_overlap: args.major_knowledge_overlap ?? false, entry_year: args.entry_year })
+        body: JSON.stringify({ major: args.major, track: args.track, math: args.math_placement, major_knowledge_overlap: args.major_knowledge_overlap ?? false, entry_year: args.entry_year, hs_language: args.hs_language })
       });
       if (!ok) return text(body.error || "The planner could not run.", body, true);
       const upper = body.free_courses_is_overestimate;

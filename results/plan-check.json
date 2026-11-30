@@ -5,6 +5,8 @@
   {
    "plan": "anthropology-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 19.75,
    "free": 15.25,
    "secs": 0.3,
@@ -17,9 +19,11 @@
   {
    "plan": "art-and-design-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 24.25,
    "free": 10.75,
-   "secs": 0.4,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -27,9 +31,11 @@
   {
    "plan": "art-history-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 20.75,
    "free": 14.25,
-   "secs": 0.9,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -37,9 +43,11 @@
   {
    "plan": "biochemistry-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 30.25,
    "free": 4.75,
-   "secs": 0.5,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -47,26 +55,8 @@
   {
    "plan": "biology-ba",
    "solved": true,
-   "units": 22.75,
-   "free": 12.25,
-   "secs": 1.0,
-   "restricted": [],
-   "upper_level_open_choices": [],
-   "no_schedule": false
-  },
-  {
-   "plan": "biology-bs",
-   "solved": true,
-   "units": 31.25,
-   "free": 3.75,
-   "secs": 0.6,
-   "restricted": [],
-   "upper_level_open_choices": [],
-   "no_schedule": false
-  },
-  {
-   "plan": "business-ba / Business (no track)",
-   "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 22.75,
    "free": 12.25,
    "secs": 0.4,
@@ -75,8 +65,34 @@
    "no_schedule": false
   },
   {
+   "plan": "biology-bs",
+   "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
+   "units": 31.25,
+   "free": 3.75,
+   "secs": 0.4,
+   "restricted": [],
+   "upper_level_open_choices": [],
+   "no_schedule": false
+  },
+  {
+   "plan": "business-ba / Business (no track)",
+   "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
+   "units": 22.75,
+   "free": 12.25,
+   "secs": 0.3,
+   "restricted": [],
+   "upper_level_open_choices": [],
+   "no_schedule": false
+  },
+  {
    "plan": "business-ba / Analytics",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 25.25,
    "free": 9.75,
    "secs": 0.4,
@@ -87,9 +103,11 @@
   {
    "plan": "business-ba / Finance",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 24.75,
    "free": 10.25,
-   "secs": 0.4,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -97,9 +115,11 @@
   {
    "plan": "business-ba / International Business",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 24.75,
    "free": 10.25,
-   "secs": 0.4,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -107,9 +127,11 @@
   {
    "plan": "business-ba / Management",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 24.75,
    "free": 10.25,
-   "secs": 0.3,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -117,9 +139,11 @@
   {
    "plan": "business-ba / Marketing",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 24.75,
    "free": 10.25,
-   "secs": 0.3,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -127,9 +151,11 @@
   {
    "plan": "business-ba / Technology & Design Management",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 24.25,
    "free": 10.75,
-   "secs": 0.4,
+   "secs": 0.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -137,9 +163,11 @@
   {
    "plan": "chemistry-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 26.25,
    "free": 8.75,
-   "secs": 0.4,
+   "secs": 0.9,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -147,9 +175,11 @@
   {
    "plan": "chemistry-bs",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 30.25,
    "free": 4.75,
-   "secs": 0.9,
+   "secs": 0.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -157,6 +187,8 @@
   {
    "plan": "classical-studies-ba / Classics: Archaeology and History",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 18.25,
    "free": 16.75,
    "secs": 0.3,
@@ -167,6 +199,8 @@
   {
    "plan": "classical-studies-ba / Classics: Language and Literature",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 19.25,
    "free": 15.75,
    "secs": 0.3,
@@ -177,6 +211,8 @@
   {
    "plan": "communication-ba / Communication (general)",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 21.75,
    "free": 13.25,
    "secs": 0.3,
@@ -187,6 +223,8 @@
   {
    "plan": "communication-ba / Public Relations",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 23.75,
    "free": 11.25,
    "secs": 0.3,
@@ -197,16 +235,8 @@
   {
    "plan": "communication-ba / Media",
    "solved": true,
-   "units": 23.25,
-   "free": 11.75,
-   "secs": 0.5,
-   "restricted": [],
-   "upper_level_open_choices": [],
-   "no_schedule": false
-  },
-  {
-   "plan": "communication-ba / Sports and Media",
-   "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 23.25,
    "free": 11.75,
    "secs": 0.3,
@@ -215,11 +245,25 @@
    "no_schedule": false
   },
   {
+   "plan": "communication-ba / Sports and Media",
+   "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
+   "units": 23.25,
+   "free": 11.75,
+   "secs": 0.4,
+   "restricted": [],
+   "upper_level_open_choices": [],
+   "no_schedule": false
+  },
+  {
    "plan": "communication-ba / Law and Leadership",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 23.75,
    "free": 11.25,
-   "secs": 0.4,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -227,9 +271,11 @@
   {
    "plan": "computer-science-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 24.75,
    "free": 10.25,
-   "secs": 0.5,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -237,6 +283,8 @@
   {
    "plan": "computer-science-bs",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 32.75,
    "free": 2.25,
    "secs": 0.5,
@@ -247,9 +295,11 @@
   {
    "plan": "data-science-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 26.25,
    "free": 8.75,
-   "secs": 0.4,
+   "secs": 0.6,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -257,9 +307,11 @@
   {
    "plan": "economics-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 24.25,
    "free": 10.75,
-   "secs": 0.3,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -267,9 +319,11 @@
   {
    "plan": "education-elementary-ba / K-6 licensure",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 34.0,
    "free": 1.0,
-   "secs": 1.2,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -277,9 +331,11 @@
   {
    "plan": "education-elementary-ba / K-6 licensure without a second major or Teaching Diverse Learners",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 28.0,
    "free": 7.0,
-   "secs": 2.3,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -287,9 +343,11 @@
   {
    "plan": "education-secondary-ba / 5-12 licensure",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 29.75,
    "free": 5.25,
-   "secs": 1.0,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -297,6 +355,8 @@
   {
    "plan": "education-secondary-ba / P-12 licensure",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 28.75,
    "free": 6.25,
    "secs": 0.3,
@@ -307,6 +367,8 @@
   {
    "plan": "education-studies-ba / Social Justice theme",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 21.75,
    "free": 13.25,
    "secs": 0.3,
@@ -317,6 +379,8 @@
   {
    "plan": "education-studies-ba / Learning theme",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 21.75,
    "free": 13.25,
    "secs": 0.3,
@@ -327,6 +391,8 @@
   {
    "plan": "education-studies-ba / Policy theme",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 21.75,
    "free": 13.25,
    "secs": 0.3,
@@ -337,6 +403,8 @@
   {
    "plan": "engineering-bs",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 27.75,
    "free": 7.25,
    "secs": 0.3,
@@ -347,9 +415,11 @@
   {
    "plan": "engineering-science-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 24.25,
    "free": 10.75,
-   "secs": 0.8,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -357,6 +427,8 @@
   {
    "plan": "english-ba / Literary Studies",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 17.75,
    "free": 17.25,
    "secs": 0.3,
@@ -367,9 +439,11 @@
   {
    "plan": "english-ba / Creative Writing",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 21.75,
    "free": 13.25,
-   "secs": 0.4,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -377,9 +451,11 @@
   {
    "plan": "environmental-science-ba / Environmental Biology",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 24.25,
    "free": 10.75,
-   "secs": 1.0,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -387,9 +463,11 @@
   {
    "plan": "environmental-science-ba / Environmental Geology",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 25.25,
    "free": 9.75,
-   "secs": 0.4,
+   "secs": 0.2,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -397,6 +475,8 @@
   {
    "plan": "environmental-science-ba / Geochemistry",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 25.25,
    "free": 9.75,
    "secs": 0.7,
@@ -407,9 +487,11 @@
   {
    "plan": "environmental-science-ba / Geophysics",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 26.75,
    "free": 8.25,
-   "secs": 0.4,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -417,9 +499,11 @@
   {
    "plan": "french-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 20.75,
    "free": 14.25,
-   "secs": 0.5,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -427,9 +511,11 @@
   {
    "plan": "gender-studies-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 20.75,
    "free": 14.25,
-   "secs": 0.3,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -437,9 +523,11 @@
   {
    "plan": "geology-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 23.75,
    "free": 11.25,
-   "secs": 0.4,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -447,9 +535,11 @@
   {
    "plan": "geology-bs",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 30.25,
    "free": 4.75,
-   "secs": 0.3,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -457,9 +547,11 @@
   {
    "plan": "german-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 19.75,
    "free": 15.25,
-   "secs": 0.4,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -467,9 +559,11 @@
   {
    "plan": "german-studies-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 17.75,
    "free": 17.25,
-   "secs": 0.4,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -477,9 +571,11 @@
   {
    "plan": "health-and-movement-studies-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 21.75,
    "free": 13.25,
-   "secs": 0.8,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -487,9 +583,11 @@
   {
    "plan": "history-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 20.75,
    "free": 14.25,
-   "secs": 0.6,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -497,6 +595,8 @@
   {
    "plan": "international-studies-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 18.75,
    "free": 16.25,
    "secs": 0.3,
@@ -507,6 +607,8 @@
   {
    "plan": "kinesiology-integrative-physiology-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 23.75,
    "free": 11.25,
    "secs": 0.3,
@@ -517,9 +619,11 @@
   {
    "plan": "kinesiology-integrative-physiology-bs",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 28.75,
    "free": 6.25,
-   "secs": 1.4,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -527,6 +631,8 @@
   {
    "plan": "latin-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 23.25,
    "free": 11.75,
    "secs": 0.3,
@@ -537,9 +643,11 @@
   {
    "plan": "mathematics-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 25.5,
    "free": 9.5,
-   "secs": 0.6,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -547,6 +655,8 @@
   {
    "plan": "medieval-renaissance-studies-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 17.75,
    "free": 17.25,
    "secs": 0.3,
@@ -559,6 +669,8 @@
   {
    "plan": "music-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 19.75,
    "free": 15.25,
    "secs": 0.3,
@@ -569,9 +681,11 @@
   {
    "plan": "nursing-bs",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 35.5,
    "free": -0.5,
-   "secs": 0.3,
+   "secs": 0.2,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -579,9 +693,11 @@
   {
    "plan": "philosophy-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 20.75,
    "free": 14.25,
-   "secs": 0.4,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -589,9 +705,11 @@
   {
    "plan": "physics-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 26.75,
    "free": 8.25,
-   "secs": 0.4,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -599,9 +717,11 @@
   {
    "plan": "political-science-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 21.75,
    "free": 13.25,
-   "secs": 0.4,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -609,6 +729,8 @@
   {
    "plan": "psychology-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 23.0,
    "free": 12.0,
    "secs": 0.7,
@@ -619,9 +741,11 @@
   {
    "plan": "psychology-bs",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 26.0,
    "free": 9.0,
-   "secs": 1.1,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -629,9 +753,11 @@
   {
    "plan": "sociology-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 21.75,
    "free": 13.25,
-   "secs": 0.4,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -639,9 +765,11 @@
   {
    "plan": "spanish-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 20.75,
    "free": 14.25,
-   "secs": 0.4,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -649,6 +777,8 @@
   {
    "plan": "sports-management-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 23.75,
    "free": 11.25,
    "secs": 0.3,
@@ -659,6 +789,8 @@
   {
    "plan": "sustainability-studies-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 19.75,
    "free": 15.25,
    "secs": 0.3,
@@ -669,9 +801,11 @@
   {
    "plan": "theatre-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 22.25,
    "free": 12.75,
-   "secs": 0.8,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -679,9 +813,11 @@
   {
    "plan": "theological-studies-ba",
    "solved": true,
+   "wl_not_year1_fall_winter": false,
+   "no_w1_first_fall": false,
    "units": 20.75,
    "free": 14.25,
-   "secs": 0.3,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false

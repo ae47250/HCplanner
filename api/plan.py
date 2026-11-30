@@ -1,4 +1,4 @@
-"""POST /api/plan  {major, track?, math?, major_knowledge_overlap?, multi_knowledge?, entry_year?}  (GET with the same names as query parameters also works)."""
+"""POST /api/plan  {major, track?, math?, major_knowledge_overlap?, multi_knowledge?, entry_year?, hs_language? ("none"|"some"|"three_plus")}  (GET with the same names as query parameters also works)."""
 from http.server import BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 import json, os, sys
@@ -23,7 +23,7 @@ class handler(BaseHTTPRequestHandler):
     def _run(self, p):
         status, body = run_plan(p.get("major"), p.get("track"), p.get("math") or "basic",
                                 _bool(p.get("major_knowledge_overlap"), True), _bool(p.get("multi_knowledge"), False),
-                                p.get("entry_year") or 2026, _bool(p.get("schedule"), True))
+                                p.get("entry_year") or 2026, _bool(p.get("schedule"), True), p.get("hs_language"))
         self._send(status, body)
 
     def do_GET(self):

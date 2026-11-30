@@ -19,6 +19,10 @@ Rules (each with its source):
   alternate years  the catalogue never says which years -> placed, then flagged "confirm year".
   standing       "Sophomore/Junior/Senior standing" (when it is the whole prerequisite) -> year 2 / 3 / 4 or later.
   First-Year Seminar  first Fall term (catalogue: "must be taken in the first semester").
+  World Language     a 100-level sequence (e.g. SPA 115, 116) is placed in Years 1-2 (hard), preferably Year 1 Fall then Winter (owner rule, Nov 29, 2026).
+  HFA                a Health and Fitness activity course chosen for the Core goes in Year 3 (owner rule, Nov 29, 2026).
+  W1                 a W1 course in the first Fall where possible (catalogue: "should be taken in a student's first semester ... if at all possible").
+  100-level Core     Core courses at the 100 level preferably in Years 1-2 (catalogue: 100/200-level courses are "intended primarily for first-year students and sophomores").
   ordering heuristic (MY OWN, not a Hanover rule): prefer 100-level courses in year 1, 200 in year 2, 300 in year 3, 400 in year 4; spread the load evenly.
 """
 import json, re, pulp
@@ -44,6 +48,8 @@ def term_list(entry_year):
 GATEWAY = {"EDU 221": 0}
 # catalogue: ECO 113 and 114 are "highly recommended by the end of sophomore year" (year index 0 = Year 1, 1 = Year 2)
 LATEST = {"ECO 113": 1, "ECO 114": 1}
+MAJOR_SET = set()
+WL100 = set()  # set per call: the plan's 100-level World Language courses
 
 def standing_year(text):
     t = text.strip().lower()
@@ -52,7 +58,7 @@ def standing_year(text):
         if t.startswith(word): return yr
     return None
 
-def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=()):
+def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=()):
     """taken: list of course codes; returns (rows, notes) or (None, notes) when no schedule exists."""
     terms = term_list(entry_year)
     T = range(len(terms))
@@ -61,6 +67,9 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     P = pulp.LpProblem("terms", pulp.LpMinimize)
     z = {(c, t): pulp.LpVariable(f"z_{i}_{t}", cat="Binary") for i, c in enumerate(courses) for t in T if True}
     notes, flags = [], {}
+    global WL100, MAJOR_SET
+    MAJOR_SET = set(major)
+    WL100 = {c for c in wl if int(re.search(r"\d{3}", c).group()[0]) == 1}
 
     def allowed(c, t):
         kind, yr, cal = terms[t]
@@ -74,6 +83,8 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         if o and o.get("parity") and kind == "Spring/May" and (cal % 2 == 0) != (o["parity"] == "even"): return False
         if o and o.get("standing") == "senior" and yr < 3: return False
         if c in GATEWAY and yr > GATEWAY[c]: return False
+        if c.startswith("HFA ") and c not in MAJOR_SET and yr != 2: return False  # owner rule (Nov 29, 2026): the Core's Health and Fitness activity course goes in Year 3
+        if c in WL100 and yr > 1: return False  # owner rule (Nov 29, 2026): a 100-level World Language sequence is finished in the first two years
         if c in LATEST and yr > LATEST[c]: return False
         for piece in (prereq.get(c) or {}).get("unparsed", []):
             sy = standing_year(piece)
@@ -162,6 +173,28 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
             P += e >= pulp.lpSum(z[c, tf] for c in M) - pulp.lpSum(z[c, tw] for c in M)
             P += e >= pulp.lpSum(z[c, tw] for c in M) - pulp.lpSum(z[c, tf] for c in M)
             pace.append(0.5 * e)
+    # Owner rule (Nov 29, 2026): the 100-level World Language sequence goes in Year 1, first course in Fall, second in Winter.
+    # Hard limit above keeps it in Years 1-2; here a strong preference for Year 1 Fall then Year 1 Winter.
+    wlpen = []
+    w1sorted = sorted(WL100, key=lambda c: c)
+    if w1sorted:
+        want = {w1sorted[0]: 0}
+        if len(w1sorted) > 1: want[w1sorted[1]] = 1
+        for c, tw in want.items():
+            wlpen.append(8.0 * (1 - z[c, tw]))
+    # catalogue line 1974: "A W1 course should be taken in a student's first semester at Hanover if at all possible."
+    w1c = [c for c in courses if c in set(w1)]
+    if w1c:
+        miss = pulp.LpVariable("no_w1_first_fall", lowBound=0)
+        P += miss >= 1 - pulp.lpSum(z[c, 0] for c in w1c)
+        wlpen.append(6.0 * miss)
+    # catalogue line 2589: 100- and 200-level courses are "intended primarily for first-year students and sophomores".
+    # Core courses (not in the major) at the 100 level: strong preference for Years 1-2.
+    for c in courses:
+        if c == "FY 101" or c in set(major): continue
+        if int(re.search(r"\d{3}", c).group()[0]) == 1:
+            wlpen.append(3.0 * pulp.lpSum(z[c, t] for t in T if terms[t][1] >= 2))
+    pace += wlpen
     # free courses go to Fall/Winter first; the one-course Spring/May terms only take what does not fit (my preference)
     P += pulp.lpSum(pen) + 0.3 * pulp.lpSum(gap) + 2.0 * Lmax + 0.3 * pulp.lpSum(f[t] for t in T if terms[t][0] == "Spring/May") + pulp.lpSum(pace)
     P.solve(pulp.HiGHS(msg=False))
