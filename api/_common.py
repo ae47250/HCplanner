@@ -123,6 +123,10 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     for code, lab in re.findall(r"^PLACEHOLDER ([A-Z]{2,5} \d{3}): (.*)$", r.stdout, re.M):
         titles[code] = lab
     over = re.search(r"need about ([\d.]+) more Fall/Winter units", r.stdout)
+    overload = "some terms above the normal 4 units" in r.stdout
+    has_terms = bool(re.search(r"^\s+Year 1 Fall", r.stdout, re.M))
+    if overload or has_terms: over = None  # a four-year term plan exists (perhaps with heavier terms or a few units past 35)
+    beyond35 = re.search(r"this plan totals about ([\d.]+) units", r.stdout)
     minor_names = [json.load(open(MINORS[m]))["name"] for m in minors]
     plan_text = "\n".join(l for l in r.stdout.split("\n") if not l.startswith(("Running HiGHS", "Includes third-party")))
     if hs_language in LANG_NOTES and re.search(r"^ADVISOR NOTES\s*$", plan_text, re.M):
@@ -142,4 +146,5 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
                  "requires_second_major": major == "education-secondary-ba",
                  "free_courses_is_overestimate": unmodelled > 0 or major == "education-secondary-ba",
                  "titles": titles, "checked_by_oracle": True, "minors": minors, "minor_names": minor_names,
-                 "over_four_years": float(over.group(1)) if over else 0, "hs_language": hs_language if hs_language in LANG_NOTES else None, "plan_text": plan_text}
+                 "over_four_years": float(over.group(1)) if over else 0, "needs_overload": overload,
+                 "needs_minor": (not minors) and major in AUTO and major not in HAND and any(u.get("text", "").lower().startswith("minor") for u in json.load(open(AUTO[major])).get("unparsed", [])), "total_units_beyond_35": float(beyond35.group(1)) if beyond35 else None, "hs_language": hs_language if hs_language in LANG_NOTES else None, "plan_text": plan_text}

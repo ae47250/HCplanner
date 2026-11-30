@@ -42,5 +42,6 @@
   "PHI 247",
   "PHI 322"
  ],
+ "shared_limit_exempts_major_required": true,
  "not_with_majors": []
 }

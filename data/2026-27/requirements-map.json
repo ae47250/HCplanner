@@ -4935,7 +4935,8 @@
    "overlap_limit": null,
    "not_with_majors": [
     "biology-ba",
-    "biology-bs"
+    "biology-bs",
+    "biochemistry-ba"
    ],
    "approximations": [],
    "courses_not_in_catalogue": []
@@ -5000,7 +5001,8 @@
    "overlap_limit": null,
    "not_with_majors": [
     "chemistry-ba",
-    "chemistry-bs"
+    "chemistry-bs",
+    "biochemistry-ba"
    ],
    "approximations": [],
    "courses_not_in_catalogue": []

@@ -123,6 +123,10 @@ P.setObjective(P.objective + 0.0005 * pulp.lpSum(x[c] for c in universe if c in 
 _COND = re.compile(r"permission|gpa|admission|admitted|consent|approval|scholar", re.I)
 P.setObjective(P.objective + 0.0003 * pulp.lpSum(x[c] for c in universe if any(_COND.search(u_) for u_ in (PREREQ.get(c) or {}).get("unparsed", []))))
 
+# BIO 161 is "For prospective pre-health-profession students and natural science majors" (catalogue p.66): it is not
+# picked to fill a Core area unless a program names it; it can still be taken as a prerequisite (e.g. for BIO 221)
+MAJORS_ONLY = {"BIO 161"} - _named_all
+
 # special topics, directed study, internships and similar courses need a topic or a placement: never chosen unless a program names them
 for c in universe:
     if c not in _named_all and c not in PH and GENERIC_CHOICE.search((CATALOGUE_COURSES.get(c) or CORE.get(c) or {}).get("title") or ""):
@@ -231,6 +235,7 @@ in_major = {c: pulp.lpSum(v for (cc, _), v in m.items() if cc == c) for c in uni
 in_minor = [{c: pulp.lpSum(v for (cc, _), v in mm.items() if cc == c) for c in universe} for mm in MM]
 # Completing Multiple Programs (catalogue p.12): at least 3 courses of each minor are used for no other program
 _major_required = {c for s_ in major["slots"] if s_["type"] == "all" for c in s_["courses"]}
+EXTRA_MINOR = []  # per minor: extra courses added only to meet the 3-unique rule
 for i, mn in enumerate(MINORS):
     mine = {cc for (cc, _) in MM[i]}
     uq = {}
@@ -240,11 +245,25 @@ for i, mn in enumerate(MINORS):
         P += uq[c] <= 1 - in_major[c]
         for j in range(len(MINORS)):
             if j != i: P += uq[c] <= 1 - in_minor[j][c]
-    P += pulp.lpSum(uq.values()) + sum(1 for ph in PH.values() if ph["program"] == mn["id"]) >= 3  # unnamed courses of this minor are its own
+    # catalogue p.12: if a minor overlaps too much, the student "will be expected to complete sufficient extra coursework";
+    # extra courses come from the minor's own departments and count only for the minor
+    mdepts = {d_ for s_ in mn["slots"] for d_ in (s_.get("departments") or ([s_["department"]] if s_.get("department") else []))}
+    mdepts |= {dept(c) for s_ in mn["slots"] for c in (s_.get("courses") or [])}
+    ex = {}
+    for c in universe:
+        if dept(c) in mdepts and c not in mine and c not in PH and units(c) >= 1 and c not in NOMAJOR and c not in RESTRICTED \
+                and (CATALOGUE_COURSES.get(c) or {}).get("title") and not GENERIC_CHOICE.search(CATALOGUE_COURSES[c]["title"]):
+            ex[c] = pulp.LpVariable(f"ex_{i}_{universe.index(c)}", cat="Binary")
+            P += ex[c] <= x[c]
+            P += ex[c] <= 1 - in_major[c]
+            for j in range(len(MINORS)):
+                if j != i: P += ex[c] <= 1 - in_minor[j][c]
+    EXTRA_MINOR.append(ex)
+    P += pulp.lpSum(uq.values()) + pulp.lpSum(ex.values()) + sum(1 for ph in PH.values() if ph["program"] == mn["id"]) >= 3  # unnamed courses of this minor are its own
     if mn.get("max_shared") is not None:  # the minor's own limit; courses the major itself requires do not count against it
         sh = []
         for c in mine:
-            if c in _major_required: continue
+            if c in _major_required and mn.get("shared_limit_exempts_major_required", True): continue
             v_ = pulp.LpVariable(f"sh_{i}_{universe.index(c)}", cat="Binary")
             P += v_ >= in_minor[i][c] + in_major[c] - 1
             if mn.get("max_shared_with") != "major":
@@ -261,6 +280,15 @@ _OFF.update({kk_: vv_ for kk_, vv_ in json.load(open("data/2026-27/offering-over
 _may_only = {c for c, o in _OFF.items() if isinstance(o, dict) and (o.get("terms") or []) == ["MAY"]}
 P.setObjective(P.objective - 0.0004 * pulp.lpSum(x[c] for c in _REC if c in x) + 0.0003 * pulp.lpSum(v for (cc, _), v in m.items() if cc in _may_only))
 
+for c in universe:
+    vs_ = [ex[c] for ex in EXTRA_MINOR if c in ex]
+    if len(vs_) > 1: P += pulp.lpSum(vs_) <= 1
+# (4) at most one of the interchangeable intro statistics courses unless a program needs more (tie-break, never changes units)
+_STATS = [c for c in ("MAT 217", "PSY 217", "ECO 257") if c in x]
+_st_extra = pulp.LpVariable("stats_extra", lowBound=0)
+P += _st_extra >= pulp.lpSum(x[c] for c in _STATS) - 1
+P.setObjective(P.objective + 0.002 * _st_extra)
+
 # --- Core Knowledge ----------------------------------------------------------
 K = ["LA", "HS", "PP", "RP", "SMSL", "WL"]
 def k_ok(c, a):
@@ -268,12 +296,14 @@ def k_ok(c, a):
     return ("SM" in t or "SL" in t) if a == "SMSL" else a in t
 # a part-unit course (e.g. 0.25-unit applied music) cannot fill a Knowledge course on its own: the catalogue needs
 # "a unit's worth" of them; combining them is not modelled, so they are left out of Knowledge areas (cautious)
-k = {(c, a): pulp.LpVariable(f"k_{i}_{a}", cat="Binary") for i, c in enumerate(universe) for a in K if k_ok(c, a) and units(c) >= 1}
+k = {(c, a): pulp.LpVariable(f"k_{i}_{a}", cat="Binary") for i, c in enumerate(universe) for a in K if k_ok(c, a) and units(c) >= 1 and c not in MAJORS_ONLY}
 for (c, a), v in k.items():
     P += v <= x[c]
     if not A1:
         P += v + in_major[c] <= 1
         for im in in_minor: P += v + im[c] <= 1  # same cautious rule for minor courses
+        for ex in EXTRA_MINOR:
+            if c in ex: P += v + ex[c] <= 1
 for c in universe:  # A2
     if A2: P += pulp.lpSum(v for (cc, _), v in k.items() if cc == c) <= 1
 def kk(a): return [(c, v) for (c, aa), v in k.items() if aa == a]
@@ -335,6 +365,9 @@ for c in taken:
     for i_, mn in enumerate(MINORS):
         lab_ = {sl["id"]: sl.get("label", sl["id"]) for sl in mn["slots"]}
         ms += [f"minor {mn['name']}: {lab_.get(s, s)}" for (cc, s), v in MM[i_].items() if cc == c and v.value() > 0.5]
+    for i_, mn in enumerate(MINORS):
+        if c in EXTRA_MINOR[i_] and EXTRA_MINOR[i_][c].value() > 0.5:
+            ms.append(f"minor {mn['name']}: extra course so 3 count only for the minor (catalogue p.12)")
     if c in PH: ms.append(("minor " if PH[c]["program"] != major.get("id") else "") + f"{PH[c]['program']}: {PH[c]['label']}")
     ks = [a for (cc, a), v in k.items() if cc == c and v.value() > 0.5]
     sk = [s for s in ["W1", "W2", "S", "CP", "QL", "HW"] if s in areas(c)]
@@ -342,8 +375,9 @@ for c in taken:
     if (PREREQ.get(c) or {}).get("unparsed"):
         conf = conf + ["check prereq: " + "; ".join(PREREQ[c]["unparsed"])]
     rows.append((c, units(c), ms, ks, sk, conf))
+HEAVY_MSG = None
 if OVER is not None and OVER.value() and OVER.value() > 1e-6:
-    print(f"WARNING: these programs need about {OVER.value():g} more Fall/Winter units than fit in four years at a normal load. No four-year schedule exists without an overload, a summer course or dropping a program.")
+    HEAVY_MSG = f"HEAVY: these programs need about {OVER.value():g} more Fall/Winter units than fit in four years at the normal load of 4 units a term."
 if major.get("unparsed"):
     print(f"WARNING: {len(major['unparsed'])} requirement line(s) of this major are NOT modelled, so the free-course figure below is an UPPER LIMIT, not an estimate. Details under ADVISOR NOTES.")
 if major.get("id") == "education-secondary-ba":
@@ -368,6 +402,11 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     _wl = [cc for (cc, a), v in k.items() if a == "WL" and v.value() > 0.5]
     _w1 = [cc for cc in taken if "W1" in areas(cc)]
     sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, 35 - EXTRA, _major_set, [c for c in _REC if c in _major_set], _wl, _w1)
+    if sched_rows is None:  # try again with heavier terms, which the catalogue allows with the advisor's approval (p.14)
+        _r2, _n2 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, 35 - EXTRA, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, overload=True)
+        if _r2 is not None:
+            sched_rows, sched_notes = _r2, _n2
+            print("NOTE: a four-year plan needs some terms above the normal 4 units (advisor approval; see ADVISOR NOTES).")
     print("\nTERM PLAN (courses by term; where a Core area has many options the course shown is one example choice; 'free' = units left for the student's own choices, spread so each Fall and Winter has at least 3 units)")
     if sched_rows:
         for (kind, yr, cal), here, fr in sched_rows:
@@ -384,13 +423,15 @@ if _PJ:
         "entry_year": int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026)),
         "taken": taken,
         "major_slots": [[cc, s] for (cc, s), v in m.items() if v.value() > 0.5],
-        "minors": [{"spec": MINOR_PATHS[i_], "id": mn["id"], "slots": [[cc, s] for (cc, s), v in MM[i_].items() if v.value() > 0.5]} for i_, mn in enumerate(MINORS)],
+        "minors": [{"spec": MINOR_PATHS[i_], "id": mn["id"], "slots": [[cc, s] for (cc, s), v in MM[i_].items() if v.value() > 0.5],
+                    "extra": [cc for cc, v in EXTRA_MINOR[i_].items() if v.value() > 0.5]} for i_, mn in enumerate(MINORS)],
         "placeholders": {c_: ph for c_, ph in PH.items()},
         "knowledge": [[cc, a] for (cc, a), v in k.items() if v.value() > 0.5],
         "units_used": used, "extra_units": EXTRA,
         "terms": None if sched_rows is None else [{"kind": kind, "year": yr + 1, "calendar": cal, "courses": here, "free": fr} for (kind, yr, cal), here, fr in sched_rows],
         "no_term_plan": bool(major.get("no_term_plan")) or "--no-schedule" in sys.argv,
-        "over_four_years": (OVER.value() or 0) if OVER is not None else 0,
+        "over_four_years": ((OVER.value() or 0) if OVER is not None else 0) if sched_rows is None else 0,
+        "overload": any(str(n_).startswith("OVERLOAD") for n_ in sched_notes),
     }, open(_PJ, "w"), indent=1)
 
 # --- Advisor notes: everything in this plan that rests on an assumption or an open question ---
@@ -443,5 +484,7 @@ for sl in major["slots"]:
         notes.append(f"REPEATED COURSE: {sl['courses'][0]} is taken more than once ({sl['total_units']:g} units in total); the extra {sl['total_units'] - units(sl['courses'][0]):g} unit is counted, but the term plan shows it once.")
 notes += [n for n in sched_notes if "EDU GATEWAY" not in n or str(major.get("id", "")).startswith("education-")]
 if sched_rows is not None: notes.append("TERM PLAN assumptions: a course with no stated term runs in Fall or Winter (not the one-course Spring/May term); courses are placed to respect prerequisites and term limits only. Check the live schedule of courses for each term before registering.")
+if sched_rows is None and HEAVY_MSG and not major.get("no_term_plan"):
+    print("\n" + HEAVY_MSG.replace("HEAVY:", "WARNING:") + " No four-year schedule was found even with heavier terms. Need more Fall/Winter units than fit in four years: talk to the advisor.")
 print("\nADVISOR NOTES")
 for i, n in enumerate(notes, 1): print(f" {i}. {n}")

@@ -1115,7 +1115,7 @@ Catalogue total: "Total of 9 courses (9 course units)." · planned: 9 units
 | BIO 161 and 185 | all of BIO 161, BIO 185 | counted |
 | three more Biology courses | 3 BIO course(s), not BIO 301, BIO 302, BIO 307, BIO 308, BIO 309, BIO 370, BIO 380 | counted |
 
-- Not offered with: biology-ba, biology-bs
+- Not offered with: biology-ba, biology-bs, biochemistry-ba
 
 ### Business minor (p.69)
 
@@ -1139,7 +1139,7 @@ Catalogue total: "Total of 9 courses (9 course units)." · planned: 9 units
 | CHE 161, 185, 221, 222, 225 | all of CHE 161, CHE 185, CHE 221, CHE 222, CHE 225 | counted |
 | one more at the 300 level | 1 CHE course(s) | counted |
 
-- Not offered with: chemistry-ba, chemistry-bs
+- Not offered with: chemistry-ba, chemistry-bs, biochemistry-ba
 
 ### Classics minor (p.76)
 

@@ -130,7 +130,10 @@ async function handle(request) {
       const unmatched = args.track && m && m.tracks.length && !prefillTrack ? ` The concentration "${args.track}" did not match one of: ${m.tracks.join("; ")}. The student picks it in the form.` : "";
       const year = Number.isInteger(args.entry_year) && args.entry_year >= 2026 && args.entry_year <= 2030 ? args.entry_year : null;
       const math = ["basic", "precalc", "calc"].includes(args.math_placement) ? args.math_placement : null;
-      const noMinor = unmatchedMinors.length ? ` No minor matched "${unmatchedMinors.join('", "')}"; the student picks from the list in the form.` : "";
+      const blocked = prefillMinors.filter(id => (minors.find(x => x.id === id)?.not_with_majors || []).includes(prefill));
+      const sameDiscipline = blocked.length ? ` The ${blocked.map(id => minors.find(x => x.id === id).name).join(" and ")} minor is not offered with this major (catalogue p.12: "A student may not elect a minor in the discipline in which he or she is majoring"), so the form leaves it out; tell the student that.` : "";
+      prefillMinors.splice(0, prefillMinors.length, ...prefillMinors.filter(id => !blocked.includes(id)));
+      const noMinor = sameDiscipline + (unmatchedMinors.length ? ` No minor matched "${unmatchedMinors.join('", "')}"; the student picks from the list in the form.` : "");
       return text("The HCplanner form is now showing, with the answers the student gave already chosen. The student checks them, fills in anything missing and presses \"Show my plan\". Do not describe a plan yet. In one short sentence, tell the student to check the form and press Show my plan." + unmatched + noMinor,
         { majors, minors, prefill_major: prefill, major_candidates: candidates, prefill_track: prefillTrack, prefill_entry_year: year, prefill_math: math, prefill_minors: prefillMinors });
     });
@@ -196,7 +199,9 @@ async function handle(request) {
         : "part of what this major requires is not in the plan";
       const over = body.free_courses < 0 ? `${body.name}${body.track ? " - " + body.track : ""}: this plan counts ${body.units_used} units, ${-body.free_courses} more than the 35 needed to graduate, so no classes are left for the student's own choice. The advisor notes explain what is counted; the student should ask the advisor how this fits.` : "";
       const mins = (body.minor_names || []).length ? ` with the ${body.minor_names.join(" and ")} minor${body.minor_names.length > 1 ? "s" : ""}` : "";
-      const tooMuch = body.over_four_years > 0 ? ` These programs need about ${body.over_four_years} more units than fit in four years at a normal load, so no four-year schedule is shown; the student should talk to the advisor.` : "";
+      const needMinor = body.needs_minor ? " This major also needs a minor of 5-6 courses unless the student has a second major or the Teaching Diverse Learners Program; the number shown does not include it. Tell the student to pick a minor in the form." : "";
+      const heavy = needMinor + (body.needs_overload ? " It fits in four years only with some terms above the normal 4 units (advisor approval, catalogue p.14)." : "");
+      const tooMuch = heavy + (body.over_four_years > 0 ? ` These programs need about ${body.over_four_years} more units than fit in four years at a normal load, so no four-year schedule is shown; the student should talk to the advisor.` : "");
       const altTxt = body.if_core_overlap_allowed ? ` If the Registrar allows a major or minor course to also count for the Core, it leaves ${body.if_core_overlap_allowed.free_courses} free courses${body.if_core_overlap_allowed.fits_four_years ? " and fits in four years" : ""}; the plan shown uses the cautious reading.` : "";
       const headline = (over ? over : upper
         ? `${body.name}${body.track ? " - " + body.track : ""}: AT MOST ${body.free_courses} free courses of 35. This is an upper limit, not an estimate: ${why}, so the real number is lower (see the notes below).${second}`

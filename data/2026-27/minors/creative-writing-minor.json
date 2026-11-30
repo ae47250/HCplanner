@@ -44,5 +44,6 @@
  "courses_not_in_catalogue": [
   "ENG 161"
  ],
+ "shared_limit_exempts_major_required": false,
  "not_with_majors": []
 }

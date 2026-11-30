@@ -25,5 +25,6 @@
  "not_with_majors": [
   "latin-ba"
  ],
- "courses_not_in_catalogue": []
+ "courses_not_in_catalogue": [],
+ "shared_limit_exempts_major_required": true
 }

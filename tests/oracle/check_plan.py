@@ -191,13 +191,18 @@ def check(plan):
             p.append(f"{lab}: the catalogue does not allow this minor with the {plan['major_id']} major ({spec.get('not_with_majors_source', '')})")
     for i, (spec, a) in enumerate(minor_assigns):
         others = set(m_assign) | {c for j, (_, b) in enumerate(minor_assigns) if j != i for c in b}
-        unique = [c for c in a if c not in others] + [c for c, ph in PLACEHOLDERS.items() if ph["program"] == spec["id"]]
+        extra = minors[i].get("extra", [])
+        for c in extra:
+            if c not in tset: p.append(f"minor {spec['id']}: extra course {c} not in the course list")
+            if c in others or c in a: p.append(f"minor {spec['id']}: extra course {c} is also used elsewhere")
+        unique = [c for c in a if c not in others] + [c for c in extra if c not in others] + [c for c, ph in PLACEHOLDERS.items() if ph["program"] == spec["id"]]
         if len(unique) < 3: p.append(f"minor {spec['id']}: only {len(unique)} course(s) used for no other program; the catalogue requires 3 (Completing Multiple Programs)")
         lim = spec.get("max_shared")
         if lim is not None:
             req_by_major = named_courses([s for s in program_slots(major_spec, plan.get("track")) if s["type"] == "all"])
             pool = set(m_assign) if spec.get("max_shared_with") == "major" else others
-            shared = [c for c in a if c in pool and c not in req_by_major]
+            exempt = req_by_major if spec.get("shared_limit_exempts_major_required", True) else set()
+            shared = [c for c in a if c in pool and c not in exempt]
             if len(shared) > lim: p.append(f"minor {spec['id']}: {len(shared)} courses shared with another program; its catalogue sentence allows {lim} ({spec.get('max_shared_source', '')})")
 
     # --- Core ---
@@ -272,15 +277,16 @@ def check(plan):
             if core_units > 1 + 1e-9: p.append(f"load: {t['kind']} {t['calendar']} has {core_units:g} units (limit 1)")
             if core_units + free < 1 - 1e-9: p.append(f"load: {t['kind']} {t['calendar']} is not planned (every May term has 1 unit)")
         else:
-            if core_units + free > 4 + 1e-9: p.append(f"load: {t['kind']} {t['calendar']} has {core_units + free:g} units (limit 4)")
-            if sum(1 for c in here if units(c) >= 1 and not extra_load(c)) > 4: p.append(f"load: {t['kind']} {t['calendar']} has more than 4 full courses")
+            lim, limc = (5.25, 5) if plan.get("overload") else (4, 4)  # p.14: up to 5.25 with the advisor's approval, flagged in the notes
+            if core_units + free > lim + 1e-9: p.append(f"load: {t['kind']} {t['calendar']} has {core_units + free:g} units (limit {lim:g})")
+            if sum(1 for c in here if units(c) >= 1 and not extra_load(c)) > limc: p.append(f"load: {t['kind']} {t['calendar']} has more than {limc} full courses")
             if all_units + free < 3 - 1e-9: p.append(f"load: {t['kind']} {t['calendar']} has {all_units + free:g} units (full time needs 3)")
             if t["kind"] == "Fall" and all_units + free > 4.5 + 1e-9: p.append(f"load: Fall {t['calendar']} over 4.5 units (extra tuition)")
         if t["kind"] == "Winter" and i + 1 < len(terms) and terms[i + 1]["kind"] == "Spring/May":
             nx = terms[i + 1]
             if all_units + free + sum(units(c) for c in nx["courses"]) + nx["free"] > 5.5 + 1e-9: p.append(f"load: Winter+Spring {t['calendar']} over 5.5 units (extra tuition)")
-    if abs((free_total + sum(units(c) for c in when)) - (35 - plan.get("extra_units", 0))) > 0.01:
-        p.append(f"term plan: courses plus free units add to {free_total + sum(units(c) for c in when):g}, not {35 - plan.get('extra_units', 0):g}")
+    if (free_total + sum(units(c) for c in when)) < (35 - plan.get("extra_units", 0)) - 0.01:
+        p.append(f"term plan: courses plus free units add to {free_total + sum(units(c) for c in when):g}, less than {35 - plan.get('extra_units', 0):g}")
     if "FY 101" in when and when["FY 101"][0] != 0: p.append("term plan: First-Year Seminar is not in the first Fall")
     names = {"FALL": "Fall", "WINTER": "Winter", "MAY": "Spring/May"}
     for c, (i, t) in when.items():

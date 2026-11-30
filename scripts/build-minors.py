@@ -92,7 +92,7 @@ minor("biochemistry-minor", "Biochemistry", 65, quote("Minor: CHE 225; CHE 341",
 minor("biology-minor", "Biology", 66, quote("Minor: Biology courses – 161 or equivalent", "Total of 5 minor courses."), [
     all_("required", ["BIO 161", "BIO 185"], "BIO 161 and 185"),
     dept("more", 3, ["BIO"], "three more Biology courses", exclude=C("BIO", 301, 302, 307, 308, 309, 370, 380))],
-    not_with_majors=["biology-ba", "biology-bs"])
+    not_with_majors=["biology-ba", "biology-bs", "biochemistry-ba"], not_with_majors_source="p.65: Students majoring or minoring in Chemistry or Biology may not also major in Biochemistry.")
 
 minor("business-minor", "Business", 69, quote("Minor: Business courses – 211; 325; 327", "ECO 113, 114 or 161."), [
     all_("required", C("BUSN", 211, 325, 327, 411), "BUSN 211, 325, 327, 411"),
@@ -104,7 +104,7 @@ minor("business-minor", "Business", 69, quote("Minor: Business courses – 211; 
 minor("chemistry-minor", "Chemistry", 73, quote("Minor - Chemistry: Chemistry courses", "Total of 6 minor courses."), [
     all_("required", C("CHE", 161, 185, 221, 222, 225), "CHE 161, 185, 221, 222, 225"),
     dept("300", 1, ["CHE"], "one more at the 300 level", only_level=300)],
-    not_with_majors=["chemistry-ba", "chemistry-bs"])
+    not_with_majors=["chemistry-ba", "chemistry-bs", "biochemistry-ba"], not_with_majors_source="p.65: Students majoring or minoring in Chemistry or Biology may not also major in Biochemistry.")
 
 minor("classics-minor", "Classics", 76, quote("Minor: CLA 225; CLA 251 or CLA 252", "Total of 5 minor courses."), [
     all_("required", ["CLA 225"], "CLA 225"),
@@ -321,6 +321,9 @@ minor("world-religions-minor", "World Religions", 182, quote("Minor: This minor 
 for mn in minors:
     named = {c for s in mn["slots"] for c in (s.get("courses") or [])} | {c for s in mn["slots"] for g in s.get("groups", []) for t in g for c in t}
     mn["courses_not_in_catalogue"] = sorted(c for c in named if c not in CAT)
+    # the overlap limit exempts courses the major itself requires only when the catalogue sentence says so ("Except for ...")
+    if mn.get("max_shared") is not None:
+        mn["shared_limit_exempts_major_required"] = bool(re.search(r"except", mn.get("max_shared_source", ""), re.I))
     mn.setdefault("not_with_majors", [])
     json.dump(mn, open(os.path.join(OUT, mn["id"] + ".json"), "w"), indent=1, ensure_ascii=False)
 print(len(minors), "minors written;", sum(len(m.get("placeholders", [])) for m in minors), "placeholder courses;",

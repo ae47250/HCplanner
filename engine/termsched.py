@@ -63,7 +63,7 @@ def standing_year(text):
         if t.startswith(word): return yr
     return None
 
-def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=()):
+def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False):
     """taken: list of course codes; returns (rows, notes) or (None, notes) when no schedule exists."""
     terms = term_list(entry_year)
     T = range(len(terms))
@@ -104,9 +104,13 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     # free courses: whatever is left of the 35 units after the required courses, spread over the terms
     free_total = total_units - sum(uni.values())
     f = {t: pulp.LpVariable(f"f_{t}", lowBound=0) for t in T}
-    P += pulp.lpSum(f.values()) == free_total
+    # at least the units left to reach 35; more only if needed to give every Spring/May term its one unit (heavily penalised)
+    P += pulp.lpSum(f.values()) >= free_total
+    beyond = pulp.LpVariable("beyond_35", lowBound=0)
+    P += beyond >= pulp.lpSum(f.values()) - free_total
     for t in T:
         kind = terms[t][0]; maxc, maxu = CAP[kind]
+        if overload and kind != "Spring/May": maxc, maxu = 5, 5.25  # catalogue p.14: up to 5.25 units with the advisor's approval
         P += pulp.lpSum(z[c, t] for c in courses if uni[c] >= 1 and not extra_load(c, uni[c])) <= maxc  # full-unit courses; half-unit courses use units only
         P += pulp.lpSum(uni[c] * z[c, t] for c in courses if not extra_load(c, uni[c])) + f[t] <= maxu
         if kind == "Spring/May":  # every May term is planned with one unit (advisor decision; catalogue full-time minimum)
@@ -210,12 +214,18 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     # 100-level math (the placement sequence MAT 101 -> 113 -> 121) is finished in Years 1-2 where possible
     pace.append(2.0 * pulp.lpSum(z[c, t] for c in courses if c.startswith("MAT 1") for t in T if terms[t][1] >= 2))
     # free courses go to Fall/Winter first; the one-course Spring/May terms only take what does not fit (my preference)
-    P += pulp.lpSum(pen) + 0.3 * pulp.lpSum(gap) + 2.0 * Lmax + 0.3 * pulp.lpSum(f[t] for t in T if terms[t][0] == "Spring/May") + pulp.lpSum(pace)
+    P += 50 * beyond + pulp.lpSum(pen) + 0.3 * pulp.lpSum(gap) + 2.0 * Lmax + 0.3 * pulp.lpSum(f[t] for t in T if terms[t][0] == "Spring/May") + pulp.lpSum(pace)
     P.solve(pulp.HiGHS(msg=False))
     if pulp.LpStatus[P.status] != "Optimal":
         return None, ["SCHEDULE: no four-year placement satisfies the load limits, prerequisite order and term limits for this course set. "
                       "Needs a course in a Summer term, an overload approval, or a different course choice."]
     rows = []
+    if beyond.value() and beyond.value() > 1e-6:
+        notes.append(f"MORE THAN 35 UNITS: the required courses leave too little room for every Spring/May term to have its one unit, so this plan totals about {35 + beyond.value():g} units. Ask the advisor whether a Spring term may be skipped or used for a required course.")
+    if overload:
+        heavy = [f"{terms[t][0]} {terms[t][2]}" for t in T if terms[t][0] != "Spring/May" and sum(uni[c] * z[c, t].value() for c in courses if not extra_load(c, uni[c])) + f[t].value() > 4 + 1e-6]
+        notes.append("OVERLOAD: these programs fit in four years only with more than the normal 4 units in " + ", ".join(heavy) +
+                     ". The catalogue (p.14) allows up to 5.25 units with the advisor's approval (not while on academic probation); more than 4.50 in Fall or 5.50 in Winter plus Spring costs extra tuition.")
     for t in T:
         here = [c for c in courses if z[c, t].value() > 0.5]
         rows.append((terms[t], here, round(f[t].value() * 4) / 4))
