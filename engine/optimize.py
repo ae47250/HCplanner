@@ -181,9 +181,11 @@ def build_slots(slots, tag):
             pool = list(s["courses"])
         if s["type"] != "all":  # level filters apply to list slots too ("one 300-level course from the list")
             pool = [c for c in pool if level(c) >= s.get("min_each_level", 0) and (s.get("only_level") is None or level(c) == s["only_level"])]
-            # a course with no 2026-27 catalogue entry, or one taught off campus / with travel, or one the catalogue says
-            # "does not count toward the major or minor", is used only when the line cannot be met without it
-            hard = [c for c in pool if (c not in CATALOGUE_COURSES and c not in PH) or c in OFFCAMPUS or c in NOMAJOR]
+            # a course with no 2026-27 catalogue entry, or one taught off campus / with travel, is used only when the line
+            # cannot be met without it
+            # ("does not count toward the major" notes are not used here: a list that names the course outright wins, e.g.
+            # MAT 217's note means the Mathematics major only; rulings.md 2026-11-21)
+            hard = [c for c in pool if (c not in CATALOGUE_COURSES and c not in PH) or c in OFFCAMPUS]
             if hard and len(pool) - len(hard) >= s.get("n", 1) and "--keep-hard" not in sys.argv:
                 pool = [c for c in pool if c not in hard]
                 DROPPED.extend(hard)
