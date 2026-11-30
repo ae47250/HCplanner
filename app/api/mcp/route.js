@@ -93,6 +93,7 @@ async function handle(request) {
     }));
     server.registerTool("open_planner", {
       title: "Open the HCplanner form",
+      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
       description: "Show the HCplanner form to the student. Call this for the student's first message (\"start\", \"who are you\", \"what do you do\", a major name, or any planning request), and whenever they want a new or changed plan. Fill in major, track, entry_year and math_placement only with what the student actually said; leave the rest out. The form shows those answers already chosen, and the student checks them and presses Show my plan.",
       inputSchema: z.object({
         major: z.string().optional().describe("Major id, e.g. economics-ba, only if the student named a major"),
@@ -116,6 +117,8 @@ async function handle(request) {
         { majors, prefill_major: prefill, major_candidates: candidates, prefill_track: prefillTrack, prefill_entry_year: year, prefill_math: math });
     });
     server.registerTool("list_majors", {
+      title: "List Hanover majors",
+      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
       description: "List every Hanover College major with its versions (tracks) and whether all of its requirements are counted yet. Use it to answer questions about which majors exist; to plan, call open_planner.",
       inputSchema: z.object({})
     }, async () => {
@@ -125,6 +128,8 @@ async function handle(request) {
       return text(lines.join("\n"), body);
     });
     server.registerTool("plan_major", {
+      title: "Plan one major",
+      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
       _meta: { ui: { visibility: ["app"] }, "openai/visibility": "private", "openai/widgetAccessible": true },
       description: "Plan one Hanover major plus the Hanover Core to finish in 35 units, maximizing the free courses left for the student's own choices. Returns the course list, the free-course count, a term-by-term plan and advisor notes. If free_courses_is_overestimate is true, tell the student some requirement lines are not modelled. When free_courses_is_overestimate is true, say \"at most\" and never present the number as exact. Always tell the student to confirm with an advisor and the Registrar. Terms and course order are a suggestion, not a registration plan.",
       inputSchema: z.object({
