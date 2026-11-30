@@ -403,9 +403,11 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     _major_set = [c for c in taken if sum(v.value() for (cc, _), v in m.items() if cc == c) > 0.5]
     _wl = [cc for (cc, a), v in k.items() if a == "WL" and v.value() > 0.5]
     _w1 = [cc for cc in taken if "W1" in areas(cc)]
-    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, 35 - EXTRA, _major_set, [c for c in _REC if c in _major_set], _wl, _w1)
+    # unnamed items that are several 0.25-unit terms (applied lessons, ensembles; catalogue p.142) are spread one term at a time
+    _spread = {c_: round(ph["units"] / 0.25) for c_, ph in PH.items() if c_.startswith("MUS ") and "0.25" in ph["label"] and ph["units"] > 0.25}
+    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, 35 - EXTRA, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, spread=_spread)
     if sched_rows is None:  # try again with heavier terms, which the catalogue allows with the advisor's approval (p.14)
-        _r2, _n2 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, 35 - EXTRA, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, overload=True)
+        _r2, _n2 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, 35 - EXTRA, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, overload=True, spread=_spread)
         if _r2 is not None:
             sched_rows, sched_notes = _r2, _n2
             print("NOTE: a four-year plan needs some terms above the normal 4 units (advisor approval; see ADVISOR NOTES).")
@@ -413,8 +415,8 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     if sched_rows:
         for (kind, yr, cal), here, fr in sched_rows:
             cap = 1.0 if kind == "Spring/May" else 4.0
-            u = sum(0.5 if c == "FY 101" else units(c) for c in here)
-            print(f"  Year {yr + 1} {kind:10} {cal}: {', '.join(here) or '-':58} {u:g} required + {fr:g} free = {u + fr:g} of {cap:g}")
+            u = sum(0.5 if c == "FY 101" else 0.25 if c.endswith(")") else units(c) for c in here)
+            print(f"  Year {yr + 1} {kind:10} {cal}: {', '.join(here) or '-':58}  {u:g} required + {fr:g} free = {u + fr:g} of {cap:g}")
 
 # --- Machine-readable plan for the independent oracle (tests/oracle/check_plan.py) ---
 _PJ = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--plan-json=")), None)

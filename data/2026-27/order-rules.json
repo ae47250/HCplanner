@@ -1,0 +1,67 @@
+{
+ "_note": "Order and same-term rules used by engine/termsched.py and tests/oracle/check_plan.py. Each entry quotes its source; entries marked judgement are the planner's own reading, not a Hanover rule.",
+ "same_term": [
+  {
+   "course": "EDU 403",
+   "with_any": [
+    "EDU 455",
+    "EDU 456",
+    "EDU 458",
+    "EDU 459"
+   ],
+   "catalogue": "Course work is done in conjunction with student teaching (EDU 455, 456, 458, 459).",
+   "load": "EDU 403 (0.50 unit) sits on top of the 4-unit student-teaching course in that term; confirm with the Education Department whether this needs overload approval (planner judgement)."
+  }
+ ],
+ "prefer_before": [
+  {
+   "first": "FRE 320",
+   "then": [
+    "FRE 310",
+    "FRE 311",
+    "FRE 332",
+    "FRE 335",
+    "FRE 336"
+   ],
+   "weight": 1.0,
+   "catalogue": "FRE 320: \"This course will prepare students for more extensive readings in advanced French literature courses.\""
+  }
+ ],
+ "language_sequence": {
+  "departments": [
+   "FRE",
+   "GER",
+   "SPA"
+  ],
+  "sequence_numbers": [
+   217,
+   218,
+   219
+  ],
+  "weight": 1.0,
+  "taught_in_english": [
+   "FRE 222",
+   "FRE 312",
+   "GER 222",
+   "GER 243",
+   "GER 322",
+   "GER 343"
+  ],
+  "judgement": "Planner judgement, not a catalogue rule: a course taught in the language and numbered 220 or above is placed after the plan's intermediate course (217/218/219) in that language. The catalogue lists no prerequisite for most of these courses."
+ },
+ "before_student_teaching": {
+  "department": "EDU",
+  "level": 3,
+  "student_teaching": [
+   "EDU 455",
+   "EDU 456",
+   "EDU 458",
+   "EDU 459"
+  ],
+  "catalogue": "Decision Point 2: \"completion of 300 level (methods) courses ... resulting in approval for a student teaching assignment EDU 455, 456, 458, or 459.\"",
+  "prefer_last_term": {
+   "weight": 4.0,
+   "judgement": "Planner judgement: student teaching (14 weeks full time) is preferably the last Fall/Winter term, so other Education courses come before it."
+  }
+ }
+}

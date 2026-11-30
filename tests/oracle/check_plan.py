@@ -55,8 +55,11 @@ EXCL = load("exclusions.json")
 GENERIC = re.compile(r"directed study|internship|special topics|senior thesis|independent study|research|practicum|student teaching|tutorial|topics in", re.I)
 
 PLACEHOLDERS = {}  # set per plan: unnamed required courses ("INS 901"), with their units
+ORDER_RULES = load("order-rules.json")
+PIECE = re.compile(r"^(.*) \((\d+)/(\d+)\)$")  # one 0.25-unit term of a multi-term item, e.g. "MUS 902 (3/6)"
 def units(c):
     if c == "FY 101": return 0.5
+    if PIECE.match(c): return 0.25
     if c in PLACEHOLDERS: return PLACEHOLDERS[c]["units"]
     return (CORE.get(c) or {}).get("units") or (CAT.get(c) or {}).get("units") or 1.0
 def dept(c): return c.split()[0]
@@ -259,19 +262,45 @@ def check(plan):
     if terms is None:
         if not plan.get("no_term_plan") and not plan.get("over_four_years"): p.append("term plan: missing")
         return p
-    when = {}
+    when, piece_terms = {}, {}
     for i, t in enumerate(terms):
         for c in t["courses"]:
+            pm = PIECE.match(c)
+            if pm:  # applied lessons / ensembles: n terms of 0.25 unit, one per term, all n present
+                base, k, n = pm.group(1), int(pm.group(2)), int(pm.group(3))
+                piece_terms.setdefault(base, []).append((k, n, i, t["kind"]))
+                continue
             if c in when: p.append(f"term plan: {c} placed twice")
             when[c] = (i, t)
+    for base, ps in piece_terms.items():
+        n = ps[0][1]
+        if base not in PLACEHOLDERS: p.append(f"term plan: {base} is split into terms but is not an unnamed item")
+        elif abs(n * 0.25 - PLACEHOLDERS[base]["units"]) > 1e-9: p.append(f"term plan: {base} split into {n} quarter-unit terms but is {PLACEHOLDERS[base]['units']} units")
+        if sorted(k for k, _, _, _ in ps) != list(range(1, n + 1)): p.append(f"term plan: {base} pieces missing or repeated")
+        if len({i for _, _, i, _ in ps}) != len(ps): p.append(f"term plan: two terms of {base} in the same term")
+        if any(kind == "Spring/May" for _, _, _, kind in ps): p.append(f"term plan: {base} placed in a Spring/May term")
+        when[base] = (min(i for _, _, i, _ in ps), terms[min(i for _, _, i, _ in ps)])
     for c in taken + ["FY 101"]:
         if c not in when: p.append(f"term plan: {c} is not placed in any term")
     for c in when:
         if c not in tset and c != "FY 101": p.append(f"term plan: {c} is placed but not in the course list")
+    # catalogue (EDU 403): "Course work is done in conjunction with student teaching" -> same term; that 0.5 unit sits on top
+    # of the 4-unit student-teaching course (flagged for the Education Department in the plan's notes)
+    with_st = set()
+    for e in ORDER_RULES["same_term"]:
+        part = [o for o in e["with_any"] if o in when]
+        if e["course"] in when and part:
+            if not any(when[o][0] == when[e["course"]][0] for o in part): p.append(f"same term: {e['course']} is not in the same term as student teaching {part} (catalogue)")
+            else: with_st.add(e["course"])
+    bst = ORDER_RULES["before_student_teaching"]  # catalogue Decision Point 2: 300-level methods courses before student teaching
+    for st in (o for o in bst["student_teaching"] if o in when):
+        for c in when:
+            if dept(c) == bst["department"] and level(c) == bst["level"] * 100 and when[c][0] >= when[st][0]:
+                p.append(f"order: {c} must be finished before student teaching {st} (catalogue Decision Point 2)")
     free_total = 0.0
     for i, t in enumerate(terms):
         here = t["courses"]; free = t["free"]; free_total += free
-        core_units = sum(units(c) for c in here if not extra_load(c))
+        core_units = sum(units(c) for c in here if not extra_load(c) and c not in with_st)
         all_units = sum(units(c) for c in here)
         if t["kind"] == "Spring/May":
             if core_units > 1 + 1e-9: p.append(f"load: {t['kind']} {t['calendar']} has {core_units:g} units (limit 1)")
@@ -285,8 +314,9 @@ def check(plan):
         if t["kind"] == "Winter" and i + 1 < len(terms) and terms[i + 1]["kind"] == "Spring/May":
             nx = terms[i + 1]
             if all_units + free + sum(units(c) for c in nx["courses"]) + nx["free"] > 5.5 + 1e-9: p.append(f"load: Winter+Spring {t['calendar']} over 5.5 units (extra tuition)")
-    if (free_total + sum(units(c) for c in when)) < (35 - plan.get("extra_units", 0)) - 0.01:
-        p.append(f"term plan: courses plus free units add to {free_total + sum(units(c) for c in when):g}, less than {35 - plan.get('extra_units', 0):g}")
+    placed_units = sum(units(c) for c in when)
+    if (free_total + placed_units) < (35 - plan.get("extra_units", 0)) - 0.01:
+        p.append(f"term plan: courses plus free units add to {free_total + placed_units:g}, less than {35 - plan.get('extra_units', 0):g}")
     if "FY 101" in when and when["FY 101"][0] != 0: p.append("term plan: First-Year Seminar is not in the first Fall")
     names = {"FALL": "Fall", "WINTER": "Winter", "MAY": "Spring/May"}
     for c, (i, t) in when.items():
@@ -307,7 +337,8 @@ def check(plan):
         for g in (PRE.get(c) or {}).get("all_of", []):
             if any(plc.get(o2) for o2 in g): continue
             opts = [o2 for o2 in g if o2 in when]
-            if opts and not any(when[o2][0] < i for o2 in opts):
+            conc = {f"{a.upper()} {b}" for a, b in re.findall(r"concurrent enrollment in ([A-Za-z]{2,5}) ?(\d{3})", (PRE.get(c) or {}).get("text", ""), re.I)}
+            if opts and not any(when[o2][0] < i or (o2 in conc and when[o2][0] == i) for o2 in opts):
                 p.append(f"prerequisite order: {c} ({t['kind']} {t['calendar']}) comes before or with its prerequisite {opts}")
         if c.startswith("HFA ") and c not in m_assign and t["year"] != 3: p.append(f"owner rule: Core HFA course {c} should be in Year 3, is in Year {t['year']}")
         if c in kn and "WL" in kn[c] and level(c) == 100 and t["year"] > 2: p.append(f"owner rule: language course {c} should be in Years 1-2, is in Year {t['year']}")

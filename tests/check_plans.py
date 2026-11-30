@@ -94,6 +94,12 @@ for mid in sorted(auto):
         no_w1_first = bool(terms) and not any("W1" in ks.get(c, ("", ""))[1] and terms[c] == (1, "Fall") for c in terms)
         results.append({"plan": label, "solved": True, "wl_not_year1_fall_winter": wl_not_ideal, "no_w1_first_fall": no_w1_first, "units": float(m.group(1)), "free": float(m.group(2)), "secs": secs,
                         "restricted": bad, "upper_level_open_choices": high, "no_schedule": "no four-year placement" in r.stdout})
+        # major's own 100-level courses in Years 1-2 (catalogue: 100/200-level courses are for first-year students and sophomores)
+        intro_late = [c for c, slot in taken if slot and re.match(r"[A-Z]+ 1\d\d", c) and c in terms and terms[c][0] > 2]
+        if intro_late: failures.append(f"{label}: major 100-level course after Year 2: {intro_late}")
+        if mid == "french-ba" and "FRE 320" in terms:  # FRE 320 prepares students for advanced French literature courses
+            early = [c for c in ("FRE 310", "FRE 311", "FRE 332", "FRE 335", "FRE 336") if c in terms and (terms[c][0], ["Fall", "Winter", "Spring/May"].index(terms[c][1])) <= (terms["FRE 320"][0], ["Fall", "Winter", "Spring/May"].index(terms["FRE 320"][1]))]
+            if early: failures.append(f"{label}: French literature course not after FRE 320: {early}")
         if mid == "business-ba" and t == "Finance":
             fin = {"BUSN 323", "BUSN 351", "ECO 234", "ECO 321", "ECO 333"}
             got = [c for c, slot in taken if slot == "track-three"]
