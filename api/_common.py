@@ -93,6 +93,9 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if not major_knowledge_overlap: cmd.append("--no-major-knowledge-overlap")
     if multi_knowledge: cmd.append("--multi-knowledge")
     if not schedule: cmd.append("--no-schedule")
+    import tempfile
+    plan_json = os.path.join(tempfile.gettempdir(), f"hcplan-{os.getpid()}-{abs(hash(tuple(cmd)))}.json")
+    cmd.append(f"--plan-json={plan_json}")
     try:
         r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=55, env={**os.environ, "PYTHONHASHSEED": "0"})  # same inputs -> same plan every time
     except subprocess.TimeoutExpired:
@@ -100,6 +103,18 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     m = re.search(r"units used = ([\d.]+).*FREE COURSES = ([\d.-]+)", r.stdout)
     if not m:
         return 500, {"error": "The planner could not solve this major.", "detail": r.stderr.strip().split("\n")[-1][:200]}
+    # independent oracle (tests/oracle/check_plan.py): every plan is re-checked from the data before a student sees it
+    oracle_problems = None
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "tests", "oracle"))
+        from check_plan import check as oracle_check
+        oracle_problems = oracle_check(json.load(open(plan_json)))
+        os.remove(plan_json)
+    except Exception as e:  # the oracle itself failed: say so rather than pass the plan silently
+        oracle_problems = [f"oracle could not run: {type(e).__name__}: {e}"]
+    if oracle_problems:
+        return 500, {"error": "The planner made a plan that the independent checker rejects, so it is not shown. Please tell your advisor or try another choice.",
+                     "checker_problems": oracle_problems[:10]}
     auto = json.load(open(AUTO[major]))
     unmodelled = unmodelled_lines(major, track)
     titles = course_titles(re.findall(r"^([A-Z]{2,5} \d{3}[A-Z]?)\s", r.stdout, re.M))
@@ -117,5 +132,5 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
                  "requirement_lines_not_modelled": unmodelled,
                  "requires_second_major": major == "education-secondary-ba",
                  "free_courses_is_overestimate": unmodelled > 0 or major == "education-secondary-ba",
-                 "titles": titles, "minors": minors, "minor_names": minor_names,
+                 "titles": titles, "checked_by_oracle": True, "minors": minors, "minor_names": minor_names,
                  "over_four_years": float(over.group(1)) if over else 0, "hs_language": hs_language if hs_language in LANG_NOTES else None, "plan_text": plan_text}
