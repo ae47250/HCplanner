@@ -1,0 +1,610 @@
+{
+ "_note": "Built by scripts/build-restricted.py from the 2026-27 catalogue text. The engine does not choose these courses for Core slots unless the major names them. 'why' quotes the catalogue.",
+ "ANTH 309": {
+  "title": "Research Practicum",
+  "why": {
+   "permission": "Prerequisite: permission of instructor."
+  }
+ },
+ "ARTD 357": {
+  "title": "Internship:",
+  "why": {
+   "off_campus": "ARTD 357 Internship: - Off-campus supervised experience in art."
+  }
+ },
+ "ARTD 457": {
+  "title": "Art Internship",
+  "why": {
+   "off_campus": "ARTD 457 Art Internship - Supervised off-campus educational experience in a professional environment."
+  }
+ },
+ "ARTH 457": {
+  "title": "Internship:",
+  "why": {
+   "off_campus": "ARTH 457 Internship: - Off-campus supervised experience in art history."
+  }
+ },
+ "BIO 357": {
+  "title": "Internship:",
+  "why": {
+   "off_campus": "BIO 357 Internship: - Off-campus supervised experience in biology."
+  }
+ },
+ "CHE 357": {
+  "title": "Internship:",
+  "why": {
+   "permission": "CHE 357 Internship: - Prerequisite: Permission of the instructor."
+  }
+ },
+ "CLA 234": {
+  "title": "Classical Literature in Translation",
+  "why": {
+   "permission": "Course can be repeated for credit with the permission of the instructor."
+  }
+ },
+ "CLA 345": {
+  "title": "Topics in Mediterranean Archaeology",
+  "why": {
+   "permission": "This course may be repeated for credit with the permission of the instructor."
+  }
+ },
+ "CLA 353": {
+  "title": "Advanced Topics in Ancient History",
+  "why": {
+   "permission": "This course may be repeated for credit with the permission of the instructor."
+  }
+ },
+ "CLA 366": {
+  "title": "Studies in Historiography",
+  "why": {
+   "permission": "May be repeated for credit with permission of instructor."
+  }
+ },
+ "COM 357": {
+  "title": "Internship",
+  "why": {
+   "off_campus": "COM 357 Internship - Off-campus supervised experience in Communication."
+  }
+ },
+ "CS 320": {
+  "title": "Topics in Software Development",
+  "why": {
+   "permission": "May be repeated for credit with permission of the instructor."
+  }
+ },
+ "CS 357": {
+  "title": "Internship",
+  "why": {
+   "off_campus": "CS 357 Internship - Off-campus supervised experience in computer science."
+  }
+ },
+ "DSCI 451": {
+  "title": "TDM Corporate Partners I",
+  "why": {
+   "permission": "Prerequisite: Permission of instructor."
+  }
+ },
+ "DSCI 452": {
+  "title": "TDM Corporate Partners II",
+  "why": {
+   "permission": "Prerequisite: Permission of instructor."
+  }
+ },
+ "EDU 310": {
+  "title": "Elementary Urban Experience",
+  "why": {
+   "travel": "Students will travel to urban placements to interact and teach students with diverse backgrounds."
+  }
+ },
+ "EDU 312": {
+  "title": "Secondary Urban Experience",
+  "why": {
+   "travel": "Students will travel to urban placements to interact and teach students with diverse backgrounds."
+  }
+ },
+ "EDU 330": {
+  "title": "Developmental Inquiry",
+  "why": {
+   "permission": "Prerequisite: EDU 221 and permission of instructor."
+  }
+ },
+ "EDU 403": {
+  "title": "Assessment in a Cultural Context",
+  "why": {
+   "permission": "0 Major GPA and permission of instructor."
+  }
+ },
+ "EDU 455": {
+  "title": "Student Teaching",
+  "why": {
+   "permission": "0 Major GPA and permission of instructor."
+  }
+ },
+ "EDU 456": {
+  "title": "Student Teaching -Elementary School",
+  "why": {
+   "permission": "0 Major GPA and permission of instructor."
+  }
+ },
+ "EDU 458": {
+  "title": "Integrated Student Teaching",
+  "why": {
+   "permission": "0 Major GPA and permission of instructor."
+  }
+ },
+ "EDU 459": {
+  "title": "Student Teaching: P-12 Environment",
+  "why": {
+   "permission": "0 Major GPA and permission of instructor."
+  }
+ },
+ "ENGR 357": {
+  "title": "Internship:",
+  "why": {
+   "off_campus": "ENGR 357 Internship: - Off-campus supervised experience in engineering."
+  }
+ },
+ "ENG 348": {
+  "title": "Shakespeare in England",
+  "why": {
+   "permission": "Permission of the instructor is required."
+  }
+ },
+ "ENG 350": {
+  "title": "Florence of Dante & Petrarch",
+  "why": {
+   "permission": "Permission of the instructor is required.",
+   "off_campus": "Taught in Florence in Spring Term in even-numbered years."
+  }
+ },
+ "ENG 353": {
+  "title": "Studies in Poetry",
+  "why": {
+   "permission": "May be repeated for additional credit, including additional credit toward the major or minor in English, with permission of the instructor."
+  }
+ },
+ "ENG 354": {
+  "title": "Studies in Fiction",
+  "why": {
+   "permission": "May be repeated for additional credit, including additional credit toward the major or minor in English, with permission of the instructor."
+  }
+ },
+ "ENG 355": {
+  "title": "Advanced Creative Writing Workshop",
+  "why": {
+   "permission": "May be repeated for additional credit, with permission of the instructor."
+  }
+ },
+ "ENG 356": {
+  "title": "Studies in Drama",
+  "why": {
+   "permission": "May be repeated for additional credit, including additional credit toward the major or minor in English, with permission of the instructor."
+  }
+ },
+ "ENG 357": {
+  "title": "Internship",
+  "why": {
+   "off_campus": "ENG 357 Internship - Off-campus supervised experience in English."
+  }
+ },
+ "ENG 358": {
+  "title": "Editing and Publishing Practicum",
+  "why": {
+   "permission": "May be repeated for credit with permission of instructor."
+  }
+ },
+ "ENV 457": {
+  "title": "Internship",
+  "why": {
+   "off_campus": "ENV 457 Internship - Off-campus supervised experience in environmental science; must involve active participation in environmental research or related activities."
+  }
+ },
+ "FRE 227": {
+  "title": "Off-Campus French Conversation",
+  "why": {
+   "permission": "Prerequisite: successful completion of 218 and permission of instructor.",
+   "off_campus": "FRE 227 Off-Campus French Conversation - Conducted in a French-speaking country."
+  }
+ },
+ "FRE 312": {
+  "title": "French Film Studies",
+  "why": {
+   "other_language": "Students will write papers in French."
+  }
+ },
+ "GEO 168": {
+  "title": "Exploring the Geo of National Parks",
+  "why": {
+   "permission": "Prerequisite: permission of the instructor.",
+   "travel": "GEO 168 Exploring the Geo of National Parks - This course travels to several National Parks in the American Southwest on a 3-week, camping and hiking excursion."
+  }
+ },
+ "GEO 240": {
+  "title": "Field Studies in Historical Geology",
+  "why": {
+   "permission": "Prerequisite: Permission of instructor."
+  }
+ },
+ "GEO 328": {
+  "title": "Physical Hydrogeology",
+  "why": {
+   "permission": "Prerequisite: a Geo 16X course and permission of the instructor."
+  }
+ },
+ "GEO 337": {
+  "title": "Geological Field Methods",
+  "why": {
+   "permission": "Prerequisites: a 16X course and permission of instructor."
+  }
+ },
+ "GEO 357": {
+  "title": "Internship",
+  "why": {
+   "off_campus": "GEO 357 Internship - Off campus supervised experience in geology"
+  }
+ },
+ "GEO 457": {
+  "title": "Internship",
+  "why": {
+   "permission": "Prerequisite: Permission of instructor.",
+   "off_campus": "GEO 457 Internship - Off-campus supervised field experience in geology."
+  }
+ },
+ "GER 223": {
+  "title": "Cities and Regions",
+  "why": {
+   "permission": "May be repeated for credit with permission of instructor.",
+   "other_language": "GER 223 Cities and Regions - Taught in German."
+  }
+ },
+ "GER 226": {
+  "title": "Off Campus German Conversation",
+  "why": {
+   "permission": "May be repeated for credit with permission of instructor.",
+   "off_campus": "GER 226 Off Campus German Conversation - Total immersion in a German-speaking country.",
+   "travel": "Focus is on experiencing everyday life, travel to different places and practice oral communications and presentations."
+  }
+ },
+ "GER 228": {
+  "title": "German Conversation",
+  "why": {
+   "permission": "May be repeated for credit with permission of instructor."
+  }
+ },
+ "GER 241": {
+  "title": "German Americans and Social Justice",
+  "why": {
+   "other_language": "GER 241 German Americans and Social Justice - Taught in German and English."
+  }
+ },
+ "GER 244": {
+  "title": "Intercultural Communication",
+  "why": {
+   "other_language": "GER 244 Intercultural Communication - Taught in German."
+  }
+ },
+ "GER 245": {
+  "title": "Crossing Boundaries",
+  "why": {
+   "other_language": "GER 245 Crossing Boundaries - Taught in German."
+  }
+ },
+ "GER 248": {
+  "title": "German for the Professions",
+  "why": {
+   "other_language": "GER 248 German for the Professions - Taught in German."
+  }
+ },
+ "GER 322": {
+  "title": "German Film Studies",
+  "why": {
+   "other_language": "Students will write papers in German."
+  }
+ },
+ "GER 323": {
+  "title": "Advanced Cities and Regions",
+  "why": {
+   "permission": "May be repeated for credit with permission of instructor.",
+   "other_language": "GER 323 Advanced Cities and Regions - Taught in German."
+  }
+ },
+ "GER 326": {
+  "title": "Adv. Off Campus German Conversation",
+  "why": {
+   "permission": "May be repeated for credit with permission of instructor.",
+   "off_campus": "Off Campus German Conversation - Total immersion in a German \u00acspeaking country.",
+   "travel": "Focus is on experiencing everyday life, travel to different places and practice advanced oral communications and presentations."
+  }
+ },
+ "GER 328": {
+  "title": "Adv. On Campus German Conversation",
+  "why": {
+   "permission": "Prerequisite: GER 218 and at least one more upper-division course at the 200-level above 218 May be repeated for credit with permission of instructor."
+  }
+ },
+ "GER 341": {
+  "title": "Adv. German Americans/Social Justic",
+  "why": {
+   "other_language": "German Americans/Social Justic - Taught in German and English."
+  }
+ },
+ "GER 343": {
+  "title": "Interdisciplinary Works in German",
+  "why": {
+   "permission": "May be repeated for credit with permission of instructor."
+  }
+ },
+ "GER 344": {
+  "title": "Adv. Intercultural Communication",
+  "why": {
+   "permission": "Maybe repeated for credit with permission of instructor.",
+   "other_language": "Intercultural Communication - Taught in German."
+  }
+ },
+ "GER 345": {
+  "title": "Adv. Crossing Boundaries",
+  "why": {
+   "permission": "May be repeated for credit with permission of instructor.",
+   "other_language": "Crossing Boundaries - Taught in German."
+  }
+ },
+ "GER 348": {
+  "title": "Adv. German for the Professions",
+  "why": {
+   "other_language": "German for the Professions - Taught in German."
+  }
+ },
+ "GER 357": {
+  "title": "Internshp",
+  "why": {
+   "off_campus": "GER 357 Internshp - Off-campus supervised experience in German."
+  }
+ },
+ "HMS 357": {
+  "title": "Internship",
+  "why": {
+   "off_campus": "HMS 357 Internship - Off-campus supervised experience in Health and Movement Studies."
+  }
+ },
+ "HIS 232": {
+  "title": "Studies in American Indian History",
+  "why": {
+   "permission": "May be repeated for credit with the permission of the instructor."
+  }
+ },
+ "HIS 234": {
+  "title": "Studies in American Cult. Hist",
+  "why": {
+   "permission": "May be repeated for credit with permission of instructor."
+  }
+ },
+ "HIS 265": {
+  "title": "Studies in World History:",
+  "why": {
+   "permission": "May be repeated for credit with permission of instructor."
+  }
+ },
+ "HIS 330": {
+  "title": "History of American Thought",
+  "why": {
+   "permission": "May be repeated for credit with permission of instructor."
+  }
+ },
+ "HIS 353": {
+  "title": "Advanced Topics in Ancient History",
+  "why": {
+   "permission": "This course may be repeated for credit with the permission of the instructor."
+  }
+ },
+ "HIS 357": {
+  "title": "Internship",
+  "why": {
+   "off_campus": "HIS 357 Internship - Off-campus supervised experience in History."
+  }
+ },
+ "HIS 359": {
+  "title": "Medieval and Renaissance Florence",
+  "why": {
+   "off_campus": "HIS 359 Medieval and Renaissance Florence - An off-campus history course in Florence, Italy, during spring term."
+  }
+ },
+ "HIS 366": {
+  "title": "Studies in Historiography",
+  "why": {
+   "permission": "May be repeated for credit with the permission of the instructor."
+  }
+ },
+ "INS 357": {
+  "title": "Internship",
+  "why": {
+   "off_campus": "INS 357 Internship - An off-campus experience in international studies, arranged by the student and subject to approval by the Department."
+  }
+ },
+ "KIP 355": {
+  "title": "Certified Nursing Assistant Prep",
+  "why": {
+   "permission": "Prerequisite: Permission of instructor."
+  }
+ },
+ "KIP 357": {
+  "title": "Internship:",
+  "why": {
+   "off_campus": "KIP 357 Internship: - Off-campus field experience of applied nature in Kinesiology and Integrative Physiology, recreation/fitness leadership, or coaching."
+  }
+ },
+ "MUS 001": {
+  "title": "Instrument Ensemble",
+  "why": {
+   "permission": "MUS 001 Instrument Ensemble - By permission of instructor only."
+  }
+ },
+ "MUS 002": {
+  "title": "Choral Ensemble",
+  "why": {
+   "permission": "MUS 002 Choral Ensemble - By permission of instructor only."
+  }
+ },
+ "MUS 003": {
+  "title": "Applied Music",
+  "why": {
+   "permission": "MUS 003 Applied Music - By permission of instructor."
+  }
+ },
+ "MUS 071": {
+  "title": "Private Piano",
+  "why": {
+   "permission": "MUS 071 Private Piano - y permission of instructor only."
+  }
+ },
+ "MUS 073": {
+  "title": "Private Voice",
+  "why": {
+   "permission": "MUS 073 Private Voice - By permission of instructor only."
+  }
+ },
+ "MUS 074": {
+  "title": "Instrument",
+  "why": {
+   "permission": "MUS 074 Instrument - By permission of instructor only."
+  }
+ },
+ "MUS 101": {
+  "title": "Concert Band",
+  "why": {
+   "permission": "Open to all students with instructor's permission."
+  }
+ },
+ "MUS 102": {
+  "title": "College Choir",
+  "why": {
+   "permission": "Open to all students with instructor's permission."
+  }
+ },
+ "MUS 104": {
+  "title": "Chamber Orchestra",
+  "why": {
+   "permission": "Open to all students with instructor's permission."
+  }
+ },
+ "NUR 310": {
+  "title": "Found. for Prof Nursing Practice",
+  "why": {
+   "permission": "Prerequisite: Permission of instructor."
+  }
+ },
+ "NUR 311": {
+  "title": "Nursing Leadership and Management",
+  "why": {
+   "permission": "Prerequisite: Permission of instructor."
+  }
+ },
+ "NUR 316": {
+  "title": "Community Health Nursing",
+  "why": {
+   "permission": "Prerequisite: Permission of instructor."
+  }
+ },
+ "PHI 357": {
+  "title": "Internship",
+  "why": {
+   "off_campus": "PHI 357 Internship - Off-campus supervised experience in philosophy."
+  }
+ },
+ "PHY 357": {
+  "title": "Internship:",
+  "why": {
+   "off_campus": "PHY 357 Internship: - Off-campus supervised experience in physics"
+  }
+ },
+ "PSY 309": {
+  "title": "Research Practicum",
+  "why": {
+   "permission": "Prerequisite: Permission of instructor."
+  }
+ },
+ "SOC 309": {
+  "title": "Research Practicum",
+  "why": {
+   "permission": "Prerequisite: permission of instructor."
+  }
+ },
+ "SOC 357": {
+  "title": "Internship",
+  "why": {
+   "off_campus": "SOC 357 Internship - Off-campus supervised field experience of a sociological nature, arranged by the student and subject to the approval of an instructor."
+  }
+ },
+ "SPA 229": {
+  "title": "Off-Campus Spanish Conv. & Culture",
+  "why": {
+   "permission": "Prerequisite: SPA 219 or placement above 219 and permission of the instructor.",
+   "off_campus": "SPA 229 Off-Campus Spanish Conv."
+  }
+ },
+ "SPA 337": {
+  "title": "Latin American Lit. and Culture",
+  "why": {
+   "permission": "May be repeated for credit with permission of instructor."
+  }
+ },
+ "SPA 357": {
+  "title": "Internship:",
+  "why": {
+   "off_campus": "SPA 357 Internship: - Off-campus supervised experience in Spanish."
+  }
+ },
+ "THR 051": {
+  "title": "Theatre Laboratory",
+  "why": {
+   "permission": "Permission of Instructor required."
+  }
+ },
+ "THR 232": {
+  "title": "Theatrical Design",
+  "why": {
+   "permission": "May be repeated for additional credit with permission of instructor."
+  }
+ },
+ "THR 309": {
+  "title": "Stage Management Seminar",
+  "why": {
+   "permission": "Prerequisite: THR 121 and permission of instructor."
+  }
+ },
+ "THR 348": {
+  "title": "Shakespeare in England",
+  "why": {
+   "permission": "Permission of the instructor is required."
+  }
+ },
+ "THR 457": {
+  "title": "Internship",
+  "why": {
+   "off_campus": "THR 457 Internship - Entry-level off-campus experience with an established commercial or LORT theatre, arranged by senior-level student and approved by theatre faculty."
+  }
+ },
+ "THS 224": {
+  "title": "Great Spiritual Figures",
+  "why": {
+   "permission": "May be repeated for credit with permission of the instructor."
+  }
+ },
+ "THS 225": {
+  "title": "Great Spiritual Questions",
+  "why": {
+   "permission": "May be repeated for credit with permission of the instructor."
+  }
+ },
+ "THS 341": {
+  "title": "Early Christianity in Italy",
+  "why": {
+   "off_campus": "THS 341 Early Christianity in Italy - An off-campus course in Italy focusing on the development of Christianity in Italy from the apostolic times through the Renaissance with particular attention to religious figures, religious art and architecture, and religious movements."
+  }
+ },
+ "THS 357": {
+  "title": "Internship",
+  "why": {
+   "off_campus": "THS 357 Internship - Off-campus supervised experience in theology."
+  }
+ }
+}

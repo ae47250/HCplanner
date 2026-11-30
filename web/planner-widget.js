@@ -79,6 +79,7 @@ document.body.append(root);
 const $ = (id) => root.querySelector("#" + id);
 let majors = [];
 let prefill = "";
+let prefillTrack = "";
 let candidates = [];
 
 function esc(s) {
@@ -100,10 +101,19 @@ function onMajor() {
   const m = majors.find((x) => x.id === $("major").value);
   const tracks = m ? m.tracks || [] : [];
   $("trackBox").hidden = tracks.length === 0;
-  $("track").innerHTML = tracks.map((t) => `<option>${esc(t)}</option>`).join("");
-  $("go").disabled = !m;
+  // no concentration is chosen for the student: they pick one (or ChatGPT passes the one they named)
+  $("track").innerHTML = `<option value="">Choose a concentration</option>` + tracks.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+  if (prefillTrack && tracks.includes(prefillTrack)) $("track").value = prefillTrack;
+  prefillTrack = "";
+  checkReady();
+}
+function checkReady() {
+  const m = majors.find((x) => x.id === $("major").value);
+  const needsTrack = m && (m.tracks || []).length > 0;
+  $("go").disabled = !m || (needsTrack && !$("track").value);
 }
 $("major").addEventListener("change", onMajor);
+$("track").addEventListener("change", checkReady);
 
 function termRows(planText) {
   // One entry per term: { year, term, courses, free }. Fractions under 1 free unit are dropped (they come from quarter-unit courses).
@@ -151,6 +161,15 @@ function notes(planText) {
   return planText.slice(i).split("\n").slice(1).map((l) => l.replace(/^\s*\d+\.\s*/, "").trim()).filter(Boolean);
 }
 
+function courseList(d, kinds) {
+  const t = d.titles || {};
+  const codes = Object.keys(kinds);
+  if (!codes.length) return "";
+  const row = (c) => `<tr><td class="t">${esc(c)}</td><td>${esc(t[c] || "")}</td><td class="muted">${kinds[c] === "major" ? "Major" : "Core"}</td></tr>`;
+  const major = codes.filter((c) => kinds[c] === "major"), core = codes.filter((c) => kinds[c] !== "major");
+  return `<details><summary>Course names (${codes.length})</summary><table>${major.concat(core).map(row).join("")}</table></details>`;
+}
+
 function showForm(show) {
   root.querySelectorAll(".formpart").forEach((el) => { el.hidden = !show; });
   $("summary").hidden = show;
@@ -173,12 +192,15 @@ function render(result, args) {
   const kinds = courseKinds(d.plan_text || "");
   const years = [1, 2, 3, 4].map((y) => yearBlock(rows, y, args.entry_year, kinds)).join("");
   $("out").innerHTML = `
-    <p class="big">${upper ? "At most " : ""}${esc(d.free_courses)} of 35 <span class="bigsub">classes are your choice</span></p>
+    ${Number(d.free_courses) < 0
+      ? `<p class="big">0 of 35 <span class="bigsub">classes are your choice</span></p><div class="warn">This plan needs ${esc(d.units_used)} units, ${esc(-Number(d.free_courses))} more than the 35 you need to graduate. Ask your advisor how to fit it in: it can mean an extra-heavy term or extra tuition.</div>`
+      : `<p class="big">${upper ? "At most " : ""}${esc(d.free_courses)} of 35 <span class="bigsub">classes are your choice</span></p>`}
     ${(() => { const fr = Math.round((Number(d.free_courses) % 1) * 100) / 100; return fr > 0 ? `<p class="muted">The extra ${String(fr).replace(/^0/, "")} is room for short part-unit classes, such as fitness or music.</p>` : ""; })()}
     ${upper ? `<div class="warn">This planner doesn't include every requirement for this major yet. Expect fewer choices than shown.</div>` : ""}
     ${d.requires_second_major ? `<div class="warn">This major also needs a second major in a teaching subject. That is not in this plan.</div>` : ""}
     ${rows.length ? `<div class="legend"><span class="chip major">Major</span><span class="chip core">Core</span><span class="chip free">your choice</span></div>` + years
       : `<div class="warn">No four-year schedule fits this plan. See the notes below and talk to your advisor.</div>`}
+    ${courseList(d, kinds)}
     <details><summary>Fine print${ns.length ? " and advisor notes (" + ns.length + ")" : ""}</summary>
       <p class="muted">The order of classes is a suggestion. Where the Core offers many choices, the class shown is one example. This number counts each class once; if the Registrar lets some classes count for both the major and the Core, you get a few more choices.</p>
       ${ns.length ? `<ol>${ns.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
@@ -199,6 +221,9 @@ app.ontoolresult = (result) => {
   if (Array.isArray(d.majors)) {
     majors = d.majors;
     prefill = d.prefill_major || "";
+    prefillTrack = d.prefill_track || "";
+    if (d.prefill_entry_year) $("term").value = String(d.prefill_entry_year);
+    if (d.prefill_math) { const r = root.querySelector(`input[name="math"][value="${d.prefill_math}"]`); if (r) r.checked = true; }
     candidates = Array.isArray(d.major_candidates) ? d.major_candidates : [];
     fillMajors();
   }
@@ -213,7 +238,10 @@ $("go").addEventListener("click", async () => {
     entry_year: Number($("term").value),
     math_placement: root.querySelector('input[name="math"]:checked').value
   };
-  if (m && m.tracks && m.tracks.length) args.track = $("track").value;
+  if (m && m.tracks && m.tracks.length) {
+    if (!$("track").value) return;  // a concentration must be chosen
+    args.track = $("track").value;
+  }
   $("go").disabled = true;
   $("go").textContent = "Planning…";
   $("out").innerHTML = "";

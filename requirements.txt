@@ -1,2 +1,2 @@
-pulp>=2.8,<3
-highspy
+pulp==2.9.0
+highspy==1.16.0

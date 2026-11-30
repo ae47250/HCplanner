@@ -31,6 +31,12 @@ The gain comes from overlap: choosing Core courses that also count toward the ma
   Skills: W1, W2, S, CP, QL, HW. First-Year Seminar 0.5 unit.
 - Course-to-Core tags: each course description ("Satisfies / Partially satisfies X in the Hanover Core").
 - Major requirements: HC-PF program cards.
+- Catalogue text: `data/2026-27/catalogue-2026-27.txt`, made from HC-PF's `public/evidence/catalog.pdf` with `pdftotext -layout`
+  (PDF SHA-256 2dbd9518f577807ec34551f25f34f0e1c9d4d9e40e3448ebf5e1a1108eaa92a8; text SHA-256 7747cadb..., the value recorded in core-map.json).
+  The build scripts read this text file.
+- Courses a student can't simply sign up for (instructor's permission, abroad or off campus, travel, taught in another language):
+  `scripts/build-restricted.py` -> `data/2026-27/restricted-courses.json`. The engine never picks one for the Core unless the major names it
+  or draws from its department.
 
 ## Open rules (do not guess)
 
@@ -89,3 +95,11 @@ When the automatic converter cannot read a card line but the card text plainly s
 - PHY 408 and 409 (two halves of one thesis) are planned in separate terms.
 - The term-plan heading says Core courses shown are one example choice; the Education Program note appears only for education majors; the tool headline repeats that the number assumes major courses may also count toward Core Knowledge areas.
 - Not fixed: ECO 113/114 "recommended by sophomore year" and CS 220/223 recommendations are not forced; stacked alternate-year courses (Anthropology) are flagged one by one only; Music, English, Anthropology still have unmodelled "N other courses" lines (headline says AT MOST).
+
+## Fixes after the Finance failure (Nov 29, 2026)
+- A live chat asked for Business with a Finance concentration and got a no-concentration plan. Cause: the chat could pass only the major, and the form pre-selected "Business (no track)". Now the chat passes the concentration, start year and math level the student said, and the form has no concentration pre-selected; "Show my plan" stays off until one is chosen.
+- Instructions to ChatGPT now start with what HCplanner cannot do and forbid writing plans, course lists or PDFs by hand (OpenAI: keep the key points in the first 512 characters).
+- Core choices: no course needing permission, taught abroad, involving travel or taught in another language (ENG 350 in Florence was in 10 of 68 plans, FRE 312 in 35); among equal-cost courses the engine now prefers lower-level ones. Free-course numbers unchanged for all 68 plans.
+- The card lists course names, and a plan over 35 units (Nursing, 35.5) says so in words instead of "-0.5 of 35".
+- Solver versions fixed (requirements.txt) so the server picks the same courses as the tests.
+- Tests: `python3 tests/check_plans.py` (every plan) and `tests/cases.md` (cases to replay in ChatGPT after each release).

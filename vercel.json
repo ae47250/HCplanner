@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "api/plan.py": { "maxDuration": 60, "excludeFiles": "{results/**,scripts/**,node_modules/**}" },
-    "api/majors.py": { "excludeFiles": "{results/**,scripts/**,node_modules/**}" }
+    "api/plan.py": { "maxDuration": 60, "excludeFiles": "{results/**,scripts/**,tests/**,node_modules/**,data/2026-27/catalogue-2026-27.txt}" },
+    "api/majors.py": { "excludeFiles": "{results/**,scripts/**,tests/**,node_modules/**,data/2026-27/catalogue-2026-27.txt}" }
   }
 }

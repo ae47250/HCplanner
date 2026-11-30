@@ -79,6 +79,18 @@ for c in universe:
     if (OFFER.get(c) or {}).get("pattern") == "rare" and c not in _named_all:
         P += x[c] == 0
 
+# courses a student cannot simply sign up for (instructor's permission, taught abroad or off campus, travel, done in another
+# language; data/2026-27/restricted-courses.json, built from the catalogue) are never chosen unless a major slot names them
+# or comes from their department
+RESTRICTED = {c for c in json.load(open("data/2026-27/restricted-courses.json")) if not c.startswith("_")}
+_major_depts = {d for t in major["slots"] for d in (t.get("departments") or ([t["department"]] if t.get("department") else []))}
+for c in universe:  # a course in a department the major draws from stays allowed (a German major takes courses taught in German)
+    if c in RESTRICTED and c not in _named_all and dept(c) not in _major_depts:
+        P += x[c] == 0
+# tie-break: among courses that cost the same, prefer lower-level ones for the Core and other open choices
+# (a first-year student is better served by a 100-level Core course than a 300-level one; tiny weight, never changes the units used)
+P.setObjective(P.objective + 0.0002 * pulp.lpSum((level(c) // 100 - 1) * x[c] for c in universe if c not in _named_all))
+
 # a course that appears in a Core list but has no 2026-27 catalogue entry cannot be shown to be offered: never chosen unless a major slot names it
 NODESC = {c for c, v in CORE.items() if not v.get("has_2026_27_description") and c not in CATALOGUE_COURSES}
 NOMAJOR = json.load(open("data/2026-27/not-for-major.json"))  # "Does not count toward the major": never used to fill an open department slot

@@ -7,6 +7,17 @@ HAND = {os.path.basename(f)[:-5]: f for f in glob.glob(os.path.join(ROOT, "data/
 MATH = ("basic", "precalc", "calc")
 
 
+_TITLES = None
+def course_titles(codes):
+    """Catalogue title of each course code, for the student-facing course list (FY 101 is the First-Year Seminar)."""
+    global _TITLES
+    if _TITLES is None:
+        _TITLES = {c: v.get("title") for c, v in json.load(open(os.path.join(ROOT, "data/2026-27/core-map.json")))["courses"].items() if v.get("title")}
+        _TITLES.update({c: v["title"] for c, v in json.load(open(os.path.join(ROOT, "data/2026-27/catalogue-courses.json"))).items() if v.get("title")})
+        _TITLES["FY 101"] = "First-Year Seminar"
+    return {c: _TITLES[c] for c in dict.fromkeys(list(codes) + ["FY 101"]) if c in _TITLES}
+
+
 def spec_path(major_id):
     return HAND.get(major_id) or AUTO.get(major_id)
 
@@ -54,6 +65,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         return 500, {"error": "The planner could not solve this major.", "detail": r.stderr.strip().split("\n")[-1][:200]}
     auto = json.load(open(AUTO[major]))
     unmodelled = 0 if major in HAND else len(auto.get("unparsed", []))
+    titles = course_titles(re.findall(r"^([A-Z]{2,5} \d{3}[A-Z]?)\s", r.stdout, re.M))
     plan_text = "\n".join(l for l in r.stdout.split("\n") if not l.startswith(("Running HiGHS", "Includes third-party")))
     plan_text = plan_text.replace("re-run with --no-major-knowledge-overlap", "ask again with major_knowledge_overlap = false").replace("--multi-knowledge", "multi_knowledge = true")
     return 200, {"major": major, "name": spec.get("name", major), "track": track, "math_placement": math,
@@ -61,4 +73,4 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
                  "requirement_lines_not_modelled": unmodelled,
                  "requires_second_major": major == "education-secondary-ba",
                  "free_courses_is_overestimate": unmodelled > 0 or major == "education-secondary-ba",
-                 "plan_text": plan_text}
+                 "titles": titles, "plan_text": plan_text}

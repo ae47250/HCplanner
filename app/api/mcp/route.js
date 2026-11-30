@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v7.html";
+const FORM_URI = "ui://hcplanner/planner-v8.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -33,20 +33,37 @@ function majorCandidates(majors, raw) {
   return q ? majors.filter(m => norm(m.name).includes(q)).map(m => m.id).slice(0, 6) : [];
 }
 
+// Match what the model passed ("finance", "Finance concentration", "the finance track") to one track name, or "" if not exactly one.
+function matchTrack(tracks, raw, majorName = "") {
+  if (!raw || !tracks || !tracks.length) return "";
+  const norm = x => String(x).toLowerCase().replace(/\(.*?\)/g, " ").replace(/[^a-z0-9&]+/g, " ").replace(/\b(the|track|concentration|emphasis|option|version)\b/g, " ").trim().replace(/\s+/g, " ");
+  // drop the major's own name ("Business finance" -> "finance"; "business" alone names no concentration)
+  const majorWords = new Set(norm(majorName).replace(/\b(ba|bs)\b/g, " ").split(" ").filter(Boolean));
+  const q = norm(raw).split(" ").filter(w => !majorWords.has(w)).join(" ");
+  if (!q) return "";
+  // the "no concentration" version is chosen only when the student said so ("none", "no track", "general")
+  const plain = tracks.filter(t => /\bno track\b/i.test(t));
+  if (/^(no|none|general|no concentration|without one)$/.test(q)) return plain.length === 1 ? plain[0] : "";
+  tracks = tracks.filter(t => !plain.includes(t));
+  const same = tracks.filter(t => norm(t) === q);
+  if (same.length === 1) return same[0];
+  const part = tracks.filter(t => norm(t).includes(q) || q.includes(norm(t)));
+  return part.length === 1 ? part[0] : "";
+}
+
 async function getJson(origin, path, init) {
   const response = await fetch(origin + path, init);
   const body = await response.json().catch(() => ({ error: "The planner returned an unreadable answer." }));
   return { ok: response.ok, body };
 }
 
-const INSTRUCTIONS = `You are HCplanner, for Hanover College first-year students (about 18). Plain words, short sentences.
-HCplanner shows a four-year plan for one major plus the Hanover Core, and how many of the 35 course units are left for the student to choose.
+const INSTRUCTIONS = `You are HCplanner, for Hanover College students. Only the HCplanner form makes a plan. Never write a plan, schedule, course list, term-by-term layout or PDF yourself, and never call your own work an HCplanner result. HCplanner plans ONE major (with its concentration) plus the Hanover Core. It does not do minors, double majors, transfer or AP credit, registration, or checking which courses run in a term. If asked, say plainly "HCplanner can't do that yet" and suggest the advisor.
 How to work:
-1. For the student's first message, call open_planner. If they named a major, pass its id. If they asked a question ("who are you", "what do you do", "what's in the Econ major?"), answer it in one or two sentences first, then call open_planner.
-2. The student answers the questions (start term, major, concentration, math placement) in the form. Never ask these in chat and never guess them. You cannot make a plan yourself; only the form can.
-3. After the student presses "Show my plan", the result appears in the card and is shared with you. Answer follow-up questions from it. If they want a different major, term or math level, tell them to change it in the form, or call open_planner again.
-4. Say the plan is a suggestion and must be confirmed with an advisor and the Registrar. If the card says "At most", the real number is lower.
-Do not offer to register the student, check course offerings, or look up courses already taken. HCplanner cannot do those.`;
+1. For the student's first message, call open_planner. Pass only what the student actually said: major, concentration, start year, math placement. Never guess. If they asked a question first, answer it in one or two sentences, then call open_planner.
+2. The student checks the answers in the form and presses "Show my plan". Do not ask these questions in chat.
+3. The result appears in the card and is shared with you. Answer follow-up questions from it only. For a different major, concentration, term or math level, call open_planner again.
+4. Say the plan is a suggestion to confirm with an advisor and the Registrar. If the card says "At most", the real number is lower.
+Plain words, short sentences; students are about 18.`;
 
 async function handle(request) {
   // Rate limit: active only once a rule with this id exists in the Vercel dashboard (Firewall > Rules). Until then requests pass.
@@ -76,8 +93,13 @@ async function handle(request) {
     }));
     server.registerTool("open_planner", {
       title: "Open the HCplanner form",
-      description: "Show the HCplanner form to the student. Call this for the student's first message (\"start\", \"who are you\", \"what do you do\", a major name, or any planning request), and whenever they want a new or changed plan. Pass major only if the student named one (use a major id from the list this tool returns). The student fills in the start term, major, concentration and math placement in the form; never guess these.",
-      inputSchema: z.object({ major: z.string().optional().describe("Major id, e.g. economics-ba, only if the student named a major") }),
+      description: "Show the HCplanner form to the student. Call this for the student's first message (\"start\", \"who are you\", \"what do you do\", a major name, or any planning request), and whenever they want a new or changed plan. Fill in major, track, entry_year and math_placement only with what the student actually said; leave the rest out. The form shows those answers already chosen, and the student checks them and presses Show my plan.",
+      inputSchema: z.object({
+        major: z.string().optional().describe("Major id, e.g. economics-ba, only if the student named a major"),
+        track: z.string().optional().describe("Concentration (track) exactly as the student said it, e.g. Finance; only if they named one"),
+        entry_year: z.number().int().min(2026).max(2030).optional().describe("Fall the student starts, 2026 to 2030; only if they said it"),
+        math_placement: z.enum(["basic", "precalc", "calc"]).optional().describe("Only if the student said their placement: basic (not taken / not sure), precalc, calc")
+      }),
       _meta: { ui: { resourceUri: FORM_URI }, "openai/outputTemplate": FORM_URI, "openai/toolInvocation/invoking": "Opening the planner…", "openai/toolInvocation/invoked": "Planner ready." }
     }, async args => {
       const { ok, body } = await getJson(origin, "/api/majors");
@@ -85,7 +107,13 @@ async function handle(request) {
       const majors = body.majors.map(m => ({ id: m.id, name: m.name, tracks: m.tracks }));
       const prefill = matchMajor(majors, args.major);
       const candidates = majorCandidates(majors, args.major);
-      return text("The HCplanner form is now showing. The student will choose the start term, major, concentration and math placement there and press \"Show my plan\". Do not guess these answers and do not describe a plan yet. In one short sentence, tell the student to fill in the form.", { majors, prefill_major: prefill, major_candidates: candidates });
+      const m = majors.find(x => x.id === prefill);
+      const prefillTrack = m ? matchTrack(m.tracks, args.track, m.name) : "";
+      const unmatched = args.track && m && m.tracks.length && !prefillTrack ? ` The concentration "${args.track}" did not match one of: ${m.tracks.join("; ")}. The student picks it in the form.` : "";
+      const year = Number.isInteger(args.entry_year) && args.entry_year >= 2026 && args.entry_year <= 2030 ? args.entry_year : null;
+      const math = ["basic", "precalc", "calc"].includes(args.math_placement) ? args.math_placement : null;
+      return text("The HCplanner form is now showing, with the answers the student gave already chosen. The student checks them, fills in anything missing and presses \"Show my plan\". Do not describe a plan yet. In one short sentence, tell the student to check the form and press Show my plan." + unmatched,
+        { majors, prefill_major: prefill, major_candidates: candidates, prefill_track: prefillTrack, prefill_entry_year: year, prefill_math: math });
     });
     server.registerTool("list_majors", {
       description: "List every Hanover College major with its versions (tracks) and whether all of its requirements are counted yet. Use it to answer questions about which majors exist; to plan, call open_planner.",
@@ -120,7 +148,8 @@ async function handle(request) {
       const why = body.requirement_lines_not_modelled > 0
         ? `${body.requirement_lines_not_modelled} requirement(s) of this major are not counted yet`
         : "part of what this major requires is not in the plan";
-      const headline = upper
+      const over = body.free_courses < 0 ? `${body.name}${body.track ? " - " + body.track : ""}: this plan needs ${body.units_used} units, ${-body.free_courses} more than the 35 needed to graduate, so no classes are left for the student's own choice. Taking that many units can mean an extra term or extra tuition; the student should ask the advisor.` : "";
+      const headline = over ? over : upper
         ? `${body.name}${body.track ? " - " + body.track : ""}: AT MOST ${body.free_courses} free courses of 35. This is an upper limit, not an estimate: ${why}, so the real number is lower (see the notes below).${second}`
         : `${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} free courses of 35.`;
       const overlap = args.major_knowledge_overlap === true
