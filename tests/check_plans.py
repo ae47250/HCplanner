@@ -58,8 +58,10 @@ def major_depts(spec, track):
     slots = (spec.get("common") or spec.get("slots") or []) + ((spec.get("tracks") or {}).get(track) or [])
     return {d for s in slots for d in (s.get("departments") or ([s["department"]] if s.get("department") else []))}
 
+ADDITIONS = json.load(open("data/2026-27/major-additions.json"))
 def named(spec, track):
-    slots = (spec.get("common") or spec.get("slots") or []) + ((spec.get("tracks") or {}).get(track) or [])
+    add = [x for x in (ADDITIONS.get(spec.get("id")) or {}).get("slots", []) if not x.get("tracks") or track in x["tracks"]]  # runtime additions name courses too
+    slots = (spec.get("common") or spec.get("slots") or []) + ((spec.get("tracks") or {}).get(track) or []) + add
     out = set()
     for s in slots:
         out |= set(s.get("courses") or [])

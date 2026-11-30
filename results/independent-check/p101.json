@@ -1,0 +1,1415 @@
+[
+ {
+  "program": "English",
+  "kind": "major",
+  "degree": null,
+  "parent": null,
+  "page": 103,
+  "quote": "Major: Students must select either the Literary Studies or Creative Writing track. No more than one 100-level course may count toward the major.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "tracks",
+    "courses": [],
+    "from": "Literary Studies Track or Creative Writing Track"
+   }
+  ],
+  "cognates": [],
+  "total_stated": null,
+  "other_rules": [
+   "No more than one 100-level course may count toward the major."
+  ],
+  "unclear": []
+ },
+ {
+  "program": "Literary Studies Track",
+  "kind": "track",
+  "degree": null,
+  "parent": "English",
+  "page": 103,
+  "quote": "Literary Studies Track: Ten English courses, including—240; not less than three or more than four of the following: 243, 244, 245, 246 and 247; one from 353, 354, and 356; either 461 or 471. Total of 10 English courses.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "ENG 240"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 3,
+    "unit": "courses",
+    "courses": [
+     "ENG 243",
+     "ENG 244",
+     "ENG 245",
+     "ENG 246",
+     "ENG 247"
+    ],
+    "conditions": "not less than three or more than four"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "ENG 353",
+     "ENG 354",
+     "ENG 356"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "ENG 461",
+     "ENG 471"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": null,
+    "unit": "courses",
+    "courses": [],
+    "from": "other English courses to reach ten English courses total"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 10 English courses.",
+  "other_rules": [
+   "No more than one 100-level course may count toward the major (from English major statement)."
+  ],
+  "unclear": [
+   "Number of free English electives is not stated; it is whatever brings the total to 10 (4 or 5 depending on whether 3 or 4 survey courses are taken)."
+  ]
+ },
+ {
+  "program": "Creative Writing Track",
+  "kind": "track",
+  "degree": null,
+  "parent": "English",
+  "page": 103,
+  "quote": "Creative Writing Track: Ten courses, including—252 and 355; two from the following: 243, 244, 245, 246, 247; two from the following: COM 246, ENG/COM 251, ENG 253, ENG/ THR 343, ENG 358, THR 345, THR 346; one from 321, 322, and 336; 471; two other English courses. Total of 10 courses.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "ENG 252",
+     "ENG 355"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 2,
+    "unit": "courses",
+    "courses": [
+     "ENG 243",
+     "ENG 244",
+     "ENG 245",
+     "ENG 246",
+     "ENG 247"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 2,
+    "unit": "courses",
+    "courses": [
+     "COM 246",
+     "ENG 251",
+     "ENG 253",
+     "ENG 343",
+     "ENG 358",
+     "THR 345",
+     "THR 346"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "ENG 321",
+     "ENG 322",
+     "ENG 336"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "ENG 471"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 2,
+    "unit": "courses",
+    "courses": [],
+    "from": "other English courses"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 10 courses.",
+  "other_rules": [
+   "No more than one 100-level course may count toward the major (from English major statement)."
+  ],
+  "unclear": [
+   "ENG/COM 251 recorded as ENG 251 (identical to COM 251); ENG/THR 343 recorded as ENG 343 (identical to THR 343)."
+  ]
+ },
+ {
+  "program": "English",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 103,
+  "quote": "Minor: English courses – Five courses. No more than one 100-level course may count toward the minor. No more than two courses may be from 243, 244, 245, 246 and 247. Total of 5 minor courses.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 5,
+    "unit": "courses",
+    "courses": [],
+    "from": "English courses",
+    "conditions": "no more than one 100-level course; no more than two from ENG 243, 244, 245, 246, 247"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 5 minor courses.",
+  "other_rules": [
+   "No more than one 100-level course may count toward the minor.",
+   "No more than two courses may be from ENG 243, 244, 245, 246 and 247."
+  ],
+  "unclear": []
+ },
+ {
+  "program": "Environmental Science",
+  "kind": "major",
+  "degree": null,
+  "parent": null,
+  "page": 109,
+  "quote": "Major: ENV 201 (must be taken in the freshman or sophomore year); ENV 265; ENV 401 (must be taken in the senior year); and either ENV 408-409∗, ENV 457 or ENV 471 (culminating experience), are core courses required of all Environmental Science majors. [∗ The ENV 408-409 option is only available to majors in the Environmental Geochemistry or Environmental Geophysics tracks.] In addition, students must elect one of four tracks: Environmental Biology, Environmental Geology, Geochemistry, or Geophysics. Courses have been chosen for each track because of their relevance to the field of Environmental Science. Cognates for each track require the student to take coursework in at least two other natural science disciplines.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "ENV 201",
+     "ENV 265",
+     "ENV 401"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "options",
+    "courses": [],
+    "options": [
+     [
+      "ENV 408",
+      "ENV 409"
+     ],
+     [
+      "ENV 457"
+     ],
+     [
+      "ENV 471"
+     ]
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "tracks",
+    "courses": [],
+    "from": "Environmental Biology, Environmental Geology, Geochemistry, or Geophysics"
+   }
+  ],
+  "cognates": [],
+  "total_stated": null,
+  "other_rules": [
+   "ENV 201 must be taken in the freshman or sophomore year.",
+   "ENV 401 must be taken in the senior year.",
+   "ENV 408-409 option only available to majors in the Environmental Geochemistry or Environmental Geophysics tracks.",
+   "Students cannot double major in Biology, Biochemistry, Geology, Chemistry or Physics and a correlated Environmental Science track (significant overlap); can double major with a track that does not have significant overlap.",
+   "Students cannot major in more than one track in the Environmental Science major.",
+   "Double major with Sustainability Studies allowed only if at least seven uniquely different full credit courses (not including the culminating experience) in both majors, and courses do not overlap with a concentration of electives within the Sustainability Studies major.",
+   "Recommended (not required): MAT 217 or MAT 121 to partially satisfy the SM CCR."
+  ],
+  "unclear": [
+   "Overlap/double-major rules appear in introductory text on page 108, not in the Major statement itself.",
+   "ENV 408 and ENV 409 are each 0.50 unit; ENV 201 and ENV 401 are each 0.25 unit (from course listings)."
+  ]
+ },
+ {
+  "program": "Environmental Science",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 109,
+  "quote": "Minor: ENV 201(must first be taken in the freshman or sophomore year); ENV 265; ENV 401 (must be taken in the senior year). In consultation with an environmental Science Minor faculty member, take at least four other courses in the natural sciences; no more than two 16X courses from the natural science disciplines may be counted toward the minor. Students interested in the Environmental Science Minor who are majoring in a natural science discipline must focus coursework for the minor in natural science disciplines other than the major discipline. Total of 5.5 courses.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "ENV 201",
+     "ENV 265",
+     "ENV 401"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 4,
+    "unit": "courses",
+    "courses": [],
+    "from": "other courses in the natural sciences, in consultation with an Environmental Science Minor faculty member",
+    "conditions": "at least four; no more than two 16X courses"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 5.5 courses.",
+  "other_rules": [
+   "ENV 201 must first be taken in the freshman or sophomore year.",
+   "ENV 401 must be taken in the senior year.",
+   "No more than two 16X courses from the natural science disciplines may count.",
+   "Natural science majors must focus minor coursework in natural science disciplines other than the major discipline."
+  ],
+  "unclear": []
+ },
+ {
+  "program": "Environmental Biology Track",
+  "kind": "track",
+  "degree": null,
+  "parent": "Environmental Science",
+  "page": 109,
+  "quote": "Environmental Biology Track: BIO 161, 185, 221, 231, and four others from the following list, two of which must be at the 300 level: BIO 214, 225, 227, 234, 235, 312, 313, 314, 315, 316, 317, 332, 333, 335. No more than 1 credit of any combination of BIO 308, 309, and 380 can count toward graduation. Cognate courses: Chemistry 161 or equivalent and one of GEO 16X, GEO 222, or GEO 235. Total of 8 Biology courses, 2.5 Environmental Science courses, plus 2 cognates = 12.5.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "BIO 161",
+     "BIO 185",
+     "BIO 221",
+     "BIO 231"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 4,
+    "unit": "courses",
+    "courses": [
+     "BIO 214",
+     "BIO 225",
+     "BIO 227",
+     "BIO 234",
+     "BIO 235",
+     "BIO 312",
+     "BIO 313",
+     "BIO 314",
+     "BIO 315",
+     "BIO 316",
+     "BIO 317",
+     "BIO 332",
+     "BIO 333",
+     "BIO 335"
+    ],
+    "conditions": "two of which must be at the 300 level"
+   }
+  ],
+  "cognates": [
+   {
+    "type": "all",
+    "courses": [
+     "CHE 161"
+    ],
+    "conditions": "or equivalent"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "GEO 16X",
+     "GEO 222",
+     "GEO 235"
+    ]
+   }
+  ],
+  "total_stated": "Total of 8 Biology courses, 2.5 Environmental Science courses, plus 2 cognates = 12.5.",
+  "other_rules": [
+   "No more than 1 credit of any combination of BIO 308, 309, and 380 can count toward graduation.",
+   "Plus Environmental Science core (ENV 201, 265, 401, culminating experience)."
+  ],
+  "unclear": [
+   "'Chemistry 161 or equivalent': what counts as equivalent is not specified.",
+   "GEO 16X means any GEO 160-169 course; specific courses not listed."
+  ]
+ },
+ {
+  "program": "Environmental Geology Track",
+  "kind": "track",
+  "degree": null,
+  "parent": "Environmental Science",
+  "page": 109,
+  "quote": "Environmental Geology Track: One of a Geo16x course; 235; five others from the following list, at least two of which must be at the 300 or 400 level: GEO 222, 225, 240, 263, 324, 321, 328, 335, and 337. Students must complete at least one field course (GEO 168, GEO 337, or GEO 240). Cognate courses: CHE 161; either BIO 161, 165, or any college-level, laboratory-based Biology course. Comprehensive evaluation (496) with a grade of C- or better. Total of 7.25 Geology courses, 2.5 Environmental Science courses, plus 2 cognates = 11.75.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "GEO 16X"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "GEO 235"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 5,
+    "unit": "courses",
+    "courses": [
+     "GEO 222",
+     "GEO 225",
+     "GEO 240",
+     "GEO 263",
+     "GEO 324",
+     "GEO 321",
+     "GEO 328",
+     "GEO 335",
+     "GEO 337"
+    ],
+    "conditions": "at least two at the 300 or 400 level"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "ENV 496"
+    ],
+    "conditions": "Comprehensive evaluation with grade of C- or better"
+   }
+  ],
+  "cognates": [
+   {
+    "type": "all",
+    "courses": [
+     "CHE 161"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "BIO 161",
+     "BIO 165"
+    ],
+    "from": "or any college-level, laboratory-based Biology course"
+   }
+  ],
+  "total_stated": "Total of 7.25 Geology courses, 2.5 Environmental Science courses, plus 2 cognates = 11.75.",
+  "other_rules": [
+   "Must complete at least one field course (GEO 168, GEO 337, or GEO 240).",
+   "Comprehensive evaluation (496) with a grade of C- or better.",
+   "Plus Environmental Science core."
+  ],
+  "unclear": [
+   "Comprehensive evaluation '(496)' prefix not printed: ENV 496 listing says it is 'only required in the Environmental Geology track', so recorded as ENV 496, but GEO 496 also exists.",
+   "Stated 7.25 Geology courses vs 7 listed full courses; the 0.25 is presumably the 496 evaluation but not stated.",
+   "GEO 168 counts as a field course but is not in the five-course list; whether a 16X field course (GEO 168) satisfies both the 16X slot and the field requirement is not stated."
+  ]
+ },
+ {
+  "program": "Geochemistry Track",
+  "kind": "track",
+  "degree": null,
+  "parent": "Environmental Science",
+  "page": 109,
+  "quote": "Geochemistry Track: CHE 161, 185, 221, 222, 225, and one additional course from either CHE 311, 324, 325, 341, or 351; a Geo16X course, 225 and two additional courses from the following list, at least one of which must be 300 level: GEO 235, 321, 328, 335, or 337. Students must complete at least one field course (GEO 168, GEO 240, or GEO 337). Total of 6.0 Chemistry courses, 4 Geology courses, and 2.5 Environmental Science courses = 12.5.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "CHE 161",
+     "CHE 185",
+     "CHE 221",
+     "CHE 222",
+     "CHE 225"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "CHE 311",
+     "CHE 324",
+     "CHE 325",
+     "CHE 341",
+     "CHE 351"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "GEO 16X"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "GEO 225"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 2,
+    "unit": "courses",
+    "courses": [
+     "GEO 235",
+     "GEO 321",
+     "GEO 328",
+     "GEO 335",
+     "GEO 337"
+    ],
+    "conditions": "at least one at 300 level"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 6.0 Chemistry courses, 4 Geology courses, and 2.5 Environmental Science courses = 12.5.",
+  "other_rules": [
+   "Must complete at least one field course (GEO 168, GEO 240, or GEO 337).",
+   "Plus Environmental Science core; ENV 408-409 option available to this track."
+  ],
+  "unclear": [
+   "Track name printed 'Geochemistry Track'; Major statement and ENV 408 listing call it 'Environmental Geochemistry'.",
+   "GEO 240 is a field course option but not in the elective list, so a field course outside the list may add a course beyond the stated 4 Geology courses."
+  ]
+ },
+ {
+  "program": "Geophysics Track",
+  "kind": "track",
+  "degree": null,
+  "parent": "Environmental Science",
+  "page": 109,
+  "quote": "Geophysics Track: PHY 161 or 162; PHY 185 or 186; PHY 320; PHY 331; one of AST 166, PHY 332, PHY 341; a GEO 16X course; GEO 324; and two additional courses from the following list, at least one of which must be 300 level: GEO 328, 335 or337. Students must complete at least one field course (GEO 168, GEO 240, or GEO 337) Cognate courses: MAT 121 Total of 5 Physics courses, 4 Geology courses, and 2.5 Environmental Science courses, plus 1 cognate = 12.5.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PHY 161",
+     "PHY 162"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PHY 185",
+     "PHY 186"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "PHY 320",
+     "PHY 331"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "AST 166",
+     "PHY 332",
+     "PHY 341"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "GEO 16X"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "GEO 324"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 2,
+    "unit": "courses",
+    "courses": [
+     "GEO 328",
+     "GEO 335",
+     "GEO 337"
+    ],
+    "conditions": "at least one at 300 level"
+   }
+  ],
+  "cognates": [
+   {
+    "type": "all",
+    "courses": [
+     "MAT 121"
+    ]
+   }
+  ],
+  "total_stated": "Total of 5 Physics courses, 4 Geology courses, and 2.5 Environmental Science courses, plus 1 cognate = 12.5.",
+  "other_rules": [
+   "Must complete at least one field course (GEO 168, GEO 240, or GEO 337).",
+   "Plus Environmental Science core; ENV 408-409 option available to this track."
+  ],
+  "unclear": [
+   "All three listed GEO electives are 300-level, so 'at least one 300 level' is automatically met.",
+   "Track name printed 'Geophysics Track'; Major statement calls it 'Environmental Geophysics'."
+  ]
+ },
+ {
+  "program": "Environmental Studies",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 110,
+  "quote": "Minor: Six course units: ENV 265 Global Environmental Change; one from Social Sciences Core - ECO 221, PLS 213, or SOC 231; one from Natural Sciences Core - BIO 161, BIO 165, GEO 167, GEO 168; three electives from at least two different academic divisions from the list below. Elective courses can also include courses from those listed above, but the same course cannot be counted in both the core and elective categories. [list on p.111:] ANTH 334. International Development; BIO 214. Tropical Biology; BIO 225. Entomology; BIO 227. Herpetology; BIO 234. Plant Taxonomy; BUSN 328. Managing a Not-for-Profit Organization; ECO 337. Economic Development; ECO 224. Introduction to Sustainability; GEO 222. Fundamentals of Geospatial Science; GEO 235. Earth Processes & Human Interaction; GEO 240. Field Studies in Historical Geology; GEO 335. Geomorphology; GEO 337. Geological Field Methods; ENG 179. Water; PHI 214. Animal Philosophy; PHI 264. Environmental Philosophy; PLS 321. Natural Resources Policy. In addition to these courses, students are encouraged to petition SAAC with other courses, including special topics courses, substantially related to environmental studies. No more than two elective courses in the minor can also meet the student's Hanover Core or CCRs/ACEs courses.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "ENV 265"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "ECO 221",
+     "PLS 213",
+     "SOC 231"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "BIO 161",
+     "BIO 165",
+     "GEO 167",
+     "GEO 168"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 3,
+    "unit": "courses",
+    "courses": [
+     "ANTH 334",
+     "BIO 214",
+     "BIO 225",
+     "BIO 227",
+     "BIO 234",
+     "BUSN 328",
+     "ECO 337",
+     "ECO 224",
+     "GEO 222",
+     "GEO 235",
+     "GEO 240",
+     "GEO 335",
+     "GEO 337",
+     "ENG 179",
+     "PHI 214",
+     "PHI 264",
+     "PLS 321",
+     "ECO 221",
+     "PLS 213",
+     "SOC 231",
+     "BIO 161",
+     "BIO 165",
+     "GEO 167",
+     "GEO 168"
+    ],
+    "conditions": "from at least two different academic divisions; may include core-list courses not already counted in a core category; other courses by SAAC petition"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Six course units",
+  "other_rules": [
+   "Same course cannot be counted in both the core and elective categories.",
+   "No more than two elective courses in the minor can also meet the student's Hanover Core or CCRs/ACEs courses.",
+   "Other courses by petition to SAAC."
+  ],
+  "unclear": []
+ },
+ {
+  "program": "Film Studies",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 111,
+  "quote": "Minor: At least five course units from among the following COM 164 War and Upheaval through Film the US 1950-1975; COM 242 Visual Communication; COM 250 Rhetoric of Film or PSY 250 Psychology of Film; COM 243 Video Production; FRE 222 French Cinema; FRE 312 French Film Studies; GER 222 German Cinema; GER 322 German Film Studies; ML 161 Latin American Cinema; SPA 321 Latin American Society through Film; THR 115 Film as Art; THR 215 World Cinema, THR 343 Screenwriting; or other film courses by petition. Com/PSY 250 has prerequisite of COM 212 or COM 242 or PSY 111. Total of 5 courses.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 5,
+    "unit": "units",
+    "courses": [
+     "COM 164",
+     "COM 242",
+     "COM 250",
+     "PSY 250",
+     "COM 243",
+     "FRE 222",
+     "FRE 312",
+     "GER 222",
+     "GER 322",
+     "ML 161",
+     "SPA 321",
+     "THR 115",
+     "THR 215",
+     "THR 343"
+    ],
+    "conditions": "at least five; COM 250 or PSY 250 (one of the pair); or other film courses by petition"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 5 courses.",
+  "other_rules": [
+   "COM/PSY 250 has prerequisite of COM 212 or COM 242 or PSY 111.",
+   "Students cannot receive credit for both FRE 222 and FRE 312, nor GER 222 and GER 322 (from course listings)."
+  ],
+  "unclear": [
+   "'COM 250 Rhetoric of Film or PSY 250 Psychology of Film' read as one slot (either course)."
+  ]
+ },
+ {
+  "program": "French",
+  "kind": "major",
+  "degree": null,
+  "parent": null,
+  "page": 112,
+  "quote": "Major: 8 French courses, not including 115, 116, or 222, at least 3 of which must be at or above the 300 level; 457 or 471 (culminating experience). Total of 9 major courses.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 8,
+    "unit": "courses",
+    "courses": [],
+    "from": "French courses",
+    "except": [
+     "FRE 115",
+     "FRE 116",
+     "FRE 222"
+    ],
+    "conditions": "at least 3 at or above the 300 level"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "FRE 457",
+     "FRE 471"
+    ]
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 9 major courses.",
+  "other_rules": [
+   "Majors and minors are encouraged (not required) to participate in an off-campus study program in a francophone area."
+  ],
+  "unclear": []
+ },
+ {
+  "program": "French",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 112,
+  "quote": "Minor: 5 French courses, not including 115, 116, or 222. Total of 5 minor courses.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 5,
+    "unit": "courses",
+    "courses": [],
+    "from": "French courses",
+    "except": [
+     "FRE 115",
+     "FRE 116",
+     "FRE 222"
+    ]
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 5 minor courses.",
+  "other_rules": [],
+  "unclear": []
+ },
+ {
+  "program": "Gender Studies",
+  "kind": "major",
+  "degree": null,
+  "parent": null,
+  "page": 114,
+  "quote": "Major: GNDS 111; GNDS 471; and any seven others from the list below, at least one of which must be 300-level or above. Total of 9 major courses. We encourage students to petition SAAC with other courses, including special topics courses substantially related to gender studies. No more than one course may be counted toward both a major and a minor or toward any two minors. Courses: ANTH 336. Gender in Cross-Cultural Perspective; COM 323. Gender and Communication; ENG 326. Women in Fiction; ENG 332. Literary Genderquests; GNDS 111. Introduction to Gender Studies; HIS 229. American Women's History; HIS 255. History of Modern Gender; PHI 211. Classic Texts of Feminism; PLS 225. Women in the Developing World; PSY 233. Psychology of Gender; PSY 336. Gender Science; SPA 329. Women and Gender in Spain; SPA 429. Adv. Women and Gender in Spain; SOC 225. Sociology of Families; SOC 228. Sociology of Gender; SOC 348. Race, Gender and Sexuality; THS 227. Feminist Theologies; THS 321. Gender, Sex, and Family in Judio-Christian Tradition; THS 326. Sexual Ethics",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "GNDS 111",
+     "GNDS 471"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 7,
+    "unit": "courses",
+    "courses": [
+     "ANTH 336",
+     "COM 323",
+     "ENG 326",
+     "ENG 332",
+     "HIS 229",
+     "HIS 255",
+     "PHI 211",
+     "PLS 225",
+     "PSY 233",
+     "PSY 336",
+     "SPA 329",
+     "SPA 429",
+     "SOC 225",
+     "SOC 228",
+     "SOC 348",
+     "THS 227",
+     "THS 321",
+     "THS 326"
+    ],
+    "conditions": "at least one 300-level or above; other courses by SAAC petition"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 9 major courses.",
+  "other_rules": [
+   "Major program must be approved by the Gender Studies Committee; subsequent changes must also be approved by the committee.",
+   "No more than one course may be counted toward both a major and a minor or toward any two minors."
+  ],
+  "unclear": []
+ },
+ {
+  "program": "Gender Studies",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 114,
+  "quote": "Minor: GNDS 111; at least five units in three different disciplines from the list below, four of which must be at or above the 200-level. Total of five courses. No more than one course may be counted toward both a major and a minor or toward any two minors. Courses: ANTH 336. Gender in Cross-Cultural Perspective; COM 323. Gender and Communication; ENG 326. Women in Fiction; ENG 332. Literary Genderquests; GNDS 111. Introduction to Gender Studies; HIS 229. American Women's History; HIS 255. History of Modern Gender; PHI 211. Classic Texts of Feminism; PLS 225. Women in the Developing World; PSY 233. Psychology of Gender; PSY 336. Gender Science; SPA 329. Women and Gender in Spain; SPA 429. Adv. Women and Gender in Spain; SOC 225. Sociology of Families; SOC 228. Sociology of Gender; SOC 348. Race, Gender and Sexuality; THS 227. Feminist Theologies; THS 321. Gender, Sex, and Family in Judio-Christian Tradition; THS 326. Sexual Ethics",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "GNDS 111"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 5,
+    "unit": "units",
+    "courses": [
+     "ANTH 336",
+     "COM 323",
+     "ENG 326",
+     "ENG 332",
+     "HIS 229",
+     "HIS 255",
+     "PHI 211",
+     "PLS 225",
+     "PSY 233",
+     "PSY 336",
+     "SPA 329",
+     "SPA 429",
+     "SOC 225",
+     "SOC 228",
+     "SOC 348",
+     "THS 227",
+     "THS 321",
+     "THS 326"
+    ],
+    "conditions": "in three different disciplines; four at or above the 200-level"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of five courses.",
+  "other_rules": [
+   "No more than one course may be counted toward both a major and a minor or toward any two minors."
+  ],
+  "unclear": [
+   "GNDS 111 plus 'at least five units' = 6, but stated total is five courses; unclear whether GNDS 111 is one of the five."
+  ]
+ },
+ {
+  "program": "Geology",
+  "kind": "major",
+  "degree": "BA",
+  "parent": null,
+  "page": 115,
+  "quote": "Major - Bachelor of Arts: Geology courses: one of a 16X; 225; 235; 471 (culminating experience); any four additional courses. Students must complete at least one field course (337 or 240). Cognate courses; three courses, including CHE 161; either AST 165, AST 166, PHY 161 or PHY 162, or any college-level, laboratory-based biology course; and either MAT 121, MAT 217, or PSY 217. Comprehensive evaluation (GEO 496) with grade C- or higher. Total of 8.25 major courses, plus 3 cognates = 11.25. Recommended: CS 220, MAT 122.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "GEO 16X"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "GEO 225",
+     "GEO 235",
+     "GEO 471"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 4,
+    "unit": "courses",
+    "courses": [],
+    "from": "any additional Geology courses"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "GEO 496"
+    ],
+    "conditions": "grade C- or higher"
+   }
+  ],
+  "cognates": [
+   {
+    "type": "all",
+    "courses": [
+     "CHE 161"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "AST 165",
+     "AST 166",
+     "PHY 161",
+     "PHY 162"
+    ],
+    "from": "or any college-level, laboratory-based biology course"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "MAT 121",
+     "MAT 217",
+     "PSY 217"
+    ]
+   }
+  ],
+  "total_stated": "Total of 8.25 major courses, plus 3 cognates = 11.25.",
+  "other_rules": [
+   "Must complete at least one field course (GEO 337 or GEO 240).",
+   "Comprehensive evaluation (GEO 496) with grade C- or higher.",
+   "Recommended (not required): CS 220, MAT 122."
+  ],
+  "unclear": [
+   "Listed courses sum to 8 plus GEO 496; 8.25 implies GEO 496 is 0.25 unit, but that unit value is not printed.",
+   "'any four additional courses' does not say Geology explicitly (it sits under 'Geology courses:'); BS version says 'GEO courses'."
+  ]
+ },
+ {
+  "program": "Geology",
+  "kind": "major",
+  "degree": "BS",
+  "parent": null,
+  "page": 115,
+  "quote": "Major - Bachelor of Science: Geology courses: one 16X course; 225; 235; 471 (culminating experience); any four additional GEO courses. Students must complete at least one field course (337 or 240). Cognate courses; eight courses, including BIO 161; CHE 161 and CHE 185; CS 220; MAT 121; either MAT 122, MAT 217, or DSCI 110; and either PHY 161 and PHY 185, or PHY162 and PHY186. Comprehensive evaluation (GEO 496) with grade of C- or higher. Total of 8.25 major courses, plus 8 cognate courses = 16.25 units.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "GEO 16X"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "GEO 225",
+     "GEO 235",
+     "GEO 471"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 4,
+    "unit": "courses",
+    "courses": [],
+    "from": "any additional GEO courses"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "GEO 496"
+    ],
+    "conditions": "grade of C- or higher"
+   }
+  ],
+  "cognates": [
+   {
+    "type": "all",
+    "courses": [
+     "BIO 161",
+     "CHE 161",
+     "CHE 185",
+     "CS 220",
+     "MAT 121"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "MAT 122",
+     "MAT 217",
+     "DSCI 110"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "sets",
+    "courses": [],
+    "options": [
+     [
+      "PHY 161",
+      "PHY 185"
+     ],
+     [
+      "PHY 162",
+      "PHY 186"
+     ]
+    ]
+   }
+  ],
+  "total_stated": "Total of 8.25 major courses, plus 8 cognate courses = 16.25 units.",
+  "other_rules": [
+   "Must complete at least one field course (GEO 337 or GEO 240).",
+   "Comprehensive evaluation (GEO 496) with grade of C- or higher."
+  ],
+  "unclear": [
+   "8.25 implies GEO 496 is 0.25 unit; not printed."
+  ]
+ },
+ {
+  "program": "Geology",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 116,
+  "quote": "Minor: Geology courses: one of a 16X; any five others. Total of 6 minor courses.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "GEO 16X"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 5,
+    "unit": "courses",
+    "courses": [],
+    "from": "any other Geology courses"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 6 minor courses.",
+  "other_rules": [],
+  "unclear": []
+ },
+ {
+  "program": "German",
+  "kind": "major",
+  "degree": null,
+  "parent": null,
+  "page": 118,
+  "quote": "German Major: 8 courses, a minimum of 7 in German, not including 115 and 116, at least 3 at the 300-level; GER 457 or 471 (culminating experience). 1 course may be taken in English from the following: GER 222, GER 243, HIS 327, HIS 349, HIS 354, HIS 355, MUS 232, PHI 163, PHI 224, PHI 246, PHI 325, and other courses by petition. Total of 9 major courses.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 8,
+    "unit": "courses",
+    "courses": [],
+    "from": "courses; a minimum of 7 in German",
+    "except": [
+     "GER 115",
+     "GER 116"
+    ],
+    "conditions": "at least 3 at the 300-level; up to 1 may be taken in English from the list or other courses by petition",
+    "english_option_list": [
+     "GER 222",
+     "GER 243",
+     "HIS 327",
+     "HIS 349",
+     "HIS 354",
+     "HIS 355",
+     "MUS 232",
+     "PHI 163",
+     "PHI 224",
+     "PHI 246",
+     "PHI 325"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "GER 457",
+     "GER 471"
+    ]
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 9 major courses.",
+  "other_rules": [],
+  "unclear": [
+   "GER 457 appears in the requirement but no GER 457 course listing appears on pages 119-122 (only GER 357 Internship and GER 471).",
+   "GER 201 course listing says it does not count toward the major or minor."
+  ]
+ },
+ {
+  "program": "German",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 118,
+  "quote": "German Minor: 5 courses, a minimum of 4 in German, not including 115 and 116. 1 course may be taken in English from the following: GER 222, GER 243, HIS 327, HIS 349, HIS 354, HIS 355, MUS 232, PHI 163, PHI 224, PHI 246, PHI 325, and other courses by petition. Total of 5 minor courses.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 5,
+    "unit": "courses",
+    "courses": [],
+    "from": "courses; a minimum of 4 in German",
+    "except": [
+     "GER 115",
+     "GER 116"
+    ],
+    "conditions": "up to 1 may be taken in English from the list or other courses by petition",
+    "english_option_list": [
+     "GER 222",
+     "GER 243",
+     "HIS 327",
+     "HIS 349",
+     "HIS 354",
+     "HIS 355",
+     "MUS 232",
+     "PHI 163",
+     "PHI 224",
+     "PHI 246",
+     "PHI 325"
+    ]
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 5 minor courses.",
+  "other_rules": [],
+  "unclear": [
+   "GER 201 course listing says it does not count toward the major or minor."
+  ]
+ },
+ {
+  "program": "German Studies",
+  "kind": "major",
+  "degree": null,
+  "parent": null,
+  "page": 119,
+  "quote": "German Studies Major: 8 courses, a minimum of 5 in German, not including 115 and 116, at least 2 at the 300-level; GER 457 or 471 (culminating experience). Up to 3 courses may be taken in English from the following: GER 222, GER 243, HIS 327, HIS 349, HIS 354, HIS 355, MUS 232, PHI 163, PHI 224, PHI 246, PHI 325, and other courses by petition. Total of 9 major courses.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 8,
+    "unit": "courses",
+    "courses": [],
+    "from": "courses; a minimum of 5 in German",
+    "except": [
+     "GER 115",
+     "GER 116"
+    ],
+    "conditions": "at least 2 at the 300-level; up to 3 may be taken in English from the list or other courses by petition",
+    "english_option_list": [
+     "GER 222",
+     "GER 243",
+     "HIS 327",
+     "HIS 349",
+     "HIS 354",
+     "HIS 355",
+     "MUS 232",
+     "PHI 163",
+     "PHI 224",
+     "PHI 246",
+     "PHI 325"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "GER 457",
+     "GER 471"
+    ]
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 9 major courses.",
+  "other_rules": [],
+  "unclear": [
+   "GER 457 appears in the requirement but no GER 457 course listing appears on pages 119-122."
+  ]
+ },
+ {
+  "program": "German Studies",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 119,
+  "quote": "German Studies Minor: 5 courses, a minimum of 3 in German, not including 115 and 116. Up to 2 courses may be taken in English from the following: GER 222, GER 243, HIS 327, HIS 349, HIS 354, HIS 355, MUS 232, PHI 163, PHI 224, PHI 246, PHI 325, and other courses by petition. Total of 5 minor courses.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 5,
+    "unit": "courses",
+    "courses": [],
+    "from": "courses; a minimum of 3 in German",
+    "except": [
+     "GER 115",
+     "GER 116"
+    ],
+    "conditions": "up to 2 may be taken in English from the list or other courses by petition",
+    "english_option_list": [
+     "GER 222",
+     "GER 243",
+     "HIS 327",
+     "HIS 349",
+     "HIS 354",
+     "HIS 355",
+     "MUS 232",
+     "PHI 163",
+     "PHI 224",
+     "PHI 246",
+     "PHI 325"
+    ]
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 5 minor courses.",
+  "other_rules": [],
+  "unclear": []
+ },
+ {
+  "program": "Greek",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 122,
+  "quote": "Minor: Any five courses in Greek. With the exception of courses specifically required for a student's major, no other Greek language course may be counted both toward this minor and toward the student's major itself. Total of 5 minor courses.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 5,
+    "unit": "courses",
+    "courses": [],
+    "from": "any courses in Greek (GRE)"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 5 minor courses.",
+  "other_rules": [
+   "With the exception of courses specifically required for a student's major, no other Greek language course may be counted both toward this minor and toward the student's major."
+  ],
+  "unclear": []
+ },
+ {
+  "program": "Health and Movement Studies",
+  "kind": "major",
+  "degree": null,
+  "parent": null,
+  "page": 125,
+  "quote": "Major: KIP 161 or KIP 327; either KIP 162 and 186 or KIP 215 and 230; KIP 225; KIP 345; HMS 231; HMS 324; 457, 461 or 471 (culminating experience*); PSY 111; PSY 244 or 247; and any two of the following: PSY 231, 300-level KIP course, 300-level HMS course. Total of 12 major courses. * Students following the 3+ BA+BSN option described in the nursing articulation agreement with Valparaiso University may replace HMS 461 with Valparaiso's Nur 480 Prof. Role Practicum. Hanover will accept Northern Kentucky University's NRS 465 Transition to the Professional Practice Role as the equivalent of the Health & Movement Studies' Culminating Experience requirement.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "KIP 161",
+     "KIP 327"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "sets",
+    "courses": [],
+    "options": [
+     [
+      "KIP 162",
+      "KIP 186"
+     ],
+     [
+      "KIP 215",
+      "KIP 230"
+     ]
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "KIP 225",
+     "KIP 345",
+     "HMS 231",
+     "HMS 324"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "HMS 457",
+     "HMS 461",
+     "HMS 471"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "PSY 111"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PSY 244",
+     "PSY 247"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 2,
+    "unit": "courses",
+    "courses": [
+     "PSY 231"
+    ],
+    "from": "PSY 231, any 300-level KIP course, any 300-level HMS course"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 12 major courses.",
+  "other_rules": [
+   "3+ BA+BSN option (Valparaiso): may replace HMS 461 with Valparaiso's Nur 480 Prof. Role Practicum.",
+   "Northern Kentucky University's NRS 465 accepted as equivalent of the culminating experience requirement."
+  ],
+  "unclear": [
+   "Culminating experience prefix not printed ('457, 461 or 471'); recorded as HMS based on HMS 457/461/471 listings.",
+   "KIP courses are not listed in this section (pages 124-125); prefix taken as printed."
+  ]
+ },
+ {
+  "program": "Health and Movement Studies",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 125,
+  "quote": "Minor: KIP 161; KIP 161 or KIP 327; either KIP 162 and 186 or KIP 215 and 230; KIP 345; HMS 231; and either KIP 225 or any 300-level KIP or HMS course. Total of 6 minor courses.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "KIP 161"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "KIP 161",
+     "KIP 327"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "sets",
+    "courses": [],
+    "options": [
+     [
+      "KIP 162",
+      "KIP 186"
+     ],
+     [
+      "KIP 215",
+      "KIP 230"
+     ]
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "KIP 345",
+     "HMS 231"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "KIP 225"
+    ],
+    "from": "or any 300-level KIP or HMS course"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 6 minor courses.",
+  "other_rules": [],
+  "unclear": [
+   "KIP 161 is listed both as required and in 'KIP 161 or KIP 327' (likely a misprint).",
+   "Listed items sum to 7 courses (or 6 if the duplicate KIP 161 is dropped) vs stated total of 6."
+  ]
+ }
+]

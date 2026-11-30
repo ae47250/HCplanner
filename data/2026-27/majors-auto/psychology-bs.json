@@ -124,6 +124,7 @@
   },
   {
    "type": "choose_group",
+   "label": "One more pair of cognates (choose 1 pair) (cours",
    "groups": [
     [
      [
@@ -152,11 +153,58 @@
      [
       "CS 229"
      ]
+    ],
+    [
+     [
+      "KIP 215"
+     ],
+     [
+      "KIP 322"
+     ]
+    ],
+    [
+     [
+      "KIP 215"
+     ],
+     [
+      "KIP 330"
+     ]
+    ],
+    [
+     [
+      "KIP 215"
+     ],
+     [
+      "HMS 324"
+     ]
+    ],
+    [
+     [
+      "KIP 322"
+     ],
+     [
+      "KIP 330"
+     ]
+    ],
+    [
+     [
+      "KIP 322"
+     ],
+     [
+      "HMS 324"
+     ]
+    ],
+    [
+     [
+      "KIP 330"
+     ],
+     [
+      "HMS 324"
+     ]
     ]
    ],
    "id": "75",
-   "source": "psychology-bs:75",
-   "label": "One more pair of cognates (choose 1 pair) (cours"
+   "source": "psychology-bs:75"
   }
  ],
  "tracks": null,
@@ -171,7 +219,7 @@
   {
    "groupId": "psychology-bs:75",
    "notes": [
-    "dropped unreadable group(s): ['two of KIP 215, 322, 330, HMS 324.']"
+    "HAND CORRECTION (not read by the converter): Independent catalogue check (Nov 30, 2026): the card dropped the fourth option. Catalogue p.156: 'plus one pair from the following: BIO 221 and one of BIO 235, 314, 316, 326, or 336; CHE 161 and 185; two of CS 220, 229; two of KIP 215, 322, 330, HMS 324.'"
    ]
   }
  ]

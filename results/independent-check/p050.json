@@ -1,0 +1,1702 @@
+[
+ {
+  "program": "Cultural Anthropology",
+  "kind": "major",
+  "degree": null,
+  "parent": null,
+  "page": 54,
+  "quote": "Major in Cultural Anthropology: Anthropology courses – 162; 325; 424; 461 or 471 (culminating experience); six others, including at least two geographical area courses (223, 233, 238, 242, 243) and at least two comparative topics courses (259, 311, 316, 332, 333, 334, 336). Total of 10 major courses.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "ANTH 162",
+     "ANTH 325",
+     "ANTH 424"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "ANTH 461",
+     "ANTH 471"
+    ],
+    "note": "culminating experience"
+   },
+   {
+    "type": "choose",
+    "count": 6,
+    "unit": "courses",
+    "courses": [],
+    "from": "other Anthropology courses",
+    "conditions": "including at least two geographical area courses (ANTH 223, 233, 238, 242, 243) and at least two comparative topics courses (ANTH 259, 311, 316, 332, 333, 334, 336)"
+   },
+   {
+    "type": "choose",
+    "count": 2,
+    "unit": "courses",
+    "courses": [
+     "ANTH 223",
+     "ANTH 233",
+     "ANTH 238",
+     "ANTH 242",
+     "ANTH 243"
+    ],
+    "note": "at least two, within the six others"
+   },
+   {
+    "type": "choose",
+    "count": 2,
+    "unit": "courses",
+    "courses": [
+     "ANTH 259",
+     "ANTH 311",
+     "ANTH 316",
+     "ANTH 332",
+     "ANTH 333",
+     "ANTH 334",
+     "ANTH 336"
+    ],
+    "note": "at least two, within the six others"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 10 major courses",
+  "other_rules": [
+   "ANTH 461 Senior Seminar is open only to majors in Anthropology (course listing, p.57)"
+  ],
+  "unclear": []
+ },
+ {
+  "program": "Anthropology, Cultural",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 54,
+  "quote": "Minor: Anthropology courses – 162; either 222, 325 or 424; three other courses, including at least one comparative topics course (259, 311, 316, 332, 333, 334, 336) and one geographical area course (223, 233, 238, 242, 243). Total of 5 minor courses.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "ANTH 162"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "ANTH 222",
+     "ANTH 325",
+     "ANTH 424"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 3,
+    "unit": "courses",
+    "courses": [],
+    "from": "other Anthropology courses",
+    "conditions": "including at least one comparative topics course (ANTH 259, 311, 316, 332, 333, 334, 336) and one geographical area course (ANTH 223, 233, 238, 242, 243)"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "ANTH 259",
+     "ANTH 311",
+     "ANTH 316",
+     "ANTH 332",
+     "ANTH 333",
+     "ANTH 334",
+     "ANTH 336"
+    ],
+    "note": "at least one, within the three others"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "ANTH 223",
+     "ANTH 233",
+     "ANTH 238",
+     "ANTH 242",
+     "ANTH 243"
+    ],
+    "note": "one, within the three others"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 5 minor courses",
+  "other_rules": [],
+  "unclear": [
+   "Minor heading reads only 'Minor:' under the section 'Anthropology, Cultural'; exact printed minor name not given",
+   "'three other courses' does not say they must be Anthropology courses, though the line begins 'Anthropology courses –'"
+  ]
+ },
+ {
+  "program": "Archaeology",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 57,
+  "quote": "Minor: Required courses – CLA 228; GEO 167 or GEO 168; ANTH 162; two electives, one of which must be a 300-level course. Possible elective courses include but are not limited to: ARTH 210, ARTH 335, ARTH 339, CLA 225, CLA 345, GEO 222, GEO 240,\\ and GEO 337. Special Topics courses will be considered on a case-by-case basis. Except for courses specifically required for the student’s major, no more than one of these courses may be counted toward this minor and either a major or another minor. Total of 5 minor courses.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "CLA 228",
+     "ANTH 162"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "GEO 167",
+     "GEO 168"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 2,
+    "unit": "courses",
+    "courses": [
+     "ARTH 210",
+     "ARTH 335",
+     "ARTH 339",
+     "CLA 225",
+     "CLA 345",
+     "GEO 222",
+     "GEO 240",
+     "GEO 337"
+    ],
+    "from": "electives; list 'include but are not limited to' these; Special Topics considered case-by-case",
+    "conditions": "one of which must be a 300-level course"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 5 minor courses",
+  "other_rules": [
+   "Except for courses specifically required for the student’s major, no more than one of these courses may be counted toward this minor and either a major or another minor"
+  ],
+  "unclear": [
+   "Elective list is open-ended ('include but are not limited to'); who approves other electives is not stated",
+   "Stray backslash printed after 'GEO 240,'",
+   "ARTH 339 is cited but does not appear in the Art History course listings (pp.62-64)"
+  ]
+ },
+ {
+  "program": "Art and Design",
+  "kind": "major",
+  "degree": null,
+  "parent": null,
+  "page": 58,
+  "quote": "Major: 126; 171; 172; a 3-course sequence in one of – ceramics, graphic design, illustration, painting, photography, printmaking, drawing, or sculpture; 402; 471 (culminating experience); 3 additional art electives. Two Art History courses: a Western Art History course (ARTH 112, 328, 339, 343, 344, or 345) and an Eastern Art History course (ARTH 111, 210 or 212) or others by petition. Total of 12.5 major courses.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "ARTD 126",
+     "ARTD 171",
+     "ARTD 172",
+     "ARTD 402",
+     "ARTD 471"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 3,
+    "unit": "courses",
+    "courses": [],
+    "from": "a 3-course sequence in one of: ceramics, graphic design, illustration, painting, photography, printmaking, drawing, or sculpture"
+   },
+   {
+    "type": "choose",
+    "count": 3,
+    "unit": "courses",
+    "courses": [],
+    "from": "additional art electives"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "ARTH 112",
+     "ARTH 328",
+     "ARTH 339",
+     "ARTH 343",
+     "ARTH 344",
+     "ARTH 345"
+    ],
+    "note": "Western Art History course; or others by petition"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "ARTH 111",
+     "ARTH 210",
+     "ARTH 212"
+    ],
+    "note": "Eastern Art History course; or others by petition"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 12.5 major courses",
+  "other_rules": [
+   "ARTD 402 is 0.50 unit (course listing, p.60)",
+   "ARTD 307 Directed Study does not count towards Art and Design major or minor (course listing, p.59)",
+   "ARTD 357 and ARTD 457 internships are majors only (course listings)"
+  ],
+  "unclear": [
+   "The requirement does not list course numbers for each 3-course sequence; course listings suggest e.g. ceramics 227/327/427, but the catalogue does not state the sequences",
+   "'or others by petition' may apply to both Art History choices or only the Eastern one",
+   "ARTH 339 is cited but does not appear in the Art History course listings",
+   "Whether the two ARTH courses count within the 12.5 total is not stated explicitly (arithmetic: 5 listed ARTD with 402 at 0.5 = 4.5, +3 sequence +3 electives +2 ARTH = 12.5)"
+  ]
+ },
+ {
+  "program": "Art",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 58,
+  "quote": "Art minor: 126, 171, 172; two additional art electives for a total of 5 minor courses.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "ARTD 126",
+     "ARTD 171",
+     "ARTD 172"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 2,
+    "unit": "courses",
+    "courses": [],
+    "from": "additional art electives"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "a total of 5 minor courses",
+  "other_rules": [
+   "ARTD 307 Directed Study does not count towards Art and Design major or minor (course listing, p.59)"
+  ],
+  "unclear": []
+ },
+ {
+  "program": "Design",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 58,
+  "quote": "Design minor: 171, 210; three of the following courses: 224, 310, 410, COM 242. Total of 5 minor courses.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "ARTD 171",
+     "ARTD 210"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 3,
+    "unit": "courses",
+    "courses": [
+     "ARTD 224",
+     "ARTD 310",
+     "ARTD 410",
+     "COM 242"
+    ]
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 5 minor courses",
+  "other_rules": [
+   "ARTD 307 Directed Study does not count towards Art and Design major or minor (course listing, p.59)"
+  ],
+  "unclear": []
+ },
+ {
+  "program": "Art History",
+  "kind": "major",
+  "degree": null,
+  "parent": null,
+  "page": 61,
+  "quote": "Major: Eight Art History courses: 111, 112 and 362; four additional Art History electives (171, 210, 212, 213, 214, 223, 225, 328, 335, 339, 343, 344, 345 or 348); and either 457 or 471 (culminating experience). One Art and Design course. Total of 9 major courses. Recommended: two courses in both French and German.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "ARTH 111",
+     "ARTH 112",
+     "ARTH 362"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 4,
+    "unit": "courses",
+    "courses": [
+     "ARTH 171",
+     "ARTH 210",
+     "ARTH 212",
+     "ARTH 213",
+     "ARTH 214",
+     "ARTH 223",
+     "ARTH 225",
+     "ARTH 328",
+     "ARTH 335",
+     "ARTH 339",
+     "ARTH 343",
+     "ARTH 344",
+     "ARTH 345",
+     "ARTH 348"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "ARTH 457",
+     "ARTH 471"
+    ],
+    "note": "culminating experience"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [],
+    "from": "any Art and Design course"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 9 major courses",
+  "other_rules": [
+   "Recommended: two courses in both French and German"
+  ],
+  "unclear": [
+   "Says 'Eight Art History courses' but itemizes 3 + 4 + 1 = 8 ARTH, plus one Art and Design course = 9",
+   "ARTH 339 is listed as an elective but does not appear in the Art History course listings"
+  ]
+ },
+ {
+  "program": "Art History",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 61,
+  "quote": "Minor: ARTH 112; plus four additional art history courses. Total of 5 minor courses.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "ARTH 112"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 4,
+    "unit": "courses",
+    "courses": [],
+    "from": "additional art history courses"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 5 minor courses",
+  "other_rules": [],
+  "unclear": []
+ },
+ {
+  "program": "Asian Studies",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 64,
+  "quote": "Minor: At least five course units, selected from among the following, no more than two of which can be from the same department: ARTH 111: History of Eastern Art; ARTH 210: Arts and Cultures of China; ARTH 212: Arts and Cultures of Japan; ARTH 348: Modern & Contemporary Chinese Art; HIS 266: History of China; HIS 267: History of Japan; HIS 362: Modern China; HIS 364: Traditional China; HIS 367: China and Christianity; PHI 222: Classical Indian Philosophy; PHI 240: Philosophy and the Martial Arts; PHI 241: Prana, Qi and Ki; PHI 242: Taoism and Cooking; PHI 244: Taoism and Zen Buddhism; PHI 246: The Logic of Daoism; PHI 247: Wisdom Traditions of Ancient China; PHI 322: Classical Chinese Philosophy. Total of 5 courses. Except for minor courses specifically required for a student’s major, no more than one course may be counted toward both a major and a minor or to any two minors.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 5,
+    "unit": "units",
+    "courses": [
+     "ARTH 111",
+     "ARTH 210",
+     "ARTH 212",
+     "ARTH 348",
+     "HIS 266",
+     "HIS 267",
+     "HIS 362",
+     "HIS 364",
+     "HIS 367",
+     "PHI 222",
+     "PHI 240",
+     "PHI 241",
+     "PHI 242",
+     "PHI 244",
+     "PHI 246",
+     "PHI 247",
+     "PHI 322"
+    ],
+    "conditions": "at least five course units; no more than two from the same department"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 5 courses",
+  "other_rules": [
+   "No more than two courses from the same department",
+   "Except for minor courses specifically required for a student’s major, no more than one course may be counted toward both a major and a minor or to any two minors"
+  ],
+  "unclear": [
+   "With only three departments (ARTH, HIS, PHI) and a cap of two per department, at most 6 courses are possible; 5 requires at least one department to contribute only one, which is consistent but tight",
+   "States 'At least five course units' and 'Total of 5 courses'"
+  ]
+ },
+ {
+  "program": "Biochemistry",
+  "kind": "major",
+  "degree": null,
+  "parent": null,
+  "page": 65,
+  "quote": "Major: Chemistry courses: CHE 161; 185; 221; 222; 341; 342; one elective from: 225, 311, or 324; and one additional elective at the 300 level, excluding 308, 309, and 372. Biology courses: BIO 161; 185; 221; one elective from: 314 or 336; and an additional elective from 223, 235, 313, 314, 326, 332, 333, 334, 335, or 336. Culminating Experience: BCH 412. Cognate courses: MAT 121; PHY 161 or 162; PHY 185 or 186. Total of 14 major courses, plus 3 cognates = 17. Students majoring or minoring in Chemistry or Biology may not also major in Biochemistry.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "CHE 161",
+     "CHE 185",
+     "CHE 221",
+     "CHE 222",
+     "CHE 341",
+     "CHE 342"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "CHE 225",
+     "CHE 311",
+     "CHE 324"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [],
+    "from": "additional Chemistry elective at the 300 level",
+    "except": [
+     "CHE 308",
+     "CHE 309",
+     "CHE 372"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "BIO 161",
+     "BIO 185",
+     "BIO 221"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "BIO 314",
+     "BIO 336"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "BIO 223",
+     "BIO 235",
+     "BIO 313",
+     "BIO 314",
+     "BIO 326",
+     "BIO 332",
+     "BIO 333",
+     "BIO 334",
+     "BIO 335",
+     "BIO 336"
+    ],
+    "note": "additional elective"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "BCH 412"
+    ]
+   }
+  ],
+  "cognates": [
+   {
+    "type": "all",
+    "courses": [
+     "MAT 121"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PHY 161",
+     "PHY 162"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PHY 185",
+     "PHY 186"
+    ]
+   }
+  ],
+  "total_stated": "Total of 14 major courses, plus 3 cognates = 17",
+  "other_rules": [
+   "Students majoring or minoring in Chemistry or Biology may not also major in Biochemistry",
+   "BCH 412 prerequisite: Four courses each in Chemistry and Biology, and senior standing (course listing)"
+  ],
+  "unclear": [
+   "Degree (BA/BS) not stated",
+   "CHE 372 is excluded but does not appear in the Chemistry course listings",
+   "Presumably the same course cannot satisfy both BIO elective lines (314/336 appear in both); not stated"
+  ]
+ },
+ {
+  "program": "Biochemistry",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 65,
+  "quote": "Minor: CHE 225; CHE 341; CHE 342; BIO 221; BIO 336; and one of BIO 314 or BIO 333. Except for courses specifically required for the student’s major, no more than one of these courses may be counted toward this minor and either a major or another minor. Total of 6 minor courses.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "CHE 225",
+     "CHE 341",
+     "CHE 342",
+     "BIO 221",
+     "BIO 336"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "BIO 314",
+     "BIO 333"
+    ]
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 6 minor courses",
+  "other_rules": [
+   "Except for courses specifically required for the student’s major, no more than one of these courses may be counted toward this minor and either a major or another minor",
+   "Students interested in minoring in biochemistry are encouraged to major in biology or chemistry (advisory)"
+  ],
+  "unclear": []
+ },
+ {
+  "program": "Biology",
+  "kind": "major",
+  "degree": "BA",
+  "parent": null,
+  "page": 65,
+  "quote": "Major: Bachelor of Arts: Biology courses – 161; 185; 221; 462 (Culminating experience); five others, two of which must be at the 300 level, but not include 307, 308, 309, 357, 370 or 380. Cognate courses: Chemistry 161 or equivalent; CHE 185. Total of 9 major course credits, plus 2 cognates = 11 units. No more than 1 credit of any combination of BIO 308, 309 and 380 can count towards graduation.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "BIO 161",
+     "BIO 185",
+     "BIO 221",
+     "BIO 462"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 5,
+    "unit": "courses",
+    "courses": [],
+    "from": "other Biology courses",
+    "except": [
+     "BIO 307",
+     "BIO 308",
+     "BIO 309",
+     "BIO 357",
+     "BIO 370",
+     "BIO 380"
+    ],
+    "conditions": "two of which must be at the 300 level"
+   }
+  ],
+  "cognates": [
+   {
+    "type": "all",
+    "courses": [
+     "CHE 161"
+    ],
+    "note": "or equivalent"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "CHE 185"
+    ]
+   }
+  ],
+  "total_stated": "Total of 9 major course credits, plus 2 cognates = 11 units",
+  "other_rules": [
+   "No more than 1 credit of any combination of BIO 308, 309 and 380 can count towards graduation"
+  ],
+  "unclear": [
+   "'Chemistry 161 or equivalent': what counts as equivalent is not stated"
+  ]
+ },
+ {
+  "program": "Biology",
+  "kind": "major",
+  "degree": "BS",
+  "parent": null,
+  "page": 65,
+  "quote": "Major: Bachelor of Science: Biology courses – 161; 185; 221; 231; 462 (Culminating experience); six others, two of which must be at the 300 level, but not include 301, 307, 308, 309, 357, 370 or 380. Cognate courses: CHE 161 or equivalent, 185, 221 and 222; MAT 121; and one pair from the following: CHE 341 and 342 CS 220 and either 223 or 229 GEO 16x and either a 200- or 300-level GEO course KIP 215 and 230 PHY 161 and 185 PSY 162 and 164 Total of 11 major courses, plus 7 cognates = 18 units. No more than 1 credit of any combination of BIO 308, 309 and 380 can count towards graduation.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "BIO 161",
+     "BIO 185",
+     "BIO 221",
+     "BIO 231",
+     "BIO 462"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 6,
+    "unit": "courses",
+    "courses": [],
+    "from": "other Biology courses",
+    "except": [
+     "BIO 301",
+     "BIO 307",
+     "BIO 308",
+     "BIO 309",
+     "BIO 357",
+     "BIO 370",
+     "BIO 380"
+    ],
+    "conditions": "two of which must be at the 300 level"
+   }
+  ],
+  "cognates": [
+   {
+    "type": "all",
+    "courses": [
+     "CHE 161",
+     "CHE 185",
+     "CHE 221",
+     "CHE 222",
+     "MAT 121"
+    ],
+    "note": "CHE 161 or equivalent"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "pairs",
+    "courses": [],
+    "from": "one pair from: CHE 341 and CHE 342; CS 220 and either CS 223 or CS 229; GEO 16x and either a 200- or 300-level GEO course; KIP 215 and KIP 230; PHY 161 and PHY 185; PSY 162 and PSY 164"
+   }
+  ],
+  "total_stated": "Total of 11 major courses, plus 7 cognates = 18 units",
+  "other_rules": [
+   "No more than 1 credit of any combination of BIO 308, 309 and 380 can count towards graduation"
+  ],
+  "unclear": [
+   "Pair options are printed run together with no separators; split by reading",
+   "'CS 220 and either 223 or 229': prefix of 223/229 assumed CS, not printed",
+   "'GEO 16x' does not name a specific course",
+   "BIO 301 is excluded but does not appear in the Biology course listings",
+   "'CHE 161 or equivalent': equivalent not defined"
+  ]
+ },
+ {
+  "program": "Biology",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 66,
+  "quote": "Minor: Biology courses – 161 or equivalent; 185; any three others, but not to include 301, 302, 307, 308, 309, 370, or 380. Total of 5 minor courses.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "BIO 161",
+     "BIO 185"
+    ],
+    "note": "BIO 161 or equivalent"
+   },
+   {
+    "type": "choose",
+    "count": 3,
+    "unit": "courses",
+    "courses": [],
+    "from": "any other Biology courses",
+    "except": [
+     "BIO 301",
+     "BIO 302",
+     "BIO 307",
+     "BIO 308",
+     "BIO 309",
+     "BIO 370",
+     "BIO 380"
+    ]
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 5 minor courses",
+  "other_rules": [],
+  "unclear": [
+   "BIO 301 and BIO 302 are excluded but do not appear in the Biology course listings",
+   "'161 or equivalent' not defined"
+  ]
+ },
+ {
+  "program": "Business",
+  "kind": "major",
+  "degree": null,
+  "parent": null,
+  "page": 69,
+  "quote": "Business. 211; 215; 325; 327; 335 or 352; 357 or one of 323, 326, 329, or 351; 411; one additional BUSN elective; ECO 113; ECO 114; one of MAT 217, MAT 327, ECO 257, or PSY 217. Total of 11 units.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "BUSN 211",
+     "BUSN 215",
+     "BUSN 325",
+     "BUSN 327"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "BUSN 335",
+     "BUSN 352"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "BUSN 357",
+     "BUSN 323",
+     "BUSN 326",
+     "BUSN 329",
+     "BUSN 351"
+    ],
+    "note": "357 or one of 323, 326, 329, or 351"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "BUSN 411"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [],
+    "from": "one additional BUSN elective"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "ECO 113",
+     "ECO 114"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "MAT 217",
+     "MAT 327",
+     "ECO 257",
+     "PSY 217"
+    ]
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 11 units",
+  "other_rules": [
+   "BUSN 257 Micro-Internship does not count toward the major or minor (course listing)",
+   "BUSN 305 is 0.50 unit; a full unit is required to fulfill a Business Program elective requirement (course listing)",
+   "BUSN 357 prerequisite: 2.50 GPA or higher career GPA at the end of the fall term of junior year (course listing)"
+  ],
+  "unclear": [
+   "Intro text (p.68-69) says majors meeting the program's GPA requirement (3.0 career GPA by end of fall term of junior year) are eligible for the paid internship, while the BUSN 357 listing says 2.50 GPA; the two figures conflict",
+   "Listed under the heading 'Major Tracks:' as the first track; treated here as the base major"
+  ]
+ },
+ {
+  "program": "Business: Analytics Track",
+  "kind": "track",
+  "degree": null,
+  "parent": "Business",
+  "page": 69,
+  "quote": "Business: Analytics Track. 211; 215; 325; 327; 335 or 352; 357 or one of 323, 326, 329, or 351; 411; one of MAT 217, ECO 257, or PSY 217; ECO 113; ECO 114; plus three of the following: 351, DSCI 110, MAT 327, or CS 229. Total of 13 units.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "BUSN 211",
+     "BUSN 215",
+     "BUSN 325",
+     "BUSN 327"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "BUSN 335",
+     "BUSN 352"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "BUSN 357",
+     "BUSN 323",
+     "BUSN 326",
+     "BUSN 329",
+     "BUSN 351"
+    ],
+    "note": "357 or one of 323, 326, 329, or 351"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "BUSN 411"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "MAT 217",
+     "ECO 257",
+     "PSY 217"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "ECO 113",
+     "ECO 114"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 3,
+    "unit": "courses",
+    "courses": [
+     "BUSN 351",
+     "DSCI 110",
+     "MAT 327",
+     "CS 229"
+    ]
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 13 units",
+  "other_rules": [
+   "BUSN 257 Micro-Internship does not count toward the major or minor (course listing)",
+   "BUSN 305 is 0.50 unit; a full unit is required to fulfill a Business Program elective requirement (course listing)",
+   "BUSN 357 prerequisite: 2.50 GPA or higher career GPA at the end of the fall term of junior year (course listing)"
+  ],
+  "unclear": [
+   "Intro text (p.68-69) says majors meeting the program's GPA requirement (3.0 career GPA by end of fall term of junior year) are eligible for the paid internship, while the BUSN 357 listing says 2.50 GPA; the two figures conflict",
+   "BUSN 351 appears both as an option for the '357 or one of...' line and in the choose-three list; whether one course can count twice is not stated",
+   "Statistics choice here omits MAT 327 (which is in the choose-three list instead)"
+  ]
+ },
+ {
+  "program": "Business: Finance",
+  "kind": "track",
+  "degree": null,
+  "parent": "Business",
+  "page": 69,
+  "quote": "Business: Finance. 211; 215; 325; 327; 335 or 352; 357 or one of 323, 326, 329, or 351; 411; ECO 113; ECO 114; one of MAT 217, MAT 327, ECO 257, or PSY 217; plus three of the following, at least one of which must be from a discipline outside the Business Program: 323, 351, ECO 234, ECO 321, or ECO 333. Total of 13 units.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "BUSN 211",
+     "BUSN 215",
+     "BUSN 325",
+     "BUSN 327"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "BUSN 335",
+     "BUSN 352"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "BUSN 357",
+     "BUSN 323",
+     "BUSN 326",
+     "BUSN 329",
+     "BUSN 351"
+    ],
+    "note": "357 or one of 323, 326, 329, or 351"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "BUSN 411"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "ECO 113",
+     "ECO 114"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "MAT 217",
+     "MAT 327",
+     "ECO 257",
+     "PSY 217"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 3,
+    "unit": "courses",
+    "courses": [
+     "BUSN 323",
+     "BUSN 351",
+     "ECO 234",
+     "ECO 321",
+     "ECO 333"
+    ],
+    "conditions": "at least one from a discipline outside the Business Program"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 13 units",
+  "other_rules": [
+   "BUSN 257 Micro-Internship does not count toward the major or minor (course listing)",
+   "BUSN 305 is 0.50 unit; a full unit is required to fulfill a Business Program elective requirement (course listing)",
+   "BUSN 357 prerequisite: 2.50 GPA or higher career GPA at the end of the fall term of junior year (course listing)"
+  ],
+  "unclear": [
+   "Intro text (p.68-69) says majors meeting the program's GPA requirement (3.0 career GPA by end of fall term of junior year) are eligible for the paid internship, while the BUSN 357 listing says 2.50 GPA; the two figures conflict",
+   "BUSN 323 and 351 appear both in the '357 or one of...' line and in the choose-three list; double counting not addressed"
+  ]
+ },
+ {
+  "program": "International Business",
+  "kind": "track",
+  "degree": null,
+  "parent": "Business",
+  "page": 69,
+  "quote": "International Business. 211; 215; 325; 327; 335 or 352; 357 or one of 323, 326, 329, or 351; 411; ECO 113; ECO 114; one of MAT 217, MAT 327, ECO 257, or PSY 217; plus three of the following courses: ANTH 222, ANTH 334, ECO 333, HIS 264, INS 161, PLS 217, PLS 218, PLS 231, or PLS 335. A modern language double-major or minor is strongly recommended. Total of 13 units.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "BUSN 211",
+     "BUSN 215",
+     "BUSN 325",
+     "BUSN 327"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "BUSN 335",
+     "BUSN 352"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "BUSN 357",
+     "BUSN 323",
+     "BUSN 326",
+     "BUSN 329",
+     "BUSN 351"
+    ],
+    "note": "357 or one of 323, 326, 329, or 351"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "BUSN 411"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "ECO 113",
+     "ECO 114"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "MAT 217",
+     "MAT 327",
+     "ECO 257",
+     "PSY 217"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 3,
+    "unit": "courses",
+    "courses": [
+     "ANTH 222",
+     "ANTH 334",
+     "ECO 333",
+     "HIS 264",
+     "INS 161",
+     "PLS 217",
+     "PLS 218",
+     "PLS 231",
+     "PLS 335"
+    ]
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 13 units",
+  "other_rules": [
+   "BUSN 257 Micro-Internship does not count toward the major or minor (course listing)",
+   "BUSN 305 is 0.50 unit; a full unit is required to fulfill a Business Program elective requirement (course listing)",
+   "BUSN 357 prerequisite: 2.50 GPA or higher career GPA at the end of the fall term of junior year (course listing)",
+   "A modern language double-major or minor is strongly recommended"
+  ],
+  "unclear": [
+   "Intro text (p.68-69) says majors meeting the program's GPA requirement (3.0 career GPA by end of fall term of junior year) are eligible for the paid internship, while the BUSN 357 listing says 2.50 GPA; the two figures conflict"
+  ]
+ },
+ {
+  "program": "Business: Management",
+  "kind": "track",
+  "degree": null,
+  "parent": "Business",
+  "page": 69,
+  "quote": "Business: Management. 211; 215; 325; 327; 335 or 352; 357 or one of 323, 326, 329, or 351; 411; ECO 113; ECO 114; one of MAT 217, MAT 327, ECO 257, or PSY 217; plus three of the following, at least one of which must be from a discipline outside the Business Program: 328, 331, 332, 351, COM 319, ECO 331, ECO 335, or PSY 231. Total of 13 units.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "BUSN 211",
+     "BUSN 215",
+     "BUSN 325",
+     "BUSN 327"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "BUSN 335",
+     "BUSN 352"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "BUSN 357",
+     "BUSN 323",
+     "BUSN 326",
+     "BUSN 329",
+     "BUSN 351"
+    ],
+    "note": "357 or one of 323, 326, 329, or 351"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "BUSN 411"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "ECO 113",
+     "ECO 114"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "MAT 217",
+     "MAT 327",
+     "ECO 257",
+     "PSY 217"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 3,
+    "unit": "courses",
+    "courses": [
+     "BUSN 328",
+     "BUSN 331",
+     "BUSN 332",
+     "BUSN 351",
+     "COM 319",
+     "ECO 331",
+     "ECO 335",
+     "PSY 231"
+    ],
+    "conditions": "at least one from a discipline outside the Business Program"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 13 units",
+  "other_rules": [
+   "BUSN 257 Micro-Internship does not count toward the major or minor (course listing)",
+   "BUSN 305 is 0.50 unit; a full unit is required to fulfill a Business Program elective requirement (course listing)",
+   "BUSN 357 prerequisite: 2.50 GPA or higher career GPA at the end of the fall term of junior year (course listing)"
+  ],
+  "unclear": [
+   "Intro text (p.68-69) says majors meeting the program's GPA requirement (3.0 career GPA by end of fall term of junior year) are eligible for the paid internship, while the BUSN 357 listing says 2.50 GPA; the two figures conflict",
+   "COM 319 is identical to BUSN 319 (course listing); whether it counts as 'outside the Business Program' is not stated"
+  ]
+ },
+ {
+  "program": "Business: Marketing",
+  "kind": "track",
+  "degree": null,
+  "parent": "Business",
+  "page": 69,
+  "quote": "Business: Marketing. 211; 215; 325; 327; 335; 352; 357 or one of 323, 326, 329, or 351; 411; ECO 113; ECO 114; one of MAT 217, MAT 327, ECO 257, or PSY 217;  plus two of the following courses, at least one of which must be from a discipline outside the Business Program: 331, 351, COM 242, COM 246, PSY 234, or PSY 344. Total of 13 units.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "BUSN 211",
+     "BUSN 215",
+     "BUSN 325",
+     "BUSN 327",
+     "BUSN 335",
+     "BUSN 352"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "BUSN 357",
+     "BUSN 323",
+     "BUSN 326",
+     "BUSN 329",
+     "BUSN 351"
+    ],
+    "note": "357 or one of 323, 326, 329, or 351"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "BUSN 411"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "ECO 113",
+     "ECO 114"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "MAT 217",
+     "MAT 327",
+     "ECO 257",
+     "PSY 217"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 2,
+    "unit": "courses",
+    "courses": [
+     "BUSN 331",
+     "BUSN 351",
+     "COM 242",
+     "COM 246",
+     "PSY 234",
+     "PSY 344"
+    ],
+    "conditions": "at least one from a discipline outside the Business Program"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 13 units",
+  "other_rules": [
+   "BUSN 257 Micro-Internship does not count toward the major or minor (course listing)",
+   "BUSN 305 is 0.50 unit; a full unit is required to fulfill a Business Program elective requirement (course listing)",
+   "BUSN 357 prerequisite: 2.50 GPA or higher career GPA at the end of the fall term of junior year (course listing)"
+  ],
+  "unclear": [
+   "Intro text (p.68-69) says majors meeting the program's GPA requirement (3.0 career GPA by end of fall term of junior year) are eligible for the paid internship, while the BUSN 357 listing says 2.50 GPA; the two figures conflict",
+   "Requires both 335 and 352 (other tracks say '335 or 352')"
+  ]
+ },
+ {
+  "program": "Business: Technology & Design Management Track",
+  "kind": "track",
+  "degree": null,
+  "parent": "Business",
+  "page": 69,
+  "quote": "Business: Technology & Design Management Track. 211; 215; 325; 327; 335 or 352; 357 or one of 323, 326, 329, or 351; 411; ECO 113; ECO 114; one of MAT 217, MAT 327, ECO 257, or PSY 217; plus three of the following courses: ARTD 224, CS 112, CS 220, ENGR 101, ENGR 190, or ENGR 302. Total of 13 units.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "BUSN 211",
+     "BUSN 215",
+     "BUSN 325",
+     "BUSN 327"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "BUSN 335",
+     "BUSN 352"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "BUSN 357",
+     "BUSN 323",
+     "BUSN 326",
+     "BUSN 329",
+     "BUSN 351"
+    ],
+    "note": "357 or one of 323, 326, 329, or 351"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "BUSN 411"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "ECO 113",
+     "ECO 114"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "MAT 217",
+     "MAT 327",
+     "ECO 257",
+     "PSY 217"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 3,
+    "unit": "courses",
+    "courses": [
+     "ARTD 224",
+     "CS 112",
+     "CS 220",
+     "ENGR 101",
+     "ENGR 190",
+     "ENGR 302"
+    ]
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 13 units",
+  "other_rules": [
+   "BUSN 257 Micro-Internship does not count toward the major or minor (course listing)",
+   "BUSN 305 is 0.50 unit; a full unit is required to fulfill a Business Program elective requirement (course listing)",
+   "BUSN 357 prerequisite: 2.50 GPA or higher career GPA at the end of the fall term of junior year (course listing)"
+  ],
+  "unclear": [
+   "Intro text (p.68-69) says majors meeting the program's GPA requirement (3.0 career GPA by end of fall term of junior year) are eligible for the paid internship, while the BUSN 357 listing says 2.50 GPA; the two figures conflict"
+  ]
+ },
+ {
+  "program": "Business",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 69,
+  "quote": "Minor: Business courses – 211; 325; 327; 357 or one of 323, 326, 329, or 351; 411; and one additional business program elective. Cognate course: One course in Economics: ECO 113, 114 or 161.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "BUSN 211",
+     "BUSN 325",
+     "BUSN 327"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "BUSN 357",
+     "BUSN 323",
+     "BUSN 326",
+     "BUSN 329",
+     "BUSN 351"
+    ],
+    "note": "357 or one of 323, 326, 329, or 351"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "BUSN 411"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [],
+    "from": "one additional business program elective"
+   }
+  ],
+  "cognates": [
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "ECO 113",
+     "ECO 114",
+     "ECO 161"
+    ]
+   }
+  ],
+  "total_stated": null,
+  "other_rules": [
+   "BUSN 257 Micro-Internship does not count toward the major or minor (course listing)",
+   "BUSN 305 is 0.50 unit; a full unit is required to fulfill a Business Program elective requirement (course listing)"
+  ],
+  "unclear": [
+   "No total stated"
+  ]
+ },
+ {
+  "program": "Chemistry",
+  "kind": "major",
+  "degree": "BA",
+  "parent": null,
+  "page": 73,
+  "quote": "Major – Bachelor of Arts: Chemistry courses – 161; 185; 221; 222; 225; 311 or 312; 314 or 323; two additional electives at the 300-level not including 307, 308, 309, or 357; 471 or 472. Cognate courses – MAT 121; PHY 161 or 162; PHY 185 or 186. Total of 10 major courses, plus 3 cognates = 13.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "CHE 161",
+     "CHE 185",
+     "CHE 221",
+     "CHE 222",
+     "CHE 225"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "CHE 311",
+     "CHE 312"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "CHE 314",
+     "CHE 323"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 2,
+    "unit": "courses",
+    "courses": [],
+    "from": "additional Chemistry electives at the 300-level",
+    "except": [
+     "CHE 307",
+     "CHE 308",
+     "CHE 309",
+     "CHE 357"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "CHE 471",
+     "CHE 472"
+    ]
+   }
+  ],
+  "cognates": [
+   {
+    "type": "all",
+    "courses": [
+     "MAT 121"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PHY 161",
+     "PHY 162"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PHY 185",
+     "PHY 186"
+    ]
+   }
+  ],
+  "total_stated": "Total of 10 major courses, plus 3 cognates = 13",
+  "other_rules": [
+   "No more than 1 credit of any combination of 308 and 309 can count towards graduation",
+   "By-pass credit opportunity: Students who are placed directly into 185 (Principles of Chemistry II), and who receive a grade of B or above therein, will receive credit for 161 or equivalent (Principles of Chemistry I) upon request"
+  ],
+  "unclear": []
+ },
+ {
+  "program": "Chemistry",
+  "kind": "major",
+  "degree": "BS",
+  "parent": null,
+  "page": 73,
+  "quote": "Major - Bachelor of Science: Chemistry courses – 161; 185; 221; 222; 225; two semesters of 308 or one semester of 309; 314 or 323; four electives from the following: 311, 312, 324, 325, 341; one additional elective at the 300-level not including 307, 308, 309, or 357; 409; 472. Cognate courses: MMAT 121; MAT 122; PHY 161 or 162; PHY 185 or 186. Total of 13 major courses, plus 4 cognates = 17.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "CHE 161",
+     "CHE 185",
+     "CHE 221",
+     "CHE 222",
+     "CHE 225"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 0.5,
+    "unit": "units",
+    "courses": [
+     "CHE 308",
+     "CHE 309"
+    ],
+    "conditions": "two semesters of 308 (0.25 unit each) or one semester of 309 (0.50 unit)"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "CHE 314",
+     "CHE 323"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 4,
+    "unit": "courses",
+    "courses": [
+     "CHE 311",
+     "CHE 312",
+     "CHE 324",
+     "CHE 325",
+     "CHE 341"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [],
+    "from": "additional Chemistry elective at the 300-level",
+    "except": [
+     "CHE 307",
+     "CHE 308",
+     "CHE 309",
+     "CHE 357"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "CHE 409",
+     "CHE 472"
+    ],
+    "note": "CHE 409 is 0.50 unit"
+   }
+  ],
+  "cognates": [
+   {
+    "type": "all",
+    "courses": [
+     "MAT 121",
+     "MAT 122"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PHY 161",
+     "PHY 162"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PHY 185",
+     "PHY 186"
+    ]
+   }
+  ],
+  "total_stated": "Total of 13 major courses, plus 4 cognates = 17",
+  "other_rules": [
+   "No more than 1 credit of any combination of 308 and 309 can count towards graduation",
+   "By-pass credit opportunity: Students who are placed directly into 185 (Principles of Chemistry II), and who receive a grade of B or above therein, will receive credit for 161 or equivalent (Principles of Chemistry I) upon request"
+  ],
+  "unclear": [
+   "'Cognate courses' paragraph is printed as a separate paragraph after the BS line; assigned to the BS because its totals (13 + 4 = 17) fit",
+   "'MMAT 121' is a misprint; read as MAT 121",
+   "Unit values of 308 (0.25) and 309 (0.50) are from the course listings, not the requirement text"
+  ]
+ },
+ {
+  "program": "Chemistry",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 73,
+  "quote": "Minor - Chemistry: Chemistry courses – 161; 185; 221; 222; 225; any one other at the 300 level. Total of 6 minor courses.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "CHE 161",
+     "CHE 185",
+     "CHE 221",
+     "CHE 222",
+     "CHE 225"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [],
+    "from": "any one other Chemistry course at the 300 level"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 6 minor courses",
+  "other_rules": [
+   "By-pass credit opportunity: Students who are placed directly into 185 (Principles of Chemistry II), and who receive a grade of B or above therein, will receive credit for 161 or equivalent (Principles of Chemistry I) upon request"
+  ],
+  "unclear": []
+ }
+]

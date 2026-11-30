@@ -421,5 +421,109 @@
     "include_named": true
    }
   ]
+ },
+ "psychology-bs:75": {
+  "starts": "One more pair of cognates (choose 1 pair)",
+  "note": "Independent catalogue check (Nov 30, 2026): the card dropped the fourth option. Catalogue p.156: 'plus one pair from the following: BIO 221 and one of BIO 235, 314, 316, 326, or 336; CHE 161 and 185; two of CS 220, 229; two of KIP 215, 322, 330, HMS 324.'",
+  "slots": [
+   {
+    "type": "choose_group",
+    "label": "One more pair of cognates (choose 1 pair) (course from another department)",
+    "groups": [
+     [
+      [
+       "BIO 221"
+      ],
+      [
+       "BIO 235",
+       "BIO 314",
+       "BIO 316",
+       "BIO 326",
+       "BIO 336"
+      ]
+     ],
+     [
+      [
+       "CHE 161"
+      ],
+      [
+       "CHE 185"
+      ]
+     ],
+     [
+      [
+       "CS 220"
+      ],
+      [
+       "CS 229"
+      ]
+     ],
+     [
+      [
+       "KIP 215"
+      ],
+      [
+       "KIP 322"
+      ]
+     ],
+     [
+      [
+       "KIP 215"
+      ],
+      [
+       "KIP 330"
+      ]
+     ],
+     [
+      [
+       "KIP 215"
+      ],
+      [
+       "HMS 324"
+      ]
+     ],
+     [
+      [
+       "KIP 322"
+      ],
+      [
+       "KIP 330"
+      ]
+     ],
+     [
+      [
+       "KIP 322"
+      ],
+      [
+       "HMS 324"
+      ]
+     ],
+     [
+      [
+       "KIP 330"
+      ],
+      [
+       "HMS 324"
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "education-elementary-ba:68": {
+  "starts": "Added for K-6 licensure only",
+  "note": "Independent catalogue check (Nov 30, 2026): catalogue p.93 adds 'MAT 213 Elementary Math Concepts' to the K-6 licensure requirements; the course is listed as EDU 213 Elementary Math Concepts (catalogue line 4698), so EDU 213 is planned.",
+  "slots": [
+   {
+    "type": "all",
+    "courses": [
+     "EDU 310",
+     "EDU 456",
+     "MAT 212",
+     "EDU 213"
+    ],
+    "label": "Added for K-6 licensure only (catalogue pp.91, 93: EDU 310, EDU 456 student teaching, MAT 212, and 'MAT 213 Elementary Math Concepts', listed as EDU 213)"
+   }
+  ]
  }
 }

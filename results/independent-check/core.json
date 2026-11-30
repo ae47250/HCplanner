@@ -1,0 +1,316 @@
+[
+ {
+  "rule": "Hanover Core Curriculum (overview)",
+  "page": 7,
+  "quote": "The Hanover Core Curriculum is a shared plan for education at Hanover College. Hanover core courses provide the knowledge, skills, and foundations for competency students need to become educated members of our community. Knowledge courses in the Hanover Core provide students with crucial knowledge from a diverse set of academic disciplines. The courses serve as the foundation, or backbone, of a liberal arts education. Knowledge courses span the disciplines of Literary and Artistic Perspectives; Historical and Social Perspectives; Philosophical Perspectives; Religious Perspectives; Scientific, Mathematical, and Algorithmic Methods; and World Language and Cultures. Skills courses in the Hanover Core represent a campus-wide commitment to the skills and awareness expected of an education person. These courses in writing, speaking, cultural perspectives, quantitative and logical reasoning, and health and wellness are offered throughout the curriculum and across disciplines. Many Engagement courses can be fulfilled in conjunction with Knowledge courses, or through a student’s major requirements.",
+  "requirement": "The Core has two parts: Knowledge courses (six areas: LA, HS, PP, RP, SM/SL, WL) and Skills courses (writing, speaking, cultural perspectives, quantitative reasoning, health and wellness). Skills courses can often be met by the same courses used for Knowledge areas or the major.",
+  "unclear": [
+   "Says 'Many Engagement courses' but the new Core calls this group 'Skills'. 'Engagement' is the old (pre-2026) ACE term, so it is unclear whether this sentence was updated.",
+   "Lists 'quantitative and logical reasoning' as a skill but the Skills list on p.29 has only Quantitative Literacy (QL)."
+  ]
+ },
+ {
+  "rule": "Which Core applies (catalog year)",
+  "page": 1,
+  "quote": "The Hanover Core Curriculum and degree requirements that apply to you are those published in the Catalog for the academic year in which you first enroll at Hanover College. ... The requirements for your major are based on the catalog in effect at the time you officially declare your major.",
+  "requirement": "Core and degree requirements follow the catalog of the year the student first enrolls. Major requirements follow the catalog in effect when the major is declared.",
+  "unclear": []
+ },
+ {
+  "rule": "THE HANOVER CORE CURRICULUM (start date)",
+  "page": 27,
+  "quote": "Starting in the Fall Term of 2026, students new to the College will follow the Hanover Core Curriculum described below.",
+  "requirement": "The new Core (pp.27-52) applies to students new to the College from Fall 2026 on.",
+  "unclear": [
+   "'Students new to the College' is not defined for transfer students entering Fall 2026 or later."
+  ]
+ },
+ {
+  "rule": "AUGUST EXPERIENCE",
+  "page": 27,
+  "quote": "intense introduction to college-level modes of inquiry for first-year students. includes common readings. begins intensive work on writing and public speaking. establishes students’ first advising relationships. includes co-curricular activities such as films, field-trips, and speakers to enhance course content and extend it beyond the classroom.",
+  "requirement": "First-year students take part in the August Experience (calendar p.1: Aug 18-23, 2026).",
+  "unclear": [
+   "Listed under the Core heading but no unit value is given and it is not in the Core SUMMARY on p.29, so it is unclear whether it is a graduation requirement or only an orientation program."
+  ]
+ },
+ {
+  "rule": "First-Year Seminar (FY) — .5 unit.",
+  "page": 27,
+  "quote": "First-Year Seminar (FY) — .5 unit. ... FY must be taken in the first semester after matriculation. This requirement will be waived for college-level transfer students who successfully completed (C- or above) a minimum of one full-time term of classes after high school graduation.",
+  "requirement": "One First-Year Seminar worth 0.5 unit, taken in the student's first semester. Waived for transfer students who completed (C- or above) at least one full-time college term after high school.",
+  "unclear": [
+   "FY is not listed in the Core SUMMARY on p.29, though p.28 calls it 'this requirement'.",
+   "No course number for FY is given in pp.1-53.",
+   "Two headings appear: 'First-Year Experience (FY)' and 'First-Year Seminar (FY) — .5 unit'. Unclear whether these are one requirement or two."
+  ]
+ },
+ {
+  "rule": "Literary and Artistic Perspectives (LA) — 2 units in different disciplines.",
+  "page": 30,
+  "quote": "Literary and Artistic Perspectives (LA) — 2 units in different disciplines.",
+  "requirement": "Two LA courses (2 units) from two different disciplines, chosen from the list on pp.30-34.",
+  "unclear": [
+   "Music option: 'Taking a unit’s worth (i.e. 4 courses) from the ensemble music course list' or applied music list, 'Or a combination of courses totaling 1 unit'. Unclear if this 1-unit music bundle counts as one of the two LA units and as discipline 'Music'.",
+   "'Discipline' is not defined. Cross-listed courses (e.g. ARTH 225 / CLA 225, COM 210 / ARTD 210, ANTH 222 / SOC 222) make it unclear which discipline they count as."
+  ]
+ },
+ {
+  "rule": "Historical and Social Perspectives (HS) – 2 units in different disciplines.",
+  "page": 34,
+  "quote": "Historical and Social Perspectives (HS) – 2 units in different disciplines.",
+  "requirement": "Two HS courses (2 units) from two different disciplines, chosen from the list on pp.34-37.",
+  "unclear": [
+   "Cross-listed courses (CLA 251 / HIS 251, CLA 163 / COM 163, ANTH 259 / SOC 259) make 'different disciplines' unclear.",
+   "Some courses appear in both LA and HS (ARTH 225, CLA 225). The catalog does not say whether one course may count for both areas."
+  ]
+ },
+ {
+  "rule": "Philosophical Perspectives (PP) — 1 unit.",
+  "page": 37,
+  "quote": "Philosophical Perspectives (PP) — 1 unit.",
+  "requirement": "One PP course (1 unit) from the list on pp.37-38.",
+  "unclear": []
+ },
+ {
+  "rule": "Religious Perspectives (RP) — 1 unit.",
+  "page": 38,
+  "quote": "Religious Perspectives (RP) — 1 unit.",
+  "requirement": "One RP course (1 unit) from the list on pp.38-39.",
+  "unclear": []
+ },
+ {
+  "rule": "Scientific, Mathematical and Algorithmic Methods (SM and SL)",
+  "page": 39,
+  "quote": "Scientific, Mathematical and Algorithmic Methods (SM and SL) — 3 units in different disciplines; at least 1 course must include a natural-science laboratory or field-study experience (SL).",
+  "requirement": "Three SM/SL courses (3 units) from three different disciplines, at least one of them an SL (lab or field-study) course. Lists on pp.39-40.",
+  "unclear": [
+   "'3 units in different disciplines' could mean all three from different disciplines or just not all from one. Wording suggests three different disciplines.",
+   "ECO 234 and PHI 234 Rational Choices appear to be the same course under two disciplines."
+  ]
+ },
+ {
+  "rule": "World Languages and Cultures (WL) — 2-unit sequence in the same language.",
+  "page": 40,
+  "quote": "World Languages and Cultures (WL) — 2-unit sequence in the same language.",
+  "requirement": "A two-course (2-unit) sequence in one language (French, German, Greek, Latin or Spanish, from pp.40-41).",
+  "unclear": [
+   "'Sequence' is not defined. Unclear if any two listed courses in the language count or only consecutive ones (e.g. 115-116).",
+   "No placement, testing-out or waiver rule for students already proficient is given in pp.1-53.",
+   "Section is numbered 5, the same number as SM/SL. Numbering error."
+  ]
+ },
+ {
+  "rule": "Writing 1 (W1)",
+  "page": 42,
+  "quote": "Writing and Speaking (WS) — A 2-level Writing (W) requirement and a Speaking (S) requirement. ... A W1 course should be taken in a student’s first semester at Hanover if at all possible.",
+  "requirement": "One W1 course from the list on pp.42-43, ideally in the first semester.",
+  "unclear": [
+   "First-semester timing is a recommendation ('if at all possible'), not a rule."
+  ]
+ },
+ {
+  "rule": "Writing 2 (W2)",
+  "page": 45,
+  "quote": "Writing 2 (W2) courses focus on research methods and research writing appropriate to the discipline and to the specific course.",
+  "requirement": "One W2 (research writing) course from the list on pp.45-48.",
+  "unclear": [
+   "The catalog does not say W1 must be completed before W2."
+  ]
+ },
+ {
+  "rule": "Speaking (S)",
+  "page": 43,
+  "quote": "Speaking (S) courses focus on building skills for structuring oral presentations to maximize effectiveness, interest, and clarity.",
+  "requirement": "One Speaking course from the list on pp.43-45.",
+  "unclear": []
+ },
+ {
+  "rule": "Cultural Perspectives (CP) — 1 course.",
+  "page": 48,
+  "quote": "Cultural Perspectives (CP) — 1 course.",
+  "requirement": "One CP course from the list on pp.48-50.",
+  "unclear": []
+ },
+ {
+  "rule": "Quantitative Literacy (QL) — 1 course.",
+  "page": 50,
+  "quote": "Quantitative Literacy (QL) — 1 course.",
+  "requirement": "One QL course from the list on pp.50-51.",
+  "unclear": []
+ },
+ {
+  "rule": "Health and Wellness (HW) — one course.",
+  "page": 51,
+  "quote": "Health and Wellness (HW) — one course.",
+  "requirement": "One Health and Wellness course from the fitness activities list on pp.51-52.",
+  "unclear": [
+   "The unit value of the HFA courses is not printed in this section (the old AF rule on p.53 gives activity classes as 0.25 unit each), so it is unclear whether one 0.25-unit class meets 'one course'.",
+   "HF 105 is marked 'Counts as 0.25 credit toward the AF CCR', which refers to the old AF requirement, not HW.",
+   "Section is numbered 6 after 1-3 (numbers 4 and 5 are missing)."
+  ]
+ },
+ {
+  "rule": "Skills courses double counting",
+  "page": 29,
+  "quote": "Most students will fulfill them in conjunction with Knowledge courses or their major requirements.",
+  "requirement": "A Skills course (W1, W2, S, CP, QL, HW) may also count toward a Knowledge area or the major.",
+  "unclear": [
+   "The catalog does not say whether one course may count for two Knowledge areas, or for two Skills (e.g. both W1 and CP)."
+  ]
+ },
+ {
+  "rule": "Old Core: Core Curriculum Requirements (CCRs) and ACEs",
+  "page": 53,
+  "quote": "These general-education, core requirements still apply to current students who entered the College prior to Fall 2026. ... Literary and Artistic Perspectives (LA): 2 units, different disciplines Historical and Social Perspectives (HS): 2 units, different disciplines Philosophical Perspectives (PP): 1 unit Religious Perspectives (RP): 1 unit Scientific, Mathematical, and Algorithmic Methods (SM and SL): 3 units, different disciplines, at least 1 SL World Languages (WL): 2-course sequence (2 units) Health and Fitness Applied (AF): 2 activity classes (0.25 unit each)",
+  "requirement": "Students who entered before Fall 2026 follow the old CCRs: same six Knowledge areas plus Health and Fitness Applied (AF), two 0.25-unit activity classes. They also have ACEs.",
+  "unclear": [
+   "The ACE list starts on p.53 but is cut off at the page limit, so ACE requirements are not captured here.",
+   "Full descriptions are referred to www.hanover.edu/academics/registrar, not this catalog."
+  ]
+ },
+ {
+  "rule": "Graduation Requirements 1: degree requirements",
+  "page": 7,
+  "quote": "The satisfactory fulfillment of the degree requirements mandated by the faculty;",
+  "requirement": "Complete all faculty-mandated degree requirements (including the Core).",
+  "unclear": []
+ },
+ {
+  "rule": "Graduation Requirements 2: total units, residence, D limit",
+  "page": 7,
+  "quote": "The satisfactory completion of a minimum of 35 course units, at least 17 of which must be taken at Hanover College and in no more than six of which the student has earned a grade in the D range;",
+  "requirement": "At least 35 course units. At least 17 units taken at Hanover. No more than 6 units with D-range grades.",
+  "unclear": [
+   "Unclear whether 'no more than six' D grades applies to all 35 units or only to the 17 Hanover units (grammar allows either)."
+  ]
+ },
+ {
+  "rule": "Graduation Requirements 3: major",
+  "page": 7,
+  "quote": "The satisfactory completion of a program of major study, at least 50 percent of the courses for which must be taken at Hanover College. In no more than two of these courses shall the student have earned a grade in the D range;",
+  "requirement": "Complete a major, with at least half its courses at Hanover and no more than 2 D-range grades in the major.",
+  "unclear": []
+ },
+ {
+  "rule": "Graduation Requirements 4: GPA",
+  "page": 8,
+  "quote": "The achievement of at least a 2.00 cumulative grade point average, both in the total number of courses attempted at Hanover and in the total number of Hanover courses attempted for the major;",
+  "requirement": "Cumulative GPA of at least 2.00 overall at Hanover and in the major.",
+  "unclear": []
+ },
+ {
+  "rule": "Graduation Requirements 5: senior culminating experience",
+  "page": 8,
+  "quote": "The successful completion of a senior culminating experience in the major. If that involves a senior thesis project, a copy of the project must be filed with the Duggan Library prior to the day of commencement;",
+  "requirement": "Complete a senior culminating experience in each major. A senior thesis must be filed with Duggan Library before commencement.",
+  "unclear": []
+ },
+ {
+  "rule": "Graduation Requirements 6: dual degrees",
+  "page": 8,
+  "quote": "Students wishing to pursue dual degrees (BA and BS degrees pursued concurrently or subsequently) must be admitted to both programs and complete all requirements for both degree programs in addition to the Hanover College Core Curriculum. Students must meet all other requirements for the BA and BS degrees, including earning 17 units at Hanover College and completing a senior culminating experience for each degree. The maximum number of total units earned cannot exceed the federal financial aid restriction of 150% or 52.5 units to earn a dual degree. Declaration of dual degrees must have approval from the Provost and Vice President for Academic Affairs;",
+  "requirement": "A BA/BS dual degree needs admission to both, all requirements of both plus the Core, 17 Hanover units and a culminating experience for each degree, no more than 52.5 total units, and Provost approval.",
+  "unclear": [
+   "'17 units at Hanover College ... for each degree' could mean 17 total or 17 per degree (34)."
+  ]
+ },
+ {
+  "rule": "Graduation Requirements 7: attendance / final year",
+  "page": 8,
+  "quote": "College attendance for four years or the equivalent, the last year of which must be at Hanover College;",
+  "requirement": "Four years of college or equivalent, with the last year at Hanover.",
+  "unclear": [
+   "'Last year' is not defined in units or terms."
+  ]
+ },
+ {
+  "rule": "Graduation Requirements 8: Commencement",
+  "page": 8,
+  "quote": "Attendance in academic attire at Commencement exercises, unless excused in advance by the Provost and Vice President for Academic Affairs. A student must have 34 units to be eligible to attend Baccalaureate and Commencement.",
+  "requirement": "Attend Commencement in academic attire unless excused in advance by the Provost. Need 34 units to attend.",
+  "unclear": []
+ },
+ {
+  "rule": "Major: number, declaration deadline, BS limit",
+  "page": 8,
+  "quote": "Each student must complete at least one major. A limit of two majors may be selected. The first major must be declared no later than the Friday before Winter Term Break of the sophomore year. ... Due to the elevated number of major requirements, students pursuing a BS major will not be allowed to complete two majors.",
+  "requirement": "At least one and at most two majors. Declare the first major by the Friday before Winter Term Break of sophomore year (Feb 26, 2027 per p.2). BS majors may not take a second major.",
+  "unclear": [
+   "Conflicts with p.12 and Grad Req 6, which allow dual BA/BS degrees. Unclear if BA/BS dual degree is the only route for a BS student to have two programs."
+  ]
+ },
+ {
+  "rule": "Opportunity for a Minor",
+  "page": 11,
+  "quote": "The College offers, but does not require students to elect, minor programs. Each student may declare one or two minors in fields of special interest. At least 50 percent of courses in a minor area of study must be taken at Hanover College. ... A student may not elect a minor in the discipline in which he or she is majoring. A minor must be formally declared prior to the student’s graduation. A minimum cumulative grade-point average of 2.00 in the minor, including all courses in the department of the minor and any required cognate courses must be achieved in order for the minor to be designated officially on the student’s records.",
+  "requirement": "Minors are optional, maximum two. At least half the minor's courses at Hanover. Not in the major's discipline. Declare before graduation. Minor GPA at least 2.00.",
+  "unclear": [
+   "'Discipline' vs department is not defined (e.g. can an English major minor in creative writing or journalism?)."
+  ]
+ },
+ {
+  "rule": "Completing Multiple Programs (double counting)",
+  "page": 12,
+  "quote": "A student may complete up to two Bachelor of Arts majors or dual Bachelor of Arts/Bachelor of Science degrees, as well as up to two minors. However, there must be sufficient courses in each program that are not also used to satisfy requirements for another program: At least 7 courses for a major and 3 courses for a minor must be unique.",
+  "requirement": "Up to two majors and two minors. Each major needs at least 7 courses not used by any other program. Each minor needs at least 3 unique courses.",
+  "unclear": [
+   "Does not say whether Core courses count as a 'program' for this rule. Core is not mentioned, so Core overlap appears to be unrestricted."
+  ]
+ },
+ {
+  "rule": "Normal load / overloads",
+  "page": 14,
+  "quote": "Normal load. Normal load during the Fall and Winter Terms is four course units, and it is one course unit during the Spring Term. Health and Fitness activity courses and music courses may be taken in addition to the standard course load in any term. Programs with up to 5.25 course units during the Fall or Winter Terms and with up to 1.25 units during the Spring Term will be accepted with the approval of the student’s advisor, provided the student is not currently on academic probation. Programs in excess of 4.50 units during the Fall and 5.50 units during the combined Winter and Spring Terms will be subject to additional tuition charges.",
+  "requirement": "Normal load 4 units in Fall and Winter, 1 unit in Spring. Activity and music courses may be added. Overload up to 5.25 (Fall/Winter) or 1.25 (Spring) with advisor approval, if not on probation. Extra tuition above 4.50 units in Fall or 5.50 units in Winter+Spring combined.",
+  "unclear": [
+   "Does not say what is required for loads above 5.25 / 1.25 (forbidden or needs higher approval)."
+  ]
+ },
+ {
+  "rule": "Full-time status",
+  "page": 14,
+  "quote": "Full-time status. In order to be classified as full-time, a student must be enrolled in at least three course units during the Fall Term; in at least three course units during the Winter Term; and in at least one course unit during Spring Term.",
+  "requirement": "Full-time means at least 3 units in Fall, 3 in Winter, 1 in Spring.",
+  "unclear": []
+ },
+ {
+  "rule": "Enrollment in 100-level courses",
+  "page": 15,
+  "quote": "Enrollment in 100-level courses. Junior and senior students may enroll in freshman-level courses (courses numbered 100) that satisfy general degree requirements under any one of the following conditions: (a) The enrollment is necessary to satisfy a specific degree requirement, because another option at the 200 or 300 level is not possible; (b) The enrollment is necessary in order to meet a specific requirement for the student’s major and/or teacher certification program; (c) The enrollment constitutes a ‘repeat’ of a previously taken course under the terms and conditions prescribed by faculty regulations. In all other instances, juniors and seniors may enroll in freshman level courses only if they obtain the permission of the instructor and the approval of the faculty advisor.",
+  "requirement": "Juniors and seniors may take 100-level Core-type courses only if no 200/300-level option exists, it is required for the major or teacher certification, or it is a repeat. Otherwise they need instructor permission and advisor approval.",
+  "unclear": [
+   "'Courses numbered 100' presumably means 100-199. Not stated."
+  ]
+ },
+ {
+  "rule": "Pass-fail option (Core courses excluded)",
+  "page": 15,
+  "quote": "Courses meeting College general degree or major or minor requirements, and courses in the department of the major or minor, may not be taken with a Pass-Fail Option status. Once a student has satisfied a particular general degree requirement, other courses which satisfy that requirement may be taken on a Pass-Fail Option basis.",
+  "requirement": "Core (general degree) courses cannot be taken Pass/Fail. Pass/Fail is for juniors and seniors, one elective unit per Fall or Winter term only.",
+  "unclear": []
+ },
+ {
+  "rule": "Auditing courses (no Core credit)",
+  "page": 15,
+  "quote": "AA course which is audited receives no credit and may not be counted toward satisfying the Hanover Core Curriculum (Knowledge and Skills Courses) nor the major or minor.",
+  "requirement": "Audited courses do not count for the Core, major or minor.",
+  "unclear": []
+ },
+ {
+  "rule": "Repeating courses",
+  "page": 15,
+  "quote": "Students may repeat courses provided they obtain the approval of their advisor. A maximum of one course unit will be used for all attempts, and the grade for the most recent attempt will replace the earlier grade in calculating the cumulative grade point average.",
+  "requirement": "Repeats need advisor approval. Only 1 unit counts across all attempts. Latest grade replaces earlier in GPA.",
+  "unclear": []
+ },
+ {
+  "rule": "Outside credit toward the Core (Dual Credit / IB)",
+  "page": 13,
+  "quote": "The courses may be used to satisfy Knowledge or Skills courses in the Hanover Core Curriculum when deemed equivalent or suitable. ... Both credit and satisfactory completion of the equivalent Hanover Core Knowledge or Skills courses will be awarded.",
+  "requirement": "Dual-credit courses, and IB Higher Level exams scored 5+, may satisfy Core Knowledge or Skills courses when judged equivalent.",
+  "unclear": [
+   "Who decides 'equivalent or suitable' is not stated for dual credit (transfer section says Registrar and Faculty)."
+  ]
+ }
+]

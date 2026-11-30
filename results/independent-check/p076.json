@@ -1,0 +1,479 @@
+[
+{
+ "program": "Classics: Archaeology and History",
+ "kind": "major", "degree": null, "parent": null, "page": 76,
+ "quote": "Major: GRE 218 or LAT 218; CLA 225 or CLA 228; CLA 251 or CLA 252; two 300-level courses in ancient art and/or archeology or in history; three other appropriate courses as determined by the Classical Studies Department; CLA 401; CLA 471 (culminating experience) ; CLA 499 with passing grade. Total of 11.5 major courses.",
+ "requirements": [
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["GRE 218", "LAT 218"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["CLA 225", "CLA 228"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["CLA 251", "CLA 252"]},
+  {"type": "choose", "count": 2, "unit": "courses", "courses": [], "from": "300-level courses in ancient art and/or archeology or in history"},
+  {"type": "choose", "count": 3, "unit": "courses", "courses": [], "from": "other appropriate courses as determined by the Classical Studies Department"},
+  {"type": "all", "courses": ["CLA 401", "CLA 471", "CLA 499"]}
+ ],
+ "cognates": [],
+ "total_stated": "Total of 11.5 major courses.",
+ "other_rules": ["CLA 471 is the culminating experience", "CLA 499 with passing grade", "CLA 401 is 0.50 unit (course listing p79)"],
+ "unclear": ["Program heading 'Classics: Archaeology and History' is printed at the bottom of page 75; the requirement statement itself is on page 76", "Which 300-level courses count as 'ancient art and/or archeology or in history' is not listed (prefixes not stated)"]
+},
+{
+ "program": "Classics: Archaeology and History",
+ "kind": "minor", "degree": null, "parent": null, "page": 76,
+ "quote": "Minor: CLA 225; CLA 251 or CLA 252; three additional Classical Studies, Latin, or Greek courses (not including LAT 115-116 or GRE 115-116), one of which must be at the 300-level. Except for courses specifically required for the student’s major, no more than one of these courses may be counted toward this minor and either a major or another minor. Total of 5 minor courses.",
+ "requirements": [
+  {"type": "all", "courses": ["CLA 225"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["CLA 251", "CLA 252"]},
+  {"type": "choose", "count": 3, "unit": "courses", "courses": [], "from": "additional Classical Studies, Latin, or Greek courses", "except": ["LAT 115", "LAT 116", "GRE 115", "GRE 116"], "conditions": "one of which must be at the 300-level"}
+ ],
+ "cognates": [],
+ "total_stated": "Total of 5 minor courses.",
+ "other_rules": ["Except for courses specifically required for the student’s major, no more than one of these courses may be counted toward this minor and either a major or another minor."],
+ "unclear": ["The minor is printed under the 'Classics: Archaeology and History' heading with no separate name; it may be intended as a general Classical Studies minor"]
+},
+{
+ "program": "Classics: Language and Literature",
+ "kind": "major", "degree": null, "parent": null, "page": 76,
+ "quote": "Major: Two 300-level courses in Greek and/or Latin; CLA 251 or 252; CLA 401; CLA 471 (culminating experience); four other appropriate courses as determined by the Classical Studies Department. Comprehensive evaluation (CLA 499) with passing grade. Total of 9.5 major courses.",
+ "requirements": [
+  {"type": "choose", "count": 2, "unit": "courses", "courses": [], "from": "300-level courses in Greek and/or Latin"},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["CLA 251", "CLA 252"]},
+  {"type": "all", "courses": ["CLA 401", "CLA 471"]},
+  {"type": "choose", "count": 4, "unit": "courses", "courses": [], "from": "other appropriate courses as determined by the Classical Studies Department"},
+  {"type": "all", "courses": ["CLA 499"]}
+ ],
+ "cognates": [],
+ "total_stated": "Total of 9.5 major courses.",
+ "other_rules": ["CLA 471 is the culminating experience", "Comprehensive evaluation (CLA 499) with passing grade", "CLA 401 is 0.50 unit (course listing p79)"],
+ "unclear": []
+},
+{
+ "program": "Communication",
+ "kind": "track", "degree": null, "parent": "Communication", "page": 79,
+ "quote": "Communication. 212; 324; 330; one applied media course - 242, 243, 246, 251, 345, 351; one citizenship course - 323, 325, 328, 342, 350; one core discipline course – 318, 319, 320, 327, 346; culminating experience, one from 461 or 463; and any three electives. Total of 10 units.",
+ "requirements": [
+  {"type": "all", "courses": ["COM 212", "COM 324", "COM 330"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["COM 242", "COM 243", "COM 246", "COM 251", "COM 345", "COM 351"], "conditions": "applied media course"},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["COM 323", "COM 325", "COM 328", "COM 342", "COM 350"], "conditions": "citizenship course"},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["COM 318", "COM 319", "COM 320", "COM 327", "COM 346"], "conditions": "core discipline course"},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["COM 461", "COM 463"], "conditions": "culminating experience"},
+  {"type": "choose", "count": 3, "unit": "courses", "courses": [], "from": "any three electives"}
+ ],
+ "cognates": [],
+ "total_stated": "Total of 10 units.",
+ "other_rules": ["Students select to follow a track within the major (p79)", "All tracks conclude with a senior culminating experience, either a thesis or media project (p79)"],
+ "unclear": ["'any three electives' does not say whether they must be COM courses"]
+},
+{
+ "program": "Communication: Media",
+ "kind": "track", "degree": null, "parent": "Communication", "page": 80,
+ "quote": "Communication: Media. 212; 242; 240 or 318; 330; 342 or 350; one of 164, 240, 250, 318, 320, 321, 325, 350, ARTD 224, ENG 181 or THR 115; four additional units from among the following, at least two of which are 300/400-level (COM 357 Internship is recommended): 049, 101, 210, 243, 246 , 251, 342, 345, 351, 357, ARTD 213, ARTD 237, ARTD 310, ARTD 313, ARTD 337, ARTD 410, ARTD 437, ENG 184, ENG 252, ENG 253, ENG 343, ENG 355, ENG 358,THR 125 and THR 343; one additional 300-level Communication elective; culminating experience – COM 463. Total of 12 units.",
+ "requirements": [
+  {"type": "all", "courses": ["COM 212", "COM 242"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["COM 240", "COM 318"]},
+  {"type": "all", "courses": ["COM 330"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["COM 342", "COM 350"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["COM 164", "COM 240", "COM 250", "COM 318", "COM 320", "COM 321", "COM 325", "COM 350", "ARTD 224", "ENG 181", "THR 115"]},
+  {"type": "choose", "count": 4, "unit": "units", "courses": ["COM 049", "COM 101", "COM 210", "COM 243", "COM 246", "COM 251", "COM 342", "COM 345", "COM 351", "COM 357", "ARTD 213", "ARTD 237", "ARTD 310", "ARTD 313", "ARTD 337", "ARTD 410", "ARTD 437", "ENG 184", "ENG 252", "ENG 253", "ENG 343", "ENG 355", "ENG 358", "THR 125", "THR 343"], "conditions": "at least two of which are 300/400-level (COM 357 Internship is recommended)"},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": [], "from": "300-level Communication elective"},
+  {"type": "all", "courses": ["COM 463"]}
+ ],
+ "cognates": [],
+ "total_stated": "Total of 12 units.",
+ "other_rules": ["COM 463 is the culminating experience", "Tracks other than general Communication can include related courses in other disciplines and require two additional units (p79)", "COM 049 is 0.25 unit, may be repeated for up to 1 unit, cannot be taken concurrently with 101; COM 101 is 0.50 unit, may be repeated for up to 1 credit (course listings p80)"],
+ "unclear": ["COM 240, 318 and 350 appear both in fixed either/or lines and in the 'one of' list; whether one course can satisfy two lines is not stated", "'at least two of which are 300/400-level' - unclear whether 'two' means two units or two courses, given fractional COM 049/101"]
+},
+{
+ "program": "Communication: Sports and Media",
+ "kind": "track", "degree": null, "parent": "Communication", "page": 80,
+ "quote": "Communication: Sports and Media. 2212; 240; 251; 330; 351; 319 or 346; 328 or 342; 357 (Internship must be in sports media or industry); and three additional units from: 049, 101, 210, 243, 246, 318, 319, 327, 342, 345, 346, 352, SOC 318, SOC 334, BUSN 216 and BUSN 320; culminating experience - 463 (must be sports media project). Total of 12 units.",
+ "requirements": [
+  {"type": "all", "courses": ["COM 212", "COM 240", "COM 251", "COM 330", "COM 351"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["COM 319", "COM 346"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["COM 328", "COM 342"]},
+  {"type": "all", "courses": ["COM 357"]},
+  {"type": "choose", "count": 3, "unit": "units", "courses": ["COM 049", "COM 101", "COM 210", "COM 243", "COM 246", "COM 318", "COM 319", "COM 327", "COM 342", "COM 345", "COM 346", "COM 352", "SOC 318", "SOC 334", "BUSN 216", "BUSN 320"]},
+  {"type": "all", "courses": ["COM 463"]}
+ ],
+ "cognates": [],
+ "total_stated": "Total of 12 units.",
+ "other_rules": ["COM 357 Internship must be in sports media or industry", "Culminating experience COM 463 must be a sports media project", "Tracks other than general Communication can include related courses in other disciplines and require two additional units (p79)"],
+ "unclear": ["First course printed as '2212' - recorded as COM 212 (apparent typo; no COM 2212 exists in listings)"]
+},
+{
+ "program": "Communication: Public Relations",
+ "kind": "track", "degree": null, "parent": "Communication", "page": 80,
+ "quote": "Communication: Public Relations. 212; 246; 251; 320; 324; 330; 328 or 350; three additional courses from: 211, 242, 240, 243, 251, 318, 319, 323, 325, 327, 328, 342, 350, 351, 352, and 357; one additional 300-level communication elective (COM 357 recommended); culminating experience – one from 461 or 463. Total of 12 units..",
+ "requirements": [
+  {"type": "all", "courses": ["COM 212", "COM 246", "COM 251", "COM 320", "COM 324", "COM 330"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["COM 328", "COM 350"]},
+  {"type": "choose", "count": 3, "unit": "courses", "courses": ["COM 211", "COM 242", "COM 240", "COM 243", "COM 251", "COM 318", "COM 319", "COM 323", "COM 325", "COM 327", "COM 328", "COM 342", "COM 350", "COM 351", "COM 352", "COM 357"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": [], "from": "300-level communication elective", "conditions": "COM 357 recommended"},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["COM 461", "COM 463"], "conditions": "culminating experience"}
+ ],
+ "cognates": [],
+ "total_stated": "Total of 12 units..",
+ "other_rules": ["Tracks other than general Communication can include related courses in other disciplines and require two additional units (p79)"],
+ "unclear": ["COM 251 is required and also listed among the 'three additional courses' options; 328/350 also appear in both a required either/or and the options list - double counting not addressed"]
+},
+{
+ "program": "Communication: Law and Leadership",
+ "kind": "track", "degree": null, "parent": "Communication", "page": 80,
+ "quote": "Communication: Law and Leadership. 212; 319; 320; 324; 325; 330; 350; 251 or 345; and two additional courses from: 163, 211, 319, 323, 325, 327, 328, 346, any Political Science or Sociology course, ANTH 259, ANTH 334, BUSN 215, BUSN 225, BUSN 333, ECO 221, ECO 224, ECO 234, ECO 331, ENV 265, PHI 237, PHI 234, HIS 223, HIS 230, HIS 330, HIS 334, HIS 337, and THS 111; one additional COM elective; culminating experience –461. Total of 12 units.",
+ "requirements": [
+  {"type": "all", "courses": ["COM 212", "COM 319", "COM 320", "COM 324", "COM 325", "COM 330", "COM 350"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["COM 251", "COM 345"]},
+  {"type": "choose", "count": 2, "unit": "courses", "courses": ["COM 163", "COM 211", "COM 319", "COM 323", "COM 325", "COM 327", "COM 328", "COM 346", "ANTH 259", "ANTH 334", "BUSN 215", "BUSN 225", "BUSN 333", "ECO 221", "ECO 224", "ECO 234", "ECO 331", "ENV 265", "PHI 237", "PHI 234", "HIS 223", "HIS 230", "HIS 330", "HIS 334", "HIS 337", "THS 111"], "from": "or any Political Science or Sociology course"},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": [], "from": "any COM elective"},
+  {"type": "all", "courses": ["COM 461"]}
+ ],
+ "cognates": [],
+ "total_stated": "Total of 12 units.",
+ "other_rules": ["COM 461 is the culminating experience", "Tracks other than general Communication can include related courses in other disciplines and require two additional units (p79)"],
+ "unclear": ["COM 319 and COM 325 are both required and listed among the 'two additional courses' options", "'THS 111' prefix is printed as such; not checked against other departments' listings (out of page range)", "Political Science / Sociology prefixes not printed here (likely PLS / SOC)"]
+},
+{
+ "program": "Communication",
+ "kind": "minor", "degree": null, "parent": null, "page": 80,
+ "quote": "Minor: Any five Communication units.",
+ "requirements": [
+  {"type": "choose", "count": 5, "unit": "units", "courses": [], "from": "any Communication units"}
+ ],
+ "cognates": [],
+ "total_stated": null,
+ "other_rules": [],
+ "unclear": []
+},
+{
+ "program": "Computer Science",
+ "kind": "major", "degree": "BA", "parent": null, "page": 84,
+ "quote": "Major - Bachelor of Arts: Computer Science courses – 220; 223; 231; 315; 321; 327 or 335; 340 or 345; 461; three additional computer science credits at or above the 200 level, with at least two at or above the 300 level. Cognate course: MAT 243. Comprehensive evaluation (CS 497), with passing grade. Total of 11.5 major courses plus 1 cognate = 12.5 units.",
+ "requirements": [
+  {"type": "all", "courses": ["CS 220", "CS 223", "CS 231", "CS 315", "CS 321"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["CS 327", "CS 335"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["CS 340", "CS 345"]},
+  {"type": "all", "courses": ["CS 461"]},
+  {"type": "choose", "count": 3, "unit": "units", "courses": [], "from": "additional computer science credits at or above the 200 level", "conditions": "at least two at or above the 300 level"},
+  {"type": "all", "courses": ["CS 497"]}
+ ],
+ "cognates": [
+  {"type": "all", "courses": ["MAT 243"]}
+ ],
+ "total_stated": "Total of 11.5 major courses plus 1 cognate = 12.5 units.",
+ "other_rules": ["Comprehensive evaluation (CS 497), with passing grade (CS 497 is 0.50 unit, p87)", "Students who may wish to major in Computer Science should complete (at least) CS 220 during their first year; ideally both 220 and 223 in first year", "Students planning to major in computer science should take both 220 and 223 by the end of their sophomore year", "CS 112 does not count toward the major or minor", "By-pass credit: students placed directly into CS 223 who earn B or better receive credit for CS 220 upon application to the Registrar"],
+ "unclear": ["CS 335 is named as an option but no CS 335 appears in the course listings on pages 84-87"]
+},
+{
+ "program": "Computer Science",
+ "kind": "major", "degree": "BS", "parent": null, "page": 84,
+ "quote": "Major - Bachelor of Science: Computer Science courses – 220; 223; 229 or 328; 231; 315; 321; 323 or 325; 327; 340; 345; 461; one additional computer science credit at or above the 200 level. Cognate courses: MAT 121; MAT 122; MAT 243; two of MAT 224, MAT 320, MAT 327, MAT 343; and one pair from the following: BIO 161 and 185; CHE 161 and 185; One of GEO 161, 162, 163; and one of GEO 224, 323, 327, 328, 334; One of BIO 165, 185, KIP 161; and KIP 215; PHY 162 and 186; PSY 162 and 164. Comprehensive evaluation (CS 497), with passing grade. Total of 12.5 major courses plus 7 cognates = 19.5 units..",
+ "requirements": [
+  {"type": "all", "courses": ["CS 220", "CS 223"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["CS 229", "CS 328"]},
+  {"type": "all", "courses": ["CS 231", "CS 315", "CS 321"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["CS 323", "CS 325"]},
+  {"type": "all", "courses": ["CS 327", "CS 340", "CS 345", "CS 461"]},
+  {"type": "choose", "count": 1, "unit": "units", "courses": [], "from": "additional computer science credit at or above the 200 level"},
+  {"type": "all", "courses": ["CS 497"]}
+ ],
+ "cognates": [
+  {"type": "all", "courses": ["MAT 121", "MAT 122", "MAT 243"]},
+  {"type": "choose", "count": 2, "unit": "courses", "courses": ["MAT 224", "MAT 320", "MAT 327", "MAT 343"]},
+  {"type": "choose", "count": 1, "unit": "pairs", "courses": [], "options": [
+    ["BIO 161", "BIO 185"],
+    ["CHE 161", "CHE 185"],
+    ["one of GEO 161, GEO 162, GEO 163", "one of GEO 224, GEO 323, GEO 327, GEO 328, GEO 334"],
+    ["one of BIO 165, BIO 185, KIP 161", "KIP 215"],
+    ["PHY 162", "PHY 186"],
+    ["PSY 162", "PSY 164"]
+  ]}
+ ],
+ "total_stated": "Total of 12.5 major courses plus 7 cognates = 19.5 units..",
+ "other_rules": ["Comprehensive evaluation (CS 497), with passing grade (CS 497 is 0.50 unit, p87)", "Students planning to major in computer science should take both 220 and 223 by the end of their sophomore year", "CS 112 does not count toward the major or minor", "By-pass credit: students placed directly into CS 223 who earn B or better receive credit for CS 220 upon application to the Registrar"],
+ "unclear": []
+},
+{
+ "program": "Computer Science",
+ "kind": "minor", "degree": null, "parent": null, "page": 84,
+ "quote": "Minor: Computer Science courses—220; 223; three additional computer science units at the 200 level or above, one of which may be replaced by one of the following: GEO 221, MAT 220, MAT 243. Total of 5 minor courses.",
+ "requirements": [
+  {"type": "all", "courses": ["CS 220", "CS 223"]},
+  {"type": "choose", "count": 3, "unit": "units", "courses": [], "from": "additional computer science units at the 200 level or above", "conditions": "one of which may be replaced by one of GEO 221, MAT 220, MAT 243"}
+ ],
+ "cognates": [],
+ "total_stated": "Total of 5 minor courses.",
+ "other_rules": ["CS 112 does not count toward the major or minor", "By-pass credit: students placed directly into CS 223 who earn B or better receive credit for CS 220 upon application to the Registrar"],
+ "unclear": []
+},
+{
+ "program": "Creative Writing",
+ "kind": "minor", "degree": null, "parent": null, "page": 87,
+ "quote": "Minor: One course in modern and contemporary literature, choosing from ENG 321 20th Century Poetry, ENG 322 20th Century Fiction, or ENG 336 Modern and Contemporary Drama. At least four course units from the following COM 246 Writing for PR and Advertising, ENG 161 Poetry: The Spoken Word, ENG 252 Creative Writing for the Digital Age, ENG 253 Creative Writing and the Podcast, ENG 355 Advanced Creative Writing Workshop, ENG/ THR 343 Screenwriting, ENG 358 Editing and Publishing Practicum, THR 345 Playwriting, THR 346 Advanced Playwriting, ENG/COM 251 American Journalism. No more than one course may be counted toward both a major and a minor or towards any two minors. Total of five courses.",
+ "requirements": [
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["ENG 321", "ENG 322", "ENG 336"]},
+  {"type": "choose", "count": 4, "unit": "units", "courses": ["COM 246", "ENG 161", "ENG 252", "ENG 253", "ENG 355", "ENG 343", "THR 343", "ENG 358", "THR 345", "THR 346", "ENG 251", "COM 251"], "conditions": "at least four course units"}
+ ],
+ "cognates": [],
+ "total_stated": "Total of five courses.",
+ "other_rules": ["No more than one course may be counted toward both a major and a minor or towards any two minors."],
+ "unclear": ["ENG/THR 343 and ENG/COM 251 are cross-listed; recorded under both prefixes"]
+},
+{
+ "program": "Data Science",
+ "kind": "major", "degree": null, "parent": null, "page": 88,
+ "quote": "Major: Data Science courses: 110; 452 or 471. Computer Science courses: 220; 223; 229 or 328; 362. Mathematics courses: 121; 122; 217; 224; 327; 337. Elective courses: one of CS 263, CS 315, DSCI 451, MAT 221, or MAT 437. Total of 13 courses.",
+ "requirements": [
+  {"type": "all", "courses": ["DSCI 110"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["DSCI 452", "DSCI 471"]},
+  {"type": "all", "courses": ["CS 220", "CS 223"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["CS 229", "CS 328"]},
+  {"type": "all", "courses": ["CS 362"]},
+  {"type": "all", "courses": ["MAT 121", "MAT 122", "MAT 217", "MAT 224", "MAT 327", "MAT 337"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["CS 263", "CS 315", "DSCI 451", "MAT 221", "MAT 437"]}
+ ],
+ "cognates": [],
+ "total_stated": "Total of 13 courses.",
+ "other_rules": ["While not required, MAT 243 and CS 315 are recommended.", "Interested students are advised to begin in their first year with MAT 121 and DSCI 110"],
+ "unclear": ["Data Science and Mathematics courses are listed without a prefix label; DSCI and MAT assumed from the course listings and the 'Elective courses' line"]
+},
+{
+ "program": "Economics",
+ "kind": "major", "degree": null, "parent": null, "page": 89,
+ "quote": "Major: Economics courses – 113 and 114 (highly recommended by the end of sophomore year; 213; 214; 257 or MAT 217 or PSY 217; 321 or BUSN 323; 461 (culminating experience); any four others, only one of which can be at the 100-level. Cognate courses: MAT 113 or MAT 121. Total of 11 major courses, plus 1 cognate = 12.",
+ "requirements": [
+  {"type": "all", "courses": ["ECO 113", "ECO 114", "ECO 213", "ECO 214"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["ECO 257", "MAT 217", "PSY 217"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["ECO 321", "BUSN 323"]},
+  {"type": "all", "courses": ["ECO 461"]},
+  {"type": "choose", "count": 4, "unit": "courses", "courses": [], "from": "any four other Economics courses", "conditions": "only one of which can be at the 100-level"}
+ ],
+ "cognates": [
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["MAT 113", "MAT 121"]}
+ ],
+ "total_stated": "Total of 11 major courses, plus 1 cognate = 12.",
+ "other_rules": ["ECO 113 and 114 highly recommended by the end of sophomore year", "ECO 461 is the culminating experience"],
+ "unclear": ["The parenthesis opened after '113 and 114' is never closed in the printed text"]
+},
+{
+ "program": "Economics",
+ "kind": "minor", "degree": null, "parent": null, "page": 89,
+ "quote": "Minor: Economics courses – 113 and 114 (by end of sophomore year), 213 or 214, and any three others excluding 257 and MAT 217. Total of 6 minor courses.",
+ "requirements": [
+  {"type": "all", "courses": ["ECO 113", "ECO 114"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["ECO 213", "ECO 214"]},
+  {"type": "choose", "count": 3, "unit": "courses", "courses": [], "from": "any three other Economics courses", "except": ["ECO 257", "MAT 217"]}
+ ],
+ "cognates": [],
+ "total_stated": "Total of 6 minor courses.",
+ "other_rules": ["ECO 113 and 114 by end of sophomore year"],
+ "unclear": []
+},
+{
+ "program": "Elementary Education Major",
+ "kind": "major", "degree": null, "parent": null, "page": 92,
+ "quote": "Elementary Education Major: Admission to the Educator Preparation Program required. Education courses: 203; 221; 231; 240; 241; 302; 304; 305; 308; 341; 403; 461; PSY 111; PSY 244 or PSY 247; HF 101; HF 105; EDU 172; BIO 165 or BIO 161. Cognate courses: One course from the following: HIS 225, HIS 226, HIS 227, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, or HIS 337, or other U.S. history courses by petition. Total of 15 units in major plus 1 cognate courses = 16.5 units for the major. Minor in an additional approved liberal arts area is also required (5-6 courses depending on area selected) except for students who complete a second major or the Teaching Diverse Learners Program.",
+ "requirements": [
+  {"type": "all", "courses": ["EDU 203", "EDU 221", "EDU 231", "EDU 240", "EDU 241", "EDU 302", "EDU 304", "EDU 305", "EDU 308", "EDU 341", "EDU 403", "EDU 461", "PSY 111"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["PSY 244", "PSY 247"]},
+  {"type": "all", "courses": ["HF 101", "HF 105", "EDU 172"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["BIO 165", "BIO 161"]}
+ ],
+ "cognates": [
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["HIS 225", "HIS 226", "HIS 227", "HIS 229", "HIS 230", "HIS 231", "HIS 234", "HIS 330", "HIS 333", "HIS 334", "HIS 335", "HIS 336", "HIS 337"], "from": "or other U.S. history courses by petition"}
+ ],
+ "total_stated": "Total of 15 units in major plus 1 cognate courses = 16.5 units for the major.",
+ "other_rules": ["Admission to the Educator Preparation Program required (before the major can be declared, p91)", "Minor in an additional approved liberal arts area is also required (5-6 courses depending on area selected) except for students who complete a second major or the Teaching Diverse Learners Program.", "EDU 221 is the gateway course; formal admission required for 300 and 400 level courses; application deadline October 1 of sophomore year (p91-92)", "One-time purchase of the Experiential Learning Cloud (ELC) software required (p91)", "Decision Points 1-3 (p93): minimum GPA 2.67 and Praxis Core for admission; 3.0 GPA in the major and Praxis content exams before student teaching", "EDU 203, 308 and 403 are 0.50 unit each (course listings)"],
+ "unclear": ["Stated arithmetic '15 units in major plus 1 cognate courses = 16.5 units' does not add up as printed"]
+},
+{
+ "program": "Elementary Education Major with certification",
+ "kind": "other", "degree": null, "parent": "Elementary Education Major", "page": 91,
+ "quote": "Elementary Education Major with certification: ... Licensure certification provides the necessary credentials to be eligible for teacher licensing in grades K-6. Students wishing to pursue this option must complete the requirements for the Elementary Education major and students will take the electives EDU 310 Elementary Urban Teaching, EDU 456 Student Teaching in the Elementary School and MAT 212 Mathematics for Elementary School Teachers. [p93:] For those students wishing to obtain certification for K-6 licensure, the electives EDU 310, Elementary Urban Teaching, EDU 456 (Elementary Student Teaching - 4 units) MAT 212 Mathematics for Elementary School Teachers and MAT 213 Elementary Math Concepts will be required along with completion of the elementary education major.",
+ "requirements": [
+  {"type": "all", "courses": ["EDU 310", "EDU 456", "MAT 212", "MAT 213"]}
+ ],
+ "cognates": [],
+ "total_stated": null,
+ "other_rules": ["Must complete the requirements for the Elementary Education major", "Elementary education candidates must complete either an approved content area minor or the mild interventions coursework through the Teaching Diverse Learners Program (p91)", "EDU 456 is 4 units", "Teaching license requires licensing exams in pedagogy (K-6) and content areas, CPR certification, Suicide Prevention Training certification (p93-94)"],
+ "unclear": ["Page 91 lists EDU 310, EDU 456, MAT 212; page 93 adds MAT 213 Elementary Math Concepts. Recorded the union; page 93 MAT 213 is listed in courses as 'EDU 213 Elementary Math Concepts' (p95), so prefix may be EDU, not MAT"]
+},
+{
+ "program": "Secondary Education Major",
+ "kind": "major", "degree": null, "parent": null, "page": 93,
+ "quote": "Secondary Education Major: Admission to the Educator Preparation Program required. Education courses: 203; 221; 226; 231; 241; 252; 255; 314; 315; 33X; 403; 461. Cognate courses: PSY 111; PSY 244 or PSY 247. Total of 11 units in major plus 2 cognate courses = 13 units for the major. A dual major in a liberal arts teaching content is required.",
+ "requirements": [
+  {"type": "all", "courses": ["EDU 203", "EDU 221", "EDU 226", "EDU 231", "EDU 241", "EDU 252", "EDU 255", "EDU 314", "EDU 315"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["EDU 332", "EDU 333", "EDU 334", "EDU 335", "EDU 336", "EDU 337", "EDU 338"], "conditions": "printed as '33X'"},
+  {"type": "all", "courses": ["EDU 403", "EDU 461"]}
+ ],
+ "cognates": [
+  {"type": "all", "courses": ["PSY 111"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["PSY 244", "PSY 247"]}
+ ],
+ "total_stated": "Total of 11 units in major plus 2 cognate courses = 13 units for the major.",
+ "other_rules": ["Admission to the Educator Preparation Program required (prior to declaring the major, p91)", "A dual major in a liberal arts teaching content is required.", "Decision Points 1-3 (p93) apply"],
+ "unclear": ["'33X' is not a course number; interpreted as one of the EDU 33x secondary methods courses (332-338 listed on p97), but the catalogue does not say which", "Page 92 text also lists EDU 499 among requirements for the certification route; EDU 499 is not in this major list"]
+},
+{
+ "program": "The Secondary Education Major with certification",
+ "kind": "other", "degree": null, "parent": "Secondary Education Major", "page": 91,
+ "quote": "For teaching certification, the Secondary Education major must be paired with an approved content area major. This option provides the necessary certification to be eligible for teacher licensure in grades 5-12. Students wishing to pursue this option must complete the requirements of an approved program content area major, plus the Secondary Education major, along with certification requirements, including PSY 111, PSY 244, and the elective EDU 312 Urban Teaching in the Secondary School, as well as either EDU 455 Student Teaching in the Secondary School or EDU 459 Student Teaching in the P-12 Environment, as well as EDU 226, 252, 255, 461 and EDU 499. [p93:] For those students wishing to obtain certification for 5-12 licensure, admission to the Educator Preparation Program, the electives EDU 312 (Secondary Urban Experience) and EDU 455 (Secondary Student Teaching - 4 units) will also be required. Programs leading to secondary teacher certification include: Biology, Chemistry, Earth/Space Science, English, Mathematics, Physics, Psychology, Social Studies, Historical Perspectives, Government, Economics, and Sociology.",
+ "requirements": [
+  {"type": "all", "courses": ["PSY 111", "PSY 244", "EDU 312", "EDU 226", "EDU 252", "EDU 255", "EDU 461", "EDU 499"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["EDU 455", "EDU 459"]}
+ ],
+ "cognates": [],
+ "total_stated": null,
+ "other_rules": ["Must complete an approved content area major plus the Secondary Education major", "Approved content programs: Biology, Chemistry, Earth/Space Science, English, Mathematics, Physics, Psychology, Social Studies, Historical Perspectives, Government, Economics, and Sociology", "EDU 455 / 459 are 4 units", "Licensing exams in pedagogy (5-12) and content area required (p93)"],
+ "unclear": ["p91 lists PSY 244 only; the major's cognate line allows PSY 244 or PSY 247"]
+},
+{
+ "program": "All Grade Education Certification",
+ "kind": "other", "degree": null, "parent": "Secondary Education Major", "page": 92,
+ "quote": "All Grade Education Certification: This option makes P-12 certification available to candidates in Health/Physical Education, Theatre Arts, Visual Arts, and World Languages. To complete these P-12 Programs, candidates would complete EDU 459 Student Teaching in a P-12 Environment that will include all grade levels within one placement, but otherwise is the same as the Secondary Education certification requirements. [p93:] For students wishing to obtain certification for P-12 licensure: Physical Education & Health, Theatre Arts, Visual Arts, and World Languages (French, German, Spanish) the student teaching course would be EDU 459 Student Teaching in the P-12 Environment – 4 units)",
+ "requirements": [
+  {"type": "all", "courses": ["EDU 459"]}
+ ],
+ "cognates": [],
+ "total_stated": null,
+ "other_rules": ["Otherwise the same as the Secondary Education certification requirements", "Available in Health/Physical Education, Theatre Arts, Visual Arts, and World Languages (French, German, Spanish)", "EDU 459 is 4 units"],
+ "unclear": []
+},
+{
+ "program": "Teaching Diverse Learners Program",
+ "kind": "other", "degree": null, "parent": null, "page": 92,
+ "quote": "Teaching Diverse Learners Program: This is a dual certification program that leads to special education licensure certification for P-12 Special Needs – Mild Interventions that is to be paired with either Elementary Education (K-6) or Secondary Education (5-12) or All Grade Education (p-12). ... Five courses are required in addition to an Elementary or a Secondary base preparation: EDU 206, 207, 252, 254, 255 and 256. Integrated student teaching (EDU 458) will include both regular and special education requirements contained within one placement and replaces EDU 455, 456, and 459 for the Mild Interventions candidate. Secondary candidates seeking mild interventions licensure must complete the science of reading courses and achieve a literacy endorsement beginning July 1, 2025. *This is not a “stand-alone” program but accompanies one of the other teacher preparation programs. ... Students may complete the mild interventions courses in place of a minor and choose not to become licensed in mild interventions by not completing student teaching in EDU 458 or passing the special education praxis exam.",
+ "requirements": [
+  {"type": "all", "courses": ["EDU 206", "EDU 207", "EDU 252", "EDU 254", "EDU 255", "EDU 256"]},
+  {"type": "all", "courses": ["EDU 458"], "conditions": "replaces EDU 455, 456, and 459 for the Mild Interventions candidate"}
+ ],
+ "cognates": [],
+ "total_stated": null,
+ "other_rules": ["Not a stand-alone program; must be paired with Elementary, Secondary or All Grade Education", "Waives the minor requirement for Elementary Education majors and requires an extended student teaching assignment (p91)", "Secondary candidates seeking mild interventions licensure must complete the science of reading courses and achieve a literacy endorsement beginning July 1, 2025", "Licensure requires passing the special education praxis exam", "EDU 206 and 207 are 0.50 unit each; EDU 458 is 4 units (course listings)"],
+ "unclear": ["Text says 'Five courses are required' but lists six course numbers (206, 207, 252, 254, 255, 256); 206 and 207 are 0.5 unit each, which may explain it"]
+},
+{
+ "program": "Dual License option in Mild Intervention (P-12)",
+ "kind": "other", "degree": null, "parent": "Secondary Education Major", "page": 93,
+ "quote": "Dual License option in Mild Intervention (P-12). Secondary Education Certification: Admission to the Educator Preparation Program required. Education courses: 203; 221; 231; 314; 315; 33X; PSY 111; PSY 244 plus Mild Intervention courses: EDU 206; 207; 252; 254; 255; 256. The elective EDU 458 (Integrated Student Teaching) will also be required.",
+ "requirements": [
+  {"type": "all", "courses": ["EDU 203", "EDU 221", "EDU 231", "EDU 314", "EDU 315"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["EDU 332", "EDU 333", "EDU 334", "EDU 335", "EDU 336", "EDU 337", "EDU 338"], "conditions": "printed as '33X'"},
+  {"type": "all", "courses": ["PSY 111", "PSY 244"]},
+  {"type": "all", "courses": ["EDU 206", "EDU 207", "EDU 252", "EDU 254", "EDU 255", "EDU 256"]},
+  {"type": "all", "courses": ["EDU 458"]}
+ ],
+ "cognates": [],
+ "total_stated": null,
+ "other_rules": ["Admission to the Educator Preparation Program required"],
+ "unclear": ["'33X' is not a course number; interpreted as one of the EDU 33x secondary methods courses", "Overlaps the Teaching Diverse Learners Program description; relation between the two is not stated"]
+},
+{
+ "program": "Education Studies",
+ "kind": "major", "degree": null, "parent": null, "page": 94,
+ "quote": "Major: Education courses: 221; 231; 252; 330; 461. Must Select one of the Three Themes: Social Justice: EDU 240; SOC 164; SOC 228; SOC 318.* Learning: EDU 240; EDU 226; PSY 162; PSY 231, PSY 233, or PSY 347* Policy: EDU 254; PLS 161; PLS 213; one additional PLS course at the 200 level or above.* *We encourage students to petition SAAC with other courses that relate to these themes. Cognate courses: PSY 11; PSY 244 or PSY 247. Total of 11 units.",
+ "requirements": [
+  {"type": "all", "courses": ["EDU 221", "EDU 231", "EDU 252", "EDU 330", "EDU 461"]},
+  {"type": "choose", "count": 1, "unit": "themes", "courses": [], "from": "Social Justice, Learning, or Policy theme (see track entries)"}
+ ],
+ "cognates": [
+  {"type": "all", "courses": ["PSY 111"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["PSY 244", "PSY 247"]}
+ ],
+ "total_stated": "Total of 11 units.",
+ "other_rules": ["Does not lead to certification or a K-12 teaching credential", "Admittance to the Education program is not required", "Students encouraged to petition SAAC with other courses that relate to these themes"],
+ "unclear": ["Cognate printed as 'PSY 11'; recorded as PSY 111 (apparent typo)", "Unclear whether the 'Total of 11 units' includes the cognates (5 + 4 theme + 2 cognates = 11)"]
+},
+{
+ "program": "Social Justice",
+ "kind": "track", "degree": null, "parent": "Education Studies", "page": 94,
+ "quote": "Social Justice: EDU 240; SOC 164; SOC 228; SOC 318.*",
+ "requirements": [
+  {"type": "all", "courses": ["EDU 240", "SOC 164", "SOC 228", "SOC 318"]}
+ ],
+ "cognates": [], "total_stated": null,
+ "other_rules": ["*We encourage students to petition SAAC with other courses that relate to these themes."],
+ "unclear": []
+},
+{
+ "program": "Learning",
+ "kind": "track", "degree": null, "parent": "Education Studies", "page": 94,
+ "quote": "Learning: EDU 240; EDU 226; PSY 162; PSY 231, PSY 233, or PSY 347*",
+ "requirements": [
+  {"type": "all", "courses": ["EDU 240", "EDU 226", "PSY 162"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": ["PSY 231", "PSY 233", "PSY 347"]}
+ ],
+ "cognates": [], "total_stated": null,
+ "other_rules": ["*We encourage students to petition SAAC with other courses that relate to these themes."],
+ "unclear": []
+},
+{
+ "program": "Policy",
+ "kind": "track", "degree": null, "parent": "Education Studies", "page": 94,
+ "quote": "Policy: EDU 254; PLS 161; PLS 213; one additional PLS course at the 200 level or above.*",
+ "requirements": [
+  {"type": "all", "courses": ["EDU 254", "PLS 161", "PLS 213"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": [], "from": "additional PLS course at the 200 level or above"}
+ ],
+ "cognates": [], "total_stated": null,
+ "other_rules": ["*We encourage students to petition SAAC with other courses that relate to these themes."],
+ "unclear": []
+},
+{
+ "program": "Education Studies",
+ "kind": "minor", "degree": null, "parent": null, "page": 94,
+ "quote": "Minor: EDU 221; EDU 231; EDU 252; PSY 111; PSY 244; and SOC 164. Total of 6 minor courses",
+ "requirements": [
+  {"type": "all", "courses": ["EDU 221", "EDU 231", "EDU 252", "PSY 111", "PSY 244", "SOC 164"]}
+ ],
+ "cognates": [],
+ "total_stated": "Total of 6 minor courses",
+ "other_rules": ["Does not lead to certification or a K-12 teaching credential"],
+ "unclear": []
+},
+{
+ "program": "Engineering Core for both B.A. and B.S.",
+ "kind": "other", "degree": null, "parent": "Engineering", "page": 99,
+ "quote": "Core Engineering Requirements Science – CHE 161; CS 220; MAT 121; MAT 122; PHY 162; PHY 186; PHY 245 Engineering – 190; 250; 408-409 or 471 (culminating experience). Total of 10 units. Strongly recommended: Eco 113, 114, or 161. Note: Late-entry engineering or engineering science students can petition to SAAC to substitute PHY 161 and PHY 185 for PHY 162 and PHY 186 respectively.",
+ "requirements": [
+  {"type": "all", "courses": ["CHE 161", "CS 220", "MAT 121", "MAT 122", "PHY 162", "PHY 186", "PHY 245"]},
+  {"type": "all", "courses": ["ENGR 190", "ENGR 250"]},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": [], "options": [["ENGR 408", "ENGR 409"], ["ENGR 471"]], "conditions": "culminating experience"}
+ ],
+ "cognates": [],
+ "total_stated": "Total of 10 units.",
+ "other_rules": ["Strongly recommended: Eco 113, 114, or 161.", "Late-entry students can petition SAAC to substitute PHY 161 and PHY 185 for PHY 162 and PHY 186 respectively", "Minors are not offered in Engineering"],
+ "unclear": ["ENGR 408/409/471 are not in the course listings within pages 99-100 (listings continue past page 100)"]
+},
+{
+ "program": "Engineering Science (ENGS)",
+ "kind": "major", "degree": "BA", "parent": null, "page": 99,
+ "quote": "Major: Bachelor of Arts - Engineering Science (ENGS): completion of Engineering Core (10 units); one unit from the Math & Basic Science electives listed below; and five additional engineering units. A total of four of the six elective units must be at the 300 level or above. Total of 16 units. Math & Basic Science Electives: BIO 161, BIO 185, CHE 185, CHE 221, CHE 222, CHE 225, GEO 167, GEO 324, MAT 221, MAT 243, PHY 225, PHY 320, PHY 331, PHY 332, PHY 340, PHY 341, PHY 432.",
+ "requirements": [
+  {"type": "all", "courses": ["CHE 161", "CS 220", "MAT 121", "MAT 122", "PHY 162", "PHY 186", "PHY 245", "ENGR 190", "ENGR 250"], "conditions": "Engineering Core (10 units)"},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": [], "options": [["ENGR 408", "ENGR 409"], ["ENGR 471"]], "conditions": "Engineering Core culminating experience"},
+  {"type": "choose", "count": 1, "unit": "units", "courses": ["BIO 161", "BIO 185", "CHE 185", "CHE 221", "CHE 222", "CHE 225", "GEO 167", "GEO 324", "MAT 221", "MAT 243", "PHY 225", "PHY 320", "PHY 331", "PHY 332", "PHY 340", "PHY 341", "PHY 432"], "conditions": "Math & Basic Science electives"},
+  {"type": "choose", "count": 5, "unit": "units", "courses": [], "from": "additional engineering units"}
+ ],
+ "cognates": [],
+ "total_stated": "Total of 16 units.",
+ "other_rules": ["A total of four of the six elective units must be at the 300 level or above.", "Create a four-year schedule early in consultation with Academic Advisor and Director of the Engineering Program"],
+ "unclear": []
+},
+{
+ "program": "Engineering",
+ "kind": "major", "degree": "BS", "parent": null, "page": 99,
+ "quote": "Major: Bachelor of Science - Engineering: completion of the Engineering Core (10 units); ENGR 311; 401; one unit from ENGR 315, 321, 347, 414, 418 or 422; two units from the Math & Basic Science Electives listed below; and eleven additional units from Engineering courses or CS 223, CS 231, CS 315, CS 340, CS 345, CS 362. Up to four of those twelve additional units can be replaced with additional Math and Basic Science electives listed below. Math & Basic Science Electives: BIO 161, BIO 185, CHE 185, CHE 221, CHE 222, CHE 225, GEO 167, GEO 324, MAT 221, MAT 243, PHY 225, PHY 320, PHY 331, PHY 332, PHY 340, PHY 341, PHY 432.",
+ "requirements": [
+  {"type": "all", "courses": ["CHE 161", "CS 220", "MAT 121", "MAT 122", "PHY 162", "PHY 186", "PHY 245", "ENGR 190", "ENGR 250"], "conditions": "Engineering Core (10 units)"},
+  {"type": "choose", "count": 1, "unit": "courses", "courses": [], "options": [["ENGR 408", "ENGR 409"], ["ENGR 471"]], "conditions": "Engineering Core culminating experience"},
+  {"type": "all", "courses": ["ENGR 311", "ENGR 401"]},
+  {"type": "choose", "count": 1, "unit": "units", "courses": ["ENGR 315", "ENGR 321", "ENGR 347", "ENGR 414", "ENGR 418", "ENGR 422"]},
+  {"type": "choose", "count": 2, "unit": "units", "courses": ["BIO 161", "BIO 185", "CHE 185", "CHE 221", "CHE 222", "CHE 225", "GEO 167", "GEO 324", "MAT 221", "MAT 243", "PHY 225", "PHY 320", "PHY 331", "PHY 332", "PHY 340", "PHY 341", "PHY 432"], "conditions": "Math & Basic Science electives"},
+  {"type": "choose", "count": 11, "unit": "units", "courses": ["CS 223", "CS 231", "CS 315", "CS 340", "CS 345", "CS 362"], "from": "Engineering courses", "conditions": "Up to four of those twelve additional units can be replaced with additional Math and Basic Science electives"}
+ ],
+ "cognates": [],
+ "total_stated": null,
+ "other_rules": ["Create a four-year schedule early in consultation with Academic Advisor and Director of the Engineering Program"],
+ "unclear": ["Text says 'eleven additional units' then 'those twelve additional units' - count of additional units is inconsistent", "No total stated for the BS major"]
+}
+]

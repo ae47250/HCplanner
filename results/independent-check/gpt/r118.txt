@@ -1,0 +1,21 @@
+@@ | major | German | | | 118 | CH8:{German courses}-[GER 115,GER 116] ; CH1:GER 222,GER 243,HIS 327,HIS 349,HIS 354,HIS 355,MUS 232,PHI 163,PHI 224,PHI 246,PHI 325 | | Total of 9 major courses
+@@ | minor | German | | | 118 | CH5:{German courses}-[GER 115,GER 116] ; CH1:GER 222,GER 243,HIS 327,HIS 349,HIS 354,HIS 355,MUS 232,PHI 163,PHI 224,PHI 246,PHI 325 | | Total of 5 minor courses
+@@ | major | German Studies | | | 119 | CH8:{German courses}-[GER 115,GER 116] ; CH3:GER 222,GER 243,HIS 327,HIS 349,HIS 354,HIS 355,MUS 232,PHI 163,PHI 224,PHI 246,PHI 325 | | Total of 9 major courses
+@@ | minor | German Studies | | | 119 | CH5:{German courses}-[GER 115,GER 116] ; CH2:GER 222,GER 243,HIS 327,HIS 349,HIS 354,HIS 355,MUS 232,PHI 163,PHI 224,PHI 246,PHI 325 | | Total of 5 minor courses
+@@ | minor | Greek | | | 122 | CH5:{any courses in Greek} | | Total of 5 minor courses
+@@ | major | Health and Movement Studies | | | 125 | CH1:KIP 161,KIP 327 ; CH1:{either KIP 162 and KIP 186, or KIP 215 and KIP 230} ; ALL:KIP 225,KIP 345,HMS 231,HMS 324,PSY 111 ; CH1:HMS 457,HMS 461,HMS 471 ; CH1:PSY 244,PSY 247 ; CH2:PSY 231 | | Total of 12 major courses
+@@ | minor | Health and Movement Studies | | | 125 | ALL:KIP 161 ; CH1:KIP 161,KIP 327 ; CH1:{either KIP 162 and KIP 186, or KIP 215 and KIP 230} ; ALL:KIP 345,HMS 231 ; CH1:KIP 225 | | Total of 6 minor courses
+@@ | major | History | | | 126 | CH9:HIS 372,HIS 471-[100-level courses] | | 
+@@ | minor | History | | | 126 | CH5:{History courses} | | 
+@@ | major | International Studies | | | 133 | ALL:PLS 231,ECO 114,HIS 264,INS 461 ; CH1:{a two-course sequence in economics} ; CH1:ANTH 162 ; CH1:ANTH 325,ECO 257,HIS 372,PLS 239,SOC 320 ; CH4:{appropriate fields and approved by the Department } | | Total of 12 major courses
+@@ | minor | International Studies | | | 133 | CH2:{items (1)-(5) listed in the major requirements} ; CH3:{other courses approved by the Department} | | Total of 5, 6, or 7 minor courses
+@@ | minor | Journalism | | | 134 | CH1:ENG 251,COM 251 ; ALL:COM 342,COM 350 ; CH1:ENG 357,COM 357 ; CH1:COM 240,COM 342,COM 246,COM 351,ENG 252,ENG 253 | | Total of five courses
+@@ | major | Kinesiology and Integrative Physiology | BA | | 134 | ALL:KIP 161,KIP 215,KIP 225,KIP 230,KIP 326,KIP 327,KIP 463 ; CH2u:{KIP or HMS courses at or above the 300 level} ; CH3:BIO 161,BIO 185,CHE 161,CHE 185 | CH3:BIO 161,BIO 185,CHE 161,CHE 185 | Total of 9 units in the major plus 3 cognate units eq 12 units
+@@ | major | Kinesiology and Integrative Physiology | BS | | 134 | ALL:KIP 161,KIP 215,KIP 225,KIP 230,KIP 326,KIP 327,KIP 462 ; CH3u:{KIP or HMS courses at or above the 300 level} ; ALL:BIO 161,BIO 185,CHE 161,CHE 185 ; CH1:MAT 217,PSY 217 ; CH1:{either CHE 221 and CHE 222, or PHY 161 and PHY 185} | ALL:BIO 161,BIO 185,CHE 161,CHE 185 ; CH1:MAT 217,PSY 217 ; CH1:{either CHE 221 and CHE 222, or PHY 161 and PHY 185} | Total of 10 major courses, plus 7 cognates eq 17 units
+@@ | minor | Kinesiology and Integrative Physiology | | | 134 | ALL:KIP 161,KIP 215,KIP 230,KIP 327 ; CH1u:{KIP courses at or above the 200 level} | | 
+@@ | major | Latin | | | 137 | CH4:{300-level LAT courses} ; ALL:CLA 100,CLA 225,CLA 252,CLA 401,LAT 471,LAT 499 | | Total of 9.5 major courses
+@@ | minor | Latin | | | 137 | CH4:{Latin courses beyond LAT 115 or its equivalent} | | Total of 4 minor courses
+@@ | major | Mathematics | | | 138 | ALL:MAT 121 or equivalent,MAT 122,MAT 220,MAT 221,MAT 224,MAT 324,MAT 327,MAT 337,MAT 496 ; CH1:MAT 461,MAT 471 ; CH2:{other Mathematics courses}-[MAT 101,MAT 113,MAT 210,MAT 212,MAT 217,MAT 243] | ALL:CS 220 | Total of 11.25 major courses, plus 1 cognate eq 12.25
+@@ | other | Mathematics secondary teaching certification | | Mathematics | 138 | ALL:MAT 339 | | 
+@@ | minor | Mathematics | | | 138 | ALL:MAT 121 or equivalent,MAT 122 ; CH3:{Mathematics courses at the 200 level or above}-[MAT 210,MAT 212,MAT 217,MAT 337] | | Total of 5 minor courses
+@@ | minor | Statistics | | | 138 | ALL:MAT 121 or equivalent,MAT 122,MAT 217,MAT 327,MAT 337 | | Total of 5 minor courses

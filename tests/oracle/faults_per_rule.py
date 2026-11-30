@@ -1,0 +1,254 @@
+"""One planted fault per oracle rule (owner request, Nov 30, 2026).
+
+Each fault breaks one rule in an otherwise clean plan and must be caught BY THAT RULE: the oracle's answer has to
+contain the rule's own message, not just any complaint. The script then lists every message the oracle can raise
+(each p.append in check_plan.py) and says which ones no fault has exercised, so a rule that is never tested shows up.
+This is the "mutation testing" idea (Jia and Harman, IEEE TSE 2011): seeded faults measure whether a checker catches faults.
+
+Usage: python3 tests/oracle/faults_per_rule.py      exit 0 = every fault caught by its own rule and every rule exercised
+"""
+import copy, glob, json, os, re, subprocess, sys, tempfile
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
+sys.path.insert(0, os.path.join(ROOT, "tests", "oracle"))
+import check_plan
+from check_plan import check
+tmp = tempfile.mkdtemp()
+
+def plan_for(path, track=None, math="basic", minors=()):
+    out = os.path.join(tmp, "p.json")
+    cmd = [sys.executable, "engine/optimize.py", path, f"--math={math}", "--entry-year=2026", "--no-major-knowledge-overlap", f"--plan-json={out}"]
+    if track: cmd.append(f"--track={track}")
+    for m in minors: cmd.append(f"--minor=data/2026-27/minors/{m}.json")
+    subprocess.run(cmd, capture_output=True, text=True, timeout=300, env={**os.environ, "PYTHONHASHSEED": "0"})
+    d = json.load(open(out)); os.remove(out)
+    assert not check(d), f"base plan {path} {track} {minors} is not clean: {check(d)[:3]}"
+    return d
+
+B = plan_for("data/2026-27/majors/business-ba.json", "Finance")
+M = plan_for("data/2026-27/majors/business-ba.json", "Finance", minors=["economics-minor"])
+E = plan_for("data/2026-27/majors-auto/education-elementary-ba.json", "K-6 licensure")
+MU = plan_for("data/2026-27/majors-auto/music-ba.json")
+PS = plan_for("data/2026-27/majors-auto/psychology-bs.json")
+CL = plan_for("data/2026-27/majors-auto/classical-studies-ba.json", "Classics: Language and Literature")
+AR = plan_for("data/2026-27/majors-auto/history-ba.json", minors=["archaeology-minor"])
+MR = plan_for("data/2026-27/majors-auto/history-ba.json", minors=["medieval-renaissance-studies-minor"])
+
+def ti(d, c): return next(i for i, t in enumerate(d["terms"]) if c in t["courses"])
+def move(d, c, i): d["terms"][ti(d, c)]["courses"].remove(c); d["terms"][i]["courses"].append(c)
+def fw(d): return [i for i, t in enumerate(d["terms"]) if t["kind"] != "Spring/May"]
+def may(d): return [i for i, t in enumerate(d["terms"]) if t["kind"] == "Spring/May"]
+def yr(d, y, kind): return next(i for i, t in enumerate(d["terms"]) if t["year"] == y and t["kind"] == kind)
+def kn(d, area): return [c for c, a in d["knowledge"] if a == area]
+def add_course(d, c, i): d["taken"].append(c); d["terms"][i]["courses"].append(c)
+CROSS = [tuple(p["courses"]) for p in json.load(open("data/2026-27/cross-listed.json"))]
+CORE = json.load(open("data/2026-27/core-map.json"))["courses"]
+OFF = check_plan.OFF
+def areas(c): return set((CORE.get(c) or {}).get("areas", []))
+def first(pred, pool):
+    for c in pool:
+        if pred(c): return c
+    raise LookupError("no course fits")
+
+def f_cross(d):
+    a, b = next(p for p in CROSS if p[0] not in d["taken"] and p[1] not in d["taken"])
+    add_course(d, a, yr(d, 3, "Fall")); add_course(d, b, yr(d, 3, "Winter"))
+def f_two_lines(d):
+    c, s = d["major_slots"][0]; d["major_slots"].append([c, s + "-again"])
+def f_minor_two_lines(d):
+    c, s = d["minors"][0]["slots"][0]; d["minors"][0]["slots"].append([c, s + "-again"])
+def f_minor_not_listed(d):
+    c = d["minors"][0]["slots"][-1][0]; d["taken"].remove(c)
+    for t in d["terms"]:
+        if c in t["courses"]: t["courses"].remove(c)
+def f_part_unit_knowledge(d):
+    c = first(lambda c: "LA" in areas(c) and check_plan.units(c) < 1, sorted(CORE))
+    add_course(d, c, yr(d, 3, "Fall")); d["knowledge"].append([c, "LA"])
+def f_two_areas(d):
+    c = first(lambda c: len(areas(c) & {"LA", "HS", "PP", "RP"}) > 1 and c not in d["taken"] and not check_plan.PRE.get(c), sorted(CORE))
+    a1, a2 = sorted(areas(c) & {"LA", "HS", "PP", "RP"})[:2]
+    add_course(d, c, yr(d, 3, "Fall")); d["knowledge"] += [[c, a1], [c, a2]]
+def f_major_and_core(d):
+    c = next(c for c, _ in d["major_slots"] if areas(c) & {"LA", "HS", "PP", "RP"})
+    d["knowledge"].append([c, sorted(areas(c) & {"LA", "HS", "PP", "RP"})[0]])
+def f_no_lab(d):
+    sl = [c for c, a in d["knowledge"] if a == "SMSL" and "SL" in areas(c)]
+    d["knowledge"] = [x for x in d["knowledge"] if x[0] not in sl]
+def f_wl_mixed(d):
+    w = sorted(kn(d, "WL")); lang = w[0].split()[0]
+    other = first(lambda c: "WL" in areas(c) and c.split()[0] != lang and c.endswith("116"), sorted(CORE))
+    d["knowledge"] = [x for x in d["knowledge"] if x[0] != w[1]] + [[other, "WL"]]
+    i = ti(d, w[1]); d["terms"][i]["courses"].remove(w[1]); d["terms"][i]["courses"].append(other)
+    d["taken"] = [other if c == w[1] else c for c in d["taken"]]
+def f_no_skill(d):
+    w1 = [c for c in d["taken"] if "W1" in areas(c)]
+    for c in w1: d["taken"].remove(c); d["terms"][ti(d, c)]["courses"].remove(c)
+    d["knowledge"] = [x for x in d["knowledge"] if x[0] not in w1]; d["major_slots"] = [x for x in d["major_slots"] if x[0] not in w1]
+def f_rare(d):
+    c = first(lambda c: (OFF.get(c) or {}).get("pattern") == "rare" and c not in d["taken"] and not check_plan.PRE.get(c), sorted(OFF))
+    add_course(d, c, yr(d, 3, "Fall"))
+def f_placed_twice(d): c = d["terms"][0]["courses"][0]; d["terms"][3]["courses"].append(c)
+def f_not_placed(d):
+    c = next(c for c in d["terms"][fw(d)[4]]["courses"]); d["terms"][fw(d)[4]]["courses"].remove(c)
+def f_placed_not_listed(d): d["terms"][fw(d)[5]]["courses"].append("ECO 461" if "ECO 461" not in d["taken"] else "HIS 264")
+def f_piece_base(d):
+    for t in d["terms"]: t["courses"] = [c.replace("MUS 901 (", "MUS 121 (") for c in t["courses"]]
+def f_piece_units(d):
+    for t in d["terms"]: t["courses"] = [re.sub(r"^MUS 901 \((\d+)/8\)$", r"MUS 901 (\1/9)", c) for c in t["courses"]]
+    d["terms"][-2]["courses"].append("MUS 901 (9/9)")
+def f_piece_may(d):
+    c = next(c for t in d["terms"] for c in t["courses"] if c.startswith("MUS 901 (8/"))
+    d["terms"][ti(d, c)]["courses"].remove(c); d["terms"][may(d)[-1]]["courses"].append(c)
+def f_may_heavy(d):  # two full courses in one May term
+    i = may(d)[1]; d["terms"][i]["free"] = 0
+    for c in [c for c in d["terms"][fw(d)[5]]["courses"] if check_plan.units(c) == 1 and not (OFF.get(c) or {}).get("terms")][:2]: move(d, c, i)
+def f_may_empty(d): d["terms"][may(d)[0]].update(free=0, courses=[])
+def f_five_full(d):  # five full courses in one Fall
+    i = yr(d, 3, "Fall"); d["terms"][i]["free"] = 0
+    pool = [c for j in fw(d) if j != i and d["terms"][j]["year"] >= 3 for c in d["terms"][j]["courses"] if check_plan.units(c) >= 1]
+    while sum(1 for c in d["terms"][i]["courses"] if check_plan.units(c) >= 1) <= 4: move(d, pool.pop(), i)
+def f_below_full_time(d):
+    i = max(fw(d), key=lambda i: d["terms"][i]["free"]); d["terms"][i]["free"] = 0
+    while sum(check_plan.units(c) for c in d["terms"][i]["courses"]) >= 3:
+        c = d["terms"][i]["courses"][-1]; d["terms"][i]["courses"].remove(c); d["terms"][fw(d)[0]]["courses"].append(c)
+def f_fall_tuition(d):  # Year 1 Fall over 4.5 units counting lessons
+    i = yr(d, 1, "Fall")
+    for item in ("MUS 902 (1/", "MUS 903 (1/"):
+        c = next(c for t in d["terms"] for c in t["courses"] if c.startswith(item))
+        if c not in d["terms"][i]["courses"]: d["terms"][ti(d, c)]["courses"].remove(c); d["terms"][i]["courses"].append(c)
+    d["terms"][i]["free"] += 0.5
+def f_winter_tuition(d):
+    w = yr(d, 2, "Winter"); m = w + 1
+    for c in [c for t in d["terms"] for c in t["courses"] if c.startswith("MUS 902 (")][:3]: d["terms"][ti(d, c)]["courses"].remove(c); d["terms"][w]["courses"].append(c)
+    d["terms"][w]["free"] += 0.5
+def f_short_total(d):
+    i = max(fw(d), key=lambda i: d["terms"][i]["free"]); d["terms"][i]["free"] -= 1
+def f_term_limit(d):  # a Winter-only course placed in Fall
+    c = first(lambda c: (OFF.get(c) or {}).get("terms") == ["WINTER"] and c not in d["taken"] and not check_plan.PRE.get(c), sorted(OFF))
+    add_course(d, c, yr(d, 3, "Fall"))
+def ti_year(d, c): return d["terms"][ti(d, c)]["year"]
+def f_may_unnamed(d):
+    c = first(lambda c: c in d["terms"][fw(d)[6]]["courses"] and not (OFF.get(c) or {}).get("terms") and check_plan.units(c) == 1, d["terms"][fw(d)[6]]["courses"])
+    move(d, c, may(d)[2])
+def f_parity(d):
+    c = first(lambda c: (OFF.get(c) or {}).get("parity") and not check_plan.PRE.get(c) and c not in d["taken"], sorted(OFF))
+    o = OFF[c]; i = next(i for i in may(d) if (d["terms"][i]["calendar"] % 2 == 0) != (o["parity"] == "even"))
+    add_course(d, c, i); d["terms"][i]["free"] = 0
+def f_standing_word(d):  # a sophomore-standing course in Year 1
+    c = first(lambda c: any(p.strip().lower() == "sophomore standing or above" for p in (check_plan.PRE.get(c) or {}).get("unparsed", [])) and not (check_plan.PRE.get(c) or {}).get("all_of") and c not in d["taken"], sorted(check_plan.PRE))
+    add_course(d, c, 0)
+def f_prereq_order(d):
+    c = first(lambda c: (check_plan.PRE.get(c) or {}).get("all_of") and ti(d, c) > 1 and not c.startswith("FY"), d["taken"]); move(d, c, 0)
+def f_lang_late(d): move(d, sorted(kn(d, "WL"))[1], yr(d, 3, "Winter"))
+def f_psy220(d): move(d, "PSY 220", yr(d, 3, "Fall"))
+def f_eco_late(d): move(d, "ECO 113", yr(d, 3, "Fall"))
+def f_edu221(d): move(d, "EDU 221", yr(d, 2, "Fall"))
+def f_shared(d):  # two archaeology-minor courses also counted for the major (limit: one)
+    sid = d["major_slots"][-1][1]
+    for c in [c for c, _ in d["minors"][0]["slots"]][:2]: d["major_slots"].append([c, sid])
+def f_same_disc(d):  # two HS courses from one department
+    free_hs = [c for c in sorted(CORE) if "HS" in areas(c) and c not in d["taken"] and not check_plan.PRE.get(c)]
+    dep = next(x.split()[0] for x in free_hs if sum(1 for y in free_hs if y.split()[0] == x.split()[0]) >= 2)
+    a, b = [x for x in free_hs if x.split()[0] == dep][:2]
+    d["knowledge"] = [x for x in d["knowledge"] if x[1] != "HS"] + [[a, "HS"], [b, "HS"]]
+    add_course(d, a, yr(d, 3, "Fall")); add_course(d, b, yr(d, 3, "Winter"))
+def f_placeholder_missing(d):
+    k = next(k for k, v in d["placeholders"].items() if v["program"] == "classical-studies-ba"); del d["placeholders"][k]
+def f_minor_extra_unlisted(d): d["minors"][0].setdefault("extra", []).append("ECO 999")
+def f_minor_extra_shared(d): d["minors"][0].setdefault("extra", []).append(d["major_slots"][0][0])
+
+FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
+    ("a course appears twice in the course list", B, lambda d: d["taken"].append(d["taken"][0])),
+    ("are the same course under two numbers", B, f_cross),
+    ("pair:", B, lambda d: (add_course(d, "BIO 161", yr(d, 1, "Fall")), add_course(d, "BIO 165", yr(d, 1, "Winter")))),
+    ("fills two requirement lines", B, f_two_lines),
+    ("is counted but not in the course list", B, lambda d: d["major_slots"].append(["ECO 461", "track-three"])),
+    ("more than two minors", M, lambda d: d.update(minors=d["minors"] * 3)),
+    ("the same minor twice", M, lambda d: d.update(minors=d["minors"] * 2)),
+    ("minor economics-minor", M, f_minor_two_lines),
+    ("is counted but not in the course list", M, f_minor_not_listed),
+    ("major: the program data calls for", CL, f_placeholder_missing),
+    ("minor medieval-renaissance-studies-minor: the catalogue requires", MR, lambda d: d["placeholders"].pop(next(k for k, v in d["placeholders"].items() if v["program"] == "medieval-renaissance-studies-minor"))),
+    ("does not allow this minor with", M, lambda d: d.update(major_id="economics-ba")),
+    ("extra course ECO 999 not in the course list", M, f_minor_extra_unlisted),
+    ("is also used elsewhere", M, f_minor_extra_shared),
+    ("course(s) used for no other program", M, lambda d: d["minors"][0].update(slots=[x for x in d["minors"][0]["slots"] if x[0] in {c for c, _ in d["major_slots"]}] + [x for x in d["minors"][0]["slots"] if x[0] not in {c for c, _ in d["major_slots"]}][:1])),
+    ("courses shared with another program", AR, f_shared),
+    ("but not in the course list", B, lambda d: d["knowledge"].append(["HIS 264", "HS"])),
+    ("does not carry", B, lambda d: d["knowledge"].append(["BUSN 211", "LA"])),
+    ("one alone cannot fill a Knowledge", B, f_part_unit_knowledge),
+    ("counted for two Knowledge areas", B, f_two_areas),
+    ("counted for both the major and the Core", B, f_major_and_core),
+    ("Core: LA needs 2", B, lambda d: d.update(knowledge=[x for x in d["knowledge"] if x[0] != kn(d, "LA")[0]])),
+    ("from the same discipline", B, f_same_disc),
+    ("no lab science", B, f_no_lab),
+    ("World Language should be", B, f_wl_mixed),
+    ("no course meets W1", B, f_no_skill),
+    ("units: oracle counts", B, lambda d: d.update(units_used=d["units_used"] - 1)),
+    ("prerequisite:", B, lambda d: d.update(taken=[c for c in d["taken"] if c != "BUSN 211"])),
+    ("needs permission, travel", B, lambda d: add_course(d, "ENG 350", yr(d, 3, "Fall"))),
+    ("is rarely offered", B, f_rare),
+    ("term plan: missing", B, lambda d: d.update(terms=None)),
+    ("placed twice", B, f_placed_twice),
+    ("is not placed in any term", B, f_not_placed),
+    ("is placed but not in the course list", B, f_placed_not_listed),
+    ("is split into terms but is not an unnamed item", MU, f_piece_base),
+    ("quarter-unit terms but is", MU, f_piece_units),
+    ("pieces missing or repeated", MU, lambda d: [t.update(courses=[c for c in t["courses"] if not c.startswith("MUS 902 (1/")]) for t in d["terms"]]),
+    ("two terms of", MU, lambda d: (lambda c: (d["terms"][ti(d, c)]["courses"].remove(c), d["terms"][ti(d, "MUS 901 (1/8)")]["courses"].append(c)))("MUS 901 (2/8)")),
+    ("placed in a Spring/May term", MU, f_piece_may),
+    ("is not in the same term as student teaching", E, lambda d: move(d, "EDU 403", 0 if ti(d, "EDU 456") != 0 else 1)),
+    ("must be finished before student teaching", E, lambda d: move(d, "EDU 302", min(ti(d, "EDU 456") + 1, len(d["terms"]) - 2))),
+    ("even load: Years 2-4", MU, lambda d: (d["terms"][fw(d)[2]].update(free=d["terms"][fw(d)[2]]["free"] + 1.25), d["terms"][fw(d)[7]].update(free=d["terms"][fw(d)[7]]["free"] - 1.25))),
+    ("even load: Year 1", MU, lambda d: (d["terms"][0].update(free=d["terms"][0]["free"] + 1.25), d["terms"][fw(d)[7]].update(free=d["terms"][fw(d)[7]]["free"] - 1.25))),
+    ("exam:", MU, lambda d: move(d, "MUS 499", fw(d)[-2])),
+    ("(limit 1)", B, f_may_heavy),
+    ("is not planned", B, f_may_empty),
+    ("units (limit", B, lambda d: d["terms"][0].update(free=d["terms"][0]["free"] + 2)),
+    ("full courses", B, f_five_full),
+    ("full time needs 3", B, f_below_full_time),
+    ("over 4.5 units", MU, f_fall_tuition),
+    ("over 5.5 units", MU, f_winter_tuition),
+    ("courses plus free units add to", B, f_short_total),
+    ("First-Year Seminar is not in the first Fall", B, lambda d: move(d, "FY 101", 1)),
+    ("but the catalogue limits it to", B, f_term_limit),
+    ("but the catalogue names no term", B, f_may_unnamed),
+    ("-numbered years", B, f_parity),
+    ("needs senior standing", B, lambda d: move(d, "BUSN 411", 3)),
+    ("needs sophomore standing", B, f_standing_word),
+    ("prerequisite order:", B, f_prereq_order),
+    ("Core HFA course", B, lambda d: move(d, next(c for c in d["taken"] if c.startswith("HFA ")), 0)),
+    ("language course", B, f_lang_late),
+    ("open only to first-year students", B, lambda d: add_course(d, "BIO 161", yr(d, 2, "Fall"))),
+    ("may not be taken after", B, lambda d: (add_course(d, "FRE 227", yr(d, 3, "Fall")), add_course(d, "FRE 228", yr(d, 4, "Fall")))),
+    ("PSY 220 should be completed", PS, f_psy220),
+    ("should be done by the end of Year 2", B, f_eco_late),
+    ("EDU 221 (Education gateway)", E, f_edu221),
+]
+
+missed, setup = [], []
+caught_msgs = []
+for want, base, f in FAULTS:
+    d = copy.deepcopy(base)
+    try: f(d)
+    except Exception as e: setup.append(f"{want}: could not plant ({type(e).__name__}: {e})"); continue
+    got = check(d)
+    if any(want in x for x in got): caught_msgs += [x for x in got if want in x]
+    else: missed.append(f"{want}: NOT caught by its rule; oracle said {got[:2]}")
+
+# coverage: every message site in check_plan.py must have at least one fault whose message matched it
+src = open(os.path.join(ROOT, "tests/oracle/check_plan.py")).read().split("\n")
+sites = []
+for n, line in enumerate(src, 1):
+    m = re.search(r'p\.append\(f?"(.*?)"\)?\s*$', line) or re.search(r'p\.append\(f?"(.*)', line)
+    if not m: continue
+    lit = re.split(r"\{[^}]*\}", m.group(1).replace('\\"', '"'))
+    parts = [x for x in lit if len(x.strip()) >= 6]
+    sites.append((n, parts, line.strip()[:90]))
+uncovered = [(n, txt) for n, parts, txt in sites if not any(all(p in msg for p in parts) for msg in caught_msgs)]
+
+print(f"{len(FAULTS)} planted faults: {len(FAULTS) - len(missed) - len(setup)} caught by their own rule, {len(missed)} missed, {len(setup)} could not be planted")
+for x in missed + setup: print("  " + x)
+print(f"{len(sites)} oracle messages; {len(sites) - len(uncovered)} exercised by a fault; {len(uncovered)} not exercised:")
+for n, txt in uncovered: print(f"  line {n}: {txt}")
+sys.exit(1 if missed or setup or uncovered else 0)

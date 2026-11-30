@@ -143,11 +143,12 @@
     "courses": [
      "EDU 310",
      "EDU 456",
-     "MAT 212"
+     "MAT 212",
+     "EDU 213"
     ],
+    "label": "Added for K-6 licensure only (the catalogue call",
     "id": "68",
-    "source": "education-elementary-ba:68",
-    "label": "Added for K-6 licensure only (the catalogue call"
+    "source": "education-elementary-ba:68"
    }
   ],
   "K-6 licensure without a second major or Teaching Diverse Learners": []
@@ -169,7 +170,7 @@
   {
    "groupId": "education-elementary-ba:68",
    "notes": [
-    "CARD NOTE: The same sentence also names MAT 213 Elementary Math Concepts, which has no 2026-27 course entry."
+    "HAND CORRECTION (not read by the converter): Independent catalogue check (Nov 30, 2026): catalogue p.93 adds 'MAT 213 Elementary Math Concepts' to the K-6 licensure requirements; the course is listed as EDU 213 Elementary Math Concepts (catalogue line 4698), so EDU 213 is planned."
    ]
   }
  ]

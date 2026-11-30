@@ -163,7 +163,7 @@
   ],
   "source": "catalogue (Engineering Science BA)",
   "approximations": [
-   "'Four of the six elective units at the 300 level or above' is planned as at least three of these five at the 300 level."
+   "'Four of the six elective units at the 300 level or above' is planned as at least four of the five Engineering units at the 300 level, so the rule holds whatever Math & Basic Science elective is chosen (corrected Nov 30, 2026 after the independent catalogue check; was three)."
   ],
   "slots": [
    {
@@ -177,7 +177,7 @@
     "min_at_level": [
      {
       "level": 300,
-      "n": 3
+      "n": 4
      }
     ],
     "source": "engineering-science-ba:66"
@@ -513,5 +513,37 @@
   "track_labels": {
    "K-6 licensure without a second major or Teaching Diverse Learners": "No teaching licence (no student teaching; a minor is required)"
   }
+ },
+ "education-secondary-ba": {
+  "slots": [
+   {
+    "id": "add-edu499-cert",
+    "type": "all",
+    "courses": [
+     "EDU 499"
+    ],
+    "tracks": [
+     "5-12 licensure",
+     "P-12 licensure"
+    ],
+    "label": "Major Comprehensive Evaluation, required for certification (catalogue p.91: certification requires '... EDU 226, 252, 255, 461 and EDU 499')",
+    "source": "catalogue p.91"
+   },
+   {
+    "id": "add-edu312-p12",
+    "type": "all",
+    "courses": [
+     "EDU 312"
+    ],
+    "tracks": [
+     "P-12 licensure"
+    ],
+    "label": "Urban Teaching in the Secondary School (catalogue p.92: P-12 certification 'otherwise is the same as the Secondary Education certification requirements', which include EDU 312)",
+    "source": "catalogue p.91-92"
+   }
+  ],
+  "approximations": [
+   "Certification names PSY 244 (catalogue p.91), while the major line allows PSY 244 or PSY 247; licensure plans should take PSY 244. Found by the independent catalogue check, Nov 30, 2026."
+  ]
  }
 }

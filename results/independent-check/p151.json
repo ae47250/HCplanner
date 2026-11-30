@@ -1,0 +1,1389 @@
+[
+ {
+  "program": "Physics",
+  "kind": "major",
+  "degree": null,
+  "parent": null,
+  "page": 151,
+  "quote": "Major: Physics courses: — 162; 186; 225; 245; 320; 331; 332; 340; 432; two terms of 301; either 408-409 or 471 (culminating experience). Cognate courses: MAT 121; MAT 122; PHY 499 (written and oral) Total of 10.5 major units plus 2 cognates = 12.5 units Highly recommended: CS 220.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "PHY 162",
+     "PHY 186",
+     "PHY 225",
+     "PHY 245",
+     "PHY 320",
+     "PHY 331",
+     "PHY 332",
+     "PHY 340",
+     "PHY 432"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "PHY 301"
+    ],
+    "conditions": "two terms of 301 (PHY 301 is 0.25 unit per course listing; may be repeated for credit)"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PHY 408 + PHY 409",
+     "PHY 471"
+    ],
+    "conditions": "either 408-409 or 471 (culminating experience); PHY 408 and 409 are 0.50 unit each per course listing"
+   }
+  ],
+  "cognates": [
+   {
+    "type": "all",
+    "courses": [
+     "MAT 121",
+     "MAT 122",
+     "PHY 499"
+    ]
+   }
+  ],
+  "total_stated": "Total of 10.5 major units plus 2 cognates = 12.5 units",
+  "other_rules": [
+   "PHY 499 (written and oral)",
+   "Highly recommended: CS 220."
+  ],
+  "unclear": [
+   "PHY 499 is listed under 'Cognate courses' but is a Physics course and has no course description in the listings; the total says '2 cognates' while three items (MAT 121, MAT 122, PHY 499) are listed."
+  ]
+ },
+ {
+  "program": "Physics",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 151,
+  "quote": "Minor: Physics courses – Any five other than Phy 226; Mat 121; Mat 122. Total of 7 minor courses",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 5,
+    "unit": "courses",
+    "courses": [],
+    "from": "any Physics courses",
+    "except": [
+     "PHY 226"
+    ]
+   }
+  ],
+  "cognates": [
+   {
+    "type": "all",
+    "courses": [
+     "MAT 121",
+     "MAT 122"
+    ]
+   }
+  ],
+  "total_stated": "Total of 7 minor courses",
+  "other_rules": [],
+  "unclear": []
+ },
+ {
+  "program": "Political Science",
+  "kind": "major",
+  "degree": null,
+  "parent": null,
+  "page": 153,
+  "quote": "Major: A 100-Level Political Science course except PLS 160; 212 or 231; 235; 239; 461 (culminating experience); five others with at least three courses at the 300 level. Recommended: MAT 217. Total of 10 major courses.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [],
+    "from": "any 100-level Political Science course",
+    "except": [
+     "PLS 160"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PLS 212",
+     "PLS 231"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "PLS 235",
+     "PLS 239",
+     "PLS 461"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 5,
+    "unit": "courses",
+    "courses": [],
+    "from": "other Political Science courses",
+    "conditions": "at least three courses at the 300 level"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 10 major courses.",
+  "other_rules": [
+   "Recommended: MAT 217.",
+   "461 is the culminating experience"
+  ],
+  "unclear": []
+ },
+ {
+  "program": "Political Science",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 153,
+  "quote": "Minor: A 100-level Political Science course except PLS 160; four other courses with at least one at the 300 level. Total of 5 minor courses. Minors may, if desired, emphasize American Politics, International Politics, or Political Thought.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [],
+    "from": "any 100-level Political Science course",
+    "except": [
+     "PLS 160"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 4,
+    "unit": "courses",
+    "courses": [],
+    "from": "other Political Science courses",
+    "conditions": "at least one at the 300 level"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 5 minor courses.",
+  "other_rules": [
+   "Minors may, if desired, emphasize American Politics, International Politics, or Political Thought."
+  ],
+  "unclear": [
+   "The optional minor emphases (American Politics, International Politics, Political Thought) are named but no course requirements for them are printed, so they are not recorded as separate programs."
+  ]
+ },
+ {
+  "program": "Psychology",
+  "kind": "major",
+  "degree": "BA",
+  "parent": null,
+  "page": 156,
+  "quote": "Major - Bachelor of Arts: Psychology courses – 111; 162 or 164; 217 or MAT 217; 220 before the end of the junior year; 231, 233, 234, 244, or 247 before the end of junior year; 333, 334, or 337; 332, 336, 346, 347, or 348; any other two PSY courses; 401; 462. Cognate course – BIO 165 or some other Biology course with animal emphasis. Total of 10.5 major courses plus one cognate = 11.5 units.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "PSY 111"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PSY 162",
+     "PSY 164"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PSY 217",
+     "MAT 217"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "PSY 220"
+    ],
+    "conditions": "before the end of the junior year"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PSY 231",
+     "PSY 233",
+     "PSY 234",
+     "PSY 244",
+     "PSY 247"
+    ],
+    "conditions": "before end of junior year"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PSY 333",
+     "PSY 334",
+     "PSY 337"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PSY 332",
+     "PSY 336",
+     "PSY 346",
+     "PSY 347",
+     "PSY 348"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 2,
+    "unit": "courses",
+    "courses": [],
+    "from": "any other PSY courses"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "PSY 401",
+     "PSY 462"
+    ]
+   }
+  ],
+  "cognates": [
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "BIO 165"
+    ],
+    "from": "or some other Biology course with animal emphasis"
+   }
+  ],
+  "total_stated": "Total of 10.5 major courses plus one cognate = 11.5 units.",
+  "other_rules": [
+   "220 before the end of the junior year",
+   "231, 233, 234, 244, or 247 before end of junior year",
+   "PSY 401 is 0.50 unit, offered Fall Term of senior year (course listing)",
+   "PSY 202 'Does not count towards the Psychology major or minor' (course listing, p157)"
+  ],
+  "unclear": [
+   "'some other Biology course with animal emphasis' - no list of qualifying courses is given."
+  ]
+ },
+ {
+  "program": "Psychology",
+  "kind": "major",
+  "degree": "BS",
+  "parent": null,
+  "page": 156,
+  "quote": "Major - Bachelor of Science:Psychology courses – 111; 162 or 164; 217 or MAT 217; 220 before the end of the junior year; 231, 233, 234, 244, or 247 before the end of junior year; 333, 334, or 337; 332, 336, 346, 347, or 348; any other two PSY courses; 401; 462 (culminating experience). Cognates: BIO 161 and 185; plus one pair from the following: BIO 221 and one of BIO 235, 314, 316, 326, or 336; CHE 161 and 185; two of CS 220, 229; two of KIP 215, 322, 330, HMS 324. Total of 12.5 major courses plus three cognates = 16.5 units.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "PSY 111"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PSY 162",
+     "PSY 164"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PSY 217",
+     "MAT 217"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "PSY 220"
+    ],
+    "conditions": "before the end of the junior year"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PSY 231",
+     "PSY 233",
+     "PSY 234",
+     "PSY 244",
+     "PSY 247"
+    ],
+    "conditions": "before end of junior year"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PSY 333",
+     "PSY 334",
+     "PSY 337"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PSY 332",
+     "PSY 336",
+     "PSY 346",
+     "PSY 347",
+     "PSY 348"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 2,
+    "unit": "courses",
+    "courses": [],
+    "from": "any other PSY courses"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "PSY 401",
+     "PSY 462"
+    ]
+   }
+  ],
+  "cognates": [
+   {
+    "type": "all",
+    "courses": [
+     "BIO 161",
+     "BIO 185"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "pairs",
+    "courses": [],
+    "options": [
+     [
+      "BIO 221",
+      "one of BIO 235, BIO 314, BIO 316, BIO 326, BIO 336"
+     ],
+     [
+      "CHE 161",
+      "CHE 185"
+     ],
+     [
+      "two of CS 220, CS 229"
+     ],
+     [
+      "two of KIP 215, KIP 322, KIP 330, HMS 324"
+     ]
+    ],
+    "conditions": "plus one pair from the following"
+   }
+  ],
+  "total_stated": "Total of 12.5 major courses plus three cognates = 16.5 units.",
+  "other_rules": [
+   "220 before the end of the junior year",
+   "231, 233, 234, 244, or 247 before end of junior year",
+   "462 is the culminating experience",
+   "PSY 202 'Does not count towards the Psychology major or minor' (course listing, p157)"
+  ],
+  "unclear": [
+   "The BS major course list is identical to the BA list (10.5 major courses) but the BS total says 12.5 major courses; the source of the extra 2 is not stated.",
+   "Cognates are BIO 161, BIO 185 plus a pair (4 courses) but the total says 'three cognates'.",
+   "'two of CS 220, 229' lists only two courses, so both are required for that pair.",
+   "HMS 324 appears in a KIP list; prefix printed as HMS."
+  ]
+ },
+ {
+  "program": "Psychology",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 156,
+  "quote": "Minor: Psychology courses – 111; 220; either 162 or 164; one of 231, 233, 234, 244, or 247; one of 332, 333, 334, 336, 337, 346, 347, or 348; one other psychology course. Total of 6 minor courses.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "PSY 111",
+     "PSY 220"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PSY 162",
+     "PSY 164"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PSY 231",
+     "PSY 233",
+     "PSY 234",
+     "PSY 244",
+     "PSY 247"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "PSY 332",
+     "PSY 333",
+     "PSY 334",
+     "PSY 336",
+     "PSY 337",
+     "PSY 346",
+     "PSY 347",
+     "PSY 348"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [],
+    "from": "one other psychology course"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 6 minor courses.",
+  "other_rules": [
+   "PSY 202 'Does not count towards the Psychology major or minor' (course listing, p157)"
+  ],
+  "unclear": []
+ },
+ {
+  "program": "Race and Ethnic Studies",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 160,
+  "quote": "Minor: This interdisciplinary minor requires 5 of the following courses. At least four of the five courses must be at the 200-level or above, with no more than two courses in any single discipline. We encourage students to petition SAAC with other courses, including special topics courses substantially related to race and ethnic studies. [list] ANTH 238: Middle East: Peoples and Cultures; ANTH 242: Northern and Western Africa: Peoples and Cultures; ANTH 311: The World of Islam; ANTH 316: Comparative Spiritual Traditions; ANTH 424: Theory in Anthropology; ECO 223: Economics of Poverty and Discrimination; EDU 230: Instruction for Diverse Learners; ENG 325: African American Literature; FRE 161: Francophone Multiculturalism; HIS 223. American Immigration History; HIS 325: The Holocaust; HIS 349: Nazi Germany; HIS 361: Genocide; HIS 365: History of the Middle East; PLS 219: Middle Eastern Politics; SOC 318: Race and Ethnic Relations; SOC 327: Sociology of Children and Youth; SOC 348: Race, Gender, Sexuality; SPA 219: Intermediate Spanish II: “Hispanics” in the U.S.; SPA 231: Spanish American Culture and Civilization; SPA 439: Clash of Cultures; THR 217: Contemporary Playwrights of Color; THS 228. Race, Ethnicity, and Religion.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 5,
+    "unit": "courses",
+    "courses": [
+     "ANTH 238",
+     "ANTH 242",
+     "ANTH 311",
+     "ANTH 316",
+     "ANTH 424",
+     "ECO 223",
+     "EDU 230",
+     "ENG 325",
+     "FRE 161",
+     "HIS 223",
+     "HIS 325",
+     "HIS 349",
+     "HIS 361",
+     "HIS 365",
+     "PLS 219",
+     "SOC 318",
+     "SOC 327",
+     "SOC 348",
+     "SPA 219",
+     "SPA 231",
+     "SPA 439",
+     "THR 217",
+     "THS 228"
+    ],
+    "conditions": "At least four of the five courses must be at the 200-level or above, with no more than two courses in any single discipline."
+   }
+  ],
+  "cognates": [],
+  "total_stated": "5 courses",
+  "other_rules": [
+   "At least four of the five courses must be at the 200-level or above",
+   "no more than two courses in any single discipline",
+   "Students may petition SAAC with other courses, including special topics courses substantially related to race and ethnic studies"
+  ],
+  "unclear": [
+   "The list continues onto page 161 (THS 228).",
+   "SPA 439 is listed but does not appear in the Spanish course listings on pp168-170."
+  ]
+ },
+ {
+  "program": "Sociology",
+  "kind": "major",
+  "degree": null,
+  "parent": null,
+  "page": 161,
+  "quote": "Major: Sociology courses – 164; one social inequality course (228, 318, 338, or 348); 320 or PLS 239; 330; 461 or 471 (culminating experience); five others with two at the 200-level and three at the 300-level or above. Total of 10 major courses.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "SOC 164"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "SOC 228",
+     "SOC 318",
+     "SOC 338",
+     "SOC 348"
+    ],
+    "conditions": "one social inequality course"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "SOC 320",
+     "PLS 239"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "SOC 330"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "SOC 461",
+     "SOC 471"
+    ],
+    "conditions": "culminating experience"
+   },
+   {
+    "type": "choose",
+    "count": 5,
+    "unit": "courses",
+    "courses": [],
+    "from": "other Sociology courses",
+    "conditions": "two at the 200-level and three at the 300-level or above"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 10 major courses.",
+  "other_rules": [],
+  "unclear": []
+ },
+ {
+  "program": "Sociology",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 161,
+  "quote": "Minor: Sociology courses – 164; at least one social inequality course (228, 318, 338, or 348); any four others, not including 461 or 471. Total of 6 minor courses.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "SOC 164"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "SOC 228",
+     "SOC 318",
+     "SOC 338",
+     "SOC 348"
+    ],
+    "conditions": "at least one social inequality course"
+   },
+   {
+    "type": "choose",
+    "count": 4,
+    "unit": "courses",
+    "courses": [],
+    "from": "any other Sociology courses",
+    "except": [
+     "SOC 461",
+     "SOC 471"
+    ]
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 6 minor courses.",
+  "other_rules": [],
+  "unclear": []
+ },
+ {
+  "program": "Social Justice Leadership Program",
+  "kind": "other",
+  "degree": null,
+  "parent": null,
+  "page": 163,
+  "quote": "SJ 161, 257, 402 and 403; two units of electives from the Defining Social Problems category, which may be from two different departments OR one course from a department and one from the SJ Category OR two courses that each have the Social Justice (SJ) prefix; two units of electives from the Addressing Social Problems category, which may be from two different departments OR one course from a department and one from the SJ category OR two courses that each have the Social Justice (SJ) prefix. Students may also petition to have appropriate Special Topics courses count toward their work in the program. Other requirements: Satisfactory completion of SJLP co-curricular components; completion of a liberal arts major.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "SJ 161",
+     "SJ 257",
+     "SJ 402",
+     "SJ 403"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 2,
+    "unit": "units",
+    "courses": [
+     "ANTH 162",
+     "ANTH 222",
+     "ANTH 228",
+     "ANTH 233",
+     "ANTH 238",
+     "ANTH 242",
+     "ANTH 243",
+     "ANTH 311",
+     "ANTH 325",
+     "ANTH 336",
+     "BUSN 328",
+     "BUSN 333",
+     "COM 161",
+     "COM 325",
+     "EDU 221",
+     "EDU 231",
+     "EDU 240",
+     "EDU 254",
+     "ENG 182",
+     "ENG 183",
+     "ENG 325",
+     "ENG 332",
+     "FRE 161",
+     "GNDS 111",
+     "GER 241",
+     "GER 244",
+     "GER 341",
+     "GER 344",
+     "HIS 173",
+     "HIS 223",
+     "HIS 229",
+     "HIS 232",
+     "HIS 348",
+     "HIS 349",
+     "HIS 361",
+     "INS 161",
+     "PHI 211",
+     "PHI 237",
+     "PLS 225",
+     "PLS 232",
+     "PSY 244",
+     "PSY 346",
+     "SOC 216",
+     "SOC 228",
+     "SOC 229",
+     "SOC 318",
+     "SOC 328",
+     "SOC 336",
+     "SOC 338",
+     "SOC 348",
+     "SPA 219",
+     "THR 217",
+     "THS 228",
+     "THS 331"
+    ],
+    "conditions": "Defining Social Problems category; may be from two different departments OR one course from a department and one from the SJ Category OR two courses that each have the Social Justice (SJ) prefix"
+   },
+   {
+    "type": "choose",
+    "count": 2,
+    "unit": "units",
+    "courses": [
+     "ANTH 259",
+     "ANTH 334",
+     "BUSN 357",
+     "COM 323",
+     "COM 346",
+     "COM 350",
+     "ECO 161",
+     "ECO 221",
+     "ECO 223",
+     "EDU 310",
+     "EDU 312",
+     "GER 245",
+     "GER 345",
+     "HIS 219",
+     "PHI 264",
+     "PLS 226",
+     "SOC 235 / THS 235",
+     "SOC 236 / THS 236",
+     "SOC 237",
+     "SOC 238",
+     "SOC 241",
+     "THS 111",
+     "THS 222",
+     "THS 239",
+     "THS 325"
+    ],
+    "conditions": "Addressing Social Problems category; may be from two different departments OR one course from a department and one from the SJ category OR two courses that each have the Social Justice (SJ) prefix"
+   }
+  ],
+  "cognates": [],
+  "total_stated": null,
+  "other_rules": [
+   "Certificate program; requires acceptance into the program",
+   "Satisfactory completion of SJLP co-curricular components",
+   "completion of a liberal arts major",
+   "All participants in the program will complete a paid internship",
+   "participate in skill-building workshops",
+   "Students may also petition to have appropriate Special Topics courses count toward their work in the program"
+  ],
+  "unclear": [
+   "Certificate, not a major/minor; recorded as kind 'other'.",
+   "SJ 402 and SJ 403 are required but only SJ 161, SJ 257 and SJ 412 have course descriptions (p166); SJ 412 is not in the requirement statement.",
+   "'TTHS 239: Sorry, Not Sorry' is printed with prefix TTHS; recorded as THS 239 (THS 239 Sorry, Not Sorry exists in the Theological Studies listings).",
+   "SOC/THS 235 and SOC/THS 236 are cross-listed and recorded as one option each.",
+   "SOC 229 Environmental Sociology is in the Defining list but has no course description in the Sociology listings.",
+   "Requirement statement starts on p163 and continues on p164; course lists run pp164-166."
+  ]
+ },
+ {
+  "program": "Spanish",
+  "kind": "major",
+  "degree": null,
+  "parent": null,
+  "page": 168,
+  "quote": "Major: Spanish courses – 227 or 228; 230 or 231; 319; 320; 457, 471, EDU 455*, or EDU 456* (culminating experience); one course above 320; one course at the 400 level; two others, not including 115 or 116. Total of 9 major courses. *Student teaching must be in Spanish; requires permission of Spanish major advisor.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "SPA 227",
+     "SPA 228"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "SPA 230",
+     "SPA 231"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "SPA 319",
+     "SPA 320"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "SPA 457",
+     "SPA 471",
+     "EDU 455",
+     "EDU 456"
+    ],
+    "conditions": "culminating experience"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [],
+    "from": "Spanish course above 320"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [],
+    "from": "Spanish course at the 400 level"
+   },
+   {
+    "type": "choose",
+    "count": 2,
+    "unit": "courses",
+    "courses": [],
+    "from": "other Spanish courses",
+    "except": [
+     "SPA 115",
+     "SPA 116"
+    ]
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 9 major courses.",
+  "other_rules": [
+   "*Student teaching (EDU 455/EDU 456) must be in Spanish; requires permission of Spanish major advisor.",
+   "Majors and minors are encouraged to participate in an off-campus study program in a Spanish-speaking area if at all possible.",
+   "Students with more than one year of high school foreign language who wish to continue the same language MUST take the placement test before enrolling; failure to follow the appropriate sequence may jeopardize receipt of credit."
+  ],
+  "unclear": [
+   "SPA 227 is named in the major but has no course description in the Spanish listings (pp168-170); only SPA 228 and SPA 229 appear."
+  ]
+ },
+ {
+  "program": "Spanish",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 168,
+  "quote": "Minor: 319 or 320; five additional Spanish courses above 116. Total of 6 minor courses.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "SPA 319",
+     "SPA 320"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 5,
+    "unit": "courses",
+    "courses": [],
+    "from": "additional Spanish courses above 116"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 6 minor courses.",
+  "other_rules": [
+   "Majors and minors are encouraged to participate in an off-campus study program in a Spanish-speaking area if at all possible."
+  ],
+  "unclear": []
+ },
+ {
+  "program": "Sports Management",
+  "kind": "major",
+  "degree": null,
+  "parent": null,
+  "page": 171,
+  "quote": "Sports Management Major: BUSN 211; BUSN 215; BUSN 325; SMGT 216; 320; 332; 357; 412; COM 319; KIP 330; one course in statistics: MAT 217, MAT 327, ECO 257, or PSY 217; and any one of the following: BUSN 328, SOC 334, COM 246, COM 342, COM 351, or KIP 324. Total of 12 courses.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "BUSN 211",
+     "BUSN 215",
+     "BUSN 325",
+     "SMGT 216",
+     "SMGT 320",
+     "SMGT 332",
+     "SMGT 357",
+     "SMGT 412",
+     "COM 319",
+     "KIP 330"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "MAT 217",
+     "MAT 327",
+     "ECO 257",
+     "PSY 217"
+    ],
+    "conditions": "one course in statistics"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "BUSN 328",
+     "SOC 334",
+     "COM 246",
+     "COM 342",
+     "COM 351",
+     "KIP 324"
+    ]
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 12 courses.",
+  "other_rules": [
+   "Sports Management students are encouraged to achieve a minimum 3.0 GPA by the end of their junior year's fall term to qualify for paid, project-based internships (encouragement, not stated as a requirement)."
+  ],
+  "unclear": [
+   "The statement does not mark which course is the culminating experience."
+  ]
+ },
+ {
+  "program": "Sustainability Studies",
+  "kind": "major",
+  "degree": null,
+  "parent": null,
+  "page": 172,
+  "quote": "Major: BIO 161 or BIO 165; ECO 224; ENV 265; GEO 235; SJ 161; one of MAT 217, PLS 239, PSY 217 or BIO 462; SUST457 or SUST471 (Culminating Experience), and four electives from at least two different disciplines from the electives list below. One of those electives must be a 300-level course (each of which has prerequisites; see below) from the sequences list. Total of 12-15 units. Electives: ARTD 224. Design Thinking and Problem Solving; BIO 225. Entomology; BIO 227. Herpetology; BIO 234. Plant Taxonomy; BIO 312. Conservation Biology; BIO 315. Ecology; ECO 221. Environmental Economics; ECO 337. Economic Development; GEO 222. Fundamentals of Geospatial Science; GEO 336. Geomorphology; HIS 225. The History of the American Midwest; INS 161. Modern Africa; PLS 213. Introduction to Public Policy; PLS 321. Natural Resources Policy; PLS 359. Social Movements; SOC 217. Social Problems; SOC 231. Sociology of Food; SOC 235/THS 235. Confronting Addiction in Indiana; SOC236/THS 236. Social Justice in the Internet Age; SOC238. Society and Social Movements; SOC 338. Social Class and Inequality; THS 237. Religion, Ethics and the Earth. In addition to these courses, students are encouraged to petition SAAC with other courses, including special topics courses and semester abroad courses from international universities, that are substantially related to sustainability. 300-level sequences: BIO 185, BIO 231, BIO 312 Conservation Biology; BIO 185, BIO 231, BIO 315 Ecology; ECO 113 or 114, ECO 337. Economic Development; GEO 16X, GEO 334 Geomorphology; PLS 1XX (except PLS 160), PLS 321 Natural Resources Policy; PLS 1XX (except PLS 160), PLS 359 Social Movements; SOC 164, SOC 338 Social Class and Inequality",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "BIO 161",
+     "BIO 165"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "ECO 224",
+     "ENV 265",
+     "GEO 235",
+     "SJ 161"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "MAT 217",
+     "PLS 239",
+     "PSY 217",
+     "BIO 462"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "SUST 457",
+     "SUST 471"
+    ],
+    "conditions": "Culminating Experience"
+   },
+   {
+    "type": "choose",
+    "count": 4,
+    "unit": "courses",
+    "courses": [
+     "ARTD 224",
+     "BIO 225",
+     "BIO 227",
+     "BIO 234",
+     "BIO 312",
+     "BIO 315",
+     "ECO 221",
+     "ECO 337",
+     "GEO 222",
+     "GEO 336",
+     "HIS 225",
+     "INS 161",
+     "PLS 213",
+     "PLS 321",
+     "PLS 359",
+     "SOC 217",
+     "SOC 231",
+     "SOC 235 / THS 235",
+     "SOC 236 / THS 236",
+     "SOC 238",
+     "SOC 338",
+     "THS 237"
+    ],
+    "conditions": "from at least two different disciplines; one must be a 300-level course from the sequences list (BIO 312 after BIO 185, BIO 231; BIO 315 after BIO 185, BIO 231; ECO 337 after ECO 113 or 114; GEO 334 after GEO 16X; PLS 321 after PLS 1XX except PLS 160; PLS 359 after PLS 1XX except PLS 160; SOC 338 after SOC 164)"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 12-15 units.",
+  "other_rules": [
+   "Students may petition SAAC with other courses, including special topics and semester abroad courses substantially related to sustainability.",
+   "Double major with an Environmental Science track allowed only if the student completes at least seven uniquely different, full credit courses (not including the culminating experience) in both majors, and the courses do not overlap with a concentration of electives within the Sustainability Studies major."
+  ],
+  "unclear": [
+   "Sequences list names 'GEO 334 Geomorphology' while the electives list names 'GEO 336. Geomorphology'.",
+   "Electives list has 'PLS 359. Social Movements'; the Political Science listing has PLS 359 Social Movements (identical to SOC 359).",
+   "Electives list titles SOC 217 'Social Problems' while the Sociology listing titles SOC 217 'Deviance and Social Control'.",
+   "Listed requirements sum to 11 courses; the stated total is 12-15 units (prerequisites in the sequences may account for the range, but this is not stated).",
+   "GEO 16X and PLS 1XX are placeholders, not specific courses."
+  ]
+ },
+ {
+  "program": "Theatre",
+  "kind": "major",
+  "degree": null,
+  "parent": null,
+  "page": 173,
+  "quote": "Major: 051 (.25; must take four times for a total of 1.0 unit); 114; 121; choice of 122 or 222; 125; 305 (0.5 unit); four other Theatre courses with at least three at the 200-level or above; 471 (Culminating Experience). Total of 10.5 major courses.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "THR 051"
+    ],
+    "conditions": "0.25 unit; must take four times for a total of 1.0 unit"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "THR 114",
+     "THR 121"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "THR 122",
+     "THR 222"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "THR 125"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "THR 305"
+    ],
+    "conditions": "0.5 unit"
+   },
+   {
+    "type": "choose",
+    "count": 4,
+    "unit": "courses",
+    "courses": [],
+    "from": "other Theatre courses",
+    "conditions": "at least three at the 200-level or above"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "THR 471"
+    ]
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 10.5 major courses.",
+  "other_rules": [],
+  "unclear": [
+   "THR 499 Major Comprehensive Evaluation appears in the course listing (p177) but is not mentioned in the major requirement statement."
+  ]
+ },
+ {
+  "program": "Theatre",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 173,
+  "quote": "Minor: 051 (.25; must take two times for a total of .5 unit); choice of 114, 122 or 222; 121; 125; 305 (0.5 unit); one other Theatre course. Total of 5 minor courses.",
+  "requirements": [
+   {
+    "type": "all",
+    "courses": [
+     "THR 051"
+    ],
+    "conditions": "0.25 unit; must take two times for a total of .5 unit"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "THR 114",
+     "THR 122",
+     "THR 222"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "THR 121",
+     "THR 125"
+    ]
+   },
+   {
+    "type": "all",
+    "courses": [
+     "THR 305"
+    ],
+    "conditions": "0.5 unit"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [],
+    "from": "one other Theatre course"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 5 minor courses.",
+  "other_rules": [],
+  "unclear": []
+ },
+ {
+  "program": "Theological Studies",
+  "kind": "major",
+  "degree": null,
+  "parent": null,
+  "page": 177,
+  "quote": "Major: Theological Studies courses — 9, including one in biblical studies; one in contemporary theology; one in ethics; one in historical theology; 412 (culminating experience), any four others, no more than two of which may be at the 100 level. Total of 9 courses (9 course units). Of the courses listed below, 232, 233, 241, and 355 will fulfill the biblical studies requirement; 226, 227, 231, and 325 will fulfill the contemporary theology requirement; 222, 229, 237, 322, 326, and 327 will fulfill the ethics requirement; 239, 331 and 332 will fulfill the historical theology requirement. From year to year, selected Special Topics courses (260, 360) may be designated as fulfilling specific area requirements; see department advisers for current information.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "THS 232",
+     "THS 233",
+     "THS 241",
+     "THS 355"
+    ],
+    "conditions": "biblical studies"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "THS 226",
+     "THS 227",
+     "THS 231",
+     "THS 325"
+    ],
+    "conditions": "contemporary theology"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "THS 222",
+     "THS 229",
+     "THS 237",
+     "THS 322",
+     "THS 326",
+     "THS 327"
+    ],
+    "conditions": "ethics"
+   },
+   {
+    "type": "choose",
+    "count": 1,
+    "unit": "courses",
+    "courses": [
+     "THS 239",
+     "THS 331",
+     "THS 332"
+    ],
+    "conditions": "historical theology"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "THS 412"
+    ]
+   },
+   {
+    "type": "choose",
+    "count": 4,
+    "unit": "courses",
+    "courses": [],
+    "from": "any other Theological Studies courses",
+    "conditions": "no more than two of which may be at the 100 level"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "Total of 9 courses (9 course units).",
+  "other_rules": [
+   "Selected Special Topics courses (260, 360) may be designated as fulfilling specific area requirements",
+   "THS 471 Senior Thesis: 'Required of majors; open to minors.' (course listing, p181)"
+  ],
+  "unclear": [
+   "THS 322 is listed as fulfilling the ethics requirement but no THS 322 appears in the course listings (THS 321 does).",
+   "The THS 471 course description says 'Required of majors' but THS 471 is not in the major requirement statement, and the stated total of 9 is already filled by the listed requirements.",
+   "It is unclear whether 'no more than two ... at the 100 level' applies only to the four others or to the whole major."
+  ]
+ },
+ {
+  "program": "Theological Studies",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 177,
+  "quote": "Minor: Theological Studies courses — completion of five courses in the department, no more than two of which may be at the 1xx level.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 5,
+    "unit": "courses",
+    "courses": [],
+    "from": "Theological Studies courses",
+    "conditions": "no more than two of which may be at the 1xx level"
+   }
+  ],
+  "cognates": [],
+  "total_stated": "five courses",
+  "other_rules": [],
+  "unclear": []
+ },
+ {
+  "program": "World Religions",
+  "kind": "minor",
+  "degree": null,
+  "parent": null,
+  "page": 181,
+  "quote": "Minor: This minor requires 5 of the following courses. At least four of the five courses must be at the 200-level or above, with no more than three courses in any single discipline. Students are strongly encouraged to take courses in several religious traditions. We encourage students to petition SAAC with other courses, including special topics courses related to religion and languages substantially linked to religious traditions. [list] ANTH 232: Native North American Cultures; ANTH 311: World of Islam; ANTH 316: Comparative Spiritual Traditions; ANTH 333: Magic, Witchcraft and Religion; CLA 100: Mythology; HIS 346: Reformation; HIS 367: China and Christianity; PHI 221: Philosophy of Religion; PHI 222: Classical Indian Philosophy; PHI 226: Medieval Philosophy; PHI 241: Prana, Qi and Ki; PHI 244: Daoism and Chan Buddhism; PHI 246. The Logic of Daoism; PHI 322: Classical Chinese Philosophy; PHI 337: Utopias and Intentional Communities; SOC 335: Sociology of Religion; THS 229. Comparative Religious Ethics.; THS 325: Contemporary Theology; THS 331: Religion in America; THS 332: History of Christianity; THS 354: Sages and Seers: Studies in Israel’s Wisdom and Prophetic Traditions; THS 355: Jesus Of Nazareth",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 5,
+    "unit": "courses",
+    "courses": [
+     "ANTH 232",
+     "ANTH 311",
+     "ANTH 316",
+     "ANTH 333",
+     "CLA 100",
+     "HIS 346",
+     "HIS 367",
+     "PHI 221",
+     "PHI 222",
+     "PHI 226",
+     "PHI 241",
+     "PHI 244",
+     "PHI 246",
+     "PHI 322",
+     "PHI 337",
+     "SOC 335",
+     "THS 229",
+     "THS 325",
+     "THS 331",
+     "THS 332",
+     "THS 354",
+     "THS 355"
+    ],
+    "conditions": "At least four of the five courses must be at the 200-level or above, with no more than three courses in any single discipline."
+   }
+  ],
+  "cognates": [],
+  "total_stated": "5 courses",
+  "other_rules": [
+   "At least four of the five at the 200-level or above",
+   "no more than three courses in any single discipline",
+   "Students may petition SAAC with other courses, including special topics courses related to religion and languages substantially linked to religious traditions"
+  ],
+  "unclear": [
+   "SOC 335 and THS 354 are listed but do not appear in the Sociology or Theological Studies course listings (pp161-163, 177-181)."
+  ]
+ },
+ {
+  "program": "Elementary (K-6) teacher certification",
+  "kind": "other",
+  "degree": null,
+  "parent": null,
+  "page": 194,
+  "quote": "Elementary (K-6) teacher certification for licensure requires the successful completion of an elementary education major, an academic minor, and all certification requirements including a student teaching assignment.",
+  "requirements": [],
+  "cognates": [],
+  "total_stated": null,
+  "other_rules": [
+   "Requires an elementary education major, an academic minor, and all certification requirements including a student teaching assignment",
+   "Application after completion of EDU 221, ideally at end of first year; early admission by March 1; final deadline October 1 of the sophomore year",
+   "Students may not take upper level courses without admission to a program",
+   "All teacher certification requirements are described under Education in this catalog"
+  ],
+  "unclear": [
+   "Course-level requirements are not given here; they are referred to the Education section (outside this page range)."
+  ]
+ },
+ {
+  "program": "Secondary (5-12) teacher certification",
+  "kind": "other",
+  "degree": null,
+  "parent": null,
+  "page": 194,
+  "quote": "Secondary (5-12) teacher certification requires the successful completion of an approved teaching major (visual arts, theatre, mathematics, biology, chemistry, physics, English, French, German, Latin, Spanish, history, political science, health and movement studies, economics, sociology, psychology), as well as the successful completion of a Secondary Education major, and all certification requirements including a student teaching assignment.",
+  "requirements": [],
+  "cognates": [],
+  "total_stated": null,
+  "other_rules": [
+   "Requires an approved teaching major (visual arts, theatre, mathematics, biology, chemistry, physics, English, French, German, Latin, Spanish, history, political science, health and movement studies, economics, sociology, psychology)",
+   "Requires a Secondary Education major and all certification requirements including a student teaching assignment",
+   "Application after completion of EDU 221, ideally at end of first year; early admission by March 1; final deadline October 1 of the sophomore year",
+   "Students may not take upper level courses without admission to a program"
+  ],
+  "unclear": [
+   "Course-level requirements are referred to the Education section (outside this page range)."
+  ]
+ },
+ {
+  "program": "Special Education (p-12) dual teacher certification",
+  "kind": "other",
+  "degree": null,
+  "parent": null,
+  "page": 194,
+  "quote": "Special Education (p-12) dual teacher certification requires an additional six courses and must be competed in conjunction with Elementary or Secondary certification and an extended student teaching placement in a special education classroom.",
+  "requirements": [
+   {
+    "type": "choose",
+    "count": 6,
+    "unit": "courses",
+    "courses": [],
+    "from": "additional courses (not named here)"
+   }
+  ],
+  "cognates": [],
+  "total_stated": null,
+  "other_rules": [
+   "Must be completed in conjunction with Elementary or Secondary certification",
+   "extended student teaching placement in a special education classroom"
+  ],
+  "unclear": [
+   "The six additional courses are not named here; referred to the Education section."
+  ]
+ }
+]

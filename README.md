@@ -144,3 +144,17 @@ When the automatic converter cannot read a card line but the card text plainly s
   - Music: the separate "one course credit" item was a double count and is removed (the unit comes from the lessons, catalogue "A total of one unit may be applied toward the major"); major-area lessons every Fall/Winter term through the senior recital; ensemble and minor-area lessons in back-to-back terms; the card shows each term's lessons as one item.
   - Exam units worked out from program totals: CLA 499 = 0.5, GEO 496 = 0.25 (`data/2026-27/unit-overrides.json`); EDU 499, ENV 496, MUS 499, THR 499 counted as 1 unit and flagged for the Registrar.
   - Before -> after, all 66 plans with a term plan: largest Years 2-4 spread 1.5 -> 1.0 units; plans failing the rule 14 -> 0 (10 uneven, 5 with the exam outside Winter); Year 1 Fall at 3.5 units in 45 plans.
+- Independent check of the requirement data (Nov 30, 2026). Two outside readers copied every major, minor, track and
+  the Core straight from the catalogue, without seeing our files: five fresh Claude agents reading the repo PDF
+  (results/independent-check/p*.json, core.json; instructions INSTRUCTIONS.md) and GPT reading the same PDF through its
+  public copy hc-pf.vercel.app/evidence/catalog.pdf (results/independent-check/gpt/). The comparison scripts are in the
+  same folder (compare.py, three.py). Corrections made where the catalogue wording settles it:
+  - Psychology BS: the fourth cognate pair option ("two of KIP 215, 322, 330, HMS 324", p.156) was missing.
+  - Elementary K-6 licensure: EDU 213 Elementary Math Concepts added (p.93 prints it as "MAT 213").
+  - Secondary 5-12 and P-12 licensure: EDU 499 added (p.91: certification requires "... 461 and EDU 499"); P-12 also
+    gets EDU 312 (p.92: "otherwise is the same as the Secondary Education certification requirements").
+  - Engineering Science: at least four of the five Engineering units at the 300 level (p.99: four of the six elective
+    units), so the rule holds whatever science elective is picked.
+  The oracle now also checks that a plan carries the major's unnamed courses ("four other appropriate courses").
+- One planted fault per oracle rule: tests/oracle/faults_per_rule.py plants 66 faults, one for each message the oracle
+  can raise, and each must be caught by its own rule. Result: 66 of 66, every message exercised.

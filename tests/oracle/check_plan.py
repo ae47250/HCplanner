@@ -9,19 +9,29 @@ hand-over really meets every requirement (a "certifying" check: Mehlhorn and col
 Computer Science Review 2011). It does not search for a better plan.
 
 Rules checked (source in brackets):
-  Major / minor  every requirement line met with eligible courses; a course fills at most one line per program
+  Major / minor  every requirement line met with eligible courses; a course fills at most one line per program;
+                 the number and units of unnamed courses match the program data
                  (program data built from HC-PF cards and the catalogue)
   Minors         at least 3 courses of each minor used for no other program; minor overlap limits; no minor in the
                  major's discipline; at most two minors (catalogue p.11-12, "Opportunity for a Minor", "Completing
                  Multiple Programs", and each minor's own sentence)
-  Core           LA 2, HS 2 (different disciplines), PP 1, RP 1, SM/SL 3 in different disciplines with at least 1 SL,
+  Core           LA 2 and HS 2 (each in two different disciplines), PP 1, RP 1, SM/SL 3 in different disciplines with at least 1 SL,
                  WL two-course sequence in one language; W1, W2, S, CP, QL, HW; First-Year Seminar 0.5
                  ("The Hanover Core Curriculum", Summary)
   Units          units used = courses + seminar + repeats; free = 35 - used (Graduation Requirements: 35 units)
-  Term plan      every course once; prerequisites in an earlier term; catalogue term limits; loads (4 units Fall and
-                 Winter, 1 in Spring/May, at least 3 in Fall and Winter, 4.5 Fall and 5.5 Winter+Spring including
-                 extras) (Course Load); seminar first Fall; standing; owner rules: 100-level language in Years 1-2,
-                 Core HFA course in Year 3
+  Term plan      every course once; prerequisites in an earlier term, or the same term where the catalogue says
+                 "concurrent enrollment"; catalogue term limits; loads (4 units Fall and Winter, 1 in Spring/May, at
+                 least 3 in Fall and Winter, 4.5 Fall and 5.5 Winter+Spring including extras; up to 5.25 when the plan
+                 is marked overload) (Course Load); seminar first Fall; standing; owner rules: 100-level language in
+                 Years 1-2, Core HFA course in Year 3
+  Lesson terms   a multi-term 0.25-unit item ("MUS 901 (3/8)"): all pieces present, one per term, Fall/Winter only,
+                 pieces add up to the item's units
+  Education      EDU 403 in the same term as student teaching ("done in conjunction with student teaching"); 300-level
+                 EDU (methods) courses before student teaching (Decision Point 2) (order-rules.json)
+  Even load      owner rule (Nov 30, 2026): Years 2-4 Fall/Winter totals at most 1 unit apart; Year 1 never the
+                 heaviest term
+  Exams          every "Major Comprehensive Evaluation" in the final Winter term (2026-27 calendar: Feb 13, Mar 13)
+  Exam units     CLA 499 0.5 and GEO 496 0.25, worked out from the program totals (unit-overrides.json)
   Pairs          at most one course of each catalogue "not open to students with prior credit in" / "cannot receive credit for
                  both" pair; "open only to first-year students" in Year 1; "may not be taken after" order (exclusions.json)
   Choices        no course needing permission, taught off campus or abroad, with travel, or in another language,
@@ -175,6 +185,12 @@ def check(plan):
     allowed_named = set(named)
     allowed_depts = {d for s in program_slots(major_spec, plan.get("track")) for d in (s.get("departments") or ([s["department"]] if s.get("department") else []))}
 
+    # unnamed major courses ("four other appropriate courses"): the plan must carry exactly the number the program data
+    # (major-additions.json, for this track) calls for, each with its units, or the unit total is quietly short
+    want_ph = [x for x in (ADDITIONS.get(plan["major_id"]) or {}).get("placeholders", []) if not x.get("tracks") or plan.get("track") in x["tracks"]]
+    have_ph = [ph for c, ph in PLACEHOLDERS.items() if ph.get("program") == plan["major_id"]]
+    if len(have_ph) != len(want_ph) or abs(sum(x["units"] for x in have_ph) - sum(x["units"] for x in want_ph)) > 1e-9:
+        p.append(f"major: the program data calls for {len(want_ph)} unnamed course(s) ({sum(x['units'] for x in want_ph):g} units); the plan has {len(have_ph)} ({sum(x['units'] for x in have_ph):g} units)")
     minors = plan.get("minors") or []
     if len(minors) > 2: p.append("more than two minors (catalogue: up to two minors)")
     if len({mn["id"] for mn in minors}) != len(minors): p.append("the same minor twice")
