@@ -56,10 +56,12 @@ GENERIC = re.compile(r"directed study|internship|special topics|senior thesis|in
 
 PLACEHOLDERS = {}  # set per plan: unnamed required courses ("INS 901"), with their units
 ORDER_RULES = load("order-rules.json")
+UNIT_FIX = {k: v["units"] for k, v in load("unit-overrides.json").items() if not k.startswith("_")}
 PIECE = re.compile(r"^(.*) \((\d+)/(\d+)\)$")  # one 0.25-unit term of a multi-term item, e.g. "MUS 902 (3/6)"
 def units(c):
     if c == "FY 101": return 0.5
     if PIECE.match(c): return 0.25
+    if c in UNIT_FIX: return UNIT_FIX[c]
     if c in PLACEHOLDERS: return PLACEHOLDERS[c]["units"]
     return (CORE.get(c) or {}).get("units") or (CAT.get(c) or {}).get("units") or 1.0
 def dept(c): return c.split()[0]
@@ -297,6 +299,24 @@ def check(plan):
         for c in when:
             if dept(c) == bst["department"] and level(c) == bst["level"] * 100 and when[c][0] >= when[st][0]:
                 p.append(f"order: {c} must be finished before student teaching {st} (catalogue Decision Point 2)")
+    # EVEN LOAD (owner rule, Nov 30, 2026; judged as written before the run): Fall/Winter totals, extras and free units included.
+    #   E1 Years 2-4: heaviest term minus lightest term at most 1 unit.
+    #   E2 Year 1: neither Fall nor Winter is heavier than the heaviest term of Years 2-4 (the first year is never the heaviest).
+    #   E3 every "Major Comprehensive Evaluation" in the final Winter term (2026-27 calendar: senior comprehensive exams
+    #      February 13 and March 13, both in the Winter term).
+    fw = [(t["year"] if "year" in t else None, sum(units(c) for c in t["courses"]) + t["free"], t) for t in terms if t["kind"] != "Spring/May"]
+    if fw:
+        later = [x for k, x in enumerate(fw) if k >= 2]
+        lv = [x[1] for x in later]
+        if lv and max(lv) - min(lv) > 1 + 1e-9:
+            p.append(f"even load: Years 2-4 Fall/Winter terms range from {min(lv):g} to {max(lv):g} units (more than 1 apart)")
+        for k in (0, 1):
+            if k < len(fw) and lv and fw[k][1] > max(lv) + 1e-9:
+                p.append(f"even load: Year 1 {fw[k][2]['kind']} has {fw[k][1]:g} units, heavier than any later term ({max(lv):g})")
+        lw = max(i for i, t in enumerate(terms) if t["kind"] == "Winter")
+        for c, (i, t) in when.items():
+            if "Comprehensive Evaluation" in (CAT.get(c) or {}).get("title", "") and i != lw:
+                p.append(f"exam: {c} is not in the final Winter term (senior comprehensive exams are in Winter)")
     free_total = 0.0
     for i, t in enumerate(terms):
         here = t["courses"]; free = t["free"]; free_total += free

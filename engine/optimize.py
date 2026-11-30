@@ -63,8 +63,10 @@ for prog in [major] + MINORS:
     for i_, ph in enumerate(prog.get("placeholders", [])):
         code_ = f"{ph['dept']} {901 + sum(1 for c_ in PH if c_.startswith(ph['dept'] + ' '))}"
         PH[code_] = {**ph, "program": prog["id"]}
+UNIT_FIX = {k: v["units"] for k, v in json.load(open("data/2026-27/unit-overrides.json")).items() if not k.startswith("_")}
 def units(c):
     if c in PH: return PH[c]["units"]
+    if c in UNIT_FIX: return UNIT_FIX[c]  # exam units worked out from the program's stated total (unit-overrides.json)
     u = (CORE.get(c) or {}).get("units") or CATALOGUE_COURSES.get(c, {}).get("units")
     return u if u else 1.0
 CROSS = [p["courses"] for p in json.load(open("data/2026-27/cross-listed.json"))]  # one course, two codes
@@ -405,9 +407,10 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     _w1 = [cc for cc in taken if "W1" in areas(cc)]
     # unnamed items that are several 0.25-unit terms (applied lessons, ensembles; catalogue p.142) are spread one term at a time
     _spread = {c_: round(ph["units"] / 0.25) for c_, ph in PH.items() if c_.startswith("MUS ") and "0.25" in ph["label"] and ph["units"] > 0.25}
-    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, 35 - EXTRA, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, spread=_spread)
+    _mlessons = [c_ for c_ in _spread if "major area" in PH[c_]["label"]]
+    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, 35 - EXTRA, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, spread=_spread, major_lessons=_mlessons)
     if sched_rows is None:  # try again with heavier terms, which the catalogue allows with the advisor's approval (p.14)
-        _r2, _n2 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, 35 - EXTRA, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, overload=True, spread=_spread)
+        _r2, _n2 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, 35 - EXTRA, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, overload=True, spread=_spread, major_lessons=_mlessons)
         if _r2 is not None:
             sched_rows, sched_notes = _r2, _n2
             print("NOTE: a four-year plan needs some terms above the normal 4 units (advisor approval; see ADVISOR NOTES).")

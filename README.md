@@ -137,3 +137,10 @@ When the automatic converter cannot read a card line but the card text plainly s
   - "Or concurrent enrollment in X" prerequisites allow the same term (7 courses, e.g. PHY 186 with MAT 122).
   - Language placement with a language minor checked (French + German minor, Psychology + German minor, History + Spanish minor): Year 1 Fall then Winter; no change needed.
   - Checker: 188 plans clean; 21 of 21 planted faults caught (4 new: EDU 403 term, methods after student teaching, two lesson terms together, a lesson term missing).
+- Even term loads (Nov 30, 2026, owner request; method follows the Balanced Academic Curriculum Problem, CSPLib prob030):
+  - Rule, written before the run and checked by the oracle: Years 2-4 Fall/Winter totals (lessons, HFA and free units included) at most 1 unit apart; Year 1 never the heaviest term; senior comprehensive exams in the final Winter (2026-27 calendar: Feb 13 and Mar 13).
+  - Year 1 Fall aims at 3.5 units (First-Year Seminar plus three courses) when that does not push an intro course past Year 2. 31 Fall/Winter units over 8 terms leave no room to lighten both Year 1 terms.
+  - 100-level courses stay in Years 1-2 (catalogue: juniors and seniors take 100-level courses only when needed or with permission); where a heavy major forces one later, the plan says so.
+  - Music: the separate "one course credit" item was a double count and is removed (the unit comes from the lessons, catalogue "A total of one unit may be applied toward the major"); major-area lessons every Fall/Winter term through the senior recital; ensemble and minor-area lessons in back-to-back terms; the card shows each term's lessons as one item.
+  - Exam units worked out from program totals: CLA 499 = 0.5, GEO 496 = 0.25 (`data/2026-27/unit-overrides.json`); EDU 499, ENV 496, MUS 499, THR 499 counted as 1 unit and flagged for the Registrar.
+  - Before -> after, all 66 plans with a term plan: largest Years 2-4 spread 1.5 -> 1.0 units; plans failing the rule 14 -> 0 (10 uneven, 5 with the exam outside Winter); Year 1 Fall at 3.5 units in 45 plans.

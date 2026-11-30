@@ -1,0 +1,17 @@
+{
+ "_note": "Units the catalogue's course entry leaves out, worked out from the program's own stated total. Read by engine/optimize.py and tests/oracle/check_plan.py. Exams with no entry here (EDU 499, ENV 496, MUS 499, THR 499) are planned at 1 unit and flagged for the Registrar.",
+ "CLA 499": {
+  "units": 0.5,
+  "source": "catalogue line 3746-3748: CLA 401, CLA 471, CLA 251 or 252, two 300-level, four others = 9 courses; 'Total of 9.5 major courses' -> CLA 499 = 0.5"
+ },
+ "GEO 496": {
+  "units": 0.25,
+  "source": "catalogue line 5757-5761: 16X, 225, 235, 471, four others = 8 courses; 'Total of 8.25 major courses' -> GEO 496 = 0.25"
+ },
+ "_assumed_one_unit": [
+  "EDU 499",
+  "ENV 496",
+  "MUS 499",
+  "THR 499"
+ ]
+}

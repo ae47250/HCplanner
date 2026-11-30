@@ -174,7 +174,14 @@ function yearBlock(rows, y, startYear, kinds) {
   const r = rows.filter((x) => x.year === y);
   if (!r.length) return "";
   const line = (x) => {
-    const chips = x.courses.map((c) => `<span class="chip ${kinds[c] || kinds[c.replace(/ \(\d+\/\d+\)$/, "")] || "core"}">${esc(c)}</span>`);
+    // quarter-unit lesson/ensemble terms ("MUS 901 (3/8)") are shown as one chip per term with their total, not as full courses
+    const piece = /^(.*) \((\d+)\/(\d+)\)$/;
+    const parts = x.courses.filter((c) => piece.test(c));
+    const chips = x.courses.filter((c) => !piece.test(c)).map((c) => `<span class="chip ${kinds[c] || "core"}">${esc(c)}</span>`);
+    if (parts.length) {
+      const k = kinds[parts[0].match(piece)[1]] || "major";
+      chips.push(`<span class="chip ${k}" title="${esc(parts.join(", "))}">Lessons/ensemble ${(parts.length * 0.25).toFixed(2).replace(/0$/, "")}</span>`);
+    }
     for (let i = 0; i < x.free; i++) chips.push(`<span class="chip free">your choice</span>`);
     return `<div class="term"><span class="tn">${x.term}</span><span class="chips">${chips.join("")}</span></div>`;
   };

@@ -4,7 +4,7 @@ each of them (a checker that passes everything proves nothing).
 Also runs every minor with a major, and six pairs of minors.
 Usage: python3 tests/oracle/run_all.py      exit 0 = every plan clean and every planted fault caught
 """
-import copy, glob, json, os, subprocess, sys, tempfile
+import copy, re, glob, json, os, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.chdir(ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tests", "oracle"))
@@ -93,8 +93,8 @@ faults.update({k: (lambda f: (lambda d: f(d)))(v) for k, v in minor_faults.items
 ebase, _ = plan_for("data/2026-27/majors-auto/education-elementary-ba.json", "K-6 licensure", "basic")
 musbase, _ = plan_for("data/2026-27/majors-auto/music-ba.json", None, "basic")
 def piece_twice(d):  # two terms of one lesson item in the same term
-    i = next(i for i, t in enumerate(d["terms"]) if any(c.endswith("(2/6)") for c in t["courses"]))
-    c = next(c for c in d["terms"][i]["courses"] if c.endswith("(2/6)"))
+    i = next(i for i, t in enumerate(d["terms"]) if i > 0 and any(re.search(r"\(2/\d+\)$", c) for c in t["courses"]))
+    c = next(c for c in d["terms"][i]["courses"] if re.search(r"\(2/\d+\)$", c))
     d["terms"][i]["courses"].remove(c); d["terms"][0]["courses"].append(c)
 def piece_dropped(d):
     for t in d["terms"]: t["courses"] = [c for c in t["courses"] if not c.endswith("(1/4)")]
@@ -104,14 +104,31 @@ other_faults = {
     "two lesson terms in one term": (musbase, piece_twice),
     "a lesson term missing": (musbase, piece_dropped),
 }
+# planted faults for the even-load and exam-term rules; each must be caught BY THAT RULE (its message), not by another rule
+def fw_idx(d): return [i for i, t in enumerate(d["terms"]) if t["kind"] != "Spring/May"]
+def shift_free(d, src, dst, amt):
+    d["terms"][src]["free"] -= amt; d["terms"][dst]["free"] += amt
+def uneven(d):  # one later term 1.25 units lighter, another 1.25 heavier
+    ix = fw_idx(d); src = max(ix[2:], key=lambda i: d["terms"][i]["free"]); dst = next(i for i in ix[2:] if i != src)
+    shift_free(d, src, dst, 1.25)
+def y1_heavy(d):  # Year 1 Fall gets 1.25 more than before, taken from a later term
+    ix = fw_idx(d); src = max(ix[2:], key=lambda i: d["terms"][i]["free"]); shift_free(d, src, ix[0], 1.25)
+rule_faults = {
+    "Years 2-4 uneven": (musbase, uneven, "even load"),
+    "Year 1 heaviest": (musbase, y1_heavy, "even load: Year 1"),
+    "comprehensive exam not in final Winter": (musbase, lambda d: move(d, "MUS 499", fw_idx(d)[-2]), "exam:"),
+}
 missed = []
+for name, (b_, f, want) in rule_faults.items():
+    d = copy.deepcopy(b_); f(d)
+    if not any(want in x for x in check(d)): missed.append(name)
 for name, (b_, f) in other_faults.items():
     d = copy.deepcopy(b_); f(d)
     if not check(d): missed.append(name)
 for name, f in faults.items():
     d = copy.deepcopy(mbase if name in minor_faults else base); f(d)
     if not check(d): missed.append(name)
-print(f"{n} plans checked; {len(fails)} problem(s); planted faults caught {len(faults) + len(other_faults) - len(missed)} of {len(faults) + len(other_faults)}")
+print(f"{n} plans checked; {len(fails)} problem(s); planted faults caught {len(faults) + len(other_faults) + len(rule_faults) - len(missed)} of {len(faults) + len(other_faults) + len(rule_faults)}")
 for x in fails[:60]: print("  " + x)
 for x in missed: print("  NOT CAUGHT: " + x)
 sys.exit(1 if fails or missed else 0)
