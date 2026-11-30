@@ -193,13 +193,15 @@ function render(result, args) {
   const years = [1, 2, 3, 4].map((y) => yearBlock(rows, y, args.entry_year, kinds)).join("");
   $("out").innerHTML = `
     ${Number(d.free_courses) < 0
-      ? `<p class="big">0 of 35 <span class="bigsub">classes are your choice</span></p><div class="warn">This plan needs ${esc(d.units_used)} units, ${esc(-Number(d.free_courses))} more than the 35 you need to graduate. Ask your advisor how to fit it in: it can mean an extra-heavy term or extra tuition.</div>`
+      ? `<p class="big">0 of 35 <span class="bigsub">classes are your choice</span></p><div class="warn">This plan counts ${esc(d.units_used)} units, ${esc(-Number(d.free_courses))} more than the 35 you need to graduate, so no classes are left for your own choice. Ask your advisor how this fits; the notes below explain what is counted.</div>`
       : `<p class="big">${upper ? "At most " : ""}${esc(d.free_courses)} of 35 <span class="bigsub">classes are your choice</span></p>`}
     ${(() => { const fr = Math.round((Number(d.free_courses) % 1) * 100) / 100; return fr > 0 ? `<p class="muted">The extra ${String(fr).replace(/^0/, "")} is room for short part-unit classes, such as fitness or music.</p>` : ""; })()}
     ${upper ? `<div class="warn">This planner doesn't include every requirement for this major yet. Expect fewer choices than shown.</div>` : ""}
     ${d.requires_second_major ? `<div class="warn">This major also needs a second major in a teaching subject. That is not in this plan.</div>` : ""}
     ${rows.length ? `<div class="legend"><span class="chip major">Major</span><span class="chip core">Core</span><span class="chip free">your choice</span></div>` + years
-      : `<div class="warn">No four-year schedule fits this plan. See the notes below and talk to your advisor.</div>`}
+      : /No term plan: this pathway has its own sequence/.test(d.plan_text || "")
+        ? `<div class="warn">This program has its own course sequence, so no term-by-term plan is shown. See the notes below and ask your advisor.</div>`
+        : `<div class="warn">No four-year schedule fits this plan. See the notes below and talk to your advisor.</div>`}
     ${courseList(d, kinds)}
     <details><summary>Fine print${ns.length ? " and advisor notes (" + ns.length + ")" : ""}</summary>
       <p class="muted">The order of classes is a suggestion. Where the Core offers many choices, the class shown is one example. This number counts each class once; if the Registrar lets some classes count for both the major and the Core, you get a few more choices.</p>

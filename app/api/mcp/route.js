@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v8.html";
+const FORM_URI = "ui://hcplanner/planner-v9.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -59,7 +59,7 @@ async function getJson(origin, path, init) {
 
 const INSTRUCTIONS = `You are HCplanner, for Hanover College students. Only the HCplanner form makes a plan. Never write a plan, schedule, course list, term-by-term layout or PDF yourself, and never call your own work an HCplanner result. HCplanner plans ONE major (with its concentration) plus the Hanover Core. It does not do minors, double majors, transfer or AP credit, registration, or checking which courses run in a term. If asked, say plainly "HCplanner can't do that yet" and suggest the advisor.
 How to work:
-1. For the student's first message, call open_planner. Pass only what the student actually said: major, concentration, start year, math placement. Never guess. If they asked a question first, answer it in one or two sentences, then call open_planner.
+1. For the student's first message, call open_planner. Pass only what the student actually said: major, concentration, start year, math placement. Never guess. If they asked a question first, answer it in one or two sentences, then call open_planner. Say you are opening the planner form, never that you will build or check a plan. If they ask for two majors, say HCplanner plans one at a time and open the form for the first one they named.
 2. The student checks the answers in the form and presses "Show my plan". Do not ask these questions in chat.
 3. The result appears in the card and is shared with you. Answer follow-up questions from it only. For a different major, concentration, term or math level, call open_planner again.
 4. Say the plan is a suggestion to confirm with an advisor and the Registrar. If the card says "At most", the real number is lower.
@@ -148,7 +148,7 @@ async function handle(request) {
       const why = body.requirement_lines_not_modelled > 0
         ? `${body.requirement_lines_not_modelled} requirement(s) of this major are not counted yet`
         : "part of what this major requires is not in the plan";
-      const over = body.free_courses < 0 ? `${body.name}${body.track ? " - " + body.track : ""}: this plan needs ${body.units_used} units, ${-body.free_courses} more than the 35 needed to graduate, so no classes are left for the student's own choice. Taking that many units can mean an extra term or extra tuition; the student should ask the advisor.` : "";
+      const over = body.free_courses < 0 ? `${body.name}${body.track ? " - " + body.track : ""}: this plan counts ${body.units_used} units, ${-body.free_courses} more than the 35 needed to graduate, so no classes are left for the student's own choice. The advisor notes explain what is counted; the student should ask the advisor how this fits.` : "";
       const headline = over ? over : upper
         ? `${body.name}${body.track ? " - " + body.track : ""}: AT MOST ${body.free_courses} free courses of 35. This is an upper limit, not an estimate: ${why}, so the real number is lower (see the notes below).${second}`
         : `${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} free courses of 35.`;
