@@ -158,3 +158,4 @@ When the automatic converter cannot read a card line but the card text plainly s
   The oracle now also checks that a plan carries the major's unnamed courses ("four other appropriate courses").
 - One planted fault per oracle rule: tests/oracle/faults_per_rule.py plants 66 faults, one for each message the oracle
   can raise, and each must be caught by its own rule. Result: 66 of 66, every message exercised.
+- Open questions for the Registrar are collected in `docs/registrar-questions.md` (rolling list; on hold, not sent).
