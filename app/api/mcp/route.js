@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v19.html";
+const FORM_URI = "ui://hcplanner/planner-v20.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -71,7 +71,7 @@ async function getJson(origin, path, init) {
 
 const INSTRUCTIONS = `You are HCplanner, for Hanover College students. Only the HCplanner form makes a plan. Never write a plan, schedule, course list, term-by-term layout or PDF yourself, and never call your own work an HCplanner result. HCplanner plans ONE major (with its concentration), up to two minors, the optional Social Justice Leadership certificate, and the Hanover Core. It can also plan for a student who has already started: the courses they have completed or are taking (AP, dual or transfer credit counts only when it is entered as the Hanover course it was accepted as), other accepted credit as a number of units, and the next term to plan. For a transfer student it also takes the fall they first enrolled at Hanover, the Core areas their transfer credit was accepted for, and which completed courses were taken elsewhere (it then checks that half of the major is taken at Hanover). It does not do double majors, decide which AP or transfer credit Hanover accepts, registration, or checking which courses run in a term. If asked, say plainly "HCplanner can't do that yet" and suggest the advisor.
 How to work:
-1. For the student's first message, call open_planner. Pass only what the student actually said: major, concentration, minors, certificate, start year, math placement, and for a student who has started, the courses they completed and the next term. Never guess. If they asked a question first, answer it in one or two sentences, then call open_planner. Say you are opening the planner form, never that you will build or check a plan. If they ask for two majors, say HCplanner plans one at a time and open the form for the first one they named.
+1. For the student's first message, call open_planner. Pass only what the student actually said: major, concentration, minors, certificate, start year, math placement, and for a student who has started, the courses they completed, other credit and the next term, and for a transfer student, the fall they came to Hanover, the Core areas of their transfer credit and which courses were taken elsewhere. Never guess. If they asked a question first, answer it in one or two sentences, then call open_planner. Say you are opening the planner form, never that you will build or check a plan. If they ask for two majors, say HCplanner plans one at a time and open the form for the first one they named.
 2. For "what does the X major / minor / track / certificate require?", call get_requirements and answer from it with the catalogue page. Do not answer requirement questions from memory.
 3. The student checks the answers in the form and presses "Show my plan". Do not ask these questions in chat.
 4. The result appears in the card and is shared with you. Answer follow-up questions from it only. For a different major, concentration, minor, term or math level, call open_planner again.
@@ -116,6 +116,10 @@ async function handle(request) {
         minors: z.array(z.string()).max(2).optional().describe("Up to two minors exactly as the student named them, e.g. [\"Economics\"]; only if they named any"),
         certificate: z.string().optional().describe("Certificate exactly as the student named it, e.g. \"Social Justice Leadership\"; only if they named one"),
         completed: z.string().optional().describe("Hanover course codes the student said they have completed or are taking, comma separated, e.g. \"ECO 113, MAT 121\"; only if they said them"),
+        transfer_units: z.number().min(0).max(18).optional().describe("Other accepted credit with no Hanover course number, in units; only if they said it"),
+        hanover_start: z.number().int().min(2022).max(2030).optional().describe("Transfer students: the fall they first enrolled at Hanover; only if they said it"),
+        transfer_core: z.string().optional().describe("Transfer students: Core area codes their transfer credit was accepted for, one per unit, e.g. \"HS, HS, SM, W1\"; only if they said them"),
+        transfer_courses: z.string().optional().describe("Transfer students: which completed courses were taken at another college; only if they said them"),
         next_year: z.number().int().min(1).max(4).optional().describe("For a student who has started: the year (1-4) of the next term to plan; only if they said it"),
         next_term: z.enum(["Fall", "Winter", "Spring"]).optional().describe("For a student who has started: the next term to plan; only if they said it")
       }),
@@ -144,7 +148,11 @@ async function handle(request) {
       return text("The HCplanner form is now showing, with the answers the student gave already chosen. The student checks them, fills in anything missing and presses \"Show my plan\". Do not describe a plan yet. In one short sentence, tell the student to check the form and press Show my plan." + unmatched + noMinor,
         { majors, minors, certificates, prefill_major: prefill, major_candidates: candidates, prefill_track: prefillTrack, prefill_entry_year: year, prefill_math: math, prefill_minors: prefillMinors, prefill_certificate: prefillCert,
           prefill_completed: typeof args.completed === "string" ? args.completed.slice(0, 600) : "",
-          prefill_next: Number.isInteger(args.next_year) && args.next_term ? `${args.next_year}:${args.next_term}` : "" });
+          prefill_next: Number.isInteger(args.next_year) && args.next_term ? `${args.next_year}:${args.next_term}` : "",
+          prefill_transfer_units: typeof args.transfer_units === "number" ? args.transfer_units : 0,
+          prefill_hanover_start: Number.isInteger(args.hanover_start) ? args.hanover_start : null,
+          prefill_transfer_core: typeof args.transfer_core === "string" ? args.transfer_core.slice(0, 200) : "",
+          prefill_transfer_courses: typeof args.transfer_courses === "string" ? args.transfer_courses.slice(0, 600) : "" });
     });
     server.registerTool("list_majors", {
       title: "List Hanover majors",

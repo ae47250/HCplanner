@@ -315,6 +315,11 @@ app.ontoolresult = (result) => {
     if (d.prefill_entry_year) $("term").value = String(d.prefill_entry_year);
     if (d.prefill_completed) $("done").value = d.prefill_completed;
     if (d.prefill_next && root.querySelector(`#next option[value="${d.prefill_next}"]`)) $("next").value = d.prefill_next;
+    if (d.prefill_transfer_units) $("xfer").value = String(d.prefill_transfer_units);
+    if (d.prefill_hanover_start && root.querySelector(`#hstart option[value="${d.prefill_hanover_start}"]`)) $("hstart").value = String(d.prefill_hanover_start);
+    if (d.prefill_transfer_core) $("tcore").value = d.prefill_transfer_core;
+    if (d.prefill_transfer_courses) $("tcourses").value = d.prefill_transfer_courses;
+    if (d.prefill_hanover_start || d.prefill_transfer_core || d.prefill_transfer_courses) $("xferbox").open = true;
     if (d.prefill_math) { const r = root.querySelector(`input[name="math"][value="${d.prefill_math}"]`); if (r) r.checked = true; }
     candidates = Array.isArray(d.major_candidates) ? d.major_candidates : [];
     fillMajors();

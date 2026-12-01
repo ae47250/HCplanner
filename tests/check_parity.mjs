@@ -102,7 +102,7 @@ for (const s of SAMPLES) {
     // c
     if (!txt.includes(b.plan_text)) problems.push("c: tool text does not contain the whole plan text");
     // d
-    const html = renderForm(R, { math_placement: s.math, entry_year: s.entry_year, next_year: s.next_year, next_term: s.next_term, completed: s.completed });
+    const html = renderForm(R, { math_placement: s.math, entry_year: s.entry_year, next_year: s.next_year, next_term: s.next_term, completed: s.completed, transfer_units: s.transfer_units });
     const shown = strip(html);
     if (b.free_courses >= 0) {
       const want = (b.free_courses_is_overestimate ? "At most " : "") + num + " of 35";
