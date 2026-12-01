@@ -68,7 +68,24 @@ def list_certificates():
     return [{"id": cid, "name": json.load(open(f))["name"], "source": json.load(open(f)).get("source")} for cid, f in sorted(CERTS.items())]
 
 
-def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, multi_knowledge=False, entry_year=2026, schedule=True, hs_language=None, minors=None, certificate=None):
+TERMS = {"fall": "Fall", "winter": "Winter", "spring": "Spring", "spring/may": "Spring", "may": "Spring"}
+CODE = re.compile(r"^[A-Z]{2,5} \d{3}[A-Z]?$")
+
+
+def parse_courses(v):
+    """A list of Hanover course codes from a list or a comma/semicolon/newline-separated string ("eco113, MAT-121")."""
+    if v is None: return []
+    items = v if isinstance(v, list) else re.split(r"[,;\n]+", str(v))
+    out = []
+    for it in items:
+        t = re.sub(r"\s+", " ", re.sub(r"[-_]", " ", str(it).strip().upper()))
+        t = re.sub(r"^([A-Z]{2,5}) ?(\d{3}[A-Z]?)$", r"\1 \2", t)
+        if t: out.append(t)
+    return out
+
+
+def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, multi_knowledge=False, entry_year=2026, schedule=True, hs_language=None, minors=None, certificate=None,
+             completed=None, transfer_units=0, next_year=None, next_term=None):
     """Run the engine for one major. Returns (http_status, dict). Every input is checked against a fixed list before it reaches the engine."""
     if major not in AUTO:
         return 400, {"error": f"Unknown major '{major}'. Call the majors list for valid ids."}
@@ -84,8 +101,8 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         entry_year = int(entry_year)
     except (TypeError, ValueError):
         return 400, {"error": "entry_year must be a year such as 2026"}
-    if not 2026 <= entry_year <= 2030:
-        return 400, {"error": "entry_year must be between 2026 and 2030 (the 2026-27 catalogue rules apply)"}
+    if not 2022 <= entry_year <= 2030:
+        return 400, {"error": "entry_year must be between 2022 and 2030"}
     minors = [m for m in (minors or []) if m]
     if isinstance(minors, str): minors = [minors]
     if len(minors) > 2:
@@ -101,7 +118,37 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     certificate = certificate or None
     if certificate is not None and certificate not in CERTS:
         return 400, {"error": f"Unknown certificate '{certificate}'. Valid certificates: {sorted(CERTS)}"}
+    # a student who has already started: completed (or in-progress) courses, other accepted credit, and the next term to plan
+    done = parse_courses(completed)
+    bad = [c for c in done if not CODE.match(c)]
+    if bad:
+        return 400, {"error": f"These are not course codes like ECO 113: {bad}. Enter credit with no Hanover course number as transfer_units."}
+    try:
+        transfer_units = float(transfer_units or 0)
+    except (TypeError, ValueError):
+        return 400, {"error": "transfer_units must be a number of course units, such as 2 or 1.5"}
+    if not 0 <= transfer_units <= 18:
+        return 400, {"error": "transfer_units must be between 0 and 18 (Hanover requires at least 17 units earned at Hanover, p.7)"}
+    if next_year is None and next_term is None and not done and not transfer_units:
+        start = "1:Fall"
+    else:
+        try:
+            ny = int(next_year or 1)
+        except (TypeError, ValueError):
+            return 400, {"error": "next_year must be 1, 2, 3 or 4"}
+        nt = TERMS.get(str(next_term or "fall").strip().lower())
+        if ny not in (1, 2, 3, 4) or not nt:
+            return 400, {"error": "The next term to plan needs next_year 1-4 and next_term Fall, Winter or Spring"}
+        start = f"{ny}:{nt}"
+    if entry_year < 2026:  # a student already at Hanover: the next term to plan must be in 2026-27 or later
+        if start == "1:Fall":
+            return 400, {"error": f"A student who started in Fall {entry_year} has already begun: give the next term to plan (next_year and next_term) and the courses completed."}
+        if entry_year + int(start.split(":")[0]) - 1 < 2026:
+            return 400, {"error": f"Year {start.split(':')[0]} of a Fall {entry_year} start is before 2026-27, so it has passed. Choose the next term the student has not started."}
     cmd = [sys.executable, "engine/optimize.py", spec_path(major), f"--math={math}", f"--entry-year={entry_year}"] + [f"--minor={MINORS[m]}" for m in minors]
+    if done: cmd.append("--done=" + ",".join(done))
+    if transfer_units: cmd.append(f"--transfer-units={transfer_units:g}")
+    if start != "1:Fall": cmd.append(f"--start={start}")
     if certificate: cmd.append(f"--certificate={CERTS[certificate]}")
     if track: cmd.append(f"--track={track}")
     if not major_knowledge_overlap: cmd.append("--no-major-knowledge-overlap")
@@ -115,7 +162,14 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     except subprocess.TimeoutExpired:
         return 504, {"error": "The planner took too long for this major. Try again."}
     m = re.search(r"units used = ([\d.]+).*FREE COURSES = ([\d.-]+)", r.stdout)
+    unk = re.search(r"^UNKNOWN COMPLETED COURSE\(S\): (.*)$", r.stdout, re.M)
+    if unk:
+        return 400, {"error": unk.group(1)}
     if not m:
+        if done or transfer_units:
+            return 422, {"error": "With these completed courses the planner finds no way to finish this major (and the Core and any chosen minor). "
+                                  "A completed course may close one the program requires (for example \"not open to students with credit in ...\"), "
+                                  "or the requirements cannot all be met. Check the completed list with the advisor.", "detail": r.stderr.strip().split("\n")[-1][:200]}
         return 500, {"error": "The planner could not solve this major.", "detail": r.stderr.strip().split("\n")[-1][:200]}
     # independent oracle (tests/oracle/check_plan.py): every plan is re-checked from the data before a student sees it
     oracle_problems = None
@@ -162,4 +216,5 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
                  "titles": titles, "checked_by_oracle": True, "minors": minors, "minor_names": minor_names,
                  "certificate": certificate, "certificate_name": json.load(open(CERTS[certificate]))["name"] if certificate else None,
                  "over_four_years": float(over.group(1)) if over else 0, "no_schedule_fit": "no four-year placement satisfies" in r.stdout, "needs_overload": overload,
-                 "needs_minor": (not minors) and major in AUTO and major not in HAND and any(u.get("text", "").lower().startswith("minor") and u.get("groupId") not in {sl.get("source") for sl in ((json.load(open(AUTO[major])).get("tracks") or {}).get(track) or [])} for u in json.load(open(AUTO[major])).get("unparsed", [])), "total_units_beyond_35": float(beyond35.group(1)) if beyond35 else None, "hs_language": hs_language if hs_language in LANG_NOTES else None, "plan_text": plan_text}
+                 "needs_minor": (not minors) and major in AUTO and major not in HAND and any(u.get("text", "").lower().startswith("minor") and u.get("groupId") not in {sl.get("source") for sl in ((json.load(open(AUTO[major])).get("tracks") or {}).get(track) or [])} for u in json.load(open(AUTO[major])).get("unparsed", [])), "total_units_beyond_35": float(beyond35.group(1)) if beyond35 else None, "hs_language": hs_language if hs_language in LANG_NOTES else None,
+                 "completed": done, "transfer_units": transfer_units, "next_term": start, "plan_text": plan_text}

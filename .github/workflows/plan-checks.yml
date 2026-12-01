@@ -23,3 +23,7 @@ jobs:
         run: python3 tests/check_plans.py
       - name: Independent oracle (all plans + planted faults)
         run: python3 tests/oracle/run_all.py
+      - name: Students who have already started (fictional students, expected results fixed in advance)
+        run: python3 tests/check_students.py
+      - name: Planted faults, one per checker rule
+        run: python3 tests/oracle/faults_per_rule.py

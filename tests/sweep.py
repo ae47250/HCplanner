@@ -13,6 +13,11 @@ Combinations (about 1,500; seed 20261201 for the random part):
   B  every minor with 8 majors spread across the list (basic, 2026)
   C  the certificate with every major and version (basic, 2026)
   D  150 random mixes: two minors, sometimes the certificate, random math, entry year 2026-2030, overlap, language
+  E  every major and version, as a student who followed the planner's own plan: plan it, take the courses the plan puts
+     in Year 1 (and, a second time, Years 1-2) as completed, and plan again from Year 2 Fall (Year 3 Fall). The second
+     plan must exist and pass the checker; a student who did what the planner said must never be told it cannot work.
+     The free units the first plan leaves in those years count as other credit (the student took courses of their own).
+     Only majors whose first plan has a term plan are used (others have no Year 1 to follow).
 Usage: python3 tests/sweep.py [--quick]        writes results/sweep.jsonl and prints a summary; exit 1 on any FAIL
 """
 import glob, json, os, random, sys
@@ -46,14 +51,40 @@ def cases():
         out.append(dict(major=m, track=t, minors=rnd.sample(mins, 2), certificate=rnd.choice([None, None, None] + sorted(CERTS)),
                         math=rnd.choice(["basic", "precalc", "calc"]), entry_year=rnd.randint(2026, 2030),
                         major_knowledge_overlap=rnd.random() < 0.3, hs_language=rnd.choice([None, "none", "some", "three_plus"])))
+    for m, t in mv:
+        for upto in (1, 2): out.append(dict(major=m, track=t, _follow=upto))
     return out
 
+import re
+ROW = re.compile(r"^\s*Year (\d) (Fall|Winter|Spring/May)\s+\d{4}: (.*?)(?:\s{2,}|$)", re.M)
+FREE = re.compile(r"^\s*Year (\d) (?:Fall|Winter|Spring/May)\s+\d{4}: .*?\+ ([\d.]+) free", re.M)
+def followed(body, upto):
+    """Courses the plan puts in Years 1..upto, one entry per time for a repeated course or lesson/ensemble term (MUS 901),
+    and the free units it leaves in those years (the student fills them with courses of their own: other credit)."""
+    got = []
+    for y, _, cs in ROW.findall(body.get("plan_text", "")):
+        if int(y) > upto: continue
+        for c in cs.split(","):
+            c = c.strip(); rep = bool(re.search(r"\(\d+/\d+\)$", c)); c = re.sub(r"\s*\(\d+/\d+\)$", "", c)
+            if re.fullmatch(r"[A-Z]{2,5} \d{3}", c) and (rep or c not in got): got.append(c)
+    free = sum(float(f) for y, f in FREE.findall(body.get("plan_text", "")) if int(y) <= upto)
+    return got, free
+
 def run(c):
+    if "_follow" in c:
+        upto = c["_follow"]; base = {k: v for k, v in c.items() if k != "_follow"}
+        st0, b0 = run_plan(**base)
+        done, free = followed(b0, upto) if st0 == 200 else ([], 0)
+        if st0 != 200 or not done:
+            return {"case": c, "status": st0, "verdict": "SKIPPED", "error": "first plan has no term plan to follow"}
+        c = dict(base, completed=", ".join(done), transfer_units=free, next_year=upto + 1, next_term="Fall")
     status, body = run_plan(**c)
     r = {"case": c, "status": status}
     if status == 200:
         r["verdict"] = "PASS"; r["free"] = body.get("free_courses"); r["upper"] = body.get("free_courses_is_overestimate")
         r["over_four_years"] = body.get("over_four_years"); r["needs_overload"] = body.get("needs_overload")
+        if c.get("completed") and body.get("no_schedule_fit"):  # the first plan had a schedule and the student followed it
+            r["verdict"] = "FAIL"; r["error"] = "student followed the planner's own plan, and the rest no longer fits a schedule"
     elif status == 400:
         e = body.get("error", "")
         r["verdict"] = "REJECTED" if ("same discipline" in e or "chosen twice" in e) else "FAIL"; r["error"] = e

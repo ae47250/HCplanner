@@ -28,13 +28,15 @@ const SAMPLES = [
   { major: "sociology-ba", math: "basic", entry_year: 2026, certificate: "social-justice-leadership-certificate" },
   { major: "engineering-bs", math: "calc", entry_year: 2026 },
   { major: "nursing-bs", math: "basic", entry_year: 2026 },
-  { major: "psychology-bs", math: "basic", entry_year: 2030, hs_language: "three_plus" }
+  { major: "psychology-bs", math: "basic", entry_year: 2030, hs_language: "three_plus" },
+  { major: "economics-ba", math: "basic", entry_year: 2025, completed: "ECO 113, MAT 101, ENG 176, PSY 111, SPA 115, SPA 116, HIS 215", next_year: 2, next_term: "Fall" },
+  { major: "music-ba", math: "basic", entry_year: 2026, completed: "ENG 172, MUS 121, MUS 901, SPA 115, CHE 161, EDU 221, MUS 122, MUS 901, SPA 116", transfer_units: 1, next_year: 2, next_term: "Fall" }
 ];
 
 // 1. local planner (same function as the live API)
 function local(s) {
   const py = `import json,sys; sys.path.insert(0,"."); from api._common import run_plan
-s=json.loads(sys.argv[1]); st,b=run_plan(s["major"], s.get("track"), s.get("math","basic"), False, False, s.get("entry_year",2026), True, s.get("hs_language"), s.get("minors"), s.get("certificate"))
+s=json.loads(sys.argv[1]); st,b=run_plan(s["major"], s.get("track"), s.get("math","basic"), False, False, s.get("entry_year",2026), True, s.get("hs_language"), s.get("minors"), s.get("certificate"), s.get("completed"), s.get("transfer_units", 0), s.get("next_year"), s.get("next_term"))
 print(json.dumps({"status":st,"body":b}))`;
   return JSON.parse(execFileSync("python3", ["-c", py, JSON.stringify(s)], { env: { ...process.env, PYTHONHASHSEED: "0" }, maxBuffer: 1 << 24 }).toString());
 }
@@ -46,6 +48,7 @@ async function live(s) {
   if (s.minors) args.minors = s.minors;
   if (s.certificate) args.certificate = s.certificate;
   if (s.hs_language) args.hs_language = s.hs_language;
+  for (const k of ["completed", "transfer_units", "next_year", "next_term"]) if (s[k] !== undefined) args[k] = s[k];
   const r = await fetch(LIVE + "/api/mcp", {
     method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "plan_major", arguments: args } })
@@ -98,7 +101,7 @@ for (const s of SAMPLES) {
     // c
     if (!txt.includes(b.plan_text)) problems.push("c: tool text does not contain the whole plan text");
     // d
-    const html = renderForm(R, { math_placement: s.math, entry_year: s.entry_year });
+    const html = renderForm(R, { math_placement: s.math, entry_year: s.entry_year, next_year: s.next_year, next_term: s.next_term, completed: s.completed });
     const shown = strip(html);
     if (b.free_courses >= 0) {
       const want = (b.free_courses_is_overestimate ? "At most " : "") + num + " of 35";

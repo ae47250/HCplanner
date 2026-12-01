@@ -15,9 +15,9 @@ import check_plan
 from check_plan import check
 tmp = tempfile.mkdtemp()
 
-def plan_for(path, track=None, math="basic", minors=(), cert=None):
+def plan_for(path, track=None, math="basic", minors=(), cert=None, extra=()):
     out = os.path.join(tmp, "p.json")
-    cmd = [sys.executable, "engine/optimize.py", path, f"--math={math}", "--entry-year=2026", "--no-major-knowledge-overlap", f"--plan-json={out}"]
+    cmd = [sys.executable, "engine/optimize.py", path, f"--math={math}", "--entry-year=2026", "--no-major-knowledge-overlap", f"--plan-json={out}"] + list(extra)
     if track: cmd.append(f"--track={track}")
     for m in minors: cmd.append(f"--minor=data/2026-27/minors/{m}.json")
     if cert: cmd.append(f"--certificate=data/2026-27/certificates/{cert}.json")
@@ -44,6 +44,17 @@ GE = plan_for("data/2026-27/majors-auto/geology-ba.json", minors=["environmental
 BC = plan_for("data/2026-27/majors-auto/biochemistry-ba.json")       # BCH 412 after four CHE and four BIO
 IN = plan_for("data/2026-27/majors-auto/international-studies-ba.json")  # ECO 114 before the international economics course
 ES = plan_for("data/2026-27/majors-auto/engineering-science-ba.json")    # ENGR 408 before ENGR 409
+# a student who has already started (Dec 1 2026)
+ST = plan_for("data/2026-27/majors-auto/economics-ba.json", extra=["--done=ECO 113,MAT 101,ENG 176,PSY 111,SPA 115,SPA 116,HIS 215", "--start=2:Fall"])
+def f_past_term(d):  # put a remaining course into Year 1 Winter, before the first term to plan
+    c = next(c for t in d["terms"] for c in t["courses"] if not c.startswith("FY"))
+    for t in d["terms"]:
+        if c in t["courses"]: t["courses"].remove(c)
+    d["terms"].insert(0, {"kind": "Winter", "year": 1, "calendar": 2027, "courses": [c], "free": 3})
+def f_done_again(d): d["terms"][0]["courses"].append("ECO 113")
+def f_done_missing(d): d["done"] = d["done"] + ["ART 111"]  # a completed course the plan's course list leaves out
+def f_late_not_allowed(d):  # a Year 2 deadline broken while planning starts in Year 2 (window still open): not excusable
+    move(d, "ECO 114", yr(d, 3, "Fall")); d["late"] = {"ECO 114": "fake"}
 def f_share_major(d):  # count three of the major's own courses for a minor too, so fewer than 7 stay unique
     used = {c for mm in d["minors"] for c, _ in mm["slots"]}
     own = [c for c, _ in d["major_slots"] if c in d["taken"] and c not in used][:3]
@@ -249,6 +260,10 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("is open only to juniors and seniors", PH, lambda d: move(d, "PHY 301 (1/2)", yr(d, 2, "Fall"))),
     ("must be taken by Year 2", EV, lambda d: move(d, "ENV 201", yr(d, 3, "Winter"))),
     ("somewhere in the plan", EV, f_no_field),
+    ("before the first term to plan", ST, f_past_term),
+    ("already completed", ST, f_done_again),
+    ("is completed but not in the course list", ST, f_done_missing),
+    ("should be done by the end of Year 2", ST, f_late_not_allowed),
     ("used for no minor", HM, f_share_major),
     ("from the major's own department", GE, f_minor_own_dept),
     ("eligibility: BIO 462", B, lambda d: add_course(d, "BIO 462", yr(d, 4, "Fall"))),

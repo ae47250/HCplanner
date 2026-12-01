@@ -9,7 +9,7 @@ const css = `
   .muted { opacity: .72; font-size: 13px; }
   label { display: block; font-weight: 600; margin: 12px 0 4px; }
   .hint { font-weight: 400; font-size: 13px; opacity: .72; }
-  select { width: 100%; padding: 7px 8px; font: inherit; border-radius: 8px; border: 1px solid rgba(128,128,128,.5); background: transparent; color: inherit; }
+  select, textarea, input[type=number] { width: 100%; padding: 7px 8px; font: inherit; border-radius: 8px; border: 1px solid rgba(128,128,128,.5); background: transparent; color: inherit; }
   option { color: #000; }
   .radios label { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; margin: 2px 14px 2px 0; }
   button { margin-top: 14px; padding: 9px 16px; font: inherit; font-weight: 600; border: 0; border-radius: 999px; background: #0b6b3a; color: #fff; cursor: pointer; }
@@ -53,11 +53,12 @@ root.className = "wrap";
 root.innerHTML = `
   <h2>HCplanner</h2>
   <p class="formpart">See a four-year plan for one Hanover major, up to two minors, and the Hanover Core (the classes every Hanover student takes), and how many classes you get to pick yourself.</p>
-  <p class="muted formpart">You need 35 classes (course units) to graduate. Your major and the Core use some. The rest are your choice. I assume no college credits yet; if you have AP or dual credit, your real number may be higher.</p>
+  <p class="muted formpart">You need 35 classes (course units) to graduate. Your major and the Core use some. The rest are your choice. Already at Hanover, or have AP or dual credit? Fill in the last part of the form.</p>
   <div class="formpart">
-  <label for="term">Which fall do you start?</label>
+  <label for="term">Which fall did you (or will you) start?</label>
   <select id="term">
-    <option value="2026">Fall 2026</option><option value="2027">Fall 2027</option><option value="2028">Fall 2028</option><option value="2029">Fall 2029</option><option value="2030">Fall 2030</option>
+    <option value="2022">Fall 2022</option><option value="2023">Fall 2023</option><option value="2024">Fall 2024</option><option value="2025">Fall 2025</option>
+    <option value="2026" selected>Fall 2026</option><option value="2027">Fall 2027</option><option value="2028">Fall 2028</option><option value="2029">Fall 2029</option><option value="2030">Fall 2030</option>
   </select>
   <label for="major">Which major are you thinking about?</label>
   <select id="major"><option value="">Loading majors…</option></select>
@@ -84,6 +85,18 @@ root.innerHTML = `
     <label><input type="radio" name="lang" value="some"> 2 years</label>
     <label><input type="radio" name="lang" value="three_plus"> 3 or more years</label>
   </div>
+  <label for="next">Already started at Hanover? <span class="hint">(choose the next term you have not started)</span></label>
+  <select id="next">
+    <option value="">Not started yet</option>
+    <option value="1:Winter">Year 1 Winter</option><option value="1:Spring">Year 1 Spring/May</option>
+    <option value="2:Fall">Year 2 Fall</option><option value="2:Winter">Year 2 Winter</option><option value="2:Spring">Year 2 Spring/May</option>
+    <option value="3:Fall">Year 3 Fall</option><option value="3:Winter">Year 3 Winter</option><option value="3:Spring">Year 3 Spring/May</option>
+    <option value="4:Fall">Year 4 Fall</option><option value="4:Winter">Year 4 Winter</option><option value="4:Spring">Year 4 Spring/May</option>
+  </select>
+  <label for="done">Courses you have finished or are taking now <span class="hint">(Hanover course numbers, e.g. ECO 113, MAT 121; AP or dual credit only as the Hanover course it counts as)</span></label>
+  <textarea id="done" rows="2" maxlength="600" placeholder="ECO 113, ENG 176, MAT 121"></textarea>
+  <label for="xfer">Other credit with no Hanover course number <span class="hint">(course units; leave 0 if none)</span></label>
+  <input id="xfer" type="number" min="0" max="18" step="0.25" value="0">
   <button id="go" disabled>Show my plan</button>
   </div>
   <p id="summary" hidden></p>
@@ -235,7 +248,7 @@ function render(result, args) {
   const ns = notes(d.plan_text || "");
   const mathName = { basic: "math not taken / not sure", precalc: "Precalculus", calc: "Calculus" }[args.math_placement];
   const minorTxt = ((d.minor_names || []).length ? ` + ${esc(d.minor_names.join(" and "))} minor${d.minor_names.length > 1 ? "s" : ""}` : "") + (d.certificate_name ? ` + ${esc(d.certificate_name)}` : "");
-  $("summary").innerHTML = `<b>${esc(d.name)}${d.track ? " – " + esc(d.track) : ""}${minorTxt}</b> · Fall ${args.entry_year} · ${mathName} <a href="#" id="edit">Change</a>`;
+  $("summary").innerHTML = `<b>${esc(d.name)}${d.track ? " – " + esc(d.track) : ""}${minorTxt}</b> · Fall ${args.entry_year}${args.next_year ? ` · from Year ${args.next_year} ${args.next_term === "Spring" ? "Spring/May" : args.next_term}` : ""} · ${mathName} <a href="#" id="edit">Change</a>`;
   showForm(false);
   $("edit").onclick = (e) => { e.preventDefault(); showForm(true); };
   const kinds = courseKinds(d.plan_text || "");
@@ -246,6 +259,8 @@ function render(result, args) {
       ? `<p class="big">No room <span class="bigsub">for classes of your choice</span></p><div class="warn">This plan counts ${esc(d.units_used)} units, ${esc(-Number(d.free_courses))} more than the 35 you need to graduate, so no classes are left for your own choice. Ask your advisor how this fits; the notes below explain what is counted.</div>`
       : `<p class="big">${upper ? "At most " : ""}${esc(d.free_courses)} of 35 <span class="bigsub">classes are your choice</span></p>`}
     ${(() => { const fr = Math.round((Number(d.free_courses) % 1) * 100) / 100; return fr > 0 ? `<p class="muted">The extra ${String(fr).replace(/^0/, "")} is room for short part-unit classes, such as fitness or music.</p>` : ""; })()}
+    ${(d.completed || []).length || d.transfer_units ? `<div class="warn">Counted as done: ${esc((d.completed || []).join(", ") || "none")}${d.transfer_units ? ` plus ${esc(d.transfer_units)} unit(s) of other credit` : ""}. The plan below shows only what is still to take, and the number above counts only the choices you still have.</div>` : ""}
+    ${ns.some((x) => /^LATE: /.test(x)) ? `<div class="warn">Some courses are planned later than the catalogue expects (see the LATE notes in the fine print). Ask your advisor what this means for you.</div>` : ""}
     ${upper ? `<div class="warn">This planner doesn't include every requirement for this major yet. Expect fewer choices than shown.</div>` : ""}
     ${d.hs_language === "three_plus" ? `<div class="warn">You took 3 or more years of a language. To continue it, you start at 116 or higher, set by the placement test. The language courses below are an example.</div>` : d.hs_language === "some" ? `<div class="warn">To continue your high-school language, take the placement test first. You may start above the first course shown below.</div>` : ""}
     ${d.total_units_beyond_35 ? `<div class="warn">This plan totals about ${esc(d.total_units_beyond_35)} units, more than the 35 minimum, because the required courses leave too little room for every Spring/May term. Ask your advisor whether a Spring term can be skipped.</div>` : ""}
@@ -287,6 +302,8 @@ app.ontoolresult = (result) => {
     prefillCert = d.prefill_certificate || "";
     fillCerts();
     if (d.prefill_entry_year) $("term").value = String(d.prefill_entry_year);
+    if (d.prefill_completed) $("done").value = d.prefill_completed;
+    if (d.prefill_next && root.querySelector(`#next option[value="${d.prefill_next}"]`)) $("next").value = d.prefill_next;
     if (d.prefill_math) { const r = root.querySelector(`input[name="math"][value="${d.prefill_math}"]`); if (r) r.checked = true; }
     candidates = Array.isArray(d.major_candidates) ? d.major_candidates : [];
     fillMajors();
@@ -305,6 +322,10 @@ $("go").addEventListener("click", async () => {
     minors: [...new Set([$("minor1").value, $("minor2").value].filter(Boolean))]
   };
   if ($("cert").value) args.certificate = $("cert").value;
+  if ($("done").value.trim()) args.completed = $("done").value.trim();
+  const xfer = Number($("xfer").value);
+  if (xfer > 0) args.transfer_units = xfer;
+  if ($("next").value) { const [y, t] = $("next").value.split(":"); args.next_year = Number(y); args.next_term = t; }
   if (m && m.tracks && m.tracks.length) {
     if (!$("track").value) return;  // a concentration must be chosen
     args.track = $("track").value;
@@ -317,7 +338,7 @@ $("go").addEventListener("click", async () => {
     render(result, args);
     const text = (result.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n");
     await app.updateModelContext({
-      content: [{ type: "text", text: `The student filled in the HCplanner form: start Fall ${args.entry_year}, major ${major}${args.track ? " (" + args.track + ")" : ""}${args.minors.length ? ", minors " + args.minors.join(", ") : ""}${args.certificate ? ", certificate " + args.certificate : ""}, math placement ${args.math_placement}. The card is showing this result:\n\n${text}` }]
+      content: [{ type: "text", text: `The student filled in the HCplanner form: start Fall ${args.entry_year}${args.next_year ? `, planning from Year ${args.next_year} ${args.next_term}` : ""}${args.completed ? `, completed ${args.completed}` : ""}${args.transfer_units ? `, ${args.transfer_units} other transfer units` : ""}, major ${major}${args.track ? " (" + args.track + ")" : ""}${args.minors.length ? ", minors " + args.minors.join(", ") : ""}${args.certificate ? ", certificate " + args.certificate : ""}, math placement ${args.math_placement}. The card is showing this result:\n\n${text}` }]
     }).catch(() => {});
   } catch (e) {
     $("out").innerHTML = `<p class="err">Something went wrong. Try again in a moment.</p>`;

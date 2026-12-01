@@ -65,6 +65,18 @@ for code, o in json.load(open("data/2026-27/prerequisite-overrides.json")).items
 PREREQ.setdefault("PHY 409", {"text": "PHY 408 (two-semester thesis)", "all_of": [["PHY 408"]], "unparsed": [], "assumed": ["PHY 408 and PHY 409 are the two halves of a two-semester thesis (catalogue: 'a two-semester equivalent of 471'), so 409 is planned in a later term than 408."]})
 # catalogue p.109: ENV 408 and 409 (0.50 unit each) are one senior thesis, each "combined with" the other -> 409 follows 408
 PREREQ.setdefault("ENV 409", {"text": "ENV 408 (two-term thesis)", "all_of": [["ENV 408"]], "unparsed": [], "assumed": ["ENV 408 and ENV 409 are the two halves of one senior thesis (catalogue: each 'combined with' the other), so 409 is planned in a later term than 408."]})
+# A STUDENT WHO HAS ALREADY STARTED (Dec 1 2026; EconPlanner's standing / completed / taking-now inputs):
+#   --done=ECO 113,MAT 121   courses completed or in progress before the next term to plan, as Hanover codes (AP, dual and
+#                            transfer credit as the Hanover course it was accepted as; the Registrar decides those)
+#   --transfer-units=2       other accepted credit with no Hanover course number (counts toward the 35 only)
+#   --start=2:Fall           the next term to plan (Year 1-4 of the entry year; Fall, Winter or Spring)
+_DONE_RAW = [c.strip().upper() for a in sys.argv if a.startswith("--done=") for c in a.split("=", 1)[1].split(",") if c.strip() and c.strip().upper() != "FY 101"]
+DONE = sorted(set(_DONE_RAW))  # the First-Year Seminar is handled by the start term
+DONE_TIMES = {c: _DONE_RAW.count(c) for c in DONE}  # a course the program requires several times (Theatre Laboratory) may be listed once per time done
+DONE_SET = set(DONE)
+TRANSFER = float(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--transfer-units=")), 0) or 0)
+_st = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--start=")), "1:Fall")
+START = (int(_st.split(":")[0]) - 1) * 3 + {"Fall": 0, "Winter": 1, "Spring": 2, "Spring/May": 2}[_st.split(":")[1]]  # term index 0-11
 # minors (up to two): --minor=data/2026-27/minors/<id>.json
 MINOR_PATHS = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--minor=")]
 MINORS = [json.load(open(p_)) for p_ in MINOR_PATHS]
@@ -104,6 +116,10 @@ for s in ALL_SLOTS:
     for g in s.get("groups", []):
         universe |= {c for term in g for c in term}
 universe = sorted(universe)
+_unknown = [c for c in DONE if c not in set(universe)]
+if _unknown:  # a completed course must be a Hanover course in this catalogue; other credit goes in --transfer-units
+    print("UNKNOWN COMPLETED COURSE(S): " + ", ".join(_unknown) + " are not courses in the 2026-27 catalogue. Enter credit with no Hanover course number as transfer units.")
+    sys.exit(2)
 areas = lambda c: (CORE.get(c) or {}).get("areas", [])
 
 P = pulp.LpProblem("hcplanner", pulp.LpMinimize)
@@ -111,6 +127,8 @@ x = {c: pulp.LpVariable(f"x_{i}", cat="Binary") for i, c in enumerate(universe)}
 def conflicted(c): return bool((CORE.get(c) or {}).get("catalogue_conflict"))
 P += pulp.lpSum(units(c) * x[c] for c in universe) + 0.001 * pulp.lpSum(x[c] for c in universe if conflicted(c))
 for c in PH: P += x[c] == 1  # placeholders are required units
+for c in DONE_SET:
+    if c in x: P += x[c] == 1  # already completed: part of the plan, used wherever it counts
 
 # rarely offered courses ("on demand", "every third year", "trial basis") are never chosen unless a major slot names them
 OFFER = json.load(open("data/2026-27/offerings.json"))
@@ -118,7 +136,7 @@ _named_all = {c for t in ALL_SLOTS for c in (t.get("courses") or [])}
 _named_all |= {c for t in ALL_SLOTS if t["type"] == "choose_group" for g in t["groups"] for term in g for c in term}
 for c in universe:
     if (OFFER.get(c) or {}).get("pattern") == "rare" and c not in _named_all:
-        P += x[c] == 0
+        if c not in DONE_SET: P += x[c] == 0  # a course already taken stays in the plan
 
 # courses a student cannot simply sign up for (instructor's permission, taught abroad or off campus, travel, done in another
 # language; data/2026-27/restricted-courses.json, built from the catalogue) are never chosen unless a major slot names them
@@ -130,13 +148,13 @@ OFFCAMPUS = {c for c in RESTRICTED if set(_RJ[c]["why"]) & {"off_campus", "trave
 _major_depts = {d for t in ALL_SLOTS for d in (t.get("departments") or ([t["department"]] if t.get("department") else []))}
 for c in universe:  # a course in a department the major draws from stays allowed (a German major takes courses taught in German)
     if c in RESTRICTED and c not in _named_all and dept(c) not in _major_depts:
-        P += x[c] == 0
+        if c not in DONE_SET: P += x[c] == 0  # a course already taken stays in the plan
 # courses limited to students in a given major or minor (data/2026-27/majors-only.json)
 _ONLY = {k: v for k, v in json.load(open("data/2026-27/majors-only.json")).items() if not k.startswith("_")}
 _mine = {major.get("id")} | {mn.get("id") for mn in MINORS}
 for c, v in _ONLY.items():
     if c in x and not (_mine & set(v["programs"])):
-        P += x[c] == 0
+        if c not in DONE_SET: P += x[c] == 0  # a course already taken stays in the plan
 # tie-break: among courses that cost the same, prefer lower-level ones for the Core and other open choices
 # (a first-year student is better served by a 100-level Core course than a 300-level one; tiny weight, never changes the units used)
 P.setObjective(P.objective + 0.0002 * pulp.lpSum((level(c) // 100 - 1) * x[c] for c in universe if c not in _named_all and c not in PH))
@@ -149,22 +167,23 @@ P.setObjective(P.objective + 0.0003 * pulp.lpSum(x[c] for c in universe if any(_
 
 # BIO 161 is "For prospective pre-health-profession students and natural science majors" (catalogue p.66): it is not
 # picked to fill a Core area unless a program names it; it can still be taken as a prerequisite (e.g. for BIO 221)
-MAJORS_ONLY = {"BIO 161"} - _named_all
+MAJORS_ONLY = {"BIO 161"} - _named_all - DONE_SET
 
 # special topics, directed study, internships and similar courses need a topic or a placement: never chosen unless a program names them
 for c in universe:
     if c not in _named_all and c not in PH and GENERIC_CHOICE.search((CATALOGUE_COURSES.get(c) or CORE.get(c) or {}).get("title") or ""):
-        P += x[c] == 0
+        if c not in DONE_SET: P += x[c] == 0  # a course already taken stays in the plan
 
 # a course that appears in a Core list but has no 2026-27 catalogue entry cannot be shown to be offered: never chosen unless a major slot names it
 NODESC = {c for c, v in CORE.items() if not v.get("has_2026_27_description") and c not in CATALOGUE_COURSES}
 NOMAJOR = json.load(open("data/2026-27/not-for-major.json"))  # "Does not count toward the major": never used to fill an open department slot
 for c in universe:
     if c in NODESC and c not in _named_all:
-        P += x[c] == 0
+        if c not in DONE_SET: P += x[c] == 0  # a course already taken stays in the plan
 
 # --- prerequisites (A7) ---------------------------------------------------------
 for c in universe:
+    if c in DONE_SET: continue  # already taken: its prerequisites are history (a missing one is flagged in the notes)
     for group in (PREREQ.get(c) or {}).get("all_of", []):
         if any(PLACEMENT_OK.get(o) for o in group):
             continue  # the student's math placement satisfies this group
@@ -262,7 +281,12 @@ CM = build_slots(CERT["slots"], "C") if CERT else {}
 EXCL = json.load(open("data/2026-27/exclusions.json"))
 for pr in EXCL["pairs"]:  # catalogue "Not open to students with prior credit in ..." / "cannot receive credit for both"
     a_, b_ = pr["courses"]
-    if a_ in x and b_ in x: P += x[a_] + x[b_] <= 1
+    # "Not open to students with prior credit in X" closes the entry course once X is done, not the other way round: a student
+    # who already took the entry course may still take X (e.g. PHY 161 done, then PHY 162). "Cannot receive credit for both" is mutual.
+    _one_way_done = "not open" in pr["catalogue"].lower() and pr["entry"] in DONE_SET
+    if a_ in x and b_ in x and not (a_ in DONE_SET and b_ in DONE_SET) and not _one_way_done: P += x[a_] + x[b_] <= 1
+for e_ in EXCL["before"]:  # "may not be taken after X": once X is done, the other course is closed
+    if e_["then"] in DONE_SET and e_["first"] not in DONE_SET and e_["first"] in x: P += x[e_["first"]] == 0
 for a, b in CROSS:  # the same course under two numbers can be taken only once
     if a in x and b in x:
         P += x[a] + x[b] <= 1
@@ -391,7 +415,11 @@ if not major.get("no_term_plan"):
     _rep = sum(sl["total_units"] - units(sl["courses"][0]) for sl in ALL_SLOTS if sl.get("total_units") and len(sl.get("courses") or []) == 1) + major.get("extra_units", 0)
     # soft limit: if the programs need more than fits in four years, plan anyway and say so (heavy penalty per unit over)
     OVER = pulp.LpVariable("over_four_years", lowBound=0)
-    P += pulp.lpSum(units(c) * x[c] for c in universe if not _may_ok(c)) <= 30.5 - _rep + OVER
+    if START == 0:
+        P += pulp.lpSum(units(c) * x[c] for c in universe if not _may_ok(c)) <= 30.5 - _rep + OVER
+    else:  # a student who has started: only the remaining Fall/Winter terms have room (4 units each), done courses need none
+        _fw_left = sum(1 for t_ in range(START, 12) if t_ % 3 != 2)
+        P += pulp.lpSum(units(c) * x[c] for c in universe if not _may_ok(c) and c not in DONE_SET) <= 4 * _fw_left - _rep + OVER
     P.setObjective(P.objective + 100 * OVER)
 
 P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1))  # threads=1: same plan on every machine; gapRel=0: solve to the true best, so the small tie-breaks are honoured
@@ -407,10 +435,13 @@ EXTRA = sum(sl["total_units"] - units(sl["courses"][0]) for sl in ALL_SLOTS if s
 EXTRA += major.get("extra_units", 0)
 # times each such course is taken (the term plan places each time in its own term)
 REPEAT = {}
+def _quarters(c): return round(PH[c]["units"] / 0.25) if c in PH and c.startswith("MUS ") and "0.25" in PH[c]["label"] and PH[c]["units"] > 0.25 else 0  # lesson/ensemble terms
+def _done_times(c): return min(DONE_TIMES.get(c, 0), _quarters(c) or REPEAT.get(c, 1))  # times done that count (more than required counts once)
+def _done_units(): return sum((0.25 if _quarters(c_) else units(c_)) * _done_times(c_) for c_ in DONE_SET)  # one listed lesson term = 0.25 unit
 for sl in ALL_SLOTS:
     if sl.get("total_units") and len(sl.get("courses") or []) == 1 and sl["courses"][0] in taken:
         REPEAT[sl["courses"][0]] = max(REPEAT.get(sl["courses"][0], 1), round(sl["total_units"] / units(sl["courses"][0])))
-used = sum(units(c) for c in taken) + 0.5 + EXTRA
+used = sum(units(c) for c in taken) + 0.5 + EXTRA + TRANSFER
 LABEL = {sl["id"]: sl.get("label", sl["id"]) for sl in major["slots"]}
 rows = []
 for c in taken:
@@ -433,7 +464,7 @@ for c in taken:
     rows.append((c, units(c), ms, ks, sk, conf))
 HEAVY_MSG = None
 if OVER is not None and OVER.value() and OVER.value() > 1e-6:
-    HEAVY_MSG = f"HEAVY: these programs need about {OVER.value():g} more Fall/Winter units than fit in four years at the normal load of 4 units a term."
+    HEAVY_MSG = f"HEAVY: these programs need about {OVER.value():g} more Fall/Winter units than fit in " + ("four years" if START == 0 else "the terms left before the end of Year 4") + " at the normal load of 4 units a term."
 if major.get("unparsed"):
     print(f"WARNING: {len(major['unparsed'])} requirement line(s) of this major are NOT modelled, so the free-course figure below is an UPPER LIMIT, not an estimate. Details under ADVISOR NOTES.")
 if major.get("id") == "education-secondary-ba":
@@ -451,6 +482,7 @@ print(f"units used = {used:g} (incl. First-Year Seminar 0.5)   FREE COURSES = {3
 # --- Term schedule (engine/termsched.py) ---
 sys.path.insert(0, "engine")
 sched_rows, sched_notes = None, []
+LATE = {}  # course -> deadline rule whose window had passed before the start term (filled by the scheduler)
 if major.get("no_term_plan"): print("\n(No term plan: this pathway has its own sequence; see ADVISOR NOTES.)")
 if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     from termsched import schedule as _schedule
@@ -464,9 +496,9 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     # a named course the program requires more than once (THR 051 four times, PHY 301 twice) is planned once per time, each in
     # its own term, so its extra units sit in real terms instead of being taken out of the 35
     _total = 35 - EXTRA + sum(units(c_) * (n_ - 1) for c_, n_ in REPEAT.items())
-    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS])
+    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER, late_out=LATE, done_times=DONE_TIMES)
     if sched_rows is None:  # try again with heavier terms, which the catalogue allows with the advisor's approval (p.14)
-        _r2, _n2 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, overload=True, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS])
+        _r2, _n2 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, overload=True, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER, late_out=LATE, done_times=DONE_TIMES)
         if _r2 is not None:
             sched_rows, sched_notes = _r2, _n2
             print("NOTE: a four-year plan needs some terms above the normal 4 units (advisor approval; see ADVISOR NOTES).")
@@ -498,10 +530,28 @@ if _PJ:
         "overload": any(str(n_).startswith("OVERLOAD") for n_ in sched_notes),
         # the course set is valid but no four-year term placement exists (the plan says so and shows no terms)
         "no_schedule_fit": sched_rows is None and not major.get("no_term_plan") and "--no-schedule" not in sys.argv,
+        "done": DONE, "done_times": {c_: _done_times(c_) for c_ in DONE if _done_times(c_) > 1}, "transfer_units": TRANSFER, "start_index": START,
+        "late": LATE,
     }, open(_PJ, "w"), indent=1)
 
 # --- Advisor notes: everything in this plan that rests on an assumption or an open question ---
 notes = []
+if ENTRY < 2026:
+    notes.append(f"CATALOGUE YEAR: the student first enrolled in Fall {ENTRY}. The catalogue says the Hanover Core and degree requirements that apply are those of the catalogue for the year the student first enrolled ({ENTRY}-{str(ENTRY + 1)[2:]}), and the major's requirements are those of the catalogue in effect when the major was declared (catalogue p.1). This plan uses the 2026-27 catalogue only; check every difference with the advisor or the Registrar.")
+if DONE or TRANSFER or START:
+    _T = ["Fall", "Winter", "Spring/May"]
+    _counts = {c: (ms or ks) for c, u, ms, ks, sk, conf in rows}
+    _only35 = [c for c in DONE if c in _counts and not _counts[c] and not any(s_ in areas(c) for s_ in ("W1", "W2", "S", "CP", "QL", "HW"))]
+    notes.append(f"ALREADY STARTED: planning from {_T[START % 3]} of Year {START // 3 + 1}. Completed or in progress ({len(DONE)} course(s), "
+                 f"{_done_units():g} units): {', '.join(c_ + (f' ({_done_times(c_)} times)' if _done_times(c_) > 1 else '') for c_ in DONE) or 'none'}" + (f"; plus {TRANSFER:g} unit(s) of other accepted credit" if TRANSFER else "")
+                 + ". Each counts wherever it fits best; the term plan shows only the courses still to take."
+                 + (" The First-Year Seminar is assumed done (or waived for a transfer student)." if START > 0 else ""))
+    if _only35: notes.append("COUNTS ONLY TOWARD THE 35 UNITS: " + ", ".join(_only35) + " (already taken; no requirement of these programs or the Core uses it). It is one of the student's free choices.")
+    _nopre = []
+    for c in DONE:
+        for g in (PREREQ.get(c) or {}).get("all_of", []):
+            if not any(o in DONE_SET or PLACEMENT_OK.get(o) for o in g): _nopre.append(f"{c} (listed prerequisite: {' or '.join(g)})"); break
+    if _nopre: notes.append("TAKEN WITHOUT THE LISTED PREREQUISITE: " + "; ".join(_nopre) + ". Not a problem for the plan (the course is done), but check with the advisor that later courses that build on it are fine.")
 def _prog_of(ms):  # which programs a course counts toward, from its requirement labels
     out = []
     for lab in ms:

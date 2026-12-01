@@ -77,7 +77,7 @@ def standing_year(text):
         if t.startswith(word): return yr
     return None
 
-def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None, major_id=None, programs=()):
+def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None, major_id=None, programs=(), done=(), start=0, done_units=0.0, late_out=None, done_times=None):
     """taken: list of course codes; returns (rows, notes) or (None, notes) when no schedule exists.
     spread: {placeholder code: n} for unnamed items that are n terms of 0.25 unit (applied lessons, ensembles; catalogue p.142);
     each is split into n pieces "CODE (k/n)" placed in n different Fall/Winter terms, in order, from Year 1.
@@ -86,8 +86,19 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     the course's own term limits, standing and prerequisites."""
     terms = term_list(entry_year)
     T = range(len(terms))
+    # a student who has already started (Dec 1 2026): courses in `done` are completed or in progress before term `start`;
+    # nothing is planned before `start`; a completed course satisfies prerequisites and order rules as an earlier course
+    done = set(done)
+    sy = start // 3 + 1  # the Year (1-4) of the first term to plan
+    def passed(D): return sy > D  # a "by Year D" window that closed before planning starts
+    late = late_out if late_out is not None else {}
+    dt = {c: min((done_times or {}).get(c, 1), n) for c, n in (repeat or {}).items() if c in done}  # times already done
+    taken = [c for c in taken if c not in done or (repeat or {}).get(c, 1) - dt.get(c, 1) > 0]
+    repeat = {c: n - dt.get(c, 0) for c, n in (repeat or {}).items()}
+    sdone = {c: min((done_times or {}).get(c, 1), n) for c, n in (spread or {}).items() if c in done}  # lesson terms already done
+    taken = [c for c in taken if not (c in sdone and sdone[c] >= spread[c])] + [c for c in sdone if 0 < spread[c] - sdone[c] and c not in taken]
     spread = {c: n for c, n in (spread or {}).items() if c in taken}
-    pieces = {c: [f"{c} ({k}/{n})" for k in range(1, n + 1)] for c, n in spread.items()}
+    pieces = {c: [f"{c} ({k}/{n})" for k in range(sdone.get(c, 0) + 1, n + 1)] for c, n in spread.items()}  # numbering continues
     repeat = {c: n for c, n in (repeat or {}).items() if c in taken and n > 1}
     rpieces = {c: [f"{c} ({k}/{n})" for k in range(1, n + 1)] for c, n in repeat.items()}
     base_of = {q: c for c, ps in list(pieces.items()) + list(rpieces.items()) for q in ps}
@@ -95,7 +106,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     def firstp(c): return rpieces[c][0] if c in rpieces else c   # a course needing a repeated course follows its first time
     def lastp(c): return rpieces[c][-1] if c in rpieces else c
     taken = [p for c in taken for p in (pieces.get(c) or rpieces.get(c) or [c])]
-    courses = list(taken) + ["FY 101"]
+    courses = list(taken) + (["FY 101"] if start == 0 else [])
     uni = {c: (0.5 if c == "FY 101" else 0.25 if lesson(c) else units(base_of.get(c, c))) for c in courses}
     # EDU 403 placed with student teaching sits on top of that term's 4 units (catalogue; flagged for the Education Department)
     with_st = {c for c in courses if c in SAME_TERM and any(o in courses for o in SAME_TERM[c]["with_any"])}
@@ -105,10 +116,11 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     notes, flags = [], {}
     global WL100, MAJOR_SET
     MAJOR_SET = set(major)
-    WL100 = {c for c in wl if int(re.search(r"\d{3}", c).group()[0]) == 1}
+    WL100 = {c for c in wl if c in courses and int(re.search(r"\d{3}", c).group()[0]) == 1}
 
     def allowed(c, t):
         kind, yr, cal = terms[t]
+        if t < start: return False  # already in the past
         c = base_of.get(c, c)  # each time of a repeated course keeps that course's own term rules
         if c == "FY 101": return t == 0
         o = OFFER.get(c)
@@ -120,13 +132,18 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         if o and o.get("parity") and kind == "Spring/May" and (cal % 2 == 0) != (o["parity"] == "even"): return False
         if o and o.get("standing") == "senior" and yr < 3: return False
         if o and o.get("standing") == "junior" and yr < 2: return False  # "Open to junior and senior ..." (offering-overrides.json)
-        if o and o.get("by_year") and yr + 1 > o["by_year"]: return False  # "must first be taken in the freshman or sophomore year" (ENV 201)
-        if c in GATEWAY and yr > GATEWAY[c]: return False
-        if c.startswith("HFA ") and c not in MAJOR_SET and yr != 2: return False  # owner rule (Nov 29, 2026): the Core's Health and Fitness activity course goes in Year 3
-        if c in WL100 and yr > 1: return False  # owner rule (Nov 29, 2026): a 100-level World Language sequence is finished in the first two years
-        if c in LATEST and yr > LATEST[c]: return False
-        if any(c in r["courses"] and major_id in r["majors"] and yr + 1 > r["by_year"] for r in ORD.get("major_deadlines", [])): return False
-        if c in FIRST_YEAR and yr > 0: return False
+        # deadline rules ("by Year D"): when the window closed before the start term, the course is planned anyway, flagged LATE
+        def dl(D, why):
+            if passed(D): late[c] = why; return True
+            return yr + 1 <= D
+        if o and o.get("by_year") and not dl(o["by_year"], f"the catalogue wants it by Year {o['by_year']} ('{o.get('text', '').strip()}')"): return False
+        if c in GATEWAY and not dl(GATEWAY[c] + 1, "the Education gateway course belongs in Year 1 (application deadline October 1 of sophomore year)"): return False
+        if c.startswith("HFA ") and c not in MAJOR_SET and not (passed(3) and dl(3, "the Core HFA course is planned in Year 3 (owner rule)")) and yr != 2: return False  # owner rule (Nov 29, 2026): the Core's Health and Fitness activity course goes in Year 3
+        if c in WL100 and not dl(2, "a 100-level language sequence belongs in Years 1-2 (owner rule)"): return False
+        if c in LATEST and not dl(LATEST[c] + 1, "the catalogue recommends it by the end of Year 2"): return False
+        for r in ORD.get("major_deadlines", []):
+            if c in r["courses"] and major_id in r["majors"] and not dl(r["by_year"], f"for this major it is due by the end of Year {r['by_year']} ({r['catalogue'][:70]})"): return False
+        if c in FIRST_YEAR and not dl(1, "the catalogue opens it only to first-year students; ask the department"): return False
         for piece in (prereq.get(c) or {}).get("unparsed", []):
             sy = standing_year(piece)
             if sy is not None and yr < sy: return False
@@ -137,7 +154,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         for t in T:
             if not allowed(c, t): P += z[c, t] == 0
     # free courses: whatever is left of the 35 units after the required courses, spread over the terms
-    free_total = total_units - sum(uni.values())
+    free_total = total_units - sum(uni.values()) - done_units - (0.5 if start > 0 else 0)  # done courses and the First-Year Seminar already count
     # free units in quarter-unit steps (the smallest Hanover course is 0.25 unit), so the written plan adds up exactly
     fq = {t: pulp.LpVariable(f"fq_{t}", lowBound=0, cat="Integer") for t in T}
     f = {t: 0.25 * fq[t] for t in T}
@@ -146,6 +163,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     beyond = pulp.LpVariable("beyond_35", lowBound=0)
     P += beyond >= pulp.lpSum(f.values()) - free_total
     for t in T:
+        if t < start: P += f[t] == 0; continue  # nothing is planned in a past term
         kind = terms[t][0]; maxc, maxu = CAP[kind]
         if overload and kind != "Spring/May": maxc, maxu = 5, 5.25  # catalogue p.14: up to 5.25 units with the advisor's approval
         P += pulp.lpSum(z[c, t] for c in courses if uni[c] >= 1 and not xload(c)) <= maxc  # full-unit courses; half-unit courses use units only
@@ -167,7 +185,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         return prereq.get(b, {}).get("all_of", [])
     for ci, c in enumerate(taken):  # prerequisites: some option completed in an earlier term
         for gi, group in enumerate(pre_of(c)):
-            if any(placement_ok.get(o) for o in group): continue
+            if any(placement_ok.get(o) for o in group) or any(o in done for o in group): continue
             opts = [firstp(o) for o in group if firstp(o) in inplan]
             if not opts: continue
             sel = {o: pulp.LpVariable(f"s_{ci}_{gi}_{j}", cat="Binary") for j, o in enumerate(opts)}
@@ -176,7 +194,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
             for o in opts:
                 P += tt[c] >= tt[o] + (0 if base_of.get(o, o) in conc else 1) - 20 * (1 - sel[o])
     for r_ in ORD.get("program_before", []):  # a program's own order ("ECO 114 followed by ...", International Studies p.133)
-        if not (set(r_["programs"]) & ({major_id} | set(programs))) or firstp(r_["first"]) not in inplan: continue
+        if not (set(r_["programs"]) & ({major_id} | set(programs))) or firstp(r_["first"]) not in inplan or r_["first"] in done: continue
         for b_ in r_["then"]:
             if firstp(b_) in inplan: P += tt[firstp(b_)] >= tt[lastp(r_["first"])] + 1
     for r_ in ORD.get("count_before", []):  # "Four courses each in Chemistry and Biology" before BCH 412
@@ -186,7 +204,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
             cand = [o for o in inplan if o != firstp(c) and base_of.get(o, o).split()[0] in nd["departments"]]
             bv = {o: pulp.LpVariable(f"cb_{k_}_{j}", cat="Binary") for j, o in enumerate(cand)}
             for o, v in bv.items(): P += tt[firstp(c)] >= tt[o] + 1 - 20 * (1 - v)
-            P += pulp.lpSum(bv.values()) >= nd["n"]
+            P += pulp.lpSum(bv.values()) >= nd["n"] - sum(1 for o in done if o.split()[0] in nd["departments"])
     for a_, b_ in BEFORE:  # catalogue: a_ "may not be taken after" b_
         if firstp(a_) in inplan and firstp(b_) in inplan: P += tt[lastp(a_)] + 1 <= tt[firstp(b_)]
     for c in with_st:  # catalogue: same term as one of the student-teaching courses in the plan
@@ -210,7 +228,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     for c, ps in pieces.items():
         pos = {q: pulp.lpSum(fwpos[t] * z[q, t] for t in fwpos) for q in ps}
         for a_, b_ in zip(ps, ps[1:]): P += pos[b_] == pos[a_] + 1
-        P += pulp.lpSum(z[ps[0], t] for t in T if terms[t][1] >= 2) == 0
+        P += pulp.lpSum(z[ps[0], t] for t in T if terms[t][1] >= max(2, sy)) == 0
     gap = []
     for c in taken:
         for group in pre_of(c):
@@ -227,7 +245,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         for t in T:
             pen.append(abs(terms[t][1] + 1 - min(lvl, 4)) * z[c, t])
     for t in T:
-        if terms[t][0] != "Spring/May": P += pulp.lpSum(uni[c] * z[c, t] for c in courses) + f[t] <= Lmax
+        if terms[t][0] != "Spring/May" and t >= start: P += pulp.lpSum(uni[c] * z[c, t] for c in courses) + f[t] <= Lmax
     # Major-course pacing (soft preferences, adapted from EconPlanner's owner-approved strategies, Nov 2026 advisor decision):
     #   Year 1: at least one, ideally two, intro major courses (the major's lowest level, usually 100); no 300/400-level ones.
     #   Major courses spread evenly over the four years, with at least two in Year 4.
@@ -327,7 +345,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     #   owner request). Year 1 Winter: at most 4. (31 Fall/Winter units over 8 terms leave no room to lighten both terms without
     #   pushing a later term past the normal 4, or leaving a stray half-unit free choice.)
     #   Years 2-4 Fall and Winter: as close to each other as possible (heaviest minus lightest)
-    FW = [t for t in T if terms[t][0] != "Spring/May"]
+    FW = [t for t in T if terms[t][0] != "Spring/May" and t >= start]
     load_t = {t: pulp.lpSum(uni[c] * z[c, t] for c in courses) + f[t] for t in FW}
     for t in (t for t in FW if terms[t][1] == 0):
         v = pulp.LpVariable(f"y1_over_{t}", lowBound=0); P += v >= load_t[t] - (3.5 if terms[t][0] == "Fall" else 4.0); pace.append(2.0 * v)
@@ -337,7 +355,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     P += hi - lo <= 1  # Years 2-4: heaviest and lightest Fall/Winter terms at most 1 unit apart (owner rule, checked by the oracle)
     # the first year is never the heaviest (owner rule): each Year 1 term is matched by some later term at least as heavy
     later_fw = [t for t in FW if terms[t][1] > 0]
-    for t in (t for t in FW if terms[t][1] == 0):
+    for t in (t for t in FW if terms[t][1] == 0 and later_fw):
         b = {s_: pulp.LpVariable(f"y1cmp_{t}_{s_}", cat="Binary") for s_ in later_fw}
         P += pulp.lpSum(b.values()) >= 1
         for s_ in later_fw: P += load_t[s_] >= load_t[t] - 10 * (1 - b[s_])
@@ -350,8 +368,12 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     P += 50 * beyond + pulp.lpSum(pen) + 0.3 * pulp.lpSum(gap) + 2.0 * Lmax + 0.3 * pulp.lpSum(f[t] for t in T if terms[t][0] == "Spring/May") + pulp.lpSum(pace)
     P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1))  # one thread, solved to the best: the same inputs give the same plan on every machine (Dec 1 2026: live and local differed)
     if pulp.LpStatus[P.status] != "Optimal":
+        left = len([t for t in T if t >= start])
+        need = sum(uni.values())
         return None, ["SCHEDULE: no four-year placement satisfies the load limits, prerequisite order and term limits for this course set. "
-                      "Needs a course in a Summer term, an overload approval, or a different course choice."]
+                      + (f"From the first planned term there are {left} terms left ({sum(1 for t in T if t >= start and terms[t][0] != 'Spring/May')} Fall/Winter terms of 4 units, "
+                         f"{sum(1 for t in T if t >= start and terms[t][0] == 'Spring/May')} Spring/May terms of 1) for {need:g} units of required courses and {max(free_total, 0):g} units still to reach 35. If the student has taken courses not listed (electives, other credit), adding them may make it fit. " if start > 0 else "")
+                      + "Needs a course in a Summer term, an overload approval, a later graduation date, or a different course choice."]
     rows = []
     if beyond.value() and beyond.value() > 1e-6:
         notes.append(f"MORE THAN 35 UNITS: the required courses leave too little room for every Spring/May term to have its one unit, so this plan totals about {35 + beyond.value():g} units. Ask the advisor whether a Spring term may be skipped or used for a required course.")
@@ -381,8 +403,11 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         notes.append("OVERLOAD: these programs fit in four years only with more than the normal 4 units in " + ", ".join(heavy) +
                      ". The catalogue (p.14) allows up to 5.25 units with the advisor's approval (not while on academic probation); more than 4.50 in Fall or 5.50 in Winter plus Spring costs extra tuition.")
     for t in T:
+        if t < start: continue  # past terms are not shown
         here = [c for c in courses if z[c, t].value() > 0.5]
         rows.append((terms[t], here, round(pulp.value(f[t]) * 4) / 4))
+    for c, why in sorted(late.items()):
+        if c in courses: notes.append(f"LATE: {c} is planned now although {why}; that window had closed before the first planned term. Ask the advisor.")
     for c in taken:
         if c in base_of:
             if lesson(c) or c != rpieces[base_of[c]][0]: continue

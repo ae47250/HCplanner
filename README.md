@@ -271,3 +271,32 @@ Not done: the Music ensemble route for the Core LA area (an extra option, not an
   live site placing courses in different terms than the local copy for 2 samples (equal solutions, solver ties);
   both solvers now run single-threaded and to the exact best, so the same inputs give the same plan everywhere.
 - To-do list: `docs/todo.md`.
+
+## Students who have already started (Dec 1, 2026)
+- Inputs (API `/api/plan`, the ChatGPT tool `plan_major`, and the form): `completed` (Hanover course codes done or in
+  progress; AP, dual or transfer credit only as the Hanover course it was accepted as; a repeated course such as THR 051,
+  or a term of lessons or ensemble such as MUS 901, is listed once per time done), `transfer_units` (other accepted
+  credit, 0-18 units) and `next_year` + `next_term` (the next term to plan). `entry_year` now runs 2022-2030; a start
+  before Fall 2026 needs a next term in 2026-27 or later.
+- What the plan does: completed courses count wherever they fit best and are never planned again; nothing is placed
+  before the next term; "by Year N" rules whose window has already closed are not dropped silently: the course is
+  planned anyway with a "LATE:" note. Notes also list completed courses that count only toward the 35 units and
+  completed courses taken without the listed prerequisite. The free-course number for a started student counts only
+  the choices still open.
+- Catalogue year: the catalogue (p.1) says the Core and degree requirements are those of the year the student first
+  enrolled, and the major's are those in effect when it was declared. HCplanner has only the 2026-27 catalogue, so a
+  student who entered before Fall 2026 gets a "CATALOGUE YEAR" note saying so.
+- Tests: `python3 tests/check_students.py` (20 fictional students in `tests/students.json`, each with its expected
+  result written before the feature was built: all pass). The sweep adds 146 students who followed the planner's own
+  plan for one or two years and then plan again (every major and version): the second plan must exist, pass the
+  checker and still fit a schedule. The sweep is now 1,613 combinations: 1,598 pass, 13 correctly refused, 2 skipped
+  (Nursing has its own sequence, so no Year 1 to follow), 0 fail. Planted faults now 92 (four new: a course in a past
+  term, a completed course planned again, a completed course missing from the course list, an excused deadline that
+  was not late), all caught; every checker message is exercised.
+- What the follow-the-plan students found, fixed: (1) a done course was planned again (rule for dropping done
+  courses was wrong); (2) a repeated course done once was reported "placed twice" by the checker; (3) a music student
+  could not record lesson terms already taken, so the rest never fit; (4) the "fits in four years" room check ignored
+  the terms already past. Found but not a defect: a student who lists only required courses and leaves out
+  electives has too few units counted; the no-schedule note now says to add them.
+- Not covered: deciding which AP or transfer credit Hanover accepts (the Registrar decides; enter the result), grades,
+  and the student's own catalogue year (see above).

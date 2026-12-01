@@ -184,13 +184,24 @@ def check(plan):
     PLACEHOLDERS.clear(); PLACEHOLDERS.update(plan.get("placeholders") or {})
     taken = list(plan["taken"])
     tset = set(taken)
+    # a student who has already started: these courses are history (completed or in progress before the first planned term)
+    DONE = set(plan.get("done") or [])
+    DT = plan.get("done_times") or {}
+    def dn(c): return (DT.get(c, 1) if c in DONE else 0)  # times a completed course was done (more than once only for a repeated course)
+    def quarter_item(c): ph = PLACEHOLDERS.get(c); return bool(ph) and c.startswith("MUS ") and "0.25" in ph.get("label", "") and ph["units"] > 0.25
+    def done_units(c): return 0.25 * dn(c) if quarter_item(c) else units(c) * dn(c)  # one listed lesson term = 0.25 unit
+    START = plan.get("start_index", 0)
+    start_year = START // 3 + 1
+    LATE = plan.get("late") or {}
+    for c in DONE:
+        if c not in tset: p.append(f"done: {c} is completed but not in the course list")
     if len(tset) != len(taken): p.append("a course appears twice in the course list")
     for a, b in CROSS:
         if a in tset and b in tset: p.append(f"{a} and {b} are the same course under two numbers; both are listed")
 
     for pr in EXCL["pairs"]:
         a_, b_ = pr["courses"]
-        if a_ in tset and b_ in tset: p.append(f"pair: {a_} and {b_} cannot both count (catalogue, {pr['entry']}: \"{pr['catalogue']}\")")
+        if a_ in tset and b_ in tset and not (a_ in DONE and b_ in DONE) and not ("not open" in pr["catalogue"].lower() and pr["entry"] in DONE): p.append(f"pair: {a_} and {b_} cannot both count (catalogue, {pr['entry']}: \"{pr['catalogue']}\")")
 
     # --- programs ---
     major_spec = json.load(open(os.path.join(ROOT, plan["major_spec"])))
@@ -253,7 +264,7 @@ def check(plan):
     _progs = {major_spec.get("id")} | {sp.get("id") for sp, _ in minor_assigns}
     for c in tset:
         if c in _only and not (_progs & set(_only[c]["programs"])):
-            p.append(f"eligibility: {c} is limited to {', '.join(_only[c]['programs'])} ({_only[c]['catalogue']})")
+            if c not in DONE: p.append(f"eligibility: {c} is limited to {', '.join(_only[c]['programs'])} ({_only[c]['catalogue']})")
     if minor_assigns:  # catalogue p.12: at least 7 of the major's courses used for no minor
         in_minors = {c for _, b in minor_assigns for c in b}
         uq_major = [c for c in m_assign if c not in in_minors] + [c for c, ph in PLACEHOLDERS.items() if ph["program"] == major_spec.get("id")]
@@ -309,7 +320,7 @@ def check(plan):
         if not any(sk in areas(c) for c in taken): p.append(f"Core: no course meets {sk}")
 
     # --- units ---
-    used = sum(units(c) for c in taken) + 0.5 + plan.get("extra_units", 0)
+    used = sum(units(c) for c in taken) + 0.5 + plan.get("extra_units", 0) + plan.get("transfer_units", 0)
     if abs(used - plan["units_used"]) > 1e-6: p.append(f"units: oracle counts {used:g}, plan says {plan['units_used']:g}")
     # repeated courses, from the program data: a one-course line carrying more units than the course itself
     repeats = {}
@@ -323,12 +334,13 @@ def check(plan):
     # --- prerequisites (whole plan) ---
     plc = {"placement:precalc": plan["math"] in ("precalc", "calc"), "placement:calc": plan["math"] == "calc"}
     for c in taken:
+        if c in DONE: continue  # taken already: a missing prerequisite is history (the plan's notes flag it)
         for g in (PRE.get(c) or {}).get("all_of", []):
             if any(plc.get(o) for o in g): continue
             if not any(o in tset for o in g): p.append(f"prerequisite: {c} needs one of {g}, none is in the plan")
 
     # --- choices the student cannot simply make ---
-    for c in taken:
+    for c in (c for c in taken if c not in DONE):
         if c in RESTRICTED and c not in allowed_named and dept(c) not in allowed_depts:
             p.append(f"choice: {c} needs permission, travel, off-campus study or another language, and no program names it")
         o = OFF.get(c) or {}
@@ -344,6 +356,9 @@ def check(plan):
         if not plan.get("no_term_plan") and not plan.get("over_four_years") and not plan.get("no_schedule_fit"): p.append("term plan: missing")
         return p
     when, piece_terms = {}, {}
+    for c in DONE: when[c] = (-1, {"kind": "done", "year": 0, "calendar": 0, "courses": [], "free": 0})  # earlier than any planned term
+    for t in terms:
+        if (t["year"] - 1) * 3 + ["Fall", "Winter", "Spring/May"].index(t["kind"]) < START: p.append(f"term plan: {t['kind']} Year {t['year']} is before the first term to plan")
     for i, t in enumerate(terms):
         for c in t["courses"]:
             pm = PIECE.match(c)
@@ -351,25 +366,26 @@ def check(plan):
                 base, k, n = pm.group(1), int(pm.group(2)), int(pm.group(3))
                 piece_terms.setdefault(base, []).append((k, n, i, t["kind"]))
                 continue
-            if c in when: p.append(f"term plan: {c} placed twice")
+            if c in DONE and c not in repeats and when.get(c, (0,))[0] == -1: p.append(f"term plan: {c} is planned again although it is already completed")
+            elif c in when and when[c][0] != -1: p.append(f"term plan: {c} placed twice")
             when[c] = (i, t)
     later_times = []  # (course, term index) for the second and later times of a repeated course: checked like any placement
     for base, ps in piece_terms.items():
         n = ps[0][1]
         if base in repeats:
-            if n != repeats[base]: p.append(f"term plan: {base} is planned {n} times; the program requires it {repeats[base]} times")
+            if n != repeats[base] - dn(base): p.append(f"term plan: {base} is planned {n} times; the program requires it {repeats[base]} times")
         elif base not in PLACEHOLDERS: p.append(f"term plan: {base} is split into terms but is neither an unnamed item nor a course the program requires more than once")
         elif abs(n * 0.25 - PLACEHOLDERS[base]["units"]) > 1e-9: p.append(f"term plan: {base} split into {n} quarter-unit terms but is {PLACEHOLDERS[base]['units']} units")
-        if sorted(k for k, _, _, _ in ps) != list(range(1, n + 1)): p.append(f"term plan: {base} pieces missing or repeated")
+        if sorted(k for k, _, _, _ in ps) != list(range((dn(base) if base in PLACEHOLDERS else 0) + 1, n + 1)): p.append(f"term plan: {base} pieces missing or repeated")
         if len({i for _, _, i, _ in ps}) != len(ps): p.append(f"term plan: two terms of {base} in the same term")
         if base in PLACEHOLDERS and any(kind == "Spring/May" for _, _, _, kind in ps): p.append(f"term plan: {base} placed in a Spring/May term")
         first_i = min(i for _, _, i, _ in ps)
-        if base in when: p.append(f"term plan: {base} placed twice")
+        if base in when and when[base][0] != -1: p.append(f"term plan: {base} placed twice")
         when[base] = (first_i, terms[first_i])
         if base not in PLACEHOLDERS: later_times += [(base, i) for _, _, i, _ in ps if i != first_i]
     for c, n in repeats.items():
-        if c in when and c not in piece_terms: p.append(f"term plan: the program requires {c} {n} times; the term plan has it once")
-    for c in taken + ["FY 101"]:
+        if c in when and c not in piece_terms and n - dn(c) > 1: p.append(f"term plan: the program requires {c} {n} times; the term plan has it once")
+    for c in taken + (["FY 101"] if START == 0 else []):
         if c not in when: p.append(f"term plan: {c} is not placed in any term")
     for c in when:
         if c not in tset and c != "FY 101": p.append(f"term plan: {c} is placed but not in the course list")
@@ -384,7 +400,7 @@ def check(plan):
     bst = ORDER_RULES["before_student_teaching"]  # catalogue Decision Point 2: 300-level methods courses before student teaching
     for st in (o for o in bst["student_teaching"] if o in when):
         for c in when:
-            if dept(c) == bst["department"] and level(c) == bst["level"] * 100 and when[c][0] >= when[st][0]:
+            if dept(c) == bst["department"] and level(c) == bst["level"] * 100 and when[c][0] >= when[st][0] and c not in DONE:
                 p.append(f"order: {c} must be finished before student teaching {st} (catalogue Decision Point 2)")
     # EVEN LOAD (owner rule, Nov 30, 2026; judged as written before the run): Fall/Winter totals, extras and free units included.
     #   E1 Years 2-4: heaviest term minus lightest term at most 1 unit.
@@ -393,13 +409,13 @@ def check(plan):
     #      February 13 and March 13, both in the Winter term).
     fw = [(t["year"] if "year" in t else None, sum(units(c) for c in t["courses"]) + t["free"], t) for t in terms if t["kind"] != "Spring/May"]
     if fw:
-        later = [x for k, x in enumerate(fw) if k >= 2]
+        later = [x for x in fw if x[0] >= 2]
         lv = [x[1] for x in later]
         if lv and max(lv) - min(lv) > 1 + 1e-9:
             p.append(f"even load: Years 2-4 Fall/Winter terms range from {min(lv):g} to {max(lv):g} units (more than 1 apart)")
-        for k in (0, 1):
-            if k < len(fw) and lv and fw[k][1] > max(lv) + 1e-9:
-                p.append(f"even load: Year 1 {fw[k][2]['kind']} has {fw[k][1]:g} units, heavier than any later term ({max(lv):g})")
+        for x in (x for x in fw if x[0] == 1):
+            if lv and x[1] > max(lv) + 1e-9:
+                p.append(f"even load: Year 1 {x[2]['kind']} has {x[1]:g} units, heavier than any later term ({max(lv):g})")
         lw = max(i for i, t in enumerate(terms) if t["kind"] == "Winter")
         for c, (i, t) in when.items():
             if "Comprehensive Evaluation" in (CAT.get(c) or {}).get("title", "") and i != lw:
@@ -421,14 +437,16 @@ def check(plan):
         if t["kind"] == "Winter" and i + 1 < len(terms) and terms[i + 1]["kind"] == "Spring/May":
             nx = terms[i + 1]
             if all_units + free + sum(units(c) for c in nx["courses"]) + nx["free"] > 5.5 + 1e-9: p.append(f"load: Winter+Spring {t['calendar']} over 5.5 units (extra tuition)")
-    placed_units = sum(units(c) for t in terms for c in t["courses"])  # every placed time counts (a repeated course's times included)
+    placed_units = sum(units(c) for t in terms for c in t["courses"]) + sum(done_units(c) for c in DONE) + plan.get("transfer_units", 0) + (0.5 if START > 0 else 0)  # every placed time counts; done courses and the First-Year Seminar too
     target = 35 - plan.get("extra_units", 0) + rep_extra
     if (free_total + placed_units) < target - 0.01:
         p.append(f"term plan: courses plus free units add to {free_total + placed_units:g}, less than {target:g}")
     if "FY 101" in when and when["FY 101"][0] != 0: p.append("term plan: First-Year Seminar is not in the first Fall")
     names = {"FALL": "Fall", "WINTER": "Winter", "MAY": "Spring/May"}
+    def late_ok(c, D):  # a "by Year D" rule broken only because its window closed before the first planned term (and flagged)
+        return c in LATE and start_year > D
     for c, i, t in [(c, i, t) for c, (i, t) in when.items()] + [(c, i, terms[i]) for c, i in later_times]:
-        if c == "FY 101": continue
+        if c == "FY 101" or i < 0: continue
         o = OFF.get(c) or {}
         if o.get("terms"):
             if t["kind"] not in {names[x] for x in o["terms"]}: p.append(f"term: {c} is in {t['kind']} but the catalogue limits it to {o['terms']} ('{o.get('text', '').strip()}')")
@@ -438,7 +456,7 @@ def check(plan):
             p.append(f"term: {c} runs only in {o['parity']}-numbered years; placed in {t['calendar']}")
         if o.get("standing") == "senior" and t["year"] < 4: p.append(f"term: {c} needs senior standing; placed in Year {t['year']}")
         if o.get("standing") == "junior" and t["year"] < 3: p.append(f"term: {c} is open only to juniors and seniors; placed in Year {t['year']}")
-        if o.get("by_year") and t["year"] > o["by_year"]: p.append(f"term: {c} must be taken by Year {o['by_year']} (catalogue: '{o.get('text', '').strip()}'); placed in Year {t['year']}")
+        if o.get("by_year") and t["year"] > o["by_year"] and not late_ok(c, o["by_year"]): p.append(f"term: {c} must be taken by Year {o['by_year']} (catalogue: '{o.get('text', '').strip()}'); placed in Year {t['year']}")
         for piece in (PRE.get(c) or {}).get("unparsed", []):
             low = piece.strip().lower()
             if re.search(r"permission|\bor a\b|\bor above or\b|major", low) and low not in ("senior major status", "senior major standing"): continue
@@ -450,9 +468,9 @@ def check(plan):
             conc = {f"{a.upper()} {b}" for a, b in re.findall(r"concurrent enrollment in ([A-Za-z]{2,5}) ?(\d{3})", (PRE.get(c) or {}).get("text", ""), re.I)}
             if opts and not any(when[o2][0] < i or (o2 in conc and when[o2][0] == i) for o2 in opts):
                 p.append(f"prerequisite order: {c} ({t['kind']} {t['calendar']}) comes before or with its prerequisite {opts}")
-        if c.startswith("HFA ") and c not in m_assign and t["year"] != 3: p.append(f"owner rule: Core HFA course {c} should be in Year 3, is in Year {t['year']}")
-        if c in kn and "WL" in kn[c] and level(c) == 100 and t["year"] > 2: p.append(f"owner rule: language course {c} should be in Years 1-2, is in Year {t['year']}")
-        if c in {e["course"] for e in EXCL["first_year"]} and t["year"] != 1: p.append(f"term: {c} is open only to first-year students; placed in Year {t['year']}")
+        if c.startswith("HFA ") and c not in m_assign and t["year"] != 3 and not late_ok(c, 3): p.append(f"owner rule: Core HFA course {c} should be in Year 3, is in Year {t['year']}")
+        if c in kn and "WL" in kn[c] and level(c) == 100 and t["year"] > 2 and not late_ok(c, 2): p.append(f"owner rule: language course {c} should be in Years 1-2, is in Year {t['year']}")
+        if c in {e["course"] for e in EXCL["first_year"]} and t["year"] != 1 and not late_ok(c, 1): p.append(f"term: {c} is open only to first-year students; placed in Year {t['year']}")
         for e in EXCL["before"]:
             if c == e["first"] and e["then"] in when and when[e["then"]][0] <= i: p.append(f"order: {c} may not be taken after {e['then']} (catalogue)")
         for r_ in ORDER_RULES.get("program_before", []):
@@ -461,14 +479,14 @@ def check(plan):
         for r_ in ORDER_RULES.get("count_before", []):
             if c == r_["course"]:
                 for nd in r_["needs"]:
-                    k_ = sum(1 for o, w in when.items() if o != c and dept(o) in nd["departments"] and w[0] < i)
+                    k_ = sum(1 for o, w in when.items() if o != c and dept(o) in nd["departments"] and w[0] < i)  # done courses sit at -1
                     if k_ < nd["n"]: p.append(f"prerequisite count: {c} needs {nd['n']} earlier {'/'.join(nd['departments'])} courses, has {k_} ({r_['catalogue'][:50]})")
-        if c == "PSY 220" and t["year"] > 2: p.append("term: PSY 220 should be completed before junior year (catalogue)")
+        if c == "PSY 220" and t["year"] > 2 and not late_ok(c, 2): p.append("term: PSY 220 should be completed before junior year (catalogue)")
         for r_ in ORDER_RULES.get("major_deadlines", []):
-            if c in r_["courses"] and json.load(open(os.path.join(ROOT, plan["major_spec"]))).get("id") in r_["majors"] and t["year"] > r_["by_year"]:
+            if c in r_["courses"] and json.load(open(os.path.join(ROOT, plan["major_spec"]))).get("id") in r_["majors"] and t["year"] > r_["by_year"] and not late_ok(c, r_["by_year"]):
                 p.append(f"term: {c} must be done by the end of Year {r_['by_year']} for this major ({r_['catalogue'][:60]})")
-        if c in ("ECO 113", "ECO 114") and t["year"] > 2: p.append(f"term: {c} should be done by the end of Year 2 (catalogue: 'highly recommended by the end of sophomore year')")
-        if c == "EDU 221" and t["year"] > 1: p.append("term: EDU 221 (Education gateway) should be in Year 1")
+        if c in ("ECO 113", "ECO 114") and t["year"] > 2 and not late_ok(c, 2): p.append(f"term: {c} should be done by the end of Year 2 (catalogue: 'highly recommended by the end of sophomore year')")
+        if c == "EDU 221" and t["year"] > 1 and not late_ok(c, 1): p.append("term: EDU 221 (Education gateway) should be in Year 1")
     return p
 
 if __name__ == "__main__":

@@ -1,0 +1,348 @@
+{
+ "_note": "Fictional students who have already started (no real student data). Run by tests/check_students.py through the live-site path (api/_common.run_plan: planner, then the independent checker). Each 'expect' lists what must be true; see the judging rule in check_students.py.",
+ "students": [
+  {
+   "id": "S01",
+   "who": "Sophomore who switched to Economics after one year of Core courses",
+   "input": {
+    "major": "economics-ba",
+    "math": "basic",
+    "completed": "ECO 113, MAT 101, ENG 176, PSY 111, SPA 115, SPA 116, HIS 215, FY 101",
+    "next_year": 2,
+    "next_term": "Fall"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "ALREADY STARTED",
+     "COUNTS ONLY TOWARD THE 35 UNITS: MAT 101"
+    ]
+   }
+  },
+  {
+   "id": "S02",
+   "who": "Junior in Business (Finance) with AP credit entered as Hanover courses",
+   "input": {
+    "major": "business-ba",
+    "track": "Finance",
+    "math": "calc",
+    "completed": "MAT 121, ECO 113, ECO 114, BUSN 211, BUSN 215, MAT 217, ENG 176, SPA 115, SPA 116, PSY 111, HIS 215, BIO 161, PHI 165, THS 172",
+    "next_year": 3,
+    "next_term": "Fall"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "ALREADY STARTED"
+    ]
+   }
+  },
+  {
+   "id": "S03",
+   "who": "Transfer student in Psychology with 8 units of credit that has no Hanover course number",
+   "input": {
+    "major": "psychology-ba",
+    "math": "basic",
+    "completed": "PSY 111, MAT 217",
+    "transfer_units": 8,
+    "next_year": 2,
+    "next_term": "Fall"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "other accepted credit",
+     "First-Year Seminar is assumed done"
+    ]
+   }
+  },
+  {
+   "id": "S04",
+   "who": "Senior who is behind: History, only Core courses and two History courses done",
+   "input": {
+    "major": "history-ba",
+    "math": "basic",
+    "completed": "HIS 215, HIS 216, ENG 176, PSY 111, SPA 115, SPA 116, PHI 165, THS 172, BIO 161, SOC 164",
+    "next_year": 4,
+    "next_term": "Fall"
+   },
+   "expect": {
+    "status": [
+     200,
+     422
+    ],
+    "if_200_one_of_notes": [
+     "HEAVY",
+     "terms left"
+    ]
+   }
+  },
+  {
+   "id": "S05",
+   "who": "Student who started in Biology and switched to Chemistry (BS)",
+   "input": {
+    "major": "chemistry-bs",
+    "math": "calc",
+    "completed": "BIO 161, BIO 185, CHE 161, CHE 185, MAT 121, ENG 176, FY 101",
+    "next_year": 2,
+    "next_term": "Fall"
+   },
+   "expect": {
+    "status": 200
+   }
+  },
+  {
+   "id": "S06",
+   "who": "Elementary Education student who missed the Year 1 gateway course",
+   "input": {
+    "major": "education-elementary-ba",
+    "track": "K-6 licensure",
+    "math": "basic",
+    "completed": "FY 101, ENG 176, PSY 111, HIS 215, MAT 101, SPA 115, SPA 116, BIO 165, SOC 164",
+    "next_year": 2,
+    "next_term": "Fall"
+   },
+   "expect": {
+    "status": 200,
+    "if_200_one_of_notes": [
+     "LATE: EDU 221",
+     "terms left",
+     "HEAVY"
+    ]
+   }
+  },
+  {
+   "id": "S07",
+   "who": "First-year student planning from Winter of Year 1",
+   "input": {
+    "major": "sociology-ba",
+    "math": "basic",
+    "completed": "FY 101, SOC 164, ENG 176, SPA 115",
+    "next_year": 1,
+    "next_term": "Winter"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "planning from Winter of Year 1"
+    ]
+   }
+  },
+  {
+   "id": "S08",
+   "who": "Student who took algebra-based Physics I and now wants the Physics major (PHY 162 is still open to them)",
+   "input": {
+    "major": "physics-ba",
+    "math": "calc",
+    "completed": "PHY 161, MAT 121, FY 101",
+    "next_year": 2,
+    "next_term": "Fall"
+   },
+   "expect": {
+    "status": 200
+   }
+  },
+  {
+   "id": "S09",
+   "who": "Theatre major who has done the Theatre Laboratory once (required four times)",
+   "input": {
+    "major": "theatre-ba",
+    "math": "basic",
+    "completed": "THR 051, THR 121, FY 101, ENG 176",
+    "next_year": 2,
+    "next_term": "Fall"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "THR 051"
+    ]
+   }
+  },
+  {
+   "id": "S10",
+   "who": "Economics major with an art course that counts for the Core, plus the Business minor",
+   "input": {
+    "major": "economics-ba",
+    "math": "precalc",
+    "completed": "ARTD 126, ECO 113, BUSN 211, FY 101",
+    "next_year": 2,
+    "next_term": "Winter",
+    "minors": [
+     "business-minor"
+    ]
+   },
+   "expect": {
+    "status": 200
+   }
+  },
+  {
+   "id": "S11",
+   "who": "Senior in the last term only",
+   "input": {
+    "major": "sociology-ba",
+    "math": "basic",
+    "completed": "SOC 164, PSY 111, ENG 176",
+    "transfer_units": 18,
+    "next_year": 4,
+    "next_term": "Spring"
+   },
+   "expect": {
+    "status": [
+     200,
+     422
+    ]
+   }
+  },
+  {
+   "id": "S12",
+   "who": "Course codes typed loosely (lower case, hyphens)",
+   "input": {
+    "major": "economics-ba",
+    "math": "basic",
+    "completed": "eco113, mat-101; psy 111",
+    "next_year": 2,
+    "next_term": "fall"
+   },
+   "expect": {
+    "status": 200
+   }
+  },
+  {
+   "id": "S13",
+   "who": "A course that is not in the catalogue",
+   "input": {
+    "major": "economics-ba",
+    "math": "basic",
+    "completed": "ECO 113, ENG 110",
+    "next_year": 2,
+    "next_term": "Fall"
+   },
+   "expect": {
+    "status": 400,
+    "error": "ENG 110"
+   }
+  },
+  {
+   "id": "S14",
+   "who": "A completed course that closes one the major needs (took PHY 162, so PHY 161 is closed) in a major that does not need PHY 161",
+   "input": {
+    "major": "chemistry-ba",
+    "math": "calc",
+    "completed": "PHY 162, MAT 121, CHE 161, FY 101",
+    "next_year": 2,
+    "next_term": "Fall"
+   },
+   "expect": {
+    "status": 200,
+    "never_in_terms": [
+     "PHY 161"
+    ]
+   }
+  },
+  {
+   "id": "S15",
+   "who": "Music major starting Year 3 (applied lessons need six to eight terms)",
+   "input": {
+    "major": "music-ba",
+    "math": "basic",
+    "completed": "MUS 121, MUS 122, FY 101, ENG 176",
+    "next_year": 3,
+    "next_term": "Fall"
+   },
+   "expect": {
+    "status": [
+     200,
+     422
+    ]
+   }
+  },
+  {
+   "id": "S16",
+   "who": "Elementary Education with the History minor, starting Year 2 (more units than fit)",
+   "input": {
+    "major": "education-elementary-ba",
+    "track": "K-6 licensure",
+    "math": "basic",
+    "completed": "ENG 176, PSY 111, HIS 215, MAT 101",
+    "next_year": 2,
+    "next_term": "Fall",
+    "minors": [
+     "history-minor"
+    ]
+   },
+   "expect": {
+    "status": 200,
+    "if_200_one_of_notes": [
+     "terms left",
+     "HEAVY"
+    ]
+   }
+  },
+  {
+   "id": "S17",
+   "who": "Music major who followed the plan for one year: two terms of major-area lessons listed as MUS 901 twice",
+   "input": {
+    "major": "music-ba",
+    "math": "basic",
+    "completed": "ENG 172, MUS 121, MUS 901, SPA 115, CHE 161, EDU 221, MUS 122, MUS 901, SPA 116",
+    "next_year": 2,
+    "next_term": "Fall"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "MUS 901 (2 times)"
+    ]
+   }
+  },
+  {
+   "id": "S18",
+   "who": "Sophomore who entered Fall 2025, planning from Year 2 Winter (today's real case)",
+   "input": {
+    "major": "economics-ba",
+    "math": "basic",
+    "entry_year": 2025,
+    "completed": "ECO 113, MAT 101, ENG 176, PSY 111, SPA 115, SPA 116, HIS 215, ECO 114, THS 172",
+    "next_year": 2,
+    "next_term": "Winter"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "CATALOGUE YEAR",
+     "ALREADY STARTED: planning from Winter of Year 2"
+    ]
+   }
+  },
+  {
+   "id": "S19",
+   "who": "Entered Fall 2025 but no next term given",
+   "input": {
+    "major": "economics-ba",
+    "math": "basic",
+    "entry_year": 2025
+   },
+   "expect": {
+    "status": 400,
+    "error": "has already begun"
+   }
+  },
+  {
+   "id": "S20",
+   "who": "Entered Fall 2024 and picked a term that has passed (Year 1 Winter = 2024-25)",
+   "input": {
+    "major": "economics-ba",
+    "math": "basic",
+    "entry_year": 2024,
+    "completed": "ECO 113",
+    "next_year": 1,
+    "next_term": "Winter"
+   },
+   "expect": {
+    "status": 400,
+    "error": "has passed"
+   }
+  }
+ ]
+}
