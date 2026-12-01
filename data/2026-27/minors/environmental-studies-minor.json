@@ -81,7 +81,7 @@
   }
  ],
  "approximations": [
-  "'At least two different academic divisions' is modelled as at least two departments."
+  "'At least two different academic divisions' is modelled as at least two departments; the catalogue does not list the divisions, so two natural-science departments (e.g. BIO and GEO) may not meet it. Check with the advisor (Registrar question 40)."
  ],
  "courses_not_in_catalogue": [],
  "not_with_majors": []

@@ -104,6 +104,12 @@ Each entry: the question, where it comes from, and what HCplanner does until it 
 
 37. **Classics: Archaeology and History** (p.76): the listed courses add to 10.5 (CLA 401 is 0.5, CLA 499 is 1) but the total says 11.5 major courses. Which is right? HCplanner follows the list. (The Language and Literature total, 9.5, matches its list only if CLA 499 is 1 unit; HCplanner now uses 1.)
 
+38. **Health and Movement Studies** (p.125): "any two of the following: PSY 231, 300-level KIP course, 300-level HMS course". May both be KIP (or both HMS) courses, or must they be two different items? HCplanner allows any two and prints a note (independent judge, Dec 1: wording leans to two different items).
+
+39. **Art and Design drawing sequence** (p.58; for the Art department): ARTD 126 is required on its own and is also the first course of the drawing sequence (126, 226, 326). How does a drawing student reach "Total of 12.5 major courses"? HCplanner does not plan the drawing sequence and prints a note.
+
+40. **Environmental Studies minor** (p.110): "three electives from at least two different academic divisions". What are Hanover's academic divisions, and which division is each of ANTH, BIO, BUSN, ECO, ENG, GEO, PHI, PLS in? HCplanner checks two departments and prints a note.
+
 ## F. Data the planner needs (not wording questions)
 
 23. **Which term each course is actually offered** (two or three years of class schedules). HCplanner assumes any

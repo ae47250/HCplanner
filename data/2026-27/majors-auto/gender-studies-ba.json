@@ -39,7 +39,11 @@
     "SOC 348",
     "THS 227",
     "THS 321",
-    "THS 326"
+    "THS 326",
+    "HIS 255",
+    "SOC 225",
+    "SPA 329",
+    "SPA 429"
    ],
    "min_at_level": [
     {
@@ -54,5 +58,12 @@
  ],
  "tracks": null,
  "unparsed": [],
- "approximations": []
+ "approximations": [
+  {
+   "groupId": "gender-studies-ba:47",
+   "notes": [
+    "HAND CORRECTION (not read by the converter): Catalogue p.115 lists HIS 255, SOC 225, SPA 329 and SPA 429 too; they have no 2026-27 course entry, so the card left them out. Kept here (as in the Gender Studies minor) so a plan that uses one is accepted; a plan that names one gets the NO CATALOGUE ENTRY note (GPT review 3-F33, Dec 1 2026)."
+   ]
+  }
+ ]
 }

@@ -28,7 +28,7 @@
    ],
    "label": "four more, one at the 300 level",
    "include_named": true,
-   "min_at_level": [
+   "min_at_exact_level": [
     {
      "level": 300,
      "n": 1

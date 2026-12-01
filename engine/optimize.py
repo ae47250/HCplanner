@@ -224,7 +224,9 @@ def build_slots(slots, tag):
         if s.get("max_100_level") is not None:
             P += pulp.lpSum(m[(c, s["id"])] for c in pool if level(c) == 100) <= s["max_100_level"]
         for ml in s.get("min_at_level", []):  # at least n courses at level L or above
-            P += pulp.lpSum(m[(c, s["id"])] for c in pool if level(c) >= ml["level"]) >= ml["n"]
+            # "with": also count courses filling these other lines ("four of the six elective units", Engineering Science)
+            _with = [v for (c, sid), v in m.items() if sid in ml.get("with", []) and level(c) >= ml["level"]]
+            P += pulp.lpSum(m[(c, s["id"])] for c in pool if level(c) >= ml["level"]) + pulp.lpSum(_with) >= ml["n"]
         for ml in s.get("min_at_exact_level", []):  # at least n courses at exactly level L ("two at the 200 level")
             P += pulp.lpSum(m[(c, s["id"])] for c in pool if level(c) == ml["level"]) >= ml["n"]
         if s.get("max_per_department"):  # "no more than two of which can be from the same department"
@@ -539,6 +541,11 @@ for n_ in (CERT or {}).get("notes", []):
     notes.append(f"CERTIFICATE {n_}")
 for a in major.get("approximations", []):
     notes.append(f"APPROXIMATION in {a['groupId']}: " + "; ".join(a["notes"]))
+for mn in MINORS:  # minor notes never printed before Dec 1 2026 (found while checking GPT review 6/judge case 5)
+    for u in mn.get("unparsed", []):
+        notes.append(f"MINOR REQUIREMENT NOT MODELLED ({mn['name']}): {u['text']} (reason: {u['reason']})")
+    for a_ in mn.get("approximations", []):
+        notes.append(f"APPROXIMATION in the {mn['name']} minor: {a_}")
 if sched_rows is None:
     for c_, n_ in REPEAT.items():
         notes.append(f"REPEATED COURSE: the program requires {c_} {n_} times ({units(c_) * n_:g} units in total); all {n_} times are counted in the units.")

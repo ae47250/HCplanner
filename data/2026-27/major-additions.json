@@ -162,9 +162,7 @@
    "engineering-science-ba:66"
   ],
   "source": "catalogue (Engineering Science BA)",
-  "approximations": [
-   "'Four of the six elective units at the 300 level or above' is planned as at least four of the five Engineering units at the 300 level, so the rule holds whatever Math & Basic Science elective is chosen (corrected Nov 30, 2026 after the independent catalogue check; was three)."
-  ],
+  "approximations": [],
   "slots": [
    {
     "id": "add-engineering-units",
@@ -177,7 +175,10 @@
     "min_at_level": [
      {
       "level": 300,
-      "n": 4
+      "n": 4,
+      "with": [
+       "65"
+      ]
      }
     ],
     "source": "engineering-science-ba:66"
@@ -223,7 +224,6 @@
     "type": "choose",
     "n": 1,
     "courses": [
-     "GER 201",
      "GER 217",
      "GER 218",
      "GER 223",
@@ -272,7 +272,6 @@
     "type": "choose",
     "n": 3,
     "courses": [
-     "GER 201",
      "GER 217",
      "GER 218",
      "GER 223",
@@ -316,7 +315,7 @@
   ],
   "source": "catalogue p.125",
   "approximations": [
-   "'Any two of: PSY 231; a 300-level KIP course; a 300-level HMS course' is planned as any two from that combined list."
+   "'Any two of the following: PSY 231, 300-level KIP course, 300-level HMS course' (p.125) is planned as any two from that pool, so two KIP or two HMS courses can be chosen; the wording may mean two different items. Confirm with the advisor (Registrar question 38)."
   ],
   "slots": [
    {
@@ -471,14 +470,13 @@
   ],
   "source": "catalogue p.117, 161, 172-173",
   "approximations": [
-   "'The four electives must come from at least two different disciplines' is planned as these three from at least two departments.",
    "The line prints GEO 336 for Geomorphology; the course entry is GEO 335, used here."
   ],
   "slots": [
    {
     "id": "add-three-electives",
     "type": "choose",
-    "n": 3,
+    "n": 4,
     "courses": [
      "ARTD 224",
      "BIO 225",
@@ -501,11 +499,19 @@
      "SOC 236",
      "SOC 238",
      "SOC 338",
-     "THS 237"
+     "THS 237",
+     "GEO 334"
     ],
     "min_departments": 2,
-    "label": "three more electives from the list",
-    "source": "sustainability-studies-ba:65"
+    "label": "four electives from the list, from at least two disciplines, one of them a 300-level course from the sequences list",
+    "source": "sustainability-studies-ba:65",
+    "min_at_exact_level": [
+     {
+      "level": 300,
+      "n": 1
+     }
+    ],
+    "replaces": "64"
    }
   ]
  },
@@ -628,6 +634,16 @@
  "mathematics-ba": {
   "approximations": [
    "TEACHING CERTIFICATION (catalogue p.138): 'Candidates for secondary teaching certification in Mathematics must include MAT 339.' If you plan to teach, choose MAT 339 as one of your electives."
+  ]
+ },
+ "art-and-design-ba": {
+  "covers": [
+   "art-and-design-ba:59"
+  ],
+  "source": "catalogue p.58",
+  "slots": [],
+  "approximations": [
+   "The drawing sequence (ARTD 126, 226, 326) is not planned: ARTD 126 is already required on its own, so a drawing student would be one course short of 'Total of 12.5 major courses' (p.58). A student who wants drawing should ask the department how to reach the total (Registrar question 39)."
   ]
  }
 }

@@ -227,3 +227,9 @@ When the automatic converter cannot read a card line but the card text plainly s
   Engineering BS marked as having no printed total (the card had picked up the Engineering Core's "Total of 10").
 - Open (Registrar questions 36-37): Business TDM can total 12.5 with ENGR 101; Classics Archaeology and History's list
   adds to 10.5, not the printed 11.5.
+
+## GPT full review of the requirements map (Dec 1, 2026)
+- Six blind ChatGPT reviews (all 119 program entries, with the cited catalogue pages); 361 findings triaged against
+  the code; judge on 5 disputed readings. Record and fixes: `results/gpt-review-2026-12-01/README.md`.
+- Engine: minor notes now print; `min_at_level` accepts `"with": [line ids]` to count another line's course
+  (Engineering Science "four of the six elective units"). Oracle checks the same.

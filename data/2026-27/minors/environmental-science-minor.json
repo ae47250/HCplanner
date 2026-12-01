@@ -28,7 +28,23 @@
     "AST"
    ],
    "label": "four natural science courses, at most two 16X",
-   "max_100_level": 2,
+   "max_from": {
+    "courses": [
+     "AST 165",
+     "AST 166",
+     "BIO 160",
+     "BIO 161",
+     "BIO 165",
+     "CHE 160",
+     "CHE 161",
+     "GEO 160",
+     "GEO 167",
+     "GEO 168",
+     "PHY 161",
+     "PHY 162"
+    ],
+    "n": 2
+   },
    "source": "environmental-science-minor: catalogue p.109"
   }
  ],

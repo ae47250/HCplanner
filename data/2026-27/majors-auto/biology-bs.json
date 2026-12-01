@@ -93,6 +93,24 @@
     ],
     [
      [
+      "GEO 167",
+      "GEO 168"
+     ],
+     [
+      "GEO 222",
+      "GEO 225",
+      "GEO 235",
+      "GEO 240",
+      "GEO 263",
+      "GEO 321",
+      "GEO 324",
+      "GEO 328",
+      "GEO 335",
+      "GEO 337"
+     ]
+    ],
+    [
+     [
       "KIP 215"
      ],
      [
@@ -133,7 +151,7 @@
   {
    "groupId": "biology-bs:74",
    "notes": [
-    "dropped unreadable group(s): ['GEO 16x + a 200- or 300-level GEO course']"
+    "HAND CORRECTION (not read by the converter): Catalogue p.66: 'GEO 16x and either a 200- or 300-level GEO course' is one of the pairs; the card's parse dropped it (GPT review 1-F26, Dec 1 2026). Planned with the GEO courses that have a catalogue entry: GEO 167 or 168, then one of GEO 222, 225, 235, 240, 263, 321, 324, 328, 335, 337."
    ]
   }
  ]

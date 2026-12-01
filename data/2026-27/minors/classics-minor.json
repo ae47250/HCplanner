@@ -43,7 +43,7 @@
     "CLA 225"
    ],
    "include_named": true,
-   "min_at_level": [
+   "min_at_exact_level": [
     {
      "level": 300,
      "n": 1

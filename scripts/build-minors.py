@@ -110,7 +110,7 @@ minor("classics-minor", "Classics", 76, quote("Minor: CLA 225; CLA 251 or CLA 25
     all_("required", ["CLA 225"], "CLA 225"),
     choose("history", 1, ["CLA 251", "CLA 252"], "CLA 251 or CLA 252"),
     dept("more", 3, ["CLA", "LAT", "GRE"], "three more Classical Studies, Latin or Greek courses, one at the 300 level",
-         exclude=["LAT 115", "LAT 116", "GRE 115", "GRE 116", "CLA 225"], include_named=True, min_at_level=[{"level": 300, "n": 1}])],
+         exclude=["LAT 115", "LAT 116", "GRE 115", "GRE 116", "CLA 225"], include_named=True, min_at_exact_level=[{"level": 300, "n": 1}])],  # "one of which must be at the 300-level" (GPT review 5-F10)
     max_shared=1, max_shared_source=SAME, not_with_majors=["classical-studies-ba"])
 
 minor("communication-minor", "Communication", 80, quote("Minor: Any five Communication units.", "Minor: Any five Communication units."), [
@@ -120,9 +120,9 @@ minor("communication-minor", "Communication", 80, quote("Minor: Any five Communi
 CSALT = ["GEO 221", "MAT 220", "MAT 243"]
 minor("computer-science-minor", "Computer Science", 84, quote("Minor: Computer Science courses—220; 223", "Total of 5 minor courses."), [
     all_("required", ["CS 220", "CS 223"], "CS 220 and 223"),
-    choose("more", 3, level_list("CS", 200, 400, extra=["CS 320", "CS 321"] + CSALT, exclude=["CS 220", "CS 223"]), "three more CS units at the 200 level or above (one may be GEO 221, MAT 220 or MAT 243)",
+    choose("more", 3, level_list("CS", 200, 400, extra=["CS 320", "CS 321"] + CSALT, exclude=["CS 220", "CS 223", "CS 461"]), "three more CS units at the 200 level or above (one may be GEO 221, MAT 220 or MAT 243)",
            max_from={"courses": CSALT, "n": 1})],
-    approximations=["Special topics, directed study, internship and thesis courses (CS 260, 307, 357, 360, 370, 408, 409, 471) are not planned; they need permission or a topic decision."],
+    approximations=["Special topics, directed study, internship and thesis courses (CS 260, 307, 357, 360, 370, 408, 409, 471) are not planned; they need permission or a topic decision. CS 461 is left out: it requires being a computer science major (catalogue p.87)."],
     not_with_majors=["computer-science-ba", "computer-science-bs"])
 
 minor("creative-writing-minor", "Creative Writing", 87, quote("Minor: One course in modern and contemporary literature", "Total of five courses."), [
@@ -147,7 +147,8 @@ minor("english-minor", "English", 103, quote("Minor: English courses – Five co
 
 minor("environmental-science-minor", "Environmental Science", 109, quote("Minor: ENV 201(must first be taken", "Total of 5.5 courses."), [
     all_("seminars", ["ENV 201", "ENV 265", "ENV 401"], "ENV 201, 265, 401"),
-    dept("science", 4, ["BIO", "CHE", "GEO", "PHY", "AST"], "four natural science courses, at most two 16X", max_100_level=2)],
+    dept("science", 4, ["BIO", "CHE", "GEO", "PHY", "AST"], "four natural science courses, at most two 16X",
+         max_from={"courses": ["AST 165", "AST 166", "BIO 160", "BIO 161", "BIO 165", "CHE 160", "CHE 161", "GEO 160", "GEO 167", "GEO 168", "PHY 161", "PHY 162"], "n": 2})],  # "no more than two 16X courses", not all 100-level (GPT review 5-F22)
     not_with_majors=["environmental-science-ba"],
     unparsed=[{"text": "Students majoring in a natural science must take the minor's courses outside their major's discipline.", "reason": "not modelled; the advisor checks it"}],
     approximations=["'No more than two 16X courses' is modelled as no more than two 100-level courses.", "ENV 401 must be taken in the senior year and ENV 201 in Years 1-2 (catalogue pp.109-110); the term plan places them so."])
@@ -159,7 +160,7 @@ minor("environmental-studies-minor", "Environmental Studies", 110, quote("Minor:
     choose("electives", 3, ["ANTH 334", "BIO 214", "BIO 225", "BIO 227", "BIO 234", "BUSN 328", "ECO 337", "ECO 224", "GEO 222", "GEO 235", "GEO 240", "GEO 335", "GEO 337", "ENG 179", "PHI 214", "PHI 264", "PLS 321",
                                     "ECO 221", "PLS 213", "SOC 231", "BIO 161", "BIO 165", "GEO 167", "GEO 168"], "three electives from at least two departments", min_departments=2)],
     unparsed=[{"text": "No more than two elective courses in the minor can also meet the student's Hanover Core or CCRs/ACEs courses.", "reason": "not modelled; the advisor checks it"}],
-    approximations=["'At least two different academic divisions' is modelled as at least two departments."])
+    approximations=["'At least two different academic divisions' is modelled as at least two departments; the catalogue does not list the divisions, so two natural-science departments (e.g. BIO and GEO) may not meet it. Check with the advisor (Registrar question 40)."])
 
 FILM = ["COM 164", "COM 242", "COM 250", "PSY 250", "COM 243", "FRE 222", "FRE 312", "GER 222", "GER 322", "ML 161", "SPA 321", "THR 115", "THR 215", "THR 343"]
 minor("film-studies-minor", "Film Studies", 111, quote("Minor: At least five course units from among the following COM 164", "Total of 5 courses."), [
@@ -275,7 +276,7 @@ minor("physics-minor", "Physics", 151, quote("Minor: Physics courses – Any fiv
 
 minor("political-science-minor", "Political Science", 153, quote("Minor: A 100-level Political Science course", "Total of 5 minor courses."), [
     dept("intro", 1, ["PLS"], "a 100-level Political Science course (not PLS 160)", only_level=100, exclude=["PLS 160"]),
-    dept("four", 4, ["PLS"], "four more, one at the 300 level", include_named=True, min_at_level=[{"level": 300, "n": 1}])],
+    dept("four", 4, ["PLS"], "four more, one at the 300 level", include_named=True, min_at_exact_level=[{"level": 300, "n": 1}])],  # "at least one at the 300 level" (GPT review 6-F8)
     not_with_majors=["political-science-ba"])
 
 minor("psychology-minor", "Psychology", 156, quote("Minor: Psychology courses – 111; 220", "Total of 6 minor courses."), [

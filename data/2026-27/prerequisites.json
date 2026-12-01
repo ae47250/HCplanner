@@ -1349,10 +1349,18 @@
  },
  "DSCI 452": {
   "text": "Permission of instructor",
-  "all_of": [],
+  "all_of": [
+   [
+    "DSCI 451"
+   ]
+  ],
   "unparsed": [
    "Permission of instructor"
-  ]
+  ],
+  "assumed": [
+   "Catalogue: DSCI 452 is the 'Second part of a two-course sequence, with DSCI 451', so 451 is planned in an earlier term."
+  ],
+  "hand_checked": true
  },
  "ECO 213": {
   "text": "113; MAT 113 or MAT 121",

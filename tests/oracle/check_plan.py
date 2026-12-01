@@ -164,7 +164,8 @@ def check_program(label, spec, track, assign, problems):
         if s.get("max_100_level") is not None and sum(1 for c in got if level(c) == 100) > s["max_100_level"]:
             problems.append(f"{label}: '{s['id']}' allows at most {s['max_100_level']} 100-level course(s) ({src})")
         for ml in s.get("min_at_level", []):
-            if sum(1 for c in got if level(c) >= ml["level"]) < ml["n"]:
+            other = [c for c, sid in assign.items() if sid in ml.get("with", [])]  # counted together with these lines
+            if sum(1 for c in got + other if level(c) >= ml["level"]) < ml["n"]:
                 problems.append(f"{label}: '{s['id']}' needs {ml['n']} at {ml['level']}-level or above ({src})")
         if s.get("max_per_department"):
             for d_ in {dept(c) for c in got}:

@@ -76,7 +76,7 @@ Catalogue total: "Total of 14 major courses, plus 3 cognates = 17." · planned: 
 |---|---|---|---|
 | Chemistry core: CHE 161 Principles of Chemistry I, CHE 185 Principles of Chemistry II, CHE 221 Organic Chemistry I, CHE 222 Organic Chemistry II, CHE 341 Biochemistry I, CHE 342 Biochemistry II. | all of CHE 161, CHE 185, CHE 221, CHE 222, CHE 341, CHE 342 | 65 | counted |
 | Chemistry elective (choose 1): one of CHE 225 Analytical Chemistry or CHE 311 Phys. Chem: Chemical Thermodynamics or CHE 324 Inorganic Chemistry: Structure. | 1 of CHE 225, CHE 311, CHE 324 | 65 | counted |
-| One additional chemistry elective: one additional elective at the 300 level, excluding 308, 309, and 372. | 1 CHE course(s), not CHE 308, CHE 309, CHE 372 | 65 | counted |
+| One additional chemistry elective: one additional elective at the 300 level, excluding 308, 309, and 372. | 1 CHE course(s) at the 300 level, not CHE 308, CHE 309, CHE 372 | 65 | counted |
 | Biology core: BIO 161 Ecology and Evolution, BIO 185 Cell and Molecular Biology, BIO 221 Genetics. | all of BIO 161, BIO 185, BIO 221 | 65 | counted |
 | Biology elective (choose 1): one of BIO 314 Molecular Biology or BIO 336 Cell Biology. | 1 of BIO 314, BIO 336 | 65 | counted |
 | Additional biology elective (choose 1): one of BIO 223 General Microbiology or BIO 235 Comparative Anatomy & Physiology or BIO 313 Plant Anatomy and Physiology or BIO 314 Molecular Biology or BIO 326 Developmental Biology or BIO 332 Evolution or BIO 333 Microbiology or BIO 334 Virology or BIO 335 Pr | 1 of BIO 223, BIO 235, BIO 313, BIO 314, BIO 326, BIO 332, BIO 333, BIO 334, BIO 335, BIO 336 | 65 | counted |
@@ -93,7 +93,7 @@ Catalogue total: "Total of 9 major course credits, plus 2 cognates = 11 units." 
 |---|---|---|---|
 | Core biology: BIO 161 Ecology and Evolution, BIO 185 Cell and Molecular Biology, BIO 221 Genetics. | all of BIO 161, BIO 185, BIO 221 | 65-66 | counted |
 | Culminating experience: BIO 462 Research Methods in Biology. | all of BIO 462 | 65, 68 | counted |
-| Electives: five other BIO courses, two of which must be at the 300 level, but not 307, 308, 309, 357, 370 or 380. | 5 BIO course(s), not BIO 307, BIO 308, BIO 309, BIO 357, BIO 370, BIO 380 | 65 | counted |
+| Electives: five other BIO courses, two of which must be at the 300 level, but not 307, 308, 309, 357, 370 or 380. | 5 BIO course(s), not BIO 307, BIO 308, BIO 309, BIO 357, BIO 370, BIO 380 (at least 2 at the 300 level) | 65 | counted |
 | Chemistry cognates (course from another department): CHE 161 Principles of Chemistry I, CHE 185 Principles of Chemistry II. Note: Catalogue: "Chemistry 161 or equivalent; CHE 185". | all of CHE 161, CHE 185 | 65, 73 | approximated |
 
 ### Biology (BS)
@@ -104,10 +104,10 @@ Catalogue total: "Total of 11 major courses, plus 7 cognates = 18 units. No more
 |---|---|---|---|
 | Core biology: BIO 161 Ecology and Evolution, BIO 185 Cell and Molecular Biology, BIO 221 Genetics, BIO 231 Biodiversity. | all of BIO 161, BIO 185, BIO 221, BIO 231 | 65-67 | counted |
 | Culminating experience: BIO 462 Research Methods in Biology. | all of BIO 462 | 65, 68 | counted |
-| Electives: six other BIO courses, two of which must be at the 300 level, but not 301, 307, 308, 309, 357, 370 or 380. | 6 BIO course(s), not BIO 301, BIO 307, BIO 308, BIO 309, BIO 357, BIO 370, BIO 380 | 65 | counted |
+| Electives: six other BIO courses, two of which must be at the 300 level, but not 301, 307, 308, 309, 357, 370 or 380. | 6 BIO course(s), not BIO 301, BIO 307, BIO 308, BIO 309, BIO 357, BIO 370, BIO 380 (at least 2 at the 300 level) | 65 | counted |
 | Chemistry cognates (course from another department): CHE 161 Principles of Chemistry I, CHE 185 Principles of Chemistry II, CHE 221 Organic Chemistry I, CHE 222 Organic Chemistry II. Note: Catalogue: "CHE 161 or equivalent, 185, 221 and 222". | all of CHE 161, CHE 185, CHE 221, CHE 222 | 65-66, 73-74 | approximated |
 | Math cognate (course from another department): MAT 121 Calculus I. | all of MAT 121 | 66, 139 | counted |
-| Cognate pair (choose 1 pair) (course from another department): choose one pair: CHE 341 + CHE 342; CS 220 + CS 223 or CS 229; GEO 16x + a 200- or 300-level GEO course; KIP 215 + KIP 230; PHY 161 + PHY 185; PSY 162 + PSY 164. | one of: CHE 341 + CHE 342 / CS 220 + CS 223/CS 229 / KIP 215 + KIP 230 / PHY 161 + PHY 185 / PSY 162 + PSY 164 | 66 | approximated |
+| Cognate pair (choose 1 pair) (course from another department): choose one pair: CHE 341 + CHE 342; CS 220 + CS 223 or CS 229; GEO 16x + a 200- or 300-level GEO course; KIP 215 + KIP 230; PHY 161 + PHY 185; PSY 162 + PSY 164. | one of: CHE 341 + CHE 342 / CS 220 + CS 223/CS 229 / GEO 167/GEO 168 + GEO 222/GEO 225/GEO 235/GEO 240/GEO 263/GEO 321/GEO 324/GEO 328/GEO 335/GEO 337 / KIP 215 + KIP 230 / PHY 161 + PHY 185 / PSY 162 | 66 | approximated |
 
 ### Business (BA) – Business (no track)
 
@@ -122,7 +122,7 @@ Catalogue total: "Total of 11 units." · planned: 11 units
 | Internship or alternative (choose 1): one of BUSN 357 Project-Based Internship or BUSN 323 Investments or BUSN 326 Managerial Accounting or BUSN 329 Personal Financial Management or BUSN 351 Business Analytics. Note: BUSN 357 itself needs a 2.50 career GPA at the end of the fall term of junior year  | 1 of BUSN 357, BUSN 323, BUSN 326, BUSN 329, BUSN 351 | 69, 72 | counted |
 | Marketing (choose 1): one of BUSN 335 Strategic Marketing Management or BUSN 352 Marketing and Promotions. | 1 of BUSN 335, BUSN 352 | 69 | counted |
 | Statistics (choose 1) (course from another department): one of MAT 217 Applied Statistics or MAT 327 Probability & Statistics or ECO 257 Quantitative Meth. for Bus/Eco or PSY 217 Statistical Analysis. | 1 of MAT 217, MAT 327, ECO 257, PSY 217 | 69 | counted |
-| One more BUSN elective: one additional BUSN elective. |  | 69 | counted |
+| One more BUSN elective: one additional BUSN elective. | 1 BUSN course(s) | 69 | counted |
 
 ### Business (BA) – Analytics
 
@@ -223,7 +223,7 @@ Catalogue total: "Total of 10 major courses, plus 3 cognates = 13." · planned: 
 | Core chemistry: CHE 161 Principles of Chemistry I, CHE 185 Principles of Chemistry II, CHE 221 Organic Chemistry I, CHE 222 Organic Chemistry II, CHE 225 Analytical Chemistry. | all of CHE 161, CHE 185, CHE 221, CHE 222, CHE 225 | 73–74 | counted |
 | Physical chemistry (choose 1): one of CHE 311 Phys. Chem: Chemical Thermodynamics or CHE 312 Phys. Chemistry: Quantum Chemistry. Note: Both are marked "Offered alternate years." | 1 of CHE 311, CHE 312 | 73-74 | counted |
 | Computational or inorganic chemistry (choose 1): one of CHE 314 Computational Chemistry or CHE 323 Inorganic Chemistry: Reactivity. | 1 of CHE 314, CHE 323 | 73–75 | counted |
-| Electives: two additional electives at the 300-level not including 307, 308, 309, or 357. | 2 CHE course(s), not CHE 307, CHE 308, CHE 309, CHE 357 | 73 | approximated |
+| Electives: two additional electives at the 300-level not including 307, 308, 309, or 357. | 2 CHE course(s) at the 300 level, not CHE 307, CHE 308, CHE 309, CHE 357 | 73 | approximated |
 | Senior thesis (choose 1): one of CHE 471 Senior Thesis or CHE 472 Senior Thesis. | 1 of CHE 471, CHE 472 | 73, 75 | counted |
 | Math cognate (course from another department): MAT 121 Calculus I. | all of MAT 121 | 73, 139 | counted |
 | Physics cognate, first course (choose 1) (course from another department): one of PHY 161 General Physics I or PHY 162 Introductory Mechanics. | 1 of PHY 161, PHY 162 | 73, 151 | counted |
@@ -239,7 +239,7 @@ Catalogue total: "Total of 13 major courses, plus 4 cognates = 17." · planned: 
 | Directed research (choose 1): one of CHE 308 Directed Research or CHE 309 Directed Research. Note: Catalogue: "two semesters of 308 or one semester of 309". CHE 308 is 0.25 unit and CHE 309 is 0.50 unit, so either route adds 0.50 unit (worked out). | all of CHE 309 | 73-74 | approximated |
 | Computational or inorganic chemistry (choose 1): one of CHE 314 Computational Chemistry or CHE 323 Inorganic Chemistry: Reactivity. | 1 of CHE 314, CHE 323 | 73 | counted |
 | Four electives from this list: choose 4 of CHE 311 Phys. Chem: Chemical Thermodynamics or CHE 312 Phys. Chemistry: Quantum Chemistry or CHE 324 Inorganic Chemistry: Structure or CHE 325 Instrumental Analysis or CHE 341 Biochemistry I. | 4 of CHE 311, CHE 312, CHE 324, CHE 325, CHE 341 | 73 | counted |
-| One additional elective: one additional elective at the 300-level not including 307, 308, 309, or 357. | 1 CHE course(s), not CHE 307, CHE 308, CHE 309, CHE 357 | 73 | approximated |
+| One additional elective: one additional elective at the 300-level not including 307, 308, 309, or 357. | 1 CHE course(s) at the 300 level, not CHE 307, CHE 308, CHE 309, CHE 357 | 73 | approximated |
 | Senior research: CHE 409 Senior Research. | all of CHE 409 | 73 | counted |
 | Senior thesis: CHE 472 Senior Thesis is laboratory research based and required for the BS. | all of CHE 472 | 73,75 | counted |
 | Math cognates (course from another department): MAT 121 Calculus I, MAT 122 Calculus II. The Chemistry BS list prints “MMAT 121; MAT 122”; the separate MAT 121 course entry and the Chemistry BA cognates support reading “MMAT” as a typographical error, which is our interpretation. | all of MAT 121, MAT 122 | 73,139 | approximated |
@@ -271,7 +271,7 @@ Catalogue total: "Total of 9.5 major courses." · planned: 9.5 units
 | Seminar for Majors: CLA 401 (0.5 unit). | all of CLA 401 | 76 | counted |
 | Culminating experience: CLA 471 Senior Thesis. | all of CLA 471 | 76 | counted |
 | Major Comprehensive Evaluation: CLA 499, with a passing grade. | all of CLA 499 | 76 | counted |
-| Two 300-level courses in Greek and/or Latin. The catalogue prints no list of specific courses for this requirement. | 2 GRE/LAT course(s) | 76 | approximated |
+| Two 300-level courses in Greek and/or Latin. The catalogue prints no list of specific courses for this requirement. | 2 GRE/LAT course(s) at the 300 level | 76 | approximated |
 | other appropriate course set by the Classical Studies Department | 4 unnamed course(s), chosen with the department | catalogue p.75-76 | unnamed — The catalogue prints no list for these lines; they are planned as unnamed courses chosen with the Classical Studies Department. |
 
 ### Communication (BA) – Communication (general)
@@ -301,7 +301,7 @@ Catalogue total: "Total of 12 units." · planned: 12 units
 | Required: COM 246 Writing for PR and Advertising, COM 251 American Journalism, COM 320 Persuasive Communication, COM 324 Rhetorical Theory. | all of COM 246, COM 251, COM 320, COM 324 | 79,80 | counted |
 | Choose 1: one of COM 328 Cross-Cultural Communication or COM 350 Communication Law & Public Policy. | 1 of COM 328, COM 350 | 79,80 | counted |
 | Three more courses (choose 3): choose 3 of COM 211 Public Communication or COM 242 Visual Communication or COM 240 Survey of Mass Media or COM 243 Video Production or COM 251 American Journalism or COM 318 Media Literacy or COM 319 Organizational Communication or COM 323 Gender and Communication or  | 3 of COM 211, COM 242, COM 240, COM 243, COM 251, COM 318, COM 319, COM 323, COM 325, COM 327, COM 328, COM 342, COM 350, COM 351 … | 79,80 | counted |
-| One more 300-level Communication elective (COM 357 recommended): one additional 300-level communication elective. | 1 COM course(s) | 79,80 | counted |
+| One more 300-level Communication elective (COM 357 recommended): one additional 300-level communication elective. | 1 COM course(s) at the 300 level | 79,80 | counted |
 
 ### Communication (BA) – Media
 
@@ -316,7 +316,7 @@ Catalogue total: "Total of 12 units." · planned: 12 units
 | Choose 1: one of COM 342 Multimedia Journalism or COM 350 Communication Law & Public Policy. | 1 of COM 342, COM 350 | 79,80 | counted |
 | One of: one of COM 164 War & Upheaval through Film or COM 240 Survey of Mass Media or COM 250 The Rhetoric of Film or COM 318 Media Literacy or COM 320 Persuasive Communication or COM 321 Media Criticism or COM 325 Political Rhetoric and Campaigns or COM 350 Communication Law & Public Policy or ARTD | 1 of COM 164, COM 240, COM 250, COM 318, COM 320, COM 321, COM 325, COM 350, ARTD 224, ENG 181, THR 115 | 79,80 | counted |
 | Four more units (four units, at least two at 300/400 level; COM 357 Internship recommended): choose four units from COM 049 Media Production Participation or COM 101 Media Production Skills or COM 210 Graphic Design I or COM 243 Video Production or COM 246 Writing for PR and Advertising or COM 251 A | 4 of COM 049, COM 101, COM 210, COM 243, COM 246, COM 251, COM 342, COM 345, COM 351, COM 357, ARTD 213, ARTD 237, ARTD 310, ARTD 313 … (at least 2 at the 300 level or above) | 79,80 | counted |
-| One more 300-level Communication elective: one additional 300-level Communication elective. | 1 COM course(s) | 79,80 | counted |
+| One more 300-level Communication elective: one additional 300-level Communication elective. | 1 COM course(s) at the 300 level | 79,80 | counted |
 | Culminating experience: COM 463 Advanced Practicum. | all of COM 463 | 79,80 | counted |
 
 ### Communication (BA) – Sports and Media
@@ -361,7 +361,7 @@ Catalogue total: "Total of 11.5 major courses plus 1 cognate = 12.5 units." · p
 | Networks or operating systems (choose 1): one of CS 340 Computer Networks or CS 345 Operating Systems. | 1 of CS 340, CS 345 | 83,84 | counted |
 | Culminating experience: CS 461 Senior Seminar. | all of CS 461 | 83,84 | counted |
 | Comprehensive evaluation (passing grade, 0.5 unit): CS 497 Major Comprehensive Evaluation. | all of CS 497 | 83,84 | counted |
-| Additional computer science courses: three additional computer science credits at or above the 200 level, with at least two at or above the 300 level. | 3 CS course(s) (at least 2 at the 300 level or above) | 83,84 | counted |
+| Additional computer science courses: three additional computer science credits at or above the 200 level, with at least two at or above the 300 level. | 3 CS course(s) (at least 2 at the 300 level or above; each at the 200 level or above) | 83,84 | counted |
 | Math cognate (course from another department): MAT 243 Discrete Mathematics I. | all of MAT 243 | 83,84 | counted |
 
 ### Computer Science (BS)
@@ -376,7 +376,7 @@ Catalogue total: "Total of 12.5 major courses plus 7 cognates = 19.5 units.." ·
 | Apps (choose 1): one of CS 323 Mobile Application Development or CS 325 Web Application Development. | 1 of CS 323, CS 325 | 83,84 | counted |
 | Culminating experience: CS 461 Senior Seminar. | all of CS 461 | 83,84 | counted |
 | Comprehensive evaluation (passing grade, 0.5 unit): CS 497 Major Comprehensive Evaluation. | all of CS 497 | 83,84 | counted |
-| One more computer science course: one additional computer science credit at or above the 200 level. | 1 CS course(s) | 83,84 | counted |
+| One more computer science course: one additional computer science credit at or above the 200 level. | 1 CS course(s) (each at the 200 level or above) | 83,84 | counted |
 | Math cognates (course from another department): MAT 121 Calculus I, MAT 122 Calculus II, MAT 243 Discrete Mathematics I. | all of MAT 121, MAT 122, MAT 243 | 83,84 | counted |
 | Two more math cognates (choose 2) (course from another department): choose 2 of MAT 224 Linear Algebra or MAT 320 Introduction to Number Theory or MAT 327 Probability & Statistics or MAT 343 Discrete Mathematics II. | 2 of MAT 224, MAT 320, MAT 327, MAT 343 | 83,84 | counted |
 | Science pair (choose 1 pair) (course from another department): choose one pair: BIO 161 + BIO 185; CHE 161 + CHE 185; one of GEO 161, 162, 163 + one of GEO 224, 323, 327, 328, 334; one of BIO 165, 185, KIP 161 + KIP 215; PHY 162 + PHY 186; PSY 162 + PSY 164. | one of: BIO 161 + BIO 185 / CHE 161 + CHE 185 / GEO 161/GEO 162/GEO 163 + GEO 224/GEO 323/GEO 327/GEO 328/GEO 334 / BIO 165/BIO 185/KIP 161 + KIP 215 / PHY 162 + PHY 186 / PSY 162 + PSY 164 | 83,84 | counted |
@@ -409,7 +409,7 @@ Catalogue total: "Total of 11 major courses, plus 1 cognate = 12." · planned: 1
 | Statistics (choose 1): one of ECO 257 Quantitative Meth. for Bus/Eco or MAT 217 Applied Statistics or PSY 217 Statistical Analysis. | 1 of ECO 257, MAT 217, PSY 217 | 89 | counted |
 | Money/finance (choose 1): one of ECO 321 Money & Financial Markets or BUSN 323 Investments. Note: ECO 471 Senior Thesis, which the catalogue recommends for students heading to graduate school, needs ECO 321. | 1 of ECO 321, BUSN 323 | 89 | counted |
 | Culminating experience: ECO 461 Senior Seminar - Econometrics. | all of ECO 461 | 89 | counted |
-| Electives: any four other ECO courses, only one of which can be at the 100-level. |  (at most 1 at the 100 level) | 89 | counted |
+| Electives: any four other ECO courses, only one of which can be at the 100-level. | 4 ECO course(s) (at most 1 at the 100 level) | 89 | counted |
 | Cognate (math) (course from another department): one of MAT 113 Essential Precalculus or MAT 121 Calculus I. | 1 of MAT 113, MAT 121 | 89 | counted |
 
 ### Elementary Education (BA) – K-6 licensure
@@ -451,8 +451,8 @@ Catalogue total: "Total of 15 units in major plus 1 cognate courses = 16.5 units
 | Exploring the Arts: EDU 172 Exploring the Arts. | all of EDU 172 | 92-93 | counted |
 | Biology (choose 1): one of BIO 165 Concepts of Biology or BIO 161 Ecology and Evolution. Note: BIO 161 is open only to first-year students; BIO 165 is not open to students with prior credit in BIO 161 (course entries). | 1 of BIO 165, BIO 161 | 66, 92-93 | counted |
 | U.S. history cognate (choose 1) (course from another department): one of HIS 225 The History of the American Midwest or HIS 226 Abraham Lincoln and the American Dream or HIS 229 American Women's History or HIS 230 American Military History, 1600 to 1903 or HIS 231 American Military History, 1903 to  | 1 of HIS 225, HIS 226, HIS 227, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337 | 92-93, 127-128, 130 | approximated |
-| Added for K-6 licensure only (the catalogue calls these electives that "will be required"): EDU 310 Elementary Urban Experience, EDU 456 Student Teaching -Elementary School, MAT 212 Mathematics for Elementary School Teachers. Note: The same sentence also names MAT 213 Elementary Math Concepts, which | all of EDU 310, EDU 458, MAT 212, EDU 213 | 92-93, 96, 98, 139 | approximated |
-| Minor in an approved liberal arts area (not needed with a second major or the Teaching Diverse Learners Program): a minor of 5-6 courses, depending on the area selected. | all of EDU 206, EDU 207, EDU 252, EDU 254, EDU 255, EDU 256 | 92-93 | approximated |
+| Added for K-6 licensure, with EDU 458 Integrated Student Teaching in place of EDU 456 (catalogue p.92: EDU 458 'replaces EDU 455, 456, and 459 for the Mild Interventions candidate') (from card line: Added for K-6 licensure only (the catalogue calls these electives that "will be required"): EDU 310 E | all of EDU 310, EDU 458, MAT 212, EDU 213 | 92-93, 96, 98, 139 | approximated |
+| Teaching Diverse Learners courses (catalogue p.92: 'EDU 206, 207, 252, 254, 255 and 256'; 5 units, EDU 206 and 207 are 0.5 unit each) (from card line: Minor in an approved liberal arts area (not needed with a second major or the Teaching Diverse Learners Program): a mino…) | all of EDU 206, EDU 207, EDU 252, EDU 254, EDU 255, EDU 256 | 92-93 | approximated |
 
 ### Elementary Education (BA) – K-6 licensure + Teaching Diverse Learners courses instead of a minor
 
@@ -473,7 +473,7 @@ Catalogue total: "Total of 15 units in major plus 1 cognate courses = 16.5 units
 | Biology (choose 1): one of BIO 165 Concepts of Biology or BIO 161 Ecology and Evolution. Note: BIO 161 is open only to first-year students; BIO 165 is not open to students with prior credit in BIO 161 (course entries). | 1 of BIO 165, BIO 161 | 66, 92-93 | counted |
 | U.S. history cognate (choose 1) (course from another department): one of HIS 225 The History of the American Midwest or HIS 226 Abraham Lincoln and the American Dream or HIS 229 American Women's History or HIS 230 American Military History, 1600 to 1903 or HIS 231 American Military History, 1903 to  | 1 of HIS 225, HIS 226, HIS 227, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337 | 92-93, 127-128, 130 | approximated |
 | Added for K-6 licensure only (the catalogue calls these electives that "will be required"): EDU 310 Elementary Urban Experience, EDU 456 Student Teaching -Elementary School, MAT 212 Mathematics for Elementary School Teachers. Note: The same sentence also names MAT 213 Elementary Math Concepts, which | all of EDU 310, EDU 456, MAT 212, EDU 213 | 92-93, 96, 98, 139 | approximated |
-| Minor in an approved liberal arts area (not needed with a second major or the Teaching Diverse Learners Program): a minor of 5-6 courses, depending on the area selected. | all of EDU 206, EDU 207, EDU 252, EDU 254, EDU 255, EDU 256 | 92-93 | approximated |
+| Teaching Diverse Learners courses (catalogue p.92: 'EDU 206, 207, 252, 254, 255 and 256'; 5 units, EDU 206 and 207 are 0.5 unit each) (from card line: Minor in an approved liberal arts area (not needed with a second major or the Teaching Diverse Learners Program): a mino…) | all of EDU 206, EDU 207, EDU 252, EDU 254, EDU 255, EDU 256 | 92-93 | approximated |
 
 ### Elementary Education (BA) – No teaching licence (a minor is required)
 
@@ -513,7 +513,7 @@ Catalogue total: "Total of 15 units in major plus 1 cognate courses = 16.5 units
 | Exploring the Arts: EDU 172 Exploring the Arts. | all of EDU 172 | 92-93 | counted |
 | Biology (choose 1): one of BIO 165 Concepts of Biology or BIO 161 Ecology and Evolution. Note: BIO 161 is open only to first-year students; BIO 165 is not open to students with prior credit in BIO 161 (course entries). | 1 of BIO 165, BIO 161 | 66, 92-93 | counted |
 | U.S. history cognate (choose 1) (course from another department): one of HIS 225 The History of the American Midwest or HIS 226 Abraham Lincoln and the American Dream or HIS 229 American Women's History or HIS 230 American Military History, 1600 to 1903 or HIS 231 American Military History, 1903 to  | 1 of HIS 225, HIS 226, HIS 227, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337 | 92-93, 127-128, 130 | approximated |
-| Minor in an approved liberal arts area (not needed with a second major or the Teaching Diverse Learners Program): a minor of 5-6 courses, depending on the area selected. | all of EDU 206, EDU 207, EDU 252, EDU 254, EDU 255, EDU 256 | 92-93 | approximated |
+| Teaching Diverse Learners courses (catalogue p.92: 'EDU 206, 207, 252, 254, 255 and 256'; 5 units, EDU 206 and 207 are 0.5 unit each) (from card line: Minor in an approved liberal arts area (not needed with a second major or the Teaching Diverse Learners Program): a mino…) | all of EDU 206, EDU 207, EDU 252, EDU 254, EDU 255, EDU 256 | 92-93 | approximated |
 
 ### Secondary Education (BA) – 5-12 licensure
 
@@ -572,9 +572,9 @@ Catalogue total: "Total of 11 units in major plus 2 cognate courses = 13 units f
 | Assessment in a cultural context (taken with student teaching): EDU 403 Assessment in a Cultural Context. | all of EDU 403 | 93 | counted |
 | Culminating experience: EDU 461 Senior Seminar. | all of EDU 461 | 93 | counted |
 | Psychology cognate (course from another department): PSY 111 Basic Principles of Psychology. | all of PSY 111 | 93 | counted |
-| Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice. | all of EDU 458 | 93 | approximated |
-| Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice. | all of EDU 312 | 93 | approximated |
-| Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice. | all of EDU 206, EDU 207, EDU 254, EDU 256 | 93 | approximated |
+| Integrated Student Teaching (catalogue p.92: EDU 458 'replaces EDU 455, 456, and 459 for the Mild Interventions candidate') (from card line: Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the p…) | all of EDU 458 | 93 | approximated |
+| EDU 312 Secondary Urban Experience (certification, catalogue p.92) (from card line: Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the p…) | all of EDU 312 | 93 | approximated |
+| Teaching Diverse Learners courses (catalogue p.92: EDU 206, 207, 252, 254, 255, 256; EDU 252 and 255 are already major courses) (from card line: Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the p…) | all of EDU 206, EDU 207, EDU 254, EDU 256 | 93 | approximated |
 | Major Comprehensive Evaluation, required for certification (catalogue p.92: certification requires '... EDU 226, 252, 255, 461 and EDU 499') | all of EDU 499 |  | approximated — TEACHING SUBJECTS (catalogue p.93; open question): the catalogue's licensure subject lists on p.93 and in the list of approved programs (p.194) do not match (p. |
 | Child development cognate for certification: PSY 244 (catalogue p.92: certification requires 'PSY 111, PSY 244'; the major alone allows PSY 244 or 247, p.93) | all of PSY 244 |  | approximated — TEACHING SUBJECTS (catalogue p.93; open question): the catalogue's licensure subject lists on p.93 and in the list of approved programs (p.194) do not match (p. |
 | Paired content major (required for certification): a dual major in a liberal arts teaching content. Note: the catalogue lists the approved content areas in two places that do not match; ask the Education Department for the current approved list. |  | 93 | not counted — needs a second major in a teaching subject, which HCplanner does not plan |
@@ -594,8 +594,8 @@ Catalogue total: "Total of 11 units in major plus 2 cognate courses = 13 units f
 | Assessment in a cultural context (taken with student teaching): EDU 403 Assessment in a Cultural Context. | all of EDU 403 | 93 | counted |
 | Culminating experience: EDU 461 Senior Seminar. | all of EDU 461 | 93 | counted |
 | Psychology cognate (course from another department): PSY 111 Basic Principles of Psychology. | all of PSY 111 | 93 | counted |
-| Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice. | all of EDU 458 | 93 | approximated |
-| Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice. | all of EDU 206, EDU 207, EDU 254, EDU 256 | 93 | approximated |
+| Integrated Student Teaching (catalogue p.92: EDU 458 'replaces EDU 455, 456, and 459 for the Mild Interventions candidate') (from card line: Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the p…) | all of EDU 458 | 93 | approximated |
+| Teaching Diverse Learners courses (catalogue p.92: EDU 206, 207, 252, 254, 255, 256; EDU 252 and 255 are already major courses) (from card line: Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the p…) | all of EDU 206, EDU 207, EDU 254, EDU 256 | 93 | approximated |
 | Major Comprehensive Evaluation, required for certification (catalogue p.92: certification requires '... EDU 226, 252, 255, 461 and EDU 499') | all of EDU 499 |  | approximated — TEACHING SUBJECTS (catalogue p.93; open question): the catalogue's licensure subject lists on p.93 and in the list of approved programs (p.194) do not match (p. |
 | Urban Teaching in the Secondary School (catalogue p.92: P-12 certification 'otherwise is the same as the Secondary Education certification requirements', which include EDU 312) | all of EDU 312 |  | approximated — TEACHING SUBJECTS (catalogue p.93; open question): the catalogue's licensure subject lists on p.93 and in the list of approved programs (p.194) do not match (p. |
 | Child development cognate for certification: PSY 244 (catalogue p.92: certification requires 'PSY 111, PSY 244'; the major alone allows PSY 244 or 247, p.93) | all of PSY 244 |  | approximated — TEACHING SUBJECTS (catalogue p.93; open question): the catalogue's licensure subject lists on p.93 and in the list of approved programs (p.194) do not match (p. |
@@ -645,7 +645,7 @@ Catalogue total: "Total of 11 units." · planned: 10 units · **differs by -1; c
 | Culminating experience: EDU 461 Senior Seminar. | all of EDU 461 | 94 | counted |
 | Child or lifespan development cognate (choose 1) (course from another department): one of PSY 244 Childhood and Adolescence or PSY 247 Lifespan Development. | 1 of PSY 244, PSY 247 | 94 | counted |
 | Policy theme: EDU 254 Special Education Law & Policy, PLS 161 Democracy, PLS 213 Introduction to Public Policy. | all of EDU 254, PLS 161, PLS 213 | 94 | counted |
-| One more Political Science course at the 200 level or above: one additional PLS course at the 200 level or above. | 1 PLS course(s) | 94 | counted |
+| One more Political Science course at the 200 level or above: one additional PLS course at the 200 level or above. | 1 PLS course(s) (each at the 200 level or above) | 94 | counted |
 | Cognate course: the catalog prints “PSY 11”; the catalog’s course list has no PSY 11 entry. Other Education pathway text uses PSY 111, but this entry does not confirm the intended correction. The second cognate is one of PSY 244 or PSY 247. |  |  | not counted — the first cognate is printed as 'PSY 11', which is not a catalogue course; the card says it is unclear and the converter does not guess |
 
 ### Engineering (BS)
@@ -671,7 +671,7 @@ Catalogue total: "Total of 16 units." · planned: 16 units
 | Core engineering (2 courses): ENGR 190 Introduction Engineering & Design, ENGR 250 Electrical Circuit Analysis. | all of ENGR 190, ENGR 250 | 99 | counted |
 | Culminating experience (choose 1 route): choose one pair: ENGR 471; ENGR 408 + ENGR 409. | one of: ENGR 471 / ENGR 408 + ENGR 409 | 99 | counted |
 | Math and Basic Science elective (choose 1): choose 1 of BIO 161 Ecology and Evolution or BIO 185 Cell and Molecular Biology or CHE 185 Principles of Chemistry II or CHE 221 Organic Chemistry I or CHE 222 Organic Chemistry II or CHE 225 Analytical Chemistry or GEO 167 Our Dynamic Planet or GEO 324 St | 1 of BIO 161, BIO 185, CHE 185, CHE 221, CHE 222, CHE 225, GEO 167, GEO 324, MAT 221, MAT 243, PHY 225, PHY 320, PHY 331, PHY 332 … | 99 | counted |
-| Additional engineering units (choose 5): five additional engineering units; a total of four of the six elective units (these five plus the Math and Basic Science elective) must be at the 300 level or above. | 5 ENGR course(s) (at least 4 at the 300 level or above) | 99 | approximated — 'Four of the six elective units at the 300 level or above' is planned as at least four of the five Engineering units at the 300 level, so the rule holds whateve |
+| Additional engineering units (choose 5): five additional engineering units; a total of four of the six elective units (these five plus the Math and Basic Science elective) must be at the 300 level or above. | 5 ENGR course(s) (at least 4 at the 300 level or above, counting the course on line 65 too) | 99 | counted |
 
 ### English (BA) – Literary Studies
 
@@ -710,7 +710,7 @@ Catalogue total: "Total of 8 Biology courses, 2.5 Environmental Science courses,
 | Senior seminar (senior year, Winter Term only): ENV 401 Environmental Science Seminar. Note: 0.25 unit, pass/fail. | all of ENV 401 | 109 | counted |
 | Culminating experience (choose 1): one of ENV 457 Internship or ENV 471 Senior Thesis. Note: Geochemistry and Geophysics students may instead take ENV 408 and ENV 409 together (0.5 unit each, a senior thesis). ENV 457 needs your advisor's permission; ENV 471 needs senior standing and the directing p | 1 of ENV 457, ENV 471 | 109 | approximated |
 | Core biology: BIO 161 Ecology and Evolution, BIO 185 Cell and Molecular Biology, BIO 221 Genetics, BIO 231 Biodiversity. | all of BIO 161, BIO 185, BIO 221, BIO 231 | 109 | counted |
-| Four more biology (choose 4, two at 300-level): choose 4 of BIO 214 Tropical Biology or BIO 225 Entomology or BIO 227 Herpetology or BIO 234 Plant Taxonomy or BIO 235 Comparative Anatomy & Physiology or BIO 312 Conservation Biology or BIO 313 Plant Anatomy and Physiology or BIO 314 Molecular Biology | 4 of BIO 214, BIO 225, BIO 227, BIO 234, BIO 235, BIO 312, BIO 313, BIO 314, BIO 315, BIO 316, BIO 317, BIO 332, BIO 333, BIO 335 | 109 | counted |
+| Four more biology (choose 4, two at 300-level): choose 4 of BIO 214 Tropical Biology or BIO 225 Entomology or BIO 227 Herpetology or BIO 234 Plant Taxonomy or BIO 235 Comparative Anatomy & Physiology or BIO 312 Conservation Biology or BIO 313 Plant Anatomy and Physiology or BIO 314 Molecular Biology | 4 of BIO 214, BIO 225, BIO 227, BIO 234, BIO 235, BIO 312, BIO 313, BIO 314, BIO 315, BIO 316, BIO 317, BIO 332, BIO 333, BIO 335 (at least 2 at the 300 level) | 109 | counted |
 | Chemistry cognate (course from another department): CHE 161 Principles of Chemistry I. Note: Catalogue: "Chemistry 161 or equivalent". | all of CHE 161 | 109 | approximated |
 | Geology cognate (choose 1) (course from another department): one of GEO 16X or GEO 222 Fundamentals of Geospatial Science or GEO 235 Earth Processes & Human Interaction. | 1 of GEO 167, GEO 168, GEO 222, GEO 235 | 109 | approximated |
 
@@ -745,7 +745,7 @@ Catalogue total: "Total of 6.0 Chemistry courses, 4 Geology courses, and 2.5 Env
 | Chemistry core: CHE 161 Principles of Chemistry I, CHE 185 Principles of Chemistry II, CHE 221 Organic Chemistry I, CHE 222 Organic Chemistry II, CHE 225 Analytical Chemistry. | all of CHE 161, CHE 185, CHE 221, CHE 222, CHE 225 | 109 | counted |
 | One more chemistry (choose 1): one of CHE 311 Phys. Chem: Chemical Thermodynamics or CHE 324 Inorganic Chemistry: Structure or CHE 325 Instrumental Analysis or CHE 341 Biochemistry I or CHE 351. Note: CHE 351 has no course entry in the 2026-27 catalogue. | 1 of CHE 311, CHE 324, CHE 325, CHE 341, CHE 351 | 109 | approximated |
 | Geology: GEO 225 Mineralogy and Petrology. | all of GEO 225 | 109 | counted |
-| Two more geology (choose 2, one at 300+): choose 2 of GEO 235 Earth Processes & Human Interaction or GEO 321 Sedimentology and Stratigraphy or GEO 328 Physical Hydrogeology or GEO 335 Geomorphology or GEO 337 Geological Field Methods. | 2 of GEO 235, GEO 321, GEO 328, GEO 335, GEO 337 | 109 | approximated |
+| Two more geology (choose 2, one at 300+): choose 2 of GEO 235 Earth Processes & Human Interaction or GEO 321 Sedimentology and Stratigraphy or GEO 328 Physical Hydrogeology or GEO 335 Geomorphology or GEO 337 Geological Field Methods. | 2 of GEO 235, GEO 321, GEO 328, GEO 335, GEO 337 (at least 1 at the 300 level) | 109 | approximated |
 | Field course (choose 1): one of GEO 168 Exploring the Geo of National Parks or GEO 240 Field Studies in Historical Geology or GEO 337 Geological Field Methods. Note: The catalogue does not say whether the field course counts as one of the geology courses already listed or as an extra course; ask the | 1 of GEO 168, GEO 240, GEO 337 | 109 | approximated |
 | Culminating experience: ENV 408-409, ENV 457 or ENV 471 (catalogue p.109: 'either ENV 408-409*, ENV 457 or ENV 471'; '* The ENV 408-409 option is only available to majors in the Environmental Geochemistry or Environmental Geophysics tracks') | one of: ENV 457 / ENV 471 / ENV 408 + ENV 409 |  | counted |
 
@@ -765,7 +765,7 @@ Catalogue total: "Total of 5 Physics courses, 4 Geology courses, and 2.5 Environ
 | Upper physics: PHY 320 Fluids and Thermal Physics, PHY 331 Classical Mechanics. | all of PHY 320, PHY 331 | 109 | counted |
 | One of (choose 1): one of AST 166 The Solar System or PHY 332 Electromagnetic Theory or PHY 341 Advanced Physics Laboratory. | 1 of AST 166, PHY 332, PHY 341 | 109 | counted |
 | Geology: GEO 324 Structural Geology. | all of GEO 324 | 109 | counted |
-| Two more geology (choose 2, one at 300+): choose 2 of GEO 328 Physical Hydrogeology or GEO 335 Geomorphology or GEO 337 Geological Field Methods. | 2 of GEO 328, GEO 335, GEO 337 | 109 | approximated |
+| Two more geology (choose 2, one at 300+): choose 2 of GEO 328 Physical Hydrogeology or GEO 335 Geomorphology or GEO 337 Geological Field Methods. | 2 of GEO 328, GEO 335, GEO 337 (at least 1 at the 300 level) | 109 | approximated |
 | Math cognate (course from another department): MAT 121 Calculus I. | all of MAT 121 | 109 | counted |
 | Culminating experience: ENV 408-409, ENV 457 or ENV 471 (catalogue p.109: 'either ENV 408-409*, ENV 457 or ENV 471'; '* The ENV 408-409 option is only available to majors in the Environmental Geochemistry or Environmental Geophysics tracks') | one of: ENV 457 / ENV 471 / ENV 408 + ENV 409 |  | counted |
 
@@ -786,7 +786,7 @@ Catalogue total: "Total of 9 major courses." · planned: 9 units
 |---|---|---|---|
 | Introduction: GNDS 111 Introduction to Gender Studies. | all of GNDS 111 | 114–115 | counted |
 | Senior thesis: GNDS 471 Senior Thesis. | all of GNDS 471 | 114–115 | counted |
-| Seven others from the catalogue course list (at least one at 300 level or above): choose 7 of ANTH 336 Gender in Cross-Cultural Perspective or COM 323 Gender and Communication or ENG 326 Women in Fiction or ENG 332 Literary Genderquests or HIS 229 American Women's History or PHI 211 Classic Texts of | 7 of ANTH 336, COM 323, ENG 326, ENG 332, HIS 229, PHI 211, PLS 225, PSY 233, PSY 336, SOC 228, SOC 348, THS 227, THS 321, THS 326 (at least 1 at the 300 level or above) | 114–115 | counted |
+| Seven others from the catalogue course list (at least one at 300 level or above): choose 7 of ANTH 336 Gender in Cross-Cultural Perspective or COM 323 Gender and Communication or ENG 326 Women in Fiction or ENG 332 Literary Genderquests or HIS 229 American Women's History or PHI 211 Classic Texts of | 7 of ANTH 336, COM 323, ENG 326, ENG 332, HIS 229, PHI 211, PLS 225, PSY 233, PSY 336, SOC 228, SOC 348, THS 227, THS 321, THS 326 … (at least 1 at the 300 level or above) | 114–115 | approximated |
 
 ### Geology (BA)
 
@@ -795,15 +795,15 @@ Catalogue total: "Total of 8.25 major courses, plus 3 cognates = 11.25." · plan
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
 | Introductory 16X course (choose 1): one of GEO 167 Our Dynamic Planet or GEO 168 Exploring the Geo of National Parks. Note: The catalogue says "one of a 16X" and names no courses; these are the 16X courses with a 2026-27 entry. GEO 168 needs the instructor's permission. | 1 of GEO 167, GEO 168 | 115 | approximated |
-| Mineralogy and Petrology: GEO 225 Mineralogy and Petrology. | all of GEO 225 | 43 | counted |
-| Earth Processes & Human Interaction: GEO 235 Earth Processes & Human Interaction. | all of GEO 235 | 43 | counted |
-| Culminating experience: GEO 471 Senior Thesis. | all of GEO 471 | 43 | counted |
+| Mineralogy and Petrology: GEO 225 Mineralogy and Petrology. | all of GEO 225 | 115 | counted |
+| Earth Processes & Human Interaction: GEO 235 Earth Processes & Human Interaction. | all of GEO 235 | 115 | counted |
+| Culminating experience: GEO 471 Senior Thesis. | all of GEO 471 | 115 | counted |
 | Field course (at least one; choose 1): one of GEO 337 Geological Field Methods or GEO 240 Field Studies in Historical Geology. Note: Our reading: it counts as one of the four additional courses, because the catalogue total of 8.25 leaves no room for a separate one. | 1 of GEO 337, GEO 240 | 115 | counted |
-| Additional courses: any four additional courses. | 3 GEO course(s) | 43 | approximated |
-| Comprehensive evaluation (grade C- or higher): GEO 496 Major Comprehensive Evaluation. | all of GEO 496 | 43 | counted |
-| Chemistry cognate (course from another department): CHE 161 Principles of Chemistry I. | all of CHE 161 | 43 | counted |
+| Additional courses: any four additional courses. | 3 GEO course(s) | 115 | approximated |
+| Comprehensive evaluation (grade C- or higher): GEO 496 Major Comprehensive Evaluation. | all of GEO 496 | 115 | counted |
+| Chemistry cognate (course from another department): CHE 161 Principles of Chemistry I. | all of CHE 161 | 115 | counted |
 | Physics, astronomy or biology cognate (choose 1) (course from another department): one of AST 165 Stars and the Universe or AST 166 The Solar System or PHY 161 General Physics I or PHY 162 Introductory Mechanics. Note: The catalogue also accepts "any college-level, laboratory-based biology course". | 1 of AST 165, AST 166, PHY 161, PHY 162 | 115 | counted |
-| Math or statistics cognate (choose 1) (course from another department): one of MAT 121 Calculus I or MAT 217 Applied Statistics or PSY 217 Statistical Analysis. | 1 of MAT 121, MAT 217, PSY 217 | 43 | counted |
+| Math or statistics cognate (choose 1) (course from another department): one of MAT 121 Calculus I or MAT 217 Applied Statistics or PSY 217 Statistical Analysis. | 1 of MAT 121, MAT 217, PSY 217 | 115 | counted |
 
 ### Geology (BS)
 
@@ -812,16 +812,16 @@ Catalogue total: "Total of 8.25 major courses, plus 8 cognate courses = 16.25 un
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
 | Introductory 16X course (choose 1): one of GEO 167 Our Dynamic Planet or GEO 168 Exploring the Geo of National Parks. Note: The catalogue says "one 16X course" and names no courses; these are the 16X courses with a 2026-27 entry. GEO 168 needs the instructor's permission. | 1 of GEO 167, GEO 168 | 115 | approximated |
-| Mineralogy and Petrology: GEO 225 Mineralogy and Petrology. | all of GEO 225 | 43 | counted |
-| Earth Processes & Human Interaction: GEO 235 Earth Processes & Human Interaction. | all of GEO 235 | 43 | counted |
-| Culminating experience: GEO 471 Senior Thesis. | all of GEO 471 | 43 | counted |
+| Mineralogy and Petrology: GEO 225 Mineralogy and Petrology. | all of GEO 225 | 115 | counted |
+| Earth Processes & Human Interaction: GEO 235 Earth Processes & Human Interaction. | all of GEO 235 | 115 | counted |
+| Culminating experience: GEO 471 Senior Thesis. | all of GEO 471 | 115 | counted |
 | Field course (at least one; choose 1): one of GEO 337 Geological Field Methods or GEO 240 Field Studies in Historical Geology. Note: Our reading: it counts as one of the four additional GEO courses, because the catalogue total of 8.25 leaves no room for a separate one. | 1 of GEO 337, GEO 240 | 115 | counted |
-| Additional courses: any four additional GEO courses. | 3 GEO course(s) | 43 | approximated |
-| Comprehensive evaluation (grade C- or higher): GEO 496 Major Comprehensive Evaluation. | all of GEO 496 | 43 | counted |
-| Biology, chemistry and computer science cognates (course from another department): BIO 161 Ecology and Evolution, CHE 161 Principles of Chemistry I, CHE 185 Principles of Chemistry II, CS 220 Fundamentals of Computer Science. Note: BIO 161 is "open only to first-year students" (BIO 161 course entry) | all of BIO 161, CHE 161, CHE 185, CS 220 | 66 | counted |
-| Calculus cognate (course from another department): MAT 121 Calculus I. | all of MAT 121 | 43 | counted |
-| Second math or data cognate (choose 1) (course from another department): one of MAT 122 Calculus II or MAT 217 Applied Statistics or DSCI 110 Introduction to Data Science. | 1 of MAT 122, MAT 217, DSCI 110 | 43 | counted |
-| Physics cognate pair (choose 1 pair) (course from another department): choose one pair: PHY 161 + PHY 185; PHY 162 + PHY 186. | one of: PHY 161 + PHY 185 / PHY 162 + PHY 186 | 43 | counted |
+| Additional courses: any four additional GEO courses. | 3 GEO course(s) | 115 | approximated |
+| Comprehensive evaluation (grade C- or higher): GEO 496 Major Comprehensive Evaluation. | all of GEO 496 | 115 | counted |
+| Biology, chemistry and computer science cognates (course from another department): BIO 161 Ecology and Evolution, CHE 161 Principles of Chemistry I, CHE 185 Principles of Chemistry II, CS 220 Fundamentals of Computer Science. Note: BIO 161 is "open only to first-year students" (BIO 161 course entry) | all of BIO 161, CHE 161, CHE 185, CS 220 | 115 | counted |
+| Calculus cognate (course from another department): MAT 121 Calculus I. | all of MAT 121 | 115 | counted |
+| Second math or data cognate (choose 1) (course from another department): one of MAT 122 Calculus II or MAT 217 Applied Statistics or DSCI 110 Introduction to Data Science. | 1 of MAT 122, MAT 217, DSCI 110 | 115 | counted |
+| Physics cognate pair (choose 1 pair) (course from another department): choose one pair: PHY 161 + PHY 185; PHY 162 + PHY 186. | one of: PHY 161 + PHY 185 / PHY 162 + PHY 186 | 115 | counted |
 
 ### German (BA)
 
@@ -829,9 +829,9 @@ Catalogue total: "Total of 9 major courses." · planned: 9 units
 
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
-| Culminating experience: GER 457 or 471 (culminating experience). | 1 of GER 457, GER 471 | 44 | counted |
-| German courses (a minimum of 7): a minimum of 7 in German, not including 115 and 116, at least 3 at the 300-level. | 7 GER course(s), not GER 115, GER 116 | 44 | approximated |
-| Number of courses: 8 courses. | 1 of GER 201, GER 217, GER 218, GER 223, GER 226, GER 228, GER 241, GER 244, GER 245, GER 248, GER 322, GER 323, GER 326, GER 328 … | 118 | counted |
+| Culminating experience: GER 457 or 471 (culminating experience). | 1 of GER 457, GER 471 | 118 | counted |
+| German courses (a minimum of 7): a minimum of 7 in German, not including 115 and 116, at least 3 at the 300-level. | 7 GER course(s), not GER 115, GER 116 (at least 3 at the 300 level) | 118 | approximated |
+| Number of courses: 8 courses. | 1 of GER 217, GER 218, GER 223, GER 226, GER 228, GER 241, GER 244, GER 245, GER 248, GER 322, GER 323, GER 326, GER 328, GER 341 … | 118 | counted |
 
 ### German Studies (BA)
 
@@ -839,9 +839,9 @@ Catalogue total: "Total of 9 major courses." · planned: 9 units
 
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
-| Culminating experience: GER 457 or 471 (culminating experience). | 1 of GER 457, GER 471 | 44 | counted |
-| German courses (a minimum of 5): a minimum of 5 in German, not including 115 and 116, at least 2 at the 300-level. | 5 GER course(s), not GER 115, GER 116 | 44 | approximated |
-| Number of courses: 8 courses. | 3 of GER 201, GER 217, GER 218, GER 223, GER 226, GER 228, GER 241, GER 244, GER 245, GER 248, GER 322, GER 323, GER 326, GER 328 … | 44 | counted |
+| Culminating experience: GER 457 or 471 (culminating experience). | 1 of GER 457, GER 471 | 119 | counted |
+| German courses (a minimum of 5): a minimum of 5 in German, not including 115 and 116, at least 2 at the 300-level. | 5 GER course(s), not GER 115, GER 116 (at least 2 at the 300 level) | 119 | approximated |
+| Number of courses: 8 courses. | 3 of GER 217, GER 218, GER 223, GER 226, GER 228, GER 241, GER 244, GER 245, GER 248, GER 322, GER 323, GER 326, GER 328, GER 341 … | 119 | counted |
 
 ### Health and Movement Studies (BA)
 
@@ -858,7 +858,7 @@ Catalogue total: "Total of 12 major courses." · planned: 12 units
 | Culminating experience (choose 1): one of HMS 457 Internship or HMS 461 Senior Seminar or HMS 471 Senior Thesis. Note: The catalogue prints only "457, 461 or 471 (culminating experience*)" with no department letters; we read them as HMS 457, HMS 461 and HMS 471 because the footnote names HMS 461 and | 1 of HMS 457, HMS 461, HMS 471 | 125 | counted |
 | Introductory psychology (course from another department): PSY 111 Basic Principles of Psychology. | all of PSY 111 | 125 | counted |
 | Developmental psychology (choose 1; course from another department): one of PSY 244 Childhood and Adolescence or PSY 247 Lifespan Development. | 1 of PSY 244, PSY 247 | 125 | counted |
-| Any two of the following: PSY 231, a 300-level KIP course, a 300-level HMS course: any two of: PSY 231; a 300-level KIP course; a 300-level HMS course. | 2 of PSY 231, KIP 322, KIP 323, KIP 324, KIP 326, KIP 327, KIP 328, KIP 330, KIP 331, KIP 345, KIP 355, KIP 356, HMS 324, HMS 325 | 125 | approximated — 'Any two of: PSY 231; a 300-level KIP course; a 300-level HMS course' is planned as any two from that combined list. |
+| Any two of the following: PSY 231, a 300-level KIP course, a 300-level HMS course: any two of: PSY 231; a 300-level KIP course; a 300-level HMS course. | 2 of PSY 231, KIP 322, KIP 323, KIP 324, KIP 326, KIP 327, KIP 328, KIP 330, KIP 331, KIP 345, KIP 355, KIP 356, HMS 324, HMS 325 | 125 | approximated — 'Any two of the following: PSY 231, 300-level KIP course, 300-level HMS course' (p.125) is planned as any two from that pool, so two KIP or two HMS courses can  |
 
 ### History (BA)
 
@@ -894,7 +894,7 @@ Catalogue total: "Total of 9 units in the major plus 3 cognate units = 12 units.
 |---|---|---|---|
 | Introduction, anatomy, nutrition, physiology, biomechanics and exercise physiology: KIP 161 Introduction to Kinesiology and Integrative Physiology, KIP 215 Human Anatomy, KIP 225 Nutrition, KIP 230 Physiology, KIP 326 Biomechanics, KIP 327 Physiology of Exercise. | all of KIP 161, KIP 215, KIP 225, KIP 230, KIP 326, KIP 327 | 134 | counted |
 | Capstone Seminar (the catalogue does not call it the culminating experience, which every major must include; ask the department which course meets it): KIP 463 Capstone Seminar. | all of KIP 463 | 8, 134, 136 | counted |
-| Additional units at or above the 300 level in KIP or HMS: two additional units at or above the 300-level in either KIP or HMS. | 2 KIP/HMS course(s) | 134 | counted |
+| Additional units at or above the 300 level in KIP or HMS: two additional units at or above the 300-level in either KIP or HMS. | 2 KIP/HMS course(s) (each at the 300 level or above) | 134 | counted |
 | Cognates: choose three of the list (MAT 217 or PSY 217 counts as one choice) (course from another department): choose 3 of BIO 161 Ecology and Evolution or BIO 185 Cell and Molecular Biology or CHE 161 Principles of Chemistry I or CHE 185 Principles of Chemistry II or MAT 217 Applied Statistics or P | one of: BIO 161 + BIO 185 + CHE 161 / BIO 161 + BIO 185 + CHE 185 / BIO 161 + BIO 185 + MAT 217/PSY 217 / BIO 161 + CHE 161 + CHE 185 / BIO 161 + CHE 161 + MAT 217/PSY 217 / BIO 161 + CHE 185 + MAT 21 | 66, 73, 134, 139, 157 | counted |
 
 ### Kinesiology and Integrative Physiology (BS)
@@ -905,7 +905,7 @@ Catalogue total: "Total of 10 major courses, plus 7 cognates = 17 units." · pla
 |---|---|---|---|
 | Introduction, anatomy, nutrition, physiology, biomechanics and exercise physiology: KIP 161 Introduction to Kinesiology and Integrative Physiology, KIP 215 Human Anatomy, KIP 225 Nutrition, KIP 230 Physiology, KIP 326 Biomechanics, KIP 327 Physiology of Exercise. | all of KIP 161, KIP 215, KIP 225, KIP 230, KIP 326, KIP 327 | 134 | counted |
 | Research Methods and Data Analysis (the catalogue does not call it the culminating experience, which every major must include; ask the department which course meets it): KIP 462 Research Methods and Data Analysis. | all of KIP 462 | 8, 134, 136 | counted |
-| Additional units at or above the 300 level in KIP or HMS: three additional units at or above the 300-level in either KIP or HMS. | 3 KIP/HMS course(s) | 134 | counted |
+| Additional units at or above the 300 level in KIP or HMS: three additional units at or above the 300-level in either KIP or HMS. | 3 KIP/HMS course(s) (each at the 300 level or above) | 134 | counted |
 | Biology and chemistry cognates (course from another department): BIO 161 Ecology and Evolution, BIO 185 Cell and Molecular Biology, CHE 161 Principles of Chemistry I, CHE 185 Principles of Chemistry II. | all of BIO 161, BIO 185, CHE 161, CHE 185 | 134 | counted |
 | Statistics cognate (choose 1) (course from another department): one of MAT 217 Applied Statistics or PSY 217 Statistical Analysis. | 1 of MAT 217, PSY 217 | 134 | counted |
 | Organic chemistry or physics (choose 1 pair) (course from another department): choose one pair: CHE 221 + CHE 222; PHY 161 + PHY 185. | one of: CHE 221 + CHE 222 / PHY 161 + PHY 185 | 134 | counted |
@@ -916,8 +916,8 @@ Catalogue total: "Total of 9.5 major courses." · planned: 9.5 units
 
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
-| Four 300-level Latin courses (choose 4): choose 4 of LAT 320 Medieval Latin or LAT 321 Latin Poetry or LAT 324 Latin Prose. Note: Only three 300-level LAT courses have a course entry (LAT 320, 321, 324). LAT 321 and LAT 324 each say "Course can be repeated for credit."; LAT 307, 360 and 370 are also | all of LAT 321 | 137 | approximated |
-| Four 300-level Latin courses (choose 4): choose 4 of LAT 320 Medieval Latin or LAT 321 Latin Poetry or LAT 324 Latin Prose. Note: Only three 300-level LAT courses have a course entry (LAT 320, 321, 324). LAT 321 and LAT 324 each say "Course can be repeated for credit."; LAT 307, 360 and 370 are also | all of LAT 324 | 137 | approximated |
+| Four 300-level Latin courses (choose 4): choose 4 of LAT 320 Medieval Latin or LAT 321 Latin Poetry or LAT 324 Latin Prose. Note: Only three 300-level LAT courses have a course entry (LAT 320, 321, 324). LAT 321 and LAT 324 each say "Course can be repeated for credit."; LAT 307, 360 and 370 are also | LAT 321, taken repeatedly to 2 unit(s) | 137 | approximated |
+| Four 300-level Latin courses (choose 4): choose 4 of LAT 320 Medieval Latin or LAT 321 Latin Poetry or LAT 324 Latin Prose. Note: Only three 300-level LAT courses have a course entry (LAT 320, 321, 324). LAT 321 and LAT 324 each say "Course can be repeated for credit."; LAT 307, 360 and 370 are also | LAT 324, taken repeatedly to 2 unit(s) | 137 | approximated |
 | Mythology: CLA 100 Mythology. | all of CLA 100 | 137 | counted |
 | Classical art and archaeology: CLA 225 Introduction to Classical Art and Archaeology. | all of CLA 225 | 137 | counted |
 | Roman history: CLA 252 Roman History. | all of CLA 252 | 137 | counted |
@@ -1006,7 +1006,7 @@ Catalogue total: "Total of 10.5 major units plus 2 cognates = 12.5 units" · pla
 |---|---|---|---|
 | Mechanics and electromagnetism: PHY 162 Introductory Mechanics, PHY 186 Introductory Electromagnetism. | all of PHY 162, PHY 186 | 151 | counted |
 | Core physics courses: PHY 225 Modern Physics, PHY 245 Mathematical Methods, PHY 320 Fluids and Thermal Physics, PHY 331 Classical Mechanics, PHY 332 Electromagnetic Theory, PHY 340 Optics, PHY 432 Quantum Mechanics. | all of PHY 225, PHY 245, PHY 320, PHY 331, PHY 332, PHY 340, PHY 432 | 151 | counted |
-| Physics Seminar (two terms; 0.25 unit each): PHY 301 Physics Seminar. | all of PHY 301 | 151 | counted |
+| Physics Seminar (two terms; 0.25 unit each): PHY 301 Physics Seminar. | PHY 301, taken repeatedly to 0.5 unit(s) | 151 | counted |
 | Culminating experience (choose 1 route): choose one pair: PHY 471; PHY 408 + PHY 409. | one of: PHY 471 / PHY 408 + PHY 409 | 151 | counted |
 | Math cognates (course from another department): MAT 121 Calculus I, MAT 122 Calculus II. | all of MAT 121, MAT 122 | 151 | counted |
 | Written and oral cognate (course from another department): PHY 499 (written and oral). The catalogue has no course entry for PHY 499. | all of PHY 499 | 151 | counted |
@@ -1017,12 +1017,12 @@ Catalogue total: "Total of 10 major courses." · planned: 10 units
 
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
-| Introductory course: any 100-level Political Science course except PLS 160. The printed course list includes PLS 118, PLS 161, PLS 162, PLS 163 and PLS 164. | 1 PLS course(s), not PLS 160 | 153-154 | counted |
+| Introductory course: any 100-level Political Science course except PLS 160. The printed course list includes PLS 118, PLS 161, PLS 162, PLS 163 and PLS 164. | 1 PLS course(s) at the 100 level, not PLS 160 | 153-154 | counted |
 | American foreign policy or world politics (choose 1): one of PLS 212 American Foreign Policy or PLS 231 World Politics. | 1 of PLS 212, PLS 231 | 153 | counted |
 | Political thought: PLS 235 History of Political Thought. | all of PLS 235 | 153 | counted |
 | Research methods: PLS 239 Research Methods. | all of PLS 239 | 153 | counted |
 | Culminating experience: PLS 461 Senior Seminar. | all of PLS 461 | 153 | counted |
-| Electives: five other courses, at least three at the 300 level. | 5 PLS course(s) | 153 | approximated |
+| Electives: five other courses, at least three at the 300 level. | 5 PLS course(s) (at least 3 at the 300 level) | 153 | approximated |
 
 ### Psychology (BA)
 
@@ -1072,7 +1072,7 @@ Catalogue total: "Total of 10 major courses." · planned: 10 units
 | Research methods (choose 1): one of SOC 320 Research Methods & Statistics or PLS 239 Research Methods. | 1 of SOC 320, PLS 239 | 161 | counted |
 | Sociological theory: SOC 330 Sociological Theory. | all of SOC 330 | 161 | counted |
 | Culminating experience (choose 1): one of SOC 461 Senior Seminar or SOC 471 Senior Thesis. | 1 of SOC 461, SOC 471 | 161 | counted |
-| Electives: five others with two at the 200-level and three at the 300-level or above. | 5 SOC course(s) (at least 3 at the 300 level or above) | 161 | approximated |
+| Electives: five others with two at the 200-level and three at the 300-level or above. | 5 SOC course(s) (at least 3 at the 300 level or above; at least 2 at the 200 level) | 161 | approximated |
 
 ### Spanish (BA)
 
@@ -1085,8 +1085,8 @@ Catalogue total: "Total of 9 major courses." · planned: 9 units
 | Stylistics and Composition: SPA 319 Stylistics and Composition. | all of SPA 319 | 168 | counted |
 | Introduction to Literature: SPA 320 Introduction to Literature in Spanish. | all of SPA 320 | 168 | counted |
 | Culminating experience (choose 1): one of SPA 457 Internship or SPA 471 Senior Thesis or EDU 455 Student Teaching - Secondary School or EDU 456 Student Teaching -Elementary School. | 1 of SPA 457, SPA 471, EDU 455, EDU 456 | 168 | counted |
-| One course above 320: one course above 320. | 1 SPA course(s), not SPA 307, SPA 319, SPA 320 | 168 | approximated |
-| One course at the 400 level: one course at the 400 level. | 1 SPA course(s) | 168 | approximated |
+| One course above 320: one course above 320. | 1 SPA course(s), not SPA 307, SPA 319, SPA 320 (each at the 300 level or above) | 168 | approximated |
+| One course at the 400 level: one course at the 400 level. | 1 SPA course(s) at the 400 level | 168 | approximated |
 | Two others: two others, not including 115 or 116. | 2 SPA course(s), not SPA 115, SPA 116 | 168 | approximated |
 
 ### Sports Management (BA)
@@ -1112,8 +1112,7 @@ Catalogue total: "Total of 12-15 units." · planned: 11 units · **differs by -1
 | Sustainability: ECO 224 Introduction to Sustainability, ENV 265 Global Environmental Change, GEO 235 Earth Processes & Human Interaction, SJ 161 Introduction to Social Justice. | all of ECO 224, ENV 265, GEO 235, SJ 161 | 172-173 | counted |
 | Methods (choose 1): one of MAT 217 Applied Statistics or PLS 239 Research Methods or PSY 217 Statistical Analysis or BIO 462 Research Methods in Biology. | 1 of MAT 217, PLS 239, PSY 217, BIO 462 | 172-173 | counted |
 | Culminating experience (choose 1): one of SUST 457 or SUST 471. | 1 of SUST 457, SUST 471 | 172 | approximated |
-| Elective: one 300-level course from the sequences list: one of BIO 312 Conservation Biology or BIO 315 Ecology or ECO 337 Economic Development or Geomorphology (listed as GEO 334 in the sequence; the course entry is GEO 335) or PLS 321 Natural Resources Policy or PLS 359 Social Movements or SOC 338  | 1 of BIO 312, BIO 315, ECO 337, GEO 334, GEO 335, PLS 321, PLS 359, SOC 338 | 117, 172-173 | counted |
-| Three more electives (the four electives must come from at least two different disciplines): choose 3 of ARTD 224 Design Thinking and Problem Solving or BIO 225 Entomology or BIO 227 Herpetology or BIO 234 Plant Taxonomy or BIO 312 Conservation Biology or BIO 315 Ecology or ECO 221 Environmental Eco | 3 of ARTD 224, BIO 225, BIO 227, BIO 234, BIO 312, BIO 315, ECO 221, ECO 337, GEO 222, GEO 335, HIS 225, INS 161, PLS 213, PLS 321 … (from at least 2 departments) | 117, 161, 172-173 | approximated — 'The four electives must come from at least two different disciplines' is planned as these three from at least two departments. The line prints GEO 336 for Geom |
+| Three more electives (the four electives must come from at least two different disciplines): choose 3 of ARTD 224 Design Thinking and Problem Solving or BIO 225 Entomology or BIO 227 Herpetology or BIO 234 Plant Taxonomy or BIO 312 Conservation Biology or BIO 315 Ecology or ECO 221 Environmental Eco | 4 of ARTD 224, BIO 225, BIO 227, BIO 234, BIO 312, BIO 315, ECO 221, ECO 337, GEO 222, GEO 335, HIS 225, INS 161, PLS 213, PLS 321 … (at least 1 at the 300 level; from at least 2 departments) | 117, 161, 172-173 | approximated — The line prints GEO 336 for Geomorphology; the course entry is GEO 335, used here. |
 
 ### Theatre (BA)
 
@@ -1121,7 +1120,7 @@ Catalogue total: "Total of 10.5 major courses." · planned: 10.5 units
 
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
-| Theatre Laboratory production practicum (0.25 unit, taken four times for 1.0 unit): THR 051 Theatre Laboratory. | all of THR 051 | 173 | counted |
+| Theatre Laboratory production practicum (0.25 unit, taken four times for 1.0 unit): THR 051 Theatre Laboratory. | THR 051, taken repeatedly to 1 unit(s) | 173 | counted |
 | Introduction: THR 114 Introduction to the Theatre. | all of THR 114 | 173 | counted |
 | Stagecraft: THR 121 Elements of Stagecraft. | all of THR 121 | 173 | counted |
 | Theatre history (choose 1): one of THR 122 Theatre History and Culture I or THR 222 Theatre History and Culture II. | 1 of THR 122, THR 222 | 173 | counted |
@@ -1249,7 +1248,7 @@ Catalogue total: "Total of 9 courses (9 course units)." · planned: 9 units
 | Requirement | Planner reads it as | Status |
 |---|---|---|
 | CHE 161, 185, 221, 222, 225 | all of CHE 161, CHE 185, CHE 221, CHE 222, CHE 225 | counted |
-| one more at the 300 level | 1 CHE course(s) | counted |
+| one more at the 300 level | 1 CHE course(s) at the 300 level | counted |
 
 - Not offered with: chemistry-ba, chemistry-bs, biochemistry-ba
 
@@ -1261,7 +1260,7 @@ Catalogue total: "Total of 9 courses (9 course units)." · planned: 9 units
 |---|---|---|
 | CLA 225 | all of CLA 225 | counted |
 | CLA 251 or CLA 252 | 1 of CLA 251, CLA 252 | counted |
-| three more Classical Studies, Latin or Greek courses, one at the 300 level | 3 CLA/LAT/GRE course(s), not LAT 115, LAT 116, GRE 115, GRE 116, CLA 225 (at least 1 at the 300 level or above) | counted |
+| three more Classical Studies, Latin or Greek courses, one at the 300 level | 3 CLA/LAT/GRE course(s), not LAT 115, LAT 116, GRE 115, GRE 116, CLA 225 (at least 1 at the 300 level) | counted |
 
 - Overlap limit: Except for courses specifically required for the student’s major, no more than one of these courses may be counted toward this minor and either a major or another minor.
 - Not offered with: classical-studies-ba
@@ -1283,10 +1282,10 @@ Catalogue total: "Total of 9 courses (9 course units)." · planned: 9 units
 | Requirement | Planner reads it as | Status |
 |---|---|---|
 | CS 220 and 223 | all of CS 220, CS 223 | counted |
-| three more CS units at the 200 level or above (one may be GEO 221, MAT 220 or MAT 243) | 3 of CS 229, CS 231, CS 233, CS 263, CS 315, CS 323, CS 325, CS 326, CS 327, CS 328, CS 340, CS 345, CS 362, CS 461 … (at most 1 of GEO 221, MAT 220, MAT 243) | counted |
+| three more CS units at the 200 level or above (one may be GEO 221, MAT 220 or MAT 243) | 3 of CS 229, CS 231, CS 233, CS 263, CS 315, CS 323, CS 325, CS 326, CS 327, CS 328, CS 340, CS 345, CS 362, CS 320 … (at most 1 of GEO 221, MAT 220, MAT 243) | counted |
 
 - Not offered with: computer-science-ba, computer-science-bs
-- Approximation: Special topics, directed study, internship and thesis courses (CS 260, 307, 357, 360, 370, 408, 409, 471) are not planned; they need permission or a topic decision.
+- Approximation: Special topics, directed study, internship and thesis courses (CS 260, 307, 357, 360, 370, 408, 409, 471) are not planned; they need permission or a topic decision. CS 461 is left out: it requires being a computer science major (catalogue p.87).
 - Listed courses with no 2026-27 catalogue entry (kept, flagged in plans): GEO 221
 
 ### Creative Writing minor (p.87)
@@ -1351,7 +1350,7 @@ Catalogue total: "Total of 9 courses (9 course units)." · planned: 9 units
 | Requirement | Planner reads it as | Status |
 |---|---|---|
 | ENV 201, 265, 401 | all of ENV 201, ENV 265, ENV 401 | counted |
-| four natural science courses, at most two 16X | 4 BIO/CHE/GEO/PHY/AST course(s) (at most 2 at the 100 level) | counted |
+| four natural science courses, at most two 16X | 4 BIO/CHE/GEO/PHY/AST course(s) (at most 2 of AST 165, AST 166, BIO 160, BIO 161, BIO 165, CHE 160, CHE 161, GEO 160, GEO 167, GEO 168, PHY 161, PHY 162) | counted |
 | Students majoring in a natural science must take the minor's courses outside their major's discipline. |  | not counted — not modelled; the advisor checks it |
 
 - Not offered with: environmental-science-ba
@@ -1370,7 +1369,7 @@ Catalogue total: "Total of 9 courses (9 course units)." · planned: 9 units
 | three electives from at least two departments | 3 of ANTH 334, BIO 214, BIO 225, BIO 227, BIO 234, BUSN 328, ECO 337, ECO 224, GEO 222, GEO 235, GEO 240, GEO 335, GEO 337, ENG 179 … (from at least 2 departments) | counted |
 | No more than two elective courses in the minor can also meet the student's Hanover Core or CCRs/ACEs courses. |  | not counted — not modelled; the advisor checks it |
 
-- Approximation: 'At least two different academic divisions' is modelled as at least two departments.
+- Approximation: 'At least two different academic divisions' is modelled as at least two departments; the catalogue does not list the divisions, so two natural-science departments (e.g. BIO and GEO) may not meet it. Check with the advisor (Registrar question 40).
 
 ### Film Studies minor (p.111)
 
@@ -1510,7 +1509,7 @@ Catalogue total: "Total of 9 courses (9 course units)." · planned: 9 units
 | Requirement | Planner reads it as | Status |
 |---|---|---|
 | KIP 161, 215, 230, 327 | all of KIP 161, KIP 215, KIP 230, KIP 327 | counted |
-| one more KIP unit at the 200 level or above | 1 KIP course(s) | counted |
+| one more KIP unit at the 200 level or above | 1 KIP course(s) (each at the 200 level or above) | counted |
 
 - Not offered with: kinesiology-integrative-physiology-ba, kinesiology-integrative-physiology-bs
 
@@ -1532,7 +1531,7 @@ Catalogue total: "Total of 9 courses (9 course units)." · planned: 9 units
 | Requirement | Planner reads it as | Status |
 |---|---|---|
 | MAT 121 and 122 | all of MAT 121, MAT 122 | counted |
-| three at the 200 level or above, not 210, 212, 217, 337; 243 or 220, not both | 3 MAT course(s), not MAT 210, MAT 212, MAT 217, MAT 337, MAT 461 (at most 1 of MAT 243, MAT 220) | counted |
+| three at the 200 level or above, not 210, 212, 217, 337; 243 or 220, not both | 3 MAT course(s), not MAT 210, MAT 212, MAT 217, MAT 337, MAT 461 (each at the 200 level or above; at most 1 of MAT 243, MAT 220) | counted |
 
 - Not offered with: mathematics-ba
 
@@ -1569,7 +1568,7 @@ Catalogue total: "Total of 9 courses (9 course units)." · planned: 9 units
 
 | Requirement | Planner reads it as | Status |
 |---|---|---|
-| any five Philosophy courses above the 100 level | 5 PHI course(s) | counted |
+| any five Philosophy courses above the 100 level | 5 PHI course(s) (each at the 200 level or above) | counted |
 
 - Not offered with: philosophy-ba
 
@@ -1590,8 +1589,8 @@ Catalogue total: "Total of 9 courses (9 course units)." · planned: 9 units
 
 | Requirement | Planner reads it as | Status |
 |---|---|---|
-| a 100-level Political Science course (not PLS 160) | 1 PLS course(s), not PLS 160 | counted |
-| four more, one at the 300 level | 4 PLS course(s) (at least 1 at the 300 level or above) | counted |
+| a 100-level Political Science course (not PLS 160) | 1 PLS course(s) at the 100 level, not PLS 160 | counted |
+| four more, one at the 300 level | 4 PLS course(s) (at least 1 at the 300 level) | counted |
 
 - Not offered with: political-science-ba
 
@@ -1657,7 +1656,7 @@ Catalogue total: "Total of 9 courses (9 course units)." · planned: 9 units
 
 | Requirement | Planner reads it as | Status |
 |---|---|---|
-| THR 051 twice (0.5 unit) | all of THR 051 | counted |
+| THR 051 twice (0.5 unit) | THR 051, taken repeatedly to 0.5 unit(s) | counted |
 | THR 114, 122 or 222 | 1 of THR 114, THR 122, THR 222 | counted |
 | THR 121, 125, 305 | all of THR 121, THR 125, THR 305 | counted |
 | one other Theatre course | 1 THR course(s), not THR 051, THR 121, THR 125, THR 305 | counted |

@@ -11,6 +11,17 @@
   ]
  },
  {
+  "source": "data/2026-27/major-additions.json.health-and-movement-studies-ba.approximations[0]",
+  "quote": "Any two of the following: PSY 231, 300-level KIP course, 300-level HMS course",
+  "cited": [
+   125
+  ],
+  "status": "FOUND",
+  "found_on": [
+   125
+  ]
+ },
+ {
   "source": "data/2026-27/major-additions.json.music-ba.approximations[0]",
   "quote": "A total of one unit may be applied toward the major",
   "cited": [
@@ -118,6 +129,30 @@
   "status": "FOUND",
   "found_on": [
    138
+  ]
+ },
+ {
+  "source": "data/2026-27/major-additions.json.art-and-design-ba.approximations[0]",
+  "quote": "Total of 12.5 major courses",
+  "cited": [
+   58
+  ],
+  "status": "FOUND",
+  "found_on": [
+   58,
+   84,
+   156
+  ]
+ },
+ {
+  "source": "data/2026-27/majors-auto/biology-bs.json.approximations[1].notes[0]",
+  "quote": "GEO 16x and either a 200- or 300-level GEO course",
+  "cited": [
+   66
+  ],
+  "status": "FOUND",
+  "found_on": [
+   66
   ]
  },
  {
@@ -298,8 +333,41 @@
   ]
  },
  {
+  "source": "data/2026-27/requirements-map.json.majors[15].tracks[1].lines[12].requirement",
+  "quote": "replaces EDU 455, 456, and 459 for the Mild Interventions candidate",
+  "cited": [
+   92
+  ],
+  "status": "FOUND",
+  "found_on": [
+   92
+  ]
+ },
+ {
   "source": "data/2026-27/requirements-map.json.majors[16].tracks[1].lines[11].requirement",
   "quote": "otherwise is the same as the Secondary Education certification requirements",
+  "cited": [
+   92
+  ],
+  "status": "FOUND",
+  "found_on": [
+   92
+  ]
+ },
+ {
+  "source": "data/2026-27/requirements-map.json.majors[16].tracks[2].lines[9].requirement",
+  "quote": "replaces EDU 455, 456, and 459 for the Mild Interventions candidate",
+  "cited": [
+   92
+  ],
+  "status": "FOUND",
+  "found_on": [
+   92
+  ]
+ },
+ {
+  "source": "data/2026-27/requirements-map.json.majors[16].tracks[3].lines[9].requirement",
+  "quote": "replaces EDU 455, 456, and 459 for the Mild Interventions candidate",
   "cited": [
    92
   ],
@@ -361,6 +429,17 @@
   "status": "FOUND",
   "found_on": [
    109
+  ]
+ },
+ {
+  "source": "data/2026-27/requirements-map.json.majors[28].tracks[0].lines[9].note",
+  "quote": "Any two of the following: PSY 231, 300-level KIP course, 300-level HMS course",
+  "cited": [
+   125
+  ],
+  "status": "FOUND",
+  "found_on": [
+   125
   ]
  },
  {
@@ -599,6 +678,17 @@
   "status": "FOUND",
   "found_on": [
    93
+  ]
+ },
+ {
+  "source": "data/2026-27/slot-overrides.json.biology-bs:74.note",
+  "quote": "GEO 16x and either a 200- or 300-level GEO course",
+  "cited": [
+   66
+  ],
+  "status": "FOUND",
+  "found_on": [
+   66
   ]
  },
  {

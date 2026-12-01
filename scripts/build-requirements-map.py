@@ -15,6 +15,9 @@ D = os.path.join(ROOT, "data", "2026-27")
 HCPF = sys.argv[1]
 CARDS = os.path.join(HCPF, "data", "hanover-source", "cards")
 PAGES = json.load(open(os.path.join(HCPF, "data", "display-content", "catalogue-requirement-pages.json")))
+# HC-PF cards that cite a wrong page for the major's requirement lines (GPT review 3-F36/41/48/53, Dec 1 2026: the
+# Geology major is on PDF p.115, German on p.118, German Studies on p.119; the cards say p.43, p.44 or p.66).
+CARD_PAGE_WRONG = {"geology-ba": {"43"}, "geology-bs": {"43", "66"}, "german-ba": {"44"}, "german-studies-ba": {"44"}}
 ADD = json.load(open(os.path.join(D, "major-additions.json")))
 TOTALS = {(r["major"], r["track"]): r for r in json.load(open(os.path.join(ROOT, "results", "totals-check.json")))} if os.path.exists(os.path.join(ROOT, "results", "totals-check.json")) else {}
 auto = {os.path.basename(f)[:-5]: f for f in glob.glob(os.path.join(D, "majors-auto", "*.json"))}
@@ -33,14 +36,18 @@ def card_line(ref):
     return text, (page.group(1).strip(" ,") if page else None)
 
 def plain(s, approx_ids):
-    if s.get("courses") and s["type"] == "all": what = "all of " + ", ".join(s["courses"])
+    if s.get("courses") and s["type"] == "all" and s.get("total_units") and len(s["courses"]) == 1:
+        what = f"{s['courses'][0]}, taken repeatedly to {s['total_units']:g} unit(s)"  # repeated course (GPT review 4-F1/F30/F68)
+    elif s.get("courses") and s["type"] == "all": what = "all of " + ", ".join(s["courses"])
     elif s.get("courses") and s["type"] == "choose": what = f"{s['n']} of " + ", ".join(s["courses"][:14]) + (" …" if len(s["courses"]) > 14 else "")
-    elif s.get("departments"): what = f"{s['n']} {'/'.join(s['departments'])} course(s)" + (f", not {', '.join(s['exclude'])}" if s.get("exclude") else "")
+    elif s.get("departments") or s.get("department"): what = f"{s['n']} {'/'.join(s.get('departments') or [s['department']])} course(s)" + (f" at the {s['only_level']} level" if s.get("only_level") is not None else "") + (f", not {', '.join(s['exclude'])}" if s.get("exclude") else "")
     elif s["type"] == "choose_group": what = "one of: " + " | ".join(" + ".join("/".join(t) for t in g) for g in s["groups"])
     else: what = s.get("label", "")
     rules = []
     if s.get("max_100_level") is not None: rules.append(f"at most {s['max_100_level']} at the 100 level")
-    for ml in s.get("min_at_level", []): rules.append(f"at least {ml['n']} at the {ml['level']} level or above")
+    for ml in s.get("min_at_level", []): rules.append(f"at least {ml['n']} at the {ml['level']} level or above" + (f", counting the course on line {', '.join(ml['with'])} too" if ml.get("with") else ""))
+    for ml in s.get("min_at_exact_level", []): rules.append(f"at least {ml['n']} at the {ml['level']} level")
+    if s.get("min_each_level"): rules.append(f"each at the {s['min_each_level']} level or above")
     if s.get("min_outside_department"): rules.append(f"at least {s['min_outside_department']['n']} outside {s['min_outside_department']['department']}")
     if s.get("max_per_department"): rules.append(f"at most {s['max_per_department']} from one department")
     if s.get("min_departments"): rules.append(f"from at least {s['min_departments']} departments")
@@ -67,12 +74,18 @@ for mid in sorted(auto):
         for s in slots:
             if s.get("id") in gone: continue
             text, page = card_line(s.get("source"))
+            if page in CARD_PAGE_WRONG.get(mid, set()): page = ",".join(map(str, PAGES.get(mid, [])))
+            # a line split by slot-overrides into several pieces carries its own label (e.g. EDU 458 vs EDU 312);
+            # show that label next to the card text so each piece says what it is (GPT review 2-F45)
+            if text and s.get("label") and re.search(r"(-\w+|\d[a-z])$", str(s.get("id", ""))) and not text.startswith(s["label"][:30]):
+                text = f"{s['label']} (from card line: {text[:120]}{'…' if len(text) > 120 else ''})"
             lines.append({"requirement": text or s.get("label", ""), "planner_reads_it_as": plain(s, approx_ids), "page": page or (",".join(map(str, PAGES.get(mid, []))) or None),
                           "status": "approximated" if s.get("source") in approx_ids else "counted", "source": s.get("source")})
         if add and (not add.get("tracks") or t in add["tracks"]):
             for s in add.get("slots", []):
                 if s.get("tracks") and t not in s["tracks"]: continue
                 text, page = card_line(s.get("source"))
+                if page in CARD_PAGE_WRONG.get(mid, set()): page = ",".join(map(str, PAGES.get(mid, [])))
                 lines.append({"requirement": text or s["label"], "planner_reads_it_as": plain(s, approx_ids), "page": page, "status": "approximated" if add.get("approximations") else "counted", "source": s.get("source"), "note": " ".join(add.get("approximations", []))})
             phs = [ph for ph in add.get("placeholders", []) if not ph.get("tracks") or t in ph["tracks"]]
             for lab in sorted({ph["label"] for ph in phs}):

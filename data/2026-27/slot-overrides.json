@@ -142,7 +142,7 @@
      "courses": [
       "EDU 312"
      ],
-     "label": "Urban Teaching in the Secondary School (certification, catalogue p.92)"
+     "label": "EDU 312 Secondary Urban Experience (certification, catalogue p.92)"
     },
     {
      "type": "all",
@@ -800,5 +800,113 @@
   "starts": "Paired content major (required for certification)",
   "note": "The second major is required for the major itself (p.93: 'A dual major in a liberal arts teaching content is required') and for certification (p.92). A minor does not meet it.",
   "still_unmodelled": "needs a second major in a teaching subject, which HCplanner does not plan"
+ },
+ "biology-bs:74": {
+  "starts": "Cognate pair (choose 1 pair)",
+  "note": "Catalogue p.66: 'GEO 16x and either a 200- or 300-level GEO course' is one of the pairs; the card's parse dropped it (GPT review 1-F26, Dec 1 2026). Planned with the GEO courses that have a catalogue entry: GEO 167 or 168, then one of GEO 222, 225, 235, 240, 263, 321, 324, 328, 335, 337.",
+  "label": "Cognate pair (choose 1 pair) (course from another department)",
+  "slots": [
+   {
+    "type": "choose_group",
+    "groups": [
+     [
+      [
+       "CHE 341"
+      ],
+      [
+       "CHE 342"
+      ]
+     ],
+     [
+      [
+       "CS 220"
+      ],
+      [
+       "CS 223",
+       "CS 229"
+      ]
+     ],
+     [
+      [
+       "GEO 167",
+       "GEO 168"
+      ],
+      [
+       "GEO 222",
+       "GEO 225",
+       "GEO 235",
+       "GEO 240",
+       "GEO 263",
+       "GEO 321",
+       "GEO 324",
+       "GEO 328",
+       "GEO 335",
+       "GEO 337"
+      ]
+     ],
+     [
+      [
+       "KIP 215"
+      ],
+      [
+       "KIP 230"
+      ]
+     ],
+     [
+      [
+       "PHY 161"
+      ],
+      [
+       "PHY 185"
+      ]
+     ],
+     [
+      [
+       "PSY 162"
+      ],
+      [
+       "PSY 164"
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "gender-studies-ba:47": {
+  "starts": "Seven others from the catalogue course list",
+  "note": "Catalogue p.115 lists HIS 255, SOC 225, SPA 329 and SPA 429 too; they have no 2026-27 course entry, so the card left them out. Kept here (as in the Gender Studies minor) so a plan that uses one is accepted; a plan that names one gets the NO CATALOGUE ENTRY note (GPT review 3-F33, Dec 1 2026).",
+  "label": "Seven others from the catalogue course list (at ",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 7,
+    "courses": [
+     "ANTH 336",
+     "COM 323",
+     "ENG 326",
+     "ENG 332",
+     "HIS 229",
+     "PHI 211",
+     "PLS 225",
+     "PSY 233",
+     "PSY 336",
+     "SOC 228",
+     "SOC 348",
+     "THS 227",
+     "THS 321",
+     "THS 326",
+     "HIS 255",
+     "SOC 225",
+     "SPA 329",
+     "SPA 429"
+    ],
+    "min_at_level": [
+     {
+      "level": 300,
+      "n": 1
+     }
+    ]
+   }
+  ]
  }
 }

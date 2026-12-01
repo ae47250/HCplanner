@@ -122,6 +122,8 @@ HAND = {
     "BIO 221": {"all_of": [["BIO 185"], ["CHE 161"]], "assumed": ["Catalogue (L3236) allows CHE 161 at the same time; the plan puts it earlier."]},
     "CHE 409": {"all_of": [["CHE 308", "CHE 309"]], "unparsed_add": ["senior standing", "0.50 unit of 308 or 309 (CHE 308 is 0.25 unit, so two terms of 308 or one of 309)"]},
     "CHE 472": {"unparsed_add": ["senior standing"]},
+    # L4371: "Second part of a two-course sequence, with DSCI 451" (GPT review 2-F18, Dec 1 2026)
+    "DSCI 452": {"all_of": [["DSCI 451"]], "assumed": ["Catalogue: DSCI 452 is the 'Second part of a two-course sequence, with DSCI 451', so 451 is planned in an earlier term."]},
     "ANTH 360": {"unparsed_add": ["one other anthropology course"]},
     "BCH 412": {"unparsed_add": ["four courses each in Chemistry and Biology"]},
     "COM 461": {"unparsed_add": ["Communication major"]},

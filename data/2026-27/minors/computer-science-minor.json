@@ -33,7 +33,6 @@
     "CS 340",
     "CS 345",
     "CS 362",
-    "CS 461",
     "CS 320",
     "CS 321",
     "GEO 221",
@@ -53,7 +52,7 @@
   }
  ],
  "approximations": [
-  "Special topics, directed study, internship and thesis courses (CS 260, 307, 357, 360, 370, 408, 409, 471) are not planned; they need permission or a topic decision."
+  "Special topics, directed study, internship and thesis courses (CS 260, 307, 357, 360, 370, 408, 409, 471) are not planned; they need permission or a topic decision. CS 461 is left out: it requires being a computer science major (catalogue p.87)."
  ],
  "not_with_majors": [
   "computer-science-ba",
