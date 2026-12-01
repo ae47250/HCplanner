@@ -33,10 +33,15 @@ if major.get("tracks"):  # a major with tracks: common slots + the chosen track'
 _ADD = json.load(open("data/2026-27/major-additions.json")).get(major.get("id"), {})
 if _ADD and (not _ADD.get("tracks") or track in _ADD["tracks"]):
     _ok = lambda o: not o.get("tracks") or track in o["tracks"]
-    major = {**major, "slots": major["slots"] + [s_ for s_ in _ADD.get("slots", []) if _ok(s_)],
+    _new = [s_ for s_ in _ADD.get("slots", []) if _ok(s_)]
+    _gone = {s_["replaces"] for s_ in _new if s_.get("replaces")}  # an added line that takes the place of a card line for its tracks
+    major = {**major, "slots": [s_ for s_ in major["slots"] if s_["id"] not in _gone] + _new,
              "placeholders": [ph for ph in _ADD.get("placeholders", []) if _ok(ph)],
              "unparsed": [u for u in major.get("unparsed", []) if u.get("groupId") not in _ADD.get("covers", [])],
              "approximations": major.get("approximations", []) + [{"groupId": g, "notes": _ADD.get("approximations", [])} for g in _ADD.get("covers", [])[:1] if _ADD.get("approximations")]}
+# a line left unmodelled for the major as a whole is met in a version that models it (Elementary Education's minor line is
+# replaced by the Teaching Diverse Learners courses in those versions): drop it when this version has a slot from that line
+major = {**major, "unparsed": [u for u in major.get("unparsed", []) if not any(s_.get("source") == u.get("groupId") for s_ in major["slots"])]}
 if any(a.startswith("--minor=") for a in sys.argv):  # a chosen minor meets a major's "Minor in an approved area" line
     major = {**major, "unparsed": [u for u in major.get("unparsed", []) if not u.get("text", "").lower().startswith("minor")]}
 A1 = "--no-major-knowledge-overlap" not in sys.argv
@@ -53,6 +58,8 @@ for code, o in json.load(open("data/2026-27/prerequisite-overrides.json")).items
 
 # catalogue: PHY 408 and 409 are each "a two-semester equivalent of 471" - the two halves of one thesis, so 409 follows 408
 PREREQ.setdefault("PHY 409", {"text": "PHY 408 (two-semester thesis)", "all_of": [["PHY 408"]], "unparsed": [], "assumed": ["PHY 408 and PHY 409 are the two halves of a two-semester thesis (catalogue: 'a two-semester equivalent of 471'), so 409 is planned in a later term than 408."]})
+# catalogue p.109: ENV 408 and 409 (0.50 unit each) are one senior thesis, each "combined with" the other -> 409 follows 408
+PREREQ.setdefault("ENV 409", {"text": "ENV 408 (two-term thesis)", "all_of": [["ENV 408"]], "unparsed": [], "assumed": ["ENV 408 and ENV 409 are the two halves of one senior thesis (catalogue: each 'combined with' the other), so 409 is planned in a later term than 408."]})
 # minors (up to two): --minor=data/2026-27/minors/<id>.json
 MINOR_PATHS = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--minor=")]
 MINORS = [json.load(open(p_)) for p_ in MINOR_PATHS]
@@ -361,6 +368,11 @@ taken = [c for c in universe if x[c].value() > 0.5]
 # a course taken more than once (e.g. a 0.25-unit seminar for two terms) adds its extra units
 EXTRA = sum(sl["total_units"] - units(sl["courses"][0]) for sl in ALL_SLOTS if sl.get("total_units") and len(sl.get("courses") or []) == 1)
 EXTRA += major.get("extra_units", 0)
+# times each such course is taken (the term plan places each time in its own term)
+REPEAT = {}
+for sl in ALL_SLOTS:
+    if sl.get("total_units") and len(sl.get("courses") or []) == 1 and sl["courses"][0] in taken:
+        REPEAT[sl["courses"][0]] = max(REPEAT.get(sl["courses"][0], 1), round(sl["total_units"] / units(sl["courses"][0])))
 used = sum(units(c) for c in taken) + 0.5 + EXTRA
 LABEL = {sl["id"]: sl.get("label", sl["id"]) for sl in major["slots"]}
 rows = []
@@ -408,9 +420,12 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     # unnamed items that are several 0.25-unit terms (applied lessons, ensembles; catalogue p.142) are spread one term at a time
     _spread = {c_: round(ph["units"] / 0.25) for c_, ph in PH.items() if c_.startswith("MUS ") and "0.25" in ph["label"] and ph["units"] > 0.25}
     _mlessons = [c_ for c_ in _spread if "major area" in PH[c_]["label"]]
-    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, 35 - EXTRA, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, spread=_spread, major_lessons=_mlessons)
+    # a named course the program requires more than once (THR 051 four times, PHY 301 twice) is planned once per time, each in
+    # its own term, so its extra units sit in real terms instead of being taken out of the 35
+    _total = 35 - EXTRA + sum(units(c_) * (n_ - 1) for c_, n_ in REPEAT.items())
+    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, spread=_spread, major_lessons=_mlessons, repeat=REPEAT)
     if sched_rows is None:  # try again with heavier terms, which the catalogue allows with the advisor's approval (p.14)
-        _r2, _n2 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, 35 - EXTRA, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, overload=True, spread=_spread, major_lessons=_mlessons)
+        _r2, _n2 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, overload=True, spread=_spread, major_lessons=_mlessons, repeat=REPEAT)
         if _r2 is not None:
             sched_rows, sched_notes = _r2, _n2
             print("NOTE: a four-year plan needs some terms above the normal 4 units (advisor approval; see ADVISOR NOTES).")
@@ -418,7 +433,7 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     if sched_rows:
         for (kind, yr, cal), here, fr in sched_rows:
             cap = 1.0 if kind == "Spring/May" else 4.0
-            u = sum(0.5 if c == "FY 101" else 0.25 if c.endswith(")") else units(c) for c in here)
+            u = sum(0.5 if c == "FY 101" else units(c.rsplit(" (", 1)[0]) if c.endswith(")") and c.rsplit(" (", 1)[0] in REPEAT else 0.25 if c.endswith(")") else units(c) for c in here)
             print(f"  Year {yr + 1} {kind:10} {cal}: {', '.join(here) or '-':58}  {u:g} required + {fr:g} free = {u + fr:g} of {cap:g}")
 
 # --- Machine-readable plan for the independent oracle (tests/oracle/check_plan.py) ---
@@ -486,9 +501,9 @@ for u in major.get("unparsed", []):
     notes.append(f"MAJOR REQUIREMENT NOT MODELLED: {u['text'][:140]} (reason: {u['reason']}). Free-course figure is an OVERESTIMATE until this is added.")
 for a in major.get("approximations", []):
     notes.append(f"APPROXIMATION in {a['groupId']}: " + "; ".join(a["notes"]))
-for sl in major["slots"]:
-    if sl.get("total_units") and len(sl.get("courses") or []) == 1:
-        notes.append(f"REPEATED COURSE: {sl['courses'][0]} is taken more than once ({sl['total_units']:g} units in total); the extra {sl['total_units'] - units(sl['courses'][0]):g} unit is counted, but the term plan shows it once.")
+if sched_rows is None:
+    for c_, n_ in REPEAT.items():
+        notes.append(f"REPEATED COURSE: the program requires {c_} {n_} times ({units(c_) * n_:g} units in total); all {n_} times are counted in the units.")
 notes += [n for n in sched_notes if "EDU GATEWAY" not in n or str(major.get("id", "")).startswith("education-")]
 if sched_rows is not None: notes.append("TERM PLAN assumptions: a course with no stated term runs in Fall or Winter (not the one-course Spring/May term); courses are placed to respect prerequisites and term limits only. Check the live schedule of courses for each term before registering.")
 if sched_rows is None and HEAVY_MSG and not major.get("no_term_plan"):

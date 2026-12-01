@@ -236,13 +236,13 @@ for f in sorted(glob.glob(os.path.join(cards, "*.md"))):
                 unparsed.append({"groupId": mk["groupId"], "text": txt[:300], "reason": ov["still_unmodelled"]})
             gid = mk["groupId"].split(":")[1]; sls = ov.get("slots", [])
             for i, sl in enumerate(sls):
-                sl = dict(sl); sl["id"] = gid + (chr(97 + i) if len(sls) > 1 else ""); sl["source"] = mk["groupId"]; sl["_ov"] = True; sl["label"] = label_of(txt)
+                sl = dict(sl); sl["id"] = gid + (chr(97 + i) if len(sls) > 1 else ""); sl["source"] = mk["groupId"]; sl["_ov"] = True; sl["label"] = sl.get("label") or label_of(txt)
                 if isinstance(mk["tracks"], list):
                     for t in mk["tracks"]: tracks.setdefault(t, []).append(dict(sl))
                 else: base.append(sl)
             for t, tsls in (ov.get("tracks") or {}).items():
                 for i, sl in enumerate(tsls):
-                    sl = dict(sl); sl["id"] = gid + "-" + re.sub(r"\W+", "", t)[:6] + (chr(97 + i) if len(tsls) > 1 else ""); sl["source"] = mk["groupId"]; sl["_ov"] = True; sl["label"] = label_of(txt)
+                    sl = dict(sl); sl["id"] = gid + "-" + re.sub(r"\W+", "", t)[:6] + (chr(97 + i) if len(tsls) > 1 else ""); sl["source"] = mk["groupId"]; sl["_ov"] = True; sl["label"] = sl.get("label") or label_of(txt)
                     tracks.setdefault(t, []).append(sl)
             continue
         if "[gap in the source]" in ln:

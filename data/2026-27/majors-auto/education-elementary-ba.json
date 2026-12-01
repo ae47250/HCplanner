@@ -146,12 +146,84 @@
      "MAT 212",
      "EDU 213"
     ],
-    "label": "Added for K-6 licensure only (the catalogue call",
+    "label": "Added for K-6 licensure only (catalogue pp.91, 93: EDU 310, EDU 456 student teaching, MAT 212, and 'MAT 213 Elementary Math Concepts', listed as EDU 213)",
     "id": "68",
     "source": "education-elementary-ba:68"
    }
   ],
-  "K-6 licensure without a second major or Teaching Diverse Learners": []
+  "K-6 licensure + Mild Interventions licence (Teaching Diverse Learners)": [
+   {
+    "type": "all",
+    "courses": [
+     "EDU 310",
+     "EDU 458",
+     "MAT 212",
+     "EDU 213"
+    ],
+    "label": "Added for K-6 licensure, with EDU 458 Integrated Student Teaching in place of EDU 456 (catalogue p.92: EDU 458 'replaces EDU 455, 456, and 459 for the Mild Interventions candidate')",
+    "id": "68-K6lice",
+    "source": "education-elementary-ba:68"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "EDU 206",
+     "EDU 207",
+     "EDU 252",
+     "EDU 254",
+     "EDU 255",
+     "EDU 256"
+    ],
+    "label": "Teaching Diverse Learners courses (catalogue p.92: 'EDU 206, 207, 252, 254, 255 and 256'; 5 units, EDU 206 and 207 are 0.5 unit each)",
+    "id": "69-K6lice",
+    "source": "education-elementary-ba:69"
+   }
+  ],
+  "K-6 licensure + Teaching Diverse Learners courses instead of a minor": [
+   {
+    "type": "all",
+    "courses": [
+     "EDU 310",
+     "EDU 456",
+     "MAT 212",
+     "EDU 213"
+    ],
+    "label": "Added for K-6 licensure only (catalogue pp.91, 93: EDU 310, EDU 456 student teaching, MAT 212, and 'MAT 213 Elementary Math Concepts', listed as EDU 213)",
+    "id": "68-K6lice",
+    "source": "education-elementary-ba:68"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "EDU 206",
+     "EDU 207",
+     "EDU 252",
+     "EDU 254",
+     "EDU 255",
+     "EDU 256"
+    ],
+    "label": "Teaching Diverse Learners courses (catalogue p.92: 'EDU 206, 207, 252, 254, 255 and 256'; 5 units, EDU 206 and 207 are 0.5 unit each)",
+    "id": "69-K6lice",
+    "source": "education-elementary-ba:69"
+   }
+  ],
+  "K-6 licensure without a second major or Teaching Diverse Learners": [],
+  "No teaching licence + Teaching Diverse Learners courses instead of a minor": [
+   {
+    "type": "all",
+    "courses": [
+     "EDU 206",
+     "EDU 207",
+     "EDU 252",
+     "EDU 254",
+     "EDU 255",
+     "EDU 256"
+    ],
+    "label": "Teaching Diverse Learners courses (catalogue p.92: 'EDU 206, 207, 252, 254, 255 and 256'; 5 units, EDU 206 and 207 are 0.5 unit each)",
+    "id": "69-Noteac",
+    "source": "education-elementary-ba:69"
+   }
+  ]
  },
  "unparsed": [
   {
@@ -170,7 +242,13 @@
   {
    "groupId": "education-elementary-ba:68",
    "notes": [
-    "HAND CORRECTION (not read by the converter): Independent catalogue check (Nov 30, 2026): catalogue p.93 adds 'MAT 213 Elementary Math Concepts' to the K-6 licensure requirements; the course is listed as EDU 213 Elementary Math Concepts (catalogue line 4698), so EDU 213 is planned."
+    "HAND CORRECTION (not read by the converter): Independent catalogue check (Nov 30, 2026): catalogue p.93 adds 'MAT 213 Elementary Math Concepts' to the K-6 licensure requirements; the course is listed as EDU 213 Elementary Math Concepts (catalogue line 4698), so EDU 213 is planned. Teaching Diverse Learners versions (catalogue p.92): with the Mild Interventions licence, EDU 458 Integrated Student Teaching takes the place of EDU 456; without that licence, EDU 456 stays ('Students may complete the mild interventions courses in place of a minor and choose not to become licensed in mild interventions by not completing student teaching in EDU 458')."
+   ]
+  },
+  {
+   "groupId": "education-elementary-ba:69",
+   "notes": [
+    "HAND CORRECTION (not read by the converter): Teaching Diverse Learners versions only: the six Teaching Diverse Learners courses take the place of the minor (catalogue p.93: a minor is required 'except for students who complete a second major or the Teaching Diverse Learners Program'). In the other versions the minor stays a line the student fills by choosing a minor."
    ]
   }
  ]

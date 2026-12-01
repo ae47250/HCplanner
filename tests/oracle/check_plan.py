@@ -18,14 +18,20 @@ Rules checked (source in brackets):
   Core           LA 2 and HS 2 (each in two different disciplines), PP 1, RP 1, SM/SL 3 in different disciplines with at least 1 SL,
                  WL two-course sequence in one language; W1, W2, S, CP, QL, HW; First-Year Seminar 0.5
                  ("The Hanover Core Curriculum", Summary)
-  Units          units used = courses + seminar + repeats; free = 35 - used (Graduation Requirements: 35 units)
-  Term plan      every course once; prerequisites in an earlier term, or the same term where the catalogue says
+  Units          units used = courses + seminar + repeats; free = 35 - used (Graduation Requirements: 35 units); the
+                 extra units equal the repeats plus the program's own extra units (program data)
+  Term plan      every course once; prerequisites in an earlier term; "Open to junior and senior ..." -> Year 3 or later;
+                 "must first be taken in the freshman or sophomore year" -> Year 1-2 (offering-overrides.json), or the same term where the catalogue says
                  "concurrent enrollment"; catalogue term limits; loads (4 units Fall and Winter, 1 in Spring/May, at
                  least 3 in Fall and Winter, 4.5 Fall and 5.5 Winter+Spring including extras; up to 5.25 when the plan
                  is marked overload) (Course Load); seminar first Fall; standing; owner rules: 100-level language in
                  Years 1-2, Core HFA course in Year 3
   Lesson terms   a multi-term 0.25-unit item ("MUS 901 (3/8)"): all pieces present, one per term, Fall/Winter only,
                  pieces add up to the item's units
+  Repeats        a named course a program requires more than once (a one-course line with more units than the course,
+                 e.g. THR 051 for 1 unit = four times): one piece per time ("THR 051 (2/4)"), all present, each in its own
+                 term, and each piece meets the course's own term limits, standing and prerequisites (program data;
+                 catalogue "May be repeated for up to 1 unit")
   Education      EDU 403 in the same term as student teaching ("done in conjunction with student teaching"); 300-level
                  EDU (methods) courses before student teaching (Decision Point 2) (order-rules.json)
   Even load      owner rule (Nov 30, 2026): Years 2-4 Fall/Winter totals at most 1 unit apart; Year 1 never the
@@ -67,10 +73,12 @@ GENERIC = re.compile(r"directed study|internship|special topics|senior thesis|in
 PLACEHOLDERS = {}  # set per plan: unnamed required courses ("INS 901"), with their units
 ORDER_RULES = load("order-rules.json")
 UNIT_FIX = {k: v["units"] for k, v in load("unit-overrides.json").items() if not k.startswith("_")}
-PIECE = re.compile(r"^(.*) \((\d+)/(\d+)\)$")  # one 0.25-unit term of a multi-term item, e.g. "MUS 902 (3/6)"
+PIECE = re.compile(r"^(.*) \((\d+)/(\d+)\)$")  # one term of a multi-term item: "MUS 902 (3/6)" or a repeated course "THR 051 (2/4)"
 def units(c):
     if c == "FY 101": return 0.5
-    if PIECE.match(c): return 0.25
+    if PIECE.match(c):  # a lesson/ensemble term is 0.25 unit; one time of a repeated course has that course's units
+        b = PIECE.match(c).group(1)
+        return 0.25 if b in PLACEHOLDERS else units(b)
     if c in UNIT_FIX: return UNIT_FIX[c]
     if c in PLACEHOLDERS: return PLACEHOLDERS[c]["units"]
     return (CORE.get(c) or {}).get("units") or (CAT.get(c) or {}).get("units") or 1.0
@@ -89,7 +97,9 @@ def program_slots(spec, track):
         slots = list(spec.get("slots", []))
     add = ADDITIONS.get(spec.get("id"), {}) if not spec.get("id", "").endswith("-minor") else {}
     if add and (not add.get("tracks") or track in add["tracks"]):
-        slots += [s for s in add.get("slots", []) if not s.get("tracks") or track in s["tracks"]]
+        new = [s for s in add.get("slots", []) if not s.get("tracks") or track in s["tracks"]]
+        gone = {s["replaces"] for s in new if s.get("replaces")}  # an added line taking the place of a card line for its tracks
+        slots = [s for s in slots if s["id"] not in gone] + new
     return slots
 
 def named_courses(slots):
@@ -260,6 +270,14 @@ def check(plan):
     # --- units ---
     used = sum(units(c) for c in taken) + 0.5 + plan.get("extra_units", 0)
     if abs(used - plan["units_used"]) > 1e-6: p.append(f"units: oracle counts {used:g}, plan says {plan['units_used']:g}")
+    # repeated courses, from the program data: a one-course line carrying more units than the course itself
+    repeats = {}
+    for sl in program_slots(major_spec, plan.get("track")) + [s for mn in minors for s in json.load(open(os.path.join(ROOT, mn["spec"]))).get("slots", [])]:
+        if sl.get("total_units") and len(sl.get("courses") or []) == 1 and sl["courses"][0] in tset:
+            c = sl["courses"][0]; repeats[c] = max(repeats.get(c, 1), round(sl["total_units"] / units(c)))
+    rep_extra = sum(units(c) * (n - 1) for c, n in repeats.items())
+    if abs(plan.get("extra_units", 0) - rep_extra - major_spec.get("extra_units", 0)) > 1e-6:
+        p.append(f"units: the plan adds {plan.get('extra_units', 0):g} extra units; the program data gives {rep_extra + major_spec.get('extra_units', 0):g} (repeated courses plus the program's own extra units)")
 
     # --- prerequisites (whole plan) ---
     plc = {"placement:precalc": plan["math"] in ("precalc", "calc"), "placement:calc": plan["math"] == "calc"}
@@ -290,14 +308,22 @@ def check(plan):
                 continue
             if c in when: p.append(f"term plan: {c} placed twice")
             when[c] = (i, t)
+    later_times = []  # (course, term index) for the second and later times of a repeated course: checked like any placement
     for base, ps in piece_terms.items():
         n = ps[0][1]
-        if base not in PLACEHOLDERS: p.append(f"term plan: {base} is split into terms but is not an unnamed item")
+        if base in repeats:
+            if n != repeats[base]: p.append(f"term plan: {base} is planned {n} times; the program requires it {repeats[base]} times")
+        elif base not in PLACEHOLDERS: p.append(f"term plan: {base} is split into terms but is neither an unnamed item nor a course the program requires more than once")
         elif abs(n * 0.25 - PLACEHOLDERS[base]["units"]) > 1e-9: p.append(f"term plan: {base} split into {n} quarter-unit terms but is {PLACEHOLDERS[base]['units']} units")
         if sorted(k for k, _, _, _ in ps) != list(range(1, n + 1)): p.append(f"term plan: {base} pieces missing or repeated")
         if len({i for _, _, i, _ in ps}) != len(ps): p.append(f"term plan: two terms of {base} in the same term")
-        if any(kind == "Spring/May" for _, _, _, kind in ps): p.append(f"term plan: {base} placed in a Spring/May term")
-        when[base] = (min(i for _, _, i, _ in ps), terms[min(i for _, _, i, _ in ps)])
+        if base in PLACEHOLDERS and any(kind == "Spring/May" for _, _, _, kind in ps): p.append(f"term plan: {base} placed in a Spring/May term")
+        first_i = min(i for _, _, i, _ in ps)
+        if base in when: p.append(f"term plan: {base} placed twice")
+        when[base] = (first_i, terms[first_i])
+        if base not in PLACEHOLDERS: later_times += [(base, i) for _, _, i, _ in ps if i != first_i]
+    for c, n in repeats.items():
+        if c in when and c not in piece_terms: p.append(f"term plan: the program requires {c} {n} times; the term plan has it once")
     for c in taken + ["FY 101"]:
         if c not in when: p.append(f"term plan: {c} is not placed in any term")
     for c in when:
@@ -350,12 +376,13 @@ def check(plan):
         if t["kind"] == "Winter" and i + 1 < len(terms) and terms[i + 1]["kind"] == "Spring/May":
             nx = terms[i + 1]
             if all_units + free + sum(units(c) for c in nx["courses"]) + nx["free"] > 5.5 + 1e-9: p.append(f"load: Winter+Spring {t['calendar']} over 5.5 units (extra tuition)")
-    placed_units = sum(units(c) for c in when)
-    if (free_total + placed_units) < (35 - plan.get("extra_units", 0)) - 0.01:
-        p.append(f"term plan: courses plus free units add to {free_total + placed_units:g}, less than {35 - plan.get('extra_units', 0):g}")
+    placed_units = sum(units(c) for t in terms for c in t["courses"])  # every placed time counts (a repeated course's times included)
+    target = 35 - plan.get("extra_units", 0) + rep_extra
+    if (free_total + placed_units) < target - 0.01:
+        p.append(f"term plan: courses plus free units add to {free_total + placed_units:g}, less than {target:g}")
     if "FY 101" in when and when["FY 101"][0] != 0: p.append("term plan: First-Year Seminar is not in the first Fall")
     names = {"FALL": "Fall", "WINTER": "Winter", "MAY": "Spring/May"}
-    for c, (i, t) in when.items():
+    for c, i, t in [(c, i, t) for c, (i, t) in when.items()] + [(c, i, terms[i]) for c, i in later_times]:
         if c == "FY 101": continue
         o = OFF.get(c) or {}
         if o.get("terms"):
@@ -365,6 +392,8 @@ def check(plan):
         if o.get("parity") and t["kind"] == "Spring/May" and (t["calendar"] % 2 == 0) != (o["parity"] == "even"):
             p.append(f"term: {c} runs only in {o['parity']}-numbered years; placed in {t['calendar']}")
         if o.get("standing") == "senior" and t["year"] < 4: p.append(f"term: {c} needs senior standing; placed in Year {t['year']}")
+        if o.get("standing") == "junior" and t["year"] < 3: p.append(f"term: {c} is open only to juniors and seniors; placed in Year {t['year']}")
+        if o.get("by_year") and t["year"] > o["by_year"]: p.append(f"term: {c} must be taken by Year {o['by_year']} (catalogue: '{o.get('text', '').strip()}'); placed in Year {t['year']}")
         for piece in (PRE.get(c) or {}).get("unparsed", []):
             low = piece.strip().lower()
             if re.search(r"permission|\bor a\b|\bor above or\b|major", low) and low != "senior major status": continue

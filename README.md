@@ -159,3 +159,21 @@ When the automatic converter cannot read a card line but the card text plainly s
 - One planted fault per oracle rule: tests/oracle/faults_per_rule.py plants 66 faults, one for each message the oracle
   can raise, and each must be caught by its own rule. Result: 66 of 66, every message exercised.
 - Open questions for the Registrar are collected in `docs/registrar-questions.md` (rolling list; on hold, not sent).
+- Three gaps closed (Nov 30, 2026):
+  - Repeated courses: a course a program requires more than once (THR 051 four times, PHY 301 twice, LAT 321 twice;
+    the Theatre minor's THR 051 twice) is planned once per time, each in its own term, with the course's own units,
+    term limits, standing and prerequisites ("THR 051 (2/4)"). The extra units now sit in real terms. The oracle
+    checks every time is present, in different terms, and meets the course's rules.
+  - Environmental Science: the Geochemistry and Geophysics tracks may end with ENV 408-409 (catalogue p.109); ENV 409
+    follows ENV 408. A line added in `major-additions.json` can now replace a card line for its tracks (`replaces`).
+  - Teaching Diverse Learners (catalogue pp.91-93), as versions of the Education majors: Elementary K-6 licensure with
+    the Mild Interventions licence (EDU 458 Integrated Student Teaching in place of EDU 456), K-6 licensure or no
+    licence with the six Teaching Diverse Learners courses in place of the minor, and Secondary 5-12 or P-12 with the
+    Mild Interventions dual licence (EDU 458 in place of EDU 455 or 459). The Social Justice Leadership certificate is
+    not planned: it needs acceptance into the program, and two of its four required courses (SJ 402, 403) have no
+    catalogue listing (Registrar question 24).
+  - Timing sentences the readers missed: PHY 301, MAT 461 ("Open to junior and senior ...") and PHI 351 ("May be taken
+    junior or senior year") go in Year 3 or later; ENV 201 by Year 2; ENV 401 in the senior year
+    (`offering-overrides.json`, fields `standing` and `by_year`).
+  - Checks: run_all 198 plans clean, 24 of 24 faults; faults_per_rule 72 of 72, every oracle message exercised;
+    check_plans all passed.

@@ -33,6 +33,9 @@ PS = plan_for("data/2026-27/majors-auto/psychology-bs.json")
 CL = plan_for("data/2026-27/majors-auto/classical-studies-ba.json", "Classics: Language and Literature")
 AR = plan_for("data/2026-27/majors-auto/history-ba.json", minors=["archaeology-minor"])
 MR = plan_for("data/2026-27/majors-auto/history-ba.json", minors=["medieval-renaissance-studies-minor"])
+TH = plan_for("data/2026-27/majors-auto/theatre-ba.json")          # THR 051 required four times
+PH = plan_for("data/2026-27/majors-auto/physics-ba.json")          # PHY 301 twice; open to juniors and seniors
+EV = plan_for("data/2026-27/majors-auto/environmental-science-ba.json", "Geochemistry")  # ENV 201 by Year 2
 
 def ti(d, c): return next(i for i, t in enumerate(d["terms"]) if c in t["courses"])
 def move(d, c, i): d["terms"][ti(d, c)]["courses"].remove(c); d["terms"][i]["courses"].append(c)
@@ -99,6 +102,12 @@ def f_piece_units(d):
 def f_piece_may(d):
     c = next(c for t in d["terms"] for c in t["courses"] if c.startswith("MUS 901 (8/"))
     d["terms"][ti(d, c)]["courses"].remove(c); d["terms"][may(d)[-1]]["courses"].append(c)
+def f_repeat_count(d):  # THR 051 planned three times instead of four
+    for t in d["terms"]: t["courses"] = [re.sub(r"^THR 051 \((\d)/4\)$", r"THR 051 (\1/3)", c) for c in t["courses"] if c != "THR 051 (4/4)"]
+def f_repeat_once(d):  # THR 051 placed once, as a plain course
+    i = next(i for i, t in enumerate(d["terms"]) if "THR 051 (1/4)" in t["courses"])
+    for t in d["terms"]: t["courses"] = [c for c in t["courses"] if not c.startswith("THR 051 (")]
+    d["terms"][i]["courses"].append("THR 051")
 def f_may_heavy(d):  # two full courses in one May term
     i = may(d)[1]; d["terms"][i]["free"] = 0
     for c in [c for c in d["terms"][fw(d)[5]]["courses"] if check_plan.units(c) == 1 and not (OFF.get(c) or {}).get("terms")][:2]: move(d, c, i)
@@ -192,7 +201,13 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("placed twice", B, f_placed_twice),
     ("is not placed in any term", B, f_not_placed),
     ("is placed but not in the course list", B, f_placed_not_listed),
-    ("is split into terms but is not an unnamed item", MU, f_piece_base),
+    ("is split into terms but is neither an unnamed item", MU, f_piece_base),
+    ("is planned 3 times; the program requires it 4 times", TH, f_repeat_count),
+    ("the term plan has it once", TH, f_repeat_once),
+    ("THR 051 is in Spring/May but the catalogue names no term", TH, lambda d: move(d, "THR 051 (4/4)", may(d)[-1])),  # a later time is checked too
+    ("units: the plan adds", TH, lambda d: d.update(extra_units=d["extra_units"] + 1, units_used=d["units_used"] + 1)),
+    ("is open only to juniors and seniors", PH, lambda d: move(d, "PHY 301 (1/2)", yr(d, 2, "Fall"))),
+    ("must be taken by Year 2", EV, lambda d: move(d, "ENV 201", yr(d, 3, "Winter"))),
     ("quarter-unit terms but is", MU, f_piece_units),
     ("pieces missing or repeated", MU, lambda d: [t.update(courses=[c for c in t["courses"] if not c.startswith("MUS 902 (1/")]) for t in d["terms"]]),
     ("two terms of", MU, lambda d: (lambda c: (d["terms"][ti(d, c)]["courses"].remove(c), d["terms"][ti(d, "MUS 901 (1/8)")]["courses"].append(c)))("MUS 901 (2/8)")),

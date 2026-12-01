@@ -17,7 +17,10 @@ Rules (each with its source):
   term limits    from the catalogue's own offering sentence (data/2026-27/offerings.json); a course with no
                  stated term is assumed to run in Fall or Winter, NOT in the one-course Spring/May term (my assumption, flagged).
   alternate years  the catalogue never says which years -> placed, then flagged "confirm year".
-  standing       "Sophomore/Junior/Senior standing" (when it is the whole prerequisite) -> year 2 / 3 / 4 or later.
+  standing       "Sophomore/Junior/Senior standing" (when it is the whole prerequisite) -> year 2 / 3 / 4 or later; "Open to junior
+                 and senior ..." in a course description -> Year 3 or later (offering-overrides.json, PHY 301 and MAT 461).
+  repeated course  a named course a program requires more than once (THR 051 four times) -> one piece per time, each in its
+                 own term, each with the course's units, term limits, standing and prerequisites.
   First-Year Seminar  first Fall term (catalogue: "must be taken in the first semester").
   World Language     a 100-level sequence (e.g. SPA 115, 116) is placed in Years 1-2 (hard), preferably Year 1 Fall then Winter (owner rule, Nov 29, 2026).
   HFA                a Health and Fitness activity course chosen for the Core goes in Year 3 (owner rule, Nov 29, 2026).
@@ -74,17 +77,26 @@ def standing_year(text):
         if t.startswith(word): return yr
     return None
 
-def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=()):
+def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None):
     """taken: list of course codes; returns (rows, notes) or (None, notes) when no schedule exists.
     spread: {placeholder code: n} for unnamed items that are n terms of 0.25 unit (applied lessons, ensembles; catalogue p.142);
-    each is split into n pieces "CODE (k/n)" placed in n different Fall/Winter terms, in order, from Year 1."""
+    each is split into n pieces "CODE (k/n)" placed in n different Fall/Winter terms, in order, from Year 1.
+    repeat: {course: n} for a named course the program requires n times (THR 051 four times, catalogue "May be repeated for
+    up to 1 unit"); each time is a piece "CODE (k/n)" with the course's own units, in n different terms, and each piece keeps
+    the course's own term limits, standing and prerequisites."""
     terms = term_list(entry_year)
     T = range(len(terms))
     spread = {c: n for c, n in (spread or {}).items() if c in taken}
     pieces = {c: [f"{c} ({k}/{n})" for k in range(1, n + 1)] for c, n in spread.items()}
-    taken = [p for c in taken for p in (pieces.get(c) or [c])]
+    repeat = {c: n for c, n in (repeat or {}).items() if c in taken and n > 1}
+    rpieces = {c: [f"{c} ({k}/{n})" for k in range(1, n + 1)] for c, n in repeat.items()}
+    base_of = {q: c for c, ps in list(pieces.items()) + list(rpieces.items()) for q in ps}
+    def lesson(c): return c in base_of and base_of[c] in pieces  # one quarter-unit term of an unnamed lesson/ensemble item
+    def firstp(c): return rpieces[c][0] if c in rpieces else c   # a course needing a repeated course follows its first time
+    def lastp(c): return rpieces[c][-1] if c in rpieces else c
+    taken = [p for c in taken for p in (pieces.get(c) or rpieces.get(c) or [c])]
     courses = list(taken) + ["FY 101"]
-    uni = {c: (0.5 if c == "FY 101" else 0.25 if PIECE.match(c) else units(c)) for c in courses}
+    uni = {c: (0.5 if c == "FY 101" else 0.25 if lesson(c) else units(base_of.get(c, c))) for c in courses}
     # EDU 403 placed with student teaching sits on top of that term's 4 units (catalogue; flagged for the Education Department)
     with_st = {c for c in courses if c in SAME_TERM and any(o in courses for o in SAME_TERM[c]["with_any"])}
     def xload(c): return extra_load(c, uni[c]) or c in with_st
@@ -97,6 +109,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
 
     def allowed(c, t):
         kind, yr, cal = terms[t]
+        c = base_of.get(c, c)  # each time of a repeated course keeps that course's own term rules
         if c == "FY 101": return t == 0
         o = OFFER.get(c)
         lim = set(o["terms"]) if o and o.get("terms") else None
@@ -106,6 +119,8 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
             if kind == "Spring/May": return False  # no stated term: assumed Fall or Winter
         if o and o.get("parity") and kind == "Spring/May" and (cal % 2 == 0) != (o["parity"] == "even"): return False
         if o and o.get("standing") == "senior" and yr < 3: return False
+        if o and o.get("standing") == "junior" and yr < 2: return False  # "Open to junior and senior ..." (offering-overrides.json)
+        if o and o.get("by_year") and yr + 1 > o["by_year"]: return False  # "must first be taken in the freshman or sophomore year" (ENV 201)
         if c in GATEWAY and yr > GATEWAY[c]: return False
         if c.startswith("HFA ") and c not in MAJOR_SET and yr != 2: return False  # owner rule (Nov 29, 2026): the Core's Health and Fitness activity course goes in Year 3
         if c in WL100 and yr > 1: return False  # owner rule (Nov 29, 2026): a 100-level World Language sequence is finished in the first two years
@@ -144,18 +159,23 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         if terms[t][0] == "Winter" and t + 1 in T and terms[t + 1][0] == "Spring/May":
             P += pulp.lpSum(uni[c] * (z[c, t] + z[c, t + 1]) for c in courses) + f[t] + f[t + 1] <= 5.5
     tt = {c: pulp.lpSum(t * z[c, t] for t in T) for c in courses}
-    for c in taken:  # prerequisites: some option completed in an earlier term
-        for gi, group in enumerate(prereq.get(c, {}).get("all_of", [])):
+    inplan = set(courses)
+    def pre_of(c):  # prerequisite groups of a plan item: a repeated course's first time carries them, its later times follow it
+        b = base_of.get(c, c)
+        if lesson(c) or (b in rpieces and c != rpieces[b][0]): return []
+        return prereq.get(b, {}).get("all_of", [])
+    for ci, c in enumerate(taken):  # prerequisites: some option completed in an earlier term
+        for gi, group in enumerate(pre_of(c)):
             if any(placement_ok.get(o) for o in group): continue
-            opts = [o for o in group if o in taken]
+            opts = [firstp(o) for o in group if firstp(o) in inplan]
             if not opts: continue
-            sel = {o: pulp.LpVariable(f"s_{c}_{gi}_{o}".replace(" ", "_"), cat="Binary") for o in opts}
+            sel = {o: pulp.LpVariable(f"s_{ci}_{gi}_{j}", cat="Binary") for j, o in enumerate(opts)}
             P += pulp.lpSum(sel.values()) >= 1
-            conc = concurrent(prereq.get(c, {}).get("text", ""))  # catalogue: "or concurrent enrollment in MAT 122" -> same term allowed
+            conc = concurrent(prereq.get(base_of.get(c, c), {}).get("text", ""))  # catalogue: "or concurrent enrollment in MAT 122" -> same term allowed
             for o in opts:
-                P += tt[c] >= tt[o] + (0 if o in conc else 1) - 20 * (1 - sel[o])
+                P += tt[c] >= tt[o] + (0 if base_of.get(o, o) in conc else 1) - 20 * (1 - sel[o])
     for a_, b_ in BEFORE:  # catalogue: a_ "may not be taken after" b_
-        if a_ in taken and b_ in taken: P += tt[a_] + 1 <= tt[b_]
+        if firstp(a_) in inplan and firstp(b_) in inplan: P += tt[lastp(a_)] + 1 <= tt[firstp(b_)]
     for c in with_st:  # catalogue: same term as one of the student-teaching courses in the plan
         part = [o for o in SAME_TERM[c]["with_any"] if o in courses]
         for t in T: P += z[c, t] <= pulp.lpSum(z[o, t] for o in part)
@@ -169,7 +189,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
                 P += tt[c] + 1 <= tt[st]
         last = max(t for t in T if terms[t][0] == "Winter")  # judgement (order-rules.json): student teaching in the final Winter if it fits
         stpen.append(bst["prefer_last_term"]["weight"] * (1 - z[st, last]))
-    for c, ps in pieces.items():  # the terms of one multi-term item: different terms, in order
+    for c, ps in list(pieces.items()) + list(rpieces.items()):  # the terms of one multi-term item: different terms, in order
         for t in T: P += pulp.lpSum(z[q, t] for q in ps) <= 1
         for a_, b_ in zip(ps, ps[1:]): P += tt[a_] + 1 <= tt[b_]
     # one item's lesson terms run back to back (no gap terms), starting in Year 1 or 2 (planner judgement, music-ba approximations)
@@ -180,14 +200,14 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         P += pulp.lpSum(z[ps[0], t] for t in T if terms[t][1] >= 2) == 0
     gap = []
     for c in taken:
-        for group in prereq.get(c, {}).get("all_of", []):
-            opts = [o for o in group if o in taken]
+        for group in pre_of(c):
+            opts = [firstp(o) for o in group if firstp(o) in inplan]
             if len(group) == 1 and len(opts) == 1: gap.append(tt[c] - tt[opts[0]] - 1)  # always >= 0
     # objective: level ordering heuristic + even load
     Lmax = pulp.LpVariable("Lmax", lowBound=0)
     pen = []
     for c in courses:
-        if c == "FY 101" or PIECE.match(c): continue
+        if c == "FY 101" or lesson(c): continue
         m = re.search(r"\d{3}", c)
         if int(m.group()) >= 900: continue  # an unnamed course ("four other appropriate courses") has no level: the even-load rule places it
         lvl = int(m.group()[0])
@@ -200,12 +220,14 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     #   Major courses spread evenly over the four years, with at least two in Year 4.
     #   Avoid major courses in May (a course offered only in May still goes there).
     #   Within a year, spread major courses between Fall and Winter.
-    M = [c for c in courses if c in set(major) and c != "FY 101"]
+    M = [c for c in courses if base_of.get(c, c) in set(major) and c != "FY 101" and not lesson(c)]
     pace = list(stpen)
     if M:
         lvl = {c: int(re.search(r"\d{3}", c).group()[0]) for c in M}
         yr_count = [pulp.lpSum(uni[c] * z[c, t] for c in M for t in T if terms[t][1] == y) for y in range(4)]  # in units, so a 0.25-unit exam is not a full course
-        low = min(lvl.values())  # majors with no 100-level course (e.g. History) start with their lowest level
+        # majors with no 100-level course (e.g. History) start with their lowest level; a 0-level practicum (THR 051, COM 049)
+        # is not an introductory course, so it does not set the starting level
+        low = min((v for v in lvl.values() if v > 0), default=min(lvl.values()))
         # intro courses: the catalogue's "Recommended" major courses when it names some (History: 215-217), else the lowest level
         intro = [c for c in M if c in set(recommended)] or [c for c in M if lvl[c] == low]
         want1 = min(2, len(intro))
@@ -249,15 +271,16 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     # catalogue line 2589: 100- and 200-level courses are "intended primarily for first-year students and sophomores".
     # Core courses (not in the major) at the 100 level: strong preference for Years 1-2.
     for c in courses:
-        if c == "FY 101" or c in set(major): continue
-        if PIECE.match(c): continue
+        if c == "FY 101" or base_of.get(c, c) in set(major): continue
+        if lesson(c): continue
         if int(re.search(r"\d{3}", c).group()[0]) == 1:  # catalogue line 680: juniors/seniors take 100-level courses only when
             wlpen.append(5.0 * pulp.lpSum(z[c, t] for t in T if terms[t][1] >= 2))  # needed, or with permission -> Years 1-2
     pace += wlpen
     # a course that opens other planned courses (a prerequisite) is placed early, so the chain after it is not squeezed into
     # the last years (e.g. BUSN 211 -> 325 -> 327 -> 411, PSY 111 -> 220, MAT 101 -> 113 -> 121)
-    opens = {c: sum(1 for d in taken for g in prereq.get(d, {}).get("all_of", []) if c in g) for c in taken}
-    pace.append(0.15 * pulp.lpSum(opens[c] * tt[c] for c in taken if opens[c]))
+    _bases = sorted({base_of.get(c, c) for c in taken})
+    opens = {firstp(b): sum(1 for d in _bases for g in prereq.get(d, {}).get("all_of", []) if b in g) for b in _bases if not b in pieces}
+    pace.append(0.15 * pulp.lpSum(opens[c] * tt[c] for c in opens if opens[c]))
     # 100-level math (the placement sequence MAT 101 -> 113 -> 121) is finished in Years 1-2 where possible
     pace.append(2.0 * pulp.lpSum(z[c, t] for c in courses if c.startswith("MAT 1") for t in T if terms[t][1] >= 2))
     # major-area lessons continue into the senior-recital term (MUS 471 "Full Senior Recital in the major applied area")
@@ -275,14 +298,14 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         v = pulp.LpVariable(f"ord_{a_}_{b_}".replace(" ", "_"), lowBound=0)
         P.__iadd__(v >= tt[a_] + 1 - tt[b_]); pace.append(w * v)
     for e in ORD["prefer_before"]:
-        if e["first"] in courses:
+        if firstp(e["first"]) in courses:
             for b_ in e["then"]:
-                if b_ in courses: after(e["first"], b_, e["weight"])
+                if firstp(b_) in courses: after(lastp(e["first"]), firstp(b_), e["weight"])
     ls = ORD["language_sequence"]
     for d_ in ls["departments"]:
-        seq = [c for c in courses if c.split()[0] == d_ and not PIECE.match(c) and int(re.search(r"\d{3}", c).group()) in ls["sequence_numbers"]]
+        seq = [c for c in courses if c.split()[0] == d_ and not lesson(c) and int(re.search(r"\d{3}", c).group()) in ls["sequence_numbers"]]
         for b_ in courses:
-            if b_.split()[0] == d_ and not PIECE.match(b_) and int(re.search(r"\d{3}", b_).group()) >= 220 and b_ not in ls["taught_in_english"]:
+            if b_.split()[0] == d_ and not lesson(b_) and int(re.search(r"\d{3}", b_).group()) >= 220 and base_of.get(b_, b_) not in ls["taught_in_english"]:
                 for a_ in seq: after(a_, b_, ls["weight"])
     # EVEN LOAD (owner request Nov 30, 2026; method: the Balanced Academic Curriculum Problem, CSPLib prob030, which balances the
     # load of each period). Load = every unit in the term, extras (lessons, HFA) included, plus free units.
@@ -334,6 +357,9 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         notes.append(f"SAME TERM: {c} is placed with student teaching (catalogue: \"{SAME_TERM[c]['catalogue']}\"). {SAME_TERM[c]['load']}")
     for c in (c for c in courses if c in SAME_TERM and c not in with_st):
         notes.append(f"ASK EDUCATION: the catalogue says {c} is done with student teaching (\"{SAME_TERM[c]['catalogue']}\"), but this plan has no student teaching (the major without a licence still lists {c}). Ask the Education Department when to take it.")
+    for c, ps in rpieces.items():
+        where = [next(f"{terms[t][0]} Year {terms[t][1] + 1}" for t in T if (pulp.value(z[q, t]) or 0) > 0.5) for q in ps]
+        notes.append(f"REPEATED COURSE: the program requires {c} {len(ps)} times ({uni[ps[0]]:g} unit each, {uni[ps[0]] * len(ps):g} in total); planned in {len(ps)} different terms: {', '.join(where)} (shown as {c} (1/{len(ps)}) and so on).")
     for c, ps in pieces.items():
         t0 = next(t for t in T if (pulp.value(z[ps[0], t]) or 0) > 0.5)
         notes.append(f"EVERY TERM: {c} is {len(ps)} terms of 0.25 unit, planned in {len(ps)} back-to-back Fall/Winter terms starting {terms[t0][0]} Year {terms[t0][1] + 1} (shown as {c} (1/{len(ps)}) and so on; the card shows each term's lessons as one item). Music courses under one unit may be taken on top of the 4-unit load (catalogue, Course Load); the plan still keeps each term's total even.")
@@ -345,10 +371,13 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         here = [c for c in courses if z[c, t].value() > 0.5]
         rows.append((terms[t], here, round(pulp.value(f[t]) * 4) / 4))
     for c in taken:
+        if c in base_of:
+            if lesson(c) or c != rpieces[base_of[c]][0]: continue
+            c = base_of[c]  # a repeated course's term notes are written once, for its first time
         if c in GATEWAY: notes.append(f"EDU GATEWAY: {c} is placed in Year 1 because the catalogue makes it the Education Program entry course and sets the application deadline at October 1 of sophomore year; 300- and 400-level EDU courses need formal admission first.")
         o = OFFER.get(c)
         if not o: continue
-        t = next(t for t in T if z[c, t].value() > 0.5)
+        t = next(t for t in T if z[firstp(c), t].value() > 0.5)
         kind, yr, cal = terms[t]
         lab = f"{kind} {cal}"
         if o["pattern"] == "alternate_years": notes.append(f"CONFIRM YEAR: {c} is offered in alternate years (catalogue: \"{o['text'].strip()}\"); the catalogue does not say which years. Placed in {lab}. If it is not offered then, move it one year.")

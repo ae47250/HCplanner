@@ -47,6 +47,9 @@ Each entry: the question, where it comes from, and what HCplanner does until it 
 13. Education Studies cognate printed "PSY 11" (PSY 111?). Communication Sports and Media first course "2212" (COM 212?).
 14. Asian Studies minor: "at least five course units" with at most two per department and three departments.
 15. Gender Studies minor: GNDS 111 plus "at least five units" against a stated total of five.
+24. Social Justice Leadership Program (certificate): requires "SJ 161, 257, 402 and 403", but the course listings have
+    SJ 161, SJ 257 and SJ 412, and no SJ 402 or 403. HCplanner does not plan the certificate (it needs acceptance into
+    the program and is not a major or minor).
 
 ## E. Requirements the catalogue leaves open
 
@@ -61,6 +64,12 @@ Each entry: the question, where it comes from, and what HCplanner does until it 
 21. **Environmental Geology track "(496)"** has no prefix. HCplanner: ENV 496 (its listing says it is only for this track).
 22. **BS students and second majors:** p.8 bars a BS student from two majors, p.12 allows BA/BS dual degrees.
     HCplanner plans one major only.
+25. **Mild Interventions dual licence with Secondary or P-12 licensure** (p.92): its course list does not repeat the
+    certification courses EDU 312 and EDU 499. Are they still required? HCplanner: keeps both.
+26. **"The science of reading courses"** that secondary Mild Interventions candidates must complete (p.92): which
+    courses? HCplanner: EDU 241 (the only course titled Science of Reading), already in the major.
+27. **PHI 351 "May be taken junior or senior year"**: is it closed to first-years and sophomores? HCplanner: Year 3 or
+    later (same as PHY 301 and MAT 461, "Open to junior and senior ...").
 
 ## F. Data the planner needs (not wording questions)
 

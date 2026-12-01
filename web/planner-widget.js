@@ -174,10 +174,13 @@ function yearBlock(rows, y, startYear, kinds) {
   const r = rows.filter((x) => x.year === y);
   if (!r.length) return "";
   const line = (x) => {
-    // quarter-unit lesson/ensemble terms ("MUS 901 (3/8)") are shown as one chip per term with their total, not as full courses
+    // quarter-unit lesson/ensemble terms ("MUS 901 (3/8)", unnamed items numbered 900+) are shown as one chip per term with
+    // their total; one time of a repeated named course ("THR 051 (2/4)") is its own chip, coloured like the course
     const piece = /^(.*) \((\d+)\/(\d+)\)$/;
-    const parts = x.courses.filter((c) => piece.test(c));
-    const chips = x.courses.filter((c) => !piece.test(c)).map((c) => `<span class="chip ${kinds[c] || "core"}">${esc(c)}</span>`);
+    const lesson = (c) => piece.test(c) && / 9\d\d$/.test(c.match(piece)[1]);
+    const parts = x.courses.filter(lesson);
+    const kindOf = (c) => kinds[piece.test(c) ? c.match(piece)[1] : c] || "core";
+    const chips = x.courses.filter((c) => !lesson(c)).map((c) => `<span class="chip ${kindOf(c)}">${esc(c)}</span>`);
     if (parts.length) {
       const k = kinds[parts[0].match(piece)[1]] || "major";
       chips.push(`<span class="chip ${k}" title="${esc(parts.join(", "))}">Lessons/ensemble ${(parts.length * 0.25).toFixed(2).replace(/0$/, "")}</span>`);

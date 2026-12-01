@@ -1,8 +1,51 @@
 {
- "_note": "Department facts about when a course runs that the catalogue does not print. Each needs a source. Merged over offerings.json by engine/termsched.py.",
+ "_note": "Department facts about when a course runs that the catalogue does not print. Each needs a source. Merged over offerings.json by engine/termsched.py. 'standing' (junior / senior) and 'by_year' (latest year, 1-4) come from timing sentences in a course description that the offering reader does not pick up.",
  "ECO 461": {
-  "terms": ["WINTER"], "pattern": "stated_terms", "standing": "senior",
+  "terms": [
+   "WINTER"
+  ],
+  "pattern": "stated_terms",
+  "standing": "senior",
   "text": "Economics capstone: Winter term only, senior standing (Economics Department).",
   "source": "econplanner/policy/rules/terms-load-graduation.json CAPSTONE-WINTER-ONLY and CAPSTONE-SENIOR-STANDING (reviewed by the Economics Department representative and project owner, 2026-08-01)"
+ },
+ "PHY 301": {
+  "terms": null,
+  "pattern": "standing_only",
+  "standing": "junior",
+  "text": "Open to junior and senior majors and minors in physics.",
+  "source": "2026-27 catalogue, PHY 301 course description (line 7661); not a 'Prerequisite:' sentence, so the prerequisite reader misses it"
+ },
+ "MAT 461": {
+  "terms": null,
+  "pattern": "standing_only",
+  "standing": "junior",
+  "text": "Prerequisite: Open to junior and senior math majors.",
+  "source": "2026-27 catalogue, MAT 461 course description (line 7076); the prerequisite reader keeps 'Open to junior' as an unchecked piece"
+ },
+ "ENV 201": {
+  "terms": [
+   "WINTER"
+  ],
+  "pattern": "stated_terms",
+  "by_year": 2,
+  "text": "Offered Winter Term only. Must first be taken by students in the freshman or sophomore year.",
+  "source": "2026-27 catalogue p.109, ENV 201 course description (line 5470) and the major line 'ENV 201 (must be taken in the freshman or sophomore year)' (line 5419)"
+ },
+ "ENV 401": {
+  "terms": [
+   "WINTER"
+  ],
+  "pattern": "stated_terms",
+  "standing": "senior",
+  "text": "Offered Winter Term only. Must be taken in the senior year.",
+  "source": "2026-27 catalogue p.109, ENV 401 course description and the major line 'ENV 401 (must be taken in the senior year)' (line 5419-5420)"
+ },
+ "PHI 351": {
+  "terms": null,
+  "pattern": "standing_only",
+  "standing": "junior",
+  "text": "May be taken junior or senior year.",
+  "source": "2026-27 catalogue, PHI 351 course description (line 7569); read as junior standing (planner judgement: the sentence names only the junior and senior years)"
  }
 }

@@ -1,5 +1,5 @@
 {
- "_note": "Hand additions that model major requirement lines the converter left unmodelled. Each names the card line it covers ('covers'), its catalogue page, and any approximation. Read by engine/optimize.py and tests/oracle/check_plan.py. A slot with pool_only: true lists eligible courses without making them 'named' (so other department lines may still use them). track_labels: the name the form shows for a track (the data key stays the same).",
+ "_note": "Hand additions that model major requirement lines the converter left unmodelled. Each names the card line it covers ('covers'), its catalogue page, and any approximation. Read by engine/optimize.py and tests/oracle/check_plan.py. A slot with pool_only: true lists eligible courses without making them 'named' (so other department lines may still use them). track_labels: the name the form shows for a track (the data key stays the same). A slot with replaces: '<id>' takes the place of that card line for its tracks (e.g. a culminating line with an option only some tracks have).",
  "anthropology-ba": {
   "covers": [
    "anthropology-ba:53"
@@ -511,7 +511,8 @@
  },
  "education-elementary-ba": {
   "track_labels": {
-   "K-6 licensure without a second major or Teaching Diverse Learners": "No teaching licence (no student teaching; a minor is required)"
+   "K-6 licensure without a second major or Teaching Diverse Learners": "No teaching licence (no student teaching; a minor is required)",
+   "K-6 licensure": "K-6 licensure (a minor is required)"
   }
  },
  "education-secondary-ba": {
@@ -524,7 +525,9 @@
     ],
     "tracks": [
      "5-12 licensure",
-     "P-12 licensure"
+     "P-12 licensure",
+     "5-12 licensure + Mild Interventions licence (Teaching Diverse Learners)",
+     "P-12 licensure + Mild Interventions licence (Teaching Diverse Learners)"
     ],
     "label": "Major Comprehensive Evaluation, required for certification (catalogue p.91: certification requires '... EDU 226, 252, 255, 461 and EDU 499')",
     "source": "catalogue p.91"
@@ -536,14 +539,54 @@
      "EDU 312"
     ],
     "tracks": [
-     "P-12 licensure"
+     "P-12 licensure",
+     "P-12 licensure + Mild Interventions licence (Teaching Diverse Learners)"
     ],
     "label": "Urban Teaching in the Secondary School (catalogue p.92: P-12 certification 'otherwise is the same as the Secondary Education certification requirements', which include EDU 312)",
     "source": "catalogue p.91-92"
    }
   ],
   "approximations": [
-   "Certification names PSY 244 (catalogue p.91), while the major line allows PSY 244 or PSY 247; licensure plans should take PSY 244. Found by the independent catalogue check, Nov 30, 2026."
+   "Certification names PSY 244 (catalogue p.91), while the major line allows PSY 244 or PSY 247; licensure plans should take PSY 244. Found by the independent catalogue check, Nov 30, 2026.",
+   "Mild Interventions dual licence versions: the catalogue says secondary candidates 'must complete the science of reading courses and achieve a literacy endorsement'; the only course titled Science of Reading is EDU 241, which the major already requires. Ask the Education Department whether more courses (e.g. EDU 341) are needed."
+  ]
+ },
+ "environmental-science-ba": {
+  "slots": [
+   {
+    "id": "add-env-culminating",
+    "replaces": "67",
+    "type": "choose_group",
+    "groups": [
+     [
+      [
+       "ENV 457"
+      ]
+     ],
+     [
+      [
+       "ENV 471"
+      ]
+     ],
+     [
+      [
+       "ENV 408"
+      ],
+      [
+       "ENV 409"
+      ]
+     ]
+    ],
+    "tracks": [
+     "Geochemistry",
+     "Geophysics"
+    ],
+    "label": "Culminating experience: ENV 408-409, ENV 457 or ENV 471 (catalogue p.109: 'either ENV 408-409*, ENV 457 or ENV 471'; '* The ENV 408-409 option is only available to majors in the Environmental Geochemistry or Environmental Geophysics tracks')",
+    "source": "catalogue p.109"
+   }
+  ],
+  "approximations": [
+   "ENV 408 and ENV 409 are the two halves of one senior thesis (catalogue: each is 0.50 unit, 'combined with' the other), so ENV 409 is planned in a later term than ENV 408 (planner judgement, as for PHY 408-409)."
   ]
  }
 }

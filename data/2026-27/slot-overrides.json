@@ -111,7 +111,7 @@
  },
  "education-secondary-ba:66": {
   "starts": "Student teaching: EDU 455 applies",
-  "note": "Card line: EDU 455 for the 5-12 licensure route and EDU 459 for the P-12 route (4 units each in the catalogue). Modelled as one course per route.",
+  "note": "Card line: EDU 455 for the 5-12 licensure route and EDU 459 for the P-12 route (4 units each in the catalogue). Modelled as one course per route. Mild Interventions dual licence versions (catalogue p.92): EDU 458 Integrated Student Teaching takes the place of EDU 455 or EDU 459, and EDU 206, 207, 254, 256 are added (EDU 252 and 255 are already major courses). Planner judgement: the certification courses EDU 312 and EDU 499 stay, because the program 'accompanies one of the other teacher preparation programs'; the catalogue's dual-licence list does not repeat them (open question in docs/registrar-questions.md).",
   "tracks": {
    "5-12 licensure": [
     {
@@ -127,6 +127,51 @@
      "courses": [
       "EDU 459"
      ]
+    }
+   ],
+   "5-12 licensure + Mild Interventions licence (Teaching Diverse Learners)": [
+    {
+     "type": "all",
+     "courses": [
+      "EDU 458"
+     ],
+     "label": "Integrated Student Teaching (catalogue p.92: EDU 458 'replaces EDU 455, 456, and 459 for the Mild Interventions candidate')"
+    },
+    {
+     "type": "all",
+     "courses": [
+      "EDU 312"
+     ],
+     "label": "Urban Teaching in the Secondary School (certification, catalogue p.91)"
+    },
+    {
+     "type": "all",
+     "courses": [
+      "EDU 206",
+      "EDU 207",
+      "EDU 254",
+      "EDU 256"
+     ],
+     "label": "Teaching Diverse Learners courses (catalogue p.92: EDU 206, 207, 252, 254, 255, 256; EDU 252 and 255 are already major courses)"
+    }
+   ],
+   "P-12 licensure + Mild Interventions licence (Teaching Diverse Learners)": [
+    {
+     "type": "all",
+     "courses": [
+      "EDU 458"
+     ],
+     "label": "Integrated Student Teaching (catalogue p.92: EDU 458 'replaces EDU 455, 456, and 459 for the Mild Interventions candidate')"
+    },
+    {
+     "type": "all",
+     "courses": [
+      "EDU 206",
+      "EDU 207",
+      "EDU 254",
+      "EDU 256"
+     ],
+     "label": "Teaching Diverse Learners courses (catalogue p.92: EDU 206, 207, 252, 254, 255, 256; EDU 252 and 255 are already major courses)"
     }
    ]
   }
@@ -512,7 +557,7 @@
  },
  "education-elementary-ba:68": {
   "starts": "Added for K-6 licensure only",
-  "note": "Independent catalogue check (Nov 30, 2026): catalogue p.93 adds 'MAT 213 Elementary Math Concepts' to the K-6 licensure requirements; the course is listed as EDU 213 Elementary Math Concepts (catalogue line 4698), so EDU 213 is planned.",
+  "note": "Independent catalogue check (Nov 30, 2026): catalogue p.93 adds 'MAT 213 Elementary Math Concepts' to the K-6 licensure requirements; the course is listed as EDU 213 Elementary Math Concepts (catalogue line 4698), so EDU 213 is planned. Teaching Diverse Learners versions (catalogue p.92): with the Mild Interventions licence, EDU 458 Integrated Student Teaching takes the place of EDU 456; without that licence, EDU 456 stays ('Students may complete the mild interventions courses in place of a minor and choose not to become licensed in mild interventions by not completing student teaching in EDU 458').",
   "slots": [
    {
     "type": "all",
@@ -524,6 +569,81 @@
     ],
     "label": "Added for K-6 licensure only (catalogue pp.91, 93: EDU 310, EDU 456 student teaching, MAT 212, and 'MAT 213 Elementary Math Concepts', listed as EDU 213)"
    }
-  ]
+  ],
+  "tracks": {
+   "K-6 licensure + Mild Interventions licence (Teaching Diverse Learners)": [
+    {
+     "type": "all",
+     "courses": [
+      "EDU 310",
+      "EDU 458",
+      "MAT 212",
+      "EDU 213"
+     ],
+     "label": "Added for K-6 licensure, with EDU 458 Integrated Student Teaching in place of EDU 456 (catalogue p.92: EDU 458 'replaces EDU 455, 456, and 459 for the Mild Interventions candidate')"
+    }
+   ],
+   "K-6 licensure + Teaching Diverse Learners courses instead of a minor": [
+    {
+     "type": "all",
+     "courses": [
+      "EDU 310",
+      "EDU 456",
+      "MAT 212",
+      "EDU 213"
+     ],
+     "label": "Added for K-6 licensure only (catalogue pp.91, 93: EDU 310, EDU 456 student teaching, MAT 212, and 'MAT 213 Elementary Math Concepts', listed as EDU 213)"
+    }
+   ]
+  }
+ },
+ "education-elementary-ba:69": {
+  "starts": "Minor in an approved liberal arts area",
+  "note": "Teaching Diverse Learners versions only: the six Teaching Diverse Learners courses take the place of the minor (catalogue p.93: a minor is required 'except for students who complete a second major or the Teaching Diverse Learners Program'). In the other versions the minor stays a line the student fills by choosing a minor.",
+  "still_unmodelled": "needs a second major or minor chosen by the student",
+  "tracks": {
+   "K-6 licensure + Mild Interventions licence (Teaching Diverse Learners)": [
+    {
+     "type": "all",
+     "courses": [
+      "EDU 206",
+      "EDU 207",
+      "EDU 252",
+      "EDU 254",
+      "EDU 255",
+      "EDU 256"
+     ],
+     "label": "Teaching Diverse Learners courses (catalogue p.92: 'EDU 206, 207, 252, 254, 255 and 256'; 5 units, EDU 206 and 207 are 0.5 unit each)"
+    }
+   ],
+   "K-6 licensure + Teaching Diverse Learners courses instead of a minor": [
+    {
+     "type": "all",
+     "courses": [
+      "EDU 206",
+      "EDU 207",
+      "EDU 252",
+      "EDU 254",
+      "EDU 255",
+      "EDU 256"
+     ],
+     "label": "Teaching Diverse Learners courses (catalogue p.92: 'EDU 206, 207, 252, 254, 255 and 256'; 5 units, EDU 206 and 207 are 0.5 unit each)"
+    }
+   ],
+   "No teaching licence + Teaching Diverse Learners courses instead of a minor": [
+    {
+     "type": "all",
+     "courses": [
+      "EDU 206",
+      "EDU 207",
+      "EDU 252",
+      "EDU 254",
+      "EDU 255",
+      "EDU 256"
+     ],
+     "label": "Teaching Diverse Learners courses (catalogue p.92: 'EDU 206, 207, 252, 254, 255 and 256'; 5 units, EDU 206 and 207 are 0.5 unit each)"
+    }
+   ]
+  }
  }
 }

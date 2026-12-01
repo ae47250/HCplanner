@@ -139,6 +139,61 @@
     "source": "education-secondary-ba:66",
     "label": "Student teaching"
    }
+  ],
+  "5-12 licensure + Mild Interventions licence (Teaching Diverse Learners)": [
+   {
+    "type": "all",
+    "courses": [
+     "EDU 458"
+    ],
+    "label": "Integrated Student Teaching (catalogue p.92: EDU 458 'replaces EDU 455, 456, and 459 for the Mild Interventions candidate')",
+    "id": "66-512lica",
+    "source": "education-secondary-ba:66"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "EDU 312"
+    ],
+    "label": "Urban Teaching in the Secondary School (certification, catalogue p.91)",
+    "id": "66-512licb",
+    "source": "education-secondary-ba:66"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "EDU 206",
+     "EDU 207",
+     "EDU 254",
+     "EDU 256"
+    ],
+    "label": "Teaching Diverse Learners courses (catalogue p.92: EDU 206, 207, 252, 254, 255, 256; EDU 252 and 255 are already major courses)",
+    "id": "66-512licc",
+    "source": "education-secondary-ba:66"
+   }
+  ],
+  "P-12 licensure + Mild Interventions licence (Teaching Diverse Learners)": [
+   {
+    "type": "all",
+    "courses": [
+     "EDU 458"
+    ],
+    "label": "Integrated Student Teaching (catalogue p.92: EDU 458 'replaces EDU 455, 456, and 459 for the Mild Interventions candidate')",
+    "id": "66-P12lica",
+    "source": "education-secondary-ba:66"
+   },
+   {
+    "type": "all",
+    "courses": [
+     "EDU 206",
+     "EDU 207",
+     "EDU 254",
+     "EDU 256"
+    ],
+    "label": "Teaching Diverse Learners courses (catalogue p.92: EDU 206, 207, 252, 254, 255, 256; EDU 252 and 255 are already major courses)",
+    "id": "66-P12licb",
+    "source": "education-secondary-ba:66"
+   }
   ]
  },
  "unparsed": [
@@ -158,7 +213,7 @@
   {
    "groupId": "education-secondary-ba:66",
    "notes": [
-    "HAND CORRECTION (not read by the converter): Card line: EDU 455 for the 5-12 licensure route and EDU 459 for the P-12 route (4 units each in the catalogue). Modelled as one course per route."
+    "HAND CORRECTION (not read by the converter): Card line: EDU 455 for the 5-12 licensure route and EDU 459 for the P-12 route (4 units each in the catalogue). Modelled as one course per route. Mild Interventions dual licence versions (catalogue p.92): EDU 458 Integrated Student Teaching takes the place of EDU 455 or EDU 459, and EDU 206, 207, 254, 256 are added (EDU 252 and 255 are already major courses). Planner judgement: the certification courses EDU 312 and EDU 499 stay, because the program 'accompanies one of the other teacher preparation programs'; the catalogue's dual-licence list does not repeat them (open question in docs/registrar-questions.md)."
    ]
   }
  ]
