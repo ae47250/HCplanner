@@ -17,3 +17,5 @@ Replace a line's status when it changes; do not add a second line below it.
 
 
 Finish line (Dec 1, 2026, agreed with Agust): after items 3 and 6 and one blind "is it any good" review, no new features. Only defects found in the advisor trial (item 7) or the review get fixed.
+
+Dec 1 (later): Agust chose to build the two items the blind review left open (transfer students; course order and wording). Done; see README "Transfer students, course order and wording".
