@@ -72,12 +72,12 @@ def concurrent(text):
 
 def standing_year(text):
     t = text.strip().lower()
-    if re.search(r"permission|\bor a\b|\bor above or\b|major", t) and not re.match(r"^senior major status$", t): return None
+    if re.search(r"permission|\bor a\b|\bor above or\b|major", t) and not re.match(r"^senior major (status|standing)$", t): return None
     for word, yr in (("senior", 3), ("junior", 2), ("sophomore", 1)):
         if t.startswith(word): return yr
     return None
 
-def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None):
+def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None, major_id=None, programs=()):
     """taken: list of course codes; returns (rows, notes) or (None, notes) when no schedule exists.
     spread: {placeholder code: n} for unnamed items that are n terms of 0.25 unit (applied lessons, ensembles; catalogue p.142);
     each is split into n pieces "CODE (k/n)" placed in n different Fall/Winter terms, in order, from Year 1.
@@ -125,6 +125,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         if c.startswith("HFA ") and c not in MAJOR_SET and yr != 2: return False  # owner rule (Nov 29, 2026): the Core's Health and Fitness activity course goes in Year 3
         if c in WL100 and yr > 1: return False  # owner rule (Nov 29, 2026): a 100-level World Language sequence is finished in the first two years
         if c in LATEST and yr > LATEST[c]: return False
+        if any(c in r["courses"] and major_id in r["majors"] and yr + 1 > r["by_year"] for r in ORD.get("major_deadlines", [])): return False
         if c in FIRST_YEAR and yr > 0: return False
         for piece in (prereq.get(c) or {}).get("unparsed", []):
             sy = standing_year(piece)
@@ -174,6 +175,18 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
             conc = concurrent(prereq.get(base_of.get(c, c), {}).get("text", ""))  # catalogue: "or concurrent enrollment in MAT 122" -> same term allowed
             for o in opts:
                 P += tt[c] >= tt[o] + (0 if base_of.get(o, o) in conc else 1) - 20 * (1 - sel[o])
+    for r_ in ORD.get("program_before", []):  # a program's own order ("ECO 114 followed by ...", International Studies p.133)
+        if not (set(r_["programs"]) & ({major_id} | set(programs))) or firstp(r_["first"]) not in inplan: continue
+        for b_ in r_["then"]:
+            if firstp(b_) in inplan: P += tt[firstp(b_)] >= tt[lastp(r_["first"])] + 1
+    for r_ in ORD.get("count_before", []):  # "Four courses each in Chemistry and Biology" before BCH 412
+        c = r_["course"]
+        if firstp(c) not in inplan: continue
+        for k_, nd in enumerate(r_["needs"]):
+            cand = [o for o in inplan if o != firstp(c) and base_of.get(o, o).split()[0] in nd["departments"]]
+            bv = {o: pulp.LpVariable(f"cb_{k_}_{j}", cat="Binary") for j, o in enumerate(cand)}
+            for o, v in bv.items(): P += tt[firstp(c)] >= tt[o] + 1 - 20 * (1 - v)
+            P += pulp.lpSum(bv.values()) >= nd["n"]
     for a_, b_ in BEFORE:  # catalogue: a_ "may not be taken after" b_
         if firstp(a_) in inplan and firstp(b_) in inplan: P += tt[lastp(a_)] + 1 <= tt[firstp(b_)]
     for c in with_st:  # catalogue: same term as one of the student-teaching courses in the plan

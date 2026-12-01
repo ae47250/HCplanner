@@ -131,6 +131,12 @@ _major_depts = {d for t in ALL_SLOTS for d in (t.get("departments") or ([t["depa
 for c in universe:  # a course in a department the major draws from stays allowed (a German major takes courses taught in German)
     if c in RESTRICTED and c not in _named_all and dept(c) not in _major_depts:
         P += x[c] == 0
+# courses limited to students in a given major or minor (data/2026-27/majors-only.json)
+_ONLY = {k: v for k, v in json.load(open("data/2026-27/majors-only.json")).items() if not k.startswith("_")}
+_mine = {major.get("id")} | {mn.get("id") for mn in MINORS}
+for c, v in _ONLY.items():
+    if c in x and not (_mine & set(v["programs"])):
+        P += x[c] == 0
 # tie-break: among courses that cost the same, prefer lower-level ones for the Core and other open choices
 # (a first-year student is better served by a 100-level Core course than a 300-level one; tiny weight, never changes the units used)
 P.setObjective(P.objective + 0.0002 * pulp.lpSum((level(c) // 100 - 1) * x[c] for c in universe if c not in _named_all and c not in PH))
@@ -193,6 +199,7 @@ def build_slots(slots, tag):
             pool = [c for c in pool if (s.get("include_named") or c not in named) and units(c) >= 1  # A5, A8
                     and not GENERIC_TITLE.search((CATALOGUE_COURSES.get(c) or {}).get("title") or "")
                     and c not in NOMAJOR and c not in s.get("exclude", []) and level(c) >= s.get("min_each_level", 0)
+                    and dept(c) not in (s.get("exclude_departments_for_majors") or {}).get(major.get("id"), [])
                     and (s.get("only_level") is None or level(c) == s["only_level"])
                     and (CATALOGUE_COURSES.get(c) or CORE.get(c))]
         else:
@@ -300,6 +307,17 @@ for i, mn in enumerate(MINORS):
                     if j != i: P += v_ >= in_minor[i][c] + in_minor[j][c] - 1
             sh.append(v_)
         P += pulp.lpSum(sh) <= mn["max_shared"]
+# Completing Multiple Programs (catalogue p.12): "At least 7 courses for a major and 3 courses for a minor must be unique."
+# With minors, at least 7 of the major's courses must be used by no minor (GPT audit Dec 1 2026: History with Asian
+# Studies and Race and Ethnic Studies gave 6). Unnamed major courses are the major's own.
+if MINORS:
+    _uqm = []
+    for c in {cc for (cc, _) in m}:
+        v_ = pulp.LpVariable(f"uqM_{universe.index(c)}", cat="Binary")
+        P += v_ <= in_major[c]
+        for j in range(len(MINORS)): P += v_ <= 1 - in_minor[j][c]
+        _uqm.append(v_)
+    P += pulp.lpSum(_uqm) + sum(1 for ph in PH.values() if ph["program"] == major.get("id")) >= 7
 # Tie-breaks among equally good choices (tiny weights: they never change the number of units used):
 #  - prefer courses the major's catalogue entry lists as "Recommended" (data/2026-27/major-recommended.json);
 #  - avoid filling a major slot with a course offered only in the one-course May term (advisor preference, Nov 2026).
@@ -446,9 +464,9 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     # a named course the program requires more than once (THR 051 four times, PHY 301 twice) is planned once per time, each in
     # its own term, so its extra units sit in real terms instead of being taken out of the 35
     _total = 35 - EXTRA + sum(units(c_) * (n_ - 1) for c_, n_ in REPEAT.items())
-    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, spread=_spread, major_lessons=_mlessons, repeat=REPEAT)
+    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS])
     if sched_rows is None:  # try again with heavier terms, which the catalogue allows with the advisor's approval (p.14)
-        _r2, _n2 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, overload=True, spread=_spread, major_lessons=_mlessons, repeat=REPEAT)
+        _r2, _n2 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, overload=True, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS])
         if _r2 is not None:
             sched_rows, sched_notes = _r2, _n2
             print("NOTE: a four-year plan needs some terms above the normal 4 units (advisor approval; see ADVISOR NOTES).")
@@ -543,7 +561,7 @@ for a in major.get("approximations", []):
     notes.append(f"APPROXIMATION in {a['groupId']}: " + "; ".join(a["notes"]))
 for mn in MINORS:  # minor notes never printed before Dec 1 2026 (found while checking GPT review 6/judge case 5)
     for u in mn.get("unparsed", []):
-        notes.append(f"MINOR REQUIREMENT NOT MODELLED ({mn['name']}): {u['text']} (reason: {u['reason']})")
+        notes.append(f"MINOR REQUIREMENT NOT MODELLED ({mn['name']}): {u['text']} (reason: {u['reason']}). The free-course figure is an upper limit until the advisor checks this.")
     for a_ in mn.get("approximations", []):
         notes.append(f"APPROXIMATION in the {mn['name']} minor: {a_}")
 if sched_rows is None:

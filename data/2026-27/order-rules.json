@@ -74,5 +74,72 @@
    "weight": 4.0,
    "judgement": "Planner judgement: student teaching (14 weeks full time) is preferably the last Fall/Winter term, so other Education courses come before it."
   }
- }
+ },
+ "major_deadlines": [
+  {
+   "majors": [
+    "psychology-ba",
+    "psychology-bs"
+   ],
+   "courses": [
+    "PSY 220",
+    "PSY 231",
+    "PSY 233",
+    "PSY 234",
+    "PSY 244",
+    "PSY 247"
+   ],
+   "by_year": 3,
+   "catalogue": "p.156: 'PSY 220 and one of 231, 233, 234, 244 or 247 before the end of the junior year' (GPT audit Dec 1 2026: the elective's deadline was not checked)"
+  }
+ ],
+ "count_before": [
+  {
+   "course": "BCH 412",
+   "needs": [
+    {
+     "departments": [
+      "CHE"
+     ],
+     "n": 4
+    },
+    {
+     "departments": [
+      "BIO"
+     ],
+     "n": 4
+    }
+   ],
+   "catalogue": "BCH 412 prerequisite: 'Four courses each in Chemistry and Biology, and senior standing' (p.65; GPT audit Dec 1 2026)"
+  }
+ ],
+ "program_before": [
+  {
+   "programs": [
+    "international-studies-ba",
+    "international-studies-minor"
+   ],
+   "first": "ECO 114",
+   "then": [
+    "ECO 333",
+    "ECO 337"
+   ],
+   "catalogue": "p.133: 'ECO 114 followed by a course with an emphasis in international economics'"
+  },
+  {
+   "programs": [
+    "international-studies-ba",
+    "international-studies-minor"
+   ],
+   "first": "ANTH 162",
+   "then": [
+    "ANTH 223",
+    "ANTH 233",
+    "ANTH 238",
+    "ANTH 242",
+    "ANTH 243"
+   ],
+   "catalogue": "p.133: 'a two-course sequence in Anthropology including 162 followed by an area studies course'"
+  }
+ ]
 }

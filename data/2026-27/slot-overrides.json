@@ -313,7 +313,7 @@
  },
  "german-ba:52": {
   "starts": "German courses (a minimum of 7)",
-  "note": "Judgement: modelled as 7 German courses, separate from the culminating GER 457/471 line, with at least 3 numbered 300-399. The catalogue totals fit this reading (7 + culminating = 8 courses; + 1 optional English-taught = 9). German courses taught in English (GER 222, 243) may be counted here by the pool. Ambiguity: if the catalogue's total of 9 is meant as required (not 8 plus an optional English-taught course), the figure here is too high by one course.",
+  "note": "Judgement: modelled as 7 German courses, separate from the culminating GER 457/471 line, with at least 3 numbered 300-399. The catalogue totals fit this reading (7 + culminating = 8 courses; + 1 optional English-taught = 9). GER 222, 243, 322 and 343 are taught in English, so they do not count toward the courses in German; they may be the one (German) or up to three (German Studies) English-taught courses (GPT audit Dec 1 2026). Ambiguity: if the catalogue's total of 9 is meant as required (not 8 plus an optional English-taught course), the figure here is too high by one course.",
   "slots": [
    {
     "type": "choose",
@@ -323,7 +323,11 @@
     ],
     "exclude": [
      "GER 115",
-     "GER 116"
+     "GER 116",
+     "GER 222",
+     "GER 243",
+     "GER 322",
+     "GER 343"
     ],
     "min_at_exact_level": [
      {
@@ -346,7 +350,11 @@
     ],
     "exclude": [
      "GER 115",
-     "GER 116"
+     "GER 116",
+     "GER 222",
+     "GER 243",
+     "GER 322",
+     "GER 343"
     ],
     "min_at_exact_level": [
      {

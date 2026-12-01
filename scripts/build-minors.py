@@ -148,10 +148,13 @@ minor("english-minor", "English", 103, quote("Minor: English courses – Five co
 minor("environmental-science-minor", "Environmental Science", 109, quote("Minor: ENV 201(must first be taken", "Total of 5.5 courses."), [
     all_("seminars", ["ENV 201", "ENV 265", "ENV 401"], "ENV 201, 265, 401"),
     dept("science", 4, ["BIO", "CHE", "GEO", "PHY", "AST"], "four natural science courses, at most two 16X",
-         max_from={"courses": ["AST 165", "AST 166", "BIO 160", "BIO 161", "BIO 165", "CHE 160", "CHE 161", "GEO 160", "GEO 167", "GEO 168", "PHY 161", "PHY 162"], "n": 2})],  # "no more than two 16X courses", not all 100-level (GPT review 5-F22)
+         max_from={"courses": ["AST 165", "AST 166", "BIO 160", "BIO 161", "BIO 165", "CHE 160", "CHE 161", "GEO 160", "GEO 167", "GEO 168", "PHY 161", "PHY 162"], "n": 2},  # "no more than two 16X courses", not all 100-level (GPT review 5-F22)
+         # "Students majoring in a natural science discipline must focus coursework for the minor in natural science disciplines
+         # other than the major discipline" (p.109): planned as none from the major's own department (GPT audit Dec 1 2026)
+         exclude_departments_for_majors={"biology-ba": ["BIO"], "biology-bs": ["BIO"], "chemistry-ba": ["CHE"], "chemistry-bs": ["CHE"],
+                                         "biochemistry-ba": ["BIO", "CHE"], "geology-ba": ["GEO"], "geology-bs": ["GEO"], "physics-ba": ["PHY", "AST"]})],
     not_with_majors=["environmental-science-ba"],
-    unparsed=[{"text": "Students majoring in a natural science must take the minor's courses outside their major's discipline.", "reason": "not modelled; the advisor checks it"}],
-    approximations=["'No more than two 16X courses' is modelled as no more than two 100-level courses.", "ENV 401 must be taken in the senior year and ENV 201 in Years 1-2 (catalogue pp.109-110); the term plan places them so."])
+    approximations=["Natural science majors: 'must focus coursework for the minor in natural science disciplines other than the major discipline' (p.109) is planned as no science course from the major's own department; the catalogue does not say how strict 'focus' is, so the advisor may allow one.", "ENV 401 must be taken in the senior year and ENV 201 in Years 1-2 (catalogue pp.109-110); the term plan places them so."])
 
 minor("environmental-studies-minor", "Environmental Studies", 110, quote("Minor: Six course units: ENV 265", "can also meet the student’s Hanover Core or CCRs/ACEs courses."), [
     all_("core", ["ENV 265"], "ENV 265"),

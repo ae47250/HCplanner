@@ -794,10 +794,10 @@ Catalogue total: "Total of 8.25 major courses, plus 3 cognates = 11.25." · plan
 
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
-| Introductory 16X course (choose 1): one of GEO 167 Our Dynamic Planet or GEO 168 Exploring the Geo of National Parks. Note: The catalogue says "one of a 16X" and names no courses; these are the 16X courses with a 2026-27 entry. GEO 168 needs the instructor's permission. | 1 of GEO 167, GEO 168 | 115 | approximated |
-| Mineralogy and Petrology: GEO 225 Mineralogy and Petrology. | all of GEO 225 | 115 | counted |
-| Earth Processes & Human Interaction: GEO 235 Earth Processes & Human Interaction. | all of GEO 235 | 115 | counted |
-| Culminating experience: GEO 471 Senior Thesis. | all of GEO 471 | 115 | counted |
+| Introductory 16X course (choose 1): one of GEO 167 Our Dynamic Planet or GEO 168 Exploring the Geo of National Parks. Note: The catalogue says "one of a 16X" and names no courses; these are the 16X courses with a 2026-27 entry. GEO 168 needs the instructor's permission. | 1 of GEO 167, GEO 168 | 115-116 | approximated |
+| Mineralogy and Petrology: GEO 225 Mineralogy and Petrology. | all of GEO 225 | 115-116 | counted |
+| Earth Processes & Human Interaction: GEO 235 Earth Processes & Human Interaction. | all of GEO 235 | 115-116 | counted |
+| Culminating experience: GEO 471 Senior Thesis. | all of GEO 471 | 115, 118 | counted |
 | Field course (at least one; choose 1): one of GEO 337 Geological Field Methods or GEO 240 Field Studies in Historical Geology. Note: Our reading: it counts as one of the four additional courses, because the catalogue total of 8.25 leaves no room for a separate one. | 1 of GEO 337, GEO 240 | 115 | counted |
 | Additional courses: any four additional courses. | 3 GEO course(s) | 115 | approximated |
 | Comprehensive evaluation (grade C- or higher): GEO 496 Major Comprehensive Evaluation. | all of GEO 496 | 115 | counted |
@@ -811,17 +811,17 @@ Catalogue total: "Total of 8.25 major courses, plus 8 cognate courses = 16.25 un
 
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
-| Introductory 16X course (choose 1): one of GEO 167 Our Dynamic Planet or GEO 168 Exploring the Geo of National Parks. Note: The catalogue says "one 16X course" and names no courses; these are the 16X courses with a 2026-27 entry. GEO 168 needs the instructor's permission. | 1 of GEO 167, GEO 168 | 115 | approximated |
-| Mineralogy and Petrology: GEO 225 Mineralogy and Petrology. | all of GEO 225 | 115 | counted |
-| Earth Processes & Human Interaction: GEO 235 Earth Processes & Human Interaction. | all of GEO 235 | 115 | counted |
-| Culminating experience: GEO 471 Senior Thesis. | all of GEO 471 | 115 | counted |
+| Introductory 16X course (choose 1): one of GEO 167 Our Dynamic Planet or GEO 168 Exploring the Geo of National Parks. Note: The catalogue says "one 16X course" and names no courses; these are the 16X courses with a 2026-27 entry. GEO 168 needs the instructor's permission. | 1 of GEO 167, GEO 168 | 115-116 | approximated |
+| Mineralogy and Petrology: GEO 225 Mineralogy and Petrology. | all of GEO 225 | 115-116 | counted |
+| Earth Processes & Human Interaction: GEO 235 Earth Processes & Human Interaction. | all of GEO 235 | 115-116 | counted |
+| Culminating experience: GEO 471 Senior Thesis. | all of GEO 471 | 115, 118 | counted |
 | Field course (at least one; choose 1): one of GEO 337 Geological Field Methods or GEO 240 Field Studies in Historical Geology. Note: Our reading: it counts as one of the four additional GEO courses, because the catalogue total of 8.25 leaves no room for a separate one. | 1 of GEO 337, GEO 240 | 115 | counted |
 | Additional courses: any four additional GEO courses. | 3 GEO course(s) | 115 | approximated |
 | Comprehensive evaluation (grade C- or higher): GEO 496 Major Comprehensive Evaluation. | all of GEO 496 | 115 | counted |
 | Biology, chemistry and computer science cognates (course from another department): BIO 161 Ecology and Evolution, CHE 161 Principles of Chemistry I, CHE 185 Principles of Chemistry II, CS 220 Fundamentals of Computer Science. Note: BIO 161 is "open only to first-year students" (BIO 161 course entry) | all of BIO 161, CHE 161, CHE 185, CS 220 | 115 | counted |
 | Calculus cognate (course from another department): MAT 121 Calculus I. | all of MAT 121 | 115 | counted |
 | Second math or data cognate (choose 1) (course from another department): one of MAT 122 Calculus II or MAT 217 Applied Statistics or DSCI 110 Introduction to Data Science. | 1 of MAT 122, MAT 217, DSCI 110 | 115 | counted |
-| Physics cognate pair (choose 1 pair) (course from another department): choose one pair: PHY 161 + PHY 185; PHY 162 + PHY 186. | one of: PHY 161 + PHY 185 / PHY 162 + PHY 186 | 115 | counted |
+| Physics cognate pair (choose 1 pair) (course from another department): choose one pair: PHY 161 + PHY 185; PHY 162 + PHY 186. | one of: PHY 161 + PHY 185 / PHY 162 + PHY 186 | 115, 152 | counted |
 
 ### German (BA)
 
@@ -830,7 +830,7 @@ Catalogue total: "Total of 9 major courses." · planned: 9 units
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
 | Culminating experience: GER 457 or 471 (culminating experience). | 1 of GER 457, GER 471 | 118 | counted |
-| German courses (a minimum of 7): a minimum of 7 in German, not including 115 and 116, at least 3 at the 300-level. | 7 GER course(s), not GER 115, GER 116 (at least 3 at the 300 level) | 118 | approximated |
+| German courses (a minimum of 7): a minimum of 7 in German, not including 115 and 116, at least 3 at the 300-level. | 7 GER course(s), not GER 115, GER 116, GER 222, GER 243, GER 322, GER 343 (at least 3 at the 300 level) | 118 | approximated |
 | Number of courses: 8 courses. | 1 of GER 217, GER 218, GER 223, GER 226, GER 228, GER 241, GER 244, GER 245, GER 248, GER 322, GER 323, GER 326, GER 328, GER 341 … | 118 | counted |
 
 ### German Studies (BA)
@@ -840,7 +840,7 @@ Catalogue total: "Total of 9 major courses." · planned: 9 units
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
 | Culminating experience: GER 457 or 471 (culminating experience). | 1 of GER 457, GER 471 | 119 | counted |
-| German courses (a minimum of 5): a minimum of 5 in German, not including 115 and 116, at least 2 at the 300-level. | 5 GER course(s), not GER 115, GER 116 (at least 2 at the 300 level) | 119 | approximated |
+| German courses (a minimum of 5): a minimum of 5 in German, not including 115 and 116, at least 2 at the 300-level. | 5 GER course(s), not GER 115, GER 116, GER 222, GER 243, GER 322, GER 343 (at least 2 at the 300 level) | 119 | approximated |
 | Number of courses: 8 courses. | 3 of GER 217, GER 218, GER 223, GER 226, GER 228, GER 241, GER 244, GER 245, GER 248, GER 322, GER 323, GER 326, GER 328, GER 341 … | 119 | counted |
 
 ### Health and Movement Studies (BA)
@@ -1351,10 +1351,9 @@ Catalogue total: "Total of 9 courses (9 course units)." · planned: 9 units
 |---|---|---|
 | ENV 201, 265, 401 | all of ENV 201, ENV 265, ENV 401 | counted |
 | four natural science courses, at most two 16X | 4 BIO/CHE/GEO/PHY/AST course(s) (at most 2 of AST 165, AST 166, BIO 160, BIO 161, BIO 165, CHE 160, CHE 161, GEO 160, GEO 167, GEO 168, PHY 161, PHY 162) | counted |
-| Students majoring in a natural science must take the minor's courses outside their major's discipline. |  | not counted — not modelled; the advisor checks it |
 
 - Not offered with: environmental-science-ba
-- Approximation: 'No more than two 16X courses' is modelled as no more than two 100-level courses.
+- Approximation: Natural science majors: 'must focus coursework for the minor in natural science disciplines other than the major discipline' (p.109) is planned as no science course from the major's own department; the catalogue does not say how strict 'focus' is, so the advisor may allow one.
 - Approximation: ENV 401 must be taken in the senior year and ENV 201 in Years 1-2 (catalogue pp.109-110); the term plan places them so.
 
 ### Environmental Studies minor (p.110)

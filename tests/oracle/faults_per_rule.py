@@ -38,6 +38,24 @@ TH = plan_for("data/2026-27/majors-auto/theatre-ba.json")          # THR 051 req
 PH = plan_for("data/2026-27/majors-auto/physics-ba.json")          # PHY 301 twice; open to juniors and seniors
 SJ = plan_for("data/2026-27/majors-auto/sociology-ba.json", cert="social-justice-leadership-certificate")
 EV = plan_for("data/2026-27/majors-auto/environmental-science-ba.json", "Geochemistry")  # ENV 201 by Year 2
+# GPT audit rules (Dec 1 2026)
+HM = plan_for("data/2026-27/majors-auto/history-ba.json", minors=["asian-studies-minor", "race-and-ethnic-studies-minor"])  # 7 unique major courses
+GE = plan_for("data/2026-27/majors-auto/geology-ba.json", minors=["environmental-science-minor"])  # minor science outside GEO
+BC = plan_for("data/2026-27/majors-auto/biochemistry-ba.json")       # BCH 412 after four CHE and four BIO
+IN = plan_for("data/2026-27/majors-auto/international-studies-ba.json")  # ECO 114 before the international economics course
+ES = plan_for("data/2026-27/majors-auto/engineering-science-ba.json")    # ENGR 408 before ENGR 409
+def f_share_major(d):  # count three of the major's own courses for a minor too, so fewer than 7 stay unique
+    used = {c for mm in d["minors"] for c, _ in mm["slots"]}
+    own = [c for c, _ in d["major_slots"] if c in d["taken"] and c not in used][:3]
+    sid = d["minors"][0]["slots"][0][1]
+    d["minors"][0]["slots"] += [[c, sid] for c in own]
+def f_minor_own_dept(d):
+    mm = next(x for x in d["minors"] if "environmental-science" in x["spec"])
+    i = yr(d, 3, "Fall"); add_course(d, "GEO 222", i); mm["slots"].append(["GEO 222", "science"])
+def f_late_psy(d):
+    c = next(c for c in ("PSY 231", "PSY 233", "PSY 234", "PSY 244", "PSY 247") if c in d["taken"]); move(d, c, yr(d, 4, "Fall"))
+def f_eco_after(d):
+    c = next(c for c in ("ECO 333", "ECO 337") if c in d["taken"]); move(d, "ECO 114", ti(d, c))
 def f_no_field(d):  # remove every field course (GEO 168, 240, 337) from the plan: the field-course condition must fail
     gone = [c for c in d["taken"] if c in ("GEO 168", "GEO 240", "GEO 337")]
     d["taken"] = [c for c in d["taken"] if c not in gone]
@@ -231,6 +249,14 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("is open only to juniors and seniors", PH, lambda d: move(d, "PHY 301 (1/2)", yr(d, 2, "Fall"))),
     ("must be taken by Year 2", EV, lambda d: move(d, "ENV 201", yr(d, 3, "Winter"))),
     ("somewhere in the plan", EV, f_no_field),
+    ("used for no minor", HM, f_share_major),
+    ("from the major's own department", GE, f_minor_own_dept),
+    ("eligibility: BIO 462", B, lambda d: add_course(d, "BIO 462", yr(d, 4, "Fall"))),
+    ("prerequisite count: BCH 412", BC, lambda d: move(d, "BCH 412", yr(d, 2, "Fall"))),
+    ("must come after ECO 114", IN, f_eco_after),
+    ("must be done by the end of Year 3 for this major", PS, f_late_psy),
+    ("prerequisite order: ENGR 409", ES, lambda d: move(d, "ENGR 409", ti(d, "ENGR 408"))),
+    ("needs senior standing", TH, lambda d: move(d, "THR 471", yr(d, 3, "Fall"))),
     ("quarter-unit terms but is", MU, f_piece_units),
     ("pieces missing or repeated", MU, lambda d: [t.update(courses=[c for c in t["courses"] if not c.startswith("MUS 902 (1/")]) for t in d["terms"]]),
     ("two terms of", MU, lambda d: (lambda c: (d["terms"][ti(d, c)]["courses"].remove(c), d["terms"][ti(d, "MUS 901 (1/8)")]["courses"].append(c)))("MUS 901 (2/8)")),

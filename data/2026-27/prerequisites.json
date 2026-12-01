@@ -978,14 +978,15 @@
   "text": "0.50 unit of either 308 or 309, senior standing, and consent of project advisor",
   "all_of": [
    [
-    "CHE 308",
     "CHE 309"
    ]
   ],
   "unparsed": [
    "consent of project advisor",
-   "senior standing",
-   "0.50 unit of 308 or 309 (CHE 308 is 0.25 unit, so two terms of 308 or one of 309)"
+   "senior standing"
+  ],
+  "assumed": [
+   "Catalogue: '0.50 unit of either 308 or 309'. CHE 309 is 0.5 unit; CHE 308 is 0.25, so it would take two terms of 308. The planner plans CHE 309."
   ],
   "hand_checked": true
  },
@@ -1122,10 +1123,20 @@
  },
  "COM 463": {
   "text": "two of 210, 242, 243, 244, 246 and 352; or one of: 342, 345, or 351",
-  "all_of": [],
+  "all_of": [
+   [
+    "COM 342",
+    "COM 345",
+    "COM 351"
+   ]
+  ],
   "unparsed": [
    "two of 210, 242, 243, 244, 246 and 352; or one of: 342, 345, or 351"
-  ]
+  ],
+  "assumed": [
+   "Catalogue: 'two of 210, 242, 243, 244, 246 and 352; or one of: 342, 345, or 351'. The planner uses the one-course route (COM 351 is required in the tracks that take COM 463); two of the first list also qualify."
+  ],
+  "hand_checked": true
  },
  "CS 223": {
   "text": "220",
@@ -4408,6 +4419,45 @@
   "assumed": [
    "The catalogue paragraph for MAT 212 is garbled; its only course code in the prerequisite spot is EDU 221, which is used."
   ]
+ },
+ "PHY 409": {
+  "text": "",
+  "all_of": [
+   [
+    "PHY 408"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "PHY 408 and 409 are 'a two-semester equivalent of 471', so 409 comes in a later term."
+  ],
+  "hand_checked": true
+ },
+ "ENV 409": {
+  "text": "",
+  "all_of": [
+   [
+    "ENV 408"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "ENV 408 and 409 are the two halves of one senior thesis, so 409 comes in a later term."
+  ],
+  "hand_checked": true
+ },
+ "ENGR 409": {
+  "text": "",
+  "all_of": [
+   [
+    "ENGR 408"
+   ]
+  ],
+  "unparsed": [],
+  "assumed": [
+   "ENGR 408 and 409 are the two halves of the senior project ('408-409 or 471'), so 409 comes in a later term."
+  ],
+  "hand_checked": true
  },
  "THS 326": {
   "text": "One previous THS course and sophomore standing",

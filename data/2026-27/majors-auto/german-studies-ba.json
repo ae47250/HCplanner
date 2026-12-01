@@ -23,7 +23,11 @@
    ],
    "exclude": [
     "GER 115",
-    "GER 116"
+    "GER 116",
+    "GER 222",
+    "GER 243",
+    "GER 322",
+    "GER 343"
    ],
    "min_at_exact_level": [
     {

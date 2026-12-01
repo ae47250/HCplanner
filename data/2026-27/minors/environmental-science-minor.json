@@ -45,20 +45,42 @@
     ],
     "n": 2
    },
+   "exclude_departments_for_majors": {
+    "biology-ba": [
+     "BIO"
+    ],
+    "biology-bs": [
+     "BIO"
+    ],
+    "chemistry-ba": [
+     "CHE"
+    ],
+    "chemistry-bs": [
+     "CHE"
+    ],
+    "biochemistry-ba": [
+     "BIO",
+     "CHE"
+    ],
+    "geology-ba": [
+     "GEO"
+    ],
+    "geology-bs": [
+     "GEO"
+    ],
+    "physics-ba": [
+     "PHY",
+     "AST"
+    ]
+   },
    "source": "environmental-science-minor: catalogue p.109"
   }
  ],
  "not_with_majors": [
   "environmental-science-ba"
  ],
- "unparsed": [
-  {
-   "text": "Students majoring in a natural science must take the minor's courses outside their major's discipline.",
-   "reason": "not modelled; the advisor checks it"
-  }
- ],
  "approximations": [
-  "'No more than two 16X courses' is modelled as no more than two 100-level courses.",
+  "Natural science majors: 'must focus coursework for the minor in natural science disciplines other than the major discipline' (p.109) is planned as no science course from the major's own department; the catalogue does not say how strict 'focus' is, so the advisor may allow one.",
   "ENV 401 must be taken in the senior year and ENV 201 in Years 1-2 (catalogue pp.109-110); the term plan places them so."
  ],
  "courses_not_in_catalogue": []

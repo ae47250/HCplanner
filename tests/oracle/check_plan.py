@@ -194,6 +194,8 @@ def check(plan):
 
     # --- programs ---
     major_spec = json.load(open(os.path.join(ROOT, plan["major_spec"])))
+    global PROGS_IN_PLAN
+    PROGS_IN_PLAN = {major_spec.get("id")} | {json.load(open(os.path.join(ROOT, mm["spec"]))).get("id") for mm in plan.get("minors", [])}
     m_assign = {}
     for c, sid in plan["major_slots"]:
         if c in m_assign: p.append(f"major: {c} fills two requirement lines ('{m_assign[c]}' and '{sid}')")
@@ -242,6 +244,20 @@ def check(plan):
             c_assign[c] = sid
             if c not in tset: p.append(f"certificate: {c} is counted but not in the course list")
         allowed_named |= check_program("certificate", cspec, None, c_assign, p)
+    for spec, a in minor_assigns:  # a minor line that bars the major's own department (Environmental Science minor, p.109)
+        sl = {s_["id"]: s_ for s_ in spec.get("slots", [])}
+        for c, sid in a.items():
+            bar = (sl.get(sid, {}).get("exclude_departments_for_majors") or {}).get(major_spec.get("id"), [])
+            if dept(c) in bar: p.append(f"minor {spec['id']}: {c} is from the major's own department, which '{sid}' does not allow")
+    _only = {k: v for k, v in load("majors-only.json").items() if not k.startswith("_")}
+    _progs = {major_spec.get("id")} | {sp.get("id") for sp, _ in minor_assigns}
+    for c in tset:
+        if c in _only and not (_progs & set(_only[c]["programs"])):
+            p.append(f"eligibility: {c} is limited to {', '.join(_only[c]['programs'])} ({_only[c]['catalogue']})")
+    if minor_assigns:  # catalogue p.12: at least 7 of the major's courses used for no minor
+        in_minors = {c for _, b in minor_assigns for c in b}
+        uq_major = [c for c in m_assign if c not in in_minors] + [c for c, ph in PLACEHOLDERS.items() if ph["program"] == major_spec.get("id")]
+        if len(uq_major) < 7: p.append(f"major: only {len(uq_major)} course(s) used for no minor; the catalogue requires 7 (Completing Multiple Programs, p.12)")
     for i, (spec, a) in enumerate(minor_assigns):
         others = set(m_assign) | {c for j, (_, b) in enumerate(minor_assigns) if j != i for c in b}
         extra = minors[i].get("extra", [])
@@ -425,7 +441,7 @@ def check(plan):
         if o.get("by_year") and t["year"] > o["by_year"]: p.append(f"term: {c} must be taken by Year {o['by_year']} (catalogue: '{o.get('text', '').strip()}'); placed in Year {t['year']}")
         for piece in (PRE.get(c) or {}).get("unparsed", []):
             low = piece.strip().lower()
-            if re.search(r"permission|\bor a\b|\bor above or\b|major", low) and low != "senior major status": continue
+            if re.search(r"permission|\bor a\b|\bor above or\b|major", low) and low not in ("senior major status", "senior major standing"): continue
             for word, yr in (("senior", 4), ("junior", 3), ("sophomore", 2)):
                 if low.startswith(word) and t["year"] < yr: p.append(f"term: {c} needs {word} standing; placed in Year {t['year']}")
         for g in (PRE.get(c) or {}).get("all_of", []):
@@ -439,7 +455,18 @@ def check(plan):
         if c in {e["course"] for e in EXCL["first_year"]} and t["year"] != 1: p.append(f"term: {c} is open only to first-year students; placed in Year {t['year']}")
         for e in EXCL["before"]:
             if c == e["first"] and e["then"] in when and when[e["then"]][0] <= i: p.append(f"order: {c} may not be taken after {e['then']} (catalogue)")
+        for r_ in ORDER_RULES.get("program_before", []):
+            if c in r_["then"] and r_["first"] in when and when[r_["first"]][0] >= i and set(r_["programs"]) & PROGS_IN_PLAN:
+                p.append(f"order: {c} must come after {r_['first']} for this program ({r_['catalogue']})")
+        for r_ in ORDER_RULES.get("count_before", []):
+            if c == r_["course"]:
+                for nd in r_["needs"]:
+                    k_ = sum(1 for o, w in when.items() if o != c and dept(o) in nd["departments"] and w[0] < i)
+                    if k_ < nd["n"]: p.append(f"prerequisite count: {c} needs {nd['n']} earlier {'/'.join(nd['departments'])} courses, has {k_} ({r_['catalogue'][:50]})")
         if c == "PSY 220" and t["year"] > 2: p.append("term: PSY 220 should be completed before junior year (catalogue)")
+        for r_ in ORDER_RULES.get("major_deadlines", []):
+            if c in r_["courses"] and json.load(open(os.path.join(ROOT, plan["major_spec"]))).get("id") in r_["majors"] and t["year"] > r_["by_year"]:
+                p.append(f"term: {c} must be done by the end of Year {r_['by_year']} for this major ({r_['catalogue'][:60]})")
         if c in ("ECO 113", "ECO 114") and t["year"] > 2: p.append(f"term: {c} should be done by the end of Year 2 (catalogue: 'highly recommended by the end of sophomore year')")
         if c == "EDU 221" and t["year"] > 1: p.append("term: EDU 221 (Education gateway) should be in Year 1")
     return p

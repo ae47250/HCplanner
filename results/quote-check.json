@@ -382,6 +382,20 @@
   ]
  },
  {
+  "source": "data/2026-27/minors/environmental-science-minor.json.approximations[0]",
+  "quote": "must focus coursework for the minor in natural science disciplines other than the major discipline",
+  "cited": [
+   109
+  ],
+  "status": "FOUND",
+  "found_on": [
+   109
+  ],
+  "blocks": [
+   "p109-b002"
+  ]
+ },
+ {
   "source": "data/2026-27/offering-overrides.json.ENV 201.source",
   "quote": "ENV 201 (must be taken in the freshman or sophomore year)",
   "cited": [
@@ -426,6 +440,34 @@
   ],
   "blocks": [
    "p167-b020"
+  ]
+ },
+ {
+  "source": "data/2026-27/order-rules.json.count_before[0].catalogue",
+  "quote": "Four courses each in Chemistry and Biology, and senior standing",
+  "cited": [
+   65
+  ],
+  "status": "FOUND",
+  "found_on": [
+   65
+  ],
+  "blocks": [
+   "p065-b010"
+  ]
+ },
+ {
+  "source": "data/2026-27/order-rules.json.program_before[1].catalogue",
+  "quote": "a two-course sequence in Anthropology including 162 followed by an area studies course",
+  "cited": [
+   133
+  ],
+  "status": "FOUND",
+  "found_on": [
+   133
+  ],
+  "blocks": [
+   "p133-b005"
   ]
  },
  {
@@ -691,6 +733,20 @@
   ],
   "blocks": [
    "p142-b005"
+  ]
+ },
+ {
+  "source": "data/2026-27/requirements-map.json.minors[17].approximations[0]",
+  "quote": "must focus coursework for the minor in natural science disciplines other than the major discipline",
+  "cited": [
+   109
+  ],
+  "status": "FOUND",
+  "found_on": [
+   109
+  ],
+  "blocks": [
+   "p109-b002"
   ]
  },
  {

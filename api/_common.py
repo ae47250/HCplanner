@@ -131,6 +131,8 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
                      "checker_problems": oracle_problems[:10]}
     auto = json.load(open(AUTO[major]))
     unmodelled = unmodelled_lines(major, track, minors)
+    # a chosen minor's own lines the planner does not check also make the free count an upper limit (GPT audit Dec 1 2026)
+    minor_unmodelled = sum(len(json.load(open(MINORS[mm])).get("unparsed", [])) for mm in minors)
     titles = course_titles(re.findall(r"^([A-Z]{2,5} \d{3}[A-Z]?)\s", r.stdout, re.M))
     for code, lab in re.findall(r"^PLACEHOLDER ([A-Z]{2,5} \d{3}): (.*)$", r.stdout, re.M):
         titles[code] = lab
@@ -154,9 +156,9 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
             alt = {"free_courses": b2["free_courses"], "fits_four_years": b2["over_four_years"] == 0 and b2["free_courses"] >= 0}
     return 200, {"major": major, "name": spec.get("name", major), "track": track, "math_placement": math, "if_core_overlap_allowed": alt,
                  "units_used": float(m.group(1)), "free_courses": float(m.group(2)),
-                 "requirement_lines_not_modelled": unmodelled,
+                 "requirement_lines_not_modelled": unmodelled, "minor_lines_not_modelled": minor_unmodelled,
                  "requires_second_major": major == "education-secondary-ba",
-                 "free_courses_is_overestimate": unmodelled > 0 or major == "education-secondary-ba",
+                 "free_courses_is_overestimate": unmodelled > 0 or minor_unmodelled > 0 or major == "education-secondary-ba",
                  "titles": titles, "checked_by_oracle": True, "minors": minors, "minor_names": minor_names,
                  "certificate": certificate, "certificate_name": json.load(open(CERTS[certificate]))["name"] if certificate else None,
                  "over_four_years": float(over.group(1)) if over else 0, "needs_overload": overload,

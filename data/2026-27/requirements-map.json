@@ -3618,28 +3618,28 @@
       {
        "requirement": "Introductory 16X course (choose 1): one of GEO 167 Our Dynamic Planet or GEO 168 Exploring the Geo of National Parks. Note: The catalogue says \"one of a 16X\" and names no courses; these are the 16X courses with a 2026-27 entry. GEO 168 needs the instructor's permission.",
        "planner_reads_it_as": "1 of GEO 167, GEO 168",
-       "page": "115",
+       "page": "115-116",
        "status": "approximated",
        "source": "geology-ba:59"
       },
       {
        "requirement": "Mineralogy and Petrology: GEO 225 Mineralogy and Petrology.",
        "planner_reads_it_as": "all of GEO 225",
-       "page": "115",
+       "page": "115-116",
        "status": "counted",
        "source": "geology-ba:60"
       },
       {
        "requirement": "Earth Processes & Human Interaction: GEO 235 Earth Processes & Human Interaction.",
        "planner_reads_it_as": "all of GEO 235",
-       "page": "115",
+       "page": "115-116",
        "status": "counted",
        "source": "geology-ba:61"
       },
       {
        "requirement": "Culminating experience: GEO 471 Senior Thesis.",
        "planner_reads_it_as": "all of GEO 471",
-       "page": "115",
+       "page": "115, 118",
        "status": "counted",
        "source": "geology-ba:62"
       },
@@ -3705,28 +3705,28 @@
       {
        "requirement": "Introductory 16X course (choose 1): one of GEO 167 Our Dynamic Planet or GEO 168 Exploring the Geo of National Parks. Note: The catalogue says \"one 16X course\" and names no courses; these are the 16X courses with a 2026-27 entry. GEO 168 needs the instructor's permission.",
        "planner_reads_it_as": "1 of GEO 167, GEO 168",
-       "page": "115",
+       "page": "115-116",
        "status": "approximated",
        "source": "geology-bs:59"
       },
       {
        "requirement": "Mineralogy and Petrology: GEO 225 Mineralogy and Petrology.",
        "planner_reads_it_as": "all of GEO 225",
-       "page": "115",
+       "page": "115-116",
        "status": "counted",
        "source": "geology-bs:60"
       },
       {
        "requirement": "Earth Processes & Human Interaction: GEO 235 Earth Processes & Human Interaction.",
        "planner_reads_it_as": "all of GEO 235",
-       "page": "115",
+       "page": "115-116",
        "status": "counted",
        "source": "geology-bs:61"
       },
       {
        "requirement": "Culminating experience: GEO 471 Senior Thesis.",
        "planner_reads_it_as": "all of GEO 471",
-       "page": "115",
+       "page": "115, 118",
        "status": "counted",
        "source": "geology-bs:62"
       },
@@ -3775,7 +3775,7 @@
       {
        "requirement": "Physics cognate pair (choose 1 pair) (course from another department): choose one pair: PHY 161 + PHY 185; PHY 162 + PHY 186.",
        "planner_reads_it_as": "one of: PHY 161 + PHY 185 | PHY 162 + PHY 186",
-       "page": "115",
+       "page": "115, 152",
        "status": "counted",
        "source": "geology-bs:69"
       }
@@ -3805,7 +3805,7 @@
       },
       {
        "requirement": "German courses (a minimum of 7): a minimum of 7 in German, not including 115 and 116, at least 3 at the 300-level.",
-       "planner_reads_it_as": "7 GER course(s), not GER 115, GER 116 (at least 3 at the 300 level)",
+       "planner_reads_it_as": "7 GER course(s), not GER 115, GER 116, GER 222, GER 243, GER 322, GER 343 (at least 3 at the 300 level)",
        "page": "118",
        "status": "approximated",
        "source": "german-ba:52"
@@ -3844,7 +3844,7 @@
       },
       {
        "requirement": "German courses (a minimum of 5): a minimum of 5 in German, not including 115 and 116, at least 2 at the 300-level.",
-       "planner_reads_it_as": "5 GER course(s), not GER 115, GER 116 (at least 2 at the 300 level)",
+       "planner_reads_it_as": "5 GER course(s), not GER 115, GER 116, GER 222, GER 243, GER 322, GER 343 (at least 2 at the 300 level)",
        "page": "119",
        "status": "approximated",
        "source": "german-studies-ba:52"
@@ -5791,13 +5791,6 @@
      "planner_reads_it_as": "4 BIO/CHE/GEO/PHY/AST course(s) (at most 2 of AST 165, AST 166, BIO 160, BIO 161, BIO 165, CHE 160, CHE 161, GEO 160, GEO 167, GEO 168, PHY 161, PHY 162)",
      "page": "109",
      "status": "counted"
-    },
-    {
-     "requirement": "Students majoring in a natural science must take the minor's courses outside their major's discipline.",
-     "planner_reads_it_as": "",
-     "page": "109",
-     "status": "not counted",
-     "note": "not modelled; the advisor checks it"
     }
    ],
    "overlap_limit": null,
@@ -5805,7 +5798,7 @@
     "environmental-science-ba"
    ],
    "approximations": [
-    "'No more than two 16X courses' is modelled as no more than two 100-level courses.",
+    "Natural science majors: 'must focus coursework for the minor in natural science disciplines other than the major discipline' (p.109) is planned as no science course from the major's own department; the catalogue does not say how strict 'focus' is, so the advisor may allow one.",
     "ENV 401 must be taken in the senior year and ENV 201 in Years 1-2 (catalogue pp.109-110); the term plan places them so."
    ],
    "courses_not_in_catalogue": []

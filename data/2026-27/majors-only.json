@@ -1,0 +1,9 @@
+{
+ "_note": "Courses whose catalogue prerequisite limits them to students in a given major (or minor). Read by engine/optimize.py and tests/oracle/check_plan.py: a plan may use one only when its major (or a chosen minor) is listed. Added Dec 1 2026 after the GPT audit found BIO 462 in a Sustainability plan.",
+ "BIO 462": {"programs": ["biology-ba", "biology-bs"], "catalogue": "Prerequisite: Biology major and senior standing (p.68)"},
+ "COM 461": {"programs": ["communication-ba"], "catalogue": "Prerequisites: 212, 330., Communication major, and senior standing (p.83)"},
+ "CS 461": {"programs": ["computer-science-ba", "computer-science-bs"], "catalogue": "Prerequisite: senior standing; computer science major; and 321 (p.87)"},
+ "ENGR 401": {"programs": ["engineering-bs", "engineering-science-ba"], "catalogue": "declared major in Engineering or Engineering Science (p.102)"},
+ "MAT 461": {"programs": ["mathematics-ba"], "catalogue": "Open to junior and senior math majors (p.141)"},
+ "PHI 351": {"programs": ["philosophy-ba", "philosophy-minor"], "catalogue": "philosophy major or minor (p.150)"}
+}

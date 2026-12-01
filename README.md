@@ -240,3 +240,17 @@ When the automatic converter cannot read a card line but the card text plainly s
   Checked against the pdftotext copy: 104,671 words, the only differences are hyphens the plain text drops at line
   ends. `tests/check_quotes.py` now reads the JSON and records the block id where each quote is found.
 - Use the .md file when giving the catalogue to GPT or a judge: page headings make citations unambiguous.
+
+## GPT read-only audit of commit 5c4bc6b (Dec 1, 2026)
+Checked each finding against the current code; fixed and covered by a planted fault each (88 faults, all caught):
+- Seven courses of the major must be used by no minor (p.12), in planner and checker.
+- A chosen minor's unchecked lines now make the free count "at most" (API `minor_lines_not_modelled`).
+- Environmental Science minor: no science course from a natural-science major's own department (p.109; judgement on "focus", printed).
+- Major-only courses (`data/2026-27/majors-only.json`): BIO 462, COM 461, CS 461, ENGR 401, MAT 461, PHI 351.
+- Prerequisites: COM 463 needs COM 342/345/351; CHE 409 needs CHE 309 (0.5 unit); BCH 412 needs four earlier CHE and four BIO;
+  ENGR/ENV/PHY 409 after 408; "Senior major standing" (THR 471) now read as senior standing.
+- Order and deadlines (`order-rules.json`): International Studies ECO 114 before ECO 333/337 and ANTH 162 before the area course;
+  Psychology's PSY 231/233/234/244/247 by the end of Year 3.
+- German majors: GER 222, 243, 322, 343 (taught in English) no longer count as courses in German.
+Kept as a planner choice: ECO 113/114 by Year 2 and PSY 220 by Year 2 are planning targets (the catalogue recommends them).
+Not done: the Music ensemble route for the Core LA area (an extra option, not an error).

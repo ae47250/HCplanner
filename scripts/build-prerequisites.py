@@ -120,8 +120,14 @@ HAND = {
     **{c: {"all_of": [GEO16X], "unparsed_add": []} for c in ["GEO 225", "GEO 321", "GEO 324", "GEO 335"]},
     **{c: {"all_of": [GEO16X], "unparsed_add": ["permission of instructor"]} for c in ["GEO 328", "GEO 337"]},
     "BIO 221": {"all_of": [["BIO 185"], ["CHE 161"]], "assumed": ["Catalogue (L3236) allows CHE 161 at the same time; the plan puts it earlier."]},
-    "CHE 409": {"all_of": [["CHE 308", "CHE 309"]], "unparsed_add": ["senior standing", "0.50 unit of 308 or 309 (CHE 308 is 0.25 unit, so two terms of 308 or one of 309)"]},
+    "CHE 409": {"all_of": [["CHE 309"]], "unparsed_add": ["senior standing"], "assumed": ["Catalogue: '0.50 unit of either 308 or 309'. CHE 309 is 0.5 unit; CHE 308 is 0.25, so it would take two terms of 308. The planner plans CHE 309."]},
     "CHE 472": {"unparsed_add": ["senior standing"]},
+    # two-term theses: the second half follows the first in a later term (GPT audit Dec 1 2026: same-term halves passed)
+    "PHY 409": {"all_of": [["PHY 408"]], "assumed": ["PHY 408 and 409 are 'a two-semester equivalent of 471', so 409 comes in a later term."]},
+    "ENV 409": {"all_of": [["ENV 408"]], "assumed": ["ENV 408 and 409 are the two halves of one senior thesis, so 409 comes in a later term."]},
+    "ENGR 409": {"all_of": [["ENGR 408"]], "assumed": ["ENGR 408 and 409 are the two halves of the senior project ('408-409 or 471'), so 409 comes in a later term."]},
+    # GPT audit Dec 1 2026: the oracle accepted COM 463 before any qualifying course and CHE 409 after one 0.25-unit CHE 308
+    "COM 463": {"all_of": [["COM 342", "COM 345", "COM 351"]], "assumed": ["Catalogue: 'two of 210, 242, 243, 244, 246 and 352; or one of: 342, 345, or 351'. The planner uses the one-course route (COM 351 is required in the tracks that take COM 463); two of the first list also qualify."]},
     # L4371: "Second part of a two-course sequence, with DSCI 451" (GPT review 2-F18, Dec 1 2026)
     "DSCI 452": {"all_of": [["DSCI 451"]], "assumed": ["Catalogue: DSCI 452 is the 'Second part of a two-course sequence, with DSCI 451', so 451 is planned in an earlier term."]},
     "ANTH 360": {"unparsed_add": ["one other anthropology course"]},
