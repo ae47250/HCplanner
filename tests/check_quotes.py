@@ -28,20 +28,32 @@ def norm(s):
     s = re.sub(r"\s+", " ", s).strip().lower()
     return s
 
-pages = open("data/2026-27/catalogue-2026-27.txt").read().split("\f")
-PAGE = {i + 1: norm(p) for i, p in enumerate(pages)}
-PAGE_JOINED = {i: t.replace("- ", "") for i, t in PAGE.items()}   # hyphen split across a line we could not see
+# Prefer the block-structured catalogue (same PDF, sha 2dbd9518...; paragraphs re-joined with real hyphens kept, each
+# block with an id and position), checked word-for-word against the pdftotext copy on Dec 1 2026 (only differences:
+# line-break hyphens the plain text loses). Fall back to the plain text.
+_J = "data/2026-27/catalogue-2026-27.json"
+if os.path.exists(_J):
+    _cat = json.load(open(_J))
+    BLOCKS = {pg["pdf_page"]: [(b["id"], norm(b.get("text") or " | ".join(b.get("cells") or []))) for b in pg["blocks"]] for pg in _cat["pages"]}
+    PAGE = {n: " ".join(t for _, t in bl) for n, bl in BLOCKS.items()}
+else:
+    pages = open("data/2026-27/catalogue-2026-27.txt").read().split("\f")
+    PAGE = {i + 1: norm(p) for i, p in enumerate(pages)}
+    BLOCKS = {}
+# a hyphenated word broken across a line ("cross-\ncultural", "300-\nlevel") loses its hyphen in norm(), so compare
+# without hyphens too; a passage that runs onto the next page counts for the page it starts on
+NOHY = {i: re.sub(r"-\s?", "", t + " " + PAGE.get(i + 1, "")[:400]) for i, t in PAGE.items()}
 
 def find(part):
     p = norm(part)
-    return [n for n in PAGE if p in PAGE[n] or p.replace("- ", "") in PAGE_JOINED[n]]
+    ph = re.sub(r"-\s?", "", p)
+    return [n for n in PAGE if p in PAGE[n] or ph in NOHY[n]]
 
 def cited_pages(text):
     out = set()
-    for m in re.finditer(r"pp?\.\s*(\d+)(?:\s*[-–]\s*(\d+))?((?:\s*(?:,|and)\s*\d+)*)", text):
-        a = int(m.group(1)); b = int(m.group(2) or a)
-        out.update(range(a, b + 1))
-        out.update(int(x) for x in re.findall(r"\d+", m.group(3) or ""))
+    for m in re.finditer(r"pp?\.\s*(\d+(?:\s*[-–]\s*\d+)?(?:\s*(?:,|and)\s*\d+(?:\s*[-–]\s*\d+)?)*)", text):
+        for a, b in re.findall(r"(\d+)(?:\s*[-–]\s*(\d+))?", m.group(1)):
+            out.update(range(int(a), int(b or a) + 1))
     return out
 
 QUOTE = re.compile(r"[\"\u201c]([^\"\u201c\u201d]{3,}?)[\"\u201d]|(?<![\w])'([^']{3,}?)'(?![\w])")
@@ -65,7 +77,8 @@ def check(src, text, rows):
         elif all(h & cps for h in hits): st = "FOUND"            # parts on different cited pages
         elif anywhere: st = "FOUND ELSEWHERE"
         else: st = "NOT FOUND"
-        rows.append({"source": src, "quote": q, "cited": sorted(cps), "status": st, "found_on": sorted(anywhere)})
+        blk = [bid for n in sorted(common & cps or anywhere) for bid, t in BLOCKS.get(n, []) if norm(parts[0]) in t][:3]
+        rows.append({"source": src, "quote": q, "cited": sorted(cps), "status": st, "found_on": sorted(anywhere), "blocks": blk})
 
 def walk(obj, path, rows, src):
     if isinstance(obj, dict):
@@ -84,7 +97,7 @@ if len(sys.argv) > 1:
         for i, ln in enumerate(open(f).read().split("\n"), 1):
             # only lines that present catalogue wording: "[catalogue]" facts and "Totals:" lines (other card lines put
             # student phrasings and misconceptions in quotation marks, which are not catalogue quotes)
-            if re.search(r"catalogue,? pp?\.", ln) and re.search(r"\[catalogue\]|Totals: ", ln): check(f"cards/{os.path.basename(f)}:{i}", ln, rows)
+            if re.search(r"catalogue,? pp?\.", ln) and re.search(r"\[catalogue\]|Totals: ", ln): check(f"cards/{os.path.basename(f)}:{i}", re.sub(r"\s*<!--.*?-->", "", ln), rows)  # not the machine marker
 
 # one row per (source, quote)
 seen, uniq = set(), []

@@ -8,6 +8,10 @@
   "status": "FOUND",
   "found_on": [
    163
+  ],
+  "blocks": [
+   "p163-b009",
+   "p163-b011"
   ]
  },
  {
@@ -18,7 +22,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   124,
    125
+  ],
+  "blocks": [
+   "p125-b001"
   ]
  },
  {
@@ -30,6 +38,9 @@
   "status": "FOUND",
   "found_on": [
    144
+  ],
+  "blocks": [
+   "p144-b010"
   ]
  },
  {
@@ -41,6 +52,9 @@
   "status": "FOUND",
   "found_on": [
    142
+  ],
+  "blocks": [
+   "p142-b005"
   ]
  },
  {
@@ -52,6 +66,9 @@
   "status": "FOUND",
   "found_on": [
    92
+  ],
+  "blocks": [
+   "p092-b004"
   ]
  },
  {
@@ -63,6 +80,9 @@
   "status": "FOUND",
   "found_on": [
    92
+  ],
+  "blocks": [
+   "p092-b004"
   ]
  },
  {
@@ -74,6 +94,9 @@
   "status": "FOUND",
   "found_on": [
    92
+  ],
+  "blocks": [
+   "p092-b002"
   ]
  },
  {
@@ -85,6 +108,9 @@
   "status": "FOUND",
   "found_on": [
    92
+  ],
+  "blocks": [
+   "p092-b003"
   ]
  },
  {
@@ -96,6 +122,9 @@
   "status": "FOUND",
   "found_on": [
    92
+  ],
+  "blocks": [
+   "p092-b003"
   ]
  },
  {
@@ -106,7 +135,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   108,
    109
+  ],
+  "blocks": [
+   "p109-b001"
   ]
  },
  {
@@ -117,7 +150,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   108,
    109
+  ],
+  "blocks": [
+   "p109-b001"
   ]
  },
  {
@@ -129,6 +166,9 @@
   "status": "FOUND",
   "found_on": [
    138
+  ],
+  "blocks": [
+   "p138-b010"
   ]
  },
  {
@@ -142,6 +182,9 @@
    58,
    84,
    156
+  ],
+  "blocks": [
+   "p058-b005"
   ]
  },
  {
@@ -152,7 +195,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   65,
    66
+  ],
+  "blocks": [
+   "p066-b001"
   ]
  },
  {
@@ -164,6 +211,9 @@
   "status": "FOUND",
   "found_on": [
    92
+  ],
+  "blocks": [
+   "p092-b003"
   ]
  },
  {
@@ -174,7 +224,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   92,
    93
+  ],
+  "blocks": [
+   "p093-b001"
   ]
  },
  {
@@ -187,6 +241,9 @@
   "status": "FOUND",
   "found_on": [
    92
+  ],
+  "blocks": [
+   "p092-b004"
   ]
  },
  {
@@ -198,6 +255,9 @@
   "status": "FOUND",
   "found_on": [
    93
+  ],
+  "blocks": [
+   "p093-b002"
   ]
  },
  {
@@ -209,6 +269,9 @@
   "status": "FOUND",
   "found_on": [
    92
+  ],
+  "blocks": [
+   "p092-b003"
   ]
  },
  {
@@ -220,6 +283,9 @@
   "status": "FOUND",
   "found_on": [
    92
+  ],
+  "blocks": [
+   "p092-b003"
   ]
  },
  {
@@ -232,6 +298,9 @@
   "status": "FOUND",
   "found_on": [
    93
+  ],
+  "blocks": [
+   "p093-b005"
   ]
  },
  {
@@ -243,6 +312,9 @@
   "status": "FOUND",
   "found_on": [
    92
+  ],
+  "blocks": [
+   "p092-b004"
   ]
  },
  {
@@ -254,6 +326,9 @@
   "status": "FOUND",
   "found_on": [
    109
+  ],
+  "blocks": [
+   "p109-b004"
   ]
  },
  {
@@ -270,6 +345,9 @@
    123,
    137,
    138
+  ],
+  "blocks": [
+   "p137-b010"
   ]
  },
  {
@@ -284,6 +362,9 @@
    78,
    129,
    137
+  ],
+  "blocks": [
+   "p137-b009"
   ]
  },
  {
@@ -295,6 +376,9 @@
   "status": "FOUND",
   "found_on": [
    156
+  ],
+  "blocks": [
+   "p156-b015"
   ]
  },
  {
@@ -306,7 +390,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   108,
    109
+  ],
+  "blocks": [
+   "p109-b001"
   ]
  },
  {
@@ -318,7 +406,12 @@
   ],
   "status": "FOUND",
   "found_on": [
+   108,
    109
+  ],
+  "blocks": [
+   "p109-b001",
+   "p109-b002"
   ]
  },
  {
@@ -330,6 +423,9 @@
   "status": "FOUND",
   "found_on": [
    167
+  ],
+  "blocks": [
+   "p167-b020"
   ]
  },
  {
@@ -341,6 +437,9 @@
   "status": "FOUND",
   "found_on": [
    92
+  ],
+  "blocks": [
+   "p092-b003"
   ]
  },
  {
@@ -352,6 +451,9 @@
   "status": "FOUND",
   "found_on": [
    92
+  ],
+  "blocks": [
+   "p092-b002"
   ]
  },
  {
@@ -363,6 +465,9 @@
   "status": "FOUND",
   "found_on": [
    92
+  ],
+  "blocks": [
+   "p092-b003"
   ]
  },
  {
@@ -374,6 +479,9 @@
   "status": "FOUND",
   "found_on": [
    92
+  ],
+  "blocks": [
+   "p092-b003"
   ]
  },
  {
@@ -385,6 +493,9 @@
   "status": "FOUND",
   "found_on": [
    92
+  ],
+  "blocks": [
+   "p092-b002"
   ]
  },
  {
@@ -395,7 +506,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   108,
    109
+  ],
+  "blocks": [
+   "p109-b001"
   ]
  },
  {
@@ -406,7 +521,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   108,
    109
+  ],
+  "blocks": [
+   "p109-b001"
   ]
  },
  {
@@ -417,7 +536,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   108,
    109
+  ],
+  "blocks": [
+   "p109-b001"
   ]
  },
  {
@@ -428,7 +551,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   108,
    109
+  ],
+  "blocks": [
+   "p109-b001"
   ]
  },
  {
@@ -439,7 +566,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   124,
    125
+  ],
+  "blocks": [
+   "p125-b001"
   ]
  },
  {
@@ -452,6 +583,9 @@
   "status": "FOUND",
   "found_on": [
    144
+  ],
+  "blocks": [
+   "p144-b010"
   ]
  },
  {
@@ -464,6 +598,9 @@
   "status": "FOUND",
   "found_on": [
    142
+  ],
+  "blocks": [
+   "p142-b005"
   ]
  },
  {
@@ -476,6 +613,9 @@
   "status": "FOUND",
   "found_on": [
    144
+  ],
+  "blocks": [
+   "p144-b010"
   ]
  },
  {
@@ -488,6 +628,9 @@
   "status": "FOUND",
   "found_on": [
    142
+  ],
+  "blocks": [
+   "p142-b005"
   ]
  },
  {
@@ -500,6 +643,9 @@
   "status": "FOUND",
   "found_on": [
    144
+  ],
+  "blocks": [
+   "p144-b010"
   ]
  },
  {
@@ -512,6 +658,9 @@
   "status": "FOUND",
   "found_on": [
    142
+  ],
+  "blocks": [
+   "p142-b005"
   ]
  },
  {
@@ -524,6 +673,9 @@
   "status": "FOUND",
   "found_on": [
    144
+  ],
+  "blocks": [
+   "p144-b010"
   ]
  },
  {
@@ -536,6 +688,9 @@
   "status": "FOUND",
   "found_on": [
    142
+  ],
+  "blocks": [
+   "p142-b005"
   ]
  },
  {
@@ -547,6 +702,9 @@
   "status": "FOUND",
   "found_on": [
    92
+  ],
+  "blocks": [
+   "p092-b004"
   ]
  },
  {
@@ -558,6 +716,9 @@
   "status": "FOUND",
   "found_on": [
    92
+  ],
+  "blocks": [
+   "p092-b003"
   ]
  },
  {
@@ -569,6 +730,9 @@
   "status": "FOUND",
   "found_on": [
    92
+  ],
+  "blocks": [
+   "p092-b003"
   ]
  },
  {
@@ -585,6 +749,9 @@
    123,
    137,
    138
+  ],
+  "blocks": [
+   "p137-b010"
   ]
  },
  {
@@ -599,6 +766,9 @@
    78,
    129,
    137
+  ],
+  "blocks": [
+   "p137-b009"
   ]
  },
  {
@@ -610,6 +780,9 @@
   "status": "FOUND",
   "found_on": [
    156
+  ],
+  "blocks": [
+   "p156-b015"
   ]
  },
  {
@@ -622,6 +795,9 @@
   "status": "FOUND",
   "found_on": [
    92
+  ],
+  "blocks": [
+   "p092-b004"
   ]
  },
  {
@@ -633,6 +809,9 @@
   "status": "FOUND",
   "found_on": [
    92
+  ],
+  "blocks": [
+   "p092-b003"
   ]
  },
  {
@@ -644,6 +823,9 @@
   "status": "FOUND",
   "found_on": [
    93
+  ],
+  "blocks": [
+   "p093-b002"
   ]
  },
  {
@@ -655,6 +837,9 @@
   "status": "FOUND",
   "found_on": [
    109
+  ],
+  "blocks": [
+   "p109-b004"
   ]
  },
  {
@@ -665,7 +850,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   92,
    93
+  ],
+  "blocks": [
+   "p093-b001"
   ]
  },
  {
@@ -678,6 +867,9 @@
   "status": "FOUND",
   "found_on": [
    93
+  ],
+  "blocks": [
+   "p093-b005"
   ]
  },
  {
@@ -688,7 +880,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   65,
    66
+  ],
+  "blocks": [
+   "p066-b001"
   ]
  },
  {
@@ -700,6 +896,9 @@
   "status": "FOUND",
   "found_on": [
    146
+  ],
+  "blocks": [
+   "p146-b024"
   ]
  },
  {
@@ -711,6 +910,9 @@
   "status": "FOUND",
   "found_on": [
    172
+  ],
+  "blocks": [
+   "p172-b003"
   ]
  },
  {
@@ -722,6 +924,9 @@
   "status": "FOUND",
   "found_on": [
    172
+  ],
+  "blocks": [
+   "p172-b003"
   ]
  },
  {
@@ -733,10 +938,14 @@
   ],
   "status": "FOUND",
   "found_on": [
+   65,
    66,
    89,
    141,
    142
+  ],
+  "blocks": [
+   "p142-b002"
   ]
  },
  {
@@ -749,6 +958,9 @@
   "status": "FOUND",
   "found_on": [
    144
+  ],
+  "blocks": [
+   "p144-b010"
   ]
  },
  {
@@ -760,6 +972,9 @@
   "status": "FOUND",
   "found_on": [
    109
+  ],
+  "blocks": [
+   "p109-b004"
   ]
  },
  {
@@ -771,6 +986,9 @@
   "status": "FOUND",
   "found_on": [
    54
+  ],
+  "blocks": [
+   "p054-b010"
   ]
  },
  {
@@ -782,6 +1000,9 @@
   "status": "FOUND",
   "found_on": [
    54
+  ],
+  "blocks": [
+   "p054-b009"
   ]
  },
  {
@@ -793,6 +1014,9 @@
   "status": "FOUND",
   "found_on": [
    54
+  ],
+  "blocks": [
+   "p054-b009"
   ]
  },
  {
@@ -804,7 +1028,8 @@
    57
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/anthropology-ba.md:24",
@@ -817,6 +1042,9 @@
   "status": "FOUND",
   "found_on": [
    54
+  ],
+  "blocks": [
+   "p054-b009"
   ]
  },
  {
@@ -824,31 +1052,41 @@
   "quote": "Anthropology is just reading about other cultures, with no research skills",
   "cited": [
    54,
-   56
+   56,
+   57
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/anthropology-ba.md:25",
   "quote": "student-designed local research projects",
   "cited": [
    54,
+   56,
+   57
+  ],
+  "status": "FOUND",
+  "found_on": [
    56
   ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "blocks": []
  },
  {
   "source": "cards/anthropology-ba.md:25",
   "quote": "advanced research and theory",
   "cited": [
    54,
-   56
+   56,
+   57
   ],
-  "status": "FOUND ELSEWHERE",
+  "status": "FOUND",
   "found_on": [
    57
+  ],
+  "blocks": [
+   "p057-b008"
   ]
  },
  {
@@ -863,7 +1101,11 @@
    73,
    134,
    153,
+   160,
    161
+  ],
+  "blocks": [
+   "p054-b010"
   ]
  },
  {
@@ -876,6 +1118,9 @@
   "status": "FOUND",
   "found_on": [
    57
+  ],
+  "blocks": [
+   "p057-b013"
   ]
  },
  {
@@ -888,6 +1133,7 @@
   "status": "FOUND",
   "found_on": [
    54,
+   57,
    58,
    61,
    66,
@@ -899,9 +1145,15 @@
    119,
    122,
    138,
+   147,
    148,
    153,
    173
+  ],
+  "blocks": [
+   "p058-b001",
+   "p058-b006",
+   "p058-b007"
   ]
  },
  {
@@ -913,6 +1165,9 @@
   "status": "FOUND",
   "found_on": [
    57
+  ],
+  "blocks": [
+   "p057-b012"
   ]
  },
  {
@@ -924,6 +1179,9 @@
   "status": "FOUND",
   "found_on": [
    57
+  ],
+  "blocks": [
+   "p057-b012"
   ]
  },
  {
@@ -935,6 +1193,9 @@
   "status": "FOUND",
   "found_on": [
    57
+  ],
+  "blocks": [
+   "p057-b012"
   ]
  },
  {
@@ -946,6 +1207,9 @@
   "status": "FOUND",
   "found_on": [
    57
+  ],
+  "blocks": [
+   "p057-b012"
   ]
  },
  {
@@ -955,7 +1219,8 @@
    57
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/archaeology-minor.md:26",
@@ -965,7 +1230,8 @@
    116
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/archaeology-minor.md:27",
@@ -973,10 +1239,12 @@
   "cited": [
    57,
    62,
-   116
+   116,
+   117
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/archaeology-minor.md:28",
@@ -986,7 +1254,8 @@
    57
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/archaeology-minor.md:28",
@@ -995,12 +1264,14 @@
    12,
    57
   ],
-  "status": "FOUND ELSEWHERE",
+  "status": "FOUND",
   "found_on": [
+   57,
    58,
    65,
    76
-  ]
+  ],
+  "blocks": []
  },
  {
   "source": "cards/archaeology-minor.md:28",
@@ -1012,6 +1283,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b015"
   ]
  },
  {
@@ -1023,6 +1297,9 @@
   "status": "FOUND",
   "found_on": [
    116
+  ],
+  "blocks": [
+   "p116-b003"
   ]
  },
  {
@@ -1034,6 +1311,9 @@
   "status": "FOUND",
   "found_on": [
    57
+  ],
+  "blocks": [
+   "p057-b013"
   ]
  },
  {
@@ -1042,8 +1322,11 @@
   "cited": [
    57
   ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "status": "FOUND",
+  "found_on": [
+   57
+  ],
+  "blocks": []
  },
  {
   "source": "cards/archaeology-minor.md:55",
@@ -1051,9 +1334,10 @@
   "cited": [
    57
   ],
-  "status": "FOUND ELSEWHERE",
+  "status": "FOUND",
   "found_on": [
    54,
+   57,
    58,
    61,
    66,
@@ -1065,10 +1349,12 @@
    119,
    122,
    138,
+   147,
    148,
    153,
    173
-  ]
+  ],
+  "blocks": []
  },
  {
   "source": "cards/archaeology-minor.md:70",
@@ -1079,7 +1365,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   10,
    11
+  ],
+  "blocks": [
+   "p011-b003"
   ]
  },
  {
@@ -1091,7 +1381,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   11,
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -1103,7 +1397,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   11,
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -1116,6 +1414,9 @@
   "status": "FOUND",
   "found_on": [
    11
+  ],
+  "blocks": [
+   "p011-b003"
   ]
  },
  {
@@ -1128,6 +1429,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -1139,6 +1443,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b015"
   ]
  },
  {
@@ -1150,6 +1457,9 @@
   "status": "FOUND",
   "found_on": [
    15
+  ],
+  "blocks": [
+   "p015-b003"
   ]
  },
  {
@@ -1161,6 +1471,9 @@
   "status": "FOUND",
   "found_on": [
    57
+  ],
+  "blocks": [
+   "p057-b011"
   ]
  },
  {
@@ -1172,6 +1485,9 @@
   "status": "FOUND",
   "found_on": [
    58
+  ],
+  "blocks": [
+   "p058-b005"
   ]
  },
  {
@@ -1183,6 +1499,9 @@
   "status": "FOUND",
   "found_on": [
    58
+  ],
+  "blocks": [
+   "p058-b004"
   ]
  },
  {
@@ -1194,6 +1513,9 @@
   "status": "FOUND",
   "found_on": [
    58
+  ],
+  "blocks": [
+   "p058-b004"
   ]
  },
  {
@@ -1206,7 +1528,8 @@
    61
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/art-and-design-ba.md:28",
@@ -1219,7 +1542,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   60,
    61
+  ],
+  "blocks": [
+   "p061-b001"
   ]
  },
  {
@@ -1229,7 +1556,8 @@
    58
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/art-and-design-ba.md:29",
@@ -1240,16 +1568,10 @@
   "status": "FOUND",
   "found_on": [
    58
-  ]
- },
- {
-  "source": "cards/art-and-design-ba.md:29",
-  "quote": "ARTD 171 meets the Core first-level writing requirement",
-  "cited": [
-   58
   ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "blocks": [
+   "p058-b004"
+  ]
  },
  {
   "source": "cards/art-and-design-ba.md:30",
@@ -1259,7 +1581,8 @@
    61
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/art-and-design-ba.md:62",
@@ -1270,6 +1593,9 @@
   "status": "FOUND",
   "found_on": [
    59
+  ],
+  "blocks": [
+   "p059-b010"
   ]
  },
  {
@@ -1281,6 +1607,9 @@
   "status": "FOUND",
   "found_on": [
    58
+  ],
+  "blocks": [
+   "p058-b005"
   ]
  },
  {
@@ -1292,6 +1621,9 @@
   "status": "FOUND",
   "found_on": [
    58
+  ],
+  "blocks": [
+   "p058-b005"
   ]
  },
  {
@@ -1305,6 +1637,9 @@
    58,
    84,
    156
+  ],
+  "blocks": [
+   "p058-b005"
   ]
  },
  {
@@ -1316,6 +1651,9 @@
   "status": "FOUND",
   "found_on": [
    61
+  ],
+  "blocks": [
+   "p061-b013"
   ]
  },
  {
@@ -1327,6 +1665,9 @@
   "status": "FOUND",
   "found_on": [
    61
+  ],
+  "blocks": [
+   "p061-b013"
   ]
  },
  {
@@ -1338,6 +1679,9 @@
   "status": "FOUND",
   "found_on": [
    61
+  ],
+  "blocks": [
+   "p061-b012"
   ]
  },
  {
@@ -1349,6 +1693,9 @@
   "status": "FOUND",
   "found_on": [
    61
+  ],
+  "blocks": [
+   "p061-b012"
   ]
  },
  {
@@ -1360,6 +1707,9 @@
   "status": "FOUND",
   "found_on": [
    61
+  ],
+  "blocks": [
+   "p061-b012"
   ]
  },
  {
@@ -1370,7 +1720,8 @@
    63
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/art-history-ba.md:27",
@@ -1382,6 +1733,9 @@
   "status": "FOUND",
   "found_on": [
    63
+  ],
+  "blocks": [
+   "p063-b011"
   ]
  },
  {
@@ -1394,6 +1748,9 @@
   "status": "FOUND",
   "found_on": [
    61
+  ],
+  "blocks": [
+   "p061-b012"
   ]
  },
  {
@@ -1405,7 +1762,8 @@
    63
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/art-history-ba.md:28",
@@ -1418,6 +1776,9 @@
   "status": "FOUND",
   "found_on": [
    61
+  ],
+  "blocks": [
+   "p061-b012"
   ]
  },
  {
@@ -1431,6 +1792,9 @@
   "status": "FOUND",
   "found_on": [
    61
+  ],
+  "blocks": [
+   "p061-b012"
   ]
  },
  {
@@ -1441,17 +1805,8 @@
    61
   ],
   "status": "NOT FOUND",
-  "found_on": []
- },
- {
-  "source": "cards/art-history-ba.md:29",
-  "quote": "and the beginning studio courses charge a fee",
-  "cited": [
-   58,
-   61
-  ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/art-history-ba.md:30",
@@ -1461,7 +1816,8 @@
    61
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/art-history-ba.md:57",
@@ -1476,8 +1832,12 @@
    114,
    118,
    119,
+   147,
    148,
    168
+  ],
+  "blocks": [
+   "p061-b013"
   ]
  },
  {
@@ -1489,6 +1849,9 @@
   "status": "FOUND",
   "found_on": [
    213
+  ],
+  "blocks": [
+   "p213-b005"
   ]
  },
  {
@@ -1500,6 +1863,9 @@
   "status": "FOUND",
   "found_on": [
    58
+  ],
+  "blocks": [
+   "p058-b006"
   ]
  },
  {
@@ -1511,6 +1877,9 @@
   "status": "FOUND",
   "found_on": [
    58
+  ],
+  "blocks": [
+   "p058-b004"
   ]
  },
  {
@@ -1523,7 +1892,8 @@
    61
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/art-minor.md:24",
@@ -1532,7 +1902,8 @@
    58
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/art-minor.md:25",
@@ -1542,7 +1913,8 @@
    59
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/art-minor.md:50",
@@ -1553,6 +1925,9 @@
   "status": "FOUND",
   "found_on": [
    59
+  ],
+  "blocks": [
+   "p059-b010"
   ]
  },
  {
@@ -1564,6 +1939,9 @@
   "status": "FOUND",
   "found_on": [
    58
+  ],
+  "blocks": [
+   "p058-b006"
   ]
  },
  {
@@ -1575,7 +1953,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   10,
    11
+  ],
+  "blocks": [
+   "p011-b003"
   ]
  },
  {
@@ -1588,6 +1970,9 @@
   "status": "FOUND",
   "found_on": [
    11
+  ],
+  "blocks": [
+   "p011-b003"
   ]
  },
  {
@@ -1599,7 +1984,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   11,
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -1612,6 +2001,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -1623,6 +2015,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b015"
   ]
  },
  {
@@ -1635,6 +2030,9 @@
   "status": "FOUND",
   "found_on": [
    64
+  ],
+  "blocks": [
+   "p064-b006"
   ]
  },
  {
@@ -1648,6 +2046,9 @@
   "found_on": [
    64,
    111
+  ],
+  "blocks": [
+   "p064-b006"
   ]
  },
  {
@@ -1658,7 +2059,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   63,
    64
+  ],
+  "blocks": [
+   "p064-b005"
   ]
  },
  {
@@ -1670,6 +2075,9 @@
   "status": "FOUND",
   "found_on": [
    64
+  ],
+  "blocks": [
+   "p064-b005"
   ]
  },
  {
@@ -1678,8 +2086,11 @@
   "cited": [
    64
   ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "status": "FOUND",
+  "found_on": [
+   64
+  ],
+  "blocks": []
  },
  {
   "source": "cards/asian-studies-minor.md:26",
@@ -1689,7 +2100,8 @@
    64
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/asian-studies-minor.md:27",
@@ -1698,7 +2110,8 @@
    64
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/asian-studies-minor.md:28",
@@ -1707,7 +2120,8 @@
    64
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/asian-studies-minor.md:29",
@@ -1716,7 +2130,8 @@
    64
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/asian-studies-minor.md:30",
@@ -1726,7 +2141,8 @@
    64
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/asian-studies-minor.md:30",
@@ -1738,6 +2154,9 @@
   "status": "FOUND",
   "found_on": [
    64
+  ],
+  "blocks": [
+   "p064-b006"
   ]
  },
  {
@@ -1750,6 +2169,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b015"
   ]
  },
  {
@@ -1762,6 +2184,9 @@
   "found_on": [
    64,
    111
+  ],
+  "blocks": [
+   "p064-b006"
   ]
  },
  {
@@ -1773,7 +2198,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   10,
    11
+  ],
+  "blocks": [
+   "p011-b003"
   ]
  },
  {
@@ -1785,7 +2214,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   11,
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -1797,7 +2230,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   11,
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -1810,6 +2247,9 @@
   "status": "FOUND",
   "found_on": [
    11
+  ],
+  "blocks": [
+   "p011-b003"
   ]
  },
  {
@@ -1822,6 +2262,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -1833,6 +2276,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b015"
   ]
  },
  {
@@ -1844,6 +2290,9 @@
   "status": "FOUND",
   "found_on": [
    15
+  ],
+  "blocks": [
+   "p015-b003"
   ]
  },
  {
@@ -1856,7 +2305,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   63,
    64
+  ],
+  "blocks": [
+   "p064-b004"
   ]
  },
  {
@@ -1869,6 +2322,9 @@
   "status": "FOUND",
   "found_on": [
    64
+  ],
+  "blocks": [
+   "p064-b013"
   ]
  },
  {
@@ -1878,8 +2334,11 @@
    64,
    65
   ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "status": "FOUND",
+  "found_on": [
+   64
+  ],
+  "blocks": []
  },
  {
   "source": "cards/biochemistry-ba.md:6",
@@ -1891,6 +2350,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b002"
   ]
  },
  {
@@ -1900,7 +2362,8 @@
    65
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/biochemistry-ba.md:31",
@@ -1911,6 +2374,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b002"
   ]
  },
  {
@@ -1920,17 +2386,21 @@
    65
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/biochemistry-ba.md:34",
   "quote": "Biochemistry is an easy way to keep both biology and chemistry open",
   "cited": [
    65,
-   73
+   73,
+   74,
+   75
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/biochemistry-ba.md:70",
@@ -1941,6 +2411,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b002"
   ]
  },
  {
@@ -1953,7 +2426,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   9,
    10
+  ],
+  "blocks": [
+   "p010-b001"
   ]
  },
  {
@@ -1965,6 +2442,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b002"
   ]
  },
  {
@@ -1976,6 +2456,9 @@
   "status": "FOUND",
   "found_on": [
    108
+  ],
+  "blocks": [
+   "p108-b011"
   ]
  },
  {
@@ -1987,6 +2470,9 @@
   "status": "FOUND",
   "found_on": [
    108
+  ],
+  "blocks": [
+   "p108-b011"
   ]
  },
  {
@@ -1997,7 +2483,8 @@
    66,
    67,
    68,
-   74
+   74,
+   75
   ],
   "status": "FOUND",
   "found_on": [
@@ -2005,11 +2492,15 @@
    73,
    89,
    94,
+   115,
    116,
    125,
    156,
    161,
    168
+  ],
+  "blocks": [
+   "p065-b003"
   ]
  },
  {
@@ -2020,11 +2511,15 @@
    66,
    67,
    68,
-   74
+   74,
+   75
   ],
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b004"
   ]
  },
  {
@@ -2035,13 +2530,18 @@
    66,
    67,
    68,
-   74
+   74,
+   75
   ],
   "status": "FOUND",
   "found_on": [
+   57,
    58,
    65,
    76
+  ],
+  "blocks": [
+   "p065-b003"
   ]
  },
  {
@@ -2053,6 +2553,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b013"
   ]
  },
  {
@@ -2064,6 +2567,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b013"
   ]
  },
  {
@@ -2075,6 +2581,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b013"
   ]
  },
  {
@@ -2086,6 +2595,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b014"
   ]
  },
  {
@@ -2097,6 +2609,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b014"
   ]
  },
  {
@@ -2108,6 +2623,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b014"
   ]
  },
  {
@@ -2119,6 +2637,9 @@
   "status": "FOUND",
   "found_on": [
    8
+  ],
+  "blocks": [
+   "p008-b010"
   ]
  },
  {
@@ -2130,6 +2651,9 @@
   "status": "FOUND",
   "found_on": [
    66
+  ],
+  "blocks": [
+   "p066-b002"
   ]
  },
  {
@@ -2140,7 +2664,8 @@
    66
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/biology-ba.md:36",
@@ -2149,7 +2674,8 @@
    66
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/biology-ba.md:36",
@@ -2160,6 +2686,9 @@
   "status": "FOUND",
   "found_on": [
    66
+  ],
+  "blocks": [
+   "p066-b004"
   ]
  },
  {
@@ -2170,7 +2699,8 @@
    68
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/biology-ba.md:38",
@@ -2182,6 +2712,9 @@
   "status": "FOUND",
   "found_on": [
    68
+  ],
+  "blocks": [
+   "p068-b012"
   ]
  },
  {
@@ -2191,7 +2724,8 @@
    65
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/biology-ba.md:40",
@@ -2202,6 +2736,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b002"
   ]
  },
  {
@@ -2214,6 +2751,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b014"
   ]
  },
  {
@@ -2225,6 +2765,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b014"
   ]
  },
  {
@@ -2238,6 +2781,10 @@
   "found_on": [
    65,
    66
+  ],
+  "blocks": [
+   "p065-b014",
+   "p066-b001"
   ]
  },
  {
@@ -2251,6 +2798,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b015"
   ]
  },
  {
@@ -2264,6 +2814,9 @@
   "status": "FOUND",
   "found_on": [
    8
+  ],
+  "blocks": [
+   "p008-b010"
   ]
  },
  {
@@ -2275,6 +2828,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b002"
   ]
  },
  {
@@ -2287,6 +2843,9 @@
   "status": "FOUND",
   "found_on": [
    108
+  ],
+  "blocks": [
+   "p108-b011"
   ]
  },
  {
@@ -2299,6 +2858,9 @@
   "status": "FOUND",
   "found_on": [
    108
+  ],
+  "blocks": [
+   "p108-b011"
   ]
  },
  {
@@ -2309,7 +2871,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   11,
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -2322,6 +2888,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b013"
   ]
  },
  {
@@ -2334,6 +2903,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b013"
   ]
  },
  {
@@ -2346,6 +2918,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b013"
   ]
  },
  {
@@ -2358,6 +2933,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b015"
   ]
  },
  {
@@ -2367,8 +2945,11 @@
    65,
    66
   ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "status": "FOUND",
+  "found_on": [
+   65
+  ],
+  "blocks": []
  },
  {
   "source": "cards/biology-bs.md:6",
@@ -2379,7 +2960,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   65,
    66
+  ],
+  "blocks": [
+   "p066-b001"
   ]
  },
  {
@@ -2391,6 +2976,9 @@
   "status": "FOUND",
   "found_on": [
    8
+  ],
+  "blocks": [
+   "p008-b010"
   ]
  },
  {
@@ -2402,6 +2990,9 @@
   "status": "FOUND",
   "found_on": [
    66
+  ],
+  "blocks": [
+   "p066-b002"
   ]
  },
  {
@@ -2414,7 +3005,8 @@
    139
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/biology-bs.md:36",
@@ -2423,7 +3015,8 @@
    66
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/biology-bs.md:36",
@@ -2434,6 +3027,9 @@
   "status": "FOUND",
   "found_on": [
    66
+  ],
+  "blocks": [
+   "p066-b004"
   ]
  },
  {
@@ -2443,10 +3039,12 @@
    7,
    8,
    12,
-   65
+   65,
+   66
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/biology-bs.md:37",
@@ -2455,11 +3053,15 @@
    7,
    8,
    12,
-   65
+   65,
+   66
   ],
   "status": "FOUND",
   "found_on": [
    8
+  ],
+  "blocks": [
+   "p008-b010"
   ]
  },
  {
@@ -2470,7 +3072,8 @@
    68
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/biology-bs.md:38",
@@ -2482,6 +3085,9 @@
   "status": "FOUND",
   "found_on": [
    68
+  ],
+  "blocks": [
+   "p068-b012"
   ]
  },
  {
@@ -2491,7 +3097,8 @@
    65
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/biology-bs.md:40",
@@ -2502,6 +3109,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b002"
   ]
  },
  {
@@ -2512,7 +3122,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   65,
    66
+  ],
+  "blocks": [
+   "p066-b001"
   ]
  },
  {
@@ -2526,6 +3140,10 @@
   "found_on": [
    65,
    66
+  ],
+  "blocks": [
+   "p065-b014",
+   "p066-b001"
   ]
  },
  {
@@ -2539,6 +3157,9 @@
   "status": "FOUND",
   "found_on": [
    8
+  ],
+  "blocks": [
+   "p008-b010"
   ]
  },
  {
@@ -2552,6 +3173,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b015"
   ]
  },
  {
@@ -2563,6 +3187,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b002"
   ]
  },
  {
@@ -2575,6 +3202,9 @@
   "status": "FOUND",
   "found_on": [
    108
+  ],
+  "blocks": [
+   "p108-b011"
   ]
  },
  {
@@ -2587,6 +3217,9 @@
   "status": "FOUND",
   "found_on": [
    108
+  ],
+  "blocks": [
+   "p108-b011"
   ]
  },
  {
@@ -2597,7 +3230,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   11,
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -2610,6 +3247,9 @@
   "status": "FOUND",
   "found_on": [
    68
+  ],
+  "blocks": [
+   "p068-b015"
   ]
  },
  {
@@ -2619,8 +3259,11 @@
    68,
    69
   ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "status": "FOUND",
+  "found_on": [
+   68
+  ],
+  "blocks": []
  },
  {
   "source": "cards/business-ba.md:6",
@@ -2631,7 +3274,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   68,
    69
+  ],
+  "blocks": [
+   "p069-b001"
   ]
  },
  {
@@ -2643,6 +3290,9 @@
   "status": "FOUND",
   "found_on": [
    193
+  ],
+  "blocks": [
+   "p193-b003"
   ]
  },
  {
@@ -2654,6 +3304,9 @@
   "status": "FOUND",
   "found_on": [
    193
+  ],
+  "blocks": [
+   "p193-b003"
   ]
  },
  {
@@ -2665,6 +3318,9 @@
   "status": "FOUND",
   "found_on": [
    193
+  ],
+  "blocks": [
+   "p193-b003"
   ]
  },
  {
@@ -2676,7 +3332,8 @@
    193
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/business-ba.md:44",
@@ -2686,7 +3343,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   68,
    69
+  ],
+  "blocks": [
+   "p069-b001"
   ]
  },
  {
@@ -2698,28 +3359,9 @@
   "status": "FOUND",
   "found_on": [
    69
-  ]
- },
- {
-  "source": "cards/business-ba.md:72",
-  "quote": "Technology & Design Management",
-  "cited": [
-   69
   ],
-  "status": "FOUND",
-  "found_on": [
-   69
-  ]
- },
- {
-  "source": "cards/business-ba.md:75",
-  "quote": "Technology & Design Management",
-  "cited": [
-   69
-  ],
-  "status": "FOUND",
-  "found_on": [
-   69
+  "blocks": [
+   "p069-b001"
   ]
  },
  {
@@ -2733,17 +3375,9 @@
    69,
    93,
    94
-  ]
- },
- {
-  "source": "cards/business-ba.md:84",
-  "quote": "Technology & Design Management",
-  "cited": [
-   69
   ],
-  "status": "FOUND",
-  "found_on": [
-   69
+  "blocks": [
+   "p069-b004"
   ]
  },
  {
@@ -2755,28 +3389,11 @@
   "status": "FOUND",
   "found_on": [
    69
-  ]
- },
- {
-  "source": "cards/business-ba.md:96",
-  "quote": "Technology & Design Management",
-  "cited": [
-   69
   ],
-  "status": "FOUND",
-  "found_on": [
-   69
-  ]
- },
- {
-  "source": "cards/business-ba.md:98",
-  "quote": "Technology & Design Management",
-  "cited": [
-   69
-  ],
-  "status": "FOUND",
-  "found_on": [
-   69
+  "blocks": [
+   "p069-b005",
+   "p069-b006",
+   "p069-b007"
   ]
  },
  {
@@ -2788,28 +3405,11 @@
   "status": "FOUND",
   "found_on": [
    69
-  ]
- },
- {
-  "source": "cards/business-ba.md:108",
-  "quote": "Technology & Design Management",
-  "cited": [
-   69
   ],
-  "status": "FOUND",
-  "found_on": [
-   69
-  ]
- },
- {
-  "source": "cards/business-ba.md:110",
-  "quote": "Technology & Design Management",
-  "cited": [
-   69
-  ],
-  "status": "FOUND",
-  "found_on": [
-   69
+  "blocks": [
+   "p069-b005",
+   "p069-b006",
+   "p069-b007"
   ]
  },
  {
@@ -2821,28 +3421,9 @@
   "status": "FOUND",
   "found_on": [
    69
-  ]
- },
- {
-  "source": "cards/business-ba.md:120",
-  "quote": "Technology & Design Management",
-  "cited": [
-   69
   ],
-  "status": "FOUND",
-  "found_on": [
-   69
-  ]
- },
- {
-  "source": "cards/business-ba.md:122",
-  "quote": "Technology & Design Management",
-  "cited": [
-   69
-  ],
-  "status": "FOUND",
-  "found_on": [
-   69
+  "blocks": [
+   "p069-b007"
   ]
  },
  {
@@ -2854,17 +3435,11 @@
   "status": "FOUND",
   "found_on": [
    69
-  ]
- },
- {
-  "source": "cards/business-ba.md:134",
-  "quote": "Technology & Design Management",
-  "cited": [
-   69
   ],
-  "status": "FOUND",
-  "found_on": [
-   69
+  "blocks": [
+   "p069-b005",
+   "p069-b006",
+   "p069-b007"
   ]
  },
  {
@@ -2876,39 +3451,11 @@
   "status": "FOUND",
   "found_on": [
    69
-  ]
- },
- {
-  "source": "cards/business-ba.md:144",
-  "quote": "Technology & Design Management",
-  "cited": [
-   69
   ],
-  "status": "FOUND",
-  "found_on": [
-   69
-  ]
- },
- {
-  "source": "cards/business-ba.md:146",
-  "quote": "Technology & Design Management",
-  "cited": [
-   69
-  ],
-  "status": "FOUND",
-  "found_on": [
-   69
-  ]
- },
- {
-  "source": "cards/business-ba.md:147",
-  "quote": "Technology & Design Management",
-  "cited": [
-   69
-  ],
-  "status": "FOUND",
-  "found_on": [
-   69
+  "blocks": [
+   "p069-b005",
+   "p069-b006",
+   "p069-b007"
   ]
  },
  {
@@ -2920,6 +3467,11 @@
   "status": "FOUND",
   "found_on": [
    69
+  ],
+  "blocks": [
+   "p069-b005",
+   "p069-b006",
+   "p069-b007"
   ]
  },
  {
@@ -2934,6 +3486,9 @@
    84,
    119,
    139
+  ],
+  "blocks": [
+   "p070-b005"
   ]
  },
  {
@@ -2947,6 +3502,9 @@
    70,
    113,
    169
+  ],
+  "blocks": [
+   "p070-b007"
   ]
  },
  {
@@ -2958,6 +3516,9 @@
   "status": "FOUND",
   "found_on": [
    70
+  ],
+  "blocks": [
+   "p070-b007"
   ]
  },
  {
@@ -2967,11 +3528,15 @@
    70,
    71,
    72,
-   82
+   82,
+   83
   ],
   "status": "FOUND",
   "found_on": [
    72
+  ],
+  "blocks": [
+   "p072-b005"
   ]
  },
  {
@@ -2981,11 +3546,15 @@
    70,
    71,
    72,
-   82
+   82,
+   83
   ],
   "status": "FOUND",
   "found_on": [
    72
+  ],
+  "blocks": [
+   "p072-b005"
   ]
  },
  {
@@ -2997,6 +3566,9 @@
   "status": "FOUND",
   "found_on": [
    69
+  ],
+  "blocks": [
+   "p069-b007"
   ]
  },
  {
@@ -3007,7 +3579,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   72,
    73
+  ],
+  "blocks": [
+   "p073-b003"
   ]
  },
  {
@@ -3019,6 +3595,9 @@
   "status": "FOUND",
   "found_on": [
    73
+  ],
+  "blocks": [
+   "p073-b003"
   ]
  },
  {
@@ -3030,6 +3609,9 @@
   "status": "FOUND",
   "found_on": [
    73
+  ],
+  "blocks": [
+   "p073-b004"
   ]
  },
  {
@@ -3039,7 +3621,8 @@
    73
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/chemistry-ba.md:33",
@@ -3049,7 +3632,8 @@
    73
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/chemistry-ba.md:33",
@@ -3061,6 +3645,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b002"
   ]
  },
  {
@@ -3072,6 +3659,9 @@
   "status": "FOUND",
   "found_on": [
    73
+  ],
+  "blocks": [
+   "p073-b004"
   ]
  },
  {
@@ -3083,6 +3673,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b002"
   ]
  },
  {
@@ -3094,6 +3687,9 @@
   "status": "FOUND",
   "found_on": [
    108
+  ],
+  "blocks": [
+   "p108-b011"
   ]
  },
  {
@@ -3105,6 +3701,9 @@
   "status": "FOUND",
   "found_on": [
    108
+  ],
+  "blocks": [
+   "p108-b011"
   ]
  },
  {
@@ -3116,6 +3715,9 @@
   "status": "FOUND",
   "found_on": [
    73
+  ],
+  "blocks": [
+   "p073-b009"
   ]
  },
  {
@@ -3127,6 +3729,9 @@
   "status": "FOUND",
   "found_on": [
    73
+  ],
+  "blocks": [
+   "p073-b010"
   ]
  },
  {
@@ -3137,7 +3742,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   72,
    73
+  ],
+  "blocks": [
+   "p073-b003"
   ]
  },
  {
@@ -3149,6 +3758,9 @@
   "status": "FOUND",
   "found_on": [
    73
+  ],
+  "blocks": [
+   "p073-b003"
   ]
  },
  {
@@ -3160,6 +3772,9 @@
   "status": "FOUND",
   "found_on": [
    73
+  ],
+  "blocks": [
+   "p073-b005"
   ]
  },
  {
@@ -3169,10 +3784,13 @@
    7,
    8,
    12,
-   73
+   73,
+   74,
+   75
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/chemistry-bs.md:32",
@@ -3181,7 +3799,8 @@
    73
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/chemistry-bs.md:35",
@@ -3191,7 +3810,8 @@
    73
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/chemistry-bs.md:35",
@@ -3203,6 +3823,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b002"
   ]
  },
  {
@@ -3215,6 +3838,9 @@
   "status": "FOUND",
   "found_on": [
    73
+  ],
+  "blocks": [
+   "p073-b005"
   ]
  },
  {
@@ -3226,6 +3852,9 @@
   "status": "FOUND",
   "found_on": [
    73
+  ],
+  "blocks": [
+   "p073-b006"
   ]
  },
  {
@@ -3237,6 +3866,9 @@
   "status": "FOUND",
   "found_on": [
    65
+  ],
+  "blocks": [
+   "p065-b002"
   ]
  },
  {
@@ -3248,6 +3880,9 @@
   "status": "FOUND",
   "found_on": [
    73
+  ],
+  "blocks": [
+   "p073-b009"
   ]
  },
  {
@@ -3259,6 +3894,9 @@
   "status": "FOUND",
   "found_on": [
    73
+  ],
+  "blocks": [
+   "p073-b010"
   ]
  },
  {
@@ -3270,6 +3908,9 @@
   "status": "FOUND",
   "found_on": [
    76
+  ],
+  "blocks": [
+   "p076-b002"
   ]
  },
  {
@@ -3281,6 +3922,9 @@
   "status": "FOUND",
   "found_on": [
    76
+  ],
+  "blocks": [
+   "p076-b006"
   ]
  },
  {
@@ -3291,7 +3935,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   75,
    76
+  ],
+  "blocks": [
+   "p076-b001"
   ]
  },
  {
@@ -3303,6 +3951,9 @@
   "status": "FOUND",
   "found_on": [
    76
+  ],
+  "blocks": [
+   "p076-b005"
   ]
  },
  {
@@ -3314,6 +3965,9 @@
   "status": "FOUND",
   "found_on": [
    76
+  ],
+  "blocks": [
+   "p076-b005"
   ]
  },
  {
@@ -3323,86 +3977,8 @@
    76
   ],
   "status": "NOT FOUND",
-  "found_on": []
- },
- {
-  "source": "cards/classical-studies-ba.md:61",
-  "quote": "Classics: Archaeology and History",
-  "cited": [
-   76,
-   122,
-   137
-  ],
-  "status": "FOUND ELSEWHERE",
-  "found_on": [
-   75
-  ]
- },
- {
-  "source": "cards/classical-studies-ba.md:62",
-  "quote": "Classics: Archaeology and History",
-  "cited": [
-   76,
-   77,
-   78
-  ],
-  "status": "FOUND ELSEWHERE",
-  "found_on": [
-   75
-  ]
- },
- {
-  "source": "cards/classical-studies-ba.md:63",
-  "quote": "Classics: Archaeology and History",
-  "cited": [
-   76
-  ],
-  "status": "FOUND ELSEWHERE",
-  "found_on": [
-   75
-  ]
- },
- {
-  "source": "cards/classical-studies-ba.md:64",
-  "quote": "Classics: Archaeology and History",
-  "cited": [
-   76
-  ],
-  "status": "FOUND ELSEWHERE",
-  "found_on": [
-   75
-  ]
- },
- {
-  "source": "cards/classical-studies-ba.md:73",
-  "quote": "Classics: Language and Literature",
-  "cited": [
-   76
-  ],
-  "status": "FOUND",
-  "found_on": [
-   76
-  ]
- },
- {
-  "source": "cards/classical-studies-ba.md:74",
-  "quote": "Classics: Language and Literature",
-  "cited": [
-   76
-  ],
-  "status": "FOUND",
-  "found_on": [
-   76
-  ]
- },
- {
-  "source": "cards/classical-studies-ba.md:111",
-  "quote": "The general thesis rules say: \\",
-  "cited": [
-   79
-  ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/classics-minor.md:6",
@@ -3414,6 +3990,9 @@
   "status": "FOUND",
   "found_on": [
    76
+  ],
+  "blocks": [
+   "p076-b003"
   ]
  },
  {
@@ -3424,7 +4003,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   75,
    76
+  ],
+  "blocks": [
+   "p076-b001"
   ]
  },
  {
@@ -3436,6 +4019,9 @@
   "status": "FOUND",
   "found_on": [
    76
+  ],
+  "blocks": [
+   "p076-b005"
   ]
  },
  {
@@ -3447,6 +4033,9 @@
   "status": "FOUND",
   "found_on": [
    76
+  ],
+  "blocks": [
+   "p076-b005"
   ]
  },
  {
@@ -3456,26 +4045,8 @@
    76
   ],
   "status": "NOT FOUND",
-  "found_on": []
- },
- {
-  "source": "cards/college-wide.md:19",
-  "quote": "Hanover uses units, not credit hours; 35 units to graduate",
-  "cited": [
-   7,
-   54
-  ],
-  "status": "NOT FOUND",
-  "found_on": []
- },
- {
-  "source": "cards/college-wide.md:26",
-  "quote": "participants pay regular Hanover tuition and room fees",
-  "cited": [
-   183
-  ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/college-wide.md:27",
@@ -3487,16 +4058,10 @@
   "status": "FOUND",
   "found_on": [
    183
-  ]
- },
- {
-  "source": "cards/college-wide.md:28",
-  "quote": "there are additional fees, and competitive Spring Term Off-Campus Scholarships help with travel costs",
-  "cited": [
-   183
   ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "blocks": [
+   "p183-b008"
+  ]
  },
  {
   "source": "cards/college-wide.md:31",
@@ -3508,6 +4073,9 @@
   "status": "FOUND",
   "found_on": [
    13
+  ],
+  "blocks": [
+   "p013-b012"
   ]
  },
  {
@@ -3517,7 +4085,8 @@
    88
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/data-science-ba.md:35",
@@ -3528,6 +4097,9 @@
   "status": "FOUND",
   "found_on": [
    88
+  ],
+  "blocks": [
+   "p088-b005"
   ]
  },
  {
@@ -3541,7 +4113,8 @@
    88
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/design-minor.md:6",
@@ -3552,6 +4125,9 @@
   "status": "FOUND",
   "found_on": [
    58
+  ],
+  "blocks": [
+   "p058-b007"
   ]
  },
  {
@@ -3563,6 +4139,7 @@
   "status": "FOUND",
   "found_on": [
    54,
+   57,
    58,
    61,
    66,
@@ -3574,9 +4151,15 @@
    119,
    122,
    138,
+   147,
    148,
    153,
    173
+  ],
+  "blocks": [
+   "p058-b001",
+   "p058-b006",
+   "p058-b007"
   ]
  },
  {
@@ -3588,6 +4171,9 @@
   "status": "FOUND",
   "found_on": [
    88
+  ],
+  "blocks": [
+   "p088-b014"
   ]
  },
  {
@@ -3596,8 +4182,11 @@
   "cited": [
    88
   ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "status": "FOUND",
+  "found_on": [
+   88
+  ],
+  "blocks": []
  },
  {
   "source": "cards/economics-ba.md:6",
@@ -3605,10 +4194,12 @@
   "cited": [
    88
   ],
-  "status": "FOUND ELSEWHERE",
+  "status": "FOUND",
   "found_on": [
+   88,
    89
-  ]
+  ],
+  "blocks": []
  },
  {
   "source": "cards/economics-ba.md:34",
@@ -3620,7 +4211,8 @@
    157
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/economics-ba.md:72",
@@ -3631,6 +4223,9 @@
   "status": "FOUND",
   "found_on": [
    89
+  ],
+  "blocks": [
+   "p089-b002"
   ]
  },
  {
@@ -3642,6 +4237,9 @@
   "status": "FOUND",
   "found_on": [
    89
+  ],
+  "blocks": [
+   "p089-b002"
   ]
  },
  {
@@ -3650,22 +4248,18 @@
   "cited": [
    92,
    93,
-   127
+   127,
+   128,
+   130
   ],
   "status": "FOUND",
   "found_on": [
-   93
-  ]
- },
- {
-  "source": "cards/education-elementary-ba.md:69",
-  "quote": "K-6 licensure without a second major or Teaching Diverse Learners",
-  "cited": [
    92,
    93
   ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "blocks": [
+   "p093-b001"
+  ]
  },
  {
   "source": "cards/education-elementary-ba.md:70",
@@ -3675,7 +4269,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   92,
    93
+  ],
+  "blocks": [
+   "p093-b001"
   ]
  },
  {
@@ -3689,6 +4287,10 @@
   "status": "FOUND",
   "found_on": [
    93
+  ],
+  "blocks": [
+   "p093-b006",
+   "p093-b008"
   ]
  },
  {
@@ -3700,6 +4302,9 @@
   "status": "FOUND",
   "found_on": [
    93
+  ],
+  "blocks": [
+   "p093-b004"
   ]
  },
  {
@@ -3714,6 +4319,9 @@
   "status": "FOUND",
   "found_on": [
    97
+  ],
+  "blocks": [
+   "p097-b002"
   ]
  },
  {
@@ -3727,6 +4335,9 @@
    69,
    93,
    94
+  ],
+  "blocks": [
+   "p094-b009"
   ]
  },
  {
@@ -3741,6 +4352,9 @@
   "status": "FOUND",
   "found_on": [
    97
+  ],
+  "blocks": [
+   "p097-b002"
   ]
  },
  {
@@ -3748,11 +4362,16 @@
   "quote": "We encourage students to petition SAAC with other courses that relate to these themes",
   "cited": [
    94,
-   157
+   157,
+   158,
+   159
   ],
   "status": "FOUND",
   "found_on": [
    94
+  ],
+  "blocks": [
+   "p094-b008"
   ]
  },
  {
@@ -3766,6 +4385,9 @@
    69,
    93,
    94
+  ],
+  "blocks": [
+   "p094-b009"
   ]
  },
  {
@@ -3780,6 +4402,9 @@
   "status": "FOUND",
   "found_on": [
    97
+  ],
+  "blocks": [
+   "p097-b002"
   ]
  },
  {
@@ -3793,6 +4418,9 @@
    69,
    93,
    94
+  ],
+  "blocks": [
+   "p094-b009"
   ]
  },
  {
@@ -3805,6 +4433,9 @@
   "status": "FOUND",
   "found_on": [
    8
+  ],
+  "blocks": [
+   "p008-b010"
   ]
  },
  {
@@ -3817,6 +4448,9 @@
   "status": "FOUND",
   "found_on": [
    99
+  ],
+  "blocks": [
+   "p099-b006"
   ]
  },
  {
@@ -3828,6 +4462,9 @@
   "status": "FOUND",
   "found_on": [
    100
+  ],
+  "blocks": [
+   "p100-b005"
   ]
  },
  {
@@ -3839,6 +4476,9 @@
   "status": "FOUND",
   "found_on": [
    139
+  ],
+  "blocks": [
+   "p139-b004"
   ]
  },
  {
@@ -3850,6 +4490,9 @@
   "status": "FOUND",
   "found_on": [
    99
+  ],
+  "blocks": [
+   "p099-b009"
   ]
  },
  {
@@ -3862,16 +4505,21 @@
   "status": "FOUND",
   "found_on": [
    99
+  ],
+  "blocks": [
+   "p099-b006"
   ]
  },
  {
   "source": "cards/engineering-science-ba.md:29",
   "quote": "Engineering Science is the easy version of engineering",
   "cited": [
-   38
+   69,
+   100
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/engineering-science-ba.md:31",
@@ -3882,18 +4530,8 @@
    99
   ],
   "status": "NOT FOUND",
-  "found_on": []
- },
- {
-  "source": "cards/engineering-science-ba.md:31",
-  "quote": "Fact: The catalogue describes both Engineering degrees as complete Hanover majors, each with its own thesis or design project (ENGR 408-409 or 471). The inspected Engineering catalogue entry and department page do not describe an external 3-2 or transfer partner. This is distinct from the college-wide provisions for Hanover dual BA/BS degrees",
-  "cited": [
-   8,
-   12,
-   99
-  ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/engineering-science-ba.md:33",
@@ -3905,7 +4543,8 @@
    193
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/engineering-science-ba.md:33",
@@ -3919,6 +4558,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b015"
   ]
  },
  {
@@ -3933,6 +4575,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b015"
   ]
  },
  {
@@ -3947,6 +4592,9 @@
   "status": "FOUND",
   "found_on": [
    193
+  ],
+  "blocks": [
+   "p193-b009"
   ]
  },
  {
@@ -3959,6 +4607,9 @@
   "status": "FOUND",
   "found_on": [
    193
+  ],
+  "blocks": [
+   "p193-b009"
   ]
  },
  {
@@ -3971,6 +4622,9 @@
   "status": "FOUND",
   "found_on": [
    99
+  ],
+  "blocks": [
+   "p099-b004"
   ]
  },
  {
@@ -3982,6 +4636,9 @@
   "status": "FOUND",
   "found_on": [
    99
+  ],
+  "blocks": [
+   "p099-b009"
   ]
  },
  {
@@ -3993,6 +4650,9 @@
   "status": "FOUND",
   "found_on": [
    100
+  ],
+  "blocks": [
+   "p100-b005"
   ]
  },
  {
@@ -4004,6 +4664,9 @@
   "status": "FOUND",
   "found_on": [
    139
+  ],
+  "blocks": [
+   "p139-b004"
   ]
  },
  {
@@ -4015,6 +4678,9 @@
   "status": "FOUND",
   "found_on": [
    102
+  ],
+  "blocks": [
+   "p102-b010"
   ]
  },
  {
@@ -4026,6 +4692,9 @@
   "status": "FOUND",
   "found_on": [
    102
+  ],
+  "blocks": [
+   "p102-b010"
   ]
  },
  {
@@ -4037,6 +4706,9 @@
   "status": "FOUND",
   "found_on": [
    99
+  ],
+  "blocks": [
+   "p099-b008"
   ]
  },
  {
@@ -4048,6 +4720,9 @@
   "status": "FOUND",
   "found_on": [
    99
+  ],
+  "blocks": [
+   "p099-b007"
   ]
  },
  {
@@ -4062,6 +4737,10 @@
   "found_on": [
    102,
    153
+  ],
+  "blocks": [
+   "p102-b011",
+   "p102-b012"
   ]
  },
  {
@@ -4075,6 +4754,9 @@
   "status": "FOUND",
   "found_on": [
    103
+  ],
+  "blocks": [
+   "p103-b004"
   ]
  },
  {
@@ -4088,6 +4770,9 @@
   "status": "FOUND",
   "found_on": [
    187
+  ],
+  "blocks": [
+   "p187-b003"
   ]
  },
  {
@@ -4099,6 +4784,9 @@
   "status": "FOUND",
   "found_on": [
    103
+  ],
+  "blocks": [
+   "p103-b008"
   ]
  },
  {
@@ -4110,6 +4798,9 @@
   "status": "FOUND",
   "found_on": [
    103
+  ],
+  "blocks": [
+   "p103-b009"
   ]
  },
  {
@@ -4121,6 +4812,9 @@
   "status": "FOUND",
   "found_on": [
    103
+  ],
+  "blocks": [
+   "p103-b010"
   ]
  },
  {
@@ -4130,7 +4824,8 @@
    103
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/english-ba.md:59",
@@ -4141,6 +4836,9 @@
   "status": "FOUND",
   "found_on": [
    103
+  ],
+  "blocks": [
+   "p103-b009"
   ]
  },
  {
@@ -4152,6 +4850,9 @@
   "status": "FOUND",
   "found_on": [
    103
+  ],
+  "blocks": [
+   "p103-b009"
   ]
  },
  {
@@ -4163,6 +4864,9 @@
   "status": "FOUND",
   "found_on": [
    103
+  ],
+  "blocks": [
+   "p103-b010"
   ]
  },
  {
@@ -4174,16 +4878,10 @@
   "status": "FOUND",
   "found_on": [
    108
-  ]
- },
- {
-  "source": "cards/english-ba.md:106",
-  "quote": "Senior Thesis proposals require departmental approval. Prerequisite: senior major status",
-  "cited": [
-   108
   ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "blocks": [
+   "p108-b006"
+  ]
  },
  {
   "source": "cards/english-ba.md:108",
@@ -4194,39 +4892,56 @@
   "status": "FOUND",
   "found_on": [
    107
+  ],
+  "blocks": [
+   "p107-b009",
+   "p107-b010",
+   "p107-b012"
   ]
  },
  {
   "source": "cards/environmental-science-ba.md:6",
   "quote": "Environmental Science is the study of the interactions among the physical, chemical, and biological components of the environment. The Environmental Science Program at Hanover College provides a firm foundation in the natural sciences, exploration of career pathways in environmental science, and active participation in environmental science",
   "cited": [
+   108,
    109
   ],
-  "status": "FOUND ELSEWHERE",
+  "status": "FOUND",
   "found_on": [
    108
+  ],
+  "blocks": [
+   "p108-b009"
   ]
  },
  {
   "source": "cards/environmental-science-ba.md:6",
   "quote": "must choose a focal science: Biology, Geology, Geochemistry, or Geophysics",
   "cited": [
+   108,
    109
   ],
-  "status": "FOUND ELSEWHERE",
+  "status": "FOUND",
   "found_on": [
    108
+  ],
+  "blocks": [
+   "p108-b010"
   ]
  },
  {
   "source": "cards/environmental-science-ba.md:6",
   "quote": "Cognates for each track require the student to take coursework in at least two other natural science disciplines",
   "cited": [
+   108,
    109
   ],
   "status": "FOUND",
   "found_on": [
    109
+  ],
+  "blocks": [
+   "p109-b001"
   ]
  },
  {
@@ -4237,7 +4952,8 @@
    110
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/environmental-science-ba.md:30",
@@ -4249,6 +4965,9 @@
   "status": "FOUND",
   "found_on": [
    110
+  ],
+  "blocks": [
+   "p110-b013"
   ]
  },
  {
@@ -4258,7 +4977,8 @@
    108
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/environmental-science-ba.md:32",
@@ -4269,6 +4989,9 @@
   "status": "FOUND",
   "found_on": [
    108
+  ],
+  "blocks": [
+   "p108-b011"
   ]
  },
  {
@@ -4282,6 +5005,9 @@
   "status": "FOUND",
   "found_on": [
    108
+  ],
+  "blocks": [
+   "p108-b010"
   ]
  },
  {
@@ -4295,6 +5021,9 @@
   "status": "FOUND",
   "found_on": [
    110
+  ],
+  "blocks": [
+   "p110-b008"
   ]
  },
  {
@@ -4307,6 +5036,9 @@
   "found_on": [
    65,
    109
+  ],
+  "blocks": [
+   "p109-b003"
   ]
  },
  {
@@ -4318,6 +5050,9 @@
   "status": "FOUND",
   "found_on": [
    109
+  ],
+  "blocks": [
+   "p109-b003"
   ]
  },
  {
@@ -4329,6 +5064,9 @@
   "status": "FOUND",
   "found_on": [
    109
+  ],
+  "blocks": [
+   "p109-b004"
   ]
  },
  {
@@ -4340,6 +5078,9 @@
   "status": "FOUND",
   "found_on": [
    109
+  ],
+  "blocks": [
+   "p109-b005"
   ]
  },
  {
@@ -4351,6 +5092,9 @@
   "status": "FOUND",
   "found_on": [
    109
+  ],
+  "blocks": [
+   "p109-b006"
   ]
  },
  {
@@ -4364,6 +5108,9 @@
   "status": "FOUND",
   "found_on": [
    108
+  ],
+  "blocks": [
+   "p108-b010"
   ]
  },
  {
@@ -4376,7 +5123,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   109,
    110
+  ],
+  "blocks": [
+   "p110-b001"
   ]
  },
  {
@@ -4389,7 +5140,12 @@
   ],
   "status": "FOUND",
   "found_on": [
+   109,
    110
+  ],
+  "blocks": [
+   "p110-b001",
+   "p110-b005"
   ]
  },
  {
@@ -4401,6 +5157,9 @@
   "status": "FOUND",
   "found_on": [
    110
+  ],
+  "blocks": [
+   "p110-b005"
   ]
  },
  {
@@ -4412,6 +5171,9 @@
   "status": "FOUND",
   "found_on": [
    110
+  ],
+  "blocks": [
+   "p110-b008"
   ]
  },
  {
@@ -4423,6 +5185,9 @@
   "status": "FOUND",
   "found_on": [
    110
+  ],
+  "blocks": [
+   "p110-b009"
   ]
  },
  {
@@ -4434,6 +5199,10 @@
   "status": "FOUND",
   "found_on": [
    110
+  ],
+  "blocks": [
+   "p110-b006",
+   "p110-b007"
   ]
  },
  {
@@ -4445,6 +5214,9 @@
   "status": "FOUND",
   "found_on": [
    108
+  ],
+  "blocks": [
+   "p108-b011"
   ]
  },
  {
@@ -4456,6 +5228,9 @@
   "status": "FOUND",
   "found_on": [
    108
+  ],
+  "blocks": [
+   "p108-b011"
   ]
  },
  {
@@ -4467,6 +5242,9 @@
   "status": "FOUND",
   "found_on": [
    108
+  ],
+  "blocks": [
+   "p108-b011"
   ]
  },
  {
@@ -4478,6 +5256,9 @@
   "status": "FOUND",
   "found_on": [
    108
+  ],
+  "blocks": [
+   "p108-b012"
   ]
  },
  {
@@ -4489,6 +5270,9 @@
   "status": "FOUND",
   "found_on": [
    109
+  ],
+  "blocks": [
+   "p109-b007"
   ]
  },
  {
@@ -4500,6 +5284,9 @@
   "status": "FOUND",
   "found_on": [
    109
+  ],
+  "blocks": [
+   "p109-b008"
   ]
  },
  {
@@ -4512,6 +5299,9 @@
   "status": "FOUND",
   "found_on": [
    110
+  ],
+  "blocks": [
+   "p110-b014"
   ]
  },
  {
@@ -4523,6 +5313,9 @@
   "status": "FOUND",
   "found_on": [
    110
+  ],
+  "blocks": [
+   "p110-b013"
   ]
  },
  {
@@ -4534,6 +5327,9 @@
   "status": "FOUND",
   "found_on": [
    110
+  ],
+  "blocks": [
+   "p110-b013"
   ]
  },
  {
@@ -4543,7 +5339,8 @@
    105
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/environmental-studies-minor.md:25",
@@ -4552,7 +5349,8 @@
    110
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/environmental-studies-minor.md:25",
@@ -4563,6 +5361,9 @@
   "status": "FOUND",
   "found_on": [
    110
+  ],
+  "blocks": [
+   "p110-b013"
   ]
  },
  {
@@ -4574,61 +5375,86 @@
   "status": "FOUND",
   "found_on": [
    111
+  ],
+  "blocks": [
+   "p111-b019"
   ]
  },
  {
   "source": "cards/environmental-studies-minor.md:88",
   "quote": "At least 50 percent of courses in a minor area of study must be taken at Hanover College",
   "cited": [
-   11
+   11,
+   12
   ],
   "status": "FOUND",
   "found_on": [
    11
+  ],
+  "blocks": [
+   "p011-b003"
   ]
  },
  {
   "source": "cards/environmental-studies-minor.md:88",
   "quote": "A student may not elect a minor in the discipline in which he or she is majoring",
   "cited": [
-   11
-  ],
-  "status": "FOUND ELSEWHERE",
-  "found_on": [
+   11,
    12
+  ],
+  "status": "FOUND",
+  "found_on": [
+   11,
+   12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
   "source": "cards/environmental-studies-minor.md:88",
   "quote": "At least 7 courses for a major and 3 courses for a minor must be unique",
   "cited": [
-   11
+   11,
+   12
   ],
-  "status": "FOUND ELSEWHERE",
+  "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b015"
   ]
  },
  {
   "source": "cards/environmental-studies-minor.md:88",
   "quote": "A minimum cumulative grade-point average of 2.00 in the minor, including all courses in the department of the minor and any required cognate courses must be achieved in order for the minor to be designated officially on the student's records",
   "cited": [
-   11
+   11,
+   12
   ],
-  "status": "FOUND ELSEWHERE",
+  "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
   "source": "cards/environmental-studies-minor.md:88",
   "quote": "A minor must be formally declared prior to the student's graduation",
   "cited": [
-   11
-  ],
-  "status": "FOUND ELSEWHERE",
-  "found_on": [
+   11,
    12
+  ],
+  "status": "FOUND",
+  "found_on": [
+   11,
+   12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -4640,6 +5466,9 @@
   "status": "FOUND",
   "found_on": [
    111
+  ],
+  "blocks": [
+   "p111-b023"
   ]
  },
  {
@@ -4651,6 +5480,9 @@
   "status": "FOUND",
   "found_on": [
    111
+  ],
+  "blocks": [
+   "p111-b023"
   ]
  },
  {
@@ -4663,6 +5495,9 @@
   "found_on": [
    64,
    111
+  ],
+  "blocks": [
+   "p111-b023"
   ]
  },
  {
@@ -4674,6 +5509,9 @@
   "status": "FOUND",
   "found_on": [
    111
+  ],
+  "blocks": [
+   "p111-b022"
   ]
  },
  {
@@ -4685,6 +5523,9 @@
   "status": "FOUND",
   "found_on": [
    111
+  ],
+  "blocks": [
+   "p111-b022"
   ]
  },
  {
@@ -4696,6 +5537,9 @@
   "status": "FOUND",
   "found_on": [
    111
+  ],
+  "blocks": [
+   "p111-b022"
   ]
  },
  {
@@ -4707,6 +5551,9 @@
   "status": "FOUND",
   "found_on": [
    111
+  ],
+  "blocks": [
+   "p111-b022"
   ]
  },
  {
@@ -4717,7 +5564,8 @@
    42
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/film-studies-minor.md:25",
@@ -4726,7 +5574,8 @@
    111
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/film-studies-minor.md:25",
@@ -4737,26 +5586,35 @@
   "status": "FOUND",
   "found_on": [
    111
+  ],
+  "blocks": [
+   "p111-b022"
   ]
  },
  {
   "source": "cards/film-studies-minor.md:26",
   "quote": "You need a foreign language to take the foreign-film courses",
   "cited": [
-   111
+   111,
+   113
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/film-studies-minor.md:26",
   "quote": "write papers in French",
   "cited": [
-   111
+   111,
+   113
   ],
-  "status": "FOUND ELSEWHERE",
+  "status": "FOUND",
   "found_on": [
    113
+  ],
+  "blocks": [
+   "p113-b012"
   ]
  },
  {
@@ -4766,7 +5624,8 @@
    111
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/film-studies-minor.md:27",
@@ -4777,6 +5636,9 @@
   "status": "FOUND",
   "found_on": [
    111
+  ],
+  "blocks": [
+   "p111-b023"
   ]
  },
  {
@@ -4788,6 +5650,9 @@
   "status": "FOUND",
   "found_on": [
    111
+  ],
+  "blocks": [
+   "p111-b022"
   ]
  },
  {
@@ -4799,6 +5664,9 @@
   "status": "FOUND",
   "found_on": [
    111
+  ],
+  "blocks": [
+   "p111-b023"
   ]
  },
  {
@@ -4811,6 +5679,9 @@
   "found_on": [
    64,
    111
+  ],
+  "blocks": [
+   "p111-b023"
   ]
  },
  {
@@ -4822,6 +5693,9 @@
   "status": "FOUND",
   "found_on": [
    111
+  ],
+  "blocks": [
+   "p111-b023"
   ]
  },
  {
@@ -4833,7 +5707,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   11,
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -4846,6 +5724,9 @@
   "status": "FOUND",
   "found_on": [
    11
+  ],
+  "blocks": [
+   "p011-b003"
   ]
  },
  {
@@ -4858,6 +5739,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -4869,7 +5753,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   11,
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -4881,6 +5769,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b015"
   ]
  },
  {
@@ -4892,6 +5783,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b015"
   ]
  },
  {
@@ -4903,6 +5797,9 @@
   "status": "FOUND",
   "found_on": [
    112
+  ],
+  "blocks": [
+   "p112-b007"
   ]
  },
  {
@@ -4914,28 +5811,39 @@
   "status": "FOUND",
   "found_on": [
    112
+  ],
+  "blocks": [
+   "p112-b008"
   ]
  },
  {
   "source": "cards/french-ba.md:7",
   "quote": "Majors and minors are encouraged to participate in an off-campus study program in a francophone area if at all possible",
   "cited": [
-   112
+   112,
+   113
   ],
   "status": "FOUND",
   "found_on": [
    112
+  ],
+  "blocks": [
+   "p112-b009"
   ]
  },
  {
   "source": "cards/french-ba.md:7",
   "quote": "Conducted in a French-speaking country",
   "cited": [
-   112
+   112,
+   113
   ],
-  "status": "FOUND ELSEWHERE",
+  "status": "FOUND",
   "found_on": [
    113
+  ],
+  "blocks": [
+   "p113-b004"
   ]
  },
  {
@@ -4945,7 +5853,8 @@
    112
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/french-ba.md:24",
@@ -4956,36 +5865,47 @@
   "status": "FOUND",
   "found_on": [
    112
+  ],
+  "blocks": [
+   "p112-b004"
   ]
  },
  {
   "source": "cards/french-ba.md:25",
   "quote": "You have to study in France to be a French major",
   "cited": [
-   112
+   112,
+   113
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/french-ba.md:25",
   "quote": "Majors and minors are encouraged to participate in an off-campus study program in a francophone area if at all possible",
   "cited": [
-   112
+   112,
+   113
   ],
   "status": "FOUND",
   "found_on": [
    112
+  ],
+  "blocks": [
+   "p112-b009"
   ]
  },
  {
   "source": "cards/french-ba.md:26",
   "quote": "A French major is only literature",
   "cited": [
-   112
+   112,
+   113
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/french-ba.md:49",
@@ -5000,53 +5920,73 @@
    114,
    118,
    119,
+   147,
    148,
    168
+  ],
+  "blocks": [
+   "p112-b007"
   ]
  },
  {
   "source": "cards/french-ba.md:59",
   "quote": "Students with one or more years of high school foreign language experience and who wish to continue that same language at Hanover MUST take the placement test administered by the Department of Modern Languages and Culture before enrolling in a language course",
   "cited": [
-   112
+   112,
+   167
   ],
   "status": "FOUND",
   "found_on": [
    112
+  ],
+  "blocks": [
+   "p112-b004"
   ]
  },
  {
   "source": "cards/french-ba.md:59",
   "quote": "Students who have had two years or less of high school French can place into 115, 116, 217, 218 or above 218. Students who have had three years or more of high school French must start at 116 or above depending upon placement test results",
   "cited": [
-   112
+   112,
+   167
   ],
   "status": "FOUND",
   "found_on": [
    112
+  ],
+  "blocks": [
+   "p112-b004"
   ]
  },
  {
   "source": "cards/french-ba.md:59",
   "quote": "more than one year",
   "cited": [
-   112
+   112,
+   167
   ],
-  "status": "FOUND ELSEWHERE",
+  "status": "FOUND",
   "found_on": [
    118,
    167
+  ],
+  "blocks": [
+   "p167-b025"
   ]
  },
  {
   "source": "cards/french-ba.md:59",
   "quote": "one or more years",
   "cited": [
-   112
+   112,
+   167
   ],
   "status": "FOUND",
   "found_on": [
    112
+  ],
+  "blocks": [
+   "p112-b004"
   ]
  },
  {
@@ -5058,6 +5998,9 @@
   "status": "FOUND",
   "found_on": [
    112
+  ],
+  "blocks": [
+   "p112-b006"
   ]
  },
  {
@@ -5070,6 +6013,9 @@
   "found_on": [
    112,
    118
+  ],
+  "blocks": [
+   "p112-b006"
   ]
  },
  {
@@ -5082,7 +6028,11 @@
   "found_on": [
    112,
    118,
+   167,
    168
+  ],
+  "blocks": [
+   "p112-b005"
   ]
  },
  {
@@ -5095,6 +6045,9 @@
   "found_on": [
    48,
    114
+  ],
+  "blocks": [
+   "p114-b008"
   ]
  },
  {
@@ -5106,6 +6059,9 @@
   "status": "FOUND",
   "found_on": [
    114
+  ],
+  "blocks": [
+   "p114-b009"
   ]
  },
  {
@@ -5117,6 +6073,9 @@
   "status": "FOUND",
   "found_on": [
    112
+  ],
+  "blocks": [
+   "p112-b008"
   ]
  },
  {
@@ -5128,6 +6087,9 @@
   "status": "FOUND",
   "found_on": [
    114
+  ],
+  "blocks": [
+   "p114-b013"
   ]
  },
  {
@@ -5139,6 +6101,9 @@
   "status": "FOUND",
   "found_on": [
    114
+  ],
+  "blocks": [
+   "p114-b012"
   ]
  },
  {
@@ -5150,52 +6115,70 @@
   "status": "FOUND",
   "found_on": [
    114
+  ],
+  "blocks": [
+   "p114-b015"
   ]
  },
  {
   "source": "cards/gender-studies-ba.md:24",
   "quote": "Gender studies is only about women",
   "cited": [
+   107,
    114,
    115
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/gender-studies-ba.md:24",
   "quote": "will explore the social construction of gender, sex and sexual orientation",
   "cited": [
+   107,
    114,
    115
   ],
   "status": "FOUND",
   "found_on": [
    115
+  ],
+  "blocks": [
+   "p115-b017"
   ]
  },
  {
   "source": "cards/gender-studies-ba.md:24",
   "quote": "investigate how gender and sexuality intersect with the social categories of race, ethnicity, class and ability",
   "cited": [
+   107,
    114,
    115
   ],
   "status": "FOUND",
   "found_on": [
    115
+  ],
+  "blocks": [
+   "p115-b017"
   ]
  },
  {
   "source": "cards/gender-studies-ba.md:24",
   "quote": "works of LGBTQ+ literature",
   "cited": [
+   107,
    114,
    115
   ],
-  "status": "FOUND ELSEWHERE",
+  "status": "FOUND",
   "found_on": [
+   106,
    107
+  ],
+  "blocks": [
+   "p107-b002"
   ]
  },
  {
@@ -5206,7 +6189,8 @@
    115
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/gender-studies-ba.md:48",
@@ -5221,8 +6205,12 @@
    114,
    118,
    119,
+   147,
    148,
    168
+  ],
+  "blocks": [
+   "p114-b013"
   ]
  },
  {
@@ -5234,6 +6222,9 @@
   "status": "FOUND",
   "found_on": [
    114
+  ],
+  "blocks": [
+   "p114-b012"
   ]
  },
  {
@@ -5245,6 +6236,9 @@
   "status": "FOUND",
   "found_on": [
    114
+  ],
+  "blocks": [
+   "p114-b014"
   ]
  },
  {
@@ -5256,6 +6250,9 @@
   "status": "FOUND",
   "found_on": [
    114
+  ],
+  "blocks": [
+   "p114-b016"
   ]
  },
  {
@@ -5267,6 +6264,9 @@
   "status": "FOUND",
   "found_on": [
    115
+  ],
+  "blocks": [
+   "p115-b024"
   ]
  },
  {
@@ -5275,8 +6275,11 @@
   "cited": [
    115
   ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "status": "FOUND",
+  "found_on": [
+   115
+  ],
+  "blocks": []
  },
  {
   "source": "cards/geology-ba.md:6",
@@ -5287,6 +6290,9 @@
   "status": "FOUND",
   "found_on": [
    115
+  ],
+  "blocks": [
+   "p115-b024"
   ]
  },
  {
@@ -5298,6 +6304,9 @@
   "status": "FOUND",
   "found_on": [
    115
+  ],
+  "blocks": [
+   "p115-b024"
   ]
  },
  {
@@ -5309,6 +6318,9 @@
   "status": "FOUND",
   "found_on": [
    115
+  ],
+  "blocks": [
+   "p115-b025"
   ]
  },
  {
@@ -5319,7 +6331,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   115,
    116
+  ],
+  "blocks": [
+   "p116-b001"
   ]
  },
  {
@@ -5331,16 +6347,20 @@
   "status": "FOUND",
   "found_on": [
    8
+  ],
+  "blocks": [
+   "p008-b010"
   ]
  },
  {
   "source": "cards/geology-ba.md:31",
   "quote": "Geology is the easy way to get a science major without chemistry or physics",
   "cited": [
-   43
+   115
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/geology-ba.md:44",
@@ -5351,18 +6371,26 @@
   "status": "FOUND",
   "found_on": [
    24
+  ],
+  "blocks": [
+   "p024-b003"
   ]
  },
  {
   "source": "cards/geology-ba.md:59",
   "quote": "one of a 16X",
   "cited": [
-   115
+   115,
+   116
   ],
   "status": "FOUND",
   "found_on": [
    115,
    116
+  ],
+  "blocks": [
+   "p115-b024",
+   "p116-b001"
   ]
  },
  {
@@ -5371,10 +6399,12 @@
   "cited": [
    115
   ],
-  "status": "FOUND ELSEWHERE",
+  "status": "FOUND",
   "found_on": [
-   109
-  ]
+   109,
+   115
+  ],
+  "blocks": []
  },
  {
   "source": "cards/geology-ba.md:69",
@@ -5385,6 +6415,9 @@
   "status": "FOUND",
   "found_on": [
    115
+  ],
+  "blocks": [
+   "p115-b024"
   ]
  },
  {
@@ -5397,6 +6430,9 @@
   "status": "FOUND",
   "found_on": [
    115
+  ],
+  "blocks": [
+   "p115-b024"
   ]
  },
  {
@@ -5408,6 +6444,9 @@
   "status": "FOUND",
   "found_on": [
    115
+  ],
+  "blocks": [
+   "p115-b026"
   ]
  },
  {
@@ -5419,6 +6458,9 @@
   "status": "FOUND",
   "found_on": [
    115
+  ],
+  "blocks": [
+   "p115-b026"
   ]
  },
  {
@@ -5430,6 +6472,9 @@
   "status": "FOUND",
   "found_on": [
    115
+  ],
+  "blocks": [
+   "p115-b026"
   ]
  },
  {
@@ -5441,6 +6486,9 @@
   "status": "FOUND",
   "found_on": [
    115
+  ],
+  "blocks": [
+   "p115-b026"
   ]
  },
  {
@@ -5453,6 +6501,9 @@
   "status": "FOUND",
   "found_on": [
    8
+  ],
+  "blocks": [
+   "p008-b010"
   ]
  },
  {
@@ -5463,17 +6514,22 @@
   ],
   "status": "FOUND",
   "found_on": [
+   115,
    116
+  ],
+  "blocks": [
+   "p116-b001"
   ]
  },
  {
   "source": "cards/geology-bs.md:31",
   "quote": "Geology is the easy way to get a science major without chemistry or physics",
   "cited": [
-   43
+   115
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/geology-bs.md:44",
@@ -5484,6 +6540,9 @@
   "status": "FOUND",
   "found_on": [
    24
+  ],
+  "blocks": [
+   "p024-b003"
   ]
  },
  {
@@ -5495,6 +6554,9 @@
   "status": "FOUND",
   "found_on": [
    66
+  ],
+  "blocks": [
+   "p066-b004"
   ]
  },
  {
@@ -5506,6 +6568,9 @@
   "status": "FOUND",
   "found_on": [
    115
+  ],
+  "blocks": [
+   "p115-b026"
   ]
  },
  {
@@ -5518,6 +6583,9 @@
   "status": "FOUND",
   "found_on": [
    115
+  ],
+  "blocks": [
+   "p115-b024"
   ]
  },
  {
@@ -5529,6 +6597,9 @@
   "status": "FOUND",
   "found_on": [
    118
+  ],
+  "blocks": [
+   "p118-b014"
   ]
  },
  {
@@ -5540,6 +6611,9 @@
   "status": "FOUND",
   "found_on": [
    118
+  ],
+  "blocks": [
+   "p118-b013"
   ]
  },
  {
@@ -5547,31 +6621,42 @@
   "quote": "German Studies is the version where you do not need to know German",
   "cited": [
    118,
-   119
+   119,
+   122
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/german-ba.md:25",
   "quote": "a minimum of 5 in German, not including 115 and 116, at least 2 at the 300-level",
   "cited": [
    118,
+   119,
+   122
+  ],
+  "status": "FOUND",
+  "found_on": [
+   118,
    119
   ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "blocks": []
  },
  {
   "source": "cards/german-ba.md:25",
   "quote": "an extensive paper in German",
   "cited": [
    118,
-   119
+   119,
+   122
   ],
-  "status": "FOUND ELSEWHERE",
+  "status": "FOUND",
   "found_on": [
    122
+  ],
+  "blocks": [
+   "p122-b005"
   ]
  },
  {
@@ -5581,7 +6666,8 @@
    118
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/german-ba.md:26",
@@ -5592,18 +6678,24 @@
   "status": "FOUND",
   "found_on": [
    112,
+   117,
    118,
    167
+  ],
+  "blocks": [
+   "p118-b009"
   ]
  },
  {
   "source": "cards/german-ba.md:27",
   "quote": "German and German Studies are the same major with two names",
   "cited": [
-   44
+   118,
+   119
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/german-ba.md:54",
@@ -5618,8 +6710,12 @@
    114,
    118,
    119,
+   147,
    148,
    168
+  ],
+  "blocks": [
+   "p118-b014"
   ]
  },
  {
@@ -5633,6 +6729,9 @@
   "status": "FOUND",
   "found_on": [
    118
+  ],
+  "blocks": [
+   "p118-b009"
   ]
  },
  {
@@ -5648,6 +6747,9 @@
    112,
    118,
    167
+  ],
+  "blocks": [
+   "p118-b009"
   ]
  },
  {
@@ -5662,7 +6764,11 @@
   "found_on": [
    112,
    118,
+   167,
    168
+  ],
+  "blocks": [
+   "p118-b010"
   ]
  },
  {
@@ -5671,48 +6777,65 @@
   "cited": [
    119
   ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "status": "FOUND",
+  "found_on": [
+   119
+  ],
+  "blocks": []
  },
  {
   "source": "cards/german-studies-ba.md:7",
   "quote": "German Studies is an interdisciplinary concentration focusing on the language, literature, culture, historical development and politics of German-speaking countries, with additional courses offered in English by other departments. Students have the flexibility to connect their studies in German with their other area(s) of interest",
   "cited": [
-   44
+   118
   ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "status": "FOUND",
+  "found_on": [
+   118
+  ],
+  "blocks": []
  },
  {
   "source": "cards/german-studies-ba.md:25",
   "quote": "German Studies is the version where you do not need to know German",
   "cited": [
    118,
-   119
+   119,
+   122
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/german-studies-ba.md:25",
   "quote": "a minimum of 5 in German, not including 115 and 116, at least 2 at the 300-level",
   "cited": [
    118,
+   119,
+   122
+  ],
+  "status": "FOUND",
+  "found_on": [
+   118,
    119
   ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "blocks": []
  },
  {
   "source": "cards/german-studies-ba.md:25",
   "quote": "an extensive paper in German",
   "cited": [
    118,
-   119
+   119,
+   122
   ],
-  "status": "FOUND ELSEWHERE",
+  "status": "FOUND",
   "found_on": [
    122
+  ],
+  "blocks": [
+   "p122-b005"
   ]
  },
  {
@@ -5722,7 +6845,8 @@
    118
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/german-studies-ba.md:26",
@@ -5733,34 +6857,44 @@
   "status": "FOUND",
   "found_on": [
    112,
+   117,
    118,
    167
+  ],
+  "blocks": [
+   "p118-b009"
   ]
  },
  {
   "source": "cards/german-studies-ba.md:27",
   "quote": "German and German Studies are the same major with two names",
   "cited": [
-   44
+   118,
+   119
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/german-studies-ba.md:54",
   "quote": "Total of 9 major courses",
   "cited": [
-   44
+   119
   ],
-  "status": "FOUND ELSEWHERE",
+  "status": "FOUND",
   "found_on": [
    61,
    112,
    114,
    118,
    119,
+   147,
    148,
    168
+  ],
+  "blocks": [
+   "p119-b002"
   ]
  },
  {
@@ -5774,6 +6908,9 @@
   "status": "FOUND",
   "found_on": [
    118
+  ],
+  "blocks": [
+   "p118-b009"
   ]
  },
  {
@@ -5789,6 +6926,9 @@
    112,
    118,
    167
+  ],
+  "blocks": [
+   "p118-b009"
   ]
  },
  {
@@ -5803,7 +6943,11 @@
   "found_on": [
    112,
    118,
+   167,
    168
+  ],
+  "blocks": [
+   "p118-b010"
   ]
  },
  {
@@ -5811,11 +6955,15 @@
   "quote": "Any five courses in Greek",
   "cited": [
    76,
-   122
+   122,
+   123
   ],
   "status": "FOUND",
   "found_on": [
    122
+  ],
+  "blocks": [
+   "p122-b008"
   ]
  },
  {
@@ -5823,11 +6971,13 @@
   "quote": "Total of 5 minor courses",
   "cited": [
    76,
-   122
+   122,
+   123
   ],
   "status": "FOUND",
   "found_on": [
    54,
+   57,
    58,
    61,
    66,
@@ -5839,9 +6989,14 @@
    119,
    122,
    138,
+   147,
    148,
    153,
    173
+  ],
+  "blocks": [
+   "p076-b003",
+   "p122-b008"
   ]
  },
  {
@@ -5849,11 +7004,15 @@
   "quote": "Options also exist for those students wishing only to minor in Greek or in Latin (please refer to the portions of the catalog devoted to course-offerings in those languages, below)",
   "cited": [
    76,
-   122
+   122,
+   123
   ],
   "status": "FOUND",
   "found_on": [
    76
+  ],
+  "blocks": [
+   "p076-b005"
   ]
  },
  {
@@ -5866,6 +7025,9 @@
   "status": "FOUND",
   "found_on": [
    122
+  ],
+  "blocks": [
+   "p122-b009"
   ]
  },
  {
@@ -5878,6 +7040,9 @@
   "status": "FOUND",
   "found_on": [
    122
+  ],
+  "blocks": [
+   "p122-b009"
   ]
  },
  {
@@ -5890,6 +7055,9 @@
   "status": "FOUND",
   "found_on": [
    76
+  ],
+  "blocks": [
+   "p076-b005"
   ]
  },
  {
@@ -5902,6 +7070,9 @@
   "status": "FOUND",
   "found_on": [
    76
+  ],
+  "blocks": [
+   "p076-b005"
   ]
  },
  {
@@ -5912,7 +7083,8 @@
    122
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/greek-minor.md:24",
@@ -5924,6 +7096,9 @@
   "status": "FOUND",
   "found_on": [
    122
+  ],
+  "blocks": [
+   "p122-b008"
   ]
  },
  {
@@ -5936,6 +7111,9 @@
   "status": "FOUND",
   "found_on": [
    76
+  ],
+  "blocks": [
+   "p076-b005"
   ]
  },
  {
@@ -5946,7 +7124,8 @@
    137
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/greek-minor.md:25",
@@ -5958,6 +7137,9 @@
   "status": "FOUND",
   "found_on": [
    122
+  ],
+  "blocks": [
+   "p122-b008"
   ]
  },
  {
@@ -5969,7 +7151,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   136,
    137
+  ],
+  "blocks": [
+   "p137-b003"
   ]
  },
  {
@@ -5979,7 +7165,8 @@
    76
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/greek-minor.md:26",
@@ -5990,6 +7177,9 @@
   "status": "FOUND",
   "found_on": [
    76
+  ],
+  "blocks": [
+   "p076-b003"
   ]
  },
  {
@@ -5999,7 +7189,8 @@
    122
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/greek-minor.md:28",
@@ -6010,6 +7201,9 @@
   "status": "FOUND",
   "found_on": [
    122
+  ],
+  "blocks": [
+   "p122-b008"
   ]
  },
  {
@@ -6022,6 +7216,9 @@
   "status": "FOUND",
   "found_on": [
    122
+  ],
+  "blocks": [
+   "p122-b008"
   ]
  },
  {
@@ -6038,6 +7235,10 @@
    123,
    137,
    138
+  ],
+  "blocks": [
+   "p122-b014",
+   "p123-b001"
   ]
  },
  {
@@ -6049,6 +7250,7 @@
   "status": "FOUND",
   "found_on": [
    54,
+   57,
    58,
    61,
    66,
@@ -6060,9 +7262,13 @@
    119,
    122,
    138,
+   147,
    148,
    153,
    173
+  ],
+  "blocks": [
+   "p122-b008"
   ]
  },
  {
@@ -6074,7 +7280,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   10,
    11
+  ],
+  "blocks": [
+   "p011-b003"
   ]
  },
  {
@@ -6086,7 +7296,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   11,
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -6098,7 +7312,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   11,
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -6111,6 +7329,9 @@
   "status": "FOUND",
   "found_on": [
    11
+  ],
+  "blocks": [
+   "p011-b003"
   ]
  },
  {
@@ -6123,6 +7344,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -6134,6 +7358,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b015"
   ]
  },
  {
@@ -6145,6 +7372,9 @@
   "status": "FOUND",
   "found_on": [
    15
+  ],
+  "blocks": [
+   "p015-b003"
   ]
  },
  {
@@ -6154,13 +7384,20 @@
    75,
    122,
    136,
-   212
+   212,
+   213,
+   214
   ],
   "status": "FOUND",
   "found_on": [
    75,
    122,
    136
+  ],
+  "blocks": [
+   "p075-b015",
+   "p122-b007",
+   "p136-b012"
   ]
  },
  {
@@ -6169,8 +7406,12 @@
   "cited": [
    125
   ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "status": "FOUND",
+  "found_on": [
+   124,
+   125
+  ],
+  "blocks": []
  },
  {
   "source": "cards/health-and-movement-studies-ba.md:31",
@@ -6180,7 +7421,8 @@
    134
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/health-and-movement-studies-ba.md:33",
@@ -6190,7 +7432,8 @@
    194
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/health-and-movement-studies-ba.md:34",
@@ -6199,7 +7442,8 @@
    194
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/health-and-movement-studies-ba.md:34",
@@ -6210,6 +7454,9 @@
   "status": "FOUND",
   "found_on": [
    194
+  ],
+  "blocks": [
+   "p194-b005"
   ]
  },
  {
@@ -6219,7 +7466,8 @@
    171
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/health-and-movement-studies-ba.md:47",
@@ -6230,6 +7478,9 @@
   "status": "FOUND",
   "found_on": [
    194
+  ],
+  "blocks": [
+   "p194-b008"
   ]
  },
  {
@@ -6241,6 +7492,9 @@
   "status": "FOUND",
   "found_on": [
    194
+  ],
+  "blocks": [
+   "p194-b005"
   ]
  },
  {
@@ -6252,6 +7506,9 @@
   "status": "FOUND",
   "found_on": [
    194
+  ],
+  "blocks": [
+   "p194-b005"
   ]
  },
  {
@@ -6263,6 +7520,9 @@
   "status": "FOUND",
   "found_on": [
    194
+  ],
+  "blocks": [
+   "p194-b005"
   ]
  },
  {
@@ -6274,6 +7534,9 @@
   "status": "FOUND",
   "found_on": [
    125
+  ],
+  "blocks": [
+   "p125-b002"
   ]
  },
  {
@@ -6284,7 +7547,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   193,
    194
+  ],
+  "blocks": [
+   "p194-b001"
   ]
  },
  {
@@ -6295,7 +7562,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   124,
    125
+  ],
+  "blocks": [
+   "p125-b001"
   ]
  },
  {
@@ -6306,8 +7577,12 @@
   ],
   "status": "FOUND",
   "found_on": [
+   124,
    125,
    133
+  ],
+  "blocks": [
+   "p125-b001"
   ]
  },
  {
@@ -6318,7 +7593,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   134,
    135
+  ],
+  "blocks": [
+   "p135-b001"
   ]
  },
  {
@@ -6329,7 +7608,12 @@
   ],
   "status": "FOUND",
   "found_on": [
+   134,
    135
+  ],
+  "blocks": [
+   "p135-b001",
+   "p135-b003"
   ]
  },
  {
@@ -6341,6 +7625,9 @@
   "status": "FOUND",
   "found_on": [
    134
+  ],
+  "blocks": [
+   "p134-b014"
   ]
  },
  {
@@ -6352,6 +7639,9 @@
   "status": "FOUND",
   "found_on": [
    134
+  ],
+  "blocks": [
+   "p134-b015"
   ]
  },
  {
@@ -6363,6 +7653,9 @@
   "status": "FOUND",
   "found_on": [
    125
+  ],
+  "blocks": [
+   "p125-b003"
   ]
  },
  {
@@ -6374,6 +7667,9 @@
   "status": "FOUND",
   "found_on": [
    126
+  ],
+  "blocks": [
+   "p126-b005"
   ]
  },
  {
@@ -6385,6 +7681,9 @@
   "status": "FOUND",
   "found_on": [
    126
+  ],
+  "blocks": [
+   "p126-b006"
   ]
  },
  {
@@ -6396,6 +7695,9 @@
   "status": "FOUND",
   "found_on": [
    126
+  ],
+  "blocks": [
+   "p126-b004"
   ]
  },
  {
@@ -6407,6 +7709,9 @@
   "status": "FOUND",
   "found_on": [
    126
+  ],
+  "blocks": [
+   "p126-b004"
   ]
  },
  {
@@ -6418,6 +7723,9 @@
   "status": "FOUND",
   "found_on": [
    126
+  ],
+  "blocks": [
+   "p126-b004"
   ]
  },
  {
@@ -6429,6 +7737,9 @@
   "status": "FOUND",
   "found_on": [
    126
+  ],
+  "blocks": [
+   "p126-b003"
   ]
  },
  {
@@ -6439,7 +7750,8 @@
    126
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/history-ba.md:23",
@@ -6451,6 +7763,9 @@
   "status": "FOUND",
   "found_on": [
    126
+  ],
+  "blocks": [
+   "p126-b004"
   ]
  },
  {
@@ -6460,7 +7775,8 @@
    126
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/history-ba.md:24",
@@ -6471,6 +7787,9 @@
   "status": "FOUND",
   "found_on": [
    126
+  ],
+  "blocks": [
+   "p126-b003"
   ]
  },
  {
@@ -6482,6 +7801,9 @@
   "status": "FOUND",
   "found_on": [
    126
+  ],
+  "blocks": [
+   "p126-b003"
   ]
  },
  {
@@ -6493,6 +7815,9 @@
   "status": "FOUND",
   "found_on": [
    126
+  ],
+  "blocks": [
+   "p126-b005"
   ]
  },
  {
@@ -6504,6 +7829,9 @@
   "status": "FOUND",
   "found_on": [
    187
+  ],
+  "blocks": [
+   "p187-b005"
   ]
  },
  {
@@ -6515,25 +7843,10 @@
   "status": "FOUND",
   "found_on": [
    187
+  ],
+  "blocks": [
+   "p187-b003"
   ]
- },
- {
-  "source": "cards/history-ba.md:66",
-  "quote": "Students must file a Senior Thesis application with the Registrar by the last day of the drop/add period in the term in which the project is to be undertaken.\\",
-  "cited": [
-   187
-  ],
-  "status": "NOT FOUND",
-  "found_on": []
- },
- {
-  "source": "cards/history-ba.md:66",
-  "quote": "Senior Thesis projects require a topic, an outline, and a supervising instructor",
-  "cited": [
-   187
-  ],
-  "status": "NOT FOUND",
-  "found_on": []
  },
  {
   "source": "cards/international-studies-ba.md:6",
@@ -6543,7 +7856,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   132,
    133
+  ],
+  "blocks": [
+   "p133-b004"
   ]
  },
  {
@@ -6554,7 +7871,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   132,
    133
+  ],
+  "blocks": [
+   "p133-b004"
   ]
  },
  {
@@ -6566,6 +7887,9 @@
   "status": "FOUND",
   "found_on": [
    133
+  ],
+  "blocks": [
+   "p133-b004"
   ]
  },
  {
@@ -6577,6 +7901,9 @@
   "status": "FOUND",
   "found_on": [
    133
+  ],
+  "blocks": [
+   "p133-b004"
   ]
  },
  {
@@ -6588,6 +7915,9 @@
   "status": "FOUND",
   "found_on": [
    133
+  ],
+  "blocks": [
+   "p133-b007"
   ]
  },
  {
@@ -6599,6 +7929,9 @@
   "status": "FOUND",
   "found_on": [
    133
+  ],
+  "blocks": [
+   "p133-b010"
   ]
  },
  {
@@ -6608,7 +7941,8 @@
    133
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/international-studies-ba.md:30",
@@ -6619,6 +7953,9 @@
   "status": "FOUND",
   "found_on": [
    133
+  ],
+  "blocks": [
+   "p133-b004"
   ]
  },
  {
@@ -6628,7 +7965,8 @@
    133
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/international-studies-ba.md:31",
@@ -6638,7 +7976,8 @@
    153
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/international-studies-ba.md:42",
@@ -6649,6 +7988,9 @@
   "status": "FOUND",
   "found_on": [
    133
+  ],
+  "blocks": [
+   "p133-b004"
   ]
  },
  {
@@ -6659,8 +8001,12 @@
   ],
   "status": "FOUND",
   "found_on": [
+   124,
    125,
    133
+  ],
+  "blocks": [
+   "p133-b006"
   ]
  },
  {
@@ -6672,6 +8018,9 @@
   "status": "FOUND",
   "found_on": [
    133
+  ],
+  "blocks": [
+   "p133-b009"
   ]
  },
  {
@@ -6684,6 +8033,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b015"
   ]
  },
  {
@@ -6696,6 +8048,9 @@
   "status": "FOUND",
   "found_on": [
    133
+  ],
+  "blocks": [
+   "p133-b008"
   ]
  },
  {
@@ -6709,6 +8064,9 @@
    87,
    114,
    134
+  ],
+  "blocks": [
+   "p134-b003"
   ]
  },
  {
@@ -6720,6 +8078,9 @@
   "status": "FOUND",
   "found_on": [
    133
+  ],
+  "blocks": [
+   "p133-b015"
   ]
  },
  {
@@ -6731,6 +8092,9 @@
   "status": "FOUND",
   "found_on": [
    133
+  ],
+  "blocks": [
+   "p133-b015"
   ]
  },
  {
@@ -6742,6 +8106,9 @@
   "status": "FOUND",
   "found_on": [
    133
+  ],
+  "blocks": [
+   "p133-b015"
   ]
  },
  {
@@ -6755,7 +8122,8 @@
    134
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/journalism-minor.md:26",
@@ -6765,7 +8133,8 @@
    133
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/journalism-minor.md:26",
@@ -6777,6 +8146,9 @@
   "status": "FOUND",
   "found_on": [
    133
+  ],
+  "blocks": [
+   "p133-b015"
   ]
  },
  {
@@ -6789,6 +8161,9 @@
   "status": "FOUND",
   "found_on": [
    82
+  ],
+  "blocks": [
+   "p082-b014"
   ]
  },
  {
@@ -6796,21 +8171,27 @@
   "quote": "Journalism is just writing; there is no law or ethics",
   "cited": [
    83,
+   133,
    134
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/journalism-minor.md:27",
   "quote": "legal and ethical issues",
   "cited": [
    83,
+   133,
    134
   ],
-  "status": "FOUND ELSEWHERE",
+  "status": "FOUND",
   "found_on": [
    133
+  ],
+  "blocks": [
+   "p133-b015"
   ]
  },
  {
@@ -6820,7 +8201,8 @@
    134
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/journalism-minor.md:35",
@@ -6829,8 +8211,11 @@
    133,
    134
   ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "status": "FOUND",
+  "found_on": [
+   133
+  ],
+  "blocks": []
  },
  {
   "source": "cards/journalism-minor.md:53",
@@ -6843,6 +8228,9 @@
   "status": "FOUND",
   "found_on": [
    107
+  ],
+  "blocks": [
+   "p107-b013"
   ]
  },
  {
@@ -6856,6 +8244,9 @@
   "status": "FOUND",
   "found_on": [
    83
+  ],
+  "blocks": [
+   "p083-b007"
   ]
  },
  {
@@ -6869,6 +8260,9 @@
    87,
    114,
    134
+  ],
+  "blocks": [
+   "p134-b003"
   ]
  },
  {
@@ -6880,6 +8274,9 @@
   "status": "FOUND",
   "found_on": [
    83
+  ],
+  "blocks": [
+   "p083-b004"
   ]
  },
  {
@@ -6891,6 +8288,9 @@
   "status": "FOUND",
   "found_on": [
    6
+  ],
+  "blocks": [
+   "p006-b009"
   ]
  },
  {
@@ -6902,7 +8302,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   11,
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -6915,6 +8319,9 @@
   "status": "FOUND",
   "found_on": [
    11
+  ],
+  "blocks": [
+   "p011-b003"
   ]
  },
  {
@@ -6927,6 +8334,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -6938,7 +8348,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   11,
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -6950,6 +8364,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b015"
   ]
  },
  {
@@ -6961,6 +8378,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b015"
   ]
  },
  {
@@ -6969,8 +8389,11 @@
   "cited": [
    134
   ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "status": "FOUND",
+  "found_on": [
+   134
+  ],
+  "blocks": []
  },
  {
   "source": "cards/kinesiology-integrative-physiology-ba.md:6",
@@ -6981,6 +8404,9 @@
   "status": "FOUND",
   "found_on": [
    134
+  ],
+  "blocks": [
+   "p134-b008"
   ]
  },
  {
@@ -6992,6 +8418,9 @@
   "status": "FOUND",
   "found_on": [
    134
+  ],
+  "blocks": [
+   "p134-b007"
   ]
  },
  {
@@ -6999,10 +8428,13 @@
   "quote": "Kinesiology is just gym class or the same as Health and Movement Studies",
   "cited": [
    125,
-   134
+   134,
+   135,
+   136
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/kinesiology-integrative-physiology-ba.md:36",
@@ -7013,7 +8445,8 @@
    134
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/kinesiology-integrative-physiology-ba.md:38",
@@ -7022,7 +8455,8 @@
    171
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/kinesiology-integrative-physiology-ba.md:51",
@@ -7033,6 +8467,9 @@
   "status": "FOUND",
   "found_on": [
    136
+  ],
+  "blocks": [
+   "p136-b004"
   ]
  },
  {
@@ -7044,6 +8481,9 @@
   "status": "FOUND",
   "found_on": [
    136
+  ],
+  "blocks": [
+   "p136-b003"
   ]
  },
  {
@@ -7055,6 +8495,9 @@
   "status": "FOUND",
   "found_on": [
    136
+  ],
+  "blocks": [
+   "p136-b005"
   ]
  },
  {
@@ -7065,7 +8508,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   193,
    194
+  ],
+  "blocks": [
+   "p194-b001"
   ]
  },
  {
@@ -7077,6 +8524,9 @@
   "status": "FOUND",
   "found_on": [
    194
+  ],
+  "blocks": [
+   "p194-b005"
   ]
  },
  {
@@ -7088,6 +8538,9 @@
   "status": "FOUND",
   "found_on": [
    194
+  ],
+  "blocks": [
+   "p194-b005"
   ]
  },
  {
@@ -7103,6 +8556,9 @@
   "status": "FOUND",
   "found_on": [
    134
+  ],
+  "blocks": [
+   "p134-b007"
   ]
  },
  {
@@ -7114,6 +8570,9 @@
   "status": "FOUND",
   "found_on": [
    134
+  ],
+  "blocks": [
+   "p134-b008"
   ]
  },
  {
@@ -7124,7 +8583,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   134,
    135
+  ],
+  "blocks": [
+   "p135-b001"
   ]
  },
  {
@@ -7135,7 +8598,12 @@
   ],
   "status": "FOUND",
   "found_on": [
+   134,
    135
+  ],
+  "blocks": [
+   "p135-b001",
+   "p135-b003"
   ]
  },
  {
@@ -7147,6 +8615,9 @@
   "status": "FOUND",
   "found_on": [
    66
+  ],
+  "blocks": [
+   "p066-b004"
   ]
  },
  {
@@ -7158,6 +8629,9 @@
   "status": "FOUND",
   "found_on": [
    66
+  ],
+  "blocks": [
+   "p066-b005"
   ]
  },
  {
@@ -7169,6 +8643,9 @@
   "status": "FOUND",
   "found_on": [
    134
+  ],
+  "blocks": [
+   "p134-b012"
   ]
  },
  {
@@ -7182,6 +8659,9 @@
   "status": "FOUND",
   "found_on": [
    134
+  ],
+  "blocks": [
+   "p134-b009"
   ]
  },
  {
@@ -7195,6 +8675,9 @@
   "status": "FOUND",
   "found_on": [
    134
+  ],
+  "blocks": [
+   "p134-b011"
   ]
  },
  {
@@ -7208,6 +8691,9 @@
   "status": "FOUND",
   "found_on": [
    134
+  ],
+  "blocks": [
+   "p134-b010"
   ]
  },
  {
@@ -7221,6 +8707,9 @@
   "status": "FOUND",
   "found_on": [
    8
+  ],
+  "blocks": [
+   "p008-b010"
   ]
  },
  {
@@ -7228,10 +8717,13 @@
   "quote": "Kinesiology is just gym class or the same as Health and Movement Studies",
   "cited": [
    125,
-   134
+   134,
+   135,
+   136
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/kinesiology-integrative-physiology-bs.md:36",
@@ -7242,7 +8734,8 @@
    134
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/kinesiology-integrative-physiology-bs.md:38",
@@ -7251,7 +8744,8 @@
    171
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/kinesiology-integrative-physiology-bs.md:51",
@@ -7262,6 +8756,9 @@
   "status": "FOUND",
   "found_on": [
    136
+  ],
+  "blocks": [
+   "p136-b004"
   ]
  },
  {
@@ -7273,6 +8770,9 @@
   "status": "FOUND",
   "found_on": [
    136
+  ],
+  "blocks": [
+   "p136-b003"
   ]
  },
  {
@@ -7284,6 +8784,9 @@
   "status": "FOUND",
   "found_on": [
    136
+  ],
+  "blocks": [
+   "p136-b005"
   ]
  },
  {
@@ -7294,7 +8797,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   193,
    194
+  ],
+  "blocks": [
+   "p194-b001"
   ]
  },
  {
@@ -7306,6 +8813,9 @@
   "status": "FOUND",
   "found_on": [
    194
+  ],
+  "blocks": [
+   "p194-b005"
   ]
  },
  {
@@ -7317,6 +8827,9 @@
   "status": "FOUND",
   "found_on": [
    194
+  ],
+  "blocks": [
+   "p194-b005"
   ]
  },
  {
@@ -7328,6 +8841,9 @@
   "status": "FOUND",
   "found_on": [
    134
+  ],
+  "blocks": [
+   "p134-b011"
   ]
  },
  {
@@ -7338,7 +8854,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   134,
    135
+  ],
+  "blocks": [
+   "p135-b001"
   ]
  },
  {
@@ -7349,7 +8869,12 @@
   ],
   "status": "FOUND",
   "found_on": [
+   134,
    135
+  ],
+  "blocks": [
+   "p135-b001",
+   "p135-b003"
   ]
  },
  {
@@ -7361,6 +8886,9 @@
   "status": "FOUND",
   "found_on": [
    66
+  ],
+  "blocks": [
+   "p066-b004"
   ]
  },
  {
@@ -7372,6 +8900,9 @@
   "status": "FOUND",
   "found_on": [
    66
+  ],
+  "blocks": [
+   "p066-b005"
   ]
  },
  {
@@ -7383,6 +8914,9 @@
   "status": "FOUND",
   "found_on": [
    134
+  ],
+  "blocks": [
+   "p134-b012"
   ]
  },
  {
@@ -7396,6 +8930,9 @@
   "status": "FOUND",
   "found_on": [
    8
+  ],
+  "blocks": [
+   "p008-b010"
   ]
  },
  {
@@ -7406,7 +8943,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   136,
    137
+  ],
+  "blocks": [
+   "p137-b001"
   ]
  },
  {
@@ -7417,7 +8958,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   136,
    137
+  ],
+  "blocks": [
+   "p137-b002"
   ]
  },
  {
@@ -7428,7 +8973,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   136,
    137
+  ],
+  "blocks": [
+   "p137-b003"
   ]
  },
  {
@@ -7440,7 +8989,8 @@
    194
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/latin-ba.md:31",
@@ -7452,7 +9002,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   136,
    137
+  ],
+  "blocks": [
+   "p137-b002"
   ]
  },
  {
@@ -7468,6 +9022,9 @@
    123,
    137,
    138
+  ],
+  "blocks": [
+   "p137-b010"
   ]
  },
  {
@@ -7479,7 +9036,11 @@
   "status": "FOUND",
   "found_on": [
    76,
+   136,
    137
+  ],
+  "blocks": [
+   "p137-b002"
   ]
  },
  {
@@ -7492,6 +9053,9 @@
   "status": "FOUND",
   "found_on": [
    54
+  ],
+  "blocks": [
+   "p054-b006"
   ]
  },
  {
@@ -7504,6 +9068,9 @@
   "status": "FOUND",
   "found_on": [
    187
+  ],
+  "blocks": [
+   "p187-b005"
   ]
  },
  {
@@ -7516,17 +9083,10 @@
   "status": "FOUND",
   "found_on": [
    187
-  ]
- },
- {
-  "source": "cards/latin-ba.md:80",
-  "quote": "The general thesis rules say \\",
-  "cited": [
-   54,
-   187
   ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "blocks": [
+   "p187-b005"
+  ]
  },
  {
   "source": "cards/mathematics-ba.md:6",
@@ -7537,6 +9097,9 @@
   "status": "FOUND",
   "found_on": [
    138
+  ],
+  "blocks": [
+   "p138-b007"
   ]
  },
  {
@@ -7548,6 +9111,9 @@
   "status": "FOUND",
   "found_on": [
    138
+  ],
+  "blocks": [
+   "p138-b008"
   ]
  },
  {
@@ -7559,6 +9125,9 @@
   "status": "FOUND",
   "found_on": [
    138
+  ],
+  "blocks": [
+   "p138-b009"
   ]
  },
  {
@@ -7570,6 +9139,9 @@
   "status": "FOUND",
   "found_on": [
    138
+  ],
+  "blocks": [
+   "p138-b010"
   ]
  },
  {
@@ -7581,6 +9153,9 @@
   "status": "FOUND",
   "found_on": [
    138
+  ],
+  "blocks": [
+   "p138-b006"
   ]
  },
  {
@@ -7593,7 +9168,8 @@
    141
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/mathematics-ba.md:31",
@@ -7607,6 +9183,9 @@
   "status": "FOUND",
   "found_on": [
    139
+  ],
+  "blocks": [
+   "p139-b010"
   ]
  },
  {
@@ -7616,7 +9195,8 @@
    138
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/mathematics-ba.md:32",
@@ -7627,6 +9207,9 @@
   "status": "FOUND",
   "found_on": [
    138
+  ],
+  "blocks": [
+   "p138-b008"
   ]
  },
  {
@@ -7636,7 +9219,8 @@
    139
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/mathematics-ba.md:33",
@@ -7647,6 +9231,9 @@
   "status": "FOUND",
   "found_on": [
    139
+  ],
+  "blocks": [
+   "p139-b003"
   ]
  },
  {
@@ -7663,6 +9250,9 @@
    139,
    140,
    151
+  ],
+  "blocks": [
+   "p139-b003"
   ]
  },
  {
@@ -7674,6 +9264,9 @@
   "status": "FOUND",
   "found_on": [
    138
+  ],
+  "blocks": [
+   "p138-b009"
   ]
  },
  {
@@ -7685,6 +9278,9 @@
   "status": "FOUND",
   "found_on": [
    138
+  ],
+  "blocks": [
+   "p138-b011"
   ]
  },
  {
@@ -7696,6 +9292,9 @@
   "status": "FOUND",
   "found_on": [
    138
+  ],
+  "blocks": [
+   "p138-b012"
   ]
  },
  {
@@ -7706,7 +9305,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   9,
    10
+  ],
+  "blocks": [
+   "p010-b001"
   ]
  },
  {
@@ -7717,7 +9320,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   138,
    139
+  ],
+  "blocks": [
+   "p139-b001"
   ]
  },
  {
@@ -7729,6 +9336,9 @@
   "status": "FOUND",
   "found_on": [
    141
+  ],
+  "blocks": [
+   "p141-b005"
   ]
  },
  {
@@ -7748,6 +9358,7 @@
    108,
    119,
    121,
+   123,
    124,
    128,
    129,
@@ -7758,8 +9369,12 @@
    152,
    158,
    170,
+   175,
    176,
    179
+  ],
+  "blocks": [
+   "p141-b006"
   ]
  },
  {
@@ -7771,6 +9386,9 @@
   "status": "FOUND",
   "found_on": [
    141
+  ],
+  "blocks": [
+   "p141-b012"
   ]
  },
  {
@@ -7782,6 +9400,9 @@
   "status": "FOUND",
   "found_on": [
    141
+  ],
+  "blocks": [
+   "p141-b011"
   ]
  },
  {
@@ -7793,6 +9414,10 @@
   "status": "FOUND",
   "found_on": [
    141
+  ],
+  "blocks": [
+   "p141-b012",
+   "p141-b014"
   ]
  },
  {
@@ -7804,6 +9429,9 @@
   "status": "FOUND",
   "found_on": [
    141
+  ],
+  "blocks": [
+   "p141-b013"
   ]
  },
  {
@@ -7813,7 +9441,8 @@
    141
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/medieval-renaissance-studies-ba.md:54",
@@ -7824,6 +9453,10 @@
   "status": "FOUND",
   "found_on": [
    141
+  ],
+  "blocks": [
+   "p141-b012",
+   "p141-b014"
   ]
  },
  {
@@ -7834,9 +9467,13 @@
   ],
   "status": "FOUND",
   "found_on": [
+   65,
    66,
    89,
    141
+  ],
+  "blocks": [
+   "p141-b013"
   ]
  },
  {
@@ -7848,17 +9485,9 @@
   "status": "FOUND",
   "found_on": [
    141
-  ]
- },
- {
-  "source": "cards/medieval-renaissance-studies-ba.md:73",
-  "quote": "before entering the junior year",
-  "cited": [
-   141
   ],
-  "status": "FOUND",
-  "found_on": [
-   141
+  "blocks": [
+   "p141-b011"
   ]
  },
  {
@@ -7871,6 +9500,9 @@
   "status": "FOUND",
   "found_on": [
    141
+  ],
+  "blocks": [
+   "p141-b015"
   ]
  },
  {
@@ -7883,27 +9515,10 @@
   "status": "FOUND",
   "found_on": [
    187
+  ],
+  "blocks": [
+   "p187-b005"
   ]
- },
- {
-  "source": "cards/medieval-renaissance-studies-ba.md:74",
-  "quote": "Students must file a Senior Thesis application with the Registrar by the last day of the drop/add period in the term in which the project is to be undertaken.\\",
-  "cited": [
-   141,
-   187
-  ],
-  "status": "NOT FOUND",
-  "found_on": []
- },
- {
-  "source": "cards/medieval-renaissance-studies-ba.md:74",
-  "quote": "Senior Thesis projects require a topic, an outline, and a supervising instructor",
-  "cited": [
-   141,
-   187
-  ],
-  "status": "NOT FOUND",
-  "found_on": []
  },
  {
   "source": "cards/music-ba.md:6",
@@ -7914,6 +9529,9 @@
   "status": "FOUND",
   "found_on": [
    142
+  ],
+  "blocks": [
+   "p142-b002"
   ]
  },
  {
@@ -7925,6 +9543,9 @@
   "status": "FOUND",
   "found_on": [
    142
+  ],
+  "blocks": [
+   "p142-b003"
   ]
  },
  {
@@ -7936,6 +9557,9 @@
   "status": "FOUND",
   "found_on": [
    142
+  ],
+  "blocks": [
+   "p142-b004"
   ]
  },
  {
@@ -7947,6 +9571,9 @@
   "status": "FOUND",
   "found_on": [
    142
+  ],
+  "blocks": [
+   "p142-b005"
   ]
  },
  {
@@ -7957,7 +9584,8 @@
    143
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/music-ba.md:23",
@@ -7969,6 +9597,11 @@
   "status": "FOUND",
   "found_on": [
    143
+  ],
+  "blocks": [
+   "p143-b005",
+   "p143-b006",
+   "p143-b008"
   ]
  },
  {
@@ -7978,7 +9611,8 @@
    209
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/music-ba.md:24",
@@ -7989,6 +9623,9 @@
   "status": "FOUND",
   "found_on": [
    209
+  ],
+  "blocks": [
+   "p209-b007"
   ]
  },
  {
@@ -8000,6 +9637,9 @@
   "status": "FOUND",
   "found_on": [
    209
+  ],
+  "blocks": [
+   "p209-b006"
   ]
  },
  {
@@ -8009,7 +9649,8 @@
    91
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/music-ba.md:25",
@@ -8020,6 +9661,9 @@
   "status": "FOUND",
   "found_on": [
    91
+  ],
+  "blocks": [
+   "p091-b004"
   ]
  },
  {
@@ -8029,7 +9673,8 @@
    142
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/music-ba.md:26",
@@ -8040,6 +9685,9 @@
   "status": "FOUND",
   "found_on": [
    142
+  ],
+  "blocks": [
+   "p142-b002"
   ]
  },
  {
@@ -8051,10 +9699,15 @@
   ],
   "status": "FOUND",
   "found_on": [
+   65,
    66,
    89,
    141,
    142
+  ],
+  "blocks": [
+   "p141-b013",
+   "p142-b002"
   ]
  },
  {
@@ -8066,6 +9719,9 @@
   "status": "FOUND",
   "found_on": [
    209
+  ],
+  "blocks": [
+   "p209-b006"
   ]
  },
  {
@@ -8077,6 +9733,9 @@
   "status": "FOUND",
   "found_on": [
    209
+  ],
+  "blocks": [
+   "p209-b006"
   ]
  },
  {
@@ -8088,6 +9747,9 @@
   "status": "FOUND",
   "found_on": [
    209
+  ],
+  "blocks": [
+   "p209-b007"
   ]
  },
  {
@@ -8100,6 +9762,9 @@
   "status": "FOUND",
   "found_on": [
    14
+  ],
+  "blocks": [
+   "p014-b009"
   ]
  },
  {
@@ -8112,6 +9777,9 @@
   "status": "FOUND",
   "found_on": [
    209
+  ],
+  "blocks": [
+   "p209-b007"
   ]
  },
  {
@@ -8123,6 +9791,9 @@
   "status": "FOUND",
   "found_on": [
    146
+  ],
+  "blocks": [
+   "p146-b003"
   ]
  },
  {
@@ -8134,6 +9805,9 @@
   "status": "FOUND",
   "found_on": [
    146
+  ],
+  "blocks": [
+   "p146-b024"
   ]
  },
  {
@@ -8145,6 +9819,9 @@
   "status": "FOUND",
   "found_on": [
    146
+  ],
+  "blocks": [
+   "p146-b002"
   ]
  },
  {
@@ -8155,7 +9832,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   145,
    146
+  ],
+  "blocks": [
+   "p146-b001"
   ]
  },
  {
@@ -8166,7 +9847,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   145,
    146
+  ],
+  "blocks": [
+   "p146-b001"
   ]
  },
  {
@@ -8178,6 +9863,9 @@
   "status": "FOUND",
   "found_on": [
    146
+  ],
+  "blocks": [
+   "p146-b002"
   ]
  },
  {
@@ -8189,6 +9877,9 @@
   "status": "FOUND",
   "found_on": [
    146
+  ],
+  "blocks": [
+   "p146-b002"
   ]
  },
  {
@@ -8200,6 +9891,9 @@
   "status": "FOUND",
   "found_on": [
    146
+  ],
+  "blocks": [
+   "p146-b005"
   ]
  },
  {
@@ -8211,6 +9905,9 @@
   "status": "FOUND",
   "found_on": [
    146
+  ],
+  "blocks": [
+   "p146-b024"
   ]
  },
  {
@@ -8220,7 +9917,8 @@
    146
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/nursing-bs.md:23",
@@ -8231,6 +9929,9 @@
   "status": "FOUND",
   "found_on": [
    146
+  ],
+  "blocks": [
+   "p146-b002"
   ]
  },
  {
@@ -8241,7 +9942,8 @@
    147
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/nursing-bs.md:24",
@@ -8252,7 +9954,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   145,
    146
+  ],
+  "blocks": [
+   "p146-b001"
   ]
  },
  {
@@ -8265,6 +9971,11 @@
   "status": "FOUND",
   "found_on": [
    147
+  ],
+  "blocks": [
+   "p147-b004",
+   "p147-b005",
+   "p147-b006"
   ]
  },
  {
@@ -8274,7 +9985,8 @@
    194
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/nursing-bs.md:26",
@@ -8285,6 +9997,9 @@
   "status": "FOUND",
   "found_on": [
    194
+  ],
+  "blocks": [
+   "p194-b005"
   ]
  },
  {
@@ -8296,6 +10011,9 @@
   "status": "FOUND",
   "found_on": [
    194
+  ],
+  "blocks": [
+   "p194-b005"
   ]
  },
  {
@@ -8308,6 +10026,10 @@
   "status": "FOUND",
   "found_on": [
    134
+  ],
+  "blocks": [
+   "p134-b014",
+   "p134-b015"
   ]
  },
  {
@@ -8319,6 +10041,9 @@
   "status": "FOUND",
   "found_on": [
    146
+  ],
+  "blocks": [
+   "p146-b024"
   ]
  },
  {
@@ -8330,6 +10055,9 @@
   "status": "FOUND",
   "found_on": [
    146
+  ],
+  "blocks": [
+   "p146-b002"
   ]
  },
  {
@@ -8342,6 +10070,7 @@
   "found_on": [
    56,
    88,
+   116,
    117,
    118,
    132,
@@ -8350,6 +10079,11 @@
    158,
    162,
    167
+  ],
+  "blocks": [
+   "p147-b001",
+   "p147-b002",
+   "p147-b007"
   ]
  },
  {
@@ -8361,6 +10095,11 @@
   "status": "FOUND",
   "found_on": [
    147
+  ],
+  "blocks": [
+   "p147-b004",
+   "p147-b005",
+   "p147-b006"
   ]
  },
  {
@@ -8372,6 +10111,9 @@
   "status": "FOUND",
   "found_on": [
    146
+  ],
+  "blocks": [
+   "p146-b025"
   ]
  },
  {
@@ -8382,6 +10124,7 @@
   ],
   "status": "FOUND",
   "found_on": [
+   103,
    104,
    105,
    106,
@@ -8390,8 +10133,12 @@
    127,
    143,
    146,
+   173,
    174,
    178
+  ],
+  "blocks": [
+   "p146-b025"
   ]
  },
  {
@@ -8403,6 +10150,9 @@
   "status": "FOUND",
   "found_on": [
    134
+  ],
+  "blocks": [
+   "p134-b014"
   ]
  },
  {
@@ -8414,6 +10164,10 @@
   "status": "FOUND",
   "found_on": [
    134
+  ],
+  "blocks": [
+   "p134-b014",
+   "p134-b015"
   ]
  },
  {
@@ -8425,6 +10179,9 @@
   "status": "FOUND",
   "found_on": [
    136
+  ],
+  "blocks": [
+   "p136-b003"
   ]
  },
  {
@@ -8437,6 +10194,9 @@
   "status": "FOUND",
   "found_on": [
    147
+  ],
+  "blocks": [
+   "p147-b011"
   ]
  },
  {
@@ -8448,7 +10208,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   147,
    148
+  ],
+  "blocks": [
+   "p148-b002"
   ]
  },
  {
@@ -8459,7 +10223,8 @@
    150
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/philosophy-ba.md:24",
@@ -8471,6 +10236,9 @@
   "status": "FOUND",
   "found_on": [
    148
+  ],
+  "blocks": [
+   "p148-b008"
   ]
  },
  {
@@ -8483,6 +10251,9 @@
   "status": "FOUND",
   "found_on": [
    150
+  ],
+  "blocks": [
+   "p150-b008"
   ]
  },
  {
@@ -8495,6 +10266,9 @@
   "status": "FOUND",
   "found_on": [
    150
+  ],
+  "blocks": [
+   "p150-b011"
   ]
  },
  {
@@ -8504,7 +10278,8 @@
    149
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/philosophy-ba.md:25",
@@ -8515,6 +10290,9 @@
   "status": "FOUND",
   "found_on": [
    149
+  ],
+  "blocks": [
+   "p149-b003"
   ]
  },
  {
@@ -8530,8 +10308,12 @@
    114,
    118,
    119,
+   147,
    148,
    168
+  ],
+  "blocks": [
+   "p148-b001"
   ]
  },
  {
@@ -8543,6 +10325,9 @@
   "status": "FOUND",
   "found_on": [
    151
+  ],
+  "blocks": [
+   "p151-b006"
   ]
  },
  {
@@ -8554,6 +10339,9 @@
   "status": "FOUND",
   "found_on": [
    151
+  ],
+  "blocks": [
+   "p151-b007"
   ]
  },
  {
@@ -8565,6 +10353,9 @@
   "status": "FOUND",
   "found_on": [
    151
+  ],
+  "blocks": [
+   "p151-b008"
   ]
  },
  {
@@ -8576,6 +10367,9 @@
   "status": "FOUND",
   "found_on": [
    151
+  ],
+  "blocks": [
+   "p151-b009"
   ]
  },
  {
@@ -8586,7 +10380,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   150,
    151
+  ],
+  "blocks": [
+   "p151-b005"
   ]
  },
  {
@@ -8598,6 +10396,9 @@
   "status": "FOUND",
   "found_on": [
    151
+  ],
+  "blocks": [
+   "p151-b005"
   ]
  },
  {
@@ -8609,6 +10410,9 @@
   "status": "FOUND",
   "found_on": [
    151
+  ],
+  "blocks": [
+   "p151-b005"
   ]
  },
  {
@@ -8620,6 +10424,9 @@
   "status": "FOUND",
   "found_on": [
    151
+  ],
+  "blocks": [
+   "p151-b010"
   ]
  },
  {
@@ -8629,7 +10436,8 @@
    152
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/physics-ba.md:32",
@@ -8646,6 +10454,7 @@
    73,
    74,
    75,
+   84,
    85,
    86,
    125,
@@ -8655,6 +10464,10 @@
    157,
    158,
    159
+  ],
+  "blocks": [
+   "p152-b001",
+   "p152-b002"
   ]
  },
  {
@@ -8666,6 +10479,9 @@
   "status": "FOUND",
   "found_on": [
    152
+  ],
+  "blocks": [
+   "p152-b012"
   ]
  },
  {
@@ -8677,6 +10493,9 @@
   "status": "FOUND",
   "found_on": [
    151
+  ],
+  "blocks": [
+   "p151-b008"
   ]
  },
  {
@@ -8688,6 +10507,9 @@
   "status": "FOUND",
   "found_on": [
    152
+  ],
+  "blocks": [
+   "p152-b007"
   ]
  },
  {
@@ -8698,7 +10520,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   152,
    153
+  ],
+  "blocks": [
+   "p153-b001"
   ]
  },
  {
@@ -8712,6 +10538,10 @@
   "found_on": [
    102,
    153
+  ],
+  "blocks": [
+   "p153-b005",
+   "p153-b006"
   ]
  },
  {
@@ -8724,6 +10554,9 @@
   "status": "FOUND",
   "found_on": [
    187
+  ],
+  "blocks": [
+   "p187-b003"
   ]
  },
  {
@@ -8735,6 +10568,9 @@
   "status": "FOUND",
   "found_on": [
    153
+  ],
+  "blocks": [
+   "p153-b012"
   ]
  },
  {
@@ -8746,6 +10582,9 @@
   "status": "FOUND",
   "found_on": [
    153
+  ],
+  "blocks": [
+   "p153-b016"
   ]
  },
  {
@@ -8753,21 +10592,27 @@
   "quote": "Political science is just opinions and debate",
   "cited": [
    153,
-   155
+   155,
+   156
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/political-science-ba.md:24",
   "quote": "methods of data collection and analysis",
   "cited": [
    153,
-   155
+   155,
+   156
   ],
   "status": "FOUND",
   "found_on": [
    155
+  ],
+  "blocks": [
+   "p155-b005"
   ]
  },
  {
@@ -8782,7 +10627,11 @@
    73,
    134,
    153,
+   160,
    161
+  ],
+  "blocks": [
+   "p153-b014"
   ]
  },
  {
@@ -8794,6 +10643,9 @@
   "status": "FOUND",
   "found_on": [
    187
+  ],
+  "blocks": [
+   "p187-b003"
   ]
  },
  {
@@ -8806,6 +10658,10 @@
   "status": "FOUND",
   "found_on": [
    156
+  ],
+  "blocks": [
+   "p156-b012",
+   "p156-b014"
   ]
  },
  {
@@ -8818,6 +10674,9 @@
   "status": "FOUND",
   "found_on": [
    156
+  ],
+  "blocks": [
+   "p156-b013"
   ]
  },
  {
@@ -8829,7 +10688,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   156,
    157
+  ],
+  "blocks": [
+   "p157-b001"
   ]
  },
  {
@@ -8840,17 +10703,8 @@
    159
   ],
   "status": "NOT FOUND",
-  "found_on": []
- },
- {
-  "source": "cards/psychology-ba.md:28",
-  "quote": "that satisfies the Core quantitative literacy skill",
-  "cited": [
-   156,
-   159
-  ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/psychology-ba.md:31",
@@ -8862,7 +10716,8 @@
    159
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/psychology-ba.md:64",
@@ -8873,6 +10728,10 @@
   "status": "FOUND",
   "found_on": [
    156
+  ],
+  "blocks": [
+   "p156-b012",
+   "p156-b014"
   ]
  },
  {
@@ -8884,6 +10743,10 @@
   "status": "FOUND",
   "found_on": [
    156
+  ],
+  "blocks": [
+   "p156-b012",
+   "p156-b014"
   ]
  },
  {
@@ -8895,6 +10758,9 @@
   "status": "FOUND",
   "found_on": [
    159
+  ],
+  "blocks": [
+   "p159-b013"
   ]
  },
  {
@@ -8906,6 +10772,9 @@
   "status": "FOUND",
   "found_on": [
    156
+  ],
+  "blocks": [
+   "p156-b013"
   ]
  },
  {
@@ -8913,11 +10782,15 @@
   "quote": "Prerequisites: 111 and Mat 217. Should be completed before junior year",
   "cited": [
    156,
+   157,
    159
   ],
-  "status": "FOUND ELSEWHERE",
+  "status": "FOUND",
   "found_on": [
    157
+  ],
+  "blocks": [
+   "p157-b010"
   ]
  },
  {
@@ -8925,11 +10798,16 @@
   "quote": "220 before the end of the junior year",
   "cited": [
    156,
+   157,
    159
   ],
   "status": "FOUND",
   "found_on": [
    156
+  ],
+  "blocks": [
+   "p156-b012",
+   "p156-b014"
   ]
  },
  {
@@ -8941,6 +10819,9 @@
   "status": "FOUND",
   "found_on": [
    159
+  ],
+  "blocks": [
+   "p159-b011"
   ]
  },
  {
@@ -8952,6 +10833,9 @@
   "status": "FOUND",
   "found_on": [
    159
+  ],
+  "blocks": [
+   "p159-b013"
   ]
  },
  {
@@ -8963,6 +10847,9 @@
   "status": "FOUND",
   "found_on": [
    158
+  ],
+  "blocks": [
+   "p158-b006"
   ]
  },
  {
@@ -8974,6 +10861,9 @@
   "status": "FOUND",
   "found_on": [
    158
+  ],
+  "blocks": [
+   "p158-b002"
   ]
  },
  {
@@ -8985,6 +10875,9 @@
   "status": "FOUND",
   "found_on": [
    157
+  ],
+  "blocks": [
+   "p157-b008"
   ]
  },
  {
@@ -8992,11 +10885,15 @@
   "quote": "Not open to students with prior credit in Bio 161 or equivalent",
   "cited": [
    66,
+   156,
    157
   ],
   "status": "FOUND",
   "found_on": [
    66
+  ],
+  "blocks": [
+   "p066-b005"
   ]
  },
  {
@@ -9004,11 +10901,15 @@
   "quote": "some other Biology course with animal emphasis",
   "cited": [
    66,
+   156,
    157
   ],
-  "status": "FOUND ELSEWHERE",
+  "status": "FOUND",
   "found_on": [
    156
+  ],
+  "blocks": [
+   "p156-b013"
   ]
  },
  {
@@ -9022,6 +10923,9 @@
   "status": "FOUND",
   "found_on": [
    156
+  ],
+  "blocks": [
+   "p156-b014"
   ]
  },
  {
@@ -9035,6 +10939,9 @@
   "status": "FOUND",
   "found_on": [
    156
+  ],
+  "blocks": [
+   "p156-b015"
   ]
  },
  {
@@ -9048,6 +10955,9 @@
   "status": "FOUND",
   "found_on": [
    8
+  ],
+  "blocks": [
+   "p008-b010"
   ]
  },
  {
@@ -9060,19 +10970,8 @@
    159
   ],
   "status": "NOT FOUND",
-  "found_on": []
- },
- {
-  "source": "cards/psychology-bs.md:31",
-  "quote": "that satisfies the Core quantitative literacy skill",
-  "cited": [
-   156,
-   157,
-   158,
-   159
-  ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/psychology-bs.md:34",
@@ -9080,10 +10979,12 @@
   "cited": [
    8,
    12,
-   156
+   156,
+   157
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/psychology-bs.md:67",
@@ -9094,6 +10995,10 @@
   "status": "FOUND",
   "found_on": [
    156
+  ],
+  "blocks": [
+   "p156-b012",
+   "p156-b014"
   ]
  },
  {
@@ -9105,6 +11010,10 @@
   "status": "FOUND",
   "found_on": [
    156
+  ],
+  "blocks": [
+   "p156-b012",
+   "p156-b014"
   ]
  },
  {
@@ -9117,6 +11026,9 @@
   "status": "FOUND",
   "found_on": [
    159
+  ],
+  "blocks": [
+   "p159-b013"
   ]
  },
  {
@@ -9128,6 +11040,9 @@
   "status": "FOUND",
   "found_on": [
    156
+  ],
+  "blocks": [
+   "p156-b015"
   ]
  },
  {
@@ -9142,6 +11057,9 @@
   "status": "FOUND",
   "found_on": [
    157
+  ],
+  "blocks": [
+   "p157-b010"
   ]
  },
  {
@@ -9156,6 +11074,10 @@
   "status": "FOUND",
   "found_on": [
    156
+  ],
+  "blocks": [
+   "p156-b012",
+   "p156-b014"
   ]
  },
  {
@@ -9167,6 +11089,9 @@
   "status": "FOUND",
   "found_on": [
    159
+  ],
+  "blocks": [
+   "p159-b011"
   ]
  },
  {
@@ -9178,6 +11103,9 @@
   "status": "FOUND",
   "found_on": [
    159
+  ],
+  "blocks": [
+   "p159-b013"
   ]
  },
  {
@@ -9189,6 +11117,9 @@
   "status": "FOUND",
   "found_on": [
    158
+  ],
+  "blocks": [
+   "p158-b006"
   ]
  },
  {
@@ -9200,6 +11131,9 @@
   "status": "FOUND",
   "found_on": [
    158
+  ],
+  "blocks": [
+   "p158-b002"
   ]
  },
  {
@@ -9211,6 +11145,9 @@
   "status": "FOUND",
   "found_on": [
    157
+  ],
+  "blocks": [
+   "p157-b008"
   ]
  },
  {
@@ -9222,6 +11159,9 @@
   "status": "FOUND",
   "found_on": [
    66
+  ],
+  "blocks": [
+   "p066-b004"
   ]
  },
  {
@@ -9234,6 +11174,9 @@
   "status": "FOUND",
   "found_on": [
    8
+  ],
+  "blocks": [
+   "p008-b010"
   ]
  },
  {
@@ -9246,6 +11189,9 @@
   "status": "FOUND",
   "found_on": [
    160
+  ],
+  "blocks": [
+   "p160-b005"
   ]
  },
  {
@@ -9256,7 +11202,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   159,
    160
+  ],
+  "blocks": [
+   "p160-b004"
   ]
  },
  {
@@ -9268,6 +11218,9 @@
   "status": "FOUND",
   "found_on": [
    160
+  ],
+  "blocks": [
+   "p160-b004"
   ]
  },
  {
@@ -9279,6 +11232,9 @@
   "status": "FOUND",
   "found_on": [
    160
+  ],
+  "blocks": [
+   "p160-b004"
   ]
  },
  {
@@ -9290,6 +11246,9 @@
   "status": "FOUND",
   "found_on": [
    160
+  ],
+  "blocks": [
+   "p160-b004"
   ]
  },
  {
@@ -9300,7 +11259,8 @@
    160
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/race-and-ethnic-studies-minor.md:26",
@@ -9312,8 +11272,15 @@
   "status": "FOUND",
   "found_on": [
    6,
+   11,
    12,
+   159,
    160
+  ],
+  "blocks": [
+   "p160-b002",
+   "p160-b004",
+   "p160-b006"
   ]
  },
  {
@@ -9324,7 +11291,8 @@
    161
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/race-and-ethnic-studies-minor.md:27",
@@ -9335,7 +11303,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   159,
    160
+  ],
+  "blocks": [
+   "p160-b004"
   ]
  },
  {
@@ -9346,7 +11318,8 @@
    161
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/race-and-ethnic-studies-minor.md:48",
@@ -9358,6 +11331,9 @@
   "status": "FOUND",
   "found_on": [
    160
+  ],
+  "blocks": [
+   "p160-b005"
   ]
  },
  {
@@ -9369,6 +11345,9 @@
   "status": "FOUND",
   "found_on": [
    160
+  ],
+  "blocks": [
+   "p160-b006"
   ]
  },
  {
@@ -9380,6 +11359,9 @@
   "status": "FOUND",
   "found_on": [
    160
+  ],
+  "blocks": [
+   "p160-b005"
   ]
  },
  {
@@ -9392,6 +11374,9 @@
   "status": "FOUND",
   "found_on": [
    11
+  ],
+  "blocks": [
+   "p011-b003"
   ]
  },
  {
@@ -9403,7 +11388,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   11,
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -9416,6 +11405,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b015"
   ]
  },
  {
@@ -9428,6 +11420,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -9439,7 +11434,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   11,
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -9450,7 +11449,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   160,
    161
+  ],
+  "blocks": [
+   "p161-b004"
   ]
  },
  {
@@ -9459,10 +11462,12 @@
   "cited": [
    6,
    157,
-   161
+   161,
+   162
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/sociology-ba.md:27",
@@ -9470,11 +11475,15 @@
   "cited": [
    6,
    157,
-   161
+   161,
+   162
   ],
   "status": "FOUND",
   "found_on": [
    161
+  ],
+  "blocks": [
+   "p161-b008"
   ]
  },
  {
@@ -9484,7 +11493,8 @@
    162
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/sociology-ba.md:28",
@@ -9495,6 +11505,9 @@
   "status": "FOUND",
   "found_on": [
    162
+  ],
+  "blocks": [
+   "p162-b008"
   ]
  },
  {
@@ -9505,7 +11518,8 @@
    162
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/sociology-ba.md:62",
@@ -9519,7 +11533,11 @@
    73,
    134,
    153,
+   160,
    161
+  ],
+  "blocks": [
+   "p161-b005"
   ]
  },
  {
@@ -9531,6 +11549,9 @@
   "status": "FOUND",
   "found_on": [
    163
+  ],
+  "blocks": [
+   "p163-b005"
   ]
  },
  {
@@ -9542,6 +11563,9 @@
   "status": "FOUND",
   "found_on": [
    163
+  ],
+  "blocks": [
+   "p163-b006"
   ]
  },
  {
@@ -9553,7 +11577,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   162,
    163
+  ],
+  "blocks": [
+   "p163-b001"
   ]
  },
  {
@@ -9565,6 +11593,9 @@
   "status": "FOUND",
   "found_on": [
    161
+  ],
+  "blocks": [
+   "p161-b006"
   ]
  },
  {
@@ -9576,6 +11607,9 @@
   "status": "FOUND",
   "found_on": [
    168
+  ],
+  "blocks": [
+   "p168-b004"
   ]
  },
  {
@@ -9587,6 +11621,9 @@
   "status": "FOUND",
   "found_on": [
    168
+  ],
+  "blocks": [
+   "p168-b006"
   ]
  },
  {
@@ -9599,6 +11636,9 @@
   "status": "FOUND",
   "found_on": [
    168
+  ],
+  "blocks": [
+   "p168-b007"
   ]
  },
  {
@@ -9610,7 +11650,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   168,
    169
+  ],
+  "blocks": [
+   "p169-b002"
   ]
  },
  {
@@ -9621,7 +11665,8 @@
    168
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/spanish-ba.md:26",
@@ -9633,6 +11678,9 @@
   "status": "FOUND",
   "found_on": [
    167
+  ],
+  "blocks": [
+   "p167-b025"
   ]
  },
  {
@@ -9645,26 +11693,35 @@
   "status": "FOUND",
   "found_on": [
    168
+  ],
+  "blocks": [
+   "p168-b004"
   ]
  },
  {
   "source": "cards/spanish-ba.md:27",
   "quote": "You have to study abroad to be a Spanish major",
   "cited": [
-   168
+   168,
+   169
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/spanish-ba.md:27",
   "quote": "Majors and minors are encouraged to participate in an off-campus study program in a Spanish-speaking area if at all possible",
   "cited": [
-   168
+   168,
+   169
   ],
   "status": "FOUND",
   "found_on": [
    168
+  ],
+  "blocks": [
+   "p168-b007"
   ]
  },
  {
@@ -9676,7 +11733,8 @@
    170
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/spanish-ba.md:28",
@@ -9689,6 +11747,9 @@
   "status": "FOUND",
   "found_on": [
    170
+  ],
+  "blocks": [
+   "p170-b011"
   ]
  },
  {
@@ -9704,14 +11765,19 @@
    114,
    118,
    119,
+   147,
    148,
    168
+  ],
+  "blocks": [
+   "p168-b004"
   ]
  },
  {
   "source": "cards/spanish-ba.md:79",
   "quote": "Students with more than one year of high school foreign language experience and who wish to continue that same language at Hanover MUST take the placement test administered by the Department of Modern Languages and Culture before enrolling in a language course",
   "cited": [
+   112,
    167,
    168
   ],
@@ -9719,34 +11785,46 @@
   "found_on": [
    118,
    167
+  ],
+  "blocks": [
+   "p167-b025"
   ]
  },
  {
   "source": "cards/spanish-ba.md:79",
   "quote": "Students who have had two years or less of high school Spanish can place into 115, 116, 217, 219 or above 219. Students who have had three years or more of high school Spanish must start at 116 or above depending upon placement test results",
   "cited": [
+   112,
    167,
    168
   ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "status": "FOUND",
+  "found_on": [
+   167
+  ],
+  "blocks": []
  },
  {
   "source": "cards/spanish-ba.md:79",
   "quote": "one or more years",
   "cited": [
+   112,
    167,
    168
   ],
-  "status": "FOUND ELSEWHERE",
+  "status": "FOUND",
   "found_on": [
    112
+  ],
+  "blocks": [
+   "p112-b004"
   ]
  },
  {
   "source": "cards/spanish-ba.md:79",
   "quote": "more than one year",
   "cited": [
+   112,
    167,
    168
   ],
@@ -9754,6 +11832,9 @@
   "found_on": [
    118,
    167
+  ],
+  "blocks": [
+   "p167-b025"
   ]
  },
  {
@@ -9765,6 +11846,9 @@
   "status": "FOUND",
   "found_on": [
    168
+  ],
+  "blocks": [
+   "p168-b003"
   ]
  },
  {
@@ -9777,6 +11861,9 @@
   "found_on": [
    112,
    168
+  ],
+  "blocks": [
+   "p168-b003"
   ]
  },
  {
@@ -9789,6 +11876,9 @@
   "status": "FOUND",
   "found_on": [
    168
+  ],
+  "blocks": [
+   "p168-b005"
   ]
  },
  {
@@ -9801,6 +11891,11 @@
   "status": "FOUND",
   "found_on": [
    98
+  ],
+  "blocks": [
+   "p098-b003",
+   "p098-b005",
+   "p098-b006"
   ]
  },
  {
@@ -9813,6 +11908,9 @@
   "status": "FOUND",
   "found_on": [
    168
+  ],
+  "blocks": [
+   "p168-b006"
   ]
  },
  {
@@ -9824,6 +11922,9 @@
   "status": "FOUND",
   "found_on": [
    171
+  ],
+  "blocks": [
+   "p171-b003"
   ]
  },
  {
@@ -9835,6 +11936,9 @@
   "status": "FOUND",
   "found_on": [
    170
+  ],
+  "blocks": [
+   "p170-b013"
   ]
  },
  {
@@ -9846,6 +11950,9 @@
   "status": "FOUND",
   "found_on": [
    170
+  ],
+  "blocks": [
+   "p170-b013"
   ]
  },
  {
@@ -9856,7 +11963,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   170,
    171
+  ],
+  "blocks": [
+   "p171-b001"
   ]
  },
  {
@@ -9868,6 +11979,9 @@
   "status": "FOUND",
   "found_on": [
    171
+  ],
+  "blocks": [
+   "p171-b002"
   ]
  },
  {
@@ -9879,6 +11993,9 @@
   "status": "FOUND",
   "found_on": [
    171
+  ],
+  "blocks": [
+   "p171-b002"
   ]
  },
  {
@@ -9886,21 +12003,27 @@
   "quote": "Sports management is about coaching and training athletes",
   "cited": [
    135,
-   170
+   170,
+   171
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/sports-management-ba.md:29",
   "quote": "a specialized education in the business of sports",
   "cited": [
    135,
-   170
+   170,
+   171
   ],
   "status": "FOUND",
   "found_on": [
    170
+  ],
+  "blocks": [
+   "p170-b013"
   ]
  },
  {
@@ -9911,10 +12034,14 @@
    70,
    71,
    90,
-   139
+   139,
+   140,
+   157,
+   171
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/sports-management-ba.md:31",
@@ -9923,7 +12050,8 @@
    171
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/sports-management-ba.md:31",
@@ -9933,7 +12061,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   170,
    171
+  ],
+  "blocks": [
+   "p171-b001"
   ]
  },
  {
@@ -9944,7 +12076,8 @@
    171
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/sports-management-ba.md:64",
@@ -9955,18 +12088,10 @@
   "status": "FOUND",
   "found_on": [
    171
-  ]
- },
- {
-  "source": "cards/sports-management-ba.md:105",
-  "quote": "The Sports Management major lists SMGT 357 and SMGT 412. Its choice list includes KIP 324, Principles of Strength and Conditioning. The catalogue lists COM 246 as Writing for PR and Advertising",
-  "cited": [
-   81,
-   135,
-   170
   ],
-  "status": "NOT FOUND",
-  "found_on": []
+  "blocks": [
+   "p171-b004"
+  ]
  },
  {
   "source": "cards/statistics-minor.md:6",
@@ -9977,6 +12102,9 @@
   "status": "FOUND",
   "found_on": [
    138
+  ],
+  "blocks": [
+   "p138-b012"
   ]
  },
  {
@@ -9988,6 +12116,9 @@
   "status": "FOUND",
   "found_on": [
    138
+  ],
+  "blocks": [
+   "p138-b006"
   ]
  },
  {
@@ -9999,6 +12130,9 @@
   "status": "FOUND",
   "found_on": [
    138
+  ],
+  "blocks": [
+   "p138-b006"
   ]
  },
  {
@@ -10009,7 +12143,8 @@
    52
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/statistics-minor.md:25",
@@ -10018,7 +12153,8 @@
    138
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/statistics-minor.md:25",
@@ -10029,6 +12165,9 @@
   "status": "FOUND",
   "found_on": [
    138
+  ],
+  "blocks": [
+   "p138-b006"
   ]
  },
  {
@@ -10040,7 +12179,8 @@
    57
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/statistics-minor.md:27",
@@ -10052,6 +12192,10 @@
   "status": "FOUND",
   "found_on": [
    139
+  ],
+  "blocks": [
+   "p139-b007",
+   "p139-b009"
   ]
  },
  {
@@ -10064,6 +12208,9 @@
   "status": "FOUND",
   "found_on": [
    138
+  ],
+  "blocks": [
+   "p138-b011"
   ]
  },
  {
@@ -10075,6 +12222,7 @@
   "status": "FOUND",
   "found_on": [
    54,
+   57,
    58,
    61,
    66,
@@ -10086,9 +12234,14 @@
    119,
    122,
    138,
+   147,
    148,
    153,
    173
+  ],
+  "blocks": [
+   "p138-b011",
+   "p138-b012"
   ]
  },
  {
@@ -10100,7 +12253,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   10,
    11
+  ],
+  "blocks": [
+   "p011-b003"
   ]
  },
  {
@@ -10113,6 +12270,9 @@
   "status": "FOUND",
   "found_on": [
    11
+  ],
+  "blocks": [
+   "p011-b003"
   ]
  },
  {
@@ -10124,7 +12284,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   11,
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -10137,6 +12301,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -10148,6 +12315,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b015"
   ]
  },
  {
@@ -10158,7 +12328,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   171,
    172
+  ],
+  "blocks": [
+   "p172-b001"
   ]
  },
  {
@@ -10170,6 +12344,9 @@
   "status": "FOUND",
   "found_on": [
    172
+  ],
+  "blocks": [
+   "p172-b001"
   ]
  },
  {
@@ -10181,6 +12358,9 @@
   "status": "FOUND",
   "found_on": [
    172
+  ],
+  "blocks": [
+   "p172-b003"
   ]
  },
  {
@@ -10190,7 +12370,8 @@
    41
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/sustainability-studies-ba.md:33",
@@ -10200,7 +12381,8 @@
    41
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/sustainability-studies-ba.md:66",
@@ -10211,6 +12393,9 @@
   "status": "FOUND",
   "found_on": [
    172
+  ],
+  "blocks": [
+   "p172-b003"
   ]
  },
  {
@@ -10222,6 +12407,9 @@
   "status": "FOUND",
   "found_on": [
    172
+  ],
+  "blocks": [
+   "p172-b001"
   ]
  },
  {
@@ -10233,6 +12421,9 @@
   "status": "FOUND",
   "found_on": [
    173
+  ],
+  "blocks": [
+   "p173-b008"
   ]
  },
  {
@@ -10244,6 +12435,9 @@
   "status": "FOUND",
   "found_on": [
    172
+  ],
+  "blocks": [
+   "p172-b002"
   ]
  },
  {
@@ -10255,6 +12449,9 @@
   "status": "FOUND",
   "found_on": [
    173
+  ],
+  "blocks": [
+   "p173-b019"
   ]
  },
  {
@@ -10267,6 +12464,9 @@
   "found_on": [
    156,
    173
+  ],
+  "blocks": [
+   "p173-b020"
   ]
  },
  {
@@ -10278,6 +12478,9 @@
   "status": "FOUND",
   "found_on": [
    173
+  ],
+  "blocks": [
+   "p173-b021"
   ]
  },
  {
@@ -10289,6 +12492,7 @@
   "status": "FOUND",
   "found_on": [
    54,
+   57,
    58,
    61,
    66,
@@ -10300,9 +12504,13 @@
    119,
    122,
    138,
+   147,
    148,
    153,
    173
+  ],
+  "blocks": [
+   "p173-b022"
   ]
  },
  {
@@ -10314,6 +12522,9 @@
   "status": "FOUND",
   "found_on": [
    177
+  ],
+  "blocks": [
+   "p177-b002"
   ]
  },
  {
@@ -10324,7 +12535,8 @@
    177
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/theatre-ba.md:24",
@@ -10336,6 +12548,9 @@
   "status": "FOUND",
   "found_on": [
    173
+  ],
+  "blocks": [
+   "p173-b023"
   ]
  },
  {
@@ -10348,6 +12563,9 @@
   "status": "FOUND",
   "found_on": [
    177
+  ],
+  "blocks": [
+   "p177-b002"
   ]
  },
  {
@@ -10357,7 +12575,8 @@
    174
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/theatre-ba.md:25",
@@ -10368,6 +12587,9 @@
   "status": "FOUND",
   "found_on": [
    174
+  ],
+  "blocks": [
+   "p174-b004"
   ]
  },
  {
@@ -10380,6 +12602,9 @@
   "status": "FOUND",
   "found_on": [
    91
+  ],
+  "blocks": [
+   "p091-b004"
   ]
  },
  {
@@ -10392,6 +12617,9 @@
   "status": "FOUND",
   "found_on": [
    93
+  ],
+  "blocks": [
+   "p093-b005"
   ]
  },
  {
@@ -10404,6 +12632,9 @@
   "found_on": [
    156,
    173
+  ],
+  "blocks": [
+   "p173-b020"
   ]
  },
  {
@@ -10415,6 +12646,9 @@
   "status": "FOUND",
   "found_on": [
    177
+  ],
+  "blocks": [
+   "p177-b006"
   ]
  },
  {
@@ -10426,6 +12660,9 @@
   "status": "FOUND",
   "found_on": [
    177
+  ],
+  "blocks": [
+   "p177-b007"
   ]
  },
  {
@@ -10437,6 +12674,9 @@
   "status": "FOUND",
   "found_on": [
    177
+  ],
+  "blocks": [
+   "p177-b008"
   ]
  },
  {
@@ -10448,6 +12688,9 @@
   "status": "FOUND",
   "found_on": [
    177
+  ],
+  "blocks": [
+   "p177-b009"
   ]
  },
  {
@@ -10458,7 +12701,8 @@
    182
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/theological-studies-ba.md:27",
@@ -10470,6 +12714,9 @@
   "status": "FOUND",
   "found_on": [
    181
+  ],
+  "blocks": [
+   "p181-b002"
   ]
  },
  {
@@ -10482,6 +12729,9 @@
   "status": "FOUND",
   "found_on": [
    181
+  ],
+  "blocks": [
+   "p181-b009"
   ]
  },
  {
@@ -10493,6 +12743,9 @@
   "status": "FOUND",
   "found_on": [
    177
+  ],
+  "blocks": [
+   "p177-b007"
   ]
  },
  {
@@ -10506,6 +12759,9 @@
   "status": "FOUND",
   "found_on": [
    182
+  ],
+  "blocks": [
+   "p182-b006"
   ]
  },
  {
@@ -10519,7 +12775,11 @@
   "status": "FOUND",
   "found_on": [
    6,
+   11,
    12
+  ],
+  "blocks": [
+   "p012-b012"
   ]
  },
  {
@@ -10531,6 +12791,9 @@
   "status": "FOUND",
   "found_on": [
    182
+  ],
+  "blocks": [
+   "p182-b005"
   ]
  },
  {
@@ -10542,7 +12805,8 @@
    182
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/world-religions-minor.md:26",
@@ -10551,7 +12815,8 @@
    182
   ],
   "status": "NOT FOUND",
-  "found_on": []
+  "found_on": [],
+  "blocks": []
  },
  {
   "source": "cards/world-religions-minor.md:26",
@@ -10562,6 +12827,9 @@
   "status": "FOUND",
   "found_on": [
    182
+  ],
+  "blocks": [
+   "p182-b005"
   ]
  },
  {
@@ -10573,6 +12841,10 @@
   "status": "FOUND",
   "found_on": [
    182
+  ],
+  "blocks": [
+   "p182-b005",
+   "p182-b006"
   ]
  },
  {
@@ -10584,6 +12856,10 @@
   "status": "FOUND",
   "found_on": [
    182
+  ],
+  "blocks": [
+   "p182-b005",
+   "p182-b006"
   ]
  },
  {
@@ -10595,6 +12871,10 @@
   "status": "FOUND",
   "found_on": [
    182
+  ],
+  "blocks": [
+   "p182-b005",
+   "p182-b006"
   ]
  },
  {
@@ -10607,6 +12887,9 @@
   "status": "FOUND",
   "found_on": [
    11
+  ],
+  "blocks": [
+   "p011-b003"
   ]
  },
  {
@@ -10618,7 +12901,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   11,
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -10631,6 +12918,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b015"
   ]
  },
  {
@@ -10643,6 +12933,9 @@
   "status": "FOUND",
   "found_on": [
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  },
  {
@@ -10654,7 +12947,11 @@
   ],
   "status": "FOUND",
   "found_on": [
+   11,
    12
+  ],
+  "blocks": [
+   "p012-b013"
   ]
  }
 ]

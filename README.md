@@ -233,3 +233,10 @@ When the automatic converter cannot read a card line but the card text plainly s
   the code; judge on 5 disputed readings. Record and fixes: `results/gpt-review-2026-12-01/README.md`.
 - Engine: minor notes now print; `min_at_level` accepts `"with": [line ids]` to count another line's course
   (Engineering Science "four of the six elective units"). Oracle checks the same.
+
+## Structured catalogue (Dec 1, 2026)
+- `data/2026-27/catalogue-2026-27.json` (pages > blocks with ids like `p142-b002`, positions, table cells) and
+  `catalogue-2026-27.md` (same text, a heading and link per PDF page). Built from the same PDF (sha 2dbd9518...).
+  Checked against the pdftotext copy: 104,671 words, the only differences are hyphens the plain text drops at line
+  ends. `tests/check_quotes.py` now reads the JSON and records the block id where each quote is found.
+- Use the .md file when giving the catalogue to GPT or a judge: page headings make citations unambiguous.
