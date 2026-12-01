@@ -23,5 +23,21 @@ for i, m in enumerate(alt):
     u = re.search(r"(?<![\d.])(0?\.\d+|\d) (?:units?|credits?)\b", body)
     if re.match(r"(Offered|Prerequisite|Partially|Satisfies)\b", m.group(3).strip()): continue  # a note line ("PLS 160. Offered in alternate years."), not a title
     out.setdefault(f"{m.group(1)} {m.group(2)}", {"title": m.group(3).strip(), "units": float(u.group(1)) if u else 1.0})
+# Third style: a title-only entry in a department's course section ("GEO 471 Senior Thesis", "ECO 260 Special Topics"),
+# printed with no description. Kept so a program that names one is not told the course is missing. Only lines within 12
+# lines of a described course of the same department count, so course names in lists elsewhere are not picked up.
+# Units: p.54 "Unless otherwise stated, courses listed carry one unit"; "Directed Study courses (307, 1/2 unit; 370, one unit)".
+_lines = text.split("\n")
+_desc = {}
+for _i, _l in enumerate(_lines):
+    _m = entry.match(_l.replace("\f", ""))
+    if _m: _desc.setdefault(_m.group(1), []).append(_i)
+for _i, _l in enumerate(_lines):
+    _l2 = _l.replace("\f", "")
+    _m = re.match(r"^([A-Z]{2,4}) (\d{3}[A-Z]?) ([A-Z][^\n]{2,60})$", _l2)
+    if not _m or " - " in _l2: continue
+    _code = f"{_m.group(1)} {_m.group(2)}"
+    if _code in out or not any(abs(_j - _i) <= 12 for _j in _desc.get(_m.group(1), [])): continue
+    out[_code] = {"title": _m.group(3).strip().rstrip(":"), "units": 0.5 if _m.group(2) == "307" else 1.0, "title_only": True}
 json.dump(out, open(sys.argv[2], "w"), indent=1)
 print(len(out), "courses;", sum(v["units"] != 1 for v in out.values()), "with units other than 1")

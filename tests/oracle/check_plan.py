@@ -44,7 +44,8 @@ Rules checked (source in brackets):
   Exam units     CLA 499 0.5 and GEO 496 0.25, worked out from the program totals (unit-overrides.json)
   Pairs          at most one course of each catalogue "not open to students with prior credit in" / "cannot receive credit for
                  both" pair; "open only to first-year students" in Year 1; "may not be taken after" order (exclusions.json)
-  Choices        no course needing permission, taught off campus or abroad, with travel, or in another language,
+  Choices        no Special Topics, Directed/Independent Study, internship, thesis or practicum course unless a program
+                 names it; no course needing permission, taught off campus or abroad, with travel, or in another language,
                  unless the program names it or draws from its department (restricted-courses.json)
 Usage: python3 tests/oracle/check_plan.py plan.json   (exit 0 = no problems)
 """
@@ -72,6 +73,7 @@ for a, b in CROSS:  # a cross-listed course shares its prerequisite
 NOT_FOR_MAJOR = load("not-for-major.json")
 RESTRICTED = {c for c in load("restricted-courses.json") if not c.startswith("_")}
 EXCL = load("exclusions.json")
+TOPIC = re.compile(r"directed study|internship|special topics|senior thesis|independent study|practicum|student teaching|tutorial", re.I)
 GENERIC = re.compile(r"directed study|internship|special topics|senior thesis|independent study|research|practicum|student teaching|tutorial|topics in", re.I)
 
 PLACEHOLDERS = {}  # set per plan: unnamed required courses ("INS 901"), with their units
@@ -314,6 +316,10 @@ def check(plan):
             p.append(f"choice: {c} needs permission, travel, off-campus study or another language, and no program names it")
         o = OFF.get(c) or {}
         if o.get("pattern") == "rare" and c not in allowed_named: p.append(f"choice: {c} is rarely offered and no program names it")
+        # topic-varies and placement courses (Special Topics 160/260/360, Directed or Independent Study, internships, theses,
+        # practica, student teaching, tutorials) need a topic or a placement: only when a program names them
+        if c not in allowed_named and c not in PLACEHOLDERS and TOPIC.search((CAT.get(c) or CORE.get(c) or {}).get("title") or ""):
+            p.append(f"choice: {c} ({(CAT.get(c) or CORE.get(c))['title']}) is a special-topics, directed-study or placement course and no program names it")
 
     # --- term plan ---
     terms = plan.get("terms")

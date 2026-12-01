@@ -211,3 +211,9 @@ When the automatic converter cannot read a card line but the card text plainly s
   - Open questions 30-35 added to docs/registrar-questions.md, and each also prints in the affected plans.
   - Checks: 202 plans clean; 24/24 and 79/79 planted faults caught; check_plans passed; totals check and requirements
     map rebuilt.
+- Title-only courses (Nov 30, 2026): the catalogue prints 113 courses with a number and title only (Special Topics,
+  Directed Study, Senior Thesis, Internship). scripts/build-catalogue-courses.py now keeps them (1 unit; Directed Study
+  307 = 0.5, p.54), so a major that names one (GEO 471, CLA 471, GNDS 471, ARTD 471) no longer gets a false "NO
+  CATALOGUE ENTRY" warning. They stay out of automatic choices (engine rule unchanged), and the oracle now checks
+  that no Special Topics, Directed/Independent Study, internship, thesis or practicum course is planned unless a
+  program names it. Tests: 202 plans clean; 24/24 and 80/80 planted faults caught.

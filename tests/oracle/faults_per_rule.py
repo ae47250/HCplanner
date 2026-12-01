@@ -212,6 +212,7 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("prerequisite:", B, lambda d: d.update(taken=[c for c in d["taken"] if c != "BUSN 211"])),
     ("needs permission, travel", B, lambda d: add_course(d, "ENG 350", yr(d, 3, "Fall"))),
     ("is rarely offered", B, f_rare),
+    ("is a special-topics, directed-study or placement course", B, lambda d: add_course(d, "ECO 260", yr(d, 3, "Fall"))),
     ("term plan: missing", B, lambda d: d.update(terms=None)),
     ("placed twice", B, f_placed_twice),
     ("is not placed in any term", B, f_not_placed),

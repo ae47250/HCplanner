@@ -3730,5 +3730,570 @@
  "SJ 412": {
   "title": "Project Implementation",
   "units": 1.0
+ },
+ "ANTH 260": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "ARTD 360": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "ARTD 471": {
+  "title": "Senior Thesis",
+  "units": 1.0,
+  "title_only": true
+ },
+ "ARTH 260": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "ARTH 357": {
+  "title": "Internship",
+  "units": 1.0,
+  "title_only": true
+ },
+ "ARTH 360": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "ARTH 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "ARTH 471": {
+  "title": "Senior Thesis",
+  "units": 1.0,
+  "title_only": true
+ },
+ "BUSN 260": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "BUSN 307": {
+  "title": "Directed Study",
+  "units": 0.5,
+  "title_only": true
+ },
+ "BUSN 360": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "BUSN 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "CHE 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "CLA 160": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "CLA 260": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "CLA 360": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "CLA 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "CLA 471": {
+  "title": "Senior Thesis",
+  "units": 1.0,
+  "title_only": true
+ },
+ "COM 160": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "COM 260": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "COM 307": {
+  "title": "Directed Study",
+  "units": 0.5,
+  "title_only": true
+ },
+ "COM 360": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "COM 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "COM 471": {
+  "title": "Senior Thesis",
+  "units": 1.0,
+  "title_only": true
+ },
+ "CS 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "CS 471": {
+  "title": "Senior Thesis",
+  "units": 1.0,
+  "title_only": true
+ },
+ "DSCI 471": {
+  "title": "Senior Thesis",
+  "units": 1.0,
+  "title_only": true
+ },
+ "ECO 160": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "ECO 260": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "ECO 360": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "ECO 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "EDU 307": {
+  "title": "Directed Study",
+  "units": 0.5,
+  "title_only": true
+ },
+ "EDU 360": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "EDU 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "EDU 471": {
+  "title": "Senior Thesis",
+  "units": 1.0,
+  "title_only": true
+ },
+ "ENGR 307": {
+  "title": "Directed Study",
+  "units": 0.5,
+  "title_only": true
+ },
+ "ENG 160": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "ENG 260": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "ENG 307": {
+  "title": "Directed Study",
+  "units": 0.5,
+  "title_only": true
+ },
+ "ENG 360": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "ENG 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "ENV 260": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "ENV 360": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "ENV 307": {
+  "title": "Directed Study",
+  "units": 0.5,
+  "title_only": true
+ },
+ "ENV 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "FRE 260": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "FRE 307": {
+  "title": "Directed Study",
+  "units": 0.5,
+  "title_only": true
+ },
+ "FRE 360": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "FRE 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "GNDS 260": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "GNDS 360": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "GNDS 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "GNDS 471": {
+  "title": "Senior Thesis",
+  "units": 1.0,
+  "title_only": true
+ },
+ "GEO 160": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "GEO 307": {
+  "title": "Directed Study",
+  "units": 0.5,
+  "title_only": true
+ },
+ "GEO 360": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "GEO 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "GEO 471": {
+  "title": "Senior Thesis",
+  "units": 1.0,
+  "title_only": true
+ },
+ "GER 260": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "GER 307": {
+  "title": "Directed Study",
+  "units": 0.5,
+  "title_only": true
+ },
+ "GER 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "GRE 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "HMS 260": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "HMS 360": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "HMS 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "HMS 457": {
+  "title": "Internship",
+  "units": 1.0,
+  "title_only": true
+ },
+ "HMS 471": {
+  "title": "Senior Thesis",
+  "units": 1.0,
+  "title_only": true
+ },
+ "HIS 160": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "HIS 360": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "INS 370": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "KIP 260": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "KIP 360": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "KIP 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "LAT 307": {
+  "title": "Directed Study",
+  "units": 0.5,
+  "title_only": true
+ },
+ "LAT 360": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "LAT 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "MAT 160": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "MAT 260": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "MAT 471": {
+  "title": "Senior Thesis",
+  "units": 1.0,
+  "title_only": true
+ },
+ "MUS 260": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "NUR 260": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "PHI 160": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "PHI 260": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "PHI 360": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "PHI 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "PHY 260": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "PHY 360": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "PHY 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "PHY 471": {
+  "title": "Senior Thesis",
+  "units": 1.0,
+  "title_only": true
+ },
+ "PLS 160": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "PLS 260": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "PLS 360": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "PLS 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "PSY 160": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "PSY 260": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "PSY 360": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "PSY 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "PSY 457": {
+  "title": "Internship",
+  "units": 1.0,
+  "title_only": true
+ },
+ "PSY 471": {
+  "title": "Senior Thesis",
+  "units": 1.0,
+  "title_only": true
+ },
+ "SOC 160": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "SOC 260": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "SOC 457": {
+  "title": "Internship",
+  "units": 1.0,
+  "title_only": true
+ },
+ "SPA 160": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "SPA 360": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "SPA 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "THR 160": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "THR 260": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "THR 360": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "THR 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
+ },
+ "THS 160": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "THS 260": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "THS 360": {
+  "title": "Special Topics",
+  "units": 1.0,
+  "title_only": true
+ },
+ "THS 370": {
+  "title": "Directed Study",
+  "units": 1.0,
+  "title_only": true
  }
 }
