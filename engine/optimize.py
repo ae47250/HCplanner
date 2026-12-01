@@ -394,7 +394,7 @@ if not major.get("no_term_plan"):
     P += pulp.lpSum(units(c) * x[c] for c in universe if not _may_ok(c)) <= 30.5 - _rep + OVER
     P.setObjective(P.objective + 100 * OVER)
 
-P.solve(pulp.HiGHS(msg=False, gapRel=0))  # gapRel=0: solve to the true best, so the small tie-breaks are honoured
+P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1))  # threads=1: same plan on every machine; gapRel=0: solve to the true best, so the small tie-breaks are honoured
 if pulp.LpStatus[P.status] != "Optimal" and DROPPED and "--keep-hard" not in sys.argv:
     # leaving those courses out made the plan impossible (e.g. Nursing needs APHY 201 because KIP 230 clashes with KIP 162):
     # plan again with them allowed; they are then flagged in the notes
@@ -496,6 +496,8 @@ if _PJ:
         "no_term_plan": bool(major.get("no_term_plan")) or "--no-schedule" in sys.argv,
         "over_four_years": ((OVER.value() or 0) if OVER is not None else 0) if sched_rows is None else 0,
         "overload": any(str(n_).startswith("OVERLOAD") for n_ in sched_notes),
+        # the course set is valid but no four-year term placement exists (the plan says so and shows no terms)
+        "no_schedule_fit": sched_rows is None and not major.get("no_term_plan") and "--no-schedule" not in sys.argv,
     }, open(_PJ, "w"), indent=1)
 
 # --- Advisor notes: everything in this plan that rests on an assumption or an open question ---

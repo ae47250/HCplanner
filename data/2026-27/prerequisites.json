@@ -866,7 +866,8 @@
   "text": "CHE 185, PHY 185, MAT 121",
   "all_of": [
    [
-    "PHY 185"
+    "PHY 185",
+    "PHY 186"
    ],
    [
     "MAT 121"
@@ -875,13 +876,18 @@
     "CHE 185"
    ]
   ],
-  "unparsed": []
+  "unparsed": [],
+  "assumed": [
+   "The catalogue names PHY 185; the planner also accepts PHY 186 (the calculus-based course the Chemistry majors allow instead). Registrar question 41."
+  ],
+  "hand_checked": true
  },
  "CHE 312": {
   "text": "CHE 185, PHY 185, MAT 121",
   "all_of": [
    [
-    "PHY 185"
+    "PHY 185",
+    "PHY 186"
    ],
    [
     "MAT 121"
@@ -890,7 +896,11 @@
     "CHE 185"
    ]
   ],
-  "unparsed": []
+  "unparsed": [],
+  "assumed": [
+   "The catalogue names PHY 185; the planner also accepts PHY 186 (the calculus-based course the Chemistry majors allow instead). Registrar question 41."
+  ],
+  "hand_checked": true
  },
  "CHE 314": {
   "text": "CHE 222",

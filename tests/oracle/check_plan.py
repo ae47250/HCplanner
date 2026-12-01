@@ -341,7 +341,7 @@ def check(plan):
     # --- term plan ---
     terms = plan.get("terms")
     if terms is None:
-        if not plan.get("no_term_plan") and not plan.get("over_four_years"): p.append("term plan: missing")
+        if not plan.get("no_term_plan") and not plan.get("over_four_years") and not plan.get("no_schedule_fit"): p.append("term plan: missing")
         return p
     when, piece_terms = {}, {}
     for i, t in enumerate(terms):

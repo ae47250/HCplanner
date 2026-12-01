@@ -254,3 +254,20 @@ Checked each finding against the current code; fixed and covered by a planted fa
 - German majors: GER 222, 243, 322, 343 (taught in English) no longer count as courses in German.
 Kept as a planner choice: ECO 113/114 by Year 2 and PSY 220 by Year 2 are planning targets (the catalogue recommends them).
 Not done: the Music ensemble route for the Core LA area (an extra option, not an error).
+
+## Input sweep and screen-agreement test (Dec 1, 2026)
+- `python3 tests/sweep.py` runs 1,467 combinations through the live-site path (planner, then the independent checker):
+  every major and version x 3 math levels x Core-overlap setting x 2 entry years; every minor with 8 majors; the
+  certificate with every major; 150 random mixes of two minors, certificate, entry year 2026-2030, language. Result:
+  1,454 pass, 13 refused as they should be (a minor in the major's own discipline), 0 fail. `results/sweep.jsonl`.
+- The first run found 6 failures, now fixed:
+  - Chemistry BA/BS with the Physics minor had no plan: CHE 311/312 name PHY 185 only, and every 300-level physics
+    course needs PHY 186 (185 and 186 cannot both be taken). PHY 186 now also satisfies CHE 311/312 (judgement;
+    Registrar question 41).
+  - 5 heavy combinations (two minors) whose course set fits no four-year schedule were refused as "checker rejects";
+    they now come back as a plan that says no four-year schedule fits (`no_schedule_fit`), as the form already showed.
+- `node tests/check_parity.mjs` checks that the local planner, the live ChatGPT tool and the ChatGPT form show the
+  same plan, free-course number, "at most" wording, courses and advisor notes (12 samples). The first run found the
+  live site placing courses in different terms than the local copy for 2 samples (equal solutions, solver ties);
+  both solvers now run single-threaded and to the exact best, so the same inputs give the same plan everywhere.
+- To-do list: `docs/todo.md`.

@@ -348,7 +348,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     pace.append(1.0 * (rhi - rlo))
     # free courses go to Fall/Winter first; the one-course Spring/May terms only take what does not fit (my preference)
     P += 50 * beyond + pulp.lpSum(pen) + 0.3 * pulp.lpSum(gap) + 2.0 * Lmax + 0.3 * pulp.lpSum(f[t] for t in T if terms[t][0] == "Spring/May") + pulp.lpSum(pace)
-    P.solve(pulp.HiGHS(msg=False))
+    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1))  # one thread, solved to the best: the same inputs give the same plan on every machine (Dec 1 2026: live and local differed)
     if pulp.LpStatus[P.status] != "Optimal":
         return None, ["SCHEDULE: no four-year placement satisfies the load limits, prerequisite order and term limits for this course set. "
                       "Needs a course in a Summer term, an overload approval, or a different course choice."]

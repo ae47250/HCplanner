@@ -122,6 +122,11 @@ HAND = {
     "BIO 221": {"all_of": [["BIO 185"], ["CHE 161"]], "assumed": ["Catalogue (L3236) allows CHE 161 at the same time; the plan puts it earlier."]},
     "CHE 409": {"all_of": [["CHE 309"]], "unparsed_add": ["senior standing"], "assumed": ["Catalogue: '0.50 unit of either 308 or 309'. CHE 309 is 0.5 unit; CHE 308 is 0.25, so it would take two terms of 308. The planner plans CHE 309."]},
     "CHE 472": {"unparsed_add": ["senior standing"]},
+    # Judgement (Dec 1 2026 sweep): the Chemistry majors accept PHY 185 or 186 as the second physics course (p.73), but
+    # CHE 311/312 name only PHY 185, which made a Chemistry major with the Physics minor impossible (every 300-level
+    # physics course needs PHY 186, and 185 and 186 cannot both be taken). Read as either; Registrar question 41.
+    "CHE 311": {"all_of": [["PHY 185", "PHY 186"], ["MAT 121"], ["CHE 185"]], "assumed": ["The catalogue names PHY 185; the planner also accepts PHY 186 (the calculus-based course the Chemistry majors allow instead). Registrar question 41."]},
+    "CHE 312": {"all_of": [["PHY 185", "PHY 186"], ["MAT 121"], ["CHE 185"]], "assumed": ["The catalogue names PHY 185; the planner also accepts PHY 186 (the calculus-based course the Chemistry majors allow instead). Registrar question 41."]},
     # two-term theses: the second half follows the first in a later term (GPT audit Dec 1 2026: same-term halves passed)
     "PHY 409": {"all_of": [["PHY 408"]], "assumed": ["PHY 408 and 409 are 'a two-semester equivalent of 471', so 409 comes in a later term."]},
     "ENV 409": {"all_of": [["ENV 408"]], "assumed": ["ENV 408 and 409 are the two halves of one senior thesis, so 409 comes in a later term."]},

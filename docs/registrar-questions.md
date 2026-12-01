@@ -110,6 +110,8 @@ Each entry: the question, where it comes from, and what HCplanner does until it 
 
 40. **Environmental Studies minor** (p.110): "three electives from at least two different academic divisions". What are Hanover's academic divisions, and which division is each of ANTH, BIO, BUSN, ECO, ENG, GEO, PHI, PLS in? HCplanner checks two departments and prints a note.
 
+41. **CHE 311 and CHE 312 prerequisites** (pp.73-75): they name PHY 185 (algebra-based), but the Chemistry majors accept PHY 185 or PHY 186 (calculus-based), and the two cannot both be taken. Does PHY 186 satisfy CHE 311/312? HCplanner accepts either; read literally, a Chemistry major could not add the Physics minor (every 300-level physics course needs PHY 186).
+
 ## F. Data the planner needs (not wording questions)
 
 23. **Which term each course is actually offered** (two or three years of class schedules). HCplanner assumes any

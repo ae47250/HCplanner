@@ -1,0 +1,16 @@
+# HCplanner to-do list
+
+Goal: make HCplanner as trustworthy and accurate as it can be, apart from the questions only the Registrar can answer
+(`docs/registrar-questions.md`, on hold). Items come from what worked in EconPlanner and PathFinder (review of Dec 1, 2026).
+Replace a line's status when it changes; do not add a second line below it.
+
+| # | Item | Why it matters | Who | Status |
+|---|---|---|---|---|
+| 1 | Compare HCplanner with Hanover's own degree audit (MyHanover What-If) for 4-6 majors, de-identified | The Registrar's audit is the closest thing to a right answer; it may settle some Registrar questions without asking (PathFinder `docs/PURDUE_OFFICIAL_AUDIT_INTAKE.md`) | Agust supplies audits (needs his MyHanover access; student records do not pass through Claude); Claude compares and fixes | Maybe; not started |
+| 2 | Add the real 2026-27 class schedule as evidence of when courses are offered | Terms now come only from catalogue wording such as "offered every other year" (EconPlanner `policy/schedules/`) | Agust sends the schedule; Claude builds it in | Not started |
+| 3 | Plan for students who have already started: completed courses, AP/transfer credit, standing | Most advising is for current students; HCplanner plans only for a new first-year student (EconPlanner's 50 fictional test students) | Claude | Not started |
+| 4 | Run thousands of input combinations through the independent checker | 202 fixed plans were checked; many combinations never were (EconPlanner `tests/economics-properties.test.js`) | Claude | Done Dec 1: `tests/sweep.py`, 1,467 combinations, 1,454 pass, 13 correctly refused (minor in the major's own discipline), 0 fail. First run found 6 failures, fixed (see README) |
+| 5 | Check that engine, live site and the ChatGPT tool show the same plan, numbers and notes | Nothing tested that every screen agrees (EconPlanner report-consistency test) | Claude | Done Dec 1: `tests/check_parity.mjs`, 12 samples; first run found live and local plans differing (solver ties), fixed |
+| 6 | Yearly catalogue update checklist and reminder (2027-28 catalogue) | HCplanner covers 2026-27 only; nothing says when it goes stale (PathFinder May 20 rollover) | Claude | Not started |
+| 7 | Advisor review: an advisor checks real plans for 3-4 majors before the Provost sees it | No human expert has reviewed plans yet | Agust | Not started |
+| 8 | Registrar questions (40) | Rules the catalogue leaves unclear; each prints in the plans it affects | Agust decides when | On hold |
