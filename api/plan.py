@@ -1,4 +1,4 @@
-"""POST /api/plan  {major, track?, math?, major_knowledge_overlap?, multi_knowledge?, entry_year?, hs_language? ("none"|"some"|"three_plus"), minors? (up to two minor ids), certificate? (certificate id), completed? (course codes already done or in progress), transfer_units?, next_year? (1-4), next_term? (Fall|Winter|Spring)}  (GET with the same names as query parameters also works)."""
+"""POST /api/plan  {major, track?, math?, major_knowledge_overlap?, multi_knowledge?, entry_year?, hs_language? ("none"|"some"|"three_plus"), minors? (up to two minor ids), certificate? (certificate id), completed? (course codes already done or in progress), transfer_units?, next_year? (1-4), next_term? (Fall|Winter|Spring), hanover_start? (fall of first Hanover term), transfer_core? (Core area codes, one per transfer unit), transfer_courses? (completed courses taken elsewhere)}  (GET with the same names as query parameters also works)."""
 from http.server import BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 import json, os, sys
@@ -24,7 +24,8 @@ class handler(BaseHTTPRequestHandler):
         status, body = run_plan(p.get("major"), p.get("track"), p.get("math") or "basic",
                                 _bool(p.get("major_knowledge_overlap"), False), _bool(p.get("multi_knowledge"), False),
                                 p.get("entry_year") or 2026, _bool(p.get("schedule"), True), p.get("hs_language"), p.get("minors"), p.get("certificate"),
-                                p.get("completed"), p.get("transfer_units") or 0, p.get("next_year"), p.get("next_term"))
+                                p.get("completed"), p.get("transfer_units") or 0, p.get("next_year"), p.get("next_term"),
+                                hanover_start=p.get("hanover_start"), transfer_core=p.get("transfer_core"), transfer_courses=p.get("transfer_courses"))
         self._send(status, body)
 
     def do_GET(self):
