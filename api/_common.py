@@ -165,6 +165,8 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     unk = re.search(r"^UNKNOWN COMPLETED COURSE\(S\): (.*)$", r.stdout, re.M)
     if unk:
         return 400, {"error": unk.group(1)}
+    if m and r.returncode != 0:  # the engine stopped part-way: the plan text would be cut off (no notes), so it is not shown
+        return 500, {"error": "The planner stopped before finishing this plan. Please tell your advisor or try another choice.", "detail": r.stderr.strip().split("\n")[-1][:200]}
     if not m:
         if done or transfer_units:
             return 422, {"error": "With these completed courses the planner finds no way to finish this major (and the Core and any chosen minor). "

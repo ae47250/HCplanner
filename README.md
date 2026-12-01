@@ -298,5 +298,8 @@ Not done: the Music ensemble route for the Core LA area (an extra option, not an
   could not record lesson terms already taken, so the rest never fit; (4) the "fits in four years" room check ignored
   the terms already past. Found but not a defect: a student who lists only required courses and leaves out
   electives has too few units counted; the no-schedule note now says to add them.
+- The screen-agreement test then found Nursing's plan cut off before its advisor notes (a crash in the new
+  catalogue-year note, only for majors with no term plan; the API still returned the partial plan). Fixed, and the
+  API now refuses any plan the planner did not finish, so the sweep and parity tests catch such a crash.
 - Not covered: deciding which AP or transfer credit Hanover accepts (the Registrar decides; enter the result), grades,
   and the student's own catalogue year (see above).

@@ -536,6 +536,7 @@ if _PJ:
 
 # --- Advisor notes: everything in this plan that rests on an assumption or an open question ---
 notes = []
+ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
 if ENTRY < 2026:
     notes.append(f"CATALOGUE YEAR: the student first enrolled in Fall {ENTRY}. The catalogue says the Hanover Core and degree requirements that apply are those of the catalogue for the year the student first enrolled ({ENTRY}-{str(ENTRY + 1)[2:]}), and the major's requirements are those of the catalogue in effect when the major was declared (catalogue p.1). This plan uses the 2026-27 catalogue only; check every difference with the advisor or the Registrar.")
 if DONE or TRANSFER or START:
