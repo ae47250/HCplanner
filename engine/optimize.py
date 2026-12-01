@@ -117,9 +117,10 @@ for s in ALL_SLOTS:
         universe |= {c for term in g for c in term}
 universe = sorted(universe)
 _unknown = [c for c in DONE if c not in set(universe)]
-if _unknown:  # a completed course must be a Hanover course in this catalogue; other credit goes in --transfer-units
-    print("UNKNOWN COMPLETED COURSE(S): " + ", ".join(_unknown) + " are not courses in the 2026-27 catalogue. Enter credit with no Hanover course number as transfer units.")
-    sys.exit(2)
+if _unknown:  # not in this catalogue: an older Hanover course, or a typo. Counted as 1 unit toward the 35 only, with a note
+    DONE = [c for c in DONE if c not in _unknown]; DONE_SET = set(DONE)
+    for c in _unknown: DONE_TIMES.pop(c, None)
+    TRANSFER += len(_unknown)
 areas = lambda c: (CORE.get(c) or {}).get("areas", [])
 
 P = pulp.LpProblem("hcplanner", pulp.LpMinimize)
@@ -164,6 +165,9 @@ P.setObjective(P.objective + 0.0005 * pulp.lpSum(x[c] for c in universe if c in 
 # tie-break: prefer an option open to everyone over one with a permission, GPA or admission condition (e.g. BUSN 329 over BUSN 357)
 _COND = re.compile(r"permission|gpa|admission|admitted|consent|approval|scholar", re.I)
 P.setObjective(P.objective + 0.0003 * pulp.lpSum(x[c] for c in universe if any(_COND.search(u_) for u_ in (PREREQ.get(c) or {}).get("unparsed", []))))
+# a course that is a prerequisite of one already completed (MAT 113 after MAT 121) is planned only if nothing else will do
+BELOW_DONE = {o: c for c in DONE_SET for g in (PREREQ.get(c) or {}).get("all_of", []) for o in g if isinstance(o, str) and o in x and o not in DONE_SET}
+P.setObjective(P.objective + 0.002 * pulp.lpSum(x[o] for o in BELOW_DONE))
 
 # BIO 161 is "For prospective pre-health-profession students and natural science majors" (catalogue p.66): it is not
 # picked to fill a Core area unless a program names it; it can still be taken as a prerequisite (e.g. for BIO 221)
@@ -508,6 +512,8 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
             cap = 1.0 if kind == "Spring/May" else 4.0
             u = sum(0.5 if c == "FY 101" else units(c.rsplit(" (", 1)[0]) if c.endswith(")") and c.rsplit(" (", 1)[0] in REPEAT else 0.25 if c.endswith(")") else units(c) for c in here)
             print(f"  Year {yr + 1} {kind:10} {cal}: {', '.join(here) or '-':58}  {u:g} required + {fr:g} free = {u + fr:g} of {cap:g}")
+    else:  # say why right under the heading, not only in the notes
+        print("  (none: " + next((n_.replace("SCHEDULE: ", "") for n_ in (sched_notes or []) if n_.startswith("SCHEDULE:")), "no four-year placement fits; see ADVISOR NOTES") + ")")
 
 # --- Machine-readable plan for the independent oracle (tests/oracle/check_plan.py) ---
 _PJ = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--plan-json=")), None)
@@ -538,7 +544,7 @@ if _PJ:
 notes = []
 ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
 if ENTRY < 2026:
-    notes.append(f"CATALOGUE YEAR: the student first enrolled in Fall {ENTRY}. The catalogue says the Hanover Core and degree requirements that apply are those of the catalogue for the year the student first enrolled ({ENTRY}-{str(ENTRY + 1)[2:]}), and the major's requirements are those of the catalogue in effect when the major was declared (catalogue p.1). This plan uses the 2026-27 catalogue only; check every difference with the advisor or the Registrar.")
+    notes.append(f"CATALOGUE YEAR: the student first enrolled in Fall {ENTRY}. The catalogue says the Hanover Core and degree requirements that apply are those of the catalogue for the year the student first enrolled ({ENTRY}-{str(ENTRY + 1)[2:]}), and the major's requirements are those of the catalogue in effect when the major was declared (catalogue p.1). This plan uses the 2026-27 catalogue only; check every difference with the advisor or the Registrar. A transfer student whose first Hanover term is later follows the catalogue of that year.")
 if DONE or TRANSFER or START:
     _T = ["Fall", "Winter", "Spring/May"]
     _counts = {c: (ms or ks) for c, u, ms, ks, sk, conf in rows}
@@ -557,6 +563,10 @@ if DONE or TRANSFER or START:
     for c in DONE:
         for g in (PREREQ.get(c) or {}).get("all_of", []):
             if not any(o in DONE_SET or PLACEMENT_OK.get(o) for o in g): _nopre.append(f"{c} (listed prerequisite: {' or '.join(g)})"); break
+    if _unknown: notes.append("NOT IN THE 2026-27 CATALOGUE: " + ", ".join(_unknown) + f" (counted as {len(_unknown)} unit(s) toward the 35 only; it fills no requirement here). "
+                              "If it is a typo, correct it. If it is a Hanover course from an earlier catalogue, ask the Registrar what it counts as now.")
+    _below = sorted(o for o in BELOW_DONE if x[o].value() > 0.5)
+    if _below: notes.append("PLANNED BELOW A COMPLETED COURSE: " + "; ".join(f"{o} is a prerequisite of {BELOW_DONE[o]}, which is already done" for o in _below) + ". No other course fills its requirement in this plan; ask the advisor whether the completed course can count instead.")
     if _nopre: notes.append("TAKEN WITHOUT THE LISTED PREREQUISITE: " + "; ".join(_nopre) + ". Not a problem for the plan (the course is done), but check with the advisor that later courses that build on it are fine.")
 def _prog_of(ms):  # which programs a course counts toward, from its requirement labels
     out = []
@@ -593,10 +603,10 @@ for c, u, ms, ks, sk, conf in rows:
     elif c in NODESC or (c not in CATALOGUE_COURSES and c != "FY 101"):
         notes.append(f"NO CATALOGUE ENTRY: {c} is named by a program in this plan but has no course description in the 2026-27 catalogue (units assumed 1.0). Confirm with the Registrar that it is offered.")
 for c, u, ms, ks, sk, conf in rows:
-    if c in OFFCAMPUS:
+    if c in OFFCAMPUS and c not in DONE_SET:  # a completed course needs no travel warning
         notes.append(f"OFF-CAMPUS / TRAVEL: {c} - catalogue: \"{'; '.join(_RJ[c]['why'].values())[:180]}\". It costs travel and may need an application; the program names it and no campus course fills the same line.")
 for c, u, ms, ks, sk, conf in rows:
-    for pu in (PREREQ.get(c) or {}).get("unparsed", []):
+    for pu in ((PREREQ.get(c) or {}).get("unparsed", []) if c not in DONE_SET else []):  # already taken: nothing to confirm
         notes.append(f"PREREQUISITE NOT CHECKED: {c} - {pu}. Student must confirm they qualify.")
 for c, u, ms, ks, sk, conf in rows:
     for a in (PREREQ.get(c) or {}).get("assumed", []):

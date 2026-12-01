@@ -162,13 +162,10 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     except subprocess.TimeoutExpired:
         return 504, {"error": "The planner took too long for this major. Try again."}
     m = re.search(r"units used = ([\d.]+).*FREE COURSES = ([\d.-]+)", r.stdout)
-    unk = re.search(r"^UNKNOWN COMPLETED COURSE\(S\): (.*)$", r.stdout, re.M)
-    if unk:
-        return 400, {"error": unk.group(1)}
     if m and r.returncode != 0:  # the engine stopped part-way: the plan text would be cut off (no notes), so it is not shown
         return 500, {"error": "The planner stopped before finishing this plan. Please tell your advisor or try another choice.", "detail": r.stderr.strip().split("\n")[-1][:200]}
     if not m:
-        if done or transfer_units:
+        if (done or transfer_units) and "Infeasible" in r.stderr:  # the solver proved there is no plan; any other stop is our fault, not the student's
             return 422, {"error": "With these completed courses the planner finds no way to finish this major (and the Core and any chosen minor). "
                                   "A completed course may close one the program requires (for example \"not open to students with credit in ...\"), "
                                   "or the requirements cannot all be met. Check the completed list with the advisor.", "detail": r.stderr.strip().split("\n")[-1][:200]}
@@ -207,7 +204,8 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     free_now = float(m.group(2)); over_now = float(over.group(1)) if over else 0
     if (free_now < 0 or over_now > 0) and not major_knowledge_overlap:
         # the cautious reading does not fit: also show what happens if the Registrar lets courses count for both
-        st2, b2 = run_plan(major, track, math, True, multi_knowledge, entry_year, schedule, hs_language, minors, certificate)
+        st2, b2 = run_plan(major, track, math, True, multi_knowledge, entry_year, schedule, hs_language, minors, certificate,
+                           completed, transfer_units, next_year, next_term)  # same student, only the overlap reading changes
         if st2 == 200:
             alt = {"free_courses": b2["free_courses"], "fits_four_years": b2["over_four_years"] == 0 and b2["free_courses"] >= 0}
     return 200, {"major": major, "name": spec.get("name", major), "track": track, "math_placement": math, "if_core_overlap_allowed": alt,

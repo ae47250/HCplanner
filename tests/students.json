@@ -210,7 +210,7 @@
   },
   {
    "id": "S13",
-   "who": "A course that is not in the catalogue",
+   "who": "A course that is not in the catalogue: counted as general credit with a warning (changed Dec 1 after the blind review: older-catalogue Hanover courses were being refused)",
    "input": {
     "major": "economics-ba",
     "math": "basic",
@@ -219,8 +219,10 @@
     "next_term": "Fall"
    },
    "expect": {
-    "status": 400,
-    "error": "ENG 110"
+    "status": 200,
+    "notes": [
+     "NOT IN THE 2026-27 CATALOGUE"
+    ]
    }
   },
   {
@@ -378,6 +380,62 @@
     "status": 200,
     "not_notes": [
      "FEW COURSES ENTERED"
+    ]
+   }
+  },
+  {
+   "id": "S23",
+   "who": "Passed Calculus I (MAT 121) already: precalculus (MAT 113) must not be planned (blind review)",
+   "input": {
+    "major": "economics-ba",
+    "math": "calc",
+    "major_knowledge_overlap": false,
+    "completed": "FY 101, ECO 113, ECO 114, MAT 121, ENG 173, SPA 115, SPA 116, HIS 172, PSY 111",
+    "entry_year": 2025,
+    "next_year": 2,
+    "next_term": "Fall"
+   },
+   "expect": {
+    "status": 200,
+    "never_in_terms": [
+     "MAT 113"
+    ]
+   }
+  },
+  {
+   "id": "S24",
+   "who": "Lists a course from an older catalogue (ECO 215): counted as general credit, not refused (blind review)",
+   "input": {
+    "major": "economics-ba",
+    "math": "basic",
+    "completed": "ECO 113, ECO 114, MAT 101, ENG 176, PSY 111, SPA 115, SPA 116, HIS 215, THS 172, PHI 165, SOC 164, ECO 215",
+    "entry_year": 2025,
+    "next_year": 2,
+    "next_term": "Winter"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "NOT IN THE 2026-27 CATALOGUE: ECO 215"
+    ]
+   }
+  },
+  {
+   "id": "S25",
+   "who": "Senior with off-campus ECO 331 done: no travel or prerequisite warning about finished courses (blind review)",
+   "input": {
+    "major": "economics-ba",
+    "math": "basic",
+    "completed": "ECO 113, ECO 114, ECO 331, BUSN 211, MAT 101",
+    "entry_year": 2026,
+    "next_year": 2,
+    "next_term": "Fall"
+   },
+   "expect": {
+    "status": 200,
+    "not_notes": [
+     "OFF-CAMPUS / TRAVEL: ECO 331",
+     "PREREQUISITE NOT CHECKED: BUSN 211"
     ]
    }
   }

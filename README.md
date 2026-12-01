@@ -305,5 +305,11 @@ Not done: the Music ensemble route for the Core LA area (an extra option, not an
   past Fall and Winter; Spring/May left out because it is optional), the plan says so at the top and asks whether
   courses are missing. The 2-unit margin is a judgement. Tested: S21 (2 courses at Year 2 Winter) gets it; S22 (12
   units) and all 144 follow-the-plan students do not.
+- Blind "is it any good" review (Dec 1; reviewer saw only the code and the question). Fixed, each with a student in
+  tests/students.json that fails on the old code and passes now: a student who passed Calculus I was told to take
+  precalculus (S23); a course from an older catalogue refused the whole plan (now counted as general credit with a
+  note, S24, S13 changed accordingly); travel and prerequisite warnings for courses already finished (S25). Also fixed
+  without a student: the "if the Registrar allows" number ignored completed courses; an empty term plan now says why
+  under its heading; an engine crash is no longer reported as "no way to finish with these courses".
 - Not covered: deciding which AP or transfer credit Hanover accepts (the Registrar decides; enter the result), grades,
   and the student's own catalogue year (see above).
