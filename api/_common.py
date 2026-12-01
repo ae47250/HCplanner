@@ -5,6 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUTO = {os.path.basename(f)[:-5]: f for f in glob.glob(os.path.join(ROOT, "data/2026-27/majors-auto/*.json"))}
 HAND = {os.path.basename(f)[:-5]: f for f in glob.glob(os.path.join(ROOT, "data/2026-27/majors/*.json"))}
 MINORS = {os.path.basename(f)[:-5]: f for f in glob.glob(os.path.join(ROOT, "data/2026-27/minors/*.json"))}
+CERTS = {os.path.basename(f)[:-5]: f for f in glob.glob(os.path.join(ROOT, "data/2026-27/certificates/*.json"))}
 MATH = ("basic", "precalc", "calc")
 ADDITIONS = json.load(open(os.path.join(ROOT, "data/2026-27/major-additions.json")))
 
@@ -63,7 +64,11 @@ def list_minors():
     return out
 
 
-def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, multi_knowledge=False, entry_year=2026, schedule=True, hs_language=None, minors=None):
+def list_certificates():
+    return [{"id": cid, "name": json.load(open(f))["name"], "source": json.load(open(f)).get("source")} for cid, f in sorted(CERTS.items())]
+
+
+def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, multi_knowledge=False, entry_year=2026, schedule=True, hs_language=None, minors=None, certificate=None):
     """Run the engine for one major. Returns (http_status, dict). Every input is checked against a fixed list before it reaches the engine."""
     if major not in AUTO:
         return 400, {"error": f"Unknown major '{major}'. Call the majors list for valid ids."}
@@ -93,7 +98,11 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         d = json.load(open(MINORS[mn]))
         if major in d.get("not_with_majors", []):
             return 400, {"error": f"The {d['name']} minor is in the same discipline as this major. The catalogue says: \"A student may not elect a minor in the discipline in which he or she is majoring.\" (p.12)"}
+    certificate = certificate or None
+    if certificate is not None and certificate not in CERTS:
+        return 400, {"error": f"Unknown certificate '{certificate}'. Valid certificates: {sorted(CERTS)}"}
     cmd = [sys.executable, "engine/optimize.py", spec_path(major), f"--math={math}", f"--entry-year={entry_year}"] + [f"--minor={MINORS[m]}" for m in minors]
+    if certificate: cmd.append(f"--certificate={CERTS[certificate]}")
     if track: cmd.append(f"--track={track}")
     if not major_knowledge_overlap: cmd.append("--no-major-knowledge-overlap")
     if multi_knowledge: cmd.append("--multi-knowledge")
@@ -140,7 +149,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     free_now = float(m.group(2)); over_now = float(over.group(1)) if over else 0
     if (free_now < 0 or over_now > 0) and not major_knowledge_overlap:
         # the cautious reading does not fit: also show what happens if the Registrar lets courses count for both
-        st2, b2 = run_plan(major, track, math, True, multi_knowledge, entry_year, schedule, hs_language, minors)
+        st2, b2 = run_plan(major, track, math, True, multi_knowledge, entry_year, schedule, hs_language, minors, certificate)
         if st2 == 200:
             alt = {"free_courses": b2["free_courses"], "fits_four_years": b2["over_four_years"] == 0 and b2["free_courses"] >= 0}
     return 200, {"major": major, "name": spec.get("name", major), "track": track, "math_placement": math, "if_core_overlap_allowed": alt,
@@ -149,5 +158,6 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
                  "requires_second_major": major == "education-secondary-ba",
                  "free_courses_is_overestimate": unmodelled > 0 or major == "education-secondary-ba",
                  "titles": titles, "checked_by_oracle": True, "minors": minors, "minor_names": minor_names,
+                 "certificate": certificate, "certificate_name": json.load(open(CERTS[certificate]))["name"] if certificate else None,
                  "over_four_years": float(over.group(1)) if over else 0, "needs_overload": overload,
                  "needs_minor": (not minors) and major in AUTO and major not in HAND and any(u.get("text", "").lower().startswith("minor") for u in json.load(open(AUTO[major])).get("unparsed", [])), "total_units_beyond_35": float(beyond35.group(1)) if beyond35 else None, "hs_language": hs_language if hs_language in LANG_NOTES else None, "plan_text": plan_text}

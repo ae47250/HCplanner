@@ -63,6 +63,10 @@ PREREQ.setdefault("ENV 409", {"text": "ENV 408 (two-term thesis)", "all_of": [["
 # minors (up to two): --minor=data/2026-27/minors/<id>.json
 MINOR_PATHS = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--minor=")]
 MINORS = [json.load(open(p_)) for p_ in MINOR_PATHS]
+# an optional certificate (Social Justice Leadership): --certificate=data/2026-27/certificates/<id>.json. It is not a minor:
+# the catalogue's minor rules (3 courses of its own, overlap limits, at most two minors) do not apply to it
+CERT_PATH = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--certificate=")), None)
+CERT = json.load(open(CERT_PATH)) if CERT_PATH else None
 # placeholders: courses a program requires but does not name ("three others drawn from the list below"); each becomes
 # an item like "INS 901" so it is counted in the units and shown in the term plan
 PH = {}
@@ -89,7 +93,7 @@ def level(c): return int(re.match(r"\d", c.split()[1]).group()) * 100
 
 # course universe: every Core-tagged course + every course a major slot can use
 universe = set(CORE) | set(CATALOGUE_COURSES) | set(PH)  # any course may be needed as a prerequisite
-ALL_SLOTS = major["slots"] + [s_ for mn in MINORS for s_ in mn["slots"]]
+ALL_SLOTS = major["slots"] + [s_ for mn in MINORS for s_ in mn["slots"]] + (CERT["slots"] if CERT else [])
 for s in ALL_SLOTS:
     universe |= set(s.get("courses", []))
     for g in s.get("groups", []):
@@ -235,6 +239,7 @@ def build_slots(slots, tag):
 
 m = build_slots(major["slots"], "M")
 MM = [build_slots(mn["slots"], f"N{i}") for i, mn in enumerate(MINORS)]
+CM = build_slots(CERT["slots"], "C") if CERT else {}
 EXCL = json.load(open("data/2026-27/exclusions.json"))
 for pr in EXCL["pairs"]:  # catalogue "Not open to students with prior credit in ..." / "cannot receive credit for both"
     a_, b_ = pr["courses"]
@@ -244,6 +249,7 @@ for a, b in CROSS:  # the same course under two numbers can be taken only once
         P += x[a] + x[b] <= 1
 in_major = {c: pulp.lpSum(v for (cc, _), v in m.items() if cc == c) for c in universe}
 in_minor = [{c: pulp.lpSum(v for (cc, _), v in mm.items() if cc == c) for c in universe} for mm in MM]
+in_cert = {c: pulp.lpSum(v for (cc, _), v in CM.items() if cc == c) for c in universe}
 # Completing Multiple Programs (catalogue p.12): at least 3 courses of each minor are used for no other program
 _major_required = {c for s_ in major["slots"] if s_["type"] == "all" for c in s_["courses"]}
 EXTRA_MINOR = []  # per minor: extra courses added only to meet the 3-unique rule
@@ -313,6 +319,7 @@ for (c, a), v in k.items():
     if not A1:
         P += v + in_major[c] <= 1
         for im in in_minor: P += v + im[c] <= 1  # same cautious rule for minor courses
+        if CERT: P += v + in_cert[c] <= 1  # and for certificate courses (planner judgement; the catalogue is silent)
         for ex in EXTRA_MINOR:
             if c in ex: P += v + ex[c] <= 1
 for c in universe:  # A2
@@ -384,6 +391,9 @@ for c in taken:
     for i_, mn in enumerate(MINORS):
         if c in EXTRA_MINOR[i_] and EXTRA_MINOR[i_][c].value() > 0.5:
             ms.append(f"minor {mn['name']}: extra course so 3 count only for the minor (catalogue p.12)")
+    if CERT:
+        lab_ = {sl["id"]: sl.get("label", sl["id"]) for sl in CERT["slots"]}
+        ms += [f"certificate {CERT['name']}: {lab_.get(s, s)}" for (cc, s), v in CM.items() if cc == c and v.value() > 0.5]
     if c in PH: ms.append(("minor " if PH[c]["program"] != major.get("id") else "") + f"{PH[c]['program']}: {PH[c]['label']}")
     ks = [a for (cc, a), v in k.items() if cc == c and v.value() > 0.5]
     sk = [s for s in ["W1", "W2", "S", "CP", "QL", "HW"] if s in areas(c)]
@@ -400,6 +410,7 @@ if major.get("id") == "education-secondary-ba":
     print("WARNING: the catalogue requires a second major in a liberal arts teaching subject for Secondary Education. That second major is NOT included, so the free-course figure below is an UPPER LIMIT for the education courses alone (a second major of about 10 courses would reduce it, less any overlap).")
 print(f"MAJOR: {major['name']}   A1 (major+Knowledge overlap) = {A1}   math placement = {MATH}")
 for mn in MINORS: print(f"MINOR: {mn['name']}")
+if CERT: print(f"CERTIFICATE: {CERT['name']}")
 for c_, ph in PH.items(): print(f"PLACEHOLDER {c_}: {ph['label']}")
 print(f"{'course':10} {'units':5} {'major-slot':36} Knowledge  Skills            conflict")
 for c, u, ms, ks, sk, conf in sorted(rows, key=lambda r: (not r[2], r[0])):
@@ -447,6 +458,7 @@ if _PJ:
         "major_slots": [[cc, s] for (cc, s), v in m.items() if v.value() > 0.5],
         "minors": [{"spec": MINOR_PATHS[i_], "id": mn["id"], "slots": [[cc, s] for (cc, s), v in MM[i_].items() if v.value() > 0.5],
                     "extra": [cc for cc, v in EXTRA_MINOR[i_].items() if v.value() > 0.5]} for i_, mn in enumerate(MINORS)],
+        "certificate": {"spec": CERT_PATH, "id": CERT["id"], "slots": [[cc, s] for (cc, s), v in CM.items() if v.value() > 0.5]} if CERT else None,
         "placeholders": {c_: ph for c_, ph in PH.items()},
         "knowledge": [[cc, a] for (cc, a), v in k.items() if v.value() > 0.5],
         "units_used": used, "extra_units": EXTRA,
@@ -485,7 +497,7 @@ for c, u, ms, ks, sk, conf in rows:
     if c in PH:
         notes.append(f"COURSE TO CHOOSE: {c} stands for '{PH[c]['label']}'; the catalogue names no course, so choose it with the department.")
     elif c in NODESC or (c not in CATALOGUE_COURSES and c != "FY 101"):
-        notes.append(f"NO CATALOGUE ENTRY: {c} is named by the major but has no course description in the 2026-27 catalogue (units assumed 1.0). Confirm with the Registrar that it is offered.")
+        notes.append(f"NO CATALOGUE ENTRY: {c} is named by a program in this plan but has no course description in the 2026-27 catalogue (units assumed 1.0). Confirm with the Registrar that it is offered.")
 for c, u, ms, ks, sk, conf in rows:
     if c in OFFCAMPUS:
         notes.append(f"OFF-CAMPUS / TRAVEL: {c} - catalogue: \"{'; '.join(_RJ[c]['why'].values())[:180]}\". It costs travel and may need an application; the program names it and no campus course fills the same line.")
@@ -499,6 +511,8 @@ if major.get("id") == "education-secondary-ba":
     notes.append("SECOND MAJOR REQUIRED: the catalogue says 'A dual major in a liberal arts teaching content is required' for Secondary Education (5-12 licensure also needs EDU 312 and EDU 455 student teaching, 4 units, as modelled by the version chosen). The second major is not in this plan.")
 for u in major.get("unparsed", []):
     notes.append(f"MAJOR REQUIREMENT NOT MODELLED: {u['text'][:140]} (reason: {u['reason']}). Free-course figure is an OVERESTIMATE until this is added.")
+for n_ in (CERT or {}).get("notes", []):
+    notes.append(f"CERTIFICATE {n_}")
 for a in major.get("approximations", []):
     notes.append(f"APPROXIMATION in {a['groupId']}: " + "; ".join(a["notes"]))
 if sched_rows is None:

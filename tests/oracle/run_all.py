@@ -55,6 +55,25 @@ for maj, t, ms in PAIRS:
     if d is None: fails.append(f"{os.path.basename(maj)} + {ms}: engine failed: {err}"); continue
     for x in check(d): fails.append(f"{os.path.basename(maj)} + {ms}: {x}")
 
+# the optional Social Justice Leadership certificate with a major, with a minor, and with a heavy major
+CERT = "data/2026-27/certificates/social-justice-leadership-certificate.json"
+def cert_plan(path, track, minors):
+    out = os.path.join(tmp, "p.json")
+    cmd = [sys.executable, "engine/optimize.py", path, "--math=basic", "--entry-year=2026", "--no-major-knowledge-overlap", f"--plan-json={out}", f"--certificate={CERT}"]
+    if track: cmd.append(f"--track={track}")
+    cmd += [f"--minor=data/2026-27/minors/{m}.json" for m in minors]
+    subprocess.run(cmd, capture_output=True, text=True, timeout=120, env={**os.environ, "PYTHONHASHSEED": "0"})
+    if not os.path.exists(out): return None
+    d = json.load(open(out)); os.remove(out); return d
+for maj, t, ms in [("data/2026-27/majors-auto/sociology-ba.json", None, []), ("data/2026-27/majors/economics-ba.json", None, []),
+                   ("data/2026-27/majors-auto/history-ba.json", None, ["sociology-minor"]),
+                   ("data/2026-27/majors-auto/education-elementary-ba.json", "No teaching licence + Teaching Diverse Learners courses instead of a minor", [])]:
+    n += 1
+    d = cert_plan(maj, t, ms)
+    if d is None: fails.append(f"{os.path.basename(maj)} + certificate: engine failed"); continue
+    if not d.get("certificate"): fails.append(f"{os.path.basename(maj)} + certificate: the plan has no certificate"); continue
+    for x in check(d): fails.append(f"{os.path.basename(maj)} + certificate: {x}")
+
 # planted faults on Business - Finance
 base, _ = plan_for("data/2026-27/majors/business-ba.json", "Finance", "basic")
 def term_index(d, c): return next(i for i, t in enumerate(d["terms"]) if c in t["courses"])

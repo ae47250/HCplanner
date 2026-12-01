@@ -12,6 +12,8 @@ Rules checked (source in brackets):
   Major / minor  every requirement line met with eligible courses; a course fills at most one line per program;
                  the number and units of unnamed courses match the program data
                  (program data built from HC-PF cards and the catalogue)
+  Certificate    an optional certificate (Social Justice Leadership): every line met with eligible courses; its courses
+                 are in the course list; the minor-only rules do not apply to it (catalogue pp.163-166)
   Minors         at least 3 courses of each minor used for no other program; minor overlap limits; no minor in the
                  major's discipline; at most two minors (catalogue p.11-12, "Opportunity for a Minor", "Completing
                  Multiple Programs", and each minor's own sentence)
@@ -220,6 +222,16 @@ def check(plan):
             p.append(f"{lab}: the catalogue requires {len(spec.get('placeholders', []))} unnamed course(s); the plan has a different number")
         if plan["major_id"] in spec.get("not_with_majors", []):
             p.append(f"{lab}: the catalogue does not allow this minor with the {plan['major_id']} major ({spec.get('not_with_majors_source', '')})")
+    c_assign = {}
+    cert = plan.get("certificate")
+    if cert:
+        cspec = json.load(open(os.path.join(ROOT, cert["spec"])))
+        if cspec.get("kind") != "certificate": p.append(f"certificate: {cert['spec']} is not a certificate")
+        for c, sid in cert["slots"]:
+            if c in c_assign: p.append(f"certificate: {c} fills two requirement lines")
+            c_assign[c] = sid
+            if c not in tset: p.append(f"certificate: {c} is counted but not in the course list")
+        allowed_named |= check_program("certificate", cspec, None, c_assign, p)
     for i, (spec, a) in enumerate(minor_assigns):
         others = set(m_assign) | {c for j, (_, b) in enumerate(minor_assigns) if j != i for c in b}
         extra = minors[i].get("extra", [])
@@ -250,6 +262,9 @@ def check(plan):
     if not plan.get("major_knowledge_overlap"):
         for c in kn:
             if c in m_assign: p.append(f"Core: {c} counted for both the major and the Core (plan says no overlap)")
+            for i_, (spec_, a_) in enumerate(minor_assigns):
+                if c in a_ or c in minors[i_].get("extra", []): p.append(f"Core: {c} counted for both the {spec_['id']} minor and the Core (plan says no overlap)")
+            if c in c_assign: p.append(f"Core: {c} counted for both the certificate and the Core (plan says no overlap)")
     need = {"LA": 2, "HS": 2, "PP": 1, "RP": 1, "SMSL": 3, "WL": 2}
     for ar, n in need.items():
         cs = [c for c, ars in kn.items() if ar in ars]

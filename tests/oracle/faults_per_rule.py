@@ -15,11 +15,12 @@ import check_plan
 from check_plan import check
 tmp = tempfile.mkdtemp()
 
-def plan_for(path, track=None, math="basic", minors=()):
+def plan_for(path, track=None, math="basic", minors=(), cert=None):
     out = os.path.join(tmp, "p.json")
     cmd = [sys.executable, "engine/optimize.py", path, f"--math={math}", "--entry-year=2026", "--no-major-knowledge-overlap", f"--plan-json={out}"]
     if track: cmd.append(f"--track={track}")
     for m in minors: cmd.append(f"--minor=data/2026-27/minors/{m}.json")
+    if cert: cmd.append(f"--certificate=data/2026-27/certificates/{cert}.json")
     subprocess.run(cmd, capture_output=True, text=True, timeout=300, env={**os.environ, "PYTHONHASHSEED": "0"})
     d = json.load(open(out)); os.remove(out)
     assert not check(d), f"base plan {path} {track} {minors} is not clean: {check(d)[:3]}"
@@ -35,6 +36,7 @@ AR = plan_for("data/2026-27/majors-auto/history-ba.json", minors=["archaeology-m
 MR = plan_for("data/2026-27/majors-auto/history-ba.json", minors=["medieval-renaissance-studies-minor"])
 TH = plan_for("data/2026-27/majors-auto/theatre-ba.json")          # THR 051 required four times
 PH = plan_for("data/2026-27/majors-auto/physics-ba.json")          # PHY 301 twice; open to juniors and seniors
+SJ = plan_for("data/2026-27/majors-auto/sociology-ba.json", cert="social-justice-leadership-certificate")
 EV = plan_for("data/2026-27/majors-auto/environmental-science-ba.json", "Geochemistry")  # ENV 201 by Year 2
 
 def ti(d, c): return next(i for i, t in enumerate(d["terms"]) if c in t["courses"])
@@ -108,6 +110,14 @@ def f_repeat_once(d):  # THR 051 placed once, as a plain course
     i = next(i for i, t in enumerate(d["terms"]) if "THR 051 (1/4)" in t["courses"])
     for t in d["terms"]: t["courses"] = [c for c in t["courses"] if not c.startswith("THR 051 (")]
     d["terms"][i]["courses"].append("THR 051")
+def f_cert_core(d):  # a certificate course also counted for a Core Knowledge area, though the plan says no double counting
+    # a certificate-only course; the area need not fit (the overlap rule must fire whatever else is wrong)
+    c = next(c for c, _ in d["certificate"]["slots"] if c not in [x for x, _ in d["major_slots"]])
+    d["knowledge"].append([c, (sorted(areas(c) & {"LA", "HS", "PP", "RP"}) or ["HS"])[0]])
+def f_minor_core(d):  # the same for a minor course
+    c = next(c for c, _ in d["minors"][0]["slots"] if areas(c) & {"LA", "HS", "PP", "RP", "SM", "SL"})
+    a = sorted(areas(c) & {"LA", "HS", "PP", "RP"}) or ["SMSL"]
+    d["knowledge"].append([c, a[0]])
 def f_may_heavy(d):  # two full courses in one May term
     i = may(d)[1]; d["terms"][i]["free"] = 0
     for c in [c for c in d["terms"][fw(d)[5]]["courses"] if check_plan.units(c) == 1 and not (OFF.get(c) or {}).get("terms")][:2]: move(d, c, i)
@@ -202,6 +212,12 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("is not placed in any term", B, f_not_placed),
     ("is placed but not in the course list", B, f_placed_not_listed),
     ("is split into terms but is neither an unnamed item", MU, f_piece_base),
+    ("is not a certificate", SJ, lambda d: d["certificate"].update(spec="data/2026-27/minors/sociology-minor.json")),
+    ("certificate: SJ 161 fills two requirement lines", SJ, lambda d: d["certificate"]["slots"].append(["SJ 161", "defining"])),
+    ("certificate: SJ 402 is counted but not in the course list", SJ, lambda d: (d.update(taken=[c for c in d["taken"] if c != "SJ 402"]), [t.update(courses=[c for c in t["courses"] if c != "SJ 402"]) for t in d["terms"]])),
+    ("certificate: requirement 'required' needs SJ 403", SJ, lambda d: d["certificate"].update(slots=[x for x in d["certificate"]["slots"] if x[0] != "SJ 403"])),
+    ("counted for both the certificate and the Core", SJ, f_cert_core),
+    ("minor and the Core (plan says no overlap)", M, f_minor_core),
     ("is planned 3 times; the program requires it 4 times", TH, f_repeat_count),
     ("the term plan has it once", TH, f_repeat_once),
     ("THR 051 is in Spring/May but the catalogue names no term", TH, lambda d: move(d, "THR 051 (4/4)", may(d)[-1])),  # a later time is checked too

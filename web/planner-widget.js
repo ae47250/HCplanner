@@ -27,6 +27,7 @@ const css = `
   .chip.major { background: rgba(11,107,58,.16); border: 1px solid rgba(11,107,58,.45); }
   .chip.core { background: rgba(37,99,235,.13); border: 1px solid rgba(37,99,235,.4); }
   .chip.minor { background: rgba(160,90,200,.15); border: 1px solid rgba(160,90,200,.45); }
+  .chip.cert { background: rgba(217,119,6,.15); border: 1px solid rgba(217,119,6,.5); }
   .chip.free { border: 1px dashed rgba(128,128,128,.7); opacity: .8; }
   .legend { display: flex; gap: 6px; margin-top: 8px; font-size: 12px; }
   .term { align-items: flex-start; }
@@ -67,6 +68,10 @@ root.innerHTML = `
   <label for="minor1">Minors <span class="hint">(optional, up to two)</span></label>
   <select id="minor1"><option value="">No minor</option></select>
   <select id="minor2" style="margin-top:6px"><option value="">No second minor</option></select>
+  <div id="certBox" hidden>
+    <label for="cert">Certificate <span class="hint">(optional; needs acceptance into the program)</span></label>
+    <select id="cert"><option value="">No certificate</option></select>
+  </div>
   <label>Math placement level <span class="hint">(from the placement test; changes which math classes are in the plan)</span></label>
   <div class="radios">
     <label><input type="radio" name="math" value="basic" checked> I haven't taken it / not sure</label>
@@ -92,6 +97,8 @@ let prefill = "";
 let prefillTrack = "";
 let minorsList = [];
 let prefillMinors = [];
+let certList = [];
+let prefillCert = "";
 let candidates = [];
 
 function esc(s) {
@@ -132,6 +139,11 @@ function fillMinors() {
   if (ok.some((m) => m.id === keep[0])) $("minor1").value = keep[0];
   if (ok.some((m) => m.id === keep[1]) && keep[1] !== keep[0]) $("minor2").value = keep[1];
 }
+function fillCerts() {
+  $("certBox").hidden = certList.length === 0;
+  $("cert").innerHTML = `<option value="">No certificate</option>` + certList.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+  if (prefillCert && certList.some((c) => c.id === prefillCert)) $("cert").value = prefillCert;
+}
 function checkReady() {
   const m = majors.find((x) => x.id === $("major").value);
   const needsTrack = m && (m.tracks || []).length > 0;
@@ -165,7 +177,7 @@ function courseKinds(planText) {
     const m = l.match(/^([A-Z]{2,5} \d{3}[A-Z]?)\s/);
     if (!m) { if (l.startsWith("units used")) break; continue; }
     const slot = l.slice(a, b).trim();
-    kinds[m[1]] = !slot ? "core" : /^minor /.test(slot) ? "minor" : "major";
+    kinds[m[1]] = !slot ? "core" : /^minor /.test(slot) ? "minor" : /^certificate /.test(slot) ? "cert" : "major";
   }
   return kinds;
 }
@@ -201,9 +213,9 @@ function courseList(d, kinds) {
   const t = d.titles || {};
   const codes = Object.keys(kinds);
   if (!codes.length) return "";
-  const row = (c) => `<tr><td class="t">${esc(c)}</td><td>${esc(t[c] || "")}</td><td class="muted">${kinds[c] === "major" ? "Major" : kinds[c] === "minor" ? "Minor" : "Core"}</td></tr>`;
+  const row = (c) => `<tr><td class="t">${esc(c)}</td><td>${esc(t[c] || "")}</td><td class="muted">${{ major: "Major", minor: "Minor", cert: "Certificate" }[kinds[c]] || "Core"}</td></tr>`;
   const order = (k) => codes.filter((c) => kinds[c] === k);
-  return `<details><summary>Course names (${codes.length})</summary><table>${order("major").concat(order("minor"), order("core")).map(row).join("")}</table></details>`;
+  return `<details><summary>Course names (${codes.length})</summary><table>${order("major").concat(order("minor"), order("cert"), order("core")).map(row).join("")}</table></details>`;
 }
 
 function showForm(show) {
@@ -222,7 +234,7 @@ function render(result, args) {
   const rows = termRows(d.plan_text || "");
   const ns = notes(d.plan_text || "");
   const mathName = { basic: "math not taken / not sure", precalc: "Precalculus", calc: "Calculus" }[args.math_placement];
-  const minorTxt = (d.minor_names || []).length ? ` + ${esc(d.minor_names.join(" and "))} minor${d.minor_names.length > 1 ? "s" : ""}` : "";
+  const minorTxt = ((d.minor_names || []).length ? ` + ${esc(d.minor_names.join(" and "))} minor${d.minor_names.length > 1 ? "s" : ""}` : "") + (d.certificate_name ? ` + ${esc(d.certificate_name)}` : "");
   $("summary").innerHTML = `<b>${esc(d.name)}${d.track ? " – " + esc(d.track) : ""}${minorTxt}</b> · Fall ${args.entry_year} · ${mathName} <a href="#" id="edit">Change</a>`;
   showForm(false);
   $("edit").onclick = (e) => { e.preventDefault(); showForm(true); };
@@ -241,7 +253,7 @@ function render(result, args) {
     ${d.needs_overload ? `<div class="warn">This plan fits in four years only with some terms above the normal 4 units. The catalogue allows up to 5.25 units with your advisor's approval. See the advisor notes.</div>` : ""}
     ${Number(d.over_four_years) > 0 ? `<div class="warn">These programs need about ${esc(d.over_four_years)} more units than fit in four years at a normal load. Talk to your advisor: it can mean an overload, a summer course, or dropping a minor.</div>` : ""}
     ${d.requires_second_major ? `<div class="warn">This major also needs a second major in a teaching subject. That is not in this plan.</div>` : ""}
-    ${rows.length ? `<div class="legend"><span class="chip major">Major</span>${Object.values(kinds).includes("minor") ? '<span class="chip minor">Minor</span>' : ""}<span class="chip core">Core</span><span class="chip free">your choice</span></div>` + years
+    ${rows.length ? `<div class="legend"><span class="chip major">Major</span>${Object.values(kinds).includes("minor") ? '<span class="chip minor">Minor</span>' : ""}${Object.values(kinds).includes("cert") ? '<span class="chip cert">Certificate</span>' : ""}<span class="chip core">Core</span><span class="chip free">your choice</span></div>` + years
       : /No term plan: this pathway has its own sequence/.test(d.plan_text || "")
         ? `<div class="warn">This program has its own course sequence, so no term-by-term plan is shown. See the notes below and ask your advisor.</div>`
         : `<div class="warn">No four-year schedule fits this plan. See the notes below and talk to your advisor.</div>`}
@@ -269,6 +281,9 @@ app.ontoolresult = (result) => {
     prefillTrack = d.prefill_track || "";
     minorsList = Array.isArray(d.minors) ? d.minors : [];
     prefillMinors = Array.isArray(d.prefill_minors) ? d.prefill_minors : [];
+    certList = Array.isArray(d.certificates) ? d.certificates : [];
+    prefillCert = d.prefill_certificate || "";
+    fillCerts();
     if (d.prefill_entry_year) $("term").value = String(d.prefill_entry_year);
     if (d.prefill_math) { const r = root.querySelector(`input[name="math"][value="${d.prefill_math}"]`); if (r) r.checked = true; }
     candidates = Array.isArray(d.major_candidates) ? d.major_candidates : [];
@@ -287,6 +302,7 @@ $("go").addEventListener("click", async () => {
     hs_language: root.querySelector('input[name="lang"]:checked').value,
     minors: [...new Set([$("minor1").value, $("minor2").value].filter(Boolean))]
   };
+  if ($("cert").value) args.certificate = $("cert").value;
   if (m && m.tracks && m.tracks.length) {
     if (!$("track").value) return;  // a concentration must be chosen
     args.track = $("track").value;
@@ -299,7 +315,7 @@ $("go").addEventListener("click", async () => {
     render(result, args);
     const text = (result.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n");
     await app.updateModelContext({
-      content: [{ type: "text", text: `The student filled in the HCplanner form: start Fall ${args.entry_year}, major ${major}${args.track ? " (" + args.track + ")" : ""}${args.minors.length ? ", minors " + args.minors.join(", ") : ""}, math placement ${args.math_placement}. The card is showing this result:\n\n${text}` }]
+      content: [{ type: "text", text: `The student filled in the HCplanner form: start Fall ${args.entry_year}, major ${major}${args.track ? " (" + args.track + ")" : ""}${args.minors.length ? ", minors " + args.minors.join(", ") : ""}${args.certificate ? ", certificate " + args.certificate : ""}, math placement ${args.math_placement}. The card is showing this result:\n\n${text}` }]
     }).catch(() => {});
   } catch (e) {
     $("out").innerHTML = `<p class="err">Something went wrong. Try again in a moment.</p>`;

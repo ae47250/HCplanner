@@ -177,3 +177,12 @@ When the automatic converter cannot read a card line but the card text plainly s
     (`offering-overrides.json`, fields `standing` and `by_year`).
   - Checks: run_all 198 plans clean, 24 of 24 faults; faults_per_rule 72 of 72, every oracle message exercised;
     check_plans all passed.
+- Social Justice Leadership certificate (Nov 30, 2026, owner request): an optional choice under the minors in the form
+  (`--certificate=`; data in `data/2026-27/certificates/`, catalogue pp.163-166). It does not take a minor slot, and
+  the minor-only rules (three courses of its own, overlap limits) do not apply. Lines: SJ 161, 257, 402, 403; two units
+  from the Defining Social Problems list and two from the Addressing Social Problems list, not both from one department.
+  SJ 402 and 403 have no listing (shown as printed, flagged); SJ 412 is offered as the SJ-prefix elective. A blind
+  reviewer checked the file against the catalogue: both elective lists match exactly; its points on the cross-listed
+  SOC/THS 235-236, page numbers and two notes were fixed. Acceptance, co-curricular work and the paid internship
+  are in the notes. The oracle checks the certificate's lines, and now also that no minor or certificate course counts
+  for the Core when the plan says no double counting. Tests: 202 plans clean; 78 of 78 planted faults caught.

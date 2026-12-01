@@ -70,6 +70,11 @@ Each entry: the question, where it comes from, and what HCplanner does until it 
     courses? HCplanner: EDU 241 (the only course titled Science of Reading), already in the major.
 27. **PHI 351 "May be taken junior or senior year"**: is it closed to first-years and sophomores? HCplanner: Year 3 or
     later (same as PHY 301 and MAT 461, "Open to junior and senior ...").
+28. **Social Justice Leadership certificate courses shared with other programs:** may a certificate course also count
+    toward the major, a minor or the Core? The catalogue is silent. HCplanner: yes for the major and minors; for the
+    Core only when double counting with the Core is allowed (the same rule as minors).
+29. **Social Justice Leadership elective lists** name HIS 361 Genocide and SOC 229 Environmental Sociology, which have no
+    2026-27 listing; "TTHS 239" is read as THS 239. HCplanner plans the other listed courses.
 
 ## F. Data the planner needs (not wording questions)
 
