@@ -142,7 +142,7 @@ When the automatic converter cannot read a card line but the card text plainly s
   - Year 1 Fall aims at 3.5 units (First-Year Seminar plus three courses) when that does not push an intro course past Year 2. 31 Fall/Winter units over 8 terms leave no room to lighten both Year 1 terms.
   - 100-level courses stay in Years 1-2 (catalogue: juniors and seniors take 100-level courses only when needed or with permission); where a heavy major forces one later, the plan says so.
   - Music: the separate "one course credit" item was a double count and is removed (the unit comes from the lessons, catalogue "A total of one unit may be applied toward the major"); major-area lessons every Fall/Winter term through the senior recital; ensemble and minor-area lessons in back-to-back terms; the card shows each term's lessons as one item.
-  - Exam units worked out from program totals: CLA 499 = 0.5, GEO 496 = 0.25 (`data/2026-27/unit-overrides.json`); EDU 499, ENV 496, MUS 499, THR 499 counted as 1 unit and flagged for the Registrar.
+  - Exam units worked out from program totals: CLA 499 = 1 (CLA 401 prints 0.50 unit, so the Language and Literature total 9.5 leaves 1 for CLA 499; the earlier 0.5 was wrong), GEO 496 = 0.25, ENV 496 = 0.25 (`data/2026-27/unit-overrides.json`); EDU 499, MUS 499, THR 499 counted as 1 unit and flagged for the Registrar.
   - Before -> after, all 66 plans with a term plan: largest Years 2-4 spread 1.5 -> 1.0 units; plans failing the rule 14 -> 0 (10 uneven, 5 with the exam outside Winter); Year 1 Fall at 3.5 units in 45 plans.
 - Independent check of the requirement data (Nov 30, 2026). Two outside readers copied every major, minor, track and
   the Core straight from the catalogue, without seeing our files: five fresh Claude agents reading the repo PDF
@@ -217,3 +217,13 @@ When the automatic converter cannot read a card line but the card text plainly s
   CATALOGUE ENTRY" warning. They stay out of automatic choices (engine rule unchanged), and the oracle now checks
   that no Special Topics, Directed/Independent Study, internship, thesis or practicum course is planned unless a
   program names it. Tests: 202 plans clean; 24/24 and 80/80 planted faults caught.
+
+## Totals test (Dec 1, 2026)
+- `python3 tests/check_totals.py <HC-PF cards folder>` now FAILS on any difference between a plan's major units and the
+  catalogue's printed total unless `data/2026-27/totals-notes.json` explains that exact amount with its catalogue reason.
+  It also fails when a major has no total and is not listed as having none. Result on Dec 1: 73 majors/tracks, 18
+  explained differences, 0 unexplained, PASS.
+- Found and fixed: CLA 499 was 0.5 unit; it is 1 (see above). Totals added by hand for Classical Studies and History;
+  Engineering BS marked as having no printed total (the card had picked up the Engineering Core's "Total of 10").
+- Open (Registrar questions 36-37): Business TDM can total 12.5 with ENGR 101; Classics Archaeology and History's list
+  adds to 10.5, not the printed 11.5.

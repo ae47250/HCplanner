@@ -100,6 +100,10 @@ Each entry: the question, where it comes from, and what HCplanner does until it 
 35. **Environmental Science field course** (p.109): HCplanner reads "at least one field course" as a condition on the
     listed geology courses (the track totals 7.25, 4 and 4 leave no room for a separate course). Confirm.
 
+36. **Business, Technology & Design Management** (p.69): ENGR 101 is a 0.5-unit course among the six choices (choose three); with it the track adds to 12.5, not the printed "Total of 13 units". Does 12.5 meet the total, or must the three choices add to 3 units? HCplanner allows ENGR 101 and the totals test records the 0.5 difference.
+
+37. **Classics: Archaeology and History** (p.76): the listed courses add to 10.5 (CLA 401 is 0.5, CLA 499 is 1) but the total says 11.5 major courses. Which is right? HCplanner follows the list. (The Language and Literature total, 9.5, matches its list only if CLA 499 is 1 unit; HCplanner now uses 1.)
+
 ## F. Data the planner needs (not wording questions)
 
 23. **Which term each course is actually offered** (two or three years of class schedules). HCplanner assumes any

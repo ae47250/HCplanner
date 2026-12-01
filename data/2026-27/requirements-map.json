@@ -1055,9 +1055,9 @@
        "note": "The catalogue prints no list for these lines; they are planned as unnamed courses chosen with the Classical Studies Department."
       }
      ],
-     "catalogue_total": null,
-     "planned_units": 10.0,
-     "total_difference": null
+     "catalogue_total": "Total of 11.5 major courses.",
+     "planned_units": 10.5,
+     "total_difference": -1.0
     },
     {
      "track": "Classics: Language and Literature",
@@ -1105,9 +1105,9 @@
        "note": "The catalogue prints no list for these lines; they are planned as unnamed courses chosen with the Classical Studies Department."
       }
      ],
-     "catalogue_total": null,
-     "planned_units": 9.0,
-     "total_difference": null
+     "catalogue_total": "Total of 9.5 major courses.",
+     "planned_units": 9.5,
+     "total_difference": 0.0
     }
    ]
   },
@@ -3030,9 +3030,9 @@
        "note": "The requirement sentence says eleven additional units; the next sentence calls them 'those twelve additional units'. Planned as eleven. Up to four may be Math and Basic Science electives instead; not modelled. Without counting major courses toward the Core, this major needs more than 35 units; ask the Registrar whether major courses may also count for the Core."
       }
      ],
-     "catalogue_total": "Core Engineering Requirements Science – CHE 161; CS 220; MAT 121; MAT 122; PHY 162; PHY 186; PHY 245 Engineering – 190; 250; 408-409 or 471 (culminating experience). Total of 10 units.",
+     "catalogue_total": null,
      "planned_units": 25.5,
-     "total_difference": 15.5
+     "total_difference": null
     }
    ]
   },
@@ -3984,9 +3984,9 @@
        "source": "history-ba:55"
       }
      ],
-     "catalogue_total": null,
+     "catalogue_total": "History courses – Nine, including 372 and 471",
      "planned_units": 9.0,
-     "total_difference": null
+     "total_difference": 0.0
     }
    ]
   },
@@ -4445,28 +4445,28 @@
        "page": "142",
        "status": "approximated",
        "source": "music-ba:51",
-       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.142, Applied Music: \"A total of one unit may be applied toward the major\"), so it is not planned twice. Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses, planned as unnamed items: major-area lessons every Fall and Winter term (eight terms, so they continue through the senior recital, MUS 471); ensemble six terms and minor-area lessons four terms, each in back-to-back terms starting in Year 1 or 2 (planner judgement; confirm with the Music Department). Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
+       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.144, Applied Music: \"A total of one unit may be applied toward the major\"), so it is not planned twice. Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses, planned as unnamed items: major-area lessons every Fall and Winter term (eight terms, so they continue through the senior recital, MUS 471); ensemble six terms and minor-area lessons four terms, each in back-to-back terms starting in Year 1 or 2 (planner judgement; confirm with the Music Department). Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
       },
       {
        "requirement": "applied lessons in a minor area: four terms at 0.25 unit",
        "planner_reads_it_as": "1 unnamed course(s), chosen with the department",
        "page": "catalogue p.142",
        "status": "unnamed",
-       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.142, Applied Music: \"A total of one unit may be applied toward the major\"), so it is not planned twice. Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses, planned as unnamed items: major-area lessons every Fall and Winter term (eight terms, so they continue through the senior recital, MUS 471); ensemble six terms and minor-area lessons four terms, each in back-to-back terms starting in Year 1 or 2 (planner judgement; confirm with the Music Department). Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
+       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.144, Applied Music: \"A total of one unit may be applied toward the major\"), so it is not planned twice. Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses, planned as unnamed items: major-area lessons every Fall and Winter term (eight terms, so they continue through the senior recital, MUS 471); ensemble six terms and minor-area lessons four terms, each in back-to-back terms starting in Year 1 or 2 (planner judgement; confirm with the Music Department). Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
       },
       {
        "requirement": "applied lessons in your major area: every Fall and Winter term, eight terms at 0.25 unit (catalogue: six to eight terms; planned at eight so lessons continue through the senior recital, MUS 471)",
        "planner_reads_it_as": "1 unnamed course(s), chosen with the department",
        "page": "catalogue p.142",
        "status": "unnamed",
-       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.142, Applied Music: \"A total of one unit may be applied toward the major\"), so it is not planned twice. Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses, planned as unnamed items: major-area lessons every Fall and Winter term (eight terms, so they continue through the senior recital, MUS 471); ensemble six terms and minor-area lessons four terms, each in back-to-back terms starting in Year 1 or 2 (planner judgement; confirm with the Music Department). Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
+       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.144, Applied Music: \"A total of one unit may be applied toward the major\"), so it is not planned twice. Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses, planned as unnamed items: major-area lessons every Fall and Winter term (eight terms, so they continue through the senior recital, MUS 471); ensemble six terms and minor-area lessons four terms, each in back-to-back terms starting in Year 1 or 2 (planner judgement; confirm with the Music Department). Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
       },
       {
        "requirement": "ensemble: six terms at 0.25 unit (catalogue: six to eight terms)",
        "planner_reads_it_as": "1 unnamed course(s), chosen with the department",
        "page": "catalogue p.142",
        "status": "unnamed",
-       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.142, Applied Music: \"A total of one unit may be applied toward the major\"), so it is not planned twice. Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses, planned as unnamed items: major-area lessons every Fall and Winter term (eight terms, so they continue through the senior recital, MUS 471); ensemble six terms and minor-area lessons four terms, each in back-to-back terms starting in Year 1 or 2 (planner judgement; confirm with the Music Department). Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
+       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.144, Applied Music: \"A total of one unit may be applied toward the major\"), so it is not planned twice. Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses, planned as unnamed items: major-area lessons every Fall and Winter term (eight terms, so they continue through the senior recital, MUS 471); ensemble six terms and minor-area lessons four terms, each in back-to-back terms starting in Year 1 or 2 (planner judgement; confirm with the Music Department). Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
       }
      ],
      "catalogue_total": "Total of 11 major course",

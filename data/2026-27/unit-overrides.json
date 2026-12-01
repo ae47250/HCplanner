@@ -1,8 +1,8 @@
 {
  "_note": "Units the catalogue's course entry leaves out, worked out from the program's own stated total. Read by engine/optimize.py and tests/oracle/check_plan.py. Exams with no entry here (EDU 499, MUS 499, THR 499) are planned at 1 unit and flagged for the Registrar.",
  "CLA 499": {
-  "units": 0.5,
-  "source": "catalogue line 3746-3748: CLA 401, CLA 471, CLA 251 or 252, two 300-level, four others = 9 courses; 'Total of 9.5 major courses' -> CLA 499 = 0.5"
+  "units": 1.0,
+  "source": "catalogue lines 3745-3748 (Language and Literature): two 300-level (2), CLA 251 or 252 (1), CLA 401 (0.5: its entry, line 3893, prints '0.50 unit'), CLA 471 (1), four others (4) = 8.5; 'Total of 9.5 major courses' -> CLA 499 = 1. (Earlier value 0.5 counted CLA 401 as a full unit.) The Archaeology and History total (11.5) cannot be reached from its own list either way (Registrar question 37)."
  },
  "GEO 496": {
   "units": 0.25,

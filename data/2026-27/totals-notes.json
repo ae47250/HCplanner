@@ -1,0 +1,97 @@
+{
+ "_note": "Read by tests/check_totals.py, which fails on any difference between a plan's major units and the catalogue's printed total that is not explained here. Each explanation names its catalogue reason. 'extra_totals' supplies printed totals the HC-PF cards do not carry; 'no_printed_total' lists versions whose catalogue text prints none.",
+ "extra_totals": {
+  "classical-studies-ba|Classics: Archaeology and History": {
+   "total": 11.5,
+   "text": "Total of 11.5 major courses.",
+   "page": "76"
+  },
+  "classical-studies-ba|Classics: Language and Literature": {
+   "total": 9.5,
+   "text": "Total of 9.5 major courses.",
+   "page": "76"
+  },
+  "history-ba|": {
+   "total": 9,
+   "text": "History courses \u2013 Nine, including 372 and 471",
+   "page": "125"
+  }
+ },
+ "no_printed_total": {
+  "engineering-bs|": "The catalogue prints 'Total of 10 units' for the Engineering Core and 16 for the BA, but no total for the BS; its 'eleven additional units' / 'twelve additional units' wording conflicts (open line in the plan)."
+ },
+ "allowed": {
+  "education-elementary-ba|K-6 licensure": {
+   "difference": 7.0,
+   "reason": "Licensure courses beyond the major's total: EDU 310 (1), EDU 456 (4), MAT 212 (1), EDU 213 (1) = 7 (catalogue p.93)."
+  },
+  "education-elementary-ba|K-6 licensure + Mild Interventions licence (Teaching Diverse Learners)": {
+   "difference": 12.0,
+   "reason": "Licensure 7 (EDU 310, 458, MAT 212, EDU 213) + Teaching Diverse Learners 5 (EDU 206, 207, 252, 254, 255, 256) (pp.92-93)."
+  },
+  "education-elementary-ba|K-6 licensure + Teaching Diverse Learners courses instead of a minor": {
+   "difference": 12.0,
+   "reason": "Licensure 7 + Teaching Diverse Learners 5 (pp.92-93)."
+  },
+  "education-elementary-ba|No teaching licence + Teaching Diverse Learners courses instead of a minor": {
+   "difference": 5.0,
+   "reason": "Teaching Diverse Learners courses, 5 units, in place of the minor (p.92)."
+  },
+  "education-secondary-ba|5-12 licensure": {
+   "difference": 6.0,
+   "reason": "Certification courses beyond the major: EDU 312 (1), EDU 455 (4), EDU 499 (1) (p.92)."
+  },
+  "education-secondary-ba|P-12 licensure": {
+   "difference": 6.0,
+   "reason": "EDU 312 (1), EDU 459 (4), EDU 499 (1) (p.92)."
+  },
+  "education-secondary-ba|5-12 licensure + Mild Interventions licence (Teaching Diverse Learners)": {
+   "difference": 9.0,
+   "reason": "EDU 458 (4), EDU 312 (1), EDU 499 (1), EDU 206, 207, 254, 256 (3) (pp.92-93)."
+  },
+  "education-secondary-ba|P-12 licensure + Mild Interventions licence (Teaching Diverse Learners)": {
+   "difference": 9.0,
+   "reason": "EDU 458 (4), EDU 312 (1), EDU 499 (1), EDU 206, 207, 254, 256 (3) (pp.92-93)."
+  },
+  "education-studies-ba|Social Justice theme": {
+   "difference": -1.0,
+   "reason": "The first cognate is printed 'PSY 11' (no such course) and is not modelled; the plan says so (Registrar question 13)."
+  },
+  "education-studies-ba|Learning theme": {
+   "difference": -1.0,
+   "reason": "Same unmodelled 'PSY 11' cognate (Registrar question 13)."
+  },
+  "education-studies-ba|Policy theme": {
+   "difference": -1.0,
+   "reason": "Same unmodelled 'PSY 11' cognate (Registrar question 13)."
+  },
+  "nursing-bs|": {
+   "difference": 8.75,
+   "reason": "'Total of 15 units in addition to the 8.75 ASN units' (p.146): the plan counts the 8.75 ASN units."
+  },
+  "physics-ba|": {
+   "difference": 1.0,
+   "reason": "Three cognates are listed but the total says 2 (Registrar question 12); the plan takes the three as printed."
+  },
+  "psychology-bs|": {
+   "difference": -2.0,
+   "reason": "The course list equals the BA (10.5) while the total says 12.5 major courses (Registrar question 11); the plan follows the list."
+  },
+  "sustainability-studies-ba|": {
+   "difference": -1.0,
+   "reason": "'Total of 12-15 units' (p.172) counts the prerequisites of the required 300-level elective ('each of which has prerequisites'); the plan schedules those prerequisites but they fill no major line (judgement)."
+  },
+  "music-ba|": {
+   "difference": 3.5,
+   "reason": "'Total of 11 major course' (p.142) counts one unit of applied music (p.144: 'A total of one unit may be applied toward the major'); the other lessons and ensembles (major area 2, minor area 1, ensembles 1.5, less the 1 counted = 3.5) are listed separately as required."
+  },
+  "business-ba|Technology & Design Management": {
+   "difference": -0.5,
+   "reason": "ENGR 101 (0.5 unit) is one of the six courses the catalogue lets the student choose three from; 'Total of 13 units' assumes full-unit choices. Whether 12.5 meets the total is open (Registrar question 36; judgement)."
+  },
+  "classical-studies-ba|Classics: Archaeology and History": {
+   "difference": -1.0,
+   "reason": "The listed courses add to 10.5 (GRE/LAT 218, CLA 225/228, CLA 251/252, two 300-level, three others, CLA 401 at 0.5, CLA 471, CLA 499) but the total says 11.5 (p.76). The plan follows the list (Registrar question 37; judgement)."
+  }
+ }
+}

@@ -248,6 +248,8 @@ Catalogue total: "Total of 13 major courses, plus 4 cognates = 17." · planned: 
 
 ### Classical Studies (BA) – Classics: Archaeology and History
 
+Catalogue total: "Total of 11.5 major courses." · planned: 10.5 units · **differs by -1; check**
+
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
 | Greek or Roman history (choose one): CLA 251 Greek History or CLA 252 Roman History. | 1 of CLA 251, CLA 252 | 76, 78 | counted |
@@ -260,6 +262,8 @@ Catalogue total: "Total of 13 major courses, plus 4 cognates = 17." · planned: 
 | other appropriate course set by the Classical Studies Department | 3 unnamed course(s), chosen with the department | catalogue p.75-76 | unnamed — The catalogue prints no list for these lines; they are planned as unnamed courses chosen with the Classical Studies Department. |
 
 ### Classical Studies (BA) – Classics: Language and Literature
+
+Catalogue total: "Total of 9.5 major courses." · planned: 9.5 units
 
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
@@ -646,8 +650,6 @@ Catalogue total: "Total of 11 units." · planned: 10 units · **differs by -1; c
 
 ### Engineering (BS)
 
-Catalogue total: "Core Engineering Requirements Science – CHE 161; CS 220; MAT 121; MAT 122; PHY 162; PHY 186; PHY 245 Engineering – 190; 250; 408-409 or 471 (culminating experience). Total of 10 units." · planned: 25.5 units · **differs by +15.5; check**
-
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
 | Core science and math (7 courses) (course from another department): CHE 161 Principles of Chemistry I, CS 220 Fundamentals of Computer Science, MAT 121 Calculus I, MAT 122 Calculus II, PHY 162 Introductory Mechanics, PHY 186 Introductory Electromagnetism, PHY 245 Mathematical Methods. | all of CHE 161, CS 220, MAT 121, MAT 122, PHY 162, PHY 186, PHY 245 | 38, 99 | counted |
@@ -860,6 +862,8 @@ Catalogue total: "Total of 12 major courses." · planned: 12 units
 
 ### History (BA)
 
+Catalogue total: "History courses – Nine, including 372 and 471" · planned: 9 units
+
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
 | Historical research seminar: HIS 372 Historical Research. | all of HIS 372 | 126 | counted |
@@ -962,10 +966,10 @@ Catalogue total: "Total of 11 major course" · planned: 14.5 units · **differs 
 | History of music: MUS 231 History of Music I, MUS 232 History of Music II, MUS 233 History of Music III. | all of MUS 231, MUS 232, MUS 233 | 142 | counted |
 | Culminating experience (Full Senior Recital in the major applied area): MUS 471 Senior Thesis. | all of MUS 471 | 142 | counted |
 | Major Comprehensive Evaluation (oral, aural, and written; grade of C or better): MUS 499 Major Comprehensive Evaluation. | all of MUS 499 | 142 | counted |
-| Three others (choose 3): three others from 218, 325, one course credit in major applied area, or one course credit in ensembles. | all of MUS 218, MUS 325 | 142 | approximated — Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.142, Applied Music: "A total of one un |
-| applied lessons in a minor area: four terms at 0.25 unit | 1 unnamed course(s), chosen with the department | catalogue p.142 | unnamed — Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.142, Applied Music: "A total of one un |
-| applied lessons in your major area: every Fall and Winter term, eight terms at 0.25 unit (catalogue: six to eight terms; planned at eight so lessons continue through the senior recital, MUS 471) | 1 unnamed course(s), chosen with the department | catalogue p.142 | unnamed — Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.142, Applied Music: "A total of one un |
-| ensemble: six terms at 0.25 unit (catalogue: six to eight terms) | 1 unnamed course(s), chosen with the department | catalogue p.142 | unnamed — Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.142, Applied Music: "A total of one un |
+| Three others (choose 3): three others from 218, 325, one course credit in major applied area, or one course credit in ensembles. | all of MUS 218, MUS 325 | 142 | approximated — Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.144, Applied Music: "A total of one un |
+| applied lessons in a minor area: four terms at 0.25 unit | 1 unnamed course(s), chosen with the department | catalogue p.142 | unnamed — Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.144, Applied Music: "A total of one un |
+| applied lessons in your major area: every Fall and Winter term, eight terms at 0.25 unit (catalogue: six to eight terms; planned at eight so lessons continue through the senior recital, MUS 471) | 1 unnamed course(s), chosen with the department | catalogue p.142 | unnamed — Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.144, Applied Music: "A total of one un |
+| ensemble: six terms at 0.25 unit (catalogue: six to eight terms) | 1 unnamed course(s), chosen with the department | catalogue p.142 | unnamed — Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.144, Applied Music: "A total of one un |
 
 ### Nursing (BS)
 

@@ -8,7 +8,7 @@ MAJ = {
  ("Classics: Language and Literature",None):("classical-studies-ba","Classics: Language and Literature"),
  ("Computer Science","BA"):("computer-science-ba",None), ("Computer Science","BS"):("computer-science-bs",None),
  ("Data Science",None):("data-science-ba",None), ("Economics",None):("economics-ba",None),
- ("Elementary Education Major",None):("education-elementary-ba","K-6 licensure without a second major or Teaching Diverse Learners"),
+ ("Elementary Education Major",None):("education-elementary-ba","No teaching licence (a minor is required)"),
  ("Secondary Education Major",None):("education-secondary-ba","5-12 licensure"),
  ("Engineering Science (ENGS)","BA"):("engineering-science-ba",None), ("Engineering","BS"):("engineering-bs",None), ("Engineering Science","BA"):("engineering-science-ba",None), ("Elementary Education Major with certification",None):("education-elementary-ba","K-6 licensure"),
  ("Environmental Science",None):None, ("French",None):("french-ba",None), ("Gender Studies",None):("gender-studies-ba",None),

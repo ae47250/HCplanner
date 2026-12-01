@@ -137,20 +137,20 @@
  {
   "major": "classical-studies-ba",
   "track": "Classics: Archaeology and History",
-  "planned_units": 10.0,
-  "catalogue_total": null,
-  "catalogue_text": null,
-  "page": null,
-  "difference": null
+  "planned_units": 10.5,
+  "catalogue_total": 11.5,
+  "catalogue_text": "Total of 11.5 major courses.",
+  "page": "76",
+  "difference": -1.0
  },
  {
   "major": "classical-studies-ba",
   "track": "Classics: Language and Literature",
-  "planned_units": 9.0,
-  "catalogue_total": null,
-  "catalogue_text": null,
-  "page": null,
-  "difference": null
+  "planned_units": 9.5,
+  "catalogue_total": 9.5,
+  "catalogue_text": "Total of 9.5 major courses.",
+  "page": "76",
+  "difference": 0.0
  },
  {
   "major": "communication-ba",
@@ -345,10 +345,10 @@
   "major": "engineering-bs",
   "track": null,
   "planned_units": 25.5,
-  "catalogue_total": 10.0,
-  "catalogue_text": "Core Engineering Requirements Science \u2013 CHE 161; CS 220; MAT 121; MAT 122; PHY 162; PHY 186; PHY 245 Engineering \u2013 190; 250; 408-409 or 471 (culminating experience). Total of 10 units.",
-  "page": "38, 99)",
-  "difference": 15.5
+  "catalogue_total": null,
+  "catalogue_text": null,
+  "page": null,
+  "difference": null
  },
  {
   "major": "engineering-science-ba",
@@ -480,10 +480,10 @@
   "major": "history-ba",
   "track": null,
   "planned_units": 9.0,
-  "catalogue_total": null,
-  "catalogue_text": null,
-  "page": null,
-  "difference": null
+  "catalogue_total": 9.0,
+  "catalogue_text": "History courses \u2013 Nine, including 372 and 471",
+  "page": "125",
+  "difference": 0.0
  },
  {
   "major": "international-studies-ba",

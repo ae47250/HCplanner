@@ -41,7 +41,7 @@ Rules checked (source in brackets):
   Even load      owner rule (Nov 30, 2026): Years 2-4 Fall/Winter totals at most 1 unit apart; Year 1 never the
                  heaviest term
   Exams          every "Major Comprehensive Evaluation" in the final Winter term (2026-27 calendar: Feb 13, Mar 13)
-  Exam units     CLA 499 0.5 and GEO 496 0.25, worked out from the program totals (unit-overrides.json)
+  Exam units     CLA 499 1, GEO 496 0.25 and ENV 496 0.25, worked out from the program totals (unit-overrides.json)
   Pairs          at most one course of each catalogue "not open to students with prior credit in" / "cannot receive credit for
                  both" pair; "open only to first-year students" in Year 1; "may not be taken after" order (exclusions.json)
   Choices        no Special Topics, Directed/Independent Study, internship, thesis or practicum course unless a program
