@@ -61,7 +61,11 @@ for mid in sorted(auto):
         if t: slots = (spec["common"] if "common" in spec else spec.get("slots", [])) + spec["tracks"][t]
         else: slots = list(spec.get("slots", []))
         lines = []
+        add_here = [s for s in add.get("slots", []) if not s.get("tracks") or t in s["tracks"]] if add and (not add.get("tracks") or t in add["tracks"]) else []
+        gone = {s["replaces"] for s in add_here if s.get("replaces")}  # an added line that takes the place of a card line here
+        track_sources = {s.get("source") for s in slots}
         for s in slots:
+            if s.get("id") in gone: continue
             text, page = card_line(s.get("source"))
             lines.append({"requirement": text or s.get("label", ""), "planner_reads_it_as": plain(s, approx_ids), "page": page or (",".join(map(str, PAGES.get(mid, []))) or None),
                           "status": "approximated" if s.get("source") in approx_ids else "counted", "source": s.get("source")})
@@ -76,7 +80,7 @@ for mid in sorted(auto):
                 lines.append({"requirement": lab, "planner_reads_it_as": f"{n} unnamed course(s), chosen with the department", "page": add.get("source", ""), "status": "unnamed", "note": " ".join(add.get("approximations", []))})
         if mid not in hand:
             for u in autos.get("unparsed", []):
-                if u.get("groupId") in covered: continue
+                if u.get("groupId") in covered or u.get("groupId") in track_sources: continue  # met by this version's own line
                 text, page = card_line(u.get("groupId"))
                 lines.append({"requirement": text or u["text"], "planner_reads_it_as": "", "page": page, "status": "not counted", "note": u["reason"], "source": u.get("groupId")})
         tot = TOTALS.get((mid, t))

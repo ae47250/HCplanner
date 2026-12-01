@@ -426,8 +426,46 @@ Catalogue total: "Total of 15 units in major plus 1 cognate courses = 16.5 units
 | Exploring the Arts: EDU 172 Exploring the Arts. | all of EDU 172 | 92-93 | counted |
 | Biology (choose 1): one of BIO 165 Concepts of Biology or BIO 161 Ecology and Evolution. Note: BIO 161 is open only to first-year students; BIO 165 is not open to students with prior credit in BIO 161 (course entries). | 1 of BIO 165, BIO 161 | 66, 92-93 | counted |
 | U.S. history cognate (choose 1) (course from another department): one of HIS 225 The History of the American Midwest or HIS 226 Abraham Lincoln and the American Dream or HIS 229 American Women's History or HIS 230 American Military History, 1600 to 1903 or HIS 231 American Military History, 1903 to  | 1 of HIS 225, HIS 226, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337 | 92-93, 127-128, 130 | approximated |
-| Added for K-6 licensure only (the catalogue calls these electives that "will be required"): EDU 310 Elementary Urban Experience, EDU 456 Student Teaching -Elementary School, MAT 212 Mathematics for Elementary School Teachers. Note: The same sentence also names MAT 213 Elementary Math Concepts, which | all of EDU 310, EDU 456, MAT 212 | 92-93, 96, 98, 139 | approximated |
+| Added for K-6 licensure only (the catalogue calls these electives that "will be required"): EDU 310 Elementary Urban Experience, EDU 456 Student Teaching -Elementary School, MAT 212 Mathematics for Elementary School Teachers. Note: The same sentence also names MAT 213 Elementary Math Concepts, which | all of EDU 310, EDU 456, MAT 212, EDU 213 | 92-93, 96, 98, 139 | approximated |
 | Minor in an approved liberal arts area (not needed with a second major or the Teaching Diverse Learners Program): a minor of 5-6 courses, depending on the area selected. |  | 92-93 | not counted — needs a second major or minor chosen by the student |
+
+### Elementary Education (BA) – K-6 licensure + Mild Interventions licence (Teaching Diverse Learners)
+
+| Requirement (catalogue) | Planner reads it as | Page | Status |
+|---|---|---|---|
+| Gateway course to the program (admission needs it): EDU 221 Education & the American Culture. | all of EDU 221 | 92-93 | counted |
+| Assessment and law: EDU 203 Introduction to Assessment, EDU 231 Education Law & Ethics. | all of EDU 203, EDU 231 | 92-93 | counted |
+| Literacy and children's literature: EDU 240 Children's Literature, EDU 241 The Science of Reading, EDU 341 Phonics and Phonological Awareness. | all of EDU 240, EDU 241, EDU 341 | 92-93 | counted |
+| Elementary methods: EDU 302 Elementary Methods: Social Studies, EDU 304 Elementary Methods: Math, EDU 305 Elementary Methods: Language Arts, EDU 308 Elementary Methods: Science & Engr. | all of EDU 302, EDU 304, EDU 305, EDU 308 | 92-93 | counted |
+| Assessment in a cultural context (taken with student teaching): EDU 403 Assessment in a Cultural Context. | all of EDU 403 | 92-93 | counted |
+| Culminating experience: EDU 461 Senior Seminar. | all of EDU 461 | 92-93 | counted |
+| Psychology: PSY 111 Basic Principles of Psychology. | all of PSY 111 | 92-93 | counted |
+| Child or lifespan development (choose 1): one of PSY 244 Childhood and Adolescence or PSY 247 Lifespan Development. | 1 of PSY 244, PSY 247 | 92-93 | counted |
+| Health and movement: HF 101 Lifetime Health and Fitness, HF 105 Essential Movement for Elementary Children. | all of HF 101, HF 105 | 92-93 | counted |
+| Exploring the Arts: EDU 172 Exploring the Arts. | all of EDU 172 | 92-93 | counted |
+| Biology (choose 1): one of BIO 165 Concepts of Biology or BIO 161 Ecology and Evolution. Note: BIO 161 is open only to first-year students; BIO 165 is not open to students with prior credit in BIO 161 (course entries). | 1 of BIO 165, BIO 161 | 66, 92-93 | counted |
+| U.S. history cognate (choose 1) (course from another department): one of HIS 225 The History of the American Midwest or HIS 226 Abraham Lincoln and the American Dream or HIS 229 American Women's History or HIS 230 American Military History, 1600 to 1903 or HIS 231 American Military History, 1903 to  | 1 of HIS 225, HIS 226, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337 | 92-93, 127-128, 130 | approximated |
+| Added for K-6 licensure only (the catalogue calls these electives that "will be required"): EDU 310 Elementary Urban Experience, EDU 456 Student Teaching -Elementary School, MAT 212 Mathematics for Elementary School Teachers. Note: The same sentence also names MAT 213 Elementary Math Concepts, which | all of EDU 310, EDU 458, MAT 212, EDU 213 | 92-93, 96, 98, 139 | approximated |
+| Minor in an approved liberal arts area (not needed with a second major or the Teaching Diverse Learners Program): a minor of 5-6 courses, depending on the area selected. | all of EDU 206, EDU 207, EDU 252, EDU 254, EDU 255, EDU 256 | 92-93 | approximated |
+
+### Elementary Education (BA) – K-6 licensure + Teaching Diverse Learners courses instead of a minor
+
+| Requirement (catalogue) | Planner reads it as | Page | Status |
+|---|---|---|---|
+| Gateway course to the program (admission needs it): EDU 221 Education & the American Culture. | all of EDU 221 | 92-93 | counted |
+| Assessment and law: EDU 203 Introduction to Assessment, EDU 231 Education Law & Ethics. | all of EDU 203, EDU 231 | 92-93 | counted |
+| Literacy and children's literature: EDU 240 Children's Literature, EDU 241 The Science of Reading, EDU 341 Phonics and Phonological Awareness. | all of EDU 240, EDU 241, EDU 341 | 92-93 | counted |
+| Elementary methods: EDU 302 Elementary Methods: Social Studies, EDU 304 Elementary Methods: Math, EDU 305 Elementary Methods: Language Arts, EDU 308 Elementary Methods: Science & Engr. | all of EDU 302, EDU 304, EDU 305, EDU 308 | 92-93 | counted |
+| Assessment in a cultural context (taken with student teaching): EDU 403 Assessment in a Cultural Context. | all of EDU 403 | 92-93 | counted |
+| Culminating experience: EDU 461 Senior Seminar. | all of EDU 461 | 92-93 | counted |
+| Psychology: PSY 111 Basic Principles of Psychology. | all of PSY 111 | 92-93 | counted |
+| Child or lifespan development (choose 1): one of PSY 244 Childhood and Adolescence or PSY 247 Lifespan Development. | 1 of PSY 244, PSY 247 | 92-93 | counted |
+| Health and movement: HF 101 Lifetime Health and Fitness, HF 105 Essential Movement for Elementary Children. | all of HF 101, HF 105 | 92-93 | counted |
+| Exploring the Arts: EDU 172 Exploring the Arts. | all of EDU 172 | 92-93 | counted |
+| Biology (choose 1): one of BIO 165 Concepts of Biology or BIO 161 Ecology and Evolution. Note: BIO 161 is open only to first-year students; BIO 165 is not open to students with prior credit in BIO 161 (course entries). | 1 of BIO 165, BIO 161 | 66, 92-93 | counted |
+| U.S. history cognate (choose 1) (course from another department): one of HIS 225 The History of the American Midwest or HIS 226 Abraham Lincoln and the American Dream or HIS 229 American Women's History or HIS 230 American Military History, 1600 to 1903 or HIS 231 American Military History, 1903 to  | 1 of HIS 225, HIS 226, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337 | 92-93, 127-128, 130 | approximated |
+| Added for K-6 licensure only (the catalogue calls these electives that "will be required"): EDU 310 Elementary Urban Experience, EDU 456 Student Teaching -Elementary School, MAT 212 Mathematics for Elementary School Teachers. Note: The same sentence also names MAT 213 Elementary Math Concepts, which | all of EDU 310, EDU 456, MAT 212, EDU 213 | 92-93, 96, 98, 139 | approximated |
+| Minor in an approved liberal arts area (not needed with a second major or the Teaching Diverse Learners Program): a minor of 5-6 courses, depending on the area selected. | all of EDU 206, EDU 207, EDU 252, EDU 254, EDU 255, EDU 256 | 92-93 | approximated |
 
 ### Elementary Education (BA) – K-6 licensure without a second major or Teaching Diverse Learners
 
@@ -449,6 +487,24 @@ Catalogue total: "Total of 15 units in major plus 1 cognate courses = 16.5 units
 | U.S. history cognate (choose 1) (course from another department): one of HIS 225 The History of the American Midwest or HIS 226 Abraham Lincoln and the American Dream or HIS 229 American Women's History or HIS 230 American Military History, 1600 to 1903 or HIS 231 American Military History, 1903 to  | 1 of HIS 225, HIS 226, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337 | 92-93, 127-128, 130 | approximated |
 | Minor in an approved liberal arts area (not needed with a second major or the Teaching Diverse Learners Program): a minor of 5-6 courses, depending on the area selected. |  | 92-93 | not counted — needs a second major or minor chosen by the student |
 
+### Elementary Education (BA) – No teaching licence + Teaching Diverse Learners courses instead of a minor
+
+| Requirement (catalogue) | Planner reads it as | Page | Status |
+|---|---|---|---|
+| Gateway course to the program (admission needs it): EDU 221 Education & the American Culture. | all of EDU 221 | 92-93 | counted |
+| Assessment and law: EDU 203 Introduction to Assessment, EDU 231 Education Law & Ethics. | all of EDU 203, EDU 231 | 92-93 | counted |
+| Literacy and children's literature: EDU 240 Children's Literature, EDU 241 The Science of Reading, EDU 341 Phonics and Phonological Awareness. | all of EDU 240, EDU 241, EDU 341 | 92-93 | counted |
+| Elementary methods: EDU 302 Elementary Methods: Social Studies, EDU 304 Elementary Methods: Math, EDU 305 Elementary Methods: Language Arts, EDU 308 Elementary Methods: Science & Engr. | all of EDU 302, EDU 304, EDU 305, EDU 308 | 92-93 | counted |
+| Assessment in a cultural context (taken with student teaching): EDU 403 Assessment in a Cultural Context. | all of EDU 403 | 92-93 | counted |
+| Culminating experience: EDU 461 Senior Seminar. | all of EDU 461 | 92-93 | counted |
+| Psychology: PSY 111 Basic Principles of Psychology. | all of PSY 111 | 92-93 | counted |
+| Child or lifespan development (choose 1): one of PSY 244 Childhood and Adolescence or PSY 247 Lifespan Development. | 1 of PSY 244, PSY 247 | 92-93 | counted |
+| Health and movement: HF 101 Lifetime Health and Fitness, HF 105 Essential Movement for Elementary Children. | all of HF 101, HF 105 | 92-93 | counted |
+| Exploring the Arts: EDU 172 Exploring the Arts. | all of EDU 172 | 92-93 | counted |
+| Biology (choose 1): one of BIO 165 Concepts of Biology or BIO 161 Ecology and Evolution. Note: BIO 161 is open only to first-year students; BIO 165 is not open to students with prior credit in BIO 161 (course entries). | 1 of BIO 165, BIO 161 | 66, 92-93 | counted |
+| U.S. history cognate (choose 1) (course from another department): one of HIS 225 The History of the American Midwest or HIS 226 Abraham Lincoln and the American Dream or HIS 229 American Women's History or HIS 230 American Military History, 1600 to 1903 or HIS 231 American Military History, 1903 to  | 1 of HIS 225, HIS 226, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337 | 92-93, 127-128, 130 | approximated |
+| Minor in an approved liberal arts area (not needed with a second major or the Teaching Diverse Learners Program): a minor of 5-6 courses, depending on the area selected. | all of EDU 206, EDU 207, EDU 252, EDU 254, EDU 255, EDU 256 | 92-93 | approximated |
+
 ### Secondary Education (BA) – 5-12 licensure
 
 Catalogue total: "Total of 11 units in major plus 2 cognate courses = 13 units for the major." · planned: 18 units · **differs by +5; check**
@@ -467,6 +523,7 @@ Catalogue total: "Total of 11 units in major plus 2 cognate courses = 13 units f
 | Child or lifespan development cognate (choose 1) (course from another department): one of PSY 244 Childhood and Adolescence or PSY 247 Lifespan Development. | 1 of PSY 244, PSY 247 | 93 | counted |
 | Added for 5-12 licensure only (the catalogue calls these electives that "will also be required"): EDU 312 Secondary Urban Experience. Note: Student teaching is EDU 455 for 5-12 and EDU 459 for P-12 areas (next line). | all of EDU 312 | 93, 96, 98 | counted |
 | Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice. | all of EDU 455 | 93 | approximated |
+| Major Comprehensive Evaluation, required for certification (catalogue p.91: certification requires '... EDU 226, 252, 255, 461 and EDU 499') | all of EDU 499 |  | approximated — Certification names PSY 244 (catalogue p.91), while the major line allows PSY 244 or PSY 247; licensure plans should take PSY 244. Found by the independent cata |
 | Paired content major (required for certification): a dual major in a liberal arts teaching content. Note: the catalogue lists the approved content areas in two places that do not match; ask the Education Department for the current approved list. |  | 93 | not counted — needs a second major or minor chosen by the student |
 
 ### Secondary Education (BA) – P-12 licensure
@@ -486,6 +543,48 @@ Catalogue total: "Total of 11 units in major plus 2 cognate courses = 13 units f
 | Psychology cognate (course from another department): PSY 111 Basic Principles of Psychology. | all of PSY 111 | 93 | counted |
 | Child or lifespan development cognate (choose 1) (course from another department): one of PSY 244 Childhood and Adolescence or PSY 247 Lifespan Development. | 1 of PSY 244, PSY 247 | 93 | counted |
 | Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice. | all of EDU 459 | 93 | approximated |
+| Major Comprehensive Evaluation, required for certification (catalogue p.91: certification requires '... EDU 226, 252, 255, 461 and EDU 499') | all of EDU 499 |  | approximated — Certification names PSY 244 (catalogue p.91), while the major line allows PSY 244 or PSY 247; licensure plans should take PSY 244. Found by the independent cata |
+| Urban Teaching in the Secondary School (catalogue p.92: P-12 certification 'otherwise is the same as the Secondary Education certification requirements', which include EDU 312) | all of EDU 312 |  | approximated — Certification names PSY 244 (catalogue p.91), while the major line allows PSY 244 or PSY 247; licensure plans should take PSY 244. Found by the independent cata |
+| Paired content major (required for certification): a dual major in a liberal arts teaching content. Note: the catalogue lists the approved content areas in two places that do not match; ask the Education Department for the current approved list. |  | 93 | not counted — needs a second major or minor chosen by the student |
+
+### Secondary Education (BA) – 5-12 licensure + Mild Interventions licence (Teaching Diverse Learners)
+
+| Requirement (catalogue) | Planner reads it as | Page | Status |
+|---|---|---|---|
+| Gateway course to the program (admission needs it): EDU 221 Education & the American Culture. | all of EDU 221 | 93 | counted |
+| Assessment, technology, law and ethics: EDU 203 Introduction to Assessment, EDU 226 Educational Technology, EDU 231 Education Law & Ethics. | all of EDU 203, EDU 226, EDU 231 | 93 | counted |
+| Science of reading: EDU 241 The Science of Reading. | all of EDU 241 | 93 | counted |
+| Professional collaboration and classroom management: EDU 252 Professional Collaboration, EDU 255 Classroom Management & PBIS. | all of EDU 252, EDU 255 | 93 | counted |
+| Methods for middle school and high school: EDU 314 Secondary Methods: Teaching Middle School, EDU 315 Secondary Methods: Teaching High School. | all of EDU 314, EDU 315 | 93 | counted |
+| Content-area methods "33X" (choose 1): one of EDU 332 Secondary Methods: Art or EDU 333 Secondary Methods: Language Arts or EDU 334 Secondary Methods: World Languages or EDU 335 Secondary Methods: Mathematics or EDU 336 Secondary Methods: Physical Education and Health or EDU 337 Secondary Methods: S | 1 of EDU 332, EDU 333, EDU 334, EDU 335, EDU 336, EDU 337, EDU 338 | 93, 97 | approximated |
+| Assessment in a cultural context (taken with student teaching): EDU 403 Assessment in a Cultural Context. | all of EDU 403 | 93 | counted |
+| Culminating experience: EDU 461 Senior Seminar. | all of EDU 461 | 93 | counted |
+| Psychology cognate (course from another department): PSY 111 Basic Principles of Psychology. | all of PSY 111 | 93 | counted |
+| Child or lifespan development cognate (choose 1) (course from another department): one of PSY 244 Childhood and Adolescence or PSY 247 Lifespan Development. | 1 of PSY 244, PSY 247 | 93 | counted |
+| Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice. | all of EDU 458 | 93 | approximated |
+| Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice. | all of EDU 312 | 93 | approximated |
+| Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice. | all of EDU 206, EDU 207, EDU 254, EDU 256 | 93 | approximated |
+| Major Comprehensive Evaluation, required for certification (catalogue p.91: certification requires '... EDU 226, 252, 255, 461 and EDU 499') | all of EDU 499 |  | approximated — Certification names PSY 244 (catalogue p.91), while the major line allows PSY 244 or PSY 247; licensure plans should take PSY 244. Found by the independent cata |
+| Paired content major (required for certification): a dual major in a liberal arts teaching content. Note: the catalogue lists the approved content areas in two places that do not match; ask the Education Department for the current approved list. |  | 93 | not counted — needs a second major or minor chosen by the student |
+
+### Secondary Education (BA) – P-12 licensure + Mild Interventions licence (Teaching Diverse Learners)
+
+| Requirement (catalogue) | Planner reads it as | Page | Status |
+|---|---|---|---|
+| Gateway course to the program (admission needs it): EDU 221 Education & the American Culture. | all of EDU 221 | 93 | counted |
+| Assessment, technology, law and ethics: EDU 203 Introduction to Assessment, EDU 226 Educational Technology, EDU 231 Education Law & Ethics. | all of EDU 203, EDU 226, EDU 231 | 93 | counted |
+| Science of reading: EDU 241 The Science of Reading. | all of EDU 241 | 93 | counted |
+| Professional collaboration and classroom management: EDU 252 Professional Collaboration, EDU 255 Classroom Management & PBIS. | all of EDU 252, EDU 255 | 93 | counted |
+| Methods for middle school and high school: EDU 314 Secondary Methods: Teaching Middle School, EDU 315 Secondary Methods: Teaching High School. | all of EDU 314, EDU 315 | 93 | counted |
+| Content-area methods "33X" (choose 1): one of EDU 332 Secondary Methods: Art or EDU 333 Secondary Methods: Language Arts or EDU 334 Secondary Methods: World Languages or EDU 335 Secondary Methods: Mathematics or EDU 336 Secondary Methods: Physical Education and Health or EDU 337 Secondary Methods: S | 1 of EDU 332, EDU 333, EDU 334, EDU 335, EDU 336, EDU 337, EDU 338 | 93, 97 | approximated |
+| Assessment in a cultural context (taken with student teaching): EDU 403 Assessment in a Cultural Context. | all of EDU 403 | 93 | counted |
+| Culminating experience: EDU 461 Senior Seminar. | all of EDU 461 | 93 | counted |
+| Psychology cognate (course from another department): PSY 111 Basic Principles of Psychology. | all of PSY 111 | 93 | counted |
+| Child or lifespan development cognate (choose 1) (course from another department): one of PSY 244 Childhood and Adolescence or PSY 247 Lifespan Development. | 1 of PSY 244, PSY 247 | 93 | counted |
+| Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice. | all of EDU 458 | 93 | approximated |
+| Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice. | all of EDU 206, EDU 207, EDU 254, EDU 256 | 93 | approximated |
+| Major Comprehensive Evaluation, required for certification (catalogue p.91: certification requires '... EDU 226, 252, 255, 461 and EDU 499') | all of EDU 499 |  | approximated — Certification names PSY 244 (catalogue p.91), while the major line allows PSY 244 or PSY 247; licensure plans should take PSY 244. Found by the independent cata |
+| Urban Teaching in the Secondary School (catalogue p.92: P-12 certification 'otherwise is the same as the Secondary Education certification requirements', which include EDU 312) | all of EDU 312 |  | approximated — Certification names PSY 244 (catalogue p.91), while the major line allows PSY 244 or PSY 247; licensure plans should take PSY 244. Found by the independent cata |
 | Paired content major (required for certification): a dual major in a liberal arts teaching content. Note: the catalogue lists the approved content areas in two places that do not match; ask the Education Department for the current approved list. |  | 93 | not counted — needs a second major or minor chosen by the student |
 
 ### Education Studies (BA) – Social Justice theme
@@ -560,7 +659,7 @@ Catalogue total: "Total of 16 units." · planned: 16 units
 | Core engineering (2 courses): ENGR 190 Introduction Engineering & Design, ENGR 250 Electrical Circuit Analysis. | all of ENGR 190, ENGR 250 | 99 | counted |
 | Culminating experience (choose 1 route): choose one pair: ENGR 471; ENGR 408 + ENGR 409. | one of: ENGR 471 / ENGR 408 + ENGR 409 | 99 | counted |
 | Math and Basic Science elective (choose 1): choose 1 of BIO 161 Ecology and Evolution or BIO 185 Cell and Molecular Biology or CHE 185 Principles of Chemistry II or CHE 221 Organic Chemistry I or CHE 222 Organic Chemistry II or CHE 225 Analytical Chemistry or GEO 167 Our Dynamic Planet or GEO 324 St | 1 of BIO 161, BIO 185, CHE 185, CHE 221, CHE 222, CHE 225, GEO 167, GEO 324, MAT 221, MAT 243, PHY 225, PHY 320, PHY 331, PHY 332 … | 99 | counted |
-| Additional engineering units (choose 5): five additional engineering units; a total of four of the six elective units (these five plus the Math and Basic Science elective) must be at the 300 level or above. | 5 ENGR course(s) (at least 3 at the 300 level or above) | 99 | approximated — 'Four of the six elective units at the 300 level or above' is planned as at least three of these five at the 300 level. |
+| Additional engineering units (choose 5): five additional engineering units; a total of four of the six elective units (these five plus the Math and Basic Science elective) must be at the 300 level or above. | 5 ENGR course(s) (at least 4 at the 300 level or above) | 99 | approximated — 'Four of the six elective units at the 300 level or above' is planned as at least four of the five Engineering units at the 300 level, so the rule holds whateve |
 
 ### English (BA) – Literary Studies
 
@@ -630,13 +729,13 @@ Catalogue total: "Total of 6.0 Chemistry courses, 4 Geology courses, and 2.5 Env
 | Seminar (first or second year, Winter Term only): ENV 201 Environmental Science Seminar. Note: 0.25 unit, pass/fail. | all of ENV 201 | 109 | counted |
 | Foundation: ENV 265 Global Environmental Change. | all of ENV 265 | 109 | counted |
 | Senior seminar (senior year, Winter Term only): ENV 401 Environmental Science Seminar. Note: 0.25 unit, pass/fail. | all of ENV 401 | 109 | counted |
-| Culminating experience (choose 1): one of ENV 457 Internship or ENV 471 Senior Thesis. Note: Geochemistry and Geophysics students may instead take ENV 408 and ENV 409 together (0.5 unit each, a senior thesis). ENV 457 needs your advisor's permission; ENV 471 needs senior standing and the directing p | 1 of ENV 457, ENV 471 | 109 | approximated |
 | Introductory geology (any GEO 16X course): one of GEO 167 Our Dynamic Planet or GEO 168 Exploring the Geo of National Parks. Note: GEO 168 is itself a 16X course and is not open to students with prior credit in a GEO 16X course; the catalogue does not say whether it can also serve as the field cours | 1 of GEO 167, GEO 168 | 109 | approximated |
 | Chemistry core: CHE 161 Principles of Chemistry I, CHE 185 Principles of Chemistry II, CHE 221 Organic Chemistry I, CHE 222 Organic Chemistry II, CHE 225 Analytical Chemistry. | all of CHE 161, CHE 185, CHE 221, CHE 222, CHE 225 | 109 | counted |
 | One more chemistry (choose 1): one of CHE 311 Phys. Chem: Chemical Thermodynamics or CHE 324 Inorganic Chemistry: Structure or CHE 325 Instrumental Analysis or CHE 341 Biochemistry I or CHE 351. Note: CHE 351 has no course entry in the 2026-27 catalogue. | 1 of CHE 311, CHE 324, CHE 325, CHE 341 | 109 | approximated |
 | Geology: GEO 225 Mineralogy and Petrology. | all of GEO 225 | 109 | counted |
 | Two more geology (choose 2, one at 300+): choose 2 of GEO 235 Earth Processes & Human Interaction or GEO 321 Sedimentology and Stratigraphy or GEO 328 Physical Hydrogeology or GEO 335 Geomorphology or GEO 337 Geological Field Methods. | 2 of GEO 235, GEO 321, GEO 328, GEO 335, GEO 337 (at least 1 at the 300 level or above) | 109 | counted |
 | Field course (choose 1): one of GEO 168 Exploring the Geo of National Parks or GEO 240 Field Studies in Historical Geology or GEO 337 Geological Field Methods. Note: The catalogue does not say whether the field course counts as one of the geology courses already listed or as an extra course; ask the | 1 of GEO 168, GEO 240, GEO 337 | 109 | approximated |
+| Culminating experience: ENV 408-409, ENV 457 or ENV 471 (catalogue p.109: 'either ENV 408-409*, ENV 457 or ENV 471'; '* The ENV 408-409 option is only available to majors in the Environmental Geochemistry or Environmental Geophysics tracks') | one of: ENV 457 / ENV 471 / ENV 408 + ENV 409 |  | approximated — ENV 408 and ENV 409 are the two halves of one senior thesis (catalogue: each is 0.50 unit, 'combined with' the other), so ENV 409 is planned in a later term tha |
 
 ### Environmental Science (BA) – Geophysics
 
@@ -647,7 +746,6 @@ Catalogue total: "Total of 5 Physics courses, 4 Geology courses, and 2.5 Environ
 | Seminar (first or second year, Winter Term only): ENV 201 Environmental Science Seminar. Note: 0.25 unit, pass/fail. | all of ENV 201 | 109 | counted |
 | Foundation: ENV 265 Global Environmental Change. | all of ENV 265 | 109 | counted |
 | Senior seminar (senior year, Winter Term only): ENV 401 Environmental Science Seminar. Note: 0.25 unit, pass/fail. | all of ENV 401 | 109 | counted |
-| Culminating experience (choose 1): one of ENV 457 Internship or ENV 471 Senior Thesis. Note: Geochemistry and Geophysics students may instead take ENV 408 and ENV 409 together (0.5 unit each, a senior thesis). ENV 457 needs your advisor's permission; ENV 471 needs senior standing and the directing p | 1 of ENV 457, ENV 471 | 109 | approximated |
 | Introductory geology (any GEO 16X course): one of GEO 167 Our Dynamic Planet or GEO 168 Exploring the Geo of National Parks. Note: GEO 168 is itself a 16X course and is not open to students with prior credit in a GEO 16X course; the catalogue does not say whether it can also serve as the field cours | 1 of GEO 167, GEO 168 | 109 | approximated |
 | Field course (choose 1): one of GEO 168 Exploring the Geo of National Parks or GEO 240 Field Studies in Historical Geology or GEO 337 Geological Field Methods. Note: The catalogue does not say whether the field course counts as one of the geology courses already listed or as an extra course; ask the | 1 of GEO 168, GEO 240, GEO 337 | 109 | approximated |
 | Physics I (choose 1): one of PHY 161 General Physics I or PHY 162 Introductory Mechanics. | 1 of PHY 161, PHY 162 | 109 | counted |
@@ -657,6 +755,7 @@ Catalogue total: "Total of 5 Physics courses, 4 Geology courses, and 2.5 Environ
 | Geology: GEO 324 Structural Geology. | all of GEO 324 | 109 | counted |
 | Two more geology (choose 2, one at 300+): choose 2 of GEO 328 Physical Hydrogeology or GEO 335 Geomorphology or GEO 337 Geological Field Methods. | 2 of GEO 328, GEO 335, GEO 337 (at least 1 at the 300 level or above) | 109 | counted |
 | Math cognate (course from another department): MAT 121 Calculus I. | all of MAT 121 | 109 | counted |
+| Culminating experience: ENV 408-409, ENV 457 or ENV 471 (catalogue p.109: 'either ENV 408-409*, ENV 457 or ENV 471'; '* The ENV 408-409 option is only available to majors in the Environmental Geochemistry or Environmental Geophysics tracks') | one of: ENV 457 / ENV 471 / ENV 408 + ENV 409 |  | approximated — ENV 408 and ENV 409 are the two halves of one senior thesis (catalogue: each is 0.50 unit, 'combined with' the other), so ENV 409 is planned in a later term tha |
 
 ### French (BA)
 
@@ -853,11 +952,10 @@ Catalogue total: "Total of 11 major course" · planned: 15 units · **differs by
 | History of music: MUS 231 History of Music I, MUS 232 History of Music II, MUS 233 History of Music III. | all of MUS 231, MUS 232, MUS 233 | 142 | counted |
 | Culminating experience (Full Senior Recital in the major applied area): MUS 471 Senior Thesis. | all of MUS 471 | 142 | counted |
 | Major Comprehensive Evaluation (oral, aural, and written; grade of C or better): MUS 499 Major Comprehensive Evaluation. | all of MUS 499 | 142 | counted |
-| Three others (choose 3): three others from 218, 325, one course credit in major applied area, or one course credit in ensembles. | all of MUS 218, MUS 325 | 142 | approximated — Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles. Applied music (six to eight terms in the major area, four in a minor area) and ensem |
-| applied lessons in a minor area: four terms at 0.25 unit | 1 unnamed course(s), chosen with the department | catalogue p.142 | unnamed — Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles. Applied music (six to eight terms in the major area, four in a minor area) and ensem |
-| applied lessons in your major area: six terms at 0.25 unit (catalogue: six to eight terms) | 1 unnamed course(s), chosen with the department | catalogue p.142 | unnamed — Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles. Applied music (six to eight terms in the major area, four in a minor area) and ensem |
-| ensemble: six terms at 0.25 unit (catalogue: six to eight terms) | 1 unnamed course(s), chosen with the department | catalogue p.142 | unnamed — Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles. Applied music (six to eight terms in the major area, four in a minor area) and ensem |
-| one course credit in your applied area or in ensembles (four 0.25-unit terms) | 1 unnamed course(s), chosen with the department | catalogue p.142 | unnamed — Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles. Applied music (six to eight terms in the major area, four in a minor area) and ensem |
+| Three others (choose 3): three others from 218, 325, one course credit in major applied area, or one course credit in ensembles. | all of MUS 218, MUS 325 | 142 | approximated — Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.142, Applied Music: "A total of one un |
+| applied lessons in a minor area: four terms at 0.25 unit | 1 unnamed course(s), chosen with the department | catalogue p.142 | unnamed — Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.142, Applied Music: "A total of one un |
+| applied lessons in your major area: every Fall and Winter term, eight terms at 0.25 unit (catalogue: six to eight terms; planned at eight so lessons continue through the senior recital, MUS 471) | 1 unnamed course(s), chosen with the department | catalogue p.142 | unnamed — Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.142, Applied Music: "A total of one un |
+| ensemble: six terms at 0.25 unit (catalogue: six to eight terms) | 1 unnamed course(s), chosen with the department | catalogue p.142 | unnamed — Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.142, Applied Music: "A total of one un |
 
 ### Nursing (BS)
 
@@ -947,7 +1045,7 @@ Catalogue total: "Total of 12.5 major courses plus three cognates = 16.5 units."
 | Advanced Research (0.5 unit): PSY 401 Advanced Research. | all of PSY 401 | 156 | counted |
 | Culminating experience (the catalogue entry calls PSY 462 the "Culminating Experience in Psychology"): PSY 462 Research Seminar. | all of PSY 462 | 156, 159 | counted |
 | Biology cognates (course from another department): BIO 161 Ecology and Evolution, BIO 185 Cell and Molecular Biology. | all of BIO 161, BIO 185 | 156 | counted |
-| One more pair of cognates (choose 1 pair) (course from another department): choose one pair: BIO 221 + one of BIO 235, 314, 316, 326, or 336; CHE 161 + CHE 185; CS 220 + CS 229; two of KIP 215, 322, 330, HMS 324. | one of: BIO 221 + BIO 235/BIO 314/BIO 316/BIO 326/BIO 336 / CHE 161 + CHE 185 / CS 220 + CS 229 | 156 | approximated |
+| One more pair of cognates (choose 1 pair) (course from another department): choose one pair: BIO 221 + one of BIO 235, 314, 316, 326, or 336; CHE 161 + CHE 185; CS 220 + CS 229; two of KIP 215, 322, 330, HMS 324. | one of: BIO 221 + BIO 235/BIO 314/BIO 316/BIO 326/BIO 336 / CHE 161 + CHE 185 / CS 220 + CS 229 / KIP 215 + KIP 322 / KIP 215 + KIP 330 / KIP 215 + HMS 324 / KIP 322 + KIP 330 / KIP 322 + HMS 324 / KI | 156 | approximated |
 
 ### Sociology (BA)
 

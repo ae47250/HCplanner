@@ -1852,7 +1852,7 @@
       },
       {
        "requirement": "Added for K-6 licensure only (the catalogue calls these electives that \"will be required\"): EDU 310 Elementary Urban Experience, EDU 456 Student Teaching -Elementary School, MAT 212 Mathematics for Elementary School Teachers. Note: The same sentence also names MAT 213 Elementary Math Concepts, which has no 2026-27 course entry.",
-       "planner_reads_it_as": "all of EDU 310, EDU 456, MAT 212",
+       "planner_reads_it_as": "all of EDU 310, EDU 456, MAT 212, EDU 213",
        "page": "92-93, 96, 98, 139",
        "status": "approximated",
        "source": "education-elementary-ba:68"
@@ -1869,6 +1869,218 @@
      "catalogue_total": "Total of 15 units in major plus 1 cognate courses = 16.5 units for the major.",
      "planned_units": 22.5,
      "total_difference": 6.0
+    },
+    {
+     "track": "K-6 licensure + Mild Interventions licence (Teaching Diverse Learners)",
+     "lines": [
+      {
+       "requirement": "Gateway course to the program (admission needs it): EDU 221 Education & the American Culture.",
+       "planner_reads_it_as": "all of EDU 221",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:56"
+      },
+      {
+       "requirement": "Assessment and law: EDU 203 Introduction to Assessment, EDU 231 Education Law & Ethics.",
+       "planner_reads_it_as": "all of EDU 203, EDU 231",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:57"
+      },
+      {
+       "requirement": "Literacy and children's literature: EDU 240 Children's Literature, EDU 241 The Science of Reading, EDU 341 Phonics and Phonological Awareness.",
+       "planner_reads_it_as": "all of EDU 240, EDU 241, EDU 341",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:58"
+      },
+      {
+       "requirement": "Elementary methods: EDU 302 Elementary Methods: Social Studies, EDU 304 Elementary Methods: Math, EDU 305 Elementary Methods: Language Arts, EDU 308 Elementary Methods: Science & Engr.",
+       "planner_reads_it_as": "all of EDU 302, EDU 304, EDU 305, EDU 308",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:59"
+      },
+      {
+       "requirement": "Assessment in a cultural context (taken with student teaching): EDU 403 Assessment in a Cultural Context.",
+       "planner_reads_it_as": "all of EDU 403",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:60"
+      },
+      {
+       "requirement": "Culminating experience: EDU 461 Senior Seminar.",
+       "planner_reads_it_as": "all of EDU 461",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:61"
+      },
+      {
+       "requirement": "Psychology: PSY 111 Basic Principles of Psychology.",
+       "planner_reads_it_as": "all of PSY 111",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:62"
+      },
+      {
+       "requirement": "Child or lifespan development (choose 1): one of PSY 244 Childhood and Adolescence or PSY 247 Lifespan Development.",
+       "planner_reads_it_as": "1 of PSY 244, PSY 247",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:63"
+      },
+      {
+       "requirement": "Health and movement: HF 101 Lifetime Health and Fitness, HF 105 Essential Movement for Elementary Children.",
+       "planner_reads_it_as": "all of HF 101, HF 105",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:64"
+      },
+      {
+       "requirement": "Exploring the Arts: EDU 172 Exploring the Arts.",
+       "planner_reads_it_as": "all of EDU 172",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:65"
+      },
+      {
+       "requirement": "Biology (choose 1): one of BIO 165 Concepts of Biology or BIO 161 Ecology and Evolution. Note: BIO 161 is open only to first-year students; BIO 165 is not open to students with prior credit in BIO 161 (course entries).",
+       "planner_reads_it_as": "1 of BIO 165, BIO 161",
+       "page": "66, 92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:66"
+      },
+      {
+       "requirement": "U.S. history cognate (choose 1) (course from another department): one of HIS 225 The History of the American Midwest or HIS 226 Abraham Lincoln and the American Dream or HIS 229 American Women's History or HIS 230 American Military History, 1600 to 1903 or HIS 231 American Military History, 1903 to Present or HIS 234 Studies in American Cultural History or HIS 330 History of American Thought or HIS 333 American Colonial History, 1600-1750 or HIS 334 The New American Nation, 1750-1815 or HIS 335 To Form a More Perfect Union, 1815-1877 or HIS 336 The Search for Order 1877-1945 or HIS 337 Modern America, 1945 to Present. Note: The catalogue list also names HIS 227, which has no 2026-27 course entry, and allows \"other U.S. history courses by petition\".",
+       "planner_reads_it_as": "1 of HIS 225, HIS 226, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337",
+       "page": "92-93, 127-128, 130",
+       "status": "approximated",
+       "source": "education-elementary-ba:67"
+      },
+      {
+       "requirement": "Added for K-6 licensure only (the catalogue calls these electives that \"will be required\"): EDU 310 Elementary Urban Experience, EDU 456 Student Teaching -Elementary School, MAT 212 Mathematics for Elementary School Teachers. Note: The same sentence also names MAT 213 Elementary Math Concepts, which has no 2026-27 course entry.",
+       "planner_reads_it_as": "all of EDU 310, EDU 458, MAT 212, EDU 213",
+       "page": "92-93, 96, 98, 139",
+       "status": "approximated",
+       "source": "education-elementary-ba:68"
+      },
+      {
+       "requirement": "Minor in an approved liberal arts area (not needed with a second major or the Teaching Diverse Learners Program): a minor of 5-6 courses, depending on the area selected.",
+       "planner_reads_it_as": "all of EDU 206, EDU 207, EDU 252, EDU 254, EDU 255, EDU 256",
+       "page": "92-93",
+       "status": "approximated",
+       "source": "education-elementary-ba:69"
+      }
+     ],
+     "catalogue_total": null,
+     "planned_units": null,
+     "total_difference": null
+    },
+    {
+     "track": "K-6 licensure + Teaching Diverse Learners courses instead of a minor",
+     "lines": [
+      {
+       "requirement": "Gateway course to the program (admission needs it): EDU 221 Education & the American Culture.",
+       "planner_reads_it_as": "all of EDU 221",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:56"
+      },
+      {
+       "requirement": "Assessment and law: EDU 203 Introduction to Assessment, EDU 231 Education Law & Ethics.",
+       "planner_reads_it_as": "all of EDU 203, EDU 231",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:57"
+      },
+      {
+       "requirement": "Literacy and children's literature: EDU 240 Children's Literature, EDU 241 The Science of Reading, EDU 341 Phonics and Phonological Awareness.",
+       "planner_reads_it_as": "all of EDU 240, EDU 241, EDU 341",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:58"
+      },
+      {
+       "requirement": "Elementary methods: EDU 302 Elementary Methods: Social Studies, EDU 304 Elementary Methods: Math, EDU 305 Elementary Methods: Language Arts, EDU 308 Elementary Methods: Science & Engr.",
+       "planner_reads_it_as": "all of EDU 302, EDU 304, EDU 305, EDU 308",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:59"
+      },
+      {
+       "requirement": "Assessment in a cultural context (taken with student teaching): EDU 403 Assessment in a Cultural Context.",
+       "planner_reads_it_as": "all of EDU 403",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:60"
+      },
+      {
+       "requirement": "Culminating experience: EDU 461 Senior Seminar.",
+       "planner_reads_it_as": "all of EDU 461",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:61"
+      },
+      {
+       "requirement": "Psychology: PSY 111 Basic Principles of Psychology.",
+       "planner_reads_it_as": "all of PSY 111",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:62"
+      },
+      {
+       "requirement": "Child or lifespan development (choose 1): one of PSY 244 Childhood and Adolescence or PSY 247 Lifespan Development.",
+       "planner_reads_it_as": "1 of PSY 244, PSY 247",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:63"
+      },
+      {
+       "requirement": "Health and movement: HF 101 Lifetime Health and Fitness, HF 105 Essential Movement for Elementary Children.",
+       "planner_reads_it_as": "all of HF 101, HF 105",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:64"
+      },
+      {
+       "requirement": "Exploring the Arts: EDU 172 Exploring the Arts.",
+       "planner_reads_it_as": "all of EDU 172",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:65"
+      },
+      {
+       "requirement": "Biology (choose 1): one of BIO 165 Concepts of Biology or BIO 161 Ecology and Evolution. Note: BIO 161 is open only to first-year students; BIO 165 is not open to students with prior credit in BIO 161 (course entries).",
+       "planner_reads_it_as": "1 of BIO 165, BIO 161",
+       "page": "66, 92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:66"
+      },
+      {
+       "requirement": "U.S. history cognate (choose 1) (course from another department): one of HIS 225 The History of the American Midwest or HIS 226 Abraham Lincoln and the American Dream or HIS 229 American Women's History or HIS 230 American Military History, 1600 to 1903 or HIS 231 American Military History, 1903 to Present or HIS 234 Studies in American Cultural History or HIS 330 History of American Thought or HIS 333 American Colonial History, 1600-1750 or HIS 334 The New American Nation, 1750-1815 or HIS 335 To Form a More Perfect Union, 1815-1877 or HIS 336 The Search for Order 1877-1945 or HIS 337 Modern America, 1945 to Present. Note: The catalogue list also names HIS 227, which has no 2026-27 course entry, and allows \"other U.S. history courses by petition\".",
+       "planner_reads_it_as": "1 of HIS 225, HIS 226, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337",
+       "page": "92-93, 127-128, 130",
+       "status": "approximated",
+       "source": "education-elementary-ba:67"
+      },
+      {
+       "requirement": "Added for K-6 licensure only (the catalogue calls these electives that \"will be required\"): EDU 310 Elementary Urban Experience, EDU 456 Student Teaching -Elementary School, MAT 212 Mathematics for Elementary School Teachers. Note: The same sentence also names MAT 213 Elementary Math Concepts, which has no 2026-27 course entry.",
+       "planner_reads_it_as": "all of EDU 310, EDU 456, MAT 212, EDU 213",
+       "page": "92-93, 96, 98, 139",
+       "status": "approximated",
+       "source": "education-elementary-ba:68"
+      },
+      {
+       "requirement": "Minor in an approved liberal arts area (not needed with a second major or the Teaching Diverse Learners Program): a minor of 5-6 courses, depending on the area selected.",
+       "planner_reads_it_as": "all of EDU 206, EDU 207, EDU 252, EDU 254, EDU 255, EDU 256",
+       "page": "92-93",
+       "status": "approximated",
+       "source": "education-elementary-ba:69"
+      }
+     ],
+     "catalogue_total": null,
+     "planned_units": null,
+     "total_difference": null
     },
     {
      "track": "K-6 licensure without a second major or Teaching Diverse Learners",
@@ -1969,6 +2181,105 @@
      "catalogue_total": "Total of 15 units in major plus 1 cognate courses = 16.5 units for the major.",
      "planned_units": 16.5,
      "total_difference": 0.0
+    },
+    {
+     "track": "No teaching licence + Teaching Diverse Learners courses instead of a minor",
+     "lines": [
+      {
+       "requirement": "Gateway course to the program (admission needs it): EDU 221 Education & the American Culture.",
+       "planner_reads_it_as": "all of EDU 221",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:56"
+      },
+      {
+       "requirement": "Assessment and law: EDU 203 Introduction to Assessment, EDU 231 Education Law & Ethics.",
+       "planner_reads_it_as": "all of EDU 203, EDU 231",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:57"
+      },
+      {
+       "requirement": "Literacy and children's literature: EDU 240 Children's Literature, EDU 241 The Science of Reading, EDU 341 Phonics and Phonological Awareness.",
+       "planner_reads_it_as": "all of EDU 240, EDU 241, EDU 341",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:58"
+      },
+      {
+       "requirement": "Elementary methods: EDU 302 Elementary Methods: Social Studies, EDU 304 Elementary Methods: Math, EDU 305 Elementary Methods: Language Arts, EDU 308 Elementary Methods: Science & Engr.",
+       "planner_reads_it_as": "all of EDU 302, EDU 304, EDU 305, EDU 308",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:59"
+      },
+      {
+       "requirement": "Assessment in a cultural context (taken with student teaching): EDU 403 Assessment in a Cultural Context.",
+       "planner_reads_it_as": "all of EDU 403",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:60"
+      },
+      {
+       "requirement": "Culminating experience: EDU 461 Senior Seminar.",
+       "planner_reads_it_as": "all of EDU 461",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:61"
+      },
+      {
+       "requirement": "Psychology: PSY 111 Basic Principles of Psychology.",
+       "planner_reads_it_as": "all of PSY 111",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:62"
+      },
+      {
+       "requirement": "Child or lifespan development (choose 1): one of PSY 244 Childhood and Adolescence or PSY 247 Lifespan Development.",
+       "planner_reads_it_as": "1 of PSY 244, PSY 247",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:63"
+      },
+      {
+       "requirement": "Health and movement: HF 101 Lifetime Health and Fitness, HF 105 Essential Movement for Elementary Children.",
+       "planner_reads_it_as": "all of HF 101, HF 105",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:64"
+      },
+      {
+       "requirement": "Exploring the Arts: EDU 172 Exploring the Arts.",
+       "planner_reads_it_as": "all of EDU 172",
+       "page": "92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:65"
+      },
+      {
+       "requirement": "Biology (choose 1): one of BIO 165 Concepts of Biology or BIO 161 Ecology and Evolution. Note: BIO 161 is open only to first-year students; BIO 165 is not open to students with prior credit in BIO 161 (course entries).",
+       "planner_reads_it_as": "1 of BIO 165, BIO 161",
+       "page": "66, 92-93",
+       "status": "counted",
+       "source": "education-elementary-ba:66"
+      },
+      {
+       "requirement": "U.S. history cognate (choose 1) (course from another department): one of HIS 225 The History of the American Midwest or HIS 226 Abraham Lincoln and the American Dream or HIS 229 American Women's History or HIS 230 American Military History, 1600 to 1903 or HIS 231 American Military History, 1903 to Present or HIS 234 Studies in American Cultural History or HIS 330 History of American Thought or HIS 333 American Colonial History, 1600-1750 or HIS 334 The New American Nation, 1750-1815 or HIS 335 To Form a More Perfect Union, 1815-1877 or HIS 336 The Search for Order 1877-1945 or HIS 337 Modern America, 1945 to Present. Note: The catalogue list also names HIS 227, which has no 2026-27 course entry, and allows \"other U.S. history courses by petition\".",
+       "planner_reads_it_as": "1 of HIS 225, HIS 226, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337",
+       "page": "92-93, 127-128, 130",
+       "status": "approximated",
+       "source": "education-elementary-ba:67"
+      },
+      {
+       "requirement": "Minor in an approved liberal arts area (not needed with a second major or the Teaching Diverse Learners Program): a minor of 5-6 courses, depending on the area selected.",
+       "planner_reads_it_as": "all of EDU 206, EDU 207, EDU 252, EDU 254, EDU 255, EDU 256",
+       "page": "92-93",
+       "status": "approximated",
+       "source": "education-elementary-ba:69"
+      }
+     ],
+     "catalogue_total": null,
+     "planned_units": null,
+     "total_difference": null
     }
    ]
   },
@@ -2067,6 +2378,14 @@
        "source": "education-secondary-ba:66"
       },
       {
+       "requirement": "Major Comprehensive Evaluation, required for certification (catalogue p.91: certification requires '... EDU 226, 252, 255, 461 and EDU 499')",
+       "planner_reads_it_as": "all of EDU 499",
+       "page": null,
+       "status": "approximated",
+       "source": "catalogue p.91",
+       "note": "Certification names PSY 244 (catalogue p.91), while the major line allows PSY 244 or PSY 247; licensure plans should take PSY 244. Found by the independent catalogue check, Nov 30, 2026. Mild Interventions dual licence versions: the catalogue says secondary candidates 'must complete the science of reading courses and achieve a literacy endorsement'; the only course titled Science of Reading is EDU 241, which the major already requires. Ask the Education Department whether more courses (e.g. EDU 341) are needed."
+      },
+      {
        "requirement": "Paired content major (required for certification): a dual major in a liberal arts teaching content. Note: the catalogue lists the approved content areas in two places that do not match; ask the Education Department for the current approved list.",
        "planner_reads_it_as": "",
        "page": "93",
@@ -2160,6 +2479,22 @@
        "source": "education-secondary-ba:66"
       },
       {
+       "requirement": "Major Comprehensive Evaluation, required for certification (catalogue p.91: certification requires '... EDU 226, 252, 255, 461 and EDU 499')",
+       "planner_reads_it_as": "all of EDU 499",
+       "page": null,
+       "status": "approximated",
+       "source": "catalogue p.91",
+       "note": "Certification names PSY 244 (catalogue p.91), while the major line allows PSY 244 or PSY 247; licensure plans should take PSY 244. Found by the independent catalogue check, Nov 30, 2026. Mild Interventions dual licence versions: the catalogue says secondary candidates 'must complete the science of reading courses and achieve a literacy endorsement'; the only course titled Science of Reading is EDU 241, which the major already requires. Ask the Education Department whether more courses (e.g. EDU 341) are needed."
+      },
+      {
+       "requirement": "Urban Teaching in the Secondary School (catalogue p.92: P-12 certification 'otherwise is the same as the Secondary Education certification requirements', which include EDU 312)",
+       "planner_reads_it_as": "all of EDU 312",
+       "page": null,
+       "status": "approximated",
+       "source": "catalogue p.91-92",
+       "note": "Certification names PSY 244 (catalogue p.91), while the major line allows PSY 244 or PSY 247; licensure plans should take PSY 244. Found by the independent catalogue check, Nov 30, 2026. Mild Interventions dual licence versions: the catalogue says secondary candidates 'must complete the science of reading courses and achieve a literacy endorsement'; the only course titled Science of Reading is EDU 241, which the major already requires. Ask the Education Department whether more courses (e.g. EDU 341) are needed."
+      },
+      {
        "requirement": "Paired content major (required for certification): a dual major in a liberal arts teaching content. Note: the catalogue lists the approved content areas in two places that do not match; ask the Education Department for the current approved list.",
        "planner_reads_it_as": "",
        "page": "93",
@@ -2171,6 +2506,237 @@
      "catalogue_total": "Total of 11 units in major plus 2 cognate courses = 13 units for the major.",
      "planned_units": 17.0,
      "total_difference": 4.0
+    },
+    {
+     "track": "5-12 licensure + Mild Interventions licence (Teaching Diverse Learners)",
+     "lines": [
+      {
+       "requirement": "Gateway course to the program (admission needs it): EDU 221 Education & the American Culture.",
+       "planner_reads_it_as": "all of EDU 221",
+       "page": "93",
+       "status": "counted",
+       "source": "education-secondary-ba:54"
+      },
+      {
+       "requirement": "Assessment, technology, law and ethics: EDU 203 Introduction to Assessment, EDU 226 Educational Technology, EDU 231 Education Law & Ethics.",
+       "planner_reads_it_as": "all of EDU 203, EDU 226, EDU 231",
+       "page": "93",
+       "status": "counted",
+       "source": "education-secondary-ba:55"
+      },
+      {
+       "requirement": "Science of reading: EDU 241 The Science of Reading.",
+       "planner_reads_it_as": "all of EDU 241",
+       "page": "93",
+       "status": "counted",
+       "source": "education-secondary-ba:56"
+      },
+      {
+       "requirement": "Professional collaboration and classroom management: EDU 252 Professional Collaboration, EDU 255 Classroom Management & PBIS.",
+       "planner_reads_it_as": "all of EDU 252, EDU 255",
+       "page": "93",
+       "status": "counted",
+       "source": "education-secondary-ba:57"
+      },
+      {
+       "requirement": "Methods for middle school and high school: EDU 314 Secondary Methods: Teaching Middle School, EDU 315 Secondary Methods: Teaching High School.",
+       "planner_reads_it_as": "all of EDU 314, EDU 315",
+       "page": "93",
+       "status": "counted",
+       "source": "education-secondary-ba:58"
+      },
+      {
+       "requirement": "Content-area methods \"33X\" (choose 1): one of EDU 332 Secondary Methods: Art or EDU 333 Secondary Methods: Language Arts or EDU 334 Secondary Methods: World Languages or EDU 335 Secondary Methods: Mathematics or EDU 336 Secondary Methods: Physical Education and Health or EDU 337 Secondary Methods: Science or EDU 338 Secondary Methods: Social Studies. Note: The catalogue prints \"33X\" and does not say which course goes with which content area. These are the seven 33X course entries; EDU 330 Developmental Inquiry is also a 33x number but is the Education Studies course.",
+       "planner_reads_it_as": "1 of EDU 332, EDU 333, EDU 334, EDU 335, EDU 336, EDU 337, EDU 338",
+       "page": "93, 97",
+       "status": "approximated",
+       "source": "education-secondary-ba:59"
+      },
+      {
+       "requirement": "Assessment in a cultural context (taken with student teaching): EDU 403 Assessment in a Cultural Context.",
+       "planner_reads_it_as": "all of EDU 403",
+       "page": "93",
+       "status": "counted",
+       "source": "education-secondary-ba:60"
+      },
+      {
+       "requirement": "Culminating experience: EDU 461 Senior Seminar.",
+       "planner_reads_it_as": "all of EDU 461",
+       "page": "93",
+       "status": "counted",
+       "source": "education-secondary-ba:61"
+      },
+      {
+       "requirement": "Psychology cognate (course from another department): PSY 111 Basic Principles of Psychology.",
+       "planner_reads_it_as": "all of PSY 111",
+       "page": "93",
+       "status": "counted",
+       "source": "education-secondary-ba:62"
+      },
+      {
+       "requirement": "Child or lifespan development cognate (choose 1) (course from another department): one of PSY 244 Childhood and Adolescence or PSY 247 Lifespan Development.",
+       "planner_reads_it_as": "1 of PSY 244, PSY 247",
+       "page": "93",
+       "status": "counted",
+       "source": "education-secondary-ba:63"
+      },
+      {
+       "requirement": "Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice.",
+       "planner_reads_it_as": "all of EDU 458",
+       "page": "93",
+       "status": "approximated",
+       "source": "education-secondary-ba:66"
+      },
+      {
+       "requirement": "Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice.",
+       "planner_reads_it_as": "all of EDU 312",
+       "page": "93",
+       "status": "approximated",
+       "source": "education-secondary-ba:66"
+      },
+      {
+       "requirement": "Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice.",
+       "planner_reads_it_as": "all of EDU 206, EDU 207, EDU 254, EDU 256",
+       "page": "93",
+       "status": "approximated",
+       "source": "education-secondary-ba:66"
+      },
+      {
+       "requirement": "Major Comprehensive Evaluation, required for certification (catalogue p.91: certification requires '... EDU 226, 252, 255, 461 and EDU 499')",
+       "planner_reads_it_as": "all of EDU 499",
+       "page": null,
+       "status": "approximated",
+       "source": "catalogue p.91",
+       "note": "Certification names PSY 244 (catalogue p.91), while the major line allows PSY 244 or PSY 247; licensure plans should take PSY 244. Found by the independent catalogue check, Nov 30, 2026. Mild Interventions dual licence versions: the catalogue says secondary candidates 'must complete the science of reading courses and achieve a literacy endorsement'; the only course titled Science of Reading is EDU 241, which the major already requires. Ask the Education Department whether more courses (e.g. EDU 341) are needed."
+      },
+      {
+       "requirement": "Paired content major (required for certification): a dual major in a liberal arts teaching content. Note: the catalogue lists the approved content areas in two places that do not match; ask the Education Department for the current approved list.",
+       "planner_reads_it_as": "",
+       "page": "93",
+       "status": "not counted",
+       "note": "needs a second major or minor chosen by the student",
+       "source": "education-secondary-ba:64"
+      }
+     ],
+     "catalogue_total": null,
+     "planned_units": null,
+     "total_difference": null
+    },
+    {
+     "track": "P-12 licensure + Mild Interventions licence (Teaching Diverse Learners)",
+     "lines": [
+      {
+       "requirement": "Gateway course to the program (admission needs it): EDU 221 Education & the American Culture.",
+       "planner_reads_it_as": "all of EDU 221",
+       "page": "93",
+       "status": "counted",
+       "source": "education-secondary-ba:54"
+      },
+      {
+       "requirement": "Assessment, technology, law and ethics: EDU 203 Introduction to Assessment, EDU 226 Educational Technology, EDU 231 Education Law & Ethics.",
+       "planner_reads_it_as": "all of EDU 203, EDU 226, EDU 231",
+       "page": "93",
+       "status": "counted",
+       "source": "education-secondary-ba:55"
+      },
+      {
+       "requirement": "Science of reading: EDU 241 The Science of Reading.",
+       "planner_reads_it_as": "all of EDU 241",
+       "page": "93",
+       "status": "counted",
+       "source": "education-secondary-ba:56"
+      },
+      {
+       "requirement": "Professional collaboration and classroom management: EDU 252 Professional Collaboration, EDU 255 Classroom Management & PBIS.",
+       "planner_reads_it_as": "all of EDU 252, EDU 255",
+       "page": "93",
+       "status": "counted",
+       "source": "education-secondary-ba:57"
+      },
+      {
+       "requirement": "Methods for middle school and high school: EDU 314 Secondary Methods: Teaching Middle School, EDU 315 Secondary Methods: Teaching High School.",
+       "planner_reads_it_as": "all of EDU 314, EDU 315",
+       "page": "93",
+       "status": "counted",
+       "source": "education-secondary-ba:58"
+      },
+      {
+       "requirement": "Content-area methods \"33X\" (choose 1): one of EDU 332 Secondary Methods: Art or EDU 333 Secondary Methods: Language Arts or EDU 334 Secondary Methods: World Languages or EDU 335 Secondary Methods: Mathematics or EDU 336 Secondary Methods: Physical Education and Health or EDU 337 Secondary Methods: Science or EDU 338 Secondary Methods: Social Studies. Note: The catalogue prints \"33X\" and does not say which course goes with which content area. These are the seven 33X course entries; EDU 330 Developmental Inquiry is also a 33x number but is the Education Studies course.",
+       "planner_reads_it_as": "1 of EDU 332, EDU 333, EDU 334, EDU 335, EDU 336, EDU 337, EDU 338",
+       "page": "93, 97",
+       "status": "approximated",
+       "source": "education-secondary-ba:59"
+      },
+      {
+       "requirement": "Assessment in a cultural context (taken with student teaching): EDU 403 Assessment in a Cultural Context.",
+       "planner_reads_it_as": "all of EDU 403",
+       "page": "93",
+       "status": "counted",
+       "source": "education-secondary-ba:60"
+      },
+      {
+       "requirement": "Culminating experience: EDU 461 Senior Seminar.",
+       "planner_reads_it_as": "all of EDU 461",
+       "page": "93",
+       "status": "counted",
+       "source": "education-secondary-ba:61"
+      },
+      {
+       "requirement": "Psychology cognate (course from another department): PSY 111 Basic Principles of Psychology.",
+       "planner_reads_it_as": "all of PSY 111",
+       "page": "93",
+       "status": "counted",
+       "source": "education-secondary-ba:62"
+      },
+      {
+       "requirement": "Child or lifespan development cognate (choose 1) (course from another department): one of PSY 244 Childhood and Adolescence or PSY 247 Lifespan Development.",
+       "planner_reads_it_as": "1 of PSY 244, PSY 247",
+       "page": "93",
+       "status": "counted",
+       "source": "education-secondary-ba:63"
+      },
+      {
+       "requirement": "Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice.",
+       "planner_reads_it_as": "all of EDU 458",
+       "page": "93",
+       "status": "approximated",
+       "source": "education-secondary-ba:66"
+      },
+      {
+       "requirement": "Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice.",
+       "planner_reads_it_as": "all of EDU 206, EDU 207, EDU 254, EDU 256",
+       "page": "93",
+       "status": "approximated",
+       "source": "education-secondary-ba:66"
+      },
+      {
+       "requirement": "Major Comprehensive Evaluation, required for certification (catalogue p.91: certification requires '... EDU 226, 252, 255, 461 and EDU 499')",
+       "planner_reads_it_as": "all of EDU 499",
+       "page": null,
+       "status": "approximated",
+       "source": "catalogue p.91",
+       "note": "Certification names PSY 244 (catalogue p.91), while the major line allows PSY 244 or PSY 247; licensure plans should take PSY 244. Found by the independent catalogue check, Nov 30, 2026. Mild Interventions dual licence versions: the catalogue says secondary candidates 'must complete the science of reading courses and achieve a literacy endorsement'; the only course titled Science of Reading is EDU 241, which the major already requires. Ask the Education Department whether more courses (e.g. EDU 341) are needed."
+      },
+      {
+       "requirement": "Urban Teaching in the Secondary School (catalogue p.92: P-12 certification 'otherwise is the same as the Secondary Education certification requirements', which include EDU 312)",
+       "planner_reads_it_as": "all of EDU 312",
+       "page": null,
+       "status": "approximated",
+       "source": "catalogue p.91-92",
+       "note": "Certification names PSY 244 (catalogue p.91), while the major line allows PSY 244 or PSY 247; licensure plans should take PSY 244. Found by the independent catalogue check, Nov 30, 2026. Mild Interventions dual licence versions: the catalogue says secondary candidates 'must complete the science of reading courses and achieve a literacy endorsement'; the only course titled Science of Reading is EDU 241, which the major already requires. Ask the Education Department whether more courses (e.g. EDU 341) are needed."
+      },
+      {
+       "requirement": "Paired content major (required for certification): a dual major in a liberal arts teaching content. Note: the catalogue lists the approved content areas in two places that do not match; ask the Education Department for the current approved list.",
+       "planner_reads_it_as": "",
+       "page": "93",
+       "status": "not counted",
+       "note": "needs a second major or minor chosen by the student",
+       "source": "education-secondary-ba:64"
+      }
+     ],
+     "catalogue_total": null,
+     "planned_units": null,
+     "total_difference": null
     }
    ]
   },
@@ -2506,11 +3072,11 @@
       },
       {
        "requirement": "Additional engineering units (choose 5): five additional engineering units; a total of four of the six elective units (these five plus the Math and Basic Science elective) must be at the 300 level or above.",
-       "planner_reads_it_as": "5 ENGR course(s) (at least 3 at the 300 level or above)",
+       "planner_reads_it_as": "5 ENGR course(s) (at least 4 at the 300 level or above)",
        "page": "99",
        "status": "approximated",
        "source": "engineering-science-ba:66",
-       "note": "'Four of the six elective units at the 300 level or above' is planned as at least three of these five at the 300 level."
+       "note": "'Four of the six elective units at the 300 level or above' is planned as at least four of the five Engineering units at the 300 level, so the rule holds whatever Math & Basic Science elective is chosen (corrected Nov 30, 2026 after the independent catalogue check; was three)."
       }
      ],
      "catalogue_total": "Total of 16 units.",
@@ -2810,13 +3376,6 @@
        "source": "environmental-science-ba:66"
       },
       {
-       "requirement": "Culminating experience (choose 1): one of ENV 457 Internship or ENV 471 Senior Thesis. Note: Geochemistry and Geophysics students may instead take ENV 408 and ENV 409 together (0.5 unit each, a senior thesis). ENV 457 needs your advisor's permission; ENV 471 needs senior standing and the directing professor's consent.",
-       "planner_reads_it_as": "1 of ENV 457, ENV 471",
-       "page": "109",
-       "status": "approximated",
-       "source": "environmental-science-ba:67"
-      },
-      {
        "requirement": "Introductory geology (any GEO 16X course): one of GEO 167 Our Dynamic Planet or GEO 168 Exploring the Geo of National Parks. Note: GEO 168 is itself a 16X course and is not open to students with prior credit in a GEO 16X course; the catalogue does not say whether it can also serve as the field course.",
        "planner_reads_it_as": "1 of GEO 167, GEO 168",
        "page": "109",
@@ -2857,6 +3416,14 @@
        "page": "109",
        "status": "approximated",
        "source": "environmental-science-ba:100"
+      },
+      {
+       "requirement": "Culminating experience: ENV 408-409, ENV 457 or ENV 471 (catalogue p.109: 'either ENV 408-409*, ENV 457 or ENV 471'; '* The ENV 408-409 option is only available to majors in the Environmental Geochemistry or Environmental Geophysics tracks')",
+       "planner_reads_it_as": "one of: ENV 457 | ENV 471 | ENV 408 + ENV 409",
+       "page": null,
+       "status": "approximated",
+       "source": "catalogue p.109",
+       "note": "ENV 408 and ENV 409 are the two halves of one senior thesis (catalogue: each is 0.50 unit, 'combined with' the other), so ENV 409 is planned in a later term than ENV 408 (planner judgement, as for PHY 408-409)."
       }
      ],
      "catalogue_total": "Total of 6.0 Chemistry courses, 4 Geology courses, and 2.5 Environmental Science courses = 12.5.",
@@ -2886,13 +3453,6 @@
        "page": "109",
        "status": "counted",
        "source": "environmental-science-ba:66"
-      },
-      {
-       "requirement": "Culminating experience (choose 1): one of ENV 457 Internship or ENV 471 Senior Thesis. Note: Geochemistry and Geophysics students may instead take ENV 408 and ENV 409 together (0.5 unit each, a senior thesis). ENV 457 needs your advisor's permission; ENV 471 needs senior standing and the directing professor's consent.",
-       "planner_reads_it_as": "1 of ENV 457, ENV 471",
-       "page": "109",
-       "status": "approximated",
-       "source": "environmental-science-ba:67"
       },
       {
        "requirement": "Introductory geology (any GEO 16X course): one of GEO 167 Our Dynamic Planet or GEO 168 Exploring the Geo of National Parks. Note: GEO 168 is itself a 16X course and is not open to students with prior credit in a GEO 16X course; the catalogue does not say whether it can also serve as the field course.",
@@ -2956,6 +3516,14 @@
        "page": "109",
        "status": "counted",
        "source": "environmental-science-ba:117"
+      },
+      {
+       "requirement": "Culminating experience: ENV 408-409, ENV 457 or ENV 471 (catalogue p.109: 'either ENV 408-409*, ENV 457 or ENV 471'; '* The ENV 408-409 option is only available to majors in the Environmental Geochemistry or Environmental Geophysics tracks')",
+       "planner_reads_it_as": "one of: ENV 457 | ENV 471 | ENV 408 + ENV 409",
+       "page": null,
+       "status": "approximated",
+       "source": "catalogue p.109",
+       "note": "ENV 408 and ENV 409 are the two halves of one senior thesis (catalogue: each is 0.50 unit, 'combined with' the other), so ENV 409 is planned in a later term than ENV 408 (planner judgement, as for PHY 408-409)."
       }
      ],
      "catalogue_total": "Total of 5 Physics courses, 4 Geology courses, and 2.5 Environmental Science courses, plus 1 cognate = 12.5.",
@@ -3873,35 +4441,28 @@
        "page": "142",
        "status": "approximated",
        "source": "music-ba:51",
-       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles. Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses; planned at the minimum, 4 units in all, as unnamed items. They should run every term from Year 1; the term plan shows them as single items. Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
+       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.142, Applied Music: \"A total of one unit may be applied toward the major\"), so it is not planned twice. Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses, planned as unnamed items: major-area lessons every Fall and Winter term (eight terms, so they continue through the senior recital, MUS 471); ensemble six terms and minor-area lessons four terms, each in back-to-back terms starting in Year 1 or 2 (planner judgement; confirm with the Music Department). Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
       },
       {
        "requirement": "applied lessons in a minor area: four terms at 0.25 unit",
        "planner_reads_it_as": "1 unnamed course(s), chosen with the department",
        "page": "catalogue p.142",
        "status": "unnamed",
-       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles. Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses; planned at the minimum, 4 units in all, as unnamed items. They should run every term from Year 1; the term plan shows them as single items. Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
+       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.142, Applied Music: \"A total of one unit may be applied toward the major\"), so it is not planned twice. Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses, planned as unnamed items: major-area lessons every Fall and Winter term (eight terms, so they continue through the senior recital, MUS 471); ensemble six terms and minor-area lessons four terms, each in back-to-back terms starting in Year 1 or 2 (planner judgement; confirm with the Music Department). Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
       },
       {
-       "requirement": "applied lessons in your major area: six terms at 0.25 unit (catalogue: six to eight terms)",
+       "requirement": "applied lessons in your major area: every Fall and Winter term, eight terms at 0.25 unit (catalogue: six to eight terms; planned at eight so lessons continue through the senior recital, MUS 471)",
        "planner_reads_it_as": "1 unnamed course(s), chosen with the department",
        "page": "catalogue p.142",
        "status": "unnamed",
-       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles. Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses; planned at the minimum, 4 units in all, as unnamed items. They should run every term from Year 1; the term plan shows them as single items. Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
+       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.142, Applied Music: \"A total of one unit may be applied toward the major\"), so it is not planned twice. Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses, planned as unnamed items: major-area lessons every Fall and Winter term (eight terms, so they continue through the senior recital, MUS 471); ensemble six terms and minor-area lessons four terms, each in back-to-back terms starting in Year 1 or 2 (planner judgement; confirm with the Music Department). Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
       },
       {
        "requirement": "ensemble: six terms at 0.25 unit (catalogue: six to eight terms)",
        "planner_reads_it_as": "1 unnamed course(s), chosen with the department",
        "page": "catalogue p.142",
        "status": "unnamed",
-       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles. Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses; planned at the minimum, 4 units in all, as unnamed items. They should run every term from Year 1; the term plan shows them as single items. Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
-      },
-      {
-       "requirement": "one course credit in your applied area or in ensembles (four 0.25-unit terms)",
-       "planner_reads_it_as": "1 unnamed course(s), chosen with the department",
-       "page": "catalogue p.142",
-       "status": "unnamed",
-       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music or ensembles. Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses; planned at the minimum, 4 units in all, as unnamed items. They should run every term from Year 1; the term plan shows them as single items. Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
+       "note": "Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.142, Applied Music: \"A total of one unit may be applied toward the major\"), so it is not planned twice. Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses, planned as unnamed items: major-area lessons every Fall and Winter term (eight terms, so they continue through the senior recital, MUS 471); ensemble six terms and minor-area lessons four terms, each in back-to-back terms starting in Year 1 or 2 (planner judgement; confirm with the Music Department). Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
       }
      ],
      "catalogue_total": "Total of 11 major course",
@@ -4336,7 +4897,7 @@
       },
       {
        "requirement": "One more pair of cognates (choose 1 pair) (course from another department): choose one pair: BIO 221 + one of BIO 235, 314, 316, 326, or 336; CHE 161 + CHE 185; CS 220 + CS 229; two of KIP 215, 322, 330, HMS 324.",
-       "planner_reads_it_as": "one of: BIO 221 + BIO 235/BIO 314/BIO 316/BIO 326/BIO 336 | CHE 161 + CHE 185 | CS 220 + CS 229",
+       "planner_reads_it_as": "one of: BIO 221 + BIO 235/BIO 314/BIO 316/BIO 326/BIO 336 | CHE 161 + CHE 185 | CS 220 + CS 229 | KIP 215 + KIP 322 | KIP 215 + KIP 330 | KIP 215 + HMS 324 | KIP 322 + KIP 330 | KIP 322 + HMS 324 | KIP 330 + HMS 324",
        "page": "156",
        "status": "approximated",
        "source": "psychology-bs:75"
