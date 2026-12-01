@@ -301,5 +301,9 @@ Not done: the Music ensemble route for the Core LA area (an extra option, not an
 - The screen-agreement test then found Nursing's plan cut off before its advisor notes (a crash in the new
   catalogue-year note, only for majors with no term plan; the API still returned the partial plan). Fixed, and the
   API now refuses any plan the planner did not finish, so the sweep and parity tests catch such a crash.
+- FEW COURSES ENTERED: when a started student enters at least 2 units fewer than the normal load so far (4 in each
+  past Fall and Winter; Spring/May left out because it is optional), the plan says so at the top and asks whether
+  courses are missing. The 2-unit margin is a judgement. Tested: S21 (2 courses at Year 2 Winter) gets it; S22 (12
+  units) and all 144 follow-the-plan students do not.
 - Not covered: deciding which AP or transfer credit Hanover accepts (the Registrar decides; enter the result), grades,
   and the student's own catalogue year (see above).

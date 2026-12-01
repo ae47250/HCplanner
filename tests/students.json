@@ -343,6 +343,43 @@
     "status": 400,
     "error": "has passed"
    }
+  },
+  {
+   "id": "S21",
+   "who": "Entered Fall 2025, listed only two courses at Year 2 Winter (forgot the rest)",
+   "input": {
+    "major": "economics-ba",
+    "math": "basic",
+    "entry_year": 2025,
+    "completed": "ECO 113, MAT 101",
+    "next_year": 2,
+    "next_term": "Winter"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "FEW COURSES ENTERED: 1.5 units were entered",
+     "about 12"
+    ]
+   }
+  },
+  {
+   "id": "S22",
+   "who": "Entered Fall 2025 with a full normal first year and fall (12 units listed) at Year 2 Winter: no few-courses warning",
+   "input": {
+    "major": "economics-ba",
+    "math": "basic",
+    "entry_year": 2025,
+    "completed": "ECO 113, ECO 114, MAT 121, ENG 176, PSY 111, SPA 115, SPA 116, HIS 215, THS 172, PHI 165, SOC 164, BIO 161",
+    "next_year": 2,
+    "next_term": "Winter"
+   },
+   "expect": {
+    "status": 200,
+    "not_notes": [
+     "FEW COURSES ENTERED"
+    ]
+   }
   }
  ]
 }

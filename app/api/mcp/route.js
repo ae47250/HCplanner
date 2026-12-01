@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v17.html";
+const FORM_URI = "ui://hcplanner/planner-v18.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -225,10 +225,11 @@ async function handle(request) {
       const [ntYear, ntTerm] = String(body.next_term || "1:Fall").split(":");
       const started = (ntYear !== "1" || ntTerm !== "Fall" || (body.completed || []).length || body.transfer_units)
         ? ` Planned from ${ntTerm === "Spring" ? "Spring/May" : ntTerm} of Year ${ntYear}, counting ${(body.completed || []).length} completed course(s)${body.transfer_units ? ` and ${body.transfer_units} transfer unit(s)` : ""}; the term plan shows only what is still to take, and the free-course number counts only the choices still open (other credit, and completed courses that fill no requirement, have used some).` : "";
+      const fewTxt = /^\s*\d+\. FEW COURSES ENTERED: /m.test(body.plan_text || "") ? " Fewer courses were entered than a student at this point has usually taken (see the FEW COURSES ENTERED note); ask the student whether any are missing." : "";
       const lateTxt = /^\s*\d+\. LATE: /m.test(body.plan_text || "") ? " Some courses are planned later than the catalogue expects (see the LATE notes); the student should ask the advisor." : "";
       const headline = (over ? over : upper
         ? `${body.name}${body.track ? " - " + body.track : ""}: AT MOST ${body.free_courses} free courses of 35. This is an upper limit, not an estimate: ${why}, so the real number is lower (see the notes below).${second}`
-        : `${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} free courses of 35.`).replace(`${body.name}${body.track ? " - " + body.track : ""}:`, `${body.name}${body.track ? " - " + body.track : ""}${mins}:`) + started + lateTxt + tooMuch + altTxt + certTxt;
+        : `${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} free courses of 35.`).replace(`${body.name}${body.track ? " - " + body.track : ""}:`, `${body.name}${body.track ? " - " + body.track : ""}${mins}:`) + started + fewTxt + lateTxt + tooMuch + altTxt + certTxt;
       const overlap = args.major_knowledge_overlap === true
         ? "\n\nThis number may be higher than you will get. It assumes one course can count toward both the major and a Core Knowledge area, and the catalogue does not say whether that is allowed."
         : "";

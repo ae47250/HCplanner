@@ -547,6 +547,11 @@ if DONE or TRANSFER or START:
                  f"{_done_units():g} units): {', '.join(c_ + (f' ({_done_times(c_)} times)' if _done_times(c_) > 1 else '') for c_ in DONE) or 'none'}" + (f"; plus {TRANSFER:g} unit(s) of other accepted credit" if TRANSFER else "")
                  + ". Each counts wherever it fits best; the term plan shows only the courses still to take."
                  + (" The First-Year Seminar is assumed done (or waived for a transfer student)." if START > 0 else ""))
+    _usual = 4 * sum(1 for t_ in range(START) if t_ % 3 != 2)  # normal load: 4 units in each Fall and Winter already past (Spring/May left out: optional)
+    if START > 0 and _done_units() + TRANSFER < _usual - 2:
+        notes.append(f"FEW COURSES ENTERED: {_done_units() + TRANSFER:g} units were entered, but a student starting {_T[START % 3]} of Year {START // 3 + 1} "
+                     f"has usually taken about {_usual} (4 a term in each Fall and Winter so far). If courses are missing, add them: every course "
+                     "taken counts toward the 35, and with too few the rest may not fit in four years.")
     if _only35: notes.append("COUNTS ONLY TOWARD THE 35 UNITS: " + ", ".join(_only35) + " (already taken; no requirement of these programs or the Core uses it). It is one of the student's free choices.")
     _nopre = []
     for c in DONE:

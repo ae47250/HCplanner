@@ -9,7 +9,7 @@ Judging rule (written before the first run, Dec 1 2026). For each student:
      b. the first term shown is the next term to plan, and no earlier term is shown;
      c. every listed note fragment appears in the plan text; "if_200_one_of_notes" needs at least one of them;
      d. the free-course figure equals 35 minus the units used (no hidden counting);
-     e. courses in "never_in_terms" are not planned.
+     e. courses in "never_in_terms" are not planned; notes in "not_notes" do not appear.
   3. for a 400 or 422, the error mentions the listed fragment (if any).
 Usage: python3 tests/check_students.py      exit 0 = every student meets every expectation
 """
@@ -43,6 +43,8 @@ for s in json.load(open("tests/students.json"))["students"]:
         elif "no four-year placement" not in t: probs.append("b: no term plan and no explanation")
         for frag in e.get("notes", []):
             if frag not in t: probs.append(f"c: note missing: '{frag}'")
+        for frag in e.get("not_notes", []):
+            if frag in t: probs.append(f"c: note should not appear: '{frag}'")
         if e.get("if_200_one_of_notes") and not any(f_ in t for f_ in e["if_200_one_of_notes"]): probs.append(f"c: none of {e['if_200_one_of_notes']} in the plan")
         m = re.search(r"units used = ([\d.]+).*FREE COURSES = ([\d.-]+)", t)
         if m and abs(35 - float(m.group(1)) - float(m.group(2))) > 1e-9: probs.append("d: free courses is not 35 minus units used")

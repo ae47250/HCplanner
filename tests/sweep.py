@@ -85,6 +85,8 @@ def run(c):
         r["over_four_years"] = body.get("over_four_years"); r["needs_overload"] = body.get("needs_overload")
         if c.get("completed") and body.get("no_schedule_fit"):  # the first plan had a schedule and the student followed it
             r["verdict"] = "FAIL"; r["error"] = "student followed the planner's own plan, and the rest no longer fits a schedule"
+        if c.get("completed") and "FEW COURSES ENTERED" in body.get("plan_text", ""):  # false alarm: the student entered everything the plan had
+            r["verdict"] = "FAIL"; r["error"] = "student followed the planner's own plan, but is told too few courses were entered"
     elif status == 400:
         e = body.get("error", "")
         r["verdict"] = "REJECTED" if ("same discipline" in e or "chosen twice" in e) else "FAIL"; r["error"] = e
