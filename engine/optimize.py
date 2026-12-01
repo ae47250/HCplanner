@@ -167,10 +167,10 @@ for c, v in _ONLY.items():
 # tie-break: among courses that cost the same, prefer lower-level ones for the Core and other open choices
 # (a first-year student is better served by a 100-level Core course than a 300-level one; tiny weight, never changes the units used)
 P.setObjective(P.objective + 0.0002 * pulp.lpSum((level(c) // 100 - 1) * x[c] for c in universe if c not in _named_all and c not in PH))
-# a student planning from Year 3 or later is a junior or senior: the catalogue (Enrollment in 100-level courses, PDF p.15)
+# a student planning from Year 2 or later will take most remaining Core courses as a junior or senior: the catalogue (Enrollment in 100-level courses, PDF p.15)
 # lets juniors and seniors take 100-level courses only when no 200/300-level option is possible, so for a free choice
 # (a Core area, not a course a program names) prefer a 200/300-level option of the same cost
-if START >= 6:
+if START >= 3:  # from Year 2 on, most remaining Core terms fall in Years 3-4 (a 200-level Core course is open to anyone)
     P.setObjective(P.objective + 0.004 * pulp.lpSum(x[c] for c in universe if c not in _named_all and c not in PH and c not in DONE_SET and level(c) < 200 and c != "FY 101"))
 # tie-break: a course a program names but that is restricted, or missing from the 2026-27 catalogue, is used only when no
 # same-cost alternative exists (e.g. a Film Studies minor prefers a course taught in English over FRE 312)

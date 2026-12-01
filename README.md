@@ -320,7 +320,7 @@ Not done: the Music ensemble route for the Core LA area (an extra option, not an
   the plan schedules nothing more for an area filled this way) and `transfer_courses` (which completed courses were
   taken elsewhere). With them the plan warns "AT LEAST HALF AT HANOVER" when more than half of the courses counted
   toward a major or minor were taken elsewhere (catalogue PDF p.8 and p.11). Students T1-T6 in tests/students.json.
-- Juniors and seniors (planning from Year 3 or later) get 200/300-level Core choices where one of the same cost exists
+- Students planning from Year 2 or later (most of their remaining Core falls in Years 3-4) get 200/300-level Core choices where one of the same cost exists
   (catalogue, Enrollment in 100-level courses, PDF p.15). Student S26: previously ENG 186 and THR 125 in Year 3, now
   ARTH 213 and MUS 231. Across 72 students who followed the plan for two years: 2 such placements before, 0 after.
 - Major courses that open later major courses are pulled earlier. Measure (rule written before the change): a major
