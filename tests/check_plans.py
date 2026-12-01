@@ -26,8 +26,8 @@ row_re = re.compile(r"^([A-Z]{2,5} \d{3}[A-Z]?)\s")
 def course_rows(stdout):
     """(code, major slot or "") for each course in the engine's course table, read by column position like the form does."""
     lines = stdout.split("\n")
-    h = next(i for i, l in enumerate(lines) if l.startswith("course") and "major-slot" in l)
-    a, b = lines[h].index("major-slot"), lines[h].index("Knowledge")
+    h = next(i for i, l in enumerate(lines) if l.startswith("course") and "counts toward" in l)
+    a, b = lines[h].index("counts toward"), lines[h].index("Knowledge")
     out = []
     for l in lines[h + 1:]:
         if l.startswith("units used"): break
@@ -45,7 +45,7 @@ def term_of(stdout):
 
 def knowledge_and_skills(stdout):
     lines = stdout.split("\n")
-    h = next(i for i, l in enumerate(lines) if l.startswith("course") and "major-slot" in l)
+    h = next(i for i, l in enumerate(lines) if l.startswith("course") and "counts toward" in l)
     b, c2 = lines[h].index("Knowledge"), lines[h].index("Skills")
     out = {}
     for l in lines[h + 1:]:

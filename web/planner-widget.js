@@ -9,7 +9,7 @@ const css = `
   .muted { opacity: .72; font-size: 13px; }
   label { display: block; font-weight: 600; margin: 12px 0 4px; }
   .hint { font-weight: 400; font-size: 13px; opacity: .72; }
-  select, textarea, input[type=number] { width: 100%; padding: 7px 8px; font: inherit; border-radius: 8px; border: 1px solid rgba(128,128,128,.5); background: transparent; color: inherit; }
+  select, textarea, input[type=number], input[type=text] { width: 100%; padding: 7px 8px; font: inherit; border-radius: 8px; border: 1px solid rgba(128,128,128,.5); background: transparent; color: inherit; }
   option { color: #000; }
   .radios label { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; margin: 2px 14px 2px 0; }
   button { margin-top: 14px; padding: 9px 16px; font: inherit; font-weight: 600; border: 0; border-radius: 999px; background: #0b6b3a; color: #fff; cursor: pointer; }
@@ -97,6 +97,15 @@ root.innerHTML = `
   <textarea id="done" rows="2" maxlength="600" placeholder="ECO 113, ENG 176, MAT 121"></textarea>
   <label for="xfer">Other credit with no Hanover course number <span class="hint">(course units; leave 0 if none)</span></label>
   <input id="xfer" type="number" min="0" max="18" step="0.25" value="0">
+  <details id="xferbox"><summary>Transferred from another college?</summary>
+  <label for="hstart">First term at Hanover <span class="hint">(sets which catalogue applies to you)</span></label>
+  <select id="hstart"><option value="">Same as when I started college</option>
+    <option value="2023">Fall 2023</option><option value="2024">Fall 2024</option><option value="2025">Fall 2025</option><option value="2026">Fall 2026</option><option value="2027">Fall 2027</option></select>
+  <label for="tcore">Transfer credit the Registrar accepted for Core areas <span class="hint">(one code per unit, e.g. HS, HS, SM, W1; codes: LA HS PP RP SM SL WL W1 W2 S CP QL HW)</span></label>
+  <input id="tcore" type="text" maxlength="200" placeholder="HS, HS, SM, W1">
+  <label for="tcourses">Which of your finished courses were taken at another college <span class="hint">(Hanover course numbers from the list above)</span></label>
+  <input id="tcourses" type="text" maxlength="600" placeholder="ECO 113, PSY 111">
+  </details>
   <button id="go" disabled>Show my plan</button>
   </div>
   <p id="summary" hidden></p>
@@ -180,12 +189,12 @@ function termRows(planText) {
 }
 
 function courseKinds(planText) {
-  // From the course table: a course with an entry in the "major-slot" column counts toward the major; the rest are Core.
+  // From the course table: a course with an entry in the "counts toward" column counts toward the major; the rest are Core.
   const kinds = {};
   const lines = planText.split("\n");
-  const h = lines.findIndex((l) => l.startsWith("course") && l.includes("major-slot"));
+  const h = lines.findIndex((l) => l.startsWith("course") && l.includes("counts toward"));
   if (h < 0) return kinds;
-  const a = lines[h].indexOf("major-slot"), b = lines[h].indexOf("Knowledge");
+  const a = lines[h].indexOf("counts toward"), b = lines[h].indexOf("Knowledge");
   for (const l of lines.slice(h + 1)) {
     const m = l.match(/^([A-Z]{2,5} \d{3}[A-Z]?)\s/);
     if (!m) { if (l.startsWith("units used")) break; continue; }
@@ -261,6 +270,7 @@ function render(result, args) {
     ${(() => { const fr = Math.round((Number(d.free_courses) % 1) * 100) / 100; return fr > 0 ? `<p class="muted">The extra ${String(fr).replace(/^0/, "")} is room for short part-unit classes, such as fitness or music.</p>` : ""; })()}
     ${(d.completed || []).length || d.transfer_units ? `<div class="warn">Counted as done: ${esc((d.completed || []).join(", ") || "none")}${d.transfer_units ? ` plus ${esc(d.transfer_units)} unit(s) of other credit` : ""}. The plan below shows only what is still to take, and the number above counts only the choices you still have.</div>` : ""}
     ${ns.some((x) => /^FEW COURSES ENTERED: /.test(x)) ? `<div class="warn">${esc(ns.find((x) => /^FEW COURSES ENTERED: /.test(x)).replace(/^FEW COURSES ENTERED: /, ""))}</div>` : ""}
+    ${ns.some((x) => /^AT LEAST HALF AT HANOVER: /.test(x)) ? `<div class="warn">${esc(ns.find((x) => /^AT LEAST HALF AT HANOVER: /.test(x)).replace(/^AT LEAST HALF AT HANOVER: /, ""))}</div>` : ""}
     ${ns.some((x) => /^LATE: /.test(x)) ? `<div class="warn">Some courses are planned later than the catalogue expects (see the LATE notes in the fine print). Ask your advisor what this means for you.</div>` : ""}
     ${upper ? `<div class="warn">This planner doesn't include every requirement for this major yet. Expect fewer choices than shown.</div>` : ""}
     ${d.hs_language === "three_plus" ? `<div class="warn">You took 3 or more years of a language. To continue it, you start at 116 or higher, set by the placement test. The language courses below are an example.</div>` : d.hs_language === "some" ? `<div class="warn">To continue your high-school language, take the placement test first. You may start above the first course shown below.</div>` : ""}
@@ -327,6 +337,9 @@ $("go").addEventListener("click", async () => {
   const xfer = Number($("xfer").value);
   if (xfer > 0) args.transfer_units = xfer;
   if ($("next").value) { const [y, t] = $("next").value.split(":"); args.next_year = Number(y); args.next_term = t; }
+  if ($("hstart").value) args.hanover_start = Number($("hstart").value);
+  if ($("tcore").value.trim()) args.transfer_core = $("tcore").value.trim();
+  if ($("tcourses").value.trim()) args.transfer_courses = $("tcourses").value.trim();
   if (m && m.tracks && m.tracks.length) {
     if (!$("track").value) return;  // a concentration must be chosen
     args.track = $("track").value;

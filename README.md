@@ -313,3 +313,18 @@ Not done: the Music ensemble route for the Core LA area (an extra option, not an
   under its heading; an engine crash is no longer reported as "no way to finish with these courses".
 - Not covered: deciding which AP or transfer credit Hanover accepts (the Registrar decides; enter the result), grades,
   and the student's own catalogue year (see above).
+
+## Transfer students, course order and wording (Dec 1, 2026, after the blind review)
+- Transfer inputs: `hanover_start` (the fall of the first Hanover term; it sets the catalogue year, while `entry_year`
+  still sets the dates), `transfer_core` (Core area codes the Registrar accepted transfer credit for, one per unit;
+  the plan schedules nothing more for an area filled this way) and `transfer_courses` (which completed courses were
+  taken elsewhere). With them the plan warns "AT LEAST HALF AT HANOVER" when more than half of the courses counted
+  toward a major or minor were taken elsewhere (catalogue PDF p.8 and p.11). Students T1-T6 in tests/students.json.
+- Juniors and seniors (planning from Year 3 or later) get 200/300-level Core choices where one of the same cost exists
+  (catalogue, Enrollment in 100-level courses, PDF p.15). Student S26: previously ENG 186 and THR 125 in Year 3, now
+  ARTH 213 and MUS 231. Across 72 students who followed the plan for two years: 2 such placements before, 0 after.
+- Major courses that open later major courses are pulled earlier. Measure (rule written before the change): a major
+  course placed in the term right before the Year 4 course that needs it. Across all majors, first-year and
+  follow-the-plan students: 85 before, 26 after (the rest are fixed sequences such as a senior capstone).
+- Insider wording removed from what students see: Core codes in notes now carry their names, engine flags, internal
+  ids and file paths are gone, and the course table has a legend. `python3 tests/check_wording.py` fails if any return.

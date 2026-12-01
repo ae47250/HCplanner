@@ -438,6 +438,151 @@
      "PREREQUISITE NOT CHECKED: BUSN 211"
     ]
    }
+  },
+  {
+   "id": "S26",
+   "who": "Junior (planning from Year 3 Fall) who has not yet done Literary and Artistic or Religious Perspectives: Core choices should be 200/300-level (catalogue PDF p.15) (blind review)",
+   "input": {
+    "major": "economics-ba",
+    "math": "basic",
+    "entry_year": 2026,
+    "completed": "FY 101, ECO 113, ECO 114, MAT 101, MAT 217, ENG 176, PSY 111, SPA 115, SPA 116, HIS 215, ECO 213, ECO 214, BIO 161, SOC 164, CS 220, PHI 165, ECO 161",
+    "transfer_units": 0,
+    "next_year": 3,
+    "next_term": "Fall"
+   },
+   "expect": {
+    "status": 200,
+    "not_notes": [
+     "100-LEVEL IN YEAR 3-4"
+    ]
+   }
+  },
+  {
+   "id": "T1",
+   "who": "Transfer student: one year at another college (2025-26), first Hanover term Fall 2026, now planning from Year 2 Winter; transfer credit accepted for two HS, one SM, W1 and a two-course language sequence, plus 3 other units; taking ECO 113 and PSY 111 now",
+   "input": {
+    "major": "economics-ba",
+    "math": "basic",
+    "entry_year": 2025,
+    "hanover_start": 2026,
+    "completed": "ECO 113, PSY 111",
+    "transfer_units": 3,
+    "transfer_core": "HS, HS, SM, W1, WL, WL",
+    "next_year": 2,
+    "next_term": "Winter"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "TRANSFER CREDIT FOR THE CORE",
+     "ALREADY STARTED: planning from Winter of Year 2"
+    ],
+    "not_notes": [
+     "CATALOGUE YEAR"
+    ],
+    "never_in_terms": [
+     "SPA 115",
+     "SPA 116",
+     "FRE 115",
+     "GER 115",
+     "CHI 115",
+     "JPN 115",
+     "LAT 115",
+     "GRE 115"
+    ]
+   }
+  },
+  {
+   "id": "T2",
+   "who": "Transfer student with most of the Economics major done elsewhere: the catalogue (PDF p.8) needs at least half the major's courses at Hanover",
+   "input": {
+    "major": "economics-ba",
+    "math": "basic",
+    "entry_year": 2024,
+    "hanover_start": 2026,
+    "completed": "ECO 113, ECO 114, ECO 213, ECO 214, ECO 221, ECO 223, ECO 224, MAT 217",
+    "transfer_courses": "ECO 113, ECO 114, ECO 213, ECO 214, ECO 221, ECO 223, ECO 224, MAT 217",
+    "transfer_units": 8,
+    "next_year": 3,
+    "next_term": "Winter"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "AT LEAST HALF AT HANOVER"
+    ]
+   }
+  },
+  {
+   "id": "T3",
+   "who": "Transfer student with only two Economics courses from elsewhere: no half-at-Hanover warning",
+   "input": {
+    "major": "economics-ba",
+    "math": "basic",
+    "entry_year": 2025,
+    "hanover_start": 2026,
+    "completed": "ECO 113, ECO 114, MAT 101, ENG 176",
+    "transfer_courses": "ECO 113, ECO 114",
+    "transfer_units": 4,
+    "next_year": 2,
+    "next_term": "Winter"
+   },
+   "expect": {
+    "status": 200,
+    "not_notes": [
+     "AT LEAST HALF AT HANOVER"
+    ]
+   }
+  },
+  {
+   "id": "T4",
+   "who": "First Hanover term before the start of college: refused",
+   "input": {
+    "major": "economics-ba",
+    "math": "basic",
+    "entry_year": 2026,
+    "hanover_start": 2025,
+    "next_year": 1,
+    "next_term": "Winter"
+   },
+   "expect": {
+    "status": 400,
+    "error": "hanover_start"
+   }
+  },
+  {
+   "id": "T5",
+   "who": "A transfer course that is not in the completed list: refused",
+   "input": {
+    "major": "economics-ba",
+    "math": "basic",
+    "entry_year": 2025,
+    "completed": "ECO 113",
+    "transfer_courses": "ECO 114",
+    "next_year": 2,
+    "next_term": "Winter"
+   },
+   "expect": {
+    "status": 400,
+    "error": "transfer_courses"
+   }
+  },
+  {
+   "id": "T6",
+   "who": "Transfer credit for a Core area code that does not exist: refused",
+   "input": {
+    "major": "economics-ba",
+    "math": "basic",
+    "entry_year": 2025,
+    "transfer_core": "HS, XX",
+    "next_year": 2,
+    "next_term": "Winter"
+   },
+   "expect": {
+    "status": 400,
+    "error": "transfer_core"
+   }
   }
  ]
 }

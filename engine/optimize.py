@@ -75,6 +75,14 @@ DONE = sorted(set(_DONE_RAW))  # the First-Year Seminar is handled by the start 
 DONE_TIMES = {c: _DONE_RAW.count(c) for c in DONE}  # a course the program requires several times (Theatre Laboratory) may be listed once per time done
 DONE_SET = set(DONE)
 TRANSFER = float(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--transfer-units=")), 0) or 0)
+# transfer credit accepted for a Core area: one code per unit (e.g. HS,HS,SM,W1); it fills that area and counts toward the 35
+TCORE = [a for a_ in sys.argv if a_.startswith("--transfer-core=") for a in a_.split("=", 1)[1].split(",") if a]
+from collections import Counter as _Counter
+TC = _Counter(TCORE)
+TRANSFER += len(TCORE)
+# completed courses taken elsewhere (for the catalogue rule: at least half of a major's or minor's courses at Hanover)
+TCOURSES = {c.strip().upper() for a_ in sys.argv if a_.startswith("--transfer-courses=") for c in a_.split("=", 1)[1].split(",") if c.strip()}
+HSTART = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--hanover-start=")), 0) or 0)  # fall of first Hanover term
 _st = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--start=")), "1:Fall")
 START = (int(_st.split(":")[0]) - 1) * 3 + {"Fall": 0, "Winter": 1, "Spring": 2, "Spring/May": 2}[_st.split(":")[1]]  # term index 0-11
 # minors (up to two): --minor=data/2026-27/minors/<id>.json
@@ -159,6 +167,11 @@ for c, v in _ONLY.items():
 # tie-break: among courses that cost the same, prefer lower-level ones for the Core and other open choices
 # (a first-year student is better served by a 100-level Core course than a 300-level one; tiny weight, never changes the units used)
 P.setObjective(P.objective + 0.0002 * pulp.lpSum((level(c) // 100 - 1) * x[c] for c in universe if c not in _named_all and c not in PH))
+# a student planning from Year 3 or later is a junior or senior: the catalogue (Enrollment in 100-level courses, PDF p.15)
+# lets juniors and seniors take 100-level courses only when no 200/300-level option is possible, so for a free choice
+# (a Core area, not a course a program names) prefer a 200/300-level option of the same cost
+if START >= 6:
+    P.setObjective(P.objective + 0.004 * pulp.lpSum(x[c] for c in universe if c not in _named_all and c not in PH and c not in DONE_SET and level(c) < 200 and c != "FY 101"))
 # tie-break: a course a program names but that is restricted, or missing from the 2026-27 catalogue, is used only when no
 # same-cost alternative exists (e.g. a Film Studies minor prefers a course taught in English over FRE 312)
 P.setObjective(P.objective + 0.0005 * pulp.lpSum(x[c] for c in universe if c in _named_all and (c in RESTRICTED or (c not in CATALOGUE_COURSES and c not in PH))))
@@ -384,15 +397,16 @@ for c in universe:  # A2
     if A2: P += pulp.lpSum(v for (cc, _), v in k.items() if cc == c) <= 1
 def kk(a): return [(c, v) for (c, aa), v in k.items() if aa == a]
 for a, n in [("LA", 2), ("HS", 2), ("PP", 1), ("RP", 1), ("SMSL", 3)]:
+    n = max(0, n - (TC["SM"] + TC["SL"] if a == "SMSL" else TC[a]))  # units already filled by accepted transfer credit
     P += pulp.lpSum(v for _, v in kk(a)) >= n
 for a in ["LA", "HS", "SMSL"]:  # different disciplines
     for d in {dd for c, _ in kk(a) for dd in depts(c)}:  # cross-listed courses block both departments
         P += pulp.lpSum(v for c, v in kk(a) if d in depts(c)) <= 1
-P += pulp.lpSum(v for c, v in kk("SMSL") if "SL" in areas(c)) >= 1
+if not TC["SL"]: P += pulp.lpSum(v for c, v in kk("SMSL") if "SL" in areas(c)) >= 1
 langs = sorted({dept(c) for c, _ in kk("WL")})
 seq = {d: [f"{d} 115", f"{d} 116"] for d in langs if all(f"{d} {n}" in x for n in ("115", "116"))}
 z = {d: pulp.LpVariable(f"z_{d}", cat="Binary") for d in seq}
-P += pulp.lpSum(z.values()) == 1  # A4
+P += pulp.lpSum(z.values()) == (0 if TC["WL"] >= 2 else 1)  # A4 (a two-course sequence accepted in transfer fills World Languages)
 for d, pair in seq.items():
     for c in pair:
         P += k[(c, "WL")] >= z[d]
@@ -400,7 +414,7 @@ P += pulp.lpSum(v for c, v in kk("WL")) <= 2
 
 # --- Core Skills -------------------------------------------------------------
 for sk in ["W1", "W2", "S", "CP", "QL", "HW"]:
-    P += pulp.lpSum(x[c] for c in universe if sk in areas(c)) >= 1
+    if not TC[sk]: P += pulp.lpSum(x[c] for c in universe if sk in areas(c)) >= 1
 
 # --- Term capacity --------------------------------------------------------------
 # Courses the catalogue does not list for the one-course May term can only go in Fall or Winter terms. If they take
@@ -473,13 +487,14 @@ if major.get("unparsed"):
     print(f"WARNING: {len(major['unparsed'])} requirement line(s) of this major are NOT modelled, so the free-course figure below is an UPPER LIMIT, not an estimate. Details under ADVISOR NOTES.")
 if major.get("id") == "education-secondary-ba":
     print("WARNING: the catalogue requires a second major in a liberal arts teaching subject for Secondary Education. That second major is NOT included, so the free-course figure below is an UPPER LIMIT for the education courses alone (a second major of about 10 courses would reduce it, less any overlap).")
-print(f"MAJOR: {major['name']}   A1 (major+Knowledge overlap) = {A1}   math placement = {MATH}")
+print(f"MAJOR: {major['name']}   a major course may also count for a Core Knowledge area: {'yes (open Registrar question)' if A1 else 'no'}   math placement = {MATH}")
 for mn in MINORS: print(f"MINOR: {mn['name']}")
 if CERT: print(f"CERTIFICATE: {CERT['name']}")
 for c_, ph in PH.items(): print(f"PLACEHOLDER {c_}: {ph['label']}")
-print(f"{'course':10} {'units':5} {'major-slot':36} Knowledge  Skills            conflict")
+print("(Knowledge and Skills columns use the catalogue's Hanover Core area codes, listed in the catalogue, PDF p.28; SM/SL = science and mathematics.)")
+print(f"{'course':10} {'units':5} {'counts toward (major or minor)':36} Knowledge  Skills            conflict")
 for c, u, ms, ks, sk, conf in sorted(rows, key=lambda r: (not r[2], r[0])):
-    print(f"{c:10} {u:<5} {','.join(ms)[:35]:36} {','.join(ks):10} {','.join(sk):17} {','.join(conf)}")
+    print(f"{c:10} {u:<5} {','.join(ms)[:35]:36} {','.join('SM/SL' if k_ == 'SMSL' else k_ for k_ in ks):10} {','.join(sk):17} {','.join(conf)}")
 NOTMOD = len(major.get("unparsed", []))
 print(f"units used = {used:g} (incl. First-Year Seminar 0.5)   FREE COURSES = {35 - used:g}" + (f"  (AT MOST: {NOTMOD} requirement line(s) of this major are NOT modelled - see ADVISOR NOTES)" if NOTMOD else ""))
 
@@ -536,15 +551,31 @@ if _PJ:
         "overload": any(str(n_).startswith("OVERLOAD") for n_ in sched_notes),
         # the course set is valid but no four-year term placement exists (the plan says so and shows no terms)
         "no_schedule_fit": sched_rows is None and not major.get("no_term_plan") and "--no-schedule" not in sys.argv,
-        "done": DONE, "done_times": {c_: _done_times(c_) for c_ in DONE if _done_times(c_) > 1}, "transfer_units": TRANSFER, "start_index": START,
+        "transfer_core": TCORE, "done": DONE, "done_times": {c_: _done_times(c_) for c_ in DONE if _done_times(c_) > 1}, "transfer_units": TRANSFER, "start_index": START,
         "late": LATE,
     }, open(_PJ, "w"), indent=1)
 
 # --- Advisor notes: everything in this plan that rests on an assumption or an open question ---
+AREA_NAME = {"LA": "Literary and Artistic Perspectives (LA)", "HS": "Historical and Social Perspectives (HS)", "PP": "Philosophical Perspectives (PP)",
+             "RP": "Religious Perspectives (RP)", "SM": "Scientific, Mathematical and Algorithmic Methods (SM)", "SL": "science with a lab (SL)",
+             "WL": "World Languages (WL)", "W1": "first-level Writing (W1)", "W2": "second-level Writing (W2)", "S": "Speaking (S)",
+             "CP": "Cultural Perspectives (CP)", "QL": "Quantitative Literacy (QL)", "HW": "Health and Wellness (HW)"}  # catalogue PDF p.28 Core list
 notes = []
 ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
-if ENTRY < 2026:
-    notes.append(f"CATALOGUE YEAR: the student first enrolled in Fall {ENTRY}. The catalogue says the Hanover Core and degree requirements that apply are those of the catalogue for the year the student first enrolled ({ENTRY}-{str(ENTRY + 1)[2:]}), and the major's requirements are those of the catalogue in effect when the major was declared (catalogue p.1). This plan uses the 2026-27 catalogue only; check every difference with the advisor or the Registrar. A transfer student whose first Hanover term is later follows the catalogue of that year.")
+_CY = HSTART or ENTRY  # the catalogue year is the year of the first term AT HANOVER (a transfer student's later)
+if _CY < 2026:
+    notes.append(f"CATALOGUE YEAR: the student first enrolled at Hanover in Fall {_CY}. The catalogue says the Hanover Core and degree requirements that apply are those of the catalogue for the year the student first enrolled ({_CY}-{str(_CY + 1)[2:]}), and the major's requirements are those of the catalogue in effect when the major was declared (catalogue p.1). This plan uses the 2026-27 catalogue only; check every difference with the advisor or the Registrar.")
+if TCORE:
+    notes.append("TRANSFER CREDIT FOR THE CORE: " + ", ".join(f"{AREA_NAME.get(a_, a_)}" + (f" x{n_}" if n_ > 1 else "") for a_, n_ in sorted(TC.items()))
+                 + f" ({len(TCORE)} unit(s), counted toward the 35). The plan does not schedule another course for an area already filled this way."
+                 + (" One World Languages unit does not finish the two-course sequence, so the plan still schedules both courses; ask the Registrar whether the transfer course counts as the first." if TC["WL"] == 1 else ""))
+_progs = [("major", major["name"], {c for c in universe if pulp.value(in_major[c]) and pulp.value(in_major[c]) > 0.5})]
+_progs += [("minor", mn["name"], {c for c in universe if pulp.value(im[c]) and pulp.value(im[c]) > 0.5}) for mn, im in zip(MINORS, in_minor)]
+for kind_, name_, cs_ in _progs:
+    tr_ = sorted(cs_ & TCOURSES)
+    if cs_ and 2 * len(tr_) > len(cs_):
+        notes.append(f"AT LEAST HALF AT HANOVER: {len(tr_)} of the {len(cs_)} courses counted toward the {name_} {kind_} were taken elsewhere ({', '.join(tr_)}). "
+                     f"The catalogue (PDF p.{8 if kind_ == 'major' else 11}) requires at least 50 percent of a {kind_}'s courses to be taken at Hanover College. Ask the Registrar and the department which courses to take at Hanover instead.")
 if DONE or TRANSFER or START:
     _T = ["Fall", "Winter", "Spring/May"]
     _counts = {c: (ms or ks) for c, u, ms, ks, sk, conf in rows}
@@ -577,7 +608,7 @@ def _prog_of(ms):  # which programs a course counts toward, from its requirement
 used_a1 = [(c, _prog_of(ms)) for c, u, ms, ks, sk, conf in rows if ms and ks]
 if used_a1:
     notes.append("OPEN RULE (Registrar): this plan counts " + ", ".join(f"{c} (toward {p_})" for c, p_ in used_a1) + " AND a Core Knowledge area. "
-                 "The catalogue does not say whether that is allowed. If not, re-run with --no-major-knowledge-overlap.")
+                 "The catalogue does not say whether that is allowed. If it is not, see the figure for the case the Registrar does not allow it.")
 used_a2 = [c for c, u, ms, ks, sk, conf in rows if len(ks) > 1]
 if used_a2:
     notes.append("OPEN RULE (Registrar): this plan counts " + ", ".join(used_a2) + " toward TWO Knowledge areas at once. "
@@ -586,7 +617,7 @@ elif not A2:
     notes.append("Switch --multi-knowledge was on, but this plan did not need it.")
 tagfix = [(c, (CORE.get(c) or {}).get("catalogue_conflict")) for c, *_ in rows if (CORE.get(c) or {}).get("catalogue_conflict")]
 for c, a in tagfix:
-    notes.append(f"CATALOGUE CONFLICT: {c} - the catalogue's Core list and its course description disagree about {', '.join(a)}. Confirm with the Registrar before relying on it.")
+    notes.append(f"CATALOGUE CONFLICT: {c} - the catalogue's Core list and its course description disagree about {', '.join(AREA_NAME.get(x_, x_) for x_ in a)}. Confirm with the Registrar before relying on it.")
 _mj_wl = {dept(c) for c, u, ms, ks, sk, conf in rows if ms and "WL" in areas(c)}
 _pl_wl = {dept(c) for c, u, ms, ks, sk, conf in rows if "WL" in ks}
 if _mj_wl and _pl_wl and not (_pl_wl & _mj_wl):
@@ -626,7 +657,7 @@ if major.get("id") == "education-elementary-ba" and MINORS:
 for n_ in (CERT or {}).get("notes", []):
     notes.append(f"CERTIFICATE {n_}")
 for a in major.get("approximations", []):
-    notes.append(f"APPROXIMATION in {a['groupId']}: " + "; ".join(a["notes"]))
+    notes.append("APPROXIMATION in the major's requirements: " + "; ".join(a["notes"]))
 for mn in MINORS:  # minor notes never printed before Dec 1 2026 (found while checking GPT review 6/judge case 5)
     for u in mn.get("unparsed", []):
         notes.append(f"MINOR REQUIREMENT NOT MODELLED ({mn['name']}): {u['text']} (reason: {u['reason']}). The free-course figure is an upper limit until the advisor checks this.")

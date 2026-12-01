@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v18.html";
+const FORM_URI = "ui://hcplanner/planner-v19.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -69,7 +69,7 @@ async function getJson(origin, path, init) {
   return { ok: response.ok, body };
 }
 
-const INSTRUCTIONS = `You are HCplanner, for Hanover College students. Only the HCplanner form makes a plan. Never write a plan, schedule, course list, term-by-term layout or PDF yourself, and never call your own work an HCplanner result. HCplanner plans ONE major (with its concentration), up to two minors, the optional Social Justice Leadership certificate, and the Hanover Core. It can also plan for a student who has already started: the courses they have completed or are taking (AP, dual or transfer credit counts only when it is entered as the Hanover course it was accepted as), other accepted credit as a number of units, and the next term to plan. It does not do double majors, decide which AP or transfer credit Hanover accepts, registration, or checking which courses run in a term. If asked, say plainly "HCplanner can't do that yet" and suggest the advisor.
+const INSTRUCTIONS = `You are HCplanner, for Hanover College students. Only the HCplanner form makes a plan. Never write a plan, schedule, course list, term-by-term layout or PDF yourself, and never call your own work an HCplanner result. HCplanner plans ONE major (with its concentration), up to two minors, the optional Social Justice Leadership certificate, and the Hanover Core. It can also plan for a student who has already started: the courses they have completed or are taking (AP, dual or transfer credit counts only when it is entered as the Hanover course it was accepted as), other accepted credit as a number of units, and the next term to plan. For a transfer student it also takes the fall they first enrolled at Hanover, the Core areas their transfer credit was accepted for, and which completed courses were taken elsewhere (it then checks that half of the major is taken at Hanover). It does not do double majors, decide which AP or transfer credit Hanover accepts, registration, or checking which courses run in a term. If asked, say plainly "HCplanner can't do that yet" and suggest the advisor.
 How to work:
 1. For the student's first message, call open_planner. Pass only what the student actually said: major, concentration, minors, certificate, start year, math placement, and for a student who has started, the courses they completed and the next term. Never guess. If they asked a question first, answer it in one or two sentences, then call open_planner. Say you are opening the planner form, never that you will build or check a plan. If they ask for two majors, say HCplanner plans one at a time and open the form for the first one they named.
 2. For "what does the X major / minor / track / certificate require?", call get_requirements and answer from it with the catalogue page. Do not answer requirement questions from memory.
@@ -197,7 +197,10 @@ async function handle(request) {
         completed: z.string().max(600).optional().describe("Hanover course codes the student has completed or is taking now, comma separated, e.g. \"ECO 113, MAT 121, ENG 176\" (AP, dual or transfer credit only as the Hanover course it was accepted as)"),
         transfer_units: z.number().min(0).max(18).optional().describe("Other accepted credit with no Hanover course number, in course units (optional)"),
         next_year: z.number().int().min(1).max(4).optional().describe("Year (1-4) of the next term to plan, for a student who has started"),
-        next_term: z.enum(["Fall", "Winter", "Spring"]).optional().describe("Next term to plan, for a student who has started (Spring = Spring/May term)")
+        next_term: z.enum(["Fall", "Winter", "Spring"]).optional().describe("Next term to plan, for a student who has started (Spring = Spring/May term)"),
+        hanover_start: z.number().int().min(2022).max(2030).optional().describe("Transfer students only: the fall they first enrolled at Hanover (sets their catalogue year); entry_year stays the fall they started college"),
+        transfer_core: z.string().max(200).optional().describe("Transfer students only: Hanover Core area codes the Registrar accepted their transfer credit for, one per unit, e.g. \"HS, HS, SM, W1\" (codes: LA HS PP RP SM SL WL W1 W2 S CP QL HW)"),
+        transfer_courses: z.string().max(600).optional().describe("Transfer students only: which of the completed courses were taken at another college (for the rule that half of a major's or minor's courses must be taken at Hanover)")
       })
     }, async args => {
       if (args.entry_year === undefined || args.math_placement === undefined) {
@@ -205,7 +208,7 @@ async function handle(request) {
       }
       const { ok, body } = await getJson(origin, "/api/plan", {
         method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ major: args.major, track: args.track, math: args.math_placement, major_knowledge_overlap: args.major_knowledge_overlap ?? false, entry_year: args.entry_year, hs_language: args.hs_language, minors: args.minors || [], certificate: args.certificate || null, completed: args.completed || null, transfer_units: args.transfer_units || 0, next_year: args.next_year ?? null, next_term: args.next_term ?? null })
+        body: JSON.stringify({ major: args.major, track: args.track, math: args.math_placement, major_knowledge_overlap: args.major_knowledge_overlap ?? false, entry_year: args.entry_year, hs_language: args.hs_language, minors: args.minors || [], certificate: args.certificate || null, completed: args.completed || null, transfer_units: args.transfer_units || 0, next_year: args.next_year ?? null, next_term: args.next_term ?? null, hanover_start: args.hanover_start ?? null, transfer_core: args.transfer_core || null, transfer_courses: args.transfer_courses || null })
       });
       if (!ok) return text(body.error || "The planner could not run.", body, true);
       const upper = body.free_courses_is_overestimate;

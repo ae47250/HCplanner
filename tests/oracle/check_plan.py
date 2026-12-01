@@ -302,7 +302,12 @@ def check(plan):
             for i_, (spec_, a_) in enumerate(minor_assigns):
                 if c in a_ or c in minors[i_].get("extra", []): p.append(f"Core: {c} counted for both the {spec_['id']} minor and the Core (plan says no overlap)")
             if c in c_assign: p.append(f"Core: {c} counted for both the certificate and the Core (plan says no overlap)")
+    from collections import Counter
+    TC = Counter(plan.get("transfer_core") or [])  # transfer credit accepted for a Core area, one code per unit
     need = {"LA": 2, "HS": 2, "PP": 1, "RP": 1, "SMSL": 3, "WL": 2}
+    for ar in need:
+        need[ar] = max(0, need[ar] - (TC["SM"] + TC["SL"] if ar == "SMSL" else TC[ar]))
+    if TC["WL"] == 1: need["WL"] = 2  # one transferred unit does not finish the two-course sequence
     for ar, n in need.items():
         cs = [c for c, ars in kn.items() if ar in ars]
         if len(cs) < n: p.append(f"Core: {ar} needs {n}, has {len(cs)}")
@@ -312,12 +317,12 @@ def check(plan):
                 for d in depts(c):
                     if d in seen: p.append(f"Core: {ar} courses {seen[d]} and {c} are from the same discipline ({d})")
                     seen[d] = c
-    if not any("SL" in areas(c) for c, ars in kn.items() if "SMSL" in ars): p.append("Core: no lab science (SL) among the Scientific courses")
+    if not TC["SL"] and not any("SL" in areas(c) for c, ars in kn.items() if "SMSL" in ars): p.append("Core: no lab science (SL) among the Scientific courses")
     wl = [c for c, ars in kn.items() if "WL" in ars]
     if wl and (len({dept(c) for c in wl}) != 1 or sorted(c.split()[1] for c in wl) != ["115", "116"]):
         p.append(f"Core: World Language should be 115 and 116 in one language, got {wl} (planner assumption A4; catalogue: two-course sequence)")
     for sk in ["W1", "W2", "S", "CP", "QL", "HW"]:
-        if not any(sk in areas(c) for c in taken): p.append(f"Core: no course meets {sk}")
+        if not TC[sk] and not any(sk in areas(c) for c in taken): p.append(f"Core: no course meets {sk}")
 
     # --- units ---
     used = sum(units(c) for c in taken) + 0.5 + plan.get("extra_units", 0) + plan.get("transfer_units", 0)

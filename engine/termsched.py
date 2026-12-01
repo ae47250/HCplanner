@@ -312,6 +312,9 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     _bases = sorted({base_of.get(c, c) for c in taken})
     opens = {firstp(b): sum(1 for d in _bases for g in prereq.get(d, {}).get("all_of", []) if b in g) for b in _bases if not b in pieces}
     pace.append(0.15 * pulp.lpSum(opens[c] * tt[c] for c in opens if opens[c]))
+    # a MAJOR course that opens later major courses gets a stronger pull to early terms (blind review, Dec 1 2026: ECO 213/214
+    # had landed in senior Fall with ECO 461 the next Winter while Core courses filled Year 2, so one slip delayed graduation)
+    pace.append(0.6 * pulp.lpSum(opens[c] * tt[c] for c in opens if opens[c] and base_of.get(c, c) in set(major)))
     # 100-level math (the placement sequence MAT 101 -> 113 -> 121) is finished in Years 1-2 where possible
     pace.append(2.0 * pulp.lpSum(z[c, t] for c in courses if c.startswith("MAT 1") for t in T if terms[t][1] >= 2))
     # major-area lessons continue into the senior-recital term (MUS 471 "Full Senior Recital in the major applied area")
@@ -422,6 +425,6 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         elif o["pattern"] == "rare": notes.append(f"RARELY OFFERED: {c} (catalogue: \"{o['text'].strip()}\"). Confirm with the department that it will run.")
         elif o.get("parity"): notes.append(f"TERM-LIMITED: {c} runs only {o['text'].strip()} Placed in {lab}; the Florence offering usually needs an application and permission.")
         elif o["pattern"] == "stated_terms":
-            src = f" Source: {o['source']}." if o.get("source") else " Source: the catalogue's course description."
+            src = f" Source: {o.get('source_short') or 'the catalogue'}."  # the full audit source stays in the data file
             notes.append(f"TERM-LIMITED: {c} - \"{o['text'].strip()}\" Placed in {lab}.{src}")
     return rows, notes

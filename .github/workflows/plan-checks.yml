@@ -25,6 +25,8 @@ jobs:
         run: python3 tests/oracle/run_all.py
       - name: Students who have already started (fictional students, expected results fixed in advance)
         run: python3 tests/check_students.py
+      - name: No insider wording in what students see
+        run: python3 tests/check_wording.py
       - name: Planted faults, one per checker rule
         run: python3 tests/oracle/faults_per_rule.py
       - name: The form ChatGPT shows is built from the current source (catches a forgotten "npm run build:widget")

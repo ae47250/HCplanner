@@ -84,8 +84,10 @@ def parse_courses(v):
     return out
 
 
+CORE_CODES = {"LA", "HS", "PP", "RP", "SM", "SL", "WL", "W1", "W2", "S", "CP", "QL", "HW"}  # catalogue PDF p.28
+
 def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, multi_knowledge=False, entry_year=2026, schedule=True, hs_language=None, minors=None, certificate=None,
-             completed=None, transfer_units=0, next_year=None, next_term=None):
+             completed=None, transfer_units=0, next_year=None, next_term=None, hanover_start=None, transfer_core=None, transfer_courses=None):
     """Run the engine for one major. Returns (http_status, dict). Every input is checked against a fixed list before it reaches the engine."""
     if major not in AUTO:
         return 400, {"error": f"Unknown major '{major}'. Call the majors list for valid ids."}
@@ -127,9 +129,24 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         transfer_units = float(transfer_units or 0)
     except (TypeError, ValueError):
         return 400, {"error": "transfer_units must be a number of course units, such as 2 or 1.5"}
-    if not 0 <= transfer_units <= 18:
-        return 400, {"error": "transfer_units must be between 0 and 18 (Hanover requires at least 17 units earned at Hanover, p.7)"}
-    if next_year is None and next_term is None and not done and not transfer_units:
+    # transfer students: Core areas their accepted transfer credit fills (1 unit each), which completed courses were taken
+    # elsewhere (for the half-at-Hanover rule), and the fall they first enrolled at Hanover (their catalogue year)
+    tcore = [a.strip().upper() for a in (transfer_core if isinstance(transfer_core, list) else str(transfer_core or "").split(",")) if a.strip()]
+    badc = [a for a in tcore if a not in CORE_CODES]
+    if badc:
+        return 400, {"error": f"transfer_core: {badc} are not Hanover Core area codes. Use {sorted(CORE_CODES)} (catalogue PDF p.28), one per unit of transfer credit."}
+    tcourses = parse_courses(transfer_courses)
+    if [c for c in tcourses if c not in done]:
+        return 400, {"error": f"transfer_courses: {[c for c in tcourses if c not in done]} must also be in the completed list (enter each as the Hanover course it was accepted as)."}
+    if not 0 <= transfer_units + len(tcore) <= 18:
+        return 400, {"error": "transfer_units plus transfer_core must be between 0 and 18 units (Hanover requires at least 17 units earned at Hanover, p.7)"}
+    try:
+        hanover_start = int(hanover_start) if hanover_start not in (None, "") else entry_year
+    except (TypeError, ValueError):
+        return 400, {"error": "hanover_start must be the fall the student first enrolled at Hanover, such as 2026"}
+    if not entry_year <= hanover_start <= entry_year + 3:
+        return 400, {"error": f"hanover_start ({hanover_start}) must be between the fall the student started college ({entry_year}) and three years later."}
+    if next_year is None and next_term is None and not done and not transfer_units and not tcore:
         start = "1:Fall"
     else:
         try:
@@ -148,6 +165,9 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     cmd = [sys.executable, "engine/optimize.py", spec_path(major), f"--math={math}", f"--entry-year={entry_year}"] + [f"--minor={MINORS[m]}" for m in minors]
     if done: cmd.append("--done=" + ",".join(done))
     if transfer_units: cmd.append(f"--transfer-units={transfer_units:g}")
+    if tcore: cmd.append("--transfer-core=" + ",".join(tcore))
+    if tcourses: cmd.append("--transfer-courses=" + ",".join(tcourses))
+    if hanover_start != entry_year: cmd.append(f"--hanover-start={hanover_start}")
     if start != "1:Fall": cmd.append(f"--start={start}")
     if certificate: cmd.append(f"--certificate={CERTS[certificate]}")
     if track: cmd.append(f"--track={track}")
@@ -199,13 +219,13 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if hs_language in LANG_NOTES and re.search(r"^ADVISOR NOTES\s*$", plan_text, re.M):
         n = len(re.findall(r"^ \d+\. ", plan_text, re.M)) + 1
         plan_text = plan_text.rstrip("\n") + f"\n {n}. {LANG_NOTES[hs_language]}\n"
-    plan_text = plan_text.replace("re-run with --no-major-knowledge-overlap", "ask again with major_knowledge_overlap = false").replace("--multi-knowledge", "multi_knowledge = true")
+    plan_text = plan_text.replace("--multi-knowledge", "multi_knowledge = true")
     alt = None
     free_now = float(m.group(2)); over_now = float(over.group(1)) if over else 0
     if (free_now < 0 or over_now > 0) and not major_knowledge_overlap:
         # the cautious reading does not fit: also show what happens if the Registrar lets courses count for both
         st2, b2 = run_plan(major, track, math, True, multi_knowledge, entry_year, schedule, hs_language, minors, certificate,
-                           completed, transfer_units, next_year, next_term)  # same student, only the overlap reading changes
+                           completed, transfer_units, next_year, next_term, hanover_start, transfer_core, transfer_courses)  # same student, only the overlap reading changes
         if st2 == 200:
             alt = {"free_courses": b2["free_courses"], "fits_four_years": b2["over_four_years"] == 0 and b2["free_courses"] >= 0}
     return 200, {"major": major, "name": spec.get("name", major), "track": track, "math_placement": math, "if_core_overlap_allowed": alt,
@@ -217,4 +237,4 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
                  "certificate": certificate, "certificate_name": json.load(open(CERTS[certificate]))["name"] if certificate else None,
                  "over_four_years": float(over.group(1)) if over else 0, "no_schedule_fit": "no four-year placement satisfies" in r.stdout, "needs_overload": overload,
                  "needs_minor": (not minors) and major in AUTO and major not in HAND and any(u.get("text", "").lower().startswith("minor") and u.get("groupId") not in {sl.get("source") for sl in ((json.load(open(AUTO[major])).get("tracks") or {}).get(track) or [])} for u in json.load(open(AUTO[major])).get("unparsed", [])), "total_units_beyond_35": float(beyond35.group(1)) if beyond35 else None, "hs_language": hs_language if hs_language in LANG_NOTES else None,
-                 "completed": done, "transfer_units": transfer_units, "next_term": start, "plan_text": plan_text}
+                 "completed": done, "transfer_units": transfer_units, "transfer_core": tcore, "transfer_courses": tcourses, "hanover_start": hanover_start, "next_term": start, "plan_text": plan_text}
