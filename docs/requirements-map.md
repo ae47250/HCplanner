@@ -410,7 +410,7 @@ Catalogue total: "Total of 11 major courses, plus 1 cognate = 12." · planned: 1
 
 ### Elementary Education (BA) – K-6 licensure
 
-Catalogue total: "Total of 15 units in major plus 1 cognate courses = 16.5 units for the major." · planned: 22.5 units · **differs by +6; check**
+Catalogue total: "Total of 15 units in major plus 1 cognate courses = 16.5 units for the major." · planned: 23.5 units · **differs by +7; check**
 
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
@@ -425,12 +425,14 @@ Catalogue total: "Total of 15 units in major plus 1 cognate courses = 16.5 units
 | Health and movement: HF 101 Lifetime Health and Fitness, HF 105 Essential Movement for Elementary Children. | all of HF 101, HF 105 | 92-93 | counted |
 | Exploring the Arts: EDU 172 Exploring the Arts. | all of EDU 172 | 92-93 | counted |
 | Biology (choose 1): one of BIO 165 Concepts of Biology or BIO 161 Ecology and Evolution. Note: BIO 161 is open only to first-year students; BIO 165 is not open to students with prior credit in BIO 161 (course entries). | 1 of BIO 165, BIO 161 | 66, 92-93 | counted |
-| U.S. history cognate (choose 1) (course from another department): one of HIS 225 The History of the American Midwest or HIS 226 Abraham Lincoln and the American Dream or HIS 229 American Women's History or HIS 230 American Military History, 1600 to 1903 or HIS 231 American Military History, 1903 to  | 1 of HIS 225, HIS 226, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337 | 92-93, 127-128, 130 | approximated |
+| U.S. history cognate (choose 1) (course from another department): one of HIS 225 The History of the American Midwest or HIS 226 Abraham Lincoln and the American Dream or HIS 229 American Women's History or HIS 230 American Military History, 1600 to 1903 or HIS 231 American Military History, 1903 to  | 1 of HIS 225, HIS 226, HIS 227, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337 | 92-93, 127-128, 130 | approximated |
 | Added for K-6 licensure only (the catalogue calls these electives that "will be required"): EDU 310 Elementary Urban Experience, EDU 456 Student Teaching -Elementary School, MAT 212 Mathematics for Elementary School Teachers. Note: The same sentence also names MAT 213 Elementary Math Concepts, which | all of EDU 310, EDU 456, MAT 212, EDU 213 | 92-93, 96, 98, 139 | approximated |
 | Minor in an approved liberal arts area (not needed with a second major or the Teaching Diverse Learners Program): a minor of 5-6 courses, depending on the area selected. |  | 92-93 | not counted — needs a second major or minor chosen by the student |
 
 ### Elementary Education (BA) – K-6 licensure + Mild Interventions licence (Teaching Diverse Learners)
 
+Catalogue total: "Total of 15 units in major plus 1 cognate courses = 16.5 units for the major." · planned: 28.5 units · **differs by +12; check**
+
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
 | Gateway course to the program (admission needs it): EDU 221 Education & the American Culture. | all of EDU 221 | 92-93 | counted |
@@ -444,12 +446,14 @@ Catalogue total: "Total of 15 units in major plus 1 cognate courses = 16.5 units
 | Health and movement: HF 101 Lifetime Health and Fitness, HF 105 Essential Movement for Elementary Children. | all of HF 101, HF 105 | 92-93 | counted |
 | Exploring the Arts: EDU 172 Exploring the Arts. | all of EDU 172 | 92-93 | counted |
 | Biology (choose 1): one of BIO 165 Concepts of Biology or BIO 161 Ecology and Evolution. Note: BIO 161 is open only to first-year students; BIO 165 is not open to students with prior credit in BIO 161 (course entries). | 1 of BIO 165, BIO 161 | 66, 92-93 | counted |
-| U.S. history cognate (choose 1) (course from another department): one of HIS 225 The History of the American Midwest or HIS 226 Abraham Lincoln and the American Dream or HIS 229 American Women's History or HIS 230 American Military History, 1600 to 1903 or HIS 231 American Military History, 1903 to  | 1 of HIS 225, HIS 226, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337 | 92-93, 127-128, 130 | approximated |
+| U.S. history cognate (choose 1) (course from another department): one of HIS 225 The History of the American Midwest or HIS 226 Abraham Lincoln and the American Dream or HIS 229 American Women's History or HIS 230 American Military History, 1600 to 1903 or HIS 231 American Military History, 1903 to  | 1 of HIS 225, HIS 226, HIS 227, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337 | 92-93, 127-128, 130 | approximated |
 | Added for K-6 licensure only (the catalogue calls these electives that "will be required"): EDU 310 Elementary Urban Experience, EDU 456 Student Teaching -Elementary School, MAT 212 Mathematics for Elementary School Teachers. Note: The same sentence also names MAT 213 Elementary Math Concepts, which | all of EDU 310, EDU 458, MAT 212, EDU 213 | 92-93, 96, 98, 139 | approximated |
 | Minor in an approved liberal arts area (not needed with a second major or the Teaching Diverse Learners Program): a minor of 5-6 courses, depending on the area selected. | all of EDU 206, EDU 207, EDU 252, EDU 254, EDU 255, EDU 256 | 92-93 | approximated |
 
 ### Elementary Education (BA) – K-6 licensure + Teaching Diverse Learners courses instead of a minor
 
+Catalogue total: "Total of 15 units in major plus 1 cognate courses = 16.5 units for the major." · planned: 28.5 units · **differs by +12; check**
+
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
 | Gateway course to the program (admission needs it): EDU 221 Education & the American Culture. | all of EDU 221 | 92-93 | counted |
@@ -463,11 +467,11 @@ Catalogue total: "Total of 15 units in major plus 1 cognate courses = 16.5 units
 | Health and movement: HF 101 Lifetime Health and Fitness, HF 105 Essential Movement for Elementary Children. | all of HF 101, HF 105 | 92-93 | counted |
 | Exploring the Arts: EDU 172 Exploring the Arts. | all of EDU 172 | 92-93 | counted |
 | Biology (choose 1): one of BIO 165 Concepts of Biology or BIO 161 Ecology and Evolution. Note: BIO 161 is open only to first-year students; BIO 165 is not open to students with prior credit in BIO 161 (course entries). | 1 of BIO 165, BIO 161 | 66, 92-93 | counted |
-| U.S. history cognate (choose 1) (course from another department): one of HIS 225 The History of the American Midwest or HIS 226 Abraham Lincoln and the American Dream or HIS 229 American Women's History or HIS 230 American Military History, 1600 to 1903 or HIS 231 American Military History, 1903 to  | 1 of HIS 225, HIS 226, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337 | 92-93, 127-128, 130 | approximated |
+| U.S. history cognate (choose 1) (course from another department): one of HIS 225 The History of the American Midwest or HIS 226 Abraham Lincoln and the American Dream or HIS 229 American Women's History or HIS 230 American Military History, 1600 to 1903 or HIS 231 American Military History, 1903 to  | 1 of HIS 225, HIS 226, HIS 227, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337 | 92-93, 127-128, 130 | approximated |
 | Added for K-6 licensure only (the catalogue calls these electives that "will be required"): EDU 310 Elementary Urban Experience, EDU 456 Student Teaching -Elementary School, MAT 212 Mathematics for Elementary School Teachers. Note: The same sentence also names MAT 213 Elementary Math Concepts, which | all of EDU 310, EDU 456, MAT 212, EDU 213 | 92-93, 96, 98, 139 | approximated |
 | Minor in an approved liberal arts area (not needed with a second major or the Teaching Diverse Learners Program): a minor of 5-6 courses, depending on the area selected. | all of EDU 206, EDU 207, EDU 252, EDU 254, EDU 255, EDU 256 | 92-93 | approximated |
 
-### Elementary Education (BA) – K-6 licensure without a second major or Teaching Diverse Learners
+### Elementary Education (BA) – No teaching licence (a minor is required)
 
 Catalogue total: "Total of 15 units in major plus 1 cognate courses = 16.5 units for the major." · planned: 16.5 units
 
@@ -484,10 +488,12 @@ Catalogue total: "Total of 15 units in major plus 1 cognate courses = 16.5 units
 | Health and movement: HF 101 Lifetime Health and Fitness, HF 105 Essential Movement for Elementary Children. | all of HF 101, HF 105 | 92-93 | counted |
 | Exploring the Arts: EDU 172 Exploring the Arts. | all of EDU 172 | 92-93 | counted |
 | Biology (choose 1): one of BIO 165 Concepts of Biology or BIO 161 Ecology and Evolution. Note: BIO 161 is open only to first-year students; BIO 165 is not open to students with prior credit in BIO 161 (course entries). | 1 of BIO 165, BIO 161 | 66, 92-93 | counted |
-| U.S. history cognate (choose 1) (course from another department): one of HIS 225 The History of the American Midwest or HIS 226 Abraham Lincoln and the American Dream or HIS 229 American Women's History or HIS 230 American Military History, 1600 to 1903 or HIS 231 American Military History, 1903 to  | 1 of HIS 225, HIS 226, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337 | 92-93, 127-128, 130 | approximated |
+| U.S. history cognate (choose 1) (course from another department): one of HIS 225 The History of the American Midwest or HIS 226 Abraham Lincoln and the American Dream or HIS 229 American Women's History or HIS 230 American Military History, 1600 to 1903 or HIS 231 American Military History, 1903 to  | 1 of HIS 225, HIS 226, HIS 227, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337 | 92-93, 127-128, 130 | approximated |
 | Minor in an approved liberal arts area (not needed with a second major or the Teaching Diverse Learners Program): a minor of 5-6 courses, depending on the area selected. |  | 92-93 | not counted — needs a second major or minor chosen by the student |
 
 ### Elementary Education (BA) – No teaching licence + Teaching Diverse Learners courses instead of a minor
+
+Catalogue total: "Total of 15 units in major plus 1 cognate courses = 16.5 units for the major." · planned: 21.5 units · **differs by +5; check**
 
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
@@ -502,12 +508,12 @@ Catalogue total: "Total of 15 units in major plus 1 cognate courses = 16.5 units
 | Health and movement: HF 101 Lifetime Health and Fitness, HF 105 Essential Movement for Elementary Children. | all of HF 101, HF 105 | 92-93 | counted |
 | Exploring the Arts: EDU 172 Exploring the Arts. | all of EDU 172 | 92-93 | counted |
 | Biology (choose 1): one of BIO 165 Concepts of Biology or BIO 161 Ecology and Evolution. Note: BIO 161 is open only to first-year students; BIO 165 is not open to students with prior credit in BIO 161 (course entries). | 1 of BIO 165, BIO 161 | 66, 92-93 | counted |
-| U.S. history cognate (choose 1) (course from another department): one of HIS 225 The History of the American Midwest or HIS 226 Abraham Lincoln and the American Dream or HIS 229 American Women's History or HIS 230 American Military History, 1600 to 1903 or HIS 231 American Military History, 1903 to  | 1 of HIS 225, HIS 226, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337 | 92-93, 127-128, 130 | approximated |
+| U.S. history cognate (choose 1) (course from another department): one of HIS 225 The History of the American Midwest or HIS 226 Abraham Lincoln and the American Dream or HIS 229 American Women's History or HIS 230 American Military History, 1600 to 1903 or HIS 231 American Military History, 1903 to  | 1 of HIS 225, HIS 226, HIS 227, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337 | 92-93, 127-128, 130 | approximated |
 | Minor in an approved liberal arts area (not needed with a second major or the Teaching Diverse Learners Program): a minor of 5-6 courses, depending on the area selected. | all of EDU 206, EDU 207, EDU 252, EDU 254, EDU 255, EDU 256 | 92-93 | approximated |
 
 ### Secondary Education (BA) – 5-12 licensure
 
-Catalogue total: "Total of 11 units in major plus 2 cognate courses = 13 units for the major." · planned: 18 units · **differs by +5; check**
+Catalogue total: "Total of 11 units in major plus 2 cognate courses = 13 units for the major." · planned: 19 units · **differs by +6; check**
 
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
@@ -520,15 +526,15 @@ Catalogue total: "Total of 11 units in major plus 2 cognate courses = 13 units f
 | Assessment in a cultural context (taken with student teaching): EDU 403 Assessment in a Cultural Context. | all of EDU 403 | 93 | counted |
 | Culminating experience: EDU 461 Senior Seminar. | all of EDU 461 | 93 | counted |
 | Psychology cognate (course from another department): PSY 111 Basic Principles of Psychology. | all of PSY 111 | 93 | counted |
-| Child or lifespan development cognate (choose 1) (course from another department): one of PSY 244 Childhood and Adolescence or PSY 247 Lifespan Development. | 1 of PSY 244, PSY 247 | 93 | counted |
 | Added for 5-12 licensure only (the catalogue calls these electives that "will also be required"): EDU 312 Secondary Urban Experience. Note: Student teaching is EDU 455 for 5-12 and EDU 459 for P-12 areas (next line). | all of EDU 312 | 93, 96, 98 | counted |
 | Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice. | all of EDU 455 | 93 | approximated |
-| Major Comprehensive Evaluation, required for certification (catalogue p.91: certification requires '... EDU 226, 252, 255, 461 and EDU 499') | all of EDU 499 |  | approximated — Certification names PSY 244 (catalogue p.91), while the major line allows PSY 244 or PSY 247; licensure plans should take PSY 244. Found by the independent cata |
-| Paired content major (required for certification): a dual major in a liberal arts teaching content. Note: the catalogue lists the approved content areas in two places that do not match; ask the Education Department for the current approved list. |  | 93 | not counted — needs a second major or minor chosen by the student |
+| Major Comprehensive Evaluation, required for certification (catalogue p.92: certification requires '... EDU 226, 252, 255, 461 and EDU 499') | all of EDU 499 |  | approximated — TEACHING SUBJECTS (catalogue p.93; open question): the catalogue's licensure subject lists on p.93 and in the list of approved programs (p.194) do not match (p. |
+| Child development cognate for certification: PSY 244 (catalogue p.92: certification requires 'PSY 111, PSY 244'; the major alone allows PSY 244 or 247, p.93) | all of PSY 244 |  | approximated — TEACHING SUBJECTS (catalogue p.93; open question): the catalogue's licensure subject lists on p.93 and in the list of approved programs (p.194) do not match (p. |
+| Paired content major (required for certification): a dual major in a liberal arts teaching content. Note: the catalogue lists the approved content areas in two places that do not match; ask the Education Department for the current approved list. |  | 93 | not counted — needs a second major in a teaching subject, which HCplanner does not plan |
 
 ### Secondary Education (BA) – P-12 licensure
 
-Catalogue total: "Total of 11 units in major plus 2 cognate courses = 13 units for the major." · planned: 17 units · **differs by +4; check**
+Catalogue total: "Total of 11 units in major plus 2 cognate courses = 13 units for the major." · planned: 19 units · **differs by +6; check**
 
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
@@ -541,14 +547,16 @@ Catalogue total: "Total of 11 units in major plus 2 cognate courses = 13 units f
 | Assessment in a cultural context (taken with student teaching): EDU 403 Assessment in a Cultural Context. | all of EDU 403 | 93 | counted |
 | Culminating experience: EDU 461 Senior Seminar. | all of EDU 461 | 93 | counted |
 | Psychology cognate (course from another department): PSY 111 Basic Principles of Psychology. | all of PSY 111 | 93 | counted |
-| Child or lifespan development cognate (choose 1) (course from another department): one of PSY 244 Childhood and Adolescence or PSY 247 Lifespan Development. | 1 of PSY 244, PSY 247 | 93 | counted |
 | Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice. | all of EDU 459 | 93 | approximated |
-| Major Comprehensive Evaluation, required for certification (catalogue p.91: certification requires '... EDU 226, 252, 255, 461 and EDU 499') | all of EDU 499 |  | approximated — Certification names PSY 244 (catalogue p.91), while the major line allows PSY 244 or PSY 247; licensure plans should take PSY 244. Found by the independent cata |
-| Urban Teaching in the Secondary School (catalogue p.92: P-12 certification 'otherwise is the same as the Secondary Education certification requirements', which include EDU 312) | all of EDU 312 |  | approximated — Certification names PSY 244 (catalogue p.91), while the major line allows PSY 244 or PSY 247; licensure plans should take PSY 244. Found by the independent cata |
-| Paired content major (required for certification): a dual major in a liberal arts teaching content. Note: the catalogue lists the approved content areas in two places that do not match; ask the Education Department for the current approved list. |  | 93 | not counted — needs a second major or minor chosen by the student |
+| Major Comprehensive Evaluation, required for certification (catalogue p.92: certification requires '... EDU 226, 252, 255, 461 and EDU 499') | all of EDU 499 |  | approximated — TEACHING SUBJECTS (catalogue p.93; open question): the catalogue's licensure subject lists on p.93 and in the list of approved programs (p.194) do not match (p. |
+| Urban Teaching in the Secondary School (catalogue p.92: P-12 certification 'otherwise is the same as the Secondary Education certification requirements', which include EDU 312) | all of EDU 312 |  | approximated — TEACHING SUBJECTS (catalogue p.93; open question): the catalogue's licensure subject lists on p.93 and in the list of approved programs (p.194) do not match (p. |
+| Child development cognate for certification: PSY 244 (catalogue p.92: certification requires 'PSY 111, PSY 244'; the major alone allows PSY 244 or 247, p.93) | all of PSY 244 |  | approximated — TEACHING SUBJECTS (catalogue p.93; open question): the catalogue's licensure subject lists on p.93 and in the list of approved programs (p.194) do not match (p. |
+| Paired content major (required for certification): a dual major in a liberal arts teaching content. Note: the catalogue lists the approved content areas in two places that do not match; ask the Education Department for the current approved list. |  | 93 | not counted — needs a second major in a teaching subject, which HCplanner does not plan |
 
 ### Secondary Education (BA) – 5-12 licensure + Mild Interventions licence (Teaching Diverse Learners)
 
+Catalogue total: "Total of 11 units in major plus 2 cognate courses = 13 units for the major." · planned: 22 units · **differs by +9; check**
+
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
 | Gateway course to the program (admission needs it): EDU 221 Education & the American Culture. | all of EDU 221 | 93 | counted |
@@ -560,14 +568,16 @@ Catalogue total: "Total of 11 units in major plus 2 cognate courses = 13 units f
 | Assessment in a cultural context (taken with student teaching): EDU 403 Assessment in a Cultural Context. | all of EDU 403 | 93 | counted |
 | Culminating experience: EDU 461 Senior Seminar. | all of EDU 461 | 93 | counted |
 | Psychology cognate (course from another department): PSY 111 Basic Principles of Psychology. | all of PSY 111 | 93 | counted |
-| Child or lifespan development cognate (choose 1) (course from another department): one of PSY 244 Childhood and Adolescence or PSY 247 Lifespan Development. | 1 of PSY 244, PSY 247 | 93 | counted |
 | Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice. | all of EDU 458 | 93 | approximated |
 | Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice. | all of EDU 312 | 93 | approximated |
 | Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice. | all of EDU 206, EDU 207, EDU 254, EDU 256 | 93 | approximated |
-| Major Comprehensive Evaluation, required for certification (catalogue p.91: certification requires '... EDU 226, 252, 255, 461 and EDU 499') | all of EDU 499 |  | approximated — Certification names PSY 244 (catalogue p.91), while the major line allows PSY 244 or PSY 247; licensure plans should take PSY 244. Found by the independent cata |
-| Paired content major (required for certification): a dual major in a liberal arts teaching content. Note: the catalogue lists the approved content areas in two places that do not match; ask the Education Department for the current approved list. |  | 93 | not counted — needs a second major or minor chosen by the student |
+| Major Comprehensive Evaluation, required for certification (catalogue p.92: certification requires '... EDU 226, 252, 255, 461 and EDU 499') | all of EDU 499 |  | approximated — TEACHING SUBJECTS (catalogue p.93; open question): the catalogue's licensure subject lists on p.93 and in the list of approved programs (p.194) do not match (p. |
+| Child development cognate for certification: PSY 244 (catalogue p.92: certification requires 'PSY 111, PSY 244'; the major alone allows PSY 244 or 247, p.93) | all of PSY 244 |  | approximated — TEACHING SUBJECTS (catalogue p.93; open question): the catalogue's licensure subject lists on p.93 and in the list of approved programs (p.194) do not match (p. |
+| Paired content major (required for certification): a dual major in a liberal arts teaching content. Note: the catalogue lists the approved content areas in two places that do not match; ask the Education Department for the current approved list. |  | 93 | not counted — needs a second major in a teaching subject, which HCplanner does not plan |
 
 ### Secondary Education (BA) – P-12 licensure + Mild Interventions licence (Teaching Diverse Learners)
+
+Catalogue total: "Total of 11 units in major plus 2 cognate courses = 13 units for the major." · planned: 22 units · **differs by +9; check**
 
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
@@ -580,12 +590,12 @@ Catalogue total: "Total of 11 units in major plus 2 cognate courses = 13 units f
 | Assessment in a cultural context (taken with student teaching): EDU 403 Assessment in a Cultural Context. | all of EDU 403 | 93 | counted |
 | Culminating experience: EDU 461 Senior Seminar. | all of EDU 461 | 93 | counted |
 | Psychology cognate (course from another department): PSY 111 Basic Principles of Psychology. | all of PSY 111 | 93 | counted |
-| Child or lifespan development cognate (choose 1) (course from another department): one of PSY 244 Childhood and Adolescence or PSY 247 Lifespan Development. | 1 of PSY 244, PSY 247 | 93 | counted |
 | Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice. | all of EDU 458 | 93 | approximated |
 | Student teaching: EDU 455 applies to the 5–12 licensure route; EDU 459 applies to the P–12 route. The catalog ties the placement course to the certification area rather than listing an unrestricted choice. | all of EDU 206, EDU 207, EDU 254, EDU 256 | 93 | approximated |
-| Major Comprehensive Evaluation, required for certification (catalogue p.91: certification requires '... EDU 226, 252, 255, 461 and EDU 499') | all of EDU 499 |  | approximated — Certification names PSY 244 (catalogue p.91), while the major line allows PSY 244 or PSY 247; licensure plans should take PSY 244. Found by the independent cata |
-| Urban Teaching in the Secondary School (catalogue p.92: P-12 certification 'otherwise is the same as the Secondary Education certification requirements', which include EDU 312) | all of EDU 312 |  | approximated — Certification names PSY 244 (catalogue p.91), while the major line allows PSY 244 or PSY 247; licensure plans should take PSY 244. Found by the independent cata |
-| Paired content major (required for certification): a dual major in a liberal arts teaching content. Note: the catalogue lists the approved content areas in two places that do not match; ask the Education Department for the current approved list. |  | 93 | not counted — needs a second major or minor chosen by the student |
+| Major Comprehensive Evaluation, required for certification (catalogue p.92: certification requires '... EDU 226, 252, 255, 461 and EDU 499') | all of EDU 499 |  | approximated — TEACHING SUBJECTS (catalogue p.93; open question): the catalogue's licensure subject lists on p.93 and in the list of approved programs (p.194) do not match (p. |
+| Urban Teaching in the Secondary School (catalogue p.92: P-12 certification 'otherwise is the same as the Secondary Education certification requirements', which include EDU 312) | all of EDU 312 |  | approximated — TEACHING SUBJECTS (catalogue p.93; open question): the catalogue's licensure subject lists on p.93 and in the list of approved programs (p.194) do not match (p. |
+| Child development cognate for certification: PSY 244 (catalogue p.92: certification requires 'PSY 111, PSY 244'; the major alone allows PSY 244 or 247, p.93) | all of PSY 244 |  | approximated — TEACHING SUBJECTS (catalogue p.93; open question): the catalogue's licensure subject lists on p.93 and in the list of approved programs (p.194) do not match (p. |
+| Paired content major (required for certification): a dual major in a liberal arts teaching content. Note: the catalogue lists the approved content areas in two places that do not match; ask the Education Department for the current approved list. |  | 93 | not counted — needs a second major in a teaching subject, which HCplanner does not plan |
 
 ### Education Studies (BA) – Social Justice theme
 
@@ -704,7 +714,7 @@ Catalogue total: "Total of 8 Biology courses, 2.5 Environmental Science courses,
 
 ### Environmental Science (BA) – Environmental Geology
 
-Catalogue total: "Total of 7.25 Geology courses, 2.5 Environmental Science courses, plus 2 cognates = 11.75." · planned: 13.5 units · **differs by +1.75; check**
+Catalogue total: "Total of 7.25 Geology courses, 2.5 Environmental Science courses, plus 2 cognates = 11.75." · planned: 11.75 units
 
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
@@ -718,11 +728,11 @@ Catalogue total: "Total of 7.25 Geology courses, 2.5 Environmental Science cours
 | Field course (choose 1): one of GEO 168 Exploring the Geo of National Parks or GEO 337 Geological Field Methods or GEO 240 Field Studies in Historical Geology. Note: The catalogue does not say whether the field course counts as one of the geology courses already listed or as an extra course; ask the | 1 of GEO 168, GEO 337, GEO 240 | 109 | approximated |
 | Chemistry cognate (course from another department): CHE 161 Principles of Chemistry I. | all of CHE 161 | 109 | counted |
 | Biology cognate (choose 1) (course from another department): one of BIO 161 Ecology and Evolution or BIO 165 Concepts of Biology. Note: Or any college-level, laboratory-based biology course. | 1 of BIO 161, BIO 165 | 109 | approximated |
-| Comprehensive evaluation: ENV 496 Major Comprehensive Evaluation. Note: Must be passed with a grade of C- or better. | all of ENV 496 | 109 | counted |
+| Comprehensive evaluation: ENV 496 Major Comprehensive Evaluation. Note: Must be passed with a grade of C- or better. | all of ENV 496 | 109 | approximated |
 
 ### Environmental Science (BA) – Geochemistry
 
-Catalogue total: "Total of 6.0 Chemistry courses, 4 Geology courses, and 2.5 Environmental Science courses = 12.5." · planned: 13.5 units · **differs by +1; check**
+Catalogue total: "Total of 6.0 Chemistry courses, 4 Geology courses, and 2.5 Environmental Science courses = 12.5." · planned: 12.5 units
 
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
@@ -731,15 +741,15 @@ Catalogue total: "Total of 6.0 Chemistry courses, 4 Geology courses, and 2.5 Env
 | Senior seminar (senior year, Winter Term only): ENV 401 Environmental Science Seminar. Note: 0.25 unit, pass/fail. | all of ENV 401 | 109 | counted |
 | Introductory geology (any GEO 16X course): one of GEO 167 Our Dynamic Planet or GEO 168 Exploring the Geo of National Parks. Note: GEO 168 is itself a 16X course and is not open to students with prior credit in a GEO 16X course; the catalogue does not say whether it can also serve as the field cours | 1 of GEO 167, GEO 168 | 109 | approximated |
 | Chemistry core: CHE 161 Principles of Chemistry I, CHE 185 Principles of Chemistry II, CHE 221 Organic Chemistry I, CHE 222 Organic Chemistry II, CHE 225 Analytical Chemistry. | all of CHE 161, CHE 185, CHE 221, CHE 222, CHE 225 | 109 | counted |
-| One more chemistry (choose 1): one of CHE 311 Phys. Chem: Chemical Thermodynamics or CHE 324 Inorganic Chemistry: Structure or CHE 325 Instrumental Analysis or CHE 341 Biochemistry I or CHE 351. Note: CHE 351 has no course entry in the 2026-27 catalogue. | 1 of CHE 311, CHE 324, CHE 325, CHE 341 | 109 | approximated |
+| One more chemistry (choose 1): one of CHE 311 Phys. Chem: Chemical Thermodynamics or CHE 324 Inorganic Chemistry: Structure or CHE 325 Instrumental Analysis or CHE 341 Biochemistry I or CHE 351. Note: CHE 351 has no course entry in the 2026-27 catalogue. | 1 of CHE 311, CHE 324, CHE 325, CHE 341, CHE 351 | 109 | approximated |
 | Geology: GEO 225 Mineralogy and Petrology. | all of GEO 225 | 109 | counted |
-| Two more geology (choose 2, one at 300+): choose 2 of GEO 235 Earth Processes & Human Interaction or GEO 321 Sedimentology and Stratigraphy or GEO 328 Physical Hydrogeology or GEO 335 Geomorphology or GEO 337 Geological Field Methods. | 2 of GEO 235, GEO 321, GEO 328, GEO 335, GEO 337 (at least 1 at the 300 level or above) | 109 | counted |
+| Two more geology (choose 2, one at 300+): choose 2 of GEO 235 Earth Processes & Human Interaction or GEO 321 Sedimentology and Stratigraphy or GEO 328 Physical Hydrogeology or GEO 335 Geomorphology or GEO 337 Geological Field Methods. | 2 of GEO 235, GEO 321, GEO 328, GEO 335, GEO 337 | 109 | approximated |
 | Field course (choose 1): one of GEO 168 Exploring the Geo of National Parks or GEO 240 Field Studies in Historical Geology or GEO 337 Geological Field Methods. Note: The catalogue does not say whether the field course counts as one of the geology courses already listed or as an extra course; ask the | 1 of GEO 168, GEO 240, GEO 337 | 109 | approximated |
-| Culminating experience: ENV 408-409, ENV 457 or ENV 471 (catalogue p.109: 'either ENV 408-409*, ENV 457 or ENV 471'; '* The ENV 408-409 option is only available to majors in the Environmental Geochemistry or Environmental Geophysics tracks') | one of: ENV 457 / ENV 471 / ENV 408 + ENV 409 |  | approximated — ENV 408 and ENV 409 are the two halves of one senior thesis (catalogue: each is 0.50 unit, 'combined with' the other), so ENV 409 is planned in a later term tha |
+| Culminating experience: ENV 408-409, ENV 457 or ENV 471 (catalogue p.109: 'either ENV 408-409*, ENV 457 or ENV 471'; '* The ENV 408-409 option is only available to majors in the Environmental Geochemistry or Environmental Geophysics tracks') | one of: ENV 457 / ENV 471 / ENV 408 + ENV 409 |  | counted |
 
 ### Environmental Science (BA) – Geophysics
 
-Catalogue total: "Total of 5 Physics courses, 4 Geology courses, and 2.5 Environmental Science courses, plus 1 cognate = 12.5." · planned: 13.5 units · **differs by +1; check**
+Catalogue total: "Total of 5 Physics courses, 4 Geology courses, and 2.5 Environmental Science courses, plus 1 cognate = 12.5." · planned: 12.5 units
 
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
@@ -748,14 +758,14 @@ Catalogue total: "Total of 5 Physics courses, 4 Geology courses, and 2.5 Environ
 | Senior seminar (senior year, Winter Term only): ENV 401 Environmental Science Seminar. Note: 0.25 unit, pass/fail. | all of ENV 401 | 109 | counted |
 | Introductory geology (any GEO 16X course): one of GEO 167 Our Dynamic Planet or GEO 168 Exploring the Geo of National Parks. Note: GEO 168 is itself a 16X course and is not open to students with prior credit in a GEO 16X course; the catalogue does not say whether it can also serve as the field cours | 1 of GEO 167, GEO 168 | 109 | approximated |
 | Field course (choose 1): one of GEO 168 Exploring the Geo of National Parks or GEO 240 Field Studies in Historical Geology or GEO 337 Geological Field Methods. Note: The catalogue does not say whether the field course counts as one of the geology courses already listed or as an extra course; ask the | 1 of GEO 168, GEO 240, GEO 337 | 109 | approximated |
-| Physics I (choose 1): one of PHY 161 General Physics I or PHY 162 Introductory Mechanics. | 1 of PHY 161, PHY 162 | 109 | counted |
-| Physics II (choose 1): one of PHY 185 General Physics II or PHY 186 Introductory Electromagnetism. | 1 of PHY 185, PHY 186 | 109 | counted |
+| Physics I (choose 1): one of PHY 161 General Physics I or PHY 162 Introductory Mechanics. | 1 of PHY 161, PHY 162 | 109 | approximated |
+| Physics II (choose 1): one of PHY 185 General Physics II or PHY 186 Introductory Electromagnetism. | 1 of PHY 185, PHY 186 | 109 | approximated |
 | Upper physics: PHY 320 Fluids and Thermal Physics, PHY 331 Classical Mechanics. | all of PHY 320, PHY 331 | 109 | counted |
 | One of (choose 1): one of AST 166 The Solar System or PHY 332 Electromagnetic Theory or PHY 341 Advanced Physics Laboratory. | 1 of AST 166, PHY 332, PHY 341 | 109 | counted |
 | Geology: GEO 324 Structural Geology. | all of GEO 324 | 109 | counted |
-| Two more geology (choose 2, one at 300+): choose 2 of GEO 328 Physical Hydrogeology or GEO 335 Geomorphology or GEO 337 Geological Field Methods. | 2 of GEO 328, GEO 335, GEO 337 (at least 1 at the 300 level or above) | 109 | counted |
+| Two more geology (choose 2, one at 300+): choose 2 of GEO 328 Physical Hydrogeology or GEO 335 Geomorphology or GEO 337 Geological Field Methods. | 2 of GEO 328, GEO 335, GEO 337 | 109 | approximated |
 | Math cognate (course from another department): MAT 121 Calculus I. | all of MAT 121 | 109 | counted |
-| Culminating experience: ENV 408-409, ENV 457 or ENV 471 (catalogue p.109: 'either ENV 408-409*, ENV 457 or ENV 471'; '* The ENV 408-409 option is only available to majors in the Environmental Geochemistry or Environmental Geophysics tracks') | one of: ENV 457 / ENV 471 / ENV 408 + ENV 409 |  | approximated — ENV 408 and ENV 409 are the two halves of one senior thesis (catalogue: each is 0.50 unit, 'combined with' the other), so ENV 409 is planned in a later term tha |
+| Culminating experience: ENV 408-409, ENV 457 or ENV 471 (catalogue p.109: 'either ENV 408-409*, ENV 457 or ENV 471'; '* The ENV 408-409 option is only available to majors in the Environmental Geochemistry or Environmental Geophysics tracks') | one of: ENV 457 / ENV 471 / ENV 408 + ENV 409 |  | counted |
 
 ### French (BA)
 
@@ -778,7 +788,7 @@ Catalogue total: "Total of 9 major courses." · planned: 9 units
 
 ### Geology (BA)
 
-Catalogue total: "Total of 8.25 major courses, plus 3 cognates = 11.25." · planned: 12 units · **differs by +0.75; check**
+Catalogue total: "Total of 8.25 major courses, plus 3 cognates = 11.25." · planned: 11.25 units
 
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
@@ -795,7 +805,7 @@ Catalogue total: "Total of 8.25 major courses, plus 3 cognates = 11.25." · plan
 
 ### Geology (BS)
 
-Catalogue total: "Total of 8.25 major courses, plus 8 cognate courses = 16.25 units." · planned: 17 units · **differs by +0.75; check**
+Catalogue total: "Total of 8.25 major courses, plus 8 cognate courses = 16.25 units." · planned: 16.25 units
 
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
@@ -902,8 +912,8 @@ Catalogue total: "Total of 9.5 major courses." · planned: 9.5 units
 
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
-| Four 300-level Latin courses (choose 4): choose 4 of LAT 320 Medieval Latin or LAT 321 Latin Poetry or LAT 324 Latin Prose. Note: Only three 300-level LAT courses have a course entry (LAT 320, 321, 324). LAT 321 and LAT 324 each say "Course can be repeated for credit."; LAT 307, 360 and 370 are also | all of LAT 320, LAT 324 | 137 | approximated |
 | Four 300-level Latin courses (choose 4): choose 4 of LAT 320 Medieval Latin or LAT 321 Latin Poetry or LAT 324 Latin Prose. Note: Only three 300-level LAT courses have a course entry (LAT 320, 321, 324). LAT 321 and LAT 324 each say "Course can be repeated for credit."; LAT 307, 360 and 370 are also | all of LAT 321 | 137 | approximated |
+| Four 300-level Latin courses (choose 4): choose 4 of LAT 320 Medieval Latin or LAT 321 Latin Poetry or LAT 324 Latin Prose. Note: Only three 300-level LAT courses have a course entry (LAT 320, 321, 324). LAT 321 and LAT 324 each say "Course can be repeated for credit."; LAT 307, 360 and 370 are also | all of LAT 324 | 137 | approximated |
 | Mythology: CLA 100 Mythology. | all of CLA 100 | 137 | counted |
 | Classical art and archaeology: CLA 225 Introduction to Classical Art and Archaeology. | all of CLA 225 | 137 | counted |
 | Roman history: CLA 252 Roman History. | all of CLA 252 | 137 | counted |
@@ -944,7 +954,7 @@ Catalogue total: "Total of 11 major courses." · planned: 11 units
 
 ### Music (BA)
 
-Catalogue total: "Total of 11 major course" · planned: 15 units · **differs by +4; check**
+Catalogue total: "Total of 11 major course" · planned: 14.5 units · **differs by +3.5; check**
 
 | Requirement (catalogue) | Planner reads it as | Page | Status |
 |---|---|---|---|
@@ -1342,7 +1352,7 @@ Catalogue total: "Total of 9 courses (9 course units)." · planned: 9 units
 
 - Not offered with: environmental-science-ba
 - Approximation: 'No more than two 16X courses' is modelled as no more than two 100-level courses.
-- Approximation: ENV 401 must be taken in the senior year and ENV 201 in Years 1-2; the term plan does not enforce these.
+- Approximation: ENV 401 must be taken in the senior year and ENV 201 in Years 1-2 (catalogue pp.109-110); the term plan places them so.
 
 ### Environmental Studies minor (p.110)
 
@@ -1518,7 +1528,7 @@ Catalogue total: "Total of 9 courses (9 course units)." · planned: 9 units
 | Requirement | Planner reads it as | Status |
 |---|---|---|
 | MAT 121 and 122 | all of MAT 121, MAT 122 | counted |
-| three at the 200 level or above, not 210, 212, 217, 337; 243 or 220, not both | 3 MAT course(s), not MAT 210, MAT 212, MAT 217, MAT 337 (at most 1 of MAT 243, MAT 220) | counted |
+| three at the 200 level or above, not 210, 212, 217, 337; 243 or 220, not both | 3 MAT course(s), not MAT 210, MAT 212, MAT 217, MAT 337, MAT 461 (at most 1 of MAT 243, MAT 220) | counted |
 
 - Not offered with: mathematics-ba
 

@@ -30,7 +30,7 @@
   "pattern": "stated_terms",
   "by_year": 2,
   "text": "Offered Winter Term only. Must first be taken by students in the freshman or sophomore year.",
-  "source": "2026-27 catalogue p.109, ENV 201 course description (line 5470) and the major line 'ENV 201 (must be taken in the freshman or sophomore year)' (line 5419)"
+  "source": "2026-27 catalogue p.109 (major line: 'ENV 201 (must be taken in the freshman or sophomore year)') and p.110 (course description)"
  },
  "ENV 401": {
   "terms": [
@@ -39,7 +39,7 @@
   "pattern": "stated_terms",
   "standing": "senior",
   "text": "Offered Winter Term only. Must be taken in the senior year.",
-  "source": "2026-27 catalogue p.109, ENV 401 course description and the major line 'ENV 401 (must be taken in the senior year)' (line 5419-5420)"
+  "source": "2026-27 catalogue p.109 (major line: 'ENV 401 (must be taken in the senior year)') and p.110 (course description)"
  },
  "PHI 351": {
   "terms": null,

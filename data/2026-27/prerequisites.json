@@ -4442,7 +4442,7 @@
   ],
   "hand_checked": true
  },
- "THR 051": {
+ "THR 348": {
   "text": "permission of instructor",
   "all_of": [],
   "unparsed": [
@@ -4450,11 +4450,28 @@
   ],
   "hand_checked": true
  },
- "THR 348": {
-  "text": "permission of instructor",
+ "THR 051": {
+  "text": "permission of instructor; taking part in an official Theatre Department production",
   "all_of": [],
   "unparsed": [
-   "permission of instructor"
+   "permission of instructor",
+   "taking part in an official Hanover Theatre Department production that term"
+  ],
+  "hand_checked": true
+ },
+ "EDU 308": {
+  "text": "Admission to program required",
+  "all_of": [],
+  "unparsed": [
+   "admission to the Educator Preparation Program"
+  ],
+  "hand_checked": true
+ },
+ "EDU 310": {
+  "text": "Admission to teacher education program required",
+  "all_of": [],
+  "unparsed": [
+   "admission to the Educator Preparation Program"
   ],
   "hand_checked": true
  }

@@ -13,7 +13,9 @@ Rules checked (source in brackets):
                  the number and units of unnamed courses match the program data
                  (program data built from HC-PF cards and the catalogue)
   Certificate    an optional certificate (Social Justice Leadership): every line met with eligible courses; its courses
-                 are in the course list; the minor-only rules do not apply to it (catalogue pp.163-166)
+                 are in the course list (catalogue pp.163-167); the minor-only rules are not applied to it (planner
+                 judgement: the catalogue's p.12 rule names majors and minors only; open question)
+  Conditions     a "condition" line (e.g. "at least one field course") is met by courses anywhere in the plan
   Minors         at least 3 courses of each minor used for no other program; minor overlap limits; no minor in the
                  major's discipline; at most two minors (catalogue p.11-12, "Opportunity for a Minor", "Completing
                  Multiple Programs", and each minor's own sentence)
@@ -140,6 +142,7 @@ def check_program(label, spec, track, assign, problems):
         if sid not in by_id: problems.append(f"{label}: {c} is assigned to unknown requirement '{sid}'"); continue
         if not eligible(by_id[sid], c, named): problems.append(f"{label}: {c} does not count toward '{sid}' ({by_id[sid].get('source')})")
     for s in slots:
+        if s.get("condition_only"): continue  # a condition line takes no course of its own; checked on the whole course list
         got = [c for c, sid in assign.items() if sid == s["id"] and eligible(s, c, named)]
         src = s.get("source", "")
         if s["type"] == "all":
@@ -194,6 +197,10 @@ def check(plan):
         m_assign[c] = sid
         if c not in tset: p.append(f"major: {c} is counted but not in the course list")
     named = check_program("major", major_spec, plan.get("track"), m_assign, p)
+    # a condition line ("Students must complete at least one field course", p.109) is met by courses anywhere in the plan
+    for s_ in program_slots(major_spec, plan.get("track")):
+        if s_.get("condition_only") and sum(1 for c in s_["courses"] if c in tset) < s_.get("n", 1):
+            p.append(f"major: condition '{s_['id']}' needs {s_.get('n', 1)} of {', '.join(s_['courses'])} somewhere in the plan ({s_.get('source', '')})")
     allowed_named = set(named)
     allowed_depts = {d for s in program_slots(major_spec, plan.get("track")) for d in (s.get("departments") or ([s["department"]] if s.get("department") else []))}
 

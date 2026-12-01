@@ -11,6 +11,8 @@ CAT = json.load(open(courses_path)); PRINTED = set(json.load(open(printed_path))
 # hand corrections: each one names the card line it replaces (text must still start the same way) and cites why
 OVERRIDES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(courses_path)), "slot-overrides.json")))
 USED_OVERRIDES = set()
+# version names that mislead when shown (data/2026-27/track-renames.json)
+RENAMES = {k: v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(courses_path)), "track-renames.json"))).items() if not k.startswith("_")}
 def label_of(txt):
     """Short readable name of a requirement line: the words before the first colon (or the start of the line)."""
     head = txt.split(":", 1)[0] if ":" in txt[:70] else txt[:50]
@@ -267,6 +269,8 @@ for f in sorted(glob.glob(os.path.join(cards, "*.md"))):
                 unparsed.append({"groupId": sl["source"], "text": sl["_text"][:300], "reason": "unclear whether the count includes courses named elsewhere in the major"})
     for group in [base] + list(tracks.values()):
         for sl in group: sl.pop("_text", None); sl.pop("_ov", None)
+    if cid in RENAMES and tracks:
+        tracks = {RENAMES[cid].get(t, t): v for t, v in tracks.items()}
     spec = {"id": cid, "name": name, "auto": True, "source": f"HC-PF card {cid}, section 3", "slots": base,
             "tracks": tracks or None, "unparsed": unparsed, "approximations": approx, **extras}
     json.dump(spec, open(os.path.join(outdir, cid + ".json"), "w"), indent=1)

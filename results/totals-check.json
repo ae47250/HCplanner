@@ -137,7 +137,7 @@
  {
   "major": "classical-studies-ba",
   "track": "Classics: Archaeology and History",
-  "planned_units": 10.5,
+  "planned_units": 10.0,
   "catalogue_total": null,
   "catalogue_text": null,
   "page": null,
@@ -146,7 +146,7 @@
  {
   "major": "classical-studies-ba",
   "track": "Classics: Language and Literature",
-  "planned_units": 9.5,
+  "planned_units": 9.0,
   "catalogue_total": null,
   "catalogue_text": null,
   "page": null,
@@ -236,15 +236,33 @@
  {
   "major": "education-elementary-ba",
   "track": "K-6 licensure",
-  "planned_units": 22.5,
+  "planned_units": 23.5,
   "catalogue_total": 16.5,
   "catalogue_text": "Total of 15 units in major plus 1 cognate courses = 16.5 units for the major.",
   "page": "93)",
-  "difference": 6.0
+  "difference": 7.0
  },
  {
   "major": "education-elementary-ba",
-  "track": "K-6 licensure without a second major or Teaching Diverse Learners",
+  "track": "K-6 licensure + Mild Interventions licence (Teaching Diverse Learners)",
+  "planned_units": 28.5,
+  "catalogue_total": 16.5,
+  "catalogue_text": "Total of 15 units in major plus 1 cognate courses = 16.5 units for the major.",
+  "page": "93)",
+  "difference": 12.0
+ },
+ {
+  "major": "education-elementary-ba",
+  "track": "K-6 licensure + Teaching Diverse Learners courses instead of a minor",
+  "planned_units": 28.5,
+  "catalogue_total": 16.5,
+  "catalogue_text": "Total of 15 units in major plus 1 cognate courses = 16.5 units for the major.",
+  "page": "93)",
+  "difference": 12.0
+ },
+ {
+  "major": "education-elementary-ba",
+  "track": "No teaching licence (a minor is required)",
   "planned_units": 16.5,
   "catalogue_total": 16.5,
   "catalogue_text": "Total of 15 units in major plus 1 cognate courses = 16.5 units for the major.",
@@ -252,22 +270,49 @@
   "difference": 0.0
  },
  {
-  "major": "education-secondary-ba",
-  "track": "5-12 licensure",
-  "planned_units": 18.0,
-  "catalogue_total": 13.0,
-  "catalogue_text": "Total of 11 units in major plus 2 cognate courses = 13 units for the major.",
+  "major": "education-elementary-ba",
+  "track": "No teaching licence + Teaching Diverse Learners courses instead of a minor",
+  "planned_units": 21.5,
+  "catalogue_total": 16.5,
+  "catalogue_text": "Total of 15 units in major plus 1 cognate courses = 16.5 units for the major.",
   "page": "93)",
   "difference": 5.0
  },
  {
   "major": "education-secondary-ba",
-  "track": "P-12 licensure",
-  "planned_units": 17.0,
+  "track": "5-12 licensure",
+  "planned_units": 19.0,
   "catalogue_total": 13.0,
   "catalogue_text": "Total of 11 units in major plus 2 cognate courses = 13 units for the major.",
   "page": "93)",
-  "difference": 4.0
+  "difference": 6.0
+ },
+ {
+  "major": "education-secondary-ba",
+  "track": "P-12 licensure",
+  "planned_units": 19.0,
+  "catalogue_total": 13.0,
+  "catalogue_text": "Total of 11 units in major plus 2 cognate courses = 13 units for the major.",
+  "page": "93)",
+  "difference": 6.0
+ },
+ {
+  "major": "education-secondary-ba",
+  "track": "5-12 licensure + Mild Interventions licence (Teaching Diverse Learners)",
+  "planned_units": 22.0,
+  "catalogue_total": 13.0,
+  "catalogue_text": "Total of 11 units in major plus 2 cognate courses = 13 units for the major.",
+  "page": "93)",
+  "difference": 9.0
+ },
+ {
+  "major": "education-secondary-ba",
+  "track": "P-12 licensure + Mild Interventions licence (Teaching Diverse Learners)",
+  "planned_units": 22.0,
+  "catalogue_total": 13.0,
+  "catalogue_text": "Total of 11 units in major plus 2 cognate courses = 13 units for the major.",
+  "page": "93)",
+  "difference": 9.0
  },
  {
   "major": "education-studies-ba",
@@ -344,29 +389,29 @@
  {
   "major": "environmental-science-ba",
   "track": "Environmental Geology",
-  "planned_units": 13.5,
+  "planned_units": 11.75,
   "catalogue_total": 11.75,
   "catalogue_text": "Total of 7.25 Geology courses, 2.5 Environmental Science courses, plus 2 cognates = 11.75.",
   "page": "109)",
-  "difference": 1.75
+  "difference": 0.0
  },
  {
   "major": "environmental-science-ba",
   "track": "Geochemistry",
-  "planned_units": 13.5,
+  "planned_units": 12.5,
   "catalogue_total": 12.5,
   "catalogue_text": "Total of 6.0 Chemistry courses, 4 Geology courses, and 2.5 Environmental Science courses = 12.5.",
   "page": "109)",
-  "difference": 1.0
+  "difference": 0.0
  },
  {
   "major": "environmental-science-ba",
   "track": "Geophysics",
-  "planned_units": 13.5,
+  "planned_units": 12.5,
   "catalogue_total": 12.5,
   "catalogue_text": "Total of 5 Physics courses, 4 Geology courses, and 2.5 Environmental Science courses, plus 1 cognate = 12.5.",
   "page": "109)",
-  "difference": 1.0
+  "difference": 0.0
  },
  {
   "major": "french-ba",
@@ -389,20 +434,20 @@
  {
   "major": "geology-ba",
   "track": null,
-  "planned_units": 12.0,
+  "planned_units": 11.25,
   "catalogue_total": 11.25,
   "catalogue_text": "Total of 8.25 major courses, plus 3 cognates = 11.25.",
   "page": "115)",
-  "difference": 0.75
+  "difference": 0.0
  },
  {
   "major": "geology-bs",
   "track": null,
-  "planned_units": 17.0,
+  "planned_units": 16.25,
   "catalogue_total": 16.25,
   "catalogue_text": "Total of 8.25 major courses, plus 8 cognate courses = 16.25 units.",
   "page": "115)",
-  "difference": 0.75
+  "difference": 0.0
  },
  {
   "major": "german-ba",
@@ -497,11 +542,11 @@
  {
   "major": "music-ba",
   "track": null,
-  "planned_units": 15.0,
+  "planned_units": 14.5,
   "catalogue_total": 11.0,
   "catalogue_text": "Total of 11 major course",
   "page": "141, 142)",
-  "difference": 4.0
+  "difference": 3.5
  },
  {
   "major": "nursing-bs",

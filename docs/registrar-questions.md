@@ -1,7 +1,7 @@
 # Questions for the Registrar (rolling list)
 
 Status: **on hold. Not sent; we are not asking the Registrar until further notice (owner, Nov 30, 2026).**
-Add new questions at the bottom of the right section. When one is answered, move it to `data/2026-27/rulings.md`
+Add new questions at the bottom of the right section. Every open question that affects a student is also printed in that student's plan (the list itself is on hold). When one is answered, move it to `data/2026-27/rulings.md`
 with the answer, who gave it and the date, and change the data or rule it affects.
 
 Each entry: the question, where it comes from, and what HCplanner does until it is answered.
@@ -18,8 +18,9 @@ Each entry: the question, where it comes from, and what HCplanner does until it 
 
 ## B. Units not stated in the catalogue
 
-4. **Units of EDU 499, ENV 496, MUS 499, THR 499** (Major Comprehensive Evaluations). HCplanner: 1 unit each, flagged
-   in the plan. (CLA 499 = 0.5 and GEO 496 = 0.25 were worked out from program totals: `unit-overrides.json`.)
+4. **Units of EDU 499, MUS 499, THR 499** (Major Comprehensive Evaluations). HCplanner: 1 unit each, flagged
+   in the plan. (CLA 499 = 0.5, GEO 496 = 0.25 and ENV 496 = 0.25 were worked out from program totals:
+   `unit-overrides.json`; ENV 496 added Nov 30, 2026 from the Environmental Geology total of 7.25 Geology courses.)
 
 ## C. Courses a program names that are not in the 2026-27 course listings
 
@@ -48,14 +49,17 @@ Each entry: the question, where it comes from, and what HCplanner does until it 
 14. Asian Studies minor: "at least five course units" with at most two per department and three departments.
 15. Gender Studies minor: GNDS 111 plus "at least five units" against a stated total of five.
 24. Social Justice Leadership Program (certificate): requires "SJ 161, 257, 402 and 403", but the course listings have
-    SJ 161, SJ 257 and SJ 412, and no SJ 402 or 403. HCplanner does not plan the certificate (it needs acceptance into
-    the program and is not a major or minor).
+    SJ 161, SJ 257 and SJ 412, and no SJ 402 or 403. Is SJ 412 one of the required courses (replacing 402/403) or an
+    elective? HCplanner plans the certificate with SJ 402 and 403 as printed (1 unit each, flagged) and offers SJ 412 as
+    the SJ-prefix elective. Also: is the paid internship SJ 257 or something extra?
 
 ## E. Requirements the catalogue leaves open
 
 16. **Music major, "three others from 218, 325, one course credit in major applied area, or one course credit in
     ensembles":** can the applied or ensemble credit be used twice? HCplanner: MUS 218 + MUS 325 + one lesson credit.
-17. **Secondary certification names PSY 244** while the major allows PSY 244 or 247. HCplanner: licensure plans take PSY 244.
+17. **Secondary certification names PSY 244** (p.92) while the major allows PSY 244 or 247 (p.93). HCplanner: licensure
+    plans require PSY 244 (since Nov 30, 2026; before that the rule was only a note that did not print, and some
+    plans showed PSY 247).
 18. **EDU 403 is "done in conjunction with student teaching"** (4.5 units that term): does it need overload approval?
     And when do no-licence Elementary students take it (their track lists EDU 403 but has no student teaching)?
 19. **Medieval-Renaissance major and minor** refer to "the list below", but no list is printed. HCplanner: unnamed courses.
@@ -71,10 +75,30 @@ Each entry: the question, where it comes from, and what HCplanner does until it 
 27. **PHI 351 "May be taken junior or senior year"**: is it closed to first-years and sophomores? HCplanner: Year 3 or
     later (same as PHY 301 and MAT 461, "Open to junior and senior ...").
 28. **Social Justice Leadership certificate courses shared with other programs:** may a certificate course also count
-    toward the major, a minor or the Core? The catalogue is silent. HCplanner: yes for the major and minors; for the
-    Core only when double counting with the Core is allowed (the same rule as minors).
+    toward the major, a minor or the Core? Catalogue p.12 requires courses used for no other program (7 for a major, 3
+    for a minor) but names majors and minors only: is the certificate "another program" there? HCplanner: yes for the
+    major and minors; for the Core only when double counting with the Core is allowed (the same rule as minors).
 29. **Social Justice Leadership elective lists** name HIS 361 Genocide and SOC 229 Environmental Sociology, which have no
-    2026-27 listing; "TTHS 239" is read as THS 239. HCplanner plans the other listed courses.
+    2026-27 course description; "TTHS 239" is read as THS 239. HCplanner keeps them but uses them only if nothing else
+    fits. SOC/THS 235 and 236 are printed under Sociology: do they count as Sociology or Theological Studies for "two
+    different departments"?
+30. **Elementary Education: second major or minor** (p.93 vs p.91). p.93 waives the minor for a second major or the
+    Teaching Diverse Learners Program; p.91 names only an approved content-area minor or the mild interventions
+    coursework for licensure. Which minors are approved (the catalogue points to advising sheets)? HCplanner: asks the
+    student to confirm the chosen minor with the Education Department.
+31. **Teaching Diverse Learners with no teaching licence** (p.92): may an Elementary major with no licence take the
+    Teaching Diverse Learners courses in place of the minor? HCplanner: offers the version, with a note.
+32. **Secondary methods courses** (p.97): which 33X course does a Theatre (P-12) candidate take (none is titled for
+    Theatre)? EDU 334 World Languages' description is the phonics text of EDU 341 (misprint). Which licensure subject
+    list applies, p.93 or the approved-programs list on p.194 (which adds Latin)? HCplanner: shows one 33X course as an
+    example and lists the subject-to-course match in the plan.
+33. **Mild Interventions plans**: should EDU 252 and EDU 255 come before integrated student teaching (EDU 458)? Decision
+    Point 2 names only the 300-level methods courses. HCplanner: allows them after, with a note.
+34. **Latin major** (p.137): does each repeat of LAT 321 or LAT 324 count as one of the "Four 300-level LAT courses"?
+    May LAT 360 or 370 count? (p.15: an ordinary repeat counts for one unit at most.) HCplanner: LAT 321 and LAT 324
+    twice each (avoids LAT 320, offered every third year).
+35. **Environmental Science field course** (p.109): HCplanner reads "at least one field course" as a condition on the
+    listed geology courses (the track totals 7.25, 4 and 4 leave no room for a separate course). Confirm.
 
 ## F. Data the planner needs (not wording questions)
 

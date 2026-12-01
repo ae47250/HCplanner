@@ -120,6 +120,7 @@
    "courses": [
     "HIS 225",
     "HIS 226",
+    "HIS 227",
     "HIS 229",
     "HIS 230",
     "HIS 231",
@@ -131,9 +132,9 @@
     "HIS 336",
     "HIS 337"
    ],
+   "label": "U.S. history cognate (choose 1)",
    "id": "67",
-   "source": "education-elementary-ba:67",
-   "label": "U.S. history cognate (choose 1) (course from ano"
+   "source": "education-elementary-ba:67"
   }
  ],
  "tracks": {
@@ -207,7 +208,7 @@
     "source": "education-elementary-ba:69"
    }
   ],
-  "K-6 licensure without a second major or Teaching Diverse Learners": [],
+  "No teaching licence (a minor is required)": [],
   "No teaching licence + Teaching Diverse Learners courses instead of a minor": [
    {
     "type": "all",
@@ -236,7 +237,7 @@
   {
    "groupId": "education-elementary-ba:67",
    "notes": [
-    "CARD NOTE: The catalogue list also names HIS 227, which has no 2026-27 course entry, and allows \"other U.S. history courses by petition\"."
+    "HAND CORRECTION (not read by the converter): HIS 227 is printed in this list but has no 2026-27 course description; it stays in the list and is used only if no other option fits. 'Other U.S. history courses by petition' (p.93) are not planned."
    ]
   },
   {

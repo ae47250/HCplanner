@@ -162,9 +162,10 @@
      "GEO 337",
      "GEO 240"
     ],
+    "condition_only": true,
+    "label": "At least one field course among the plan's courses (GEO 168, GEO 337 or GEO 240; catalogue p.109)",
     "id": "83",
-    "source": "environmental-science-ba:83",
-    "label": "Field course (choose 1)"
+    "source": "environmental-science-ba:83"
    },
    {
     "type": "all",
@@ -191,9 +192,9 @@
     "courses": [
      "ENV 496"
     ],
+    "label": "Comprehensive evaluation, ENV 496, passed with a grade of C- or better (catalogue p.109)",
     "id": "86",
-    "source": "environmental-science-ba:86",
-    "label": "Comprehensive evaluation"
+    "source": "environmental-science-ba:86"
    }
   ],
   "Geochemistry": [
@@ -228,7 +229,8 @@
      "CHE 311",
      "CHE 324",
      "CHE 325",
-     "CHE 341"
+     "CHE 341",
+     "CHE 351"
     ],
     "id": "96",
     "source": "environmental-science-ba:96",
@@ -253,15 +255,15 @@
      "GEO 335",
      "GEO 337"
     ],
-    "min_at_level": [
+    "min_at_exact_level": [
      {
       "level": 300,
       "n": 1
      }
     ],
+    "label": "Two more geology (choose 2, at least one at the 300 level)",
     "id": "99",
-    "source": "environmental-science-ba:99",
-    "label": "Two more geology (choose 2, one at 300+)"
+    "source": "environmental-science-ba:99"
    },
    {
     "type": "choose",
@@ -271,9 +273,10 @@
      "GEO 240",
      "GEO 337"
     ],
+    "condition_only": true,
+    "label": "At least one field course among the plan's courses (GEO 168, GEO 240 or GEO 337; catalogue p.109)",
     "id": "100",
-    "source": "environmental-science-ba:100",
-    "label": "Field course (choose 1)"
+    "source": "environmental-science-ba:100"
    }
   ],
   "Geophysics": [
@@ -296,9 +299,10 @@
      "GEO 240",
      "GEO 337"
     ],
+    "condition_only": true,
+    "label": "At least one field course among the plan's courses (GEO 168, GEO 240 or GEO 337; catalogue p.109)",
     "id": "100",
-    "source": "environmental-science-ba:100",
-    "label": "Field course (choose 1)"
+    "source": "environmental-science-ba:100"
    },
    {
     "type": "choose",
@@ -307,9 +311,9 @@
      "PHY 161",
      "PHY 162"
     ],
+    "label": "Physics I (choose 1; take PHY 162 for PHY 331)",
     "id": "109",
-    "source": "environmental-science-ba:109",
-    "label": "Physics I (choose 1)"
+    "source": "environmental-science-ba:109"
    },
    {
     "type": "choose",
@@ -318,9 +322,9 @@
      "PHY 185",
      "PHY 186"
     ],
+    "label": "Physics II (choose 1; take PHY 186 for PHY 320)",
     "id": "110",
-    "source": "environmental-science-ba:110",
-    "label": "Physics II (choose 1)"
+    "source": "environmental-science-ba:110"
    },
    {
     "type": "all",
@@ -361,15 +365,15 @@
      "GEO 335",
      "GEO 337"
     ],
-    "min_at_level": [
+    "min_at_exact_level": [
      {
       "level": 300,
       "n": 1
      }
     ],
+    "label": "Two more geology (choose 2, at least one at the 300 level)",
     "id": "115",
-    "source": "environmental-science-ba:115",
-    "label": "Two more geology (choose 2, one at 300+)"
+    "source": "environmental-science-ba:115"
    },
    {
     "type": "all",
@@ -399,19 +403,19 @@
   {
    "groupId": "environmental-science-ba:71",
    "notes": [
-    "HAND CORRECTION (not read by the converter): 'GEO 16X' read as GEO 167 or 168 (the 16X courses with a 2026-27 entry), plus GEO 222 and GEO 235 as printed."
+    "HAND CORRECTION (not read by the converter): 'GEO 16X' read as GEO 167 or 168 (the regular 16X courses), plus GEO 222 and GEO 235 as printed. GEO 160 Special Topics also has a 16X number and may count when offered; ask the department."
    ]
   },
   {
    "groupId": "environmental-science-ba:80",
    "notes": [
-    "HAND CORRECTION (not read by the converter): The card names GEO 167 and GEO 168 as the 16X courses with a 2026-27 entry."
+    "HAND CORRECTION (not read by the converter): The card names GEO 167 and GEO 168 as the regular 16X courses. GEO 160 Special Topics also has a 16X number and may count when offered; ask the department."
    ]
   },
   {
    "groupId": "environmental-science-ba:83",
    "notes": [
-    "CARD NOTE: The catalogue does not say whether the field course counts as one of the geology courses already listed or as an extra course; ask the department."
+    "HAND CORRECTION (not read by the converter): Read as a condition (judges' ruling F29, Nov 30 2026): at least one of the plan's courses must be GEO 168, GEO 240 or GEO 337; the field course takes no course of its own. The p.109 totals (7.25, 4 and 4 Geology courses) leave no room for a separate field course, and the Geology BA total (8.25, p.115) is read the same way. In Geochemistry and Geophysics, GEO 240 is not one of the listed geology courses, so choosing it adds a course; GEO 168 as the 16X course, or GEO 337 as one of the two additional courses, does not. Confirm with the department."
    ]
   },
   {
@@ -421,15 +425,45 @@
    ]
   },
   {
+   "groupId": "environmental-science-ba:86",
+   "notes": [
+    "HAND CORRECTION (not read by the converter): The label carries the catalogue's grade condition (p.109: 'with a grade of C- or better'); grades are not planned."
+   ]
+  },
+  {
    "groupId": "environmental-science-ba:96",
    "notes": [
-    "HAND CORRECTION (not read by the converter): CHE 351 is printed but has no 2026-27 catalogue entry; it is left out and the four other options are modelled. If CHE 351 exists it could only add an option."
+    "HAND CORRECTION (not read by the converter): CHE 351 is printed but has no 2026-27 course description; it stays in the list (as printed) and is used only if no other option fits."
+   ]
+  },
+  {
+   "groupId": "environmental-science-ba:99",
+   "notes": [
+    "HAND CORRECTION (not read by the converter): The catalogue says one must be '300 level' (p.109), read as exactly the 300 level; no listed course is at the 400 level, so no plan changes."
    ]
   },
   {
    "groupId": "environmental-science-ba:100",
    "notes": [
-    "CARD NOTE: The catalogue does not say whether the field course counts as one of the geology courses already listed or as an extra course; ask the department."
+    "HAND CORRECTION (not read by the converter): Read as a condition (judges' ruling F29, Nov 30 2026): at least one of the plan's courses must be GEO 168, GEO 240 or GEO 337; the field course takes no course of its own. The p.109 totals (7.25, 4 and 4 Geology courses) leave no room for a separate field course, and the Geology BA total (8.25, p.115) is read the same way. In Geochemistry and Geophysics, GEO 240 is not one of the listed geology courses, so choosing it adds a course; GEO 168 as the 16X course, or GEO 337 as one of the two additional courses, does not. Confirm with the department."
+   ]
+  },
+  {
+   "groupId": "environmental-science-ba:109",
+   "notes": [
+    "HAND CORRECTION (not read by the converter): The catalogue allows either introductory course here, but PHY 320 requires PHY 186 and PHY 331 requires PHY 162 and MAT 122 (pp.151-152), and PHY 161 and 185 close PHY 162 and 186 to a student who has taken them. Take PHY 162 and PHY 186; the planner already does."
+   ]
+  },
+  {
+   "groupId": "environmental-science-ba:110",
+   "notes": [
+    "HAND CORRECTION (not read by the converter): The catalogue allows either introductory course here, but PHY 320 requires PHY 186 and PHY 331 requires PHY 162 and MAT 122 (pp.151-152), and PHY 161 and 185 close PHY 162 and 186 to a student who has taken them. Take PHY 162 and PHY 186; the planner already does."
+   ]
+  },
+  {
+   "groupId": "environmental-science-ba:115",
+   "notes": [
+    "HAND CORRECTION (not read by the converter): The catalogue says one must be '300 level' (p.109), read as exactly the 300 level; no listed course is at the 400 level, so no plan changes."
    ]
   }
  ]

@@ -64,7 +64,7 @@ Open: ECO 161 is excluded from the Economics electives pending a department ruli
 
 When the automatic converter cannot read a card line but the card text plainly supports a spec, the spec is written by hand in this file. Each entry names the card line it replaces (the build stops if the card text changes), says why, and shows up in the plan's ADVISOR NOTES as "HAND CORRECTION". Entries that rest on a judgement rather than on printed words are labelled "Judgement" or "OPEN RULE":
 
-- Latin BA: only three 300-level LAT courses exist, the text asks for four; modelled as one repeat of LAT 321 (OPEN RULE: ask the Registrar).
+- Latin BA: "Four 300-level LAT courses"; LAT 320, 321 and 324 are the only regular ones (LAT 307, 360, 370 are Directed Study / Special Topics). Modelled as LAT 321 and LAT 324 twice each (both "can be repeated for credit"), which avoids LAT 320 ("Offered every third year"); LAT 320 can replace any one (OPEN RULE: do repeats count? ask the Registrar).
 - German BA / German Studies BA, Spanish BA: the catalogue totals only add up if the pooled lines are separate from the named courses; modelled that way (Judgement).
 - Sustainability BA: SUST 457 / 471 have no catalogue entry; modelled as one course of an assumed 1 unit.
 - Geology BA / BS: the field course counts as one of the four additional courses (the card's own reading, from the 8.25 total), so three more are needed.
@@ -186,3 +186,28 @@ When the automatic converter cannot read a card line but the card text plainly s
   SOC/THS 235-236, page numbers and two notes were fixed. Acceptance, co-curricular work and the paid internship
   are in the notes. The oracle checks the certificate's lines, and now also that no minor or certificate course counts
   for the Core when the plan says no double counting. Tests: 202 plans clean; 78 of 78 planted faults caught.
+- GPT review and judges (Nov 30, 2026): today's data (certificate, Education versions, Environmental Science, repeated
+  courses, timing rules) went to GPT, which raised 47 findings (results/gpt-review-2026-11-30/gpt-review.md). The
+  builder answered each with evidence (planner-response.md); five independent judges weighed both sides against the
+  catalogue, the code and real plans (rulings.md): critic upheld 24, defence upheld 14, split 11. Fixed from the rulings:
+  - Hand-added notes now print in every plan (before, entries without "covers" lost them, so the PSY 244 and literacy
+    notes never reached a student); version-only notes (track_notes).
+  - Secondary licensure versions require PSY 244 (p.92); version labels name the teaching subjects (p.93); the plan
+    lists which 33X methods course fits which subject; literacy-endorsement and EDU 252/255 order questions print in
+    the Mild Interventions versions; Education checkpoints (Decision Points, Praxis, GPA, background check) print in
+    every Education plan; MAT 339 note for Mathematics (p.138).
+  - Elementary: the no-licence version is renamed "No teaching licence (a minor is required)" (its card name read like
+    a licensure version); HIS 227 back in the history list; admission flagged for EDU 308/310; chosen minors must be
+    confirmed as approved; the no-licence Teaching Diverse Learners route is marked unconfirmed; the minor warning no
+    longer shows on the Teaching Diverse Learners versions.
+  - Environmental Science: the field course is a condition on courses already chosen ("condition_only"; engine and
+    oracle), since the track totals leave no room for a separate course; ENV 496 = 0.25 unit (7.25 total). All three
+    geology tracks now match the catalogue totals exactly and show one more free course (Environmental Geology 9.75 ->
+    11.5 under the cautious reading). CHE 351 back as printed, C- grade in the label, physics note, 16X note.
+  - Latin: LAT 321 and LAT 324 twice each instead of forcing LAT 320 (offered every third year); same units.
+  - THR 051 production condition; MAT 461 out of the Mathematics minor's open line; page references fixed.
+  - Certificate: visible card and ChatGPT warnings (acceptance, workshops, internship, courses with no description);
+    SJ 161 preferred before the other SJ courses; notes cite p.12 on shared courses.
+  - Open questions 30-35 added to docs/registrar-questions.md, and each also prints in the affected plans.
+  - Checks: 202 plans clean; 24/24 and 79/79 planted faults caught; check_plans passed; totals check and requirements
+    map rebuilt.

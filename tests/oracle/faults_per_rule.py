@@ -38,6 +38,11 @@ TH = plan_for("data/2026-27/majors-auto/theatre-ba.json")          # THR 051 req
 PH = plan_for("data/2026-27/majors-auto/physics-ba.json")          # PHY 301 twice; open to juniors and seniors
 SJ = plan_for("data/2026-27/majors-auto/sociology-ba.json", cert="social-justice-leadership-certificate")
 EV = plan_for("data/2026-27/majors-auto/environmental-science-ba.json", "Geochemistry")  # ENV 201 by Year 2
+def f_no_field(d):  # remove every field course (GEO 168, 240, 337) from the plan: the field-course condition must fail
+    gone = [c for c in d["taken"] if c in ("GEO 168", "GEO 240", "GEO 337")]
+    d["taken"] = [c for c in d["taken"] if c not in gone]
+    d["major_slots"] = [x for x in d["major_slots"] if x[0] not in gone]
+    for t in d["terms"]: t["courses"] = [c for c in t["courses"] if c not in gone]
 
 def ti(d, c): return next(i for i, t in enumerate(d["terms"]) if c in t["courses"])
 def move(d, c, i): d["terms"][ti(d, c)]["courses"].remove(c); d["terms"][i]["courses"].append(c)
@@ -224,6 +229,7 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("units: the plan adds", TH, lambda d: d.update(extra_units=d["extra_units"] + 1, units_used=d["units_used"] + 1)),
     ("is open only to juniors and seniors", PH, lambda d: move(d, "PHY 301 (1/2)", yr(d, 2, "Fall"))),
     ("must be taken by Year 2", EV, lambda d: move(d, "ENV 201", yr(d, 3, "Winter"))),
+    ("somewhere in the plan", EV, f_no_field),
     ("quarter-unit terms but is", MU, f_piece_units),
     ("pieces missing or repeated", MU, lambda d: [t.update(courses=[c for c in t["courses"] if not c.startswith("MUS 902 (1/")]) for t in d["terms"]]),
     ("two terms of", MU, lambda d: (lambda c: (d["terms"][ti(d, c)]["courses"].remove(c), d["terms"][ti(d, "MUS 901 (1/8)")]["courses"].append(c)))("MUS 901 (2/8)")),

@@ -356,7 +356,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     for c in with_st:
         notes.append(f"SAME TERM: {c} is placed with student teaching (catalogue: \"{SAME_TERM[c]['catalogue']}\"). {SAME_TERM[c]['load']}")
     for c in (c for c in courses if c in SAME_TERM and c not in with_st):
-        notes.append(f"ASK EDUCATION: the catalogue says {c} is done with student teaching (\"{SAME_TERM[c]['catalogue']}\"), but this plan has no student teaching (the major without a licence still lists {c}). Ask the Education Department when to take it.")
+        notes.append(f"ASK EDUCATION: the catalogue says {c} is done with student teaching (\"{SAME_TERM[c]['catalogue']}\"), but this plan has no student teaching (the major without a licence still lists {c}). Ask the Education Department whether and when to take it.")
     for c, ps in rpieces.items():
         where = [next(f"{terms[t][0]} Year {terms[t][1] + 1}" for t in T if (pulp.value(z[q, t]) or 0) > 0.5) for q in ps]
         notes.append(f"REPEATED COURSE: the program requires {c} {len(ps)} times ({uni[ps[0]]:g} unit each, {uni[ps[0]] * len(ps):g} in total); planned in {len(ps)} different terms: {', '.join(where)} (shown as {c} (1/{len(ps)}) and so on).")

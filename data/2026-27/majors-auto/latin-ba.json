@@ -7,9 +7,9 @@
   {
    "type": "all",
    "courses": [
-    "LAT 320",
-    "LAT 324"
+    "LAT 321"
    ],
+   "total_units": 2.0,
    "id": "55a",
    "source": "latin-ba:55",
    "label": "Four 300-level Latin courses (choose 4)"
@@ -17,7 +17,7 @@
   {
    "type": "all",
    "courses": [
-    "LAT 321"
+    "LAT 324"
    ],
    "total_units": 2.0,
    "id": "55b",
@@ -85,7 +85,7 @@
   {
    "groupId": "latin-ba:55",
    "notes": [
-    "HAND CORRECTION (not read by the converter): OPEN RULE: only three 300-level LAT courses have a catalogue entry (320, 321, 324); LAT 321 and 324 say 'Course can be repeated for credit'. Modelled as all three plus one repeat of LAT 321 (the same unit cost as repeating 324). Ask the Registrar how the fourth course is met."
+    "HAND CORRECTION (not read by the converter): Four 300-level LAT courses (p.137). LAT 320, 321 and 324 are the only regular 300-level Latin courses; the catalogue also lists LAT 307 and 370 (Directed Study) and LAT 360 (Special Topics), which the planner does not schedule. LAT 321 and LAT 324 'can be repeated for credit'. Any four count; the plan shows LAT 321 and LAT 324 twice each, which avoids LAT 320 ('Offered every third year'). LAT 320 can replace any one of them, and you can take whichever course runs each term. Open question (Registrar): does each repeat count as one of the four courses, and may LAT 360 or 370 count? (p.15: an ordinary repeat counts for one unit at most.)"
    ]
   }
  ]

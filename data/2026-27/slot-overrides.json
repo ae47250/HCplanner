@@ -92,7 +92,7 @@
  },
  "education-secondary-ba:59": {
   "starts": "Content-area methods",
-  "note": "Reviewer-checked: the card prints the seven courses EDU 332-338 and does not say which fits which content area; modelled as any one of the seven (all are 1 unit).",
+  "note": "Take the 33X methods course for your teaching subject (course titles, catalogue p.97): EDU 332 Art, EDU 333 Language Arts, EDU 334 World Languages, EDU 335 Mathematics, EDU 336 PE & Health, EDU 337 Science, EDU 338 Social Studies. The planner does not know your teaching subject, so the course shown is an example (all are 1 unit). Open questions for the Education Department: Theatre (a P-12 subject) has no methods course in the catalogue; and EDU 334's printed description is the phonics text of EDU 341 (a misprint).",
   "slots": [
    {
     "type": "choose",
@@ -142,7 +142,7 @@
      "courses": [
       "EDU 312"
      ],
-     "label": "Urban Teaching in the Secondary School (certification, catalogue p.91)"
+     "label": "Urban Teaching in the Secondary School (certification, catalogue p.92)"
     },
     {
      "type": "all",
@@ -232,7 +232,7 @@
  },
  "environmental-science-ba:80": {
   "starts": "Introductory geology (any GEO 16X course)",
-  "note": "The card names GEO 167 and GEO 168 as the 16X courses with a 2026-27 entry.",
+  "note": "The card names GEO 167 and GEO 168 as the regular 16X courses. GEO 160 Special Topics also has a 16X number and may count when offered; ask the department.",
   "slots": [
    {
     "type": "choose",
@@ -246,7 +246,7 @@
  },
  "environmental-science-ba:71": {
   "starts": "Geology cognate (choose 1)",
-  "note": "'GEO 16X' read as GEO 167 or 168 (the 16X courses with a 2026-27 entry), plus GEO 222 and GEO 235 as printed.",
+  "note": "'GEO 16X' read as GEO 167 or 168 (the regular 16X courses), plus GEO 222 and GEO 235 as printed. GEO 160 Special Topics also has a 16X number and may count when offered; ask the department.",
   "slots": [
    {
     "type": "choose",
@@ -262,7 +262,7 @@
  },
  "environmental-science-ba:96": {
   "starts": "One more chemistry (choose 1)",
-  "note": "CHE 351 is printed but has no 2026-27 catalogue entry; it is left out and the four other options are modelled. If CHE 351 exists it could only add an option.",
+  "note": "CHE 351 is printed but has no 2026-27 course description; it stays in the list (as printed) and is used only if no other option fits.",
   "slots": [
    {
     "type": "choose",
@@ -271,7 +271,8 @@
      "CHE 311",
      "CHE 324",
      "CHE 325",
-     "CHE 341"
+     "CHE 341",
+     "CHE 351"
     ]
    }
   ]
@@ -358,19 +359,19 @@
  },
  "latin-ba:55": {
   "starts": "Four 300-level Latin courses (choose 4)",
-  "note": "OPEN RULE: only three 300-level LAT courses have a catalogue entry (320, 321, 324); LAT 321 and 324 say 'Course can be repeated for credit'. Modelled as all three plus one repeat of LAT 321 (the same unit cost as repeating 324). Ask the Registrar how the fourth course is met.",
+  "note": "Four 300-level LAT courses (p.137). LAT 320, 321 and 324 are the only regular 300-level Latin courses; the catalogue also lists LAT 307 and 370 (Directed Study) and LAT 360 (Special Topics), which the planner does not schedule. LAT 321 and LAT 324 'can be repeated for credit'. Any four count; the plan shows LAT 321 and LAT 324 twice each, which avoids LAT 320 ('Offered every third year'). LAT 320 can replace any one of them, and you can take whichever course runs each term. Open question (Registrar): does each repeat count as one of the four courses, and may LAT 360 or 370 count? (p.15: an ordinary repeat counts for one unit at most.)",
   "slots": [
    {
     "type": "all",
     "courses": [
-     "LAT 320",
-     "LAT 324"
-    ]
+     "LAT 321"
+    ],
+    "total_units": 2.0
    },
    {
     "type": "all",
     "courses": [
-     "LAT 321"
+     "LAT 324"
     ],
     "total_units": 2.0
    }
@@ -645,5 +646,159 @@
     }
    ]
   }
+ },
+ "environmental-science-ba:83": {
+  "starts": "Field course (choose 1)",
+  "note": "Read as a condition (judges' ruling F29, Nov 30 2026): at least one of the plan's courses must be GEO 168, GEO 240 or GEO 337; the field course takes no course of its own. The p.109 totals (7.25, 4 and 4 Geology courses) leave no room for a separate field course, and the Geology BA total (8.25, p.115) is read the same way. In Geochemistry and Geophysics, GEO 240 is not one of the listed geology courses, so choosing it adds a course; GEO 168 as the 16X course, or GEO 337 as one of the two additional courses, does not. Confirm with the department.",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "GEO 168",
+     "GEO 337",
+     "GEO 240"
+    ],
+    "condition_only": true,
+    "label": "At least one field course among the plan's courses (GEO 168, GEO 337 or GEO 240; catalogue p.109)"
+   }
+  ]
+ },
+ "environmental-science-ba:100": {
+  "starts": "Field course (choose 1)",
+  "note": "Read as a condition (judges' ruling F29, Nov 30 2026): at least one of the plan's courses must be GEO 168, GEO 240 or GEO 337; the field course takes no course of its own. The p.109 totals (7.25, 4 and 4 Geology courses) leave no room for a separate field course, and the Geology BA total (8.25, p.115) is read the same way. In Geochemistry and Geophysics, GEO 240 is not one of the listed geology courses, so choosing it adds a course; GEO 168 as the 16X course, or GEO 337 as one of the two additional courses, does not. Confirm with the department.",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "GEO 168",
+     "GEO 240",
+     "GEO 337"
+    ],
+    "condition_only": true,
+    "label": "At least one field course among the plan's courses (GEO 168, GEO 240 or GEO 337; catalogue p.109)"
+   }
+  ]
+ },
+ "environmental-science-ba:86": {
+  "starts": "Comprehensive evaluation",
+  "note": "The label carries the catalogue's grade condition (p.109: 'with a grade of C- or better'); grades are not planned.",
+  "slots": [
+   {
+    "type": "all",
+    "courses": [
+     "ENV 496"
+    ],
+    "label": "Comprehensive evaluation, ENV 496, passed with a grade of C- or better (catalogue p.109)"
+   }
+  ]
+ },
+ "environmental-science-ba:99": {
+  "starts": "Two more geology (choose 2, one at 300+)",
+  "note": "The catalogue says one must be '300 level' (p.109), read as exactly the 300 level; no listed course is at the 400 level, so no plan changes.",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 2,
+    "courses": [
+     "GEO 235",
+     "GEO 321",
+     "GEO 328",
+     "GEO 335",
+     "GEO 337"
+    ],
+    "min_at_exact_level": [
+     {
+      "level": 300,
+      "n": 1
+     }
+    ],
+    "label": "Two more geology (choose 2, at least one at the 300 level)"
+   }
+  ]
+ },
+ "environmental-science-ba:115": {
+  "starts": "Two more geology (choose 2, one at 300+)",
+  "note": "The catalogue says one must be '300 level' (p.109), read as exactly the 300 level; no listed course is at the 400 level, so no plan changes.",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 2,
+    "courses": [
+     "GEO 328",
+     "GEO 335",
+     "GEO 337"
+    ],
+    "min_at_exact_level": [
+     {
+      "level": 300,
+      "n": 1
+     }
+    ],
+    "label": "Two more geology (choose 2, at least one at the 300 level)"
+   }
+  ]
+ },
+ "environmental-science-ba:109": {
+  "starts": "Physics I (choose 1)",
+  "note": "The catalogue allows either introductory course here, but PHY 320 requires PHY 186 and PHY 331 requires PHY 162 and MAT 122 (pp.151-152), and PHY 161 and 185 close PHY 162 and 186 to a student who has taken them. Take PHY 162 and PHY 186; the planner already does.",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "PHY 161",
+     "PHY 162"
+    ],
+    "label": "Physics I (choose 1; take PHY 162 for PHY 331)"
+   }
+  ]
+ },
+ "environmental-science-ba:110": {
+  "starts": "Physics II (choose 1)",
+  "note": "The catalogue allows either introductory course here, but PHY 320 requires PHY 186 and PHY 331 requires PHY 162 and MAT 122 (pp.151-152), and PHY 161 and 185 close PHY 162 and 186 to a student who has taken them. Take PHY 162 and PHY 186; the planner already does.",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "PHY 185",
+     "PHY 186"
+    ],
+    "label": "Physics II (choose 1; take PHY 186 for PHY 320)"
+   }
+  ]
+ },
+ "education-elementary-ba:67": {
+  "starts": "U.S. history cognate (choose 1)",
+  "note": "HIS 227 is printed in this list but has no 2026-27 course description; it stays in the list and is used only if no other option fits. 'Other U.S. history courses by petition' (p.93) are not planned.",
+  "slots": [
+   {
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "HIS 225",
+     "HIS 226",
+     "HIS 227",
+     "HIS 229",
+     "HIS 230",
+     "HIS 231",
+     "HIS 234",
+     "HIS 330",
+     "HIS 333",
+     "HIS 334",
+     "HIS 335",
+     "HIS 336",
+     "HIS 337"
+    ],
+    "label": "U.S. history cognate (choose 1)"
+   }
+  ]
+ },
+ "education-secondary-ba:64": {
+  "starts": "Paired content major (required for certification)",
+  "note": "The second major is required for the major itself (p.93: 'A dual major in a liberal arts teaching content is required') and for certification (p.92). A minor does not meet it.",
+  "still_unmodelled": "needs a second major in a teaching subject, which HCplanner does not plan"
  }
 }

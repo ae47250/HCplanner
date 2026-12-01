@@ -25,6 +25,17 @@
    ],
    "weight": 1.0,
    "catalogue": "FRE 320: \"This course will prepare students for more extensive readings in advanced French literature courses.\""
+  },
+  {
+   "first": "SJ 161",
+   "then": [
+    "SJ 257",
+    "SJ 402",
+    "SJ 403",
+    "SJ 412"
+   ],
+   "weight": 1.0,
+   "catalogue": "SJ 161 is the program's introduction ('An interdisciplinary introduction to diverse philosophies of social justice', p.167); planner judgement that it comes before the other SJ courses (judges' ruling, Nov 30 2026)."
   }
  ],
  "language_sequence": {

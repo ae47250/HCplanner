@@ -150,7 +150,7 @@ minor("environmental-science-minor", "Environmental Science", 109, quote("Minor:
     dept("science", 4, ["BIO", "CHE", "GEO", "PHY", "AST"], "four natural science courses, at most two 16X", max_100_level=2)],
     not_with_majors=["environmental-science-ba"],
     unparsed=[{"text": "Students majoring in a natural science must take the minor's courses outside their major's discipline.", "reason": "not modelled; the advisor checks it"}],
-    approximations=["'No more than two 16X courses' is modelled as no more than two 100-level courses.", "ENV 401 must be taken in the senior year and ENV 201 in Years 1-2; the term plan does not enforce these."])
+    approximations=["'No more than two 16X courses' is modelled as no more than two 100-level courses.", "ENV 401 must be taken in the senior year and ENV 201 in Years 1-2 (catalogue pp.109-110); the term plan places them so."])
 
 minor("environmental-studies-minor", "Environmental Studies", 110, quote("Minor: Six course units: ENV 265", "can also meet the student’s Hanover Core or CCRs/ACEs courses."), [
     all_("core", ["ENV 265"], "ENV 265"),
@@ -243,7 +243,7 @@ minor("latin-minor", "Latin", 137, quote("Minor: Any four courses in Latin beyon
 minor("mathematics-minor", "Mathematics", 138, quote("Mathematics minor: Mathematics courses – 121 or equivalent", "Total of 5 minor courses."), [
     all_("calculus", ["MAT 121", "MAT 122"], "MAT 121 and 122"),
     dept("three", 3, ["MAT"], "three at the 200 level or above, not 210, 212, 217, 337; 243 or 220, not both", min_each_level=200,
-         exclude=C("MAT", 210, 212, 217, 337), max_from={"courses": ["MAT 243", "MAT 220"], "n": 1})],
+         exclude=C("MAT", 210, 212, 217, 337, 461), max_from={"courses": ["MAT 243", "MAT 220"], "n": 1})],  # MAT 461: "Open to junior and senior math majors" (p.141)
     not_with_majors=["mathematics-ba"])
 
 minor("statistics-minor", "Statistics", 138, quote("Statistics minor: Mathematics courses – 121", "Total of 5 minor courses."), [

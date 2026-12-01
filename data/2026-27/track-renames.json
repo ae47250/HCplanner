@@ -1,0 +1,4 @@
+{
+ "_note": "Version (track) names in the source program cards that mislead when shown. Applied by scripts/build-majors.py. The HC-PF card attaches 'K-6 licensure without a second major or Teaching Diverse Learners' to the minor line; as a version it has no licensure courses, so it is the no-licence version (judges' ruling, Nov 30 2026: the old name reached students and ChatGPT).",
+ "education-elementary-ba": {"K-6 licensure without a second major or Teaching Diverse Learners": "No teaching licence (a minor is required)"}
+}

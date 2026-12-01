@@ -155,7 +155,7 @@
     "courses": [
      "EDU 312"
     ],
-    "label": "Urban Teaching in the Secondary School (certification, catalogue p.91)",
+    "label": "Urban Teaching in the Secondary School (certification, catalogue p.92)",
     "id": "66-512licb",
     "source": "education-secondary-ba:66"
    },
@@ -200,14 +200,20 @@
   {
    "groupId": "education-secondary-ba:64",
    "text": "Paired content major (required for certification): a dual major in a liberal arts teaching content. Note: the catalogue lists the approved content areas in two places that do not match; ask the Education Department for the current approved list.",
-   "reason": "needs a second major or minor chosen by the student"
+   "reason": "needs a second major in a teaching subject, which HCplanner does not plan"
   }
  ],
  "approximations": [
   {
    "groupId": "education-secondary-ba:59",
    "notes": [
-    "HAND CORRECTION (not read by the converter): Reviewer-checked: the card prints the seven courses EDU 332-338 and does not say which fits which content area; modelled as any one of the seven (all are 1 unit)."
+    "HAND CORRECTION (not read by the converter): Take the 33X methods course for your teaching subject (course titles, catalogue p.97): EDU 332 Art, EDU 333 Language Arts, EDU 334 World Languages, EDU 335 Mathematics, EDU 336 PE & Health, EDU 337 Science, EDU 338 Social Studies. The planner does not know your teaching subject, so the course shown is an example (all are 1 unit). Open questions for the Education Department: Theatre (a P-12 subject) has no methods course in the catalogue; and EDU 334's printed description is the phonics text of EDU 341 (a misprint)."
+   ]
+  },
+  {
+   "groupId": "education-secondary-ba:64",
+   "notes": [
+    "HAND CORRECTION (not read by the converter): The second major is required for the major itself (p.93: 'A dual major in a liberal arts teaching content is required') and for certification (p.92). A minor does not meet it."
    ]
   },
   {

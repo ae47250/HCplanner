@@ -139,7 +139,11 @@ HAND = {
     "EDU 440": {"all_of": [], "unparsed_add": ["EDU 340 (named by the catalogue, L4861, but it has no catalogue entry: confirm with the department)"], "assumed": ["EDU 340 has no entry in this catalogue, so it cannot be planned; shown as a note instead."]},
     "PHI 338": {"all_of": [["PLS 118", "PLS 161"]], "assumed": ["Catalogue (L7562) also names PLS 115 and PLS 117, which have no entry in this catalogue."]},
     # Permission-only entries, listed so a plan flags them
-    **{c: {"text": "permission of instructor", "all_of": [], "unparsed_add": ["permission of instructor"]} for c in ["ID 101", "SJ 161", "SJ 257", "SJ 412", "THR 051", "THR 348"]},
+    **{c: {"text": "permission of instructor", "all_of": [], "unparsed_add": ["permission of instructor"]} for c in ["ID 101", "SJ 161", "SJ 257", "SJ 412", "THR 348"]},
+    "THR 051": {"text": "permission of instructor; taking part in an official Theatre Department production", "all_of": [], "unparsed_add": ["permission of instructor", "taking part in an official Hanover Theatre Department production that term"]},  # (p.173)
+    # entries with no "Prerequisite:" sentence that still require admission ("Admission to program required.", p.96)
+    "EDU 308": {"text": "Admission to program required", "all_of": [], "unparsed_add": ["admission to the Educator Preparation Program"]},
+    "EDU 310": {"text": "Admission to teacher education program required", "all_of": [], "unparsed_add": ["admission to the Educator Preparation Program"]},
 }
 for code, h in HAND.items():
     if code not in CAT: continue

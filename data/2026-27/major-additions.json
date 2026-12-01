@@ -511,9 +511,17 @@
  },
  "education-elementary-ba": {
   "track_labels": {
-   "K-6 licensure without a second major or Teaching Diverse Learners": "No teaching licence (no student teaching; a minor is required)",
-   "K-6 licensure": "K-6 licensure (a minor is required)"
-  }
+   "K-6 licensure": "K-6 licensure (a minor is required; the catalogue also accepts a second major, which HCplanner does not plan)",
+   "No teaching licence (a minor is required)": "No teaching licence (no student teaching; a minor is required)"
+  },
+  "track_notes": {
+   "No teaching licence + Teaching Diverse Learners courses instead of a minor": [
+    "UNCONFIRMED ROUTE (catalogue p.92): the Teaching Diverse Learners courses may replace the minor 'and choose not to become licensed in mild interventions', but the program 'accompanies one of the other teacher preparation programs'. Whether it may be taken with no teaching licence at all is not stated. Ask the Education Department; if not allowed, a 5-6 course minor is needed instead."
+   ]
+  },
+  "approximations": [
+   "SECOND MAJOR OR MINOR (catalogue p.93 vs p.91): p.93 waives the minor for a second major or the Teaching Diverse Learners Program; p.91 names only an approved content-area minor or the mild interventions coursework for licensure. Ask the Education Department whether a second major replaces the minor for licensure."
+  ]
  },
  "education-secondary-ba": {
   "slots": [
@@ -529,8 +537,8 @@
      "5-12 licensure + Mild Interventions licence (Teaching Diverse Learners)",
      "P-12 licensure + Mild Interventions licence (Teaching Diverse Learners)"
     ],
-    "label": "Major Comprehensive Evaluation, required for certification (catalogue p.91: certification requires '... EDU 226, 252, 255, 461 and EDU 499')",
-    "source": "catalogue p.91"
+    "label": "Major Comprehensive Evaluation, required for certification (catalogue p.92: certification requires '... EDU 226, 252, 255, 461 and EDU 499')",
+    "source": "catalogue p.92"
    },
    {
     "id": "add-edu312-p12",
@@ -544,12 +552,43 @@
     ],
     "label": "Urban Teaching in the Secondary School (catalogue p.92: P-12 certification 'otherwise is the same as the Secondary Education certification requirements', which include EDU 312)",
     "source": "catalogue p.91-92"
+   },
+   {
+    "id": "add-psy244-cert",
+    "replaces": "63",
+    "type": "all",
+    "courses": [
+     "PSY 244"
+    ],
+    "tracks": [
+     "5-12 licensure",
+     "P-12 licensure",
+     "5-12 licensure + Mild Interventions licence (Teaching Diverse Learners)",
+     "P-12 licensure + Mild Interventions licence (Teaching Diverse Learners)"
+    ],
+    "label": "Child development cognate for certification: PSY 244 (catalogue p.92: certification requires 'PSY 111, PSY 244'; the major alone allows PSY 244 or 247, p.93)",
+    "source": "catalogue p.92-93"
    }
   ],
   "approximations": [
-   "Certification names PSY 244 (catalogue p.91), while the major line allows PSY 244 or PSY 247; licensure plans should take PSY 244. Found by the independent catalogue check, Nov 30, 2026.",
-   "Mild Interventions dual licence versions: the catalogue says secondary candidates 'must complete the science of reading courses and achieve a literacy endorsement'; the only course titled Science of Reading is EDU 241, which the major already requires. Ask the Education Department whether more courses (e.g. EDU 341) are needed."
-  ]
+   "TEACHING SUBJECTS (catalogue p.93; open question): the catalogue's licensure subject lists on p.93 and in the list of approved programs (p.194) do not match (p.194 adds Latin and places the arts and languages under 5-12). Ask the Education Department which list and route apply to your teaching subject."
+  ],
+  "track_notes": {
+   "5-12 licensure + Mild Interventions licence (Teaching Diverse Learners)": [
+    "LITERACY ENDORSEMENT (catalogue p.92): secondary candidates seeking the Mild Interventions licence 'must complete the science of reading courses and achieve a literacy endorsement'. The catalogue does not list those courses; the only course titled Science of Reading is EDU 241, already in this plan. More courses (for example EDU 341 Phonics) may be needed. Ask the Education Department before relying on the free-course figure.",
+    "ORDER (planner judgement): this plan may put EDU 252 or EDU 255 after student teaching (EDU 458); the catalogue only requires the 300-level methods courses first (Decision Point 2). Ask the Education Department whether these courses should come before student teaching."
+   ],
+   "P-12 licensure + Mild Interventions licence (Teaching Diverse Learners)": [
+    "LITERACY ENDORSEMENT (catalogue p.92): secondary candidates seeking the Mild Interventions licence 'must complete the science of reading courses and achieve a literacy endorsement'. The catalogue does not list those courses; the only course titled Science of Reading is EDU 241, already in this plan. More courses (for example EDU 341 Phonics) may be needed. Ask the Education Department before relying on the free-course figure.",
+    "ORDER (planner judgement): this plan may put EDU 252 or EDU 255 after student teaching (EDU 458); the catalogue only requires the 300-level methods courses first (Decision Point 2). Ask the Education Department whether these courses should come before student teaching."
+   ]
+  },
+  "track_labels": {
+   "5-12 licensure": "5-12 licensure (Biology, Chemistry, Earth/Space Science, English, Mathematics, Physics, Psychology, Social Studies, Historical Perspectives, Government, Economics, Sociology)",
+   "P-12 licensure": "P-12 licensure (Physical Education & Health, Theatre Arts, Visual Arts, French, German, Spanish)",
+   "5-12 licensure + Mild Interventions licence (Teaching Diverse Learners)": "5-12 licensure + Mild Interventions dual licence (Teaching Diverse Learners)",
+   "P-12 licensure + Mild Interventions licence (Teaching Diverse Learners)": "P-12 licensure + Mild Interventions dual licence (Teaching Diverse Learners)"
+  }
  },
  "environmental-science-ba": {
   "slots": [
@@ -584,9 +623,11 @@
     "label": "Culminating experience: ENV 408-409, ENV 457 or ENV 471 (catalogue p.109: 'either ENV 408-409*, ENV 457 or ENV 471'; '* The ENV 408-409 option is only available to majors in the Environmental Geochemistry or Environmental Geophysics tracks')",
     "source": "catalogue p.109"
    }
-  ],
+  ]
+ },
+ "mathematics-ba": {
   "approximations": [
-   "ENV 408 and ENV 409 are the two halves of one senior thesis (catalogue: each is 0.50 unit, 'combined with' the other), so ENV 409 is planned in a later term than ENV 408 (planner judgement, as for PHY 408-409)."
+   "TEACHING CERTIFICATION (catalogue p.138): 'Candidates for secondary teaching certification in Mathematics must include MAT 339.' If you plan to teach, choose MAT 339 as one of your electives."
   ]
  }
 }

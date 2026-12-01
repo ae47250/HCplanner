@@ -38,7 +38,12 @@ if _ADD and (not _ADD.get("tracks") or track in _ADD["tracks"]):
     major = {**major, "slots": [s_ for s_ in major["slots"] if s_["id"] not in _gone] + _new,
              "placeholders": [ph for ph in _ADD.get("placeholders", []) if _ok(ph)],
              "unparsed": [u for u in major.get("unparsed", []) if u.get("groupId") not in _ADD.get("covers", [])],
-             "approximations": major.get("approximations", []) + [{"groupId": g, "notes": _ADD.get("approximations", [])} for g in _ADD.get("covers", [])[:1] if _ADD.get("approximations")]}
+             # hand-added notes print in every plan of this major (before Nov 30, 2026 they printed only when the entry also
+             # had "covers", so Secondary Education's PSY 244 and literacy notes never reached a student); track_notes print
+             # only in the named version
+             "approximations": major.get("approximations", [])
+                               + ([{"groupId": (_ADD.get("covers") or [f"{major.get('id')} (hand additions)"])[0], "notes": _ADD["approximations"]}] if _ADD.get("approximations") else [])
+                               + ([{"groupId": f"{major.get('id')} / {track}", "notes": _ADD["track_notes"][track]}] if track in (_ADD.get("track_notes") or {}) else [])}
 # a line left unmodelled for the major as a whole is met in a version that models it (Elementary Education's minor line is
 # replaced by the Teaching Diverse Learners courses in those versions): drop it when this version has a slot from that line
 major = {**major, "unparsed": [u for u in major.get("unparsed", []) if not any(s_.get("source") == u.get("groupId") for s_ in major["slots"])]}
@@ -237,7 +242,12 @@ def build_slots(slots, tag):
         if len(vs) > 1: P += pulp.lpSum(vs) <= 1
     return m
 
-m = build_slots(major["slots"], "M")
+# a "condition" line (e.g. "Students must complete at least one field course", Environmental Science p.109) takes no
+# course of its own: it is met when n of its courses are anywhere in the plan (the catalogue's track totals leave no room
+# for a separate course; judges' ruling F29, Nov 30 2026)
+for _s in (s_ for s_ in major["slots"] if s_.get("condition_only")):
+    P += pulp.lpSum(x[c] for c in _s["courses"] if c in x) >= _s.get("n", 1)
+m = build_slots([s_ for s_ in major["slots"] if not s_.get("condition_only")], "M")
 MM = [build_slots(mn["slots"], f"N{i}") for i, mn in enumerate(MINORS)]
 CM = build_slots(CERT["slots"], "C") if CERT else {}
 EXCL = json.load(open("data/2026-27/exclusions.json"))
@@ -470,9 +480,15 @@ if _PJ:
 
 # --- Advisor notes: everything in this plan that rests on an assumption or an open question ---
 notes = []
-used_a1 = [c for c, u, ms, ks, sk, conf in rows if ms and ks]
+def _prog_of(ms):  # which programs a course counts toward, from its requirement labels
+    out = []
+    for lab in ms:
+        nm = "a minor" if lab.startswith("minor ") else "the certificate" if lab.startswith("certificate ") else "the major"
+        if nm not in out: out.append(nm)
+    return " and ".join(out)
+used_a1 = [(c, _prog_of(ms)) for c, u, ms, ks, sk, conf in rows if ms and ks]
 if used_a1:
-    notes.append("OPEN RULE (Registrar): this plan counts " + ", ".join(used_a1) + " toward the major AND a Core Knowledge area. "
+    notes.append("OPEN RULE (Registrar): this plan counts " + ", ".join(f"{c} (toward {p_})" for c, p_ in used_a1) + " AND a Core Knowledge area. "
                  "The catalogue does not say whether that is allowed. If not, re-run with --no-major-knowledge-overlap.")
 used_a2 = [c for c, u, ms, ks, sk, conf in rows if len(ks) > 1]
 if used_a2:
@@ -508,9 +524,17 @@ for c, u, ms, ks, sk, conf in rows:
     for a in (PREREQ.get(c) or {}).get("assumed", []):
         notes.append(f"PREREQUISITE ASSUMED: {c} - {a}")
 if major.get("id") == "education-secondary-ba":
-    notes.append("SECOND MAJOR REQUIRED: the catalogue says 'A dual major in a liberal arts teaching content is required' for Secondary Education (5-12 licensure also needs EDU 312 and EDU 455 student teaching, 4 units, as modelled by the version chosen). The second major is not in this plan.")
+    notes.append("SECOND MAJOR REQUIRED: the catalogue says 'A dual major in a liberal arts teaching content is required' for Secondary Education (p.93) and for certification (p.92). The second major is not in this plan, and its own teaching requirements are not either (for example, Mathematics candidates must include MAT 339, p.138). HCplanner plans the licensure versions of this major only.")
 for u in major.get("unparsed", []):
-    notes.append(f"MAJOR REQUIREMENT NOT MODELLED: {u['text'][:140]} (reason: {u['reason']}). Free-course figure is an OVERESTIMATE until this is added.")
+    notes.append(f"MAJOR REQUIREMENT NOT MODELLED: {u['text']} (reason: {u['reason']}). Free-course figure is an OVERESTIMATE until this is added.")
+# Educator Preparation Program checkpoints (catalogue pp.91-94), printed in every Elementary and Secondary Education plan
+if major.get("id") in ("education-elementary-ba", "education-secondary-ba"):
+    notes.append("EDUCATION CHECKPOINTS (catalogue pp.91-94; not in the course plan): admission to the Educator Preparation Program comes before declaring the major and before any 300- or 400-level EDU course (apply from Winter of Year 1; deadline October 1 of Year 2; so a 300-level EDU course in Year 2 Fall needs admission before that term). "
+                 "Decision Point 1 (admission): GPA 2.67, EDU 221 with level one dispositional feedback, two interviews, passing Praxis Core exams in Reading, Writing and Mathematics. "
+                 "Decision Point 2 (approval to student teach): GPA 3.0 in the major, 300-level methods courses at level two, an interview, and passing all needed Praxis content area exams. "
+                 "Decision Point 3: student teaching, an interview, and the Praxis pedagogy exam. Field experience needs a current background check; the licence also needs CPR and suicide prevention training.")
+if major.get("id") == "education-elementary-ba" and MINORS:
+    notes.append("APPROVED MINOR: the catalogue requires an approved content-area minor for this major (pp.91, 93); the approved list is on the program's advising sheets, not in the catalogue. Confirm the " + " and ".join(mn["name"] for mn in MINORS) + " minor with the Education Department.")
 for n_ in (CERT or {}).get("notes", []):
     notes.append(f"CERTIFICATE {n_}")
 for a in major.get("approximations", []):
