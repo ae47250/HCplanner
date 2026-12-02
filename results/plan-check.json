@@ -9,11 +9,9 @@
    "no_w1_first_fall": false,
    "units": 21.75,
    "free": 13.25,
-   "secs": 0.8,
+   "secs": 0.4,
    "restricted": [],
-   "upper_level_open_choices": [
-    "ANTH 333"
-   ],
+   "upper_level_open_choices": [],
    "no_schedule": false
   },
   {
@@ -23,7 +21,7 @@
    "no_w1_first_fall": false,
    "units": 24.25,
    "free": 10.75,
-   "secs": 0.5,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -47,7 +45,7 @@
    "no_w1_first_fall": true,
    "units": 30.25,
    "free": 4.75,
-   "secs": 0.6,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -71,7 +69,7 @@
    "no_w1_first_fall": true,
    "units": 31.25,
    "free": 3.75,
-   "secs": 0.4,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -83,7 +81,7 @@
    "no_w1_first_fall": false,
    "units": 22.75,
    "free": 12.25,
-   "secs": 0.8,
+   "secs": 0.6,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -95,7 +93,7 @@
    "no_w1_first_fall": false,
    "units": 25.25,
    "free": 9.75,
-   "secs": 0.5,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -107,7 +105,7 @@
    "no_w1_first_fall": false,
    "units": 24.75,
    "free": 10.25,
-   "secs": 0.4,
+   "secs": 0.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -119,7 +117,7 @@
    "no_w1_first_fall": false,
    "units": 24.75,
    "free": 10.25,
-   "secs": 0.4,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -131,7 +129,7 @@
    "no_w1_first_fall": false,
    "units": 24.75,
    "free": 10.25,
-   "secs": 0.6,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -143,7 +141,7 @@
    "no_w1_first_fall": false,
    "units": 24.75,
    "free": 10.25,
-   "secs": 0.8,
+   "secs": 0.6,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -155,7 +153,7 @@
    "no_w1_first_fall": false,
    "units": 24.25,
    "free": 10.75,
-   "secs": 1.0,
+   "secs": 0.8,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -179,7 +177,7 @@
    "no_w1_first_fall": true,
    "units": 30.25,
    "free": 4.75,
-   "secs": 0.5,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -191,7 +189,7 @@
    "no_w1_first_fall": false,
    "units": 23.25,
    "free": 11.75,
-   "secs": 0.4,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -215,7 +213,7 @@
    "no_w1_first_fall": false,
    "units": 21.75,
    "free": 13.25,
-   "secs": 0.5,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -227,7 +225,7 @@
    "no_w1_first_fall": false,
    "units": 23.75,
    "free": 11.25,
-   "secs": 0.8,
+   "secs": 0.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -239,7 +237,7 @@
    "no_w1_first_fall": false,
    "units": 23.75,
    "free": 11.25,
-   "secs": 0.7,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -263,7 +261,7 @@
    "no_w1_first_fall": false,
    "units": 23.75,
    "free": 11.25,
-   "secs": 0.3,
+   "secs": 0.7,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -275,7 +273,7 @@
    "no_w1_first_fall": false,
    "units": 24.75,
    "free": 10.25,
-   "secs": 0.5,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -284,10 +282,10 @@
    "plan": "computer-science-bs",
    "solved": true,
    "wl_not_year1_fall_winter": false,
-   "no_w1_first_fall": false,
+   "no_w1_first_fall": true,
    "units": 32.75,
    "free": 2.25,
-   "secs": 0.3,
+   "secs": 0.6,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -296,10 +294,10 @@
    "plan": "data-science-ba",
    "solved": true,
    "wl_not_year1_fall_winter": false,
-   "no_w1_first_fall": true,
+   "no_w1_first_fall": false,
    "units": 26.25,
    "free": 8.75,
-   "secs": 0.3,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -311,7 +309,7 @@
    "no_w1_first_fall": false,
    "units": 24.25,
    "free": 10.75,
-   "secs": 0.4,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -335,7 +333,7 @@
    "no_w1_first_fall": false,
    "units": 40.0,
    "free": -5.0,
-   "secs": 0.5,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -347,7 +345,7 @@
    "no_w1_first_fall": false,
    "units": 40.0,
    "free": -5.0,
-   "secs": 0.5,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -371,7 +369,7 @@
    "no_w1_first_fall": false,
    "units": 33.0,
    "free": 2.0,
-   "secs": 0.7,
+   "secs": 1.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -395,7 +393,7 @@
    "no_w1_first_fall": false,
    "units": 30.75,
    "free": 4.25,
-   "secs": 0.7,
+   "secs": 0.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -407,7 +405,7 @@
    "no_w1_first_fall": false,
    "units": 33.75,
    "free": 1.25,
-   "secs": 0.7,
+   "secs": 0.6,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -419,7 +417,7 @@
    "no_w1_first_fall": false,
    "units": 33.75,
    "free": 1.25,
-   "secs": 0.9,
+   "secs": 0.6,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -455,7 +453,7 @@
    "no_w1_first_fall": false,
    "units": 21.75,
    "free": 13.25,
-   "secs": 0.6,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -467,7 +465,7 @@
    "no_w1_first_fall": false,
    "units": 38.75,
    "free": -3.75,
-   "secs": 0.5,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": true
@@ -476,10 +474,10 @@
    "plan": "engineering-science-ba",
    "solved": true,
    "wl_not_year1_fall_winter": false,
-   "no_w1_first_fall": false,
+   "no_w1_first_fall": true,
    "units": 29.25,
    "free": 5.75,
-   "secs": 0.3,
+   "secs": 0.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -491,7 +489,7 @@
    "no_w1_first_fall": false,
    "units": 21.75,
    "free": 13.25,
-   "secs": 0.6,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -503,7 +501,7 @@
    "no_w1_first_fall": false,
    "units": 21.75,
    "free": 13.25,
-   "secs": 0.5,
+   "secs": 0.6,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -515,7 +513,7 @@
    "no_w1_first_fall": true,
    "units": 24.25,
    "free": 10.75,
-   "secs": 0.4,
+   "secs": 0.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -527,7 +525,7 @@
    "no_w1_first_fall": false,
    "units": 23.5,
    "free": 11.5,
-   "secs": 0.8,
+   "secs": 0.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -539,7 +537,7 @@
    "no_w1_first_fall": false,
    "units": 24.25,
    "free": 10.75,
-   "secs": 0.5,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -551,7 +549,7 @@
    "no_w1_first_fall": false,
    "units": 25.75,
    "free": 9.25,
-   "secs": 0.5,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -575,7 +573,7 @@
    "no_w1_first_fall": false,
    "units": 20.75,
    "free": 14.25,
-   "secs": 0.5,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -599,7 +597,7 @@
    "no_w1_first_fall": true,
    "units": 29.5,
    "free": 5.5,
-   "secs": 0.5,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -611,7 +609,7 @@
    "no_w1_first_fall": false,
    "units": 20.75,
    "free": 14.25,
-   "secs": 0.4,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -623,7 +621,7 @@
    "no_w1_first_fall": false,
    "units": 20.75,
    "free": 14.25,
-   "secs": 0.4,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -635,7 +633,7 @@
    "no_w1_first_fall": false,
    "units": 23.75,
    "free": 11.25,
-   "secs": 0.6,
+   "secs": 0.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -647,7 +645,7 @@
    "no_w1_first_fall": false,
    "units": 20.75,
    "free": 14.25,
-   "secs": 0.4,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -659,7 +657,7 @@
    "no_w1_first_fall": false,
    "units": 23.75,
    "free": 11.25,
-   "secs": 0.8,
+   "secs": 0.6,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -671,7 +669,7 @@
    "no_w1_first_fall": false,
    "units": 23.75,
    "free": 11.25,
-   "secs": 0.6,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -680,10 +678,10 @@
    "plan": "kinesiology-integrative-physiology-bs",
    "solved": true,
    "wl_not_year1_fall_winter": false,
-   "no_w1_first_fall": true,
+   "no_w1_first_fall": false,
    "units": 28.75,
    "free": 6.25,
-   "secs": 0.4,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -695,7 +693,7 @@
    "no_w1_first_fall": false,
    "units": 23.25,
    "free": 11.75,
-   "secs": 0.4,
+   "secs": 0.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -709,9 +707,7 @@
    "free": 9.5,
    "secs": 0.3,
    "restricted": [],
-   "upper_level_open_choices": [
-    "PHI 321"
-   ],
+   "upper_level_open_choices": [],
    "no_schedule": false
   },
   {
@@ -733,7 +729,7 @@
    "no_w1_first_fall": false,
    "units": 26.25,
    "free": 8.75,
-   "secs": 0.9,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -745,7 +741,7 @@
    "no_w1_first_fall": false,
    "units": 35.5,
    "free": -0.5,
-   "secs": 0.5,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -766,10 +762,10 @@
    "plan": "physics-ba",
    "solved": true,
    "wl_not_year1_fall_winter": false,
-   "no_w1_first_fall": true,
+   "no_w1_first_fall": false,
    "units": 26.75,
    "free": 8.25,
-   "secs": 0.5,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -793,7 +789,7 @@
    "no_w1_first_fall": false,
    "units": 23.25,
    "free": 11.75,
-   "secs": 0.3,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -841,7 +837,7 @@
    "no_w1_first_fall": false,
    "units": 23.75,
    "free": 11.25,
-   "secs": 0.6,
+   "secs": 0.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false

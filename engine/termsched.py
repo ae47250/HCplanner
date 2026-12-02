@@ -363,8 +363,12 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     wlpen = []
     w1sorted = sorted(WL100, key=lambda c: c)
     if w1sorted:
-        want = {w1sorted[0]: 0}
-        if len(w1sorted) > 1: want[w1sorted[1]] = 1
+        # the first planned course goes in Year 1 Fall and the next in Year 1 Winter; for a student who has started, they go in the
+        # first Fall/Winter terms left instead (bug found Dec 1 2026: with SPA 115 done, SPA 116 was aimed at the past Fall, so the
+        # preference did nothing and SPA 116 slipped a year)
+        fw_left = [t for t in T if t >= start and terms[t][0] != "Spring/May"]
+        slots = fw_left if start > 0 else [0, 1]
+        want = {c: slots[i] for i, c in enumerate(w1sorted[:2]) if i < len(slots)}  # none when no Fall/Winter term is left
         for c, tw in want.items():
             wlpen.append(8.0 * (1 - z[c, tw]))
     # catalogue line 1974: "A W1 course should be taken in a student's first semester at Hanover if at all possible."
