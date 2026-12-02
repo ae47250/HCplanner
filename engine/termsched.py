@@ -477,7 +477,9 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     for c in (c for c in courses if c in EXAMS):
         notes.append(f"EXAM: {c} is placed in the final Winter term (the 2026-27 calendar holds senior comprehensive exams on February 13 and March 13)."
                      + (" The catalogue gives no unit for it; the plan counts 1 unit. Ask the Registrar." if c in EXAM_UNKNOWN else "")
-                     + (" It is not on the 2026-27 Registrar schedule; ask the department how to register for it." if c not in S26 and acad_year(terms[last_winter]) == KNOWN_AY else ""))
+                     + " The Registrar signs seniors into the exam; there is no section to choose."
+                     + (" It is not on the 2026-27 Registrar schedule, so the department may have dropped it (Economics dropped its exam). The plan keeps it because the catalogue still requires it; if it is gone, this unit becomes one more free choice. Confirm with the department."
+                        if c not in S26 else ""))
     for c in with_st:
         notes.append(f"SAME TERM: {c} is placed with student teaching (catalogue: \"{SAME_TERM[c]['catalogue']}\"). {SAME_TERM[c]['load']}")
     for c in (c for c in courses if c in SAME_TERM and c not in with_st):
