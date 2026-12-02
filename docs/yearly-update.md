@@ -23,6 +23,18 @@ exclusions, not-for-major, offerings, prerequisites, restricted, minors, majors 
 requirements-map and conflict-list. Check: each prints its counts; compare with last year (a big drop means the
 catalogue's layout changed and the script needs fixing, not that courses vanished).
 
+## 2b. New Registrar schedule (every year, also mid-year if it changes)
+- Get the next year's course schedule CSV from the Registrar (same columns as `All_depts_2026-2027_registrar.csv`) and
+  ask whether it is final. Keep the CSVs outside the repository (they name instructors).
+- Run `python3 scripts/build-schedule.py <last year csv> <new year csv>`. It rewrites `schedule.json` (terms both years,
+  sections, class times and labs for the new year).
+- In `engine/termsched.py` set `KNOWN_AY` to the new year's Fall (2027), and change the "2026-27" wording in the notes,
+  in `engine/optimize.py` (the 2026-27-only rule and `_S26`), `api/_common.py`, `tests/oracle/check_plan.py`
+  (`ay == 2026`) and `app/api/mcp/route.js`.
+- Look again at the rows the builder cannot pair: lab sections whose letter matches no lecture section, and
+  comprehensive exams missing from the schedule.
+Check: `python3 tests/check_students.py` (C1-C3) and `tests/oracle/faults_per_rule.py` pass.
+
 ## 3. Re-check every hand-made correction (the risky part)
 These files hold facts the catalogue does not print or gets wrong. Each entry has a source. For every entry, check it
 against the new catalogue; delete it if the catalogue now says it, change it if the rule changed, keep it otherwise:

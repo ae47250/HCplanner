@@ -35,6 +35,32 @@ import json, re, pulp
 OFFER = json.load(open("data/2026-27/offerings.json"))
 OFFER.update({k: v for k, v in json.load(open("data/2026-27/offering-overrides.json")).items() if not k.startswith("_")})
 NAMES = {"FALL": "Fall", "WINTER": "Winter", "MAY": "Spring/May"}
+# The Registrar's course schedules (data/2026-27/schedule.json, built by scripts/build-schedule.py). Owner rule (Dec 1 2026): any
+# known terms, dates and class times MUST be taken into account. The 2026-27 schedule is final (advisor), so in 2026-27:
+#   - a course is planned only in a term the schedule lists it in; a course not on the schedule is not planned in 2026-27;
+#   - each planned course gets one section (and one lab that goes with it) so that no two classes meet at the same time.
+# Later years have no published schedule: the terms a course ran in 2025-26 and 2026-27 are a preference (an estimate), and an
+# "alternate years" course that ran in only one of those years is expected two years later (estimate). Times are not guessed.
+SCHED = json.load(open("data/2026-27/schedule.json"))
+S25, S26 = SCHED["terms"]["2025-26"], SCHED["terms"]["2026-27"]
+SECTIONS, LABS, HAS_LAB = SCHED["sections"], SCHED["labs"], set(SCHED["has_lab"])
+KNOWN_AY = 2026  # the academic year (by its Fall) with a final schedule
+
+def acad_year(term):  # (kind, year index, calendar year) -> the academic year by its Fall: Winter 2027 -> 2026
+    return term[2] if term[0] == "Fall" else term[2] - 1
+
+def scheduled(c):  # a real catalogue course (not an unnamed item numbered 900 or more) that the 2026-27 schedule must govern
+    m = re.search(r"\d{3}", c)
+    return bool(m) and int(m.group()) < 900
+
+def clock(m): return f"{m // 60}:{m % 60:02d}"
+def meet_text(meets): return "; ".join(f"{d} {clock(a)}-{clock(b)}" for d, a, b in meets) if meets else "time not listed"
+def clash(m1, m2):  # two lists of meetings share a day and overlap in time
+    return any(set(d1) & set(d2) and a1 < b2 and a2 < b1 for d1, a1, b1 in m1 for d2, a2, b2 in m2)
+
+def alt_parity(c):  # a course seen in exactly one of the two schedules: the parity of the academic years it is expected in
+    a, b = c in S25, c in S26
+    return (2025 % 2) if a and not b else (2026 % 2) if b and not a else None
 CAP = {"Fall": (4, 4.0), "Winter": (4, 4.0), "Spring/May": (1, 1.0)}   # (courses, units)
 
 def extra_load(code, units):
@@ -77,7 +103,7 @@ def standing_year(text):
         if t.startswith(word): return yr
     return None
 
-def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None, major_id=None, programs=(), done=(), start=0, done_units=0.0, late_out=None, done_times=None):
+def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None, major_id=None, programs=(), done=(), start=0, done_units=0.0, late_out=None, done_times=None, sections_out=None):
     """taken: list of course codes; returns (rows, notes) or (None, notes) when no schedule exists.
     spread: {placeholder code: n} for unnamed items that are n terms of 0.25 unit (applied lessons, ensembles; catalogue p.142);
     each is split into n pieces "CODE (k/n)" placed in n different Fall/Winter terms, in order, from Year 1.
@@ -124,11 +150,14 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         c = base_of.get(c, c)  # each time of a repeated course keeps that course's own term rules
         if c == "FY 101": return t == 0
         o = OFFER.get(c)
-        lim = set(o["terms"]) if o and o.get("terms") else None
-        if lim is not None:
-            if kind not in {NAMES[x] for x in lim}: return False
+        if acad_year(terms[t]) == KNOWN_AY and scheduled(c) and not (c in EXAMS and c not in S26):  # the final 2026-27 schedule decides the term (owner rule: MUST); a comprehensive exam the schedule omits still happens (catalogue calendar dates it)
+            if kind not in {NAMES[x] for x in S26.get(c, [])}: return False
         else:
-            if kind == "Spring/May": return False  # no stated term: assumed Fall or Winter
+            lim = set(o["terms"]) if o and o.get("terms") else None
+            if lim is not None:
+                if kind not in {NAMES[x] for x in lim}: return False
+            elif kind == "Spring/May" and "MAY" not in set(S25.get(c, [])) | set(S26.get(c, [])):
+                return False  # no stated term and never seen in a May term on the schedules: assumed Fall or Winter
         if o and o.get("parity") and kind == "Spring/May" and (cal % 2 == 0) != (o["parity"] == "even"): return False
         if o and o.get("standing") == "senior" and yr < 3: return False
         if o and o.get("standing") == "junior" and yr < 2: return False  # "Open to junior and senior ..." (offering-overrides.json)
@@ -153,6 +182,50 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         P += pulp.lpSum(z[c, t] for t in T) == 1
         for t in T:
             if not allowed(c, t): P += z[c, t] == 0
+    # --- 2026-27 sections: each planned course gets one section, and one lab section that goes with it (the lab's letter names
+    # its lecture section; a lab with no matching letter may go with any section); no two chosen classes meet at the same time.
+    secv, items = {}, {}  # (c, t) -> [(var, section, [(lab var, lab)])];  t -> [(course, var, meetings)]
+    for c in courses:
+        b = base_of.get(c, c)
+        if lesson(c) or not scheduled(b): continue
+        for t in T:
+            if t < start or acad_year(terms[t]) != KNOWN_AY or not allowed(c, t): continue
+            kind = terms[t][0]
+            secs = [s for s in SECTIONS.get(b, []) if NAMES[s["term"]] == kind]
+            labs = [l for l in LABS.get(b, []) if NAMES[l["term"]] == kind]
+            if not secs:
+                if b not in EXAMS: P += z[c, t] == 0  # (allowed() already needs the course on the schedule in this term)
+                continue
+            lst = []
+            for i, s in enumerate(secs):
+                v = pulp.LpVariable(f"sec_{courses.index(c)}_{t}_{i}", cat="Binary")
+                compat = [l for l in labs if l["parent"] == s["sec"]] or [l for l in labs if l["parent"] is None]  # its own lab first; an unmatched lab only for a section with none
+                lv = [(pulp.LpVariable(f"lab_{courses.index(c)}_{t}_{i}_{j}", cat="Binary"), l) for j, l in enumerate(compat)]
+                if lv: P += pulp.lpSum(w for w, _ in lv) == v
+                lst.append((v, s, lv))
+                items.setdefault(t, []).append((c, v, s["meet"]))
+                items[t] += [(c, w, l["meet"]) for w, l in lv]
+            P += pulp.lpSum(v for v, _, _ in lst) == z[c, t]
+            secv[c, t] = lst
+    for t, its in items.items():  # owner rule (Dec 1 2026): never two classes at the same time in a 2026-27 term
+        for i in range(len(its)):
+            for j in range(i + 1, len(its)):
+                if its[i][0] != its[j][0] and its[i][2] and its[j][2] and clash(its[i][2], its[j][2]):
+                    P += its[i][1] + its[j][1] <= 1
+    # later years (no published schedule): prefer the terms a course ran in 2025-26 / 2026-27, and for an "alternate years"
+    # course seen in only one of those years, the academic years two apart from it (both estimates, flagged in the notes)
+    est = []
+    for c in courses:
+        b = base_of.get(c, c)
+        if lesson(c) or not scheduled(b): continue
+        seen = {NAMES[x] for x in set(S25.get(b, [])) | set(S26.get(b, []))}
+        par = alt_parity(b)
+        stated = OFFER.get(b) and OFFER[b].get("terms")
+        for t in T:
+            if acad_year(terms[t]) <= KNOWN_AY: continue
+            if par is not None and acad_year(terms[t]) % 2 != par:  # stronger when the catalogue itself says "alternate years"
+                est.append((4.0 if (OFFER.get(b) or {}).get("pattern") == "alternate_years" else 2.0) * z[c, t])
+            if seen and not stated and terms[t][0] not in seen: est.append(6.0 * z[c, t])  # stronger than the planner's own pacing preferences
     # free courses: whatever is left of the 35 units after the required courses, spread over the terms
     free_total = total_units - sum(uni.values()) - done_units - (0.5 if start > 0 else 0)  # done courses and the First-Year Seminar already count
     # free units in quarter-unit steps (the smallest Hanover course is 0.25 unit), so the written plan adds up exactly
@@ -252,7 +325,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     #   Avoid major courses in May (a course offered only in May still goes there).
     #   Within a year, spread major courses between Fall and Winter.
     M = [c for c in courses if base_of.get(c, c) in set(major) and c != "FY 101" and not lesson(c)]
-    pace = list(stpen)
+    pace = list(stpen) + est
     if M:
         lvl = {c: int(re.search(r"\d{3}", c).group()[0]) for c in M}
         yr_count = [pulp.lpSum(uni[c] * z[c, t] for c in M for t in T if terms[t][1] == y) for y in range(4)]  # in units, so a 0.25-unit exam is not a full course
@@ -276,7 +349,8 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
             P += d >= yr_count[y] - avg
             P += d >= avg - yr_count[y]
             pace.append(1.0 * d)
-        pace.append(3.0 * pulp.lpSum(z[c, t] for c in M for t in T if terms[t][0] == "Spring/May"))
+        may_seen = {c for c in M if {NAMES[x] for x in set(S25.get(base_of.get(c, c), [])) | set(S26.get(base_of.get(c, c), []))} == {"Spring/May"}}  # ran only in May on the schedules
+        pace.append(3.0 * pulp.lpSum(z[c, t] for c in M if c not in may_seen for t in T if terms[t][0] == "Spring/May"))
         for y in range(4):
             tf = [t for t in T if terms[t][1] == y and terms[t][0] == "Fall"][0]
             tw = [t for t in T if terms[t][1] == y and terms[t][0] == "Winter"][0]
@@ -315,6 +389,16 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     # a MAJOR course that opens later major courses gets a stronger pull to early terms (blind review, Dec 1 2026: ECO 213/214
     # had landed in senior Fall with ECO 461 the next Winter while Core courses filled Year 2, so one slip delayed graduation)
     pace.append(0.6 * pulp.lpSum(opens[c] * tt[c] for c in opens if opens[c] and base_of.get(c, c) in set(major)))
+    # a student who has started: a course that opens later courses goes in its known 2026-27 term rather than in a later year whose
+    # terms are only estimates (blind review, Dec 1 2026: ECO 214 ran Winter 2027 but was put in Year 4 Fall, risking ECO 461)
+    if start > 0:
+        for c in (c for c in opens if opens[c]):
+            if any(acad_year(terms[t]) == KNOWN_AY and t >= start and allowed(c, t) for t in T):
+                pace.append(1.5 * pulp.lpSum(z[c, t] for t in T if acad_year(terms[t]) > KNOWN_AY))
+    # a major that requires General Chemistry: CHE 161 in Year 1 where it fits (owner decision, Dec 1 2026: science and pre-health
+    # students usually take chemistry in the first year; the blind review found it pushed to Year 2 with room in Year 1)
+    if "CHE 161" in courses and "CHE 161" in set(major):
+        pace.append(4.0 * pulp.lpSum(z["CHE 161", t] for t in T if terms[t][1] >= 1))
     # 100-level math (the placement sequence MAT 101 -> 113 -> 121) is finished in Years 1-2 where possible
     pace.append(2.0 * pulp.lpSum(z[c, t] for c in courses if c.startswith("MAT 1") for t in T if terms[t][1] >= 2))
     # major-area lessons continue into the senior-recital term (MUS 471 "Full Senior Recital in the major applied area")
@@ -373,7 +457,9 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     if pulp.LpStatus[P.status] != "Optimal":
         left = len([t for t in T if t >= start])
         need = sum(uni.values())
-        return None, ["SCHEDULE: no four-year placement satisfies the load limits, prerequisite order and term limits for this course set. "
+        miss26 = sorted({base_of.get(c, c) for c in courses if scheduled(base_of.get(c, c)) and base_of.get(c, c) not in S26 and all(acad_year(terms[t]) == KNOWN_AY for t in T if t >= start)})
+        return None, ["SCHEDULE: no four-year placement satisfies the load limits, prerequisite order, term limits and the 2026-27 Registrar schedule (terms and class times) for this course set. "
+                      + (f"Not on the 2026-27 schedule, and every term left is in 2026-27: {', '.join(miss26)}. " if miss26 else "")
                       + (f"From the first planned term there are {left} terms left ({sum(1 for t in T if t >= start and terms[t][0] != 'Spring/May')} Fall/Winter terms of 4 units, "
                          f"{sum(1 for t in T if t >= start and terms[t][0] == 'Spring/May')} Spring/May terms of 1) for {need:g} units of required courses and {max(free_total, 0):g} units still to reach 35. If the student has taken courses not listed (electives, other credit), adding them may make it fit. " if start > 0 else "")
                       + "Needs a course in a Summer term, an overload approval, a later graduation date, or a different course choice."]
@@ -390,7 +476,8 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         notes.append("100-LEVEL IN YEAR 3-4: " + ", ".join(late100) + ". The catalogue (Enrollment in 100-level courses) lets juniors and seniors take 100-level courses only when no 200/300-level option is possible or with the instructor's permission and the advisor's approval; choose a 200/300-level course for that Core area or ask.")
     for c in (c for c in courses if c in EXAMS):
         notes.append(f"EXAM: {c} is placed in the final Winter term (the 2026-27 calendar holds senior comprehensive exams on February 13 and March 13)."
-                     + (" The catalogue gives no unit for it; the plan counts 1 unit. Ask the Registrar." if c in EXAM_UNKNOWN else ""))
+                     + (" The catalogue gives no unit for it; the plan counts 1 unit. Ask the Registrar." if c in EXAM_UNKNOWN else "")
+                     + (" It is not on the 2026-27 Registrar schedule; ask the department how to register for it." if c not in S26 and acad_year(terms[last_winter]) == KNOWN_AY else ""))
     for c in with_st:
         notes.append(f"SAME TERM: {c} is placed with student teaching (catalogue: \"{SAME_TERM[c]['catalogue']}\"). {SAME_TERM[c]['load']}")
     for c in (c for c in courses if c in SAME_TERM and c not in with_st):
@@ -409,6 +496,26 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         if t < start: continue  # past terms are not shown
         here = [c for c in courses if z[c, t].value() > 0.5]
         rows.append((terms[t], here, round(pulp.value(f[t]) * 4) / 4))
+    so = sections_out if sections_out is not None else {}
+    nolab = []
+    for (c, t), lst in secv.items():
+        for v, s, lv in lst:
+            if (v.value() or 0) < 0.5: continue
+            pick = next(((w, l) for w, l in lv if (w.value() or 0) > 0.5), None)
+            if base_of.get(c, c) in HAS_LAB and not lv: nolab.append(f"{c} section {s['sec']}")
+            so.setdefault(terms[t], []).append({"course": c, "section": s["sec"], "meet": s["meet"], "lab": pick[1]["sec"] if pick else None,
+                                                "lab_meet": pick[1]["meet"] if pick else None,
+                                                "text": f"{c} {s['sec']} {meet_text(s['meet'])}" + (f" + lab {pick[1]['sec']} {meet_text(pick[1]['meet'])}" if pick else "")})
+    if so:
+        notes.append("CLASS TIMES (2026-27): the plan places 2026-27 courses only in terms the Registrar's final 2026-27 schedule lists them, "
+                     "and the sections shown under each 2026-27 term are one choice with no two classes at the same time. Seats can fill, so "
+                     "register early; a free choice must fit around these times. Later years have no published schedule, so their times are not checked.")
+    labc = sorted({base_of.get(c, c) for c in courses if base_of.get(c, c) in HAS_LAB})
+    if labc:
+        notes.append(f"LAB: {', '.join(labc)} include{'s' if len(labc) == 1 else ''} a lab section (part of the course, no extra unit). Register for one lab "
+                     "section that goes with your lecture section (same letter: lecture A, lab A1). The term plan names the lab for 2026-27 terms.")
+    if nolab:
+        notes.append(f"LAB NOT LISTED: the 2026-27 schedule lists no lab section for {', '.join(nolab)}, although the course has labs. Ask the department.")
     for c, why in sorted(late.items()):
         if c in courses: notes.append(f"LATE: {c} is planned now although {why}; that window had closed before the first planned term. Ask the advisor.")
     for c in taken:
@@ -416,13 +523,31 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
             if lesson(c) or c != rpieces[base_of[c]][0]: continue
             c = base_of[c]  # a repeated course's term notes are written once, for its first time
         if c in GATEWAY: notes.append(f"EDU GATEWAY: {c} is placed in Year 1 because the catalogue makes it the Education Program entry course and sets the application deadline at October 1 of sophomore year; 300- and 400-level EDU courses need formal admission first.")
-        o = OFFER.get(c)
-        if not o: continue
         t = next(t for t in T if z[firstp(c), t].value() > 0.5)
         kind, yr, cal = terms[t]
         lab = f"{kind} {cal}"
-        if o["pattern"] == "alternate_years": notes.append(f"CONFIRM YEAR: {c} is offered in alternate years (catalogue: \"{o['text'].strip()}\"); the catalogue does not say which years. Placed in {lab}. If it is not offered then, move it one year.")
-        elif o["pattern"] == "rare": notes.append(f"RARELY OFFERED: {c} (catalogue: \"{o['text'].strip()}\"). Confirm with the department that it will run.")
+        ay = acad_year(terms[t])
+        seen = sorted({NAMES[x] for x in set(S25.get(c, [])) | set(S26.get(c, []))})
+        o = OFFER.get(c)
+        if ay > KNOWN_AY and scheduled(c) and seen and not (o and o.get("terms")) and kind not in seen:
+            notes.append(f"TERM ESTIMATE: {c} ran only in {' and '.join(seen)} on the 2025-26 and 2026-27 schedules; this plan places it in {lab}. Check the {ay}-{str(ay + 1)[2:]} schedule when it is published.")
+        if ay > KNOWN_AY and scheduled(c) and alt_parity(c) is not None and not (o and o.get("pattern") in ("alternate_years", "rare")):
+            ran = "2025-26" if alt_parity(c) == 2025 % 2 else "2026-27"
+            other = "2026-27" if ran == "2025-26" else "2025-26"
+            notes.append(f"YEAR ESTIMATE: {c} is on the {ran} schedule but not the {other} one, so it may run every other year; this plan places it in {lab}"
+                         + (" (the expected year)." if ay % 2 == alt_parity(c) else ", which is not the expected year.") + " Confirm when that year's schedule is published.")
+        if ay > KNOWN_AY and scheduled(c) and c not in S25 and c not in S26 and not (o and o.get("pattern") == "alternate_years"):
+            notes.append(f"NOT ON RECENT SCHEDULES: {c} is on neither the 2025-26 nor the 2026-27 Registrar schedule; this plan places it in {lab}. Confirm with the department that it will run.")
+        if not o: continue
+        on26 = f"{c} is on the final 2026-27 schedule ({', '.join(NAMES[x] for x in S26.get(c, []))})"
+        if o["pattern"] in ("alternate_years", "rare") and ay == KNOWN_AY:
+            notes.append(f"{'ALTERNATE YEARS' if o['pattern'] == 'alternate_years' else 'RARELY OFFERED'}: {on26}; placed in {lab}.")
+        elif o["pattern"] == "alternate_years" and alt_parity(c) is not None:
+            ran = "2025-26" if alt_parity(c) == 2025 % 2 else "2026-27"
+            notes.append(f"ALTERNATE YEARS (ESTIMATE): {c} is offered in alternate years (catalogue: \"{o['text'].strip()}\"). It is on the {ran} schedule"
+                         + (" but not the 2026-27 one" if ran == "2025-26" else "") + f", so this plan expects it two years later and places it in {lab}. Confirm when that year's schedule is published.")
+        elif o["pattern"] == "alternate_years": notes.append(f"CONFIRM YEAR: {c} is offered in alternate years (catalogue: \"{o['text'].strip()}\"); it is on neither the 2025-26 nor the 2026-27 schedule, so the year is unknown. Placed in {lab}. If it is not offered then, move it one year.")
+        elif o["pattern"] == "rare": notes.append(f"RARELY OFFERED: {c} (catalogue: \"{o['text'].strip()}\")" + (" and not on the final 2026-27 schedule" if ay > KNOWN_AY else "") + ". Confirm with the department that it will run.")
         elif o.get("parity"): notes.append(f"TERM-LIMITED: {c} runs only {o['text'].strip()} Placed in {lab}; the Florence offering usually needs an application and permission.")
         elif o["pattern"] == "stated_terms":
             src = f" Source: {o.get('source_short') or 'the catalogue'}."  # the full audit source stays in the data file

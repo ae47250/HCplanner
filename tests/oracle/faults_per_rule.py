@@ -210,6 +210,35 @@ def f_placeholder_missing(d):
 def f_minor_extra_unlisted(d): d["minors"][0].setdefault("extra", []).append("ECO 999")
 def f_minor_extra_shared(d): d["minors"][0].setdefault("extra", []).append(d["major_slots"][0][0])
 
+
+# 2026-27 sections (schedule.json): the base plans start in Fall 2026, so Year 1 is 2026-27
+SCH = check_plan.SCH
+def t26(d): return [t for t in d["terms"] if (t["calendar"] if t["kind"] == "Fall" else t["calendar"] - 1) == 2026 and t.get("sections")]
+def f_no_section(d): t = t26(d)[0]; t["sections"].pop(0)
+def f_bad_section(d): t = t26(d)[0]; t["sections"][0]["section"] = "ZZ"
+def f_lab_missing(d):
+    for t in t26(d):
+        for e in t["sections"]:
+            if e["lab"]: e["lab"] = None; return
+    raise ValueError("no lab course in 2026-27")
+def f_lab_wrong(d):
+    for t in t26(d):
+        for e in t["sections"]:
+            if not e["lab"] and not SCH["labs"].get(e["course"]): e["lab"] = "A1"; return
+def f_clash(d):
+    kinds = {"Fall": "FALL", "Winter": "WINTER", "Spring/May": "MAY"}
+    for t in t26(d):
+        k = kinds[t["kind"]]
+        for e in t["sections"]:
+            m = next(x for x in SCH["sections"][e["course"].split(" (")[0]] if x["term"] == k and x["sec"] == e["section"])["meet"]
+            for c, secs in SCH["sections"].items():
+                if c in d["taken"] or SCH["labs"].get(c): continue
+                for x in secs:
+                    if x["term"] == k and x["meet"] and check_plan_clash(m, x["meet"]):
+                        t["courses"].append(c); t["sections"].append({"course": c, "section": x["sec"], "lab": None}); return
+def check_plan_clash(m1, m2): return any(set(a) & set(b) and s1 < e2 and s2 < e1 for a, s1, e1 in m1 for b, s2, e2 in m2)
+def f_extra_section(d): t = t26(d)[0]; t["sections"].append({"course": "ECO 999", "section": "A", "lab": None})
+
 FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("a course appears twice in the course list", B, lambda d: d["taken"].append(d["taken"][0])),
     ("are the same course under two numbers", B, f_cross),
@@ -255,7 +284,7 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("minor and the Core (plan says no overlap)", M, f_minor_core),
     ("is planned 3 times; the program requires it 4 times", TH, f_repeat_count),
     ("the term plan has it once", TH, f_repeat_once),
-    ("THR 051 is in Spring/May but the catalogue names no term", TH, lambda d: move(d, "THR 051 (4/4)", may(d)[-1])),  # a later time is checked too
+    ("PHY 301 is in Spring/May but the catalogue names no term", PH, lambda d: move(d, "PHY 301 (2/2)", may(d)[-1])),  # a later time is checked too (THR 051 ran in a May term in 2025-26, so May is now allowed for it)
     ("units: the plan adds", TH, lambda d: d.update(extra_units=d["extra_units"] + 1, units_used=d["units_used"] + 1)),
     ("is open only to juniors and seniors", PH, lambda d: move(d, "PHY 301 (1/2)", yr(d, 2, "Fall"))),
     ("must be taken by Year 2", EV, lambda d: move(d, "ENV 201", yr(d, 3, "Winter"))),
@@ -303,6 +332,14 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("PSY 220 should be completed", PS, f_psy220),
     ("should be done by the end of Year 2", B, f_eco_late),
     ("EDU 221 (Education gateway)", E, f_edu221),
+    ("with no section from the 2026-27 schedule", B, f_no_section),
+    ("is not on the 2026-27 schedule for", B, f_bad_section),
+    ("needs one of its lab sections", EV, f_lab_missing),
+    ("does not go with section", B, f_lab_wrong),
+    ("meet at the same time", B, f_clash),
+    ("but are not planned there", B, f_extra_section),
+    ("has two sections in", B, lambda d: t26(d)[0]["sections"].append(dict(t26(d)[0]["sections"][0]))),
+    ("but the final 2026-27 schedule lists it in", B, lambda d: move(d, next(e["course"] for e in t26(d)[0]["sections"] if e["course"] != "FY 101" and "WINTER" not in SCH["terms"]["2026-27"].get(e["course"], [])), 1)),
 ]
 
 missed, setup = [], []

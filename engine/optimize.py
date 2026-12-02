@@ -367,6 +367,78 @@ _OFF = json.load(open("data/2026-27/offerings.json"))
 _OFF.update({kk_: vv_ for kk_, vv_ in json.load(open("data/2026-27/offering-overrides.json")).items() if not kk_.startswith("_")})
 _may_only = {c for c, o in _OFF.items() if isinstance(o, dict) and (o.get("terms") or []) == ["MAY"]}
 P.setObjective(P.objective - 0.0004 * pulp.lpSum(x[c] for c in _REC if c in x) + 0.0003 * pulp.lpSum(v for (cc, _), v in m.items() if cc in _may_only))
+# - avoid a course on neither the 2025-26 nor the 2026-27 Registrar schedule: weighted above one unit, so the plan uses a course that
+#   actually runs even when that costs one free elective (owner decision, Dec 1 2026, after a blind review found PSY 348 and CS 263
+#   planned although neither had run in two years); a program that names such a course with no alternative still gets it
+_SCH = json.load(open("data/2026-27/schedule.json"))
+_S25, _S26 = _SCH["terms"]["2025-26"], _SCH["terms"]["2026-27"]
+def _real(c): return bool(re.search(r"\d{3}", c)) and int(re.search(r"\d{3}", c).group()) < 900
+UNRUN = {c for c in universe if _real(c) and c not in _S25 and c not in _S26 and c not in DONE_SET}
+P.setObjective(P.objective + 1.1 * pulp.lpSum(x[c] for c in UNRUN))
+# - a student starting in Fall 2026: prefer a W1 course the 2026-27 schedule runs in Fall (catalogue: W1 in the first semester
+#   "if at all possible"; tie-break only)
+if START == 0 and int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026)) == 2026:
+    P.setObjective(P.objective - 0.0001 * pulp.lpSum(x[c] for c in universe if "W1" in areas(c) and "FALL" in _S26.get(c, [])))
+# Owner rule (Dec 1 2026): known offerings MUST be used. When every term left is in 2026-27 (final schedule), a course can be
+# chosen only if that schedule lists it in one of those terms.
+_ENTRY0 = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
+_left = list(range(START, 12))
+SCHED_CONS, SCHED_WHY = [], {}  # named constraints from the 2026-27 schedule, and why each course is limited
+_EXAMS_T = {c for c, v in json.load(open("data/2026-27/catalogue-courses.json")).items() if "Comprehensive Evaluation" in v.get("title", "")}  # dated by the catalogue calendar even when the schedule omits them
+_KN = ("FALL", "WINTER", "MAY")
+_KNAME = {"FALL": "Fall 2026", "WINTER": "Winter 2027", "MAY": "Spring/May 2027"}
+if not major.get("no_term_plan") and _left and all(_ENTRY0 + t_ // 3 == 2026 for t_ in _left):
+    _kinds = {_KN[t_ % 3] for t_ in _left}
+    def _avail(c):  # the terms left in which the final 2026-27 schedule offers c
+        if c in _EXAMS_T or not _real(c): return [t_ for t_ in _left if _KN[t_ % 3] != "MAY"]
+        return [t_ for t_ in _left if _KN[t_ % 3] in set(_S26.get(c, []))]
+    def _con(expr, name, why=None):
+        P.addConstraint(expr, name); SCHED_CONS.append(name)
+    for c in universe:  # (1) not offered in any term left
+        if _real(c) and c not in DONE_SET and c != "FY 101" and not _avail(c):
+            _con(x[c] == 0, f"sched_block_{universe.index(c)}"); SCHED_WHY[c] = "not offered in the terms left"
+    # (2) a prerequisite must run in an earlier term left than the course ("or concurrent enrollment" allows the same term)
+    for c in universe:
+        if c in DONE_SET or c in SCHED_WHY or not _real(c) or c not in PREREQ: continue
+        last = max(_avail(c))
+        conc = {f"{a_.upper()} {b_}" for a_, b_ in re.findall(r"concurrent enrollment in ([A-Za-z]{2,5}) ?(\d{3})", PREREQ[c].get("text", ""), re.I)}
+        for gi, g in enumerate(PREREQ[c].get("all_of", [])):
+            if any(o in DONE_SET or PLACEMENT_OK.get(o) for o in g): continue
+            ok = [o for o in g if o in x and o not in SCHED_WHY and _avail(o) and (min(_avail(o)) < last or (o in conc and min(_avail(o)) <= last))]
+            if not ok:
+                _con(x[c] == 0, f"sched_pre_{universe.index(c)}_{gi}")
+                SCHED_WHY[c] = "its prerequisite (" + " or ".join(g) + ") is not completed and does not run in an earlier term left"
+                break
+            _con(x[c] <= pulp.lpSum(x[o] for o in ok), f"sched_pre_{universe.index(c)}_{gi}")
+    # (3) room: courses offered only in some of the terms left must fit in those terms (4 units a Fall/Winter, 1 a Spring/May)
+    _cap = {k_: (1.0 if k_ == "MAY" else 4.0) * sum(1 for t_ in _left if _KN[t_ % 3] == k_) for k_ in _kinds}
+    from itertools import combinations as _comb
+    for n_ in range(1, len(_kinds)):
+        for S_ in _comb(sorted(_kinds), n_):
+            only = [c for c in universe if c not in DONE_SET and c not in SCHED_WHY and units(c) >= 1 and not (c.startswith("HFA ") or (c.startswith("MUS ") and units(c) < 1))
+                    and {_KN[t_ % 3] for t_ in _avail(c)} <= set(S_)]
+            if only: _con(pulp.lpSum(units(c) * x[c] for c in only) <= sum(_cap[k_] for k_ in S_), "sched_room_" + "_".join(S_))
+    # (4) two courses that can only go in the same single term and clash at every section (and lab) choice: not both
+    def _opts(c, k_):  # each way to take c in term kind k_: the meetings of a section plus one lab that goes with it
+        out = []
+        for sec in (e for e in _SCH["sections"].get(c, []) if e["term"] == k_):
+            labs_ = [l for l in _SCH["labs"].get(c, []) if l["term"] == k_]
+            own = [l for l in labs_ if l["parent"] == sec["sec"]] or [l for l in labs_ if l["parent"] is None]
+            out += [sec["meet"] + l["meet"] for l in own] or [sec["meet"]]
+        return out
+    def _clash(m1, m2): return any(set(d1) & set(d2) and a1 < b2 and a2 < b1 for d1, a1, b1 in m1 for d2, a2, b2 in m2)
+    _single = {}
+    for c in universe:
+        if c in DONE_SET or c in SCHED_WHY or not _real(c) or c not in _S26: continue
+        ks = {_KN[t_ % 3] for t_ in _avail(c)}
+        if len(ks) == 1 and sum(1 for t_ in _left if _KN[t_ % 3] in ks) == 1: _single.setdefault(ks.pop(), []).append(c)
+    for k_, cs in _single.items():
+        for i_ in range(len(cs)):
+            for j_ in range(i_ + 1, len(cs)):
+                oa, ob = _opts(cs[i_], k_), _opts(cs[j_], k_)
+                if oa and ob and all(m1 and m2 and _clash(m1, m2) for m1 in oa for m2 in ob):
+                    _con(x[cs[i_]] + x[cs[j_]] <= 1, f"sched_pair_{universe.index(cs[i_])}_{universe.index(cs[j_])}")
+
 
 for c in universe:
     vs_ = [ex[c] for ex in EXTRA_MINOR if c in ex]
@@ -446,6 +518,20 @@ if pulp.LpStatus[P.status] != "Optimal" and DROPPED and "--keep-hard" not in sys
     # plan again with them allowed; they are then flagged in the notes
     import os as _os
     _os.execv(sys.executable, [sys.executable] + sys.argv + ["--keep-hard"])
+if pulp.LpStatus[P.status] != "Optimal" and SCHED_CONS:  # the 2026-27 schedule made it impossible: find out why, and say so
+    for n_ in SCHED_CONS: del P.constraints[n_]
+    P.setObjective(P.objective + 100 * pulp.lpSum(x[c] for c in SCHED_WHY))  # use a blocked course only when nothing else can fill its place
+    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1))
+    if pulp.LpStatus[P.status] == "Optimal":
+        why_ = [f"{c} ({SCHED_WHY[c]})" for c in universe if c in SCHED_WHY and x[c].value() > 0.5]
+        for S_ in sorted({n_[len("sched_room_"):] for n_ in SCHED_CONS if n_.startswith("sched_room_")}, key=len):
+            ks = S_.split("_")
+            only = [c for c in universe if x[c].value() > 0.5 and c not in DONE_SET and c not in SCHED_WHY and units(c) >= 1 and not c.startswith("HFA ")
+                    and {_KN[t_ % 3] for t_ in _avail(c)} <= set(ks)]
+            if sum(units(c) for c in only) > sum(_cap[k_] for k_ in ks) + 1e-9:
+                why_.append(f"{', '.join(only)} (offered only in {' and '.join(_KNAME[k_] for k_ in ks)}: {sum(units(c) for c in only):g} units, room for {sum(_cap[k_] for k_ in ks):g})")
+        print("SCHEDULE-BLOCKED: these programs need " + "; ".join(why_ or ["courses the 2026-27 schedule does not fit"]) + ", which the final 2026-27 schedule cannot fit in the terms left. Infeasible", file=sys.stderr)
+        sys.exit(1)
 assert pulp.LpStatus[P.status] == "Optimal", pulp.LpStatus[P.status]
 taken = [c for c in universe if x[c].value() > 0.5]
 # a course taken more than once (e.g. a 0.25-unit seminar for two terms) adds its extra units
@@ -500,7 +586,7 @@ print(f"units used = {used:g} (incl. First-Year Seminar 0.5)   FREE COURSES = {3
 
 # --- Term schedule (engine/termsched.py) ---
 sys.path.insert(0, "engine")
-sched_rows, sched_notes = None, []
+sched_rows, sched_notes, SECS = None, [], {}
 LATE = {}  # course -> deadline rule whose window had passed before the start term (filled by the scheduler)
 if major.get("no_term_plan"): print("\n(No term plan: this pathway has its own sequence; see ADVISOR NOTES.)")
 if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
@@ -515,11 +601,14 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     # a named course the program requires more than once (THR 051 four times, PHY 301 twice) is planned once per time, each in
     # its own term, so its extra units sit in real terms instead of being taken out of the 35
     _total = 35 - EXTRA + sum(units(c_) * (n_ - 1) for c_, n_ in REPEAT.items())
-    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER, late_out=LATE, done_times=DONE_TIMES)
+    from termsched import HAS_LAB as _HAS_LAB
+    SECS = {}  # 2026-27 terms: the chosen section (and lab) of each course, no two at the same time
+    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER, late_out=LATE, done_times=DONE_TIMES, sections_out=SECS)
     if sched_rows is None:  # try again with heavier terms, which the catalogue allows with the advisor's approval (p.14)
-        _r2, _n2 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, overload=True, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER, late_out=LATE, done_times=DONE_TIMES)
+        _s2 = {}
+        _r2, _n2 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, overload=True, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER, late_out=LATE, done_times=DONE_TIMES, sections_out=_s2)
         if _r2 is not None:
-            sched_rows, sched_notes = _r2, _n2
+            sched_rows, sched_notes, SECS = _r2, _n2, _s2
             print("NOTE: a four-year plan needs some terms above the normal 4 units (advisor approval; see ADVISOR NOTES).")
     print("\nTERM PLAN (courses by term; where a Core area has many options the course shown is one example choice; 'free' = units left for the student's own choices, spread so each Fall and Winter has at least 3 units)")
     if sched_rows:
@@ -527,6 +616,11 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
             cap = 1.0 if kind == "Spring/May" else 4.0
             u = sum(0.5 if c == "FY 101" else units(c.rsplit(" (", 1)[0]) if c.endswith(")") and c.rsplit(" (", 1)[0] in REPEAT else 0.25 if c.endswith(")") else units(c) for c in here)
             print(f"  Year {yr + 1} {kind:10} {cal}: {', '.join(here) or '-':58}  {u:g} required + {fr:g} free = {u + fr:g} of {cap:g}")
+            if SECS.get((kind, yr, cal)):  # 2026-27: the Registrar's final schedule
+                print("      sections: " + " | ".join(e_["text"] for e_ in SECS[(kind, yr, cal)]))
+            else:
+                _lc = [c_ for c_ in here if c_.rsplit(" (", 1)[0] in _HAS_LAB]
+                if _lc: print("      lab: " + ", ".join(_lc) + " (register for one lab section that goes with your lecture section)")
     else:  # say why right under the heading, not only in the notes
         print("  (none: " + next((n_.replace("SCHEDULE: ", "") for n_ in (sched_notes or []) if n_.startswith("SCHEDULE:")), "no four-year placement fits; see ADVISOR NOTES") + ")")
 
@@ -545,7 +639,8 @@ if _PJ:
         "placeholders": {c_: ph for c_, ph in PH.items()},
         "knowledge": [[cc, a] for (cc, a), v in k.items() if v.value() > 0.5],
         "units_used": used, "extra_units": EXTRA,
-        "terms": None if sched_rows is None else [{"kind": kind, "year": yr + 1, "calendar": cal, "courses": here, "free": fr} for (kind, yr, cal), here, fr in sched_rows],
+        "terms": None if sched_rows is None else [{"kind": kind, "year": yr + 1, "calendar": cal, "courses": here, "free": fr,
+                                                    "sections": [{k_: e_[k_] for k_ in ("course", "section", "lab")} for e_ in SECS.get((kind, yr, cal), [])]} for (kind, yr, cal), here, fr in sched_rows],
         "no_term_plan": bool(major.get("no_term_plan")) or "--no-schedule" in sys.argv,
         "over_four_years": ((OVER.value() or 0) if OVER is not None else 0) if sched_rows is None else 0,
         "overload": any(str(n_).startswith("OVERLOAD") for n_ in sched_notes),
@@ -667,7 +762,7 @@ if sched_rows is None:
     for c_, n_ in REPEAT.items():
         notes.append(f"REPEATED COURSE: the program requires {c_} {n_} times ({units(c_) * n_:g} units in total); all {n_} times are counted in the units.")
 notes += [n for n in sched_notes if "EDU GATEWAY" not in n or str(major.get("id", "")).startswith("education-")]
-if sched_rows is not None: notes.append("TERM PLAN assumptions: a course with no stated term runs in Fall or Winter (not the one-course Spring/May term); courses are placed to respect prerequisites and term limits only. Check the live schedule of courses for each term before registering.")
+if sched_rows is not None: notes.append("TERM PLAN assumptions: 2026-27 terms and class times come from the Registrar's final 2026-27 schedule. Courses that ran in 2025-26 or 2026-27 are used in place of courses that ran in neither year, even when that costs one free elective. For later years, a course is expected in the terms it ran in 2025-26 and 2026-27; a course with no stated term that never ran in a Spring/May term is planned in Fall or Winter. Check each year's schedule when it is published, before registering.")
 if sched_rows is None and HEAVY_MSG and not major.get("no_term_plan"):
     print("\n" + HEAVY_MSG.replace("HEAVY:", "WARNING:") + " No four-year schedule was found even with heavier terms. Need more Fall/Winter units than fit in four years: talk to the advisor.")
 print("\nADVISOR NOTES")

@@ -328,3 +328,26 @@ Not done: the Music ensemble route for the Core LA area (an extra option, not an
   follow-the-plan students: 85 before, 26 after (the rest are fixed sequences such as a senior capstone).
 - Insider wording removed from what students see: Core codes in notes now carry their names, engine flags, internal
   ids and file paths are gone, and the course table has a legend. `python3 tests/check_wording.py` fails if any return.
+
+## Registrar schedule: terms, class times and labs (Dec 1, 2026)
+Source: the Registrar's 2025-26 and 2026-27 course schedules (CSV), supplied by the faculty advisor, who confirmed 2026-27 is
+final. `scripts/build-schedule.py` turns them into `data/2026-27/schedule.json` (no instructor names).
+- **2026-27 (hard rules, owner rule "known times and offerings MUST be used"):** a course is planned only in a term the schedule
+  lists it in; a course not on the schedule is not planned in 2026-27; each planned course gets one section, and a lab course one
+  lab section with the matching letter (lecture A, lab A1), so that no two classes meet at the same time. The term plan prints
+  the sections under each 2026-27 term. A student whose terms left are all in 2026-27 is told which needed courses the schedule
+  does not offer. Exception: a comprehensive exam missing from the schedule is still planned (the catalogue calendar dates it).
+- **Later years (estimates, flagged in the notes):** a course is expected in the terms it ran in 2025-26 and 2026-27; an
+  "alternate years" course seen in only one of those years is expected two years later; class times are not checked.
+- **Labs:** 94 courses have lab sections; the lab is part of the course (no extra unit). The plan names the lab for 2026-27 and
+  says "register for one lab section that goes with your lecture section" for later years.
+- **Final-year students (every term left in 2026-27):** course choice itself respects the schedule: only courses offered in the
+  terms left, a prerequisite offered in an earlier term, room in each kind of term, and no two single-term courses that clash at every
+  section. When nothing fits, the student is told which course and why (for example "ECO 461: its prerequisite ECO 214 does not run
+  in an earlier term left").
+- **Owner decisions after the blind review (Dec 1, 2026):** a course on neither schedule is avoided even when that costs a free
+  elective (cost measured: Psychology BA and BS lose 0.25 unit; the other 71 major plans are unchanged); a major that requires
+  CHE 161 gets it in Year 1 where it fits; a course seen in only one of the two schedules is expected every other year (estimate);
+  a lab section goes with its own lecture letter first.
+- **Checks:** the oracle re-checks the term, section, lab and clash rules from the schedule; 8 planted faults cover them;
+  students C1-C5 test a first-year, two seniors stopped by the schedule (with the reason), a senior who now gets a plan, and a lab course.

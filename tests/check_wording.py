@@ -20,6 +20,9 @@ BAD = [r"\.json", r"\.py\b", r"econplanner/", r"policy/", r"data/2026", r"groupI
        r"--[a-z]", r"major_knowledge_overlap", r"\bA1\b", r"\bA2\b", r"major-slot", r"SMSL", r"oracle", r"solver"]
 CODES = r"\b(LA|HS|PP|RP|SM|SL|WL|W1|W2|CP|QL|HW)\b"
 
+def clean(line):  # a lab section code ("lab A1") is the Registrar's section name, not the internal ruling code A1
+    return re.sub(r"\blab [A-Z]\d+\b", "lab", line)
+
 def bare_code(line):
     """An area code is fine only as '(XX)' right after its name, or as a course code part like 'HS 101' (none exist)."""
     for m in re.finditer(CODES, line):
@@ -39,14 +42,14 @@ def lines(c):
     i = t.find("ADVISOR NOTES")
     ns = re.findall(r"^\s*\d+\. (.*)$", t[i:], re.M) if i >= 0 else []
     head = [l for l in t.split("\n") if l.startswith(("MAJOR:", "MINOR:", "CERTIFICATE:", "WARNING:"))]
-    whole = [l for l in t.split("\n") if any(re.search(b_, l) for b_ in BAD)]  # flags, paths and ids are banned anywhere in the text
+    whole = [l for l in t.split("\n") if any(re.search(b_, clean(l)) for b_ in BAD)]  # flags, paths and ids are banned anywhere in the text
     return c, st, ns + head + whole
 
 def main():
     probs = []
     with Pool(2) as p:
         for c, st, ls in p.imap_unordered(lines, cases()):
-            for l in ls:
+            for l in map(clean, ls):
                 hit = next((b for b in BAD if re.search(b, l)), None) or bare_code(l)
                 if hit: probs.append(f"{c.get('major')}: '{hit}' in: {l[:160]}")
     for x in sorted(set(probs)): print("FAIL", x)

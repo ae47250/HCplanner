@@ -23,6 +23,7 @@ const css = `
   .term { display: flex; gap: 10px; font-size: 14px; padding: 2px 0; }
   .tn { width: 52px; flex: none; opacity: .72; }
   .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .labs { flex-basis: 100%; font-size: 12px; }
   .chip { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 13px; line-height: 20px; white-space: nowrap; }
   .chip.major { background: rgba(11,107,58,.16); border: 1px solid rgba(11,107,58,.45); }
   .chip.core { background: rgba(37,99,235,.13); border: 1px solid rgba(37,99,235,.4); }
@@ -177,13 +178,25 @@ $("track").addEventListener("change", checkReady);
 function termRows(planText) {
   // One entry per term: { year, term, courses, free }. Fractions under 1 free unit are dropped (they come from quarter-unit courses).
   const rows = [];
-  const re = /Year (\d) (Fall|Winter|Spring\/May)\s+(\d{4}): (.*?)\s{2,}([\d.]+) required \+ ([\d.]+) free/g;
-  let m;
-  while ((m = re.exec(planText))) {
+  // The line under a term may name the 2026-27 sections ("      sections: BIO 161 A MWF 8:00-9:10 + lab A1 T 8:00-9:45 | ...")
+  // or, for later years, the courses that include a lab ("      lab: BIO 185 (...)").
+  const re = /Year (\d) (Fall|Winter|Spring\/May)\s+(\d{4}): (.*?)\s{2,}([\d.]+) required \+ ([\d.]+) free/;
+  const lines = planText.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(re);
+    if (!m) continue;
     const courses = m[4].trim() === "-" ? [] : m[4].split(",").map((x) => x.trim()).filter(Boolean);
     const free = Math.floor(parseFloat(m[6]) + 1e-9);
+    const detail = { sections: {}, labs: new Set() };
+    const nx = lines[i + 1] || "";
+    const sm = nx.match(/^\s+sections: (.*)$/), lm = nx.match(/^\s+lab: (.*?) \(/);
+    if (sm) for (const part of sm[1].split(" | ")) {
+      const c = courses.find((cc) => part.startsWith(cc + " "));
+      if (c) { detail.sections[c] = part.slice(c.length + 1); if (/ \+ lab /.test(part)) detail.labs.add(c); }
+    }
+    if (lm) for (const c of lm[1].split(",").map((x) => x.trim())) detail.labs.add(c);
     if (!courses.length && !free) continue;
-    rows.push({ year: Number(m[1]), term: m[2] === "Spring/May" ? "May" : m[2], courses, free });
+    rows.push({ year: Number(m[1]), term: m[2] === "Spring/May" ? "May" : m[2], courses, free, detail });
   }
   return rows;
 }
@@ -214,13 +227,21 @@ function yearBlock(rows, y, startYear, kinds) {
     const lesson = (c) => piece.test(c) && / 9\d\d$/.test(c.match(piece)[1]);
     const parts = x.courses.filter(lesson);
     const kindOf = (c) => kinds[piece.test(c) ? c.match(piece)[1] : c] || "core";
-    const chips = x.courses.filter((c) => !lesson(c)).map((c) => `<span class="chip ${kindOf(c)}">${esc(c)}</span>`);
+    const d = x.detail || { sections: {}, labs: new Set() };
+    const chips = x.courses.filter((c) => !lesson(c)).map((c) => {
+      const sec = d.sections[c];
+      const label = c + (d.labs.has(c) ? " + lab" : "") + (sec ? ` · ${sec.split(" + lab ")[0]}` : "");
+      const tip = sec ? `Section ${sec} (one choice with no time clash, from the final 2026-27 schedule)` : d.labs.has(c) ? "Includes a lab: register for one lab section that goes with your lecture section" : "";
+      return `<span class="chip ${kindOf(c)}"${tip ? ` title="${esc(tip)}"` : ""}>${esc(label)}</span>`;
+    });
     if (parts.length) {
       const k = kinds[parts[0].match(piece)[1]] || "major";
       chips.push(`<span class="chip ${k}" title="${esc(parts.join(", "))}">Lessons/ensemble ${(parts.length * 0.25).toFixed(2).replace(/0$/, "")}</span>`);
     }
     for (let i = 0; i < x.free; i++) chips.push(`<span class="chip free">your choice</span>`);
-    return `<div class="term"><span class="tn">${x.term}</span><span class="chips">${chips.join("")}</span></div>`;
+    const labLines = Object.entries(d.sections).filter(([, v]) => / \+ lab /.test(v)).map(([c, v]) => `${c} lab ${v.split(" + lab ")[1]}`);
+    const labNote = labLines.length ? `<div class="muted labs">${esc(labLines.join(" · "))}</div>` : "";
+    return `<div class="term"><span class="tn">${x.term}</span><span class="chips">${chips.join("")}${labNote}</span></div>`;
   };
   return `<div class="year"><div class="yh">Year ${y} <span class="muted">${startYear + y - 1}–${String(startYear + y).slice(2)}</span></div>${r.map(line).join("")}</div>`;
 }

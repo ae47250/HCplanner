@@ -583,6 +583,86 @@
     "status": 400,
     "error": "transfer_core"
    }
+  },
+  {
+   "id": "C1",
+   "who": "First-year Economics student starting Fall 2026: 2026-27 courses get sections with no two at the same time",
+   "input": {
+    "major": "economics-ba",
+    "math": "calc"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "CLASS TIMES (2026-27)"
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "who": "Anthropology senior (started 2023) planning Winter 2027 who still needs ANTH 424, which the final 2026-27 schedule does not offer",
+   "input": {
+    "major": "anthropology-ba",
+    "math": "basic",
+    "entry_year": 2023,
+    "next_year": 4,
+    "next_term": "Winter",
+    "completed": "ANTH 162, ANTH 222, ANTH 233, ANTH 238, ANTH 242, ENG 172, SPA 115, SPA 116, PHI 167, THS 173, HIS 167, BIO 165, CHE 161, AST 166, DSCI 110, ENG 186, FY 101"
+   },
+   "expect": {
+    "status": 422,
+    "error": "ANTH 424"
+   }
+  },
+  {
+   "id": "C3",
+   "who": "Biology first-year: a lab course in 2026-27 gets the lab section that goes with its lecture section",
+   "input": {
+    "major": "biology-ba",
+    "math": "calc"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "LAB:"
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "who": "Biology senior (started 2023) with BIO 462 and electives left: gets a plan from courses that fit the 2026-27 schedule (blind review: two May-only electives had blocked it)",
+   "input": {
+    "major": "biology-ba",
+    "math": "calc",
+    "entry_year": 2023,
+    "next_year": 4,
+    "next_term": "Fall",
+    "transfer_units": 8,
+    "completed": "BIO 161, BIO 185, BIO 221, BIO 231, BIO 235, BIO 313, CHE 161, CHE 185, MAT 121, ENG 172, SPA 115, SPA 116, PHI 167, THS 173, HIS 167, ENG 186, COM 164, DSCI 110, MAT 217, KIP 161, ARTD 126, FY 101, HFA 030"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "CLASS TIMES (2026-27)"
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "who": "Economics senior (started 2023) still needing ECO 214 and ECO 461, both Winter only: told why it cannot finish in 2026-27",
+   "input": {
+    "major": "economics-ba",
+    "math": "calc",
+    "entry_year": 2023,
+    "next_year": 4,
+    "next_term": "Fall",
+    "transfer_units": 8,
+    "completed": "ECO 113, ECO 114, ECO 213, ECO 221, ECO 224, ECO 234, MAT 121, ENG 172, SPA 115, SPA 116, PHI 167, THS 173, HIS 167, ENG 186, COM 164, DSCI 110, MAT 217, KIP 161, ARTD 126, FY 101, HFA 030"
+   },
+   "expect": {
+    "status": 422,
+    "error": "ECO 461 (its prerequisite (ECO 214)"
+   }
   }
  ]
 }

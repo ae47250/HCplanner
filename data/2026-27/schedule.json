@@ -1,0 +1,13587 @@
+{
+ "_note": "Build data/2026-27/schedule.json from the Registrar's course schedules (CSV, one row per section meeting). See scripts/build-schedule.py for the rules.",
+ "_final": "2026-27 schedule confirmed final by the faculty advisor (Dec 1, 2026).",
+ "terms": {
+  "2025-26": {
+   "ANTH 162": [
+    "FALL",
+    "WINTER"
+   ],
+   "ANTH 238": [
+    "WINTER"
+   ],
+   "ANTH 242": [
+    "FALL"
+   ],
+   "ANTH 260": [
+    "MAY"
+   ],
+   "ANTH 333": [
+    "WINTER"
+   ],
+   "ANTH 424": [
+    "FALL"
+   ],
+   "ANTH 461": [
+    "WINTER"
+   ],
+   "ART 499": [
+    "FALL"
+   ],
+   "ARTD 126": [
+    "FALL",
+    "WINTER"
+   ],
+   "ARTD 171": [
+    "FALL",
+    "WINTER"
+   ],
+   "ARTD 172": [
+    "FALL",
+    "WINTER"
+   ],
+   "ARTD 210": [
+    "FALL"
+   ],
+   "ARTD 213": [
+    "WINTER"
+   ],
+   "ARTD 224": [
+    "FALL",
+    "WINTER"
+   ],
+   "ARTD 226": [
+    "WINTER"
+   ],
+   "ARTD 227": [
+    "FALL",
+    "MAY",
+    "WINTER"
+   ],
+   "ARTD 236": [
+    "FALL",
+    "MAY"
+   ],
+   "ARTD 237": [
+    "FALL",
+    "WINTER"
+   ],
+   "ARTD 248": [
+    "MAY"
+   ],
+   "ARTD 310": [
+    "WINTER"
+   ],
+   "ARTD 313": [
+    "WINTER"
+   ],
+   "ARTD 327": [
+    "FALL",
+    "MAY",
+    "WINTER"
+   ],
+   "ARTD 336": [
+    "FALL",
+    "MAY"
+   ],
+   "ARTD 337": [
+    "FALL",
+    "WINTER"
+   ],
+   "ARTD 348": [
+    "MAY"
+   ],
+   "ARTD 357": [
+    "FALL"
+   ],
+   "ARTD 370": [
+    "FALL",
+    "MAY",
+    "WINTER"
+   ],
+   "ARTD 410": [
+    "WINTER"
+   ],
+   "ARTD 413": [
+    "WINTER"
+   ],
+   "ARTD 427": [
+    "FALL",
+    "MAY",
+    "WINTER"
+   ],
+   "ARTD 436": [
+    "FALL",
+    "MAY"
+   ],
+   "ARTD 437": [
+    "FALL",
+    "WINTER"
+   ],
+   "ARTD 448": [
+    "MAY"
+   ],
+   "ARTD 471": [
+    "FALL",
+    "WINTER"
+   ],
+   "ARTH 111": [
+    "FALL",
+    "WINTER"
+   ],
+   "ARTH 112": [
+    "FALL"
+   ],
+   "ARTH 210": [
+    "FALL"
+   ],
+   "ARTH 214": [
+    "FALL"
+   ],
+   "ARTH 360": [
+    "WINTER"
+   ],
+   "ARTH 457": [
+    "FALL"
+   ],
+   "ARTH 471": [
+    "MAY",
+    "WINTER"
+   ],
+   "AST 165": [
+    "WINTER"
+   ],
+   "AST 166": [
+    "FALL"
+   ],
+   "BCH 412": [
+    "WINTER"
+   ],
+   "BIO 161": [
+    "FALL"
+   ],
+   "BIO 165": [
+    "WINTER"
+   ],
+   "BIO 185": [
+    "WINTER"
+   ],
+   "BIO 214": [
+    "MAY"
+   ],
+   "BIO 221": [
+    "FALL"
+   ],
+   "BIO 227": [
+    "MAY"
+   ],
+   "BIO 234": [
+    "MAY"
+   ],
+   "BIO 235": [
+    "WINTER"
+   ],
+   "BIO 308": [
+    "WINTER"
+   ],
+   "BIO 309": [
+    "FALL"
+   ],
+   "BIO 312": [
+    "FALL"
+   ],
+   "BIO 313": [
+    "WINTER"
+   ],
+   "BIO 314": [
+    "WINTER"
+   ],
+   "BIO 317": [
+    "FALL"
+   ],
+   "BIO 333": [
+    "WINTER"
+   ],
+   "BIO 336": [
+    "FALL"
+   ],
+   "BIO 357": [
+    "FALL",
+    "MAY"
+   ],
+   "BIO 360": [
+    "MAY"
+   ],
+   "BIO 380": [
+    "MAY",
+    "WINTER"
+   ],
+   "BIO 462": [
+    "FALL"
+   ],
+   "BUSN 211": [
+    "FALL",
+    "WINTER"
+   ],
+   "BUSN 215": [
+    "FALL",
+    "WINTER"
+   ],
+   "BUSN 216": [
+    "FALL",
+    "WINTER"
+   ],
+   "BUSN 225": [
+    "FALL"
+   ],
+   "BUSN 260": [
+    "FALL",
+    "MAY"
+   ],
+   "BUSN 307": [
+    "FALL",
+    "WINTER"
+   ],
+   "BUSN 320": [
+    "FALL"
+   ],
+   "BUSN 322": [
+    "FALL"
+   ],
+   "BUSN 323": [
+    "FALL"
+   ],
+   "BUSN 325": [
+    "FALL",
+    "WINTER"
+   ],
+   "BUSN 327": [
+    "FALL",
+    "WINTER"
+   ],
+   "BUSN 328": [
+    "WINTER"
+   ],
+   "BUSN 329": [
+    "MAY"
+   ],
+   "BUSN 331": [
+    "WINTER"
+   ],
+   "BUSN 333": [
+    "WINTER"
+   ],
+   "BUSN 335": [
+    "WINTER"
+   ],
+   "BUSN 351": [
+    "WINTER"
+   ],
+   "BUSN 352": [
+    "FALL",
+    "WINTER"
+   ],
+   "BUSN 357": [
+    "FALL",
+    "WINTER"
+   ],
+   "BUSN 411": [
+    "FALL",
+    "WINTER"
+   ],
+   "CHE 161": [
+    "FALL"
+   ],
+   "CHE 185": [
+    "WINTER"
+   ],
+   "CHE 221": [
+    "FALL"
+   ],
+   "CHE 222": [
+    "WINTER"
+   ],
+   "CHE 225": [
+    "WINTER"
+   ],
+   "CHE 260": [
+    "MAY"
+   ],
+   "CHE 308": [
+    "WINTER"
+   ],
+   "CHE 309": [
+    "FALL",
+    "WINTER"
+   ],
+   "CHE 312": [
+    "WINTER"
+   ],
+   "CHE 324": [
+    "FALL"
+   ],
+   "CHE 325": [
+    "FALL"
+   ],
+   "CHE 341": [
+    "FALL"
+   ],
+   "CHE 342": [
+    "WINTER"
+   ],
+   "CHE 357": [
+    "FALL"
+   ],
+   "CHE 360": [
+    "MAY"
+   ],
+   "CHE 372": [
+    "FALL"
+   ],
+   "CHE 409": [
+    "WINTER"
+   ],
+   "CHE 471": [
+    "WINTER"
+   ],
+   "CLA 163": [
+    "FALL",
+    "WINTER"
+   ],
+   "CLA 171": [
+    "FALL",
+    "WINTER"
+   ],
+   "CLA 173": [
+    "FALL"
+   ],
+   "CLA 224": [
+    "WINTER"
+   ],
+   "CLA 252": [
+    "WINTER"
+   ],
+   "CLA 260": [
+    "MAY"
+   ],
+   "CLA 307": [
+    "FALL"
+   ],
+   "CLA 346": [
+    "MAY"
+   ],
+   "CLA 401": [
+    "FALL"
+   ],
+   "CLA 471": [
+    "FALL",
+    "WINTER"
+   ],
+   "CLA 499": [
+    "WINTER"
+   ],
+   "COM 049": [
+    "FALL"
+   ],
+   "COM 101": [
+    "FALL",
+    "WINTER"
+   ],
+   "COM 161": [
+    "FALL",
+    "WINTER"
+   ],
+   "COM 163": [
+    "FALL",
+    "WINTER"
+   ],
+   "COM 164": [
+    "FALL",
+    "WINTER"
+   ],
+   "COM 210": [
+    "FALL"
+   ],
+   "COM 211": [
+    "WINTER"
+   ],
+   "COM 212": [
+    "FALL",
+    "WINTER"
+   ],
+   "COM 242": [
+    "WINTER"
+   ],
+   "COM 243": [
+    "FALL"
+   ],
+   "COM 246": [
+    "WINTER"
+   ],
+   "COM 250": [
+    "MAY"
+   ],
+   "COM 251": [
+    "FALL",
+    "WINTER"
+   ],
+   "COM 260": [
+    "MAY"
+   ],
+   "COM 307": [
+    "FALL"
+   ],
+   "COM 318": [
+    "FALL"
+   ],
+   "COM 319": [
+    "WINTER"
+   ],
+   "COM 321": [
+    "MAY"
+   ],
+   "COM 323": [
+    "FALL"
+   ],
+   "COM 324": [
+    "FALL",
+    "WINTER"
+   ],
+   "COM 325": [
+    "WINTER"
+   ],
+   "COM 327": [
+    "FALL"
+   ],
+   "COM 328": [
+    "MAY"
+   ],
+   "COM 330": [
+    "FALL"
+   ],
+   "COM 346": [
+    "WINTER"
+   ],
+   "COM 350": [
+    "FALL"
+   ],
+   "COM 352": [
+    "FALL",
+    "WINTER"
+   ],
+   "COM 357": [
+    "FALL",
+    "MAY",
+    "WINTER"
+   ],
+   "COM 370": [
+    "MAY",
+    "WINTER"
+   ],
+   "COM 461": [
+    "WINTER"
+   ],
+   "COM 462": [
+    "FALL",
+    "WINTER"
+   ],
+   "CS 112": [
+    "FALL",
+    "MAY"
+   ],
+   "CS 220": [
+    "FALL",
+    "WINTER"
+   ],
+   "CS 223": [
+    "WINTER"
+   ],
+   "CS 231": [
+    "FALL"
+   ],
+   "CS 233": [
+    "MAY"
+   ],
+   "CS 315": [
+    "WINTER"
+   ],
+   "CS 321": [
+    "FALL"
+   ],
+   "CS 325": [
+    "WINTER"
+   ],
+   "CS 345": [
+    "WINTER"
+   ],
+   "CS 357": [
+    "FALL",
+    "MAY"
+   ],
+   "CS 360": [
+    "FALL"
+   ],
+   "CS 362": [
+    "FALL"
+   ],
+   "CS 461": [
+    "FALL"
+   ],
+   "CS 497": [
+    "FALL",
+    "WINTER"
+   ],
+   "DSCI 110": [
+    "WINTER"
+   ],
+   "ECO 113": [
+    "FALL",
+    "WINTER"
+   ],
+   "ECO 114": [
+    "FALL",
+    "WINTER"
+   ],
+   "ECO 161": [
+    "MAY"
+   ],
+   "ECO 213": [
+    "WINTER"
+   ],
+   "ECO 214": [
+    "FALL"
+   ],
+   "ECO 221": [
+    "WINTER"
+   ],
+   "ECO 224": [
+    "MAY"
+   ],
+   "ECO 234": [
+    "FALL",
+    "MAY"
+   ],
+   "ECO 321": [
+    "WINTER"
+   ],
+   "ECO 333": [
+    "FALL"
+   ],
+   "ECO 337": [
+    "WINTER"
+   ],
+   "ECO 357": [
+    "FALL"
+   ],
+   "ECO 461": [
+    "WINTER"
+   ],
+   "EDU 172": [
+    "FALL"
+   ],
+   "EDU 203": [
+    "FALL",
+    "MAY",
+    "WINTER"
+   ],
+   "EDU 206": [
+    "FALL"
+   ],
+   "EDU 207": [
+    "WINTER"
+   ],
+   "EDU 213": [
+    "WINTER"
+   ],
+   "EDU 221": [
+    "FALL",
+    "WINTER"
+   ],
+   "EDU 240": [
+    "FALL"
+   ],
+   "EDU 241": [
+    "FALL"
+   ],
+   "EDU 252": [
+    "FALL",
+    "WINTER"
+   ],
+   "EDU 255": [
+    "FALL",
+    "WINTER"
+   ],
+   "EDU 302": [
+    "FALL"
+   ],
+   "EDU 304": [
+    "WINTER"
+   ],
+   "EDU 305": [
+    "FALL"
+   ],
+   "EDU 308": [
+    "WINTER"
+   ],
+   "EDU 310": [
+    "MAY"
+   ],
+   "EDU 312": [
+    "MAY"
+   ],
+   "EDU 314": [
+    "WINTER"
+   ],
+   "EDU 315": [
+    "FALL"
+   ],
+   "EDU 334": [
+    "WINTER"
+   ],
+   "EDU 336": [
+    "WINTER"
+   ],
+   "EDU 338": [
+    "WINTER"
+   ],
+   "EDU 341": [
+    "WINTER"
+   ],
+   "EDU 370": [
+    "FALL",
+    "MAY"
+   ],
+   "EDU 403": [
+    "FALL",
+    "WINTER"
+   ],
+   "EDU 455": [
+    "FALL",
+    "WINTER"
+   ],
+   "EDU 456": [
+    "FALL",
+    "WINTER"
+   ],
+   "EDU 457": [
+    "FALL"
+   ],
+   "EDU 458": [
+    "FALL",
+    "WINTER"
+   ],
+   "EDU 459": [
+    "FALL",
+    "WINTER"
+   ],
+   "EDU 461": [
+    "FALL",
+    "WINTER"
+   ],
+   "ENG 113": [
+    "MAY"
+   ],
+   "ENG 172": [
+    "FALL",
+    "WINTER"
+   ],
+   "ENG 175": [
+    "FALL",
+    "WINTER"
+   ],
+   "ENG 176": [
+    "FALL"
+   ],
+   "ENG 177": [
+    "WINTER"
+   ],
+   "ENG 178": [
+    "FALL"
+   ],
+   "ENG 179": [
+    "WINTER"
+   ],
+   "ENG 181": [
+    "FALL"
+   ],
+   "ENG 185": [
+    "WINTER"
+   ],
+   "ENG 186": [
+    "FALL",
+    "WINTER"
+   ],
+   "ENG 218": [
+    "WINTER"
+   ],
+   "ENG 219": [
+    "MAY"
+   ],
+   "ENG 240": [
+    "FALL"
+   ],
+   "ENG 243": [
+    "WINTER"
+   ],
+   "ENG 244": [
+    "FALL"
+   ],
+   "ENG 246": [
+    "FALL"
+   ],
+   "ENG 247": [
+    "WINTER"
+   ],
+   "ENG 251": [
+    "FALL",
+    "WINTER"
+   ],
+   "ENG 252": [
+    "WINTER"
+   ],
+   "ENG 260": [
+    "MAY"
+   ],
+   "ENG 324": [
+    "WINTER"
+   ],
+   "ENG 326": [
+    "FALL"
+   ],
+   "ENG 336": [
+    "WINTER"
+   ],
+   "ENG 350": [
+    "MAY"
+   ],
+   "ENG 354": [
+    "FALL"
+   ],
+   "ENG 355": [
+    "WINTER"
+   ],
+   "ENG 357": [
+    "FALL"
+   ],
+   "ENG 358": [
+    "WINTER"
+   ],
+   "ENG 461": [
+    "WINTER"
+   ],
+   "ENG 471": [
+    "FALL",
+    "WINTER"
+   ],
+   "ENGR 101": [
+    "FALL"
+   ],
+   "ENGR 190": [
+    "WINTER"
+   ],
+   "ENGR 207": [
+    "FALL"
+   ],
+   "ENGR 208": [
+    "WINTER"
+   ],
+   "ENGR 225": [
+    "FALL"
+   ],
+   "ENGR 250": [
+    "FALL"
+   ],
+   "ENGR 307": [
+    "FALL",
+    "WINTER"
+   ],
+   "ENGR 311": [
+    "WINTER"
+   ],
+   "ENGR 315": [
+    "FALL"
+   ],
+   "ENGR 323": [
+    "WINTER"
+   ],
+   "ENGR 330": [
+    "WINTER"
+   ],
+   "ENGR 334": [
+    "WINTER"
+   ],
+   "ENGR 336": [
+    "FALL"
+   ],
+   "ENGR 342": [
+    "WINTER"
+   ],
+   "ENGR 350": [
+    "MAY"
+   ],
+   "ENGR 357": [
+    "FALL"
+   ],
+   "ENGR 360": [
+    "MAY"
+   ],
+   "ENGR 370": [
+    "MAY",
+    "WINTER"
+   ],
+   "ENGR 401": [
+    "WINTER"
+   ],
+   "ENGR 408": [
+    "FALL"
+   ],
+   "ENGR 409": [
+    "WINTER"
+   ],
+   "ENGR 422": [
+    "WINTER"
+   ],
+   "ENGR 471": [
+    "WINTER"
+   ],
+   "ENV 201": [
+    "WINTER"
+   ],
+   "ENV 265": [
+    "FALL"
+   ],
+   "ENV 401": [
+    "WINTER"
+   ],
+   "ENV 457": [
+    "FALL"
+   ],
+   "ENV 471": [
+    "WINTER"
+   ],
+   "FRE 115": [
+    "FALL"
+   ],
+   "FRE 116": [
+    "WINTER"
+   ],
+   "FRE 218": [
+    "WINTER"
+   ],
+   "FRE 239": [
+    "FALL"
+   ],
+   "FRE 311": [
+    "MAY"
+   ],
+   "FRE 336": [
+    "WINTER"
+   ],
+   "FRE 471": [
+    "FALL",
+    "WINTER"
+   ],
+   "FY 101": [
+    "FALL",
+    "WINTER"
+   ],
+   "GEO 161": [
+    "FALL",
+    "MAY",
+    "WINTER"
+   ],
+   "GEO 221": [
+    "WINTER"
+   ],
+   "GEO 224": [
+    "FALL"
+   ],
+   "GEO 236": [
+    "FALL",
+    "WINTER"
+   ],
+   "GEO 262": [
+    "WINTER"
+   ],
+   "GEO 357": [
+    "FALL"
+   ],
+   "GEO 360": [
+    "MAY"
+   ],
+   "GEO 370": [
+    "FALL",
+    "MAY",
+    "WINTER"
+   ],
+   "GEO 471": [
+    "FALL",
+    "WINTER"
+   ],
+   "GEO 496": [
+    "WINTER"
+   ],
+   "GER 115": [
+    "FALL"
+   ],
+   "GER 116": [
+    "WINTER"
+   ],
+   "GER 217": [
+    "FALL"
+   ],
+   "GER 218": [
+    "WINTER"
+   ],
+   "GER 222": [
+    "WINTER"
+   ],
+   "GER 245": [
+    "FALL"
+   ],
+   "GER 322": [
+    "WINTER"
+   ],
+   "GER 345": [
+    "FALL"
+   ],
+   "GER 370": [
+    "WINTER"
+   ],
+   "GER 471": [
+    "FALL",
+    "WINTER"
+   ],
+   "GNDS 111": [
+    "WINTER"
+   ],
+   "GRE 115": [
+    "FALL"
+   ],
+   "GRE 116": [
+    "WINTER"
+   ],
+   "GRE 217": [
+    "FALL"
+   ],
+   "GRE 323": [
+    "WINTER"
+   ],
+   "GRE 324": [
+    "FALL"
+   ],
+   "GRE 370": [
+    "WINTER"
+   ],
+   "HF 101": [
+    "FALL",
+    "WINTER"
+   ],
+   "HF 105": [
+    "WINTER"
+   ],
+   "HF 370": [
+    "WINTER"
+   ],
+   "HFA 028": [
+    "WINTER"
+   ],
+   "HFA 029": [
+    "WINTER"
+   ],
+   "HFA 030": [
+    "FALL"
+   ],
+   "HFA 031": [
+    "WINTER"
+   ],
+   "HFA 032": [
+    "WINTER"
+   ],
+   "HFA 033": [
+    "WINTER"
+   ],
+   "HFA 034": [
+    "WINTER"
+   ],
+   "HFA 035": [
+    "WINTER"
+   ],
+   "HFA 036": [
+    "WINTER"
+   ],
+   "HFA 037": [
+    "FALL"
+   ],
+   "HFA 038": [
+    "FALL"
+   ],
+   "HFA 039": [
+    "FALL"
+   ],
+   "HFA 040": [
+    "WINTER"
+   ],
+   "HFA 045": [
+    "MAY"
+   ],
+   "HFA 060": [
+    "FALL",
+    "MAY"
+   ],
+   "HFA 066": [
+    "FALL"
+   ],
+   "HFA 067": [
+    "FALL",
+    "WINTER"
+   ],
+   "HFA 074": [
+    "FALL",
+    "WINTER"
+   ],
+   "HFA 076": [
+    "FALL",
+    "WINTER"
+   ],
+   "HFA 077": [
+    "FALL",
+    "WINTER"
+   ],
+   "HFA 096": [
+    "FALL",
+    "MAY"
+   ],
+   "HIS 162": [
+    "WINTER"
+   ],
+   "HIS 167": [
+    "WINTER"
+   ],
+   "HIS 172": [
+    "FALL"
+   ],
+   "HIS 226": [
+    "MAY"
+   ],
+   "HIS 229": [
+    "FALL"
+   ],
+   "HIS 232": [
+    "FALL",
+    "WINTER"
+   ],
+   "HIS 234": [
+    "MAY"
+   ],
+   "HIS 252": [
+    "WINTER"
+   ],
+   "HIS 260": [
+    "FALL",
+    "MAY"
+   ],
+   "HIS 264": [
+    "WINTER"
+   ],
+   "HIS 312": [
+    "WINTER"
+   ],
+   "HIS 333": [
+    "WINTER"
+   ],
+   "HIS 334": [
+    "FALL"
+   ],
+   "HIS 336": [
+    "FALL"
+   ],
+   "HIS 337": [
+    "WINTER"
+   ],
+   "HIS 354": [
+    "FALL"
+   ],
+   "HIS 355": [
+    "WINTER"
+   ],
+   "HIS 357": [
+    "FALL"
+   ],
+   "HIS 372": [
+    "WINTER"
+   ],
+   "HIS 471": [
+    "FALL",
+    "WINTER"
+   ],
+   "HMS 231": [
+    "WINTER"
+   ],
+   "HMS 324": [
+    "WINTER"
+   ],
+   "HMS 325": [
+    "WINTER"
+   ],
+   "HMS 457": [
+    "FALL",
+    "WINTER"
+   ],
+   "ID 101": [
+    "FALL",
+    "WINTER"
+   ],
+   "INS 161": [
+    "FALL"
+   ],
+   "INS 461": [
+    "WINTER"
+   ],
+   "KIP 161": [
+    "WINTER"
+   ],
+   "KIP 162": [
+    "FALL"
+   ],
+   "KIP 186": [
+    "WINTER"
+   ],
+   "KIP 215": [
+    "FALL"
+   ],
+   "KIP 225": [
+    "WINTER"
+   ],
+   "KIP 230": [
+    "WINTER"
+   ],
+   "KIP 260": [
+    "MAY"
+   ],
+   "KIP 322": [
+    "MAY"
+   ],
+   "KIP 323": [
+    "WINTER"
+   ],
+   "KIP 324": [
+    "MAY"
+   ],
+   "KIP 326": [
+    "WINTER"
+   ],
+   "KIP 327": [
+    "FALL"
+   ],
+   "KIP 331": [
+    "FALL"
+   ],
+   "KIP 341": [
+    "FALL"
+   ],
+   "KIP 345": [
+    "FALL"
+   ],
+   "KIP 355": [
+    "WINTER"
+   ],
+   "KIP 356": [
+    "FALL",
+    "MAY",
+    "WINTER"
+   ],
+   "KIP 357": [
+    "FALL",
+    "WINTER"
+   ],
+   "KIP 360": [
+    "FALL",
+    "MAY"
+   ],
+   "KIP 461": [
+    "WINTER"
+   ],
+   "KIP 471": [
+    "WINTER"
+   ],
+   "LAT 115": [
+    "FALL"
+   ],
+   "LAT 116": [
+    "WINTER"
+   ],
+   "LAT 217": [
+    "FALL"
+   ],
+   "LAT 218": [
+    "WINTER"
+   ],
+   "LAT 321": [
+    "FALL"
+   ],
+   "MAT 101": [
+    "FALL",
+    "WINTER"
+   ],
+   "MAT 113": [
+    "FALL",
+    "WINTER"
+   ],
+   "MAT 121": [
+    "FALL",
+    "WINTER"
+   ],
+   "MAT 122": [
+    "WINTER"
+   ],
+   "MAT 212": [
+    "WINTER"
+   ],
+   "MAT 217": [
+    "FALL",
+    "MAY",
+    "WINTER"
+   ],
+   "MAT 221": [
+    "FALL"
+   ],
+   "MAT 224": [
+    "WINTER"
+   ],
+   "MAT 243": [
+    "FALL",
+    "WINTER"
+   ],
+   "MAT 343": [
+    "MAY"
+   ],
+   "MAT 370": [
+    "WINTER"
+   ],
+   "MAT 461": [
+    "FALL"
+   ],
+   "MAT 496": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 001": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 002": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 003": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 071": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 073": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 074": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 101": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 102": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 103": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 104": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 112": [
+    "MAY"
+   ],
+   "MUS 221": [
+    "FALL"
+   ],
+   "MUS 231": [
+    "FALL"
+   ],
+   "MUS 232": [
+    "WINTER"
+   ],
+   "MUS 233": [
+    "MAY"
+   ],
+   "MUS 301": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 303": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 304": [
+    "FALL",
+    "WINTER"
+   ],
+   "NUR 111": [
+    "FALL",
+    "WINTER"
+   ],
+   "NUR 310": [
+    "WINTER"
+   ],
+   "PHI 163": [
+    "FALL",
+    "WINTER"
+   ],
+   "PHI 165": [
+    "FALL",
+    "WINTER"
+   ],
+   "PHI 167": [
+    "FALL",
+    "WINTER"
+   ],
+   "PHI 222": [
+    "WINTER"
+   ],
+   "PHI 224": [
+    "WINTER"
+   ],
+   "PHI 225": [
+    "FALL"
+   ],
+   "PHI 234": [
+    "FALL",
+    "MAY"
+   ],
+   "PHI 260": [
+    "MAY"
+   ],
+   "PHI 264": [
+    "FALL",
+    "WINTER"
+   ],
+   "PHI 321": [
+    "WINTER"
+   ],
+   "PHI 325": [
+    "FALL"
+   ],
+   "PHI 351": [
+    "FALL"
+   ],
+   "PHI 370": [
+    "MAY",
+    "WINTER"
+   ],
+   "PHI 457": [
+    "FALL"
+   ],
+   "PHI 471": [
+    "FALL",
+    "MAY",
+    "WINTER"
+   ],
+   "PHY 161": [
+    "FALL"
+   ],
+   "PHY 162": [
+    "FALL"
+   ],
+   "PHY 185": [
+    "WINTER"
+   ],
+   "PHY 186": [
+    "WINTER"
+   ],
+   "PHY 225": [
+    "FALL"
+   ],
+   "PHY 245": [
+    "FALL"
+   ],
+   "PHY 331": [
+    "FALL"
+   ],
+   "PLS 161": [
+    "FALL",
+    "WINTER"
+   ],
+   "PLS 213": [
+    "WINTER"
+   ],
+   "PLS 222": [
+    "WINTER"
+   ],
+   "PLS 225": [
+    "FALL"
+   ],
+   "PLS 231": [
+    "FALL"
+   ],
+   "PLS 235": [
+    "WINTER"
+   ],
+   "PLS 239": [
+    "FALL"
+   ],
+   "PLS 321": [
+    "FALL"
+   ],
+   "PLS 322": [
+    "WINTER"
+   ],
+   "PLS 325": [
+    "FALL"
+   ],
+   "PLS 326": [
+    "WINTER"
+   ],
+   "PLS 337": [
+    "MAY"
+   ],
+   "PLS 360": [
+    "MAY"
+   ],
+   "PLS 461": [
+    "FALL"
+   ],
+   "PLS 471": [
+    "FALL"
+   ],
+   "PSY 111": [
+    "FALL",
+    "WINTER"
+   ],
+   "PSY 162": [
+    "FALL"
+   ],
+   "PSY 164": [
+    "WINTER"
+   ],
+   "PSY 217": [
+    "FALL"
+   ],
+   "PSY 220": [
+    "FALL",
+    "WINTER"
+   ],
+   "PSY 231": [
+    "FALL",
+    "WINTER"
+   ],
+   "PSY 233": [
+    "MAY"
+   ],
+   "PSY 243": [
+    "FALL"
+   ],
+   "PSY 244": [
+    "WINTER"
+   ],
+   "PSY 247": [
+    "FALL",
+    "WINTER"
+   ],
+   "PSY 250": [
+    "MAY"
+   ],
+   "PSY 260": [
+    "MAY"
+   ],
+   "PSY 307": [
+    "WINTER"
+   ],
+   "PSY 332": [
+    "WINTER"
+   ],
+   "PSY 333": [
+    "FALL"
+   ],
+   "PSY 334": [
+    "FALL"
+   ],
+   "PSY 337": [
+    "WINTER"
+   ],
+   "PSY 344": [
+    "WINTER"
+   ],
+   "PSY 346": [
+    "FALL",
+    "MAY"
+   ],
+   "PSY 357": [
+    "FALL",
+    "WINTER"
+   ],
+   "PSY 370": [
+    "FALL",
+    "WINTER"
+   ],
+   "PSY 401": [
+    "FALL"
+   ],
+   "PSY 462": [
+    "FALL",
+    "WINTER"
+   ],
+   "SJ 161": [
+    "WINTER"
+   ],
+   "SJ 257": [
+    "FALL"
+   ],
+   "SMGT 216": [
+    "FALL",
+    "WINTER"
+   ],
+   "SMGT 320": [
+    "FALL"
+   ],
+   "SOC 164": [
+    "FALL",
+    "WINTER"
+   ],
+   "SOC 216": [
+    "WINTER"
+   ],
+   "SOC 228": [
+    "FALL"
+   ],
+   "SOC 231": [
+    "WINTER"
+   ],
+   "SOC 241": [
+    "MAY"
+   ],
+   "SOC 328": [
+    "WINTER"
+   ],
+   "SOC 330": [
+    "FALL"
+   ],
+   "SOC 333": [
+    "WINTER"
+   ],
+   "SOC 336": [
+    "FALL"
+   ],
+   "SOC 360": [
+    "MAY"
+   ],
+   "SOC 461": [
+    "WINTER"
+   ],
+   "SPA 115": [
+    "FALL"
+   ],
+   "SPA 116": [
+    "FALL",
+    "WINTER"
+   ],
+   "SPA 217": [
+    "FALL",
+    "WINTER"
+   ],
+   "SPA 219": [
+    "FALL",
+    "WINTER"
+   ],
+   "SPA 228": [
+    "FALL",
+    "WINTER"
+   ],
+   "SPA 229": [
+    "MAY"
+   ],
+   "SPA 230": [
+    "WINTER"
+   ],
+   "SPA 319": [
+    "FALL"
+   ],
+   "SPA 320": [
+    "WINTER"
+   ],
+   "SPA 330": [
+    "FALL"
+   ],
+   "SPA 331": [
+    "WINTER"
+   ],
+   "SPA 370": [
+    "WINTER"
+   ],
+   "SPA 430": [
+    "FALL"
+   ],
+   "SPA 431": [
+    "WINTER"
+   ],
+   "SPA 457": [
+    "FALL",
+    "WINTER"
+   ],
+   "SPA 471": [
+    "FALL",
+    "WINTER"
+   ],
+   "THR 051": [
+    "FALL",
+    "MAY",
+    "WINTER"
+   ],
+   "THR 114": [
+    "FALL"
+   ],
+   "THR 115": [
+    "WINTER"
+   ],
+   "THR 121": [
+    "FALL"
+   ],
+   "THR 125": [
+    "FALL"
+   ],
+   "THR 251": [
+    "WINTER"
+   ],
+   "THR 260": [
+    "FALL"
+   ],
+   "THR 305": [
+    "WINTER"
+   ],
+   "THR 312": [
+    "FALL"
+   ],
+   "THR 354": [
+    "WINTER"
+   ],
+   "THR 370": [
+    "FALL"
+   ],
+   "THR 425": [
+    "MAY"
+   ],
+   "THR 471": [
+    "FALL"
+   ],
+   "THS 111": [
+    "MAY"
+   ],
+   "THS 112": [
+    "WINTER"
+   ],
+   "THS 173": [
+    "WINTER"
+   ],
+   "THS 226": [
+    "FALL"
+   ],
+   "THS 227": [
+    "WINTER"
+   ],
+   "THS 232": [
+    "FALL"
+   ],
+   "THS 237": [
+    "FALL"
+   ],
+   "THS 238": [
+    "WINTER"
+   ],
+   "THS 239": [
+    "WINTER"
+   ],
+   "THS 260": [
+    "MAY"
+   ],
+   "THS 331": [
+    "FALL"
+   ],
+   "THS 370": [
+    "WINTER"
+   ]
+  },
+  "2026-27": {
+   "ANTH 162": [
+    "WINTER"
+   ],
+   "ANTH 228": [
+    "MAY"
+   ],
+   "ANTH 316": [
+    "MAY"
+   ],
+   "ANTH 325": [
+    "WINTER"
+   ],
+   "ANTH 336": [
+    "WINTER"
+   ],
+   "ARTD 126": [
+    "FALL",
+    "WINTER"
+   ],
+   "ARTD 171": [
+    "FALL",
+    "WINTER"
+   ],
+   "ARTD 172": [
+    "FALL",
+    "WINTER"
+   ],
+   "ARTD 210": [
+    "FALL"
+   ],
+   "ARTD 213": [
+    "WINTER"
+   ],
+   "ARTD 224": [
+    "WINTER"
+   ],
+   "ARTD 226": [
+    "FALL",
+    "WINTER"
+   ],
+   "ARTD 227": [
+    "FALL",
+    "MAY",
+    "WINTER"
+   ],
+   "ARTD 236": [
+    "FALL",
+    "MAY"
+   ],
+   "ARTD 237": [
+    "FALL",
+    "WINTER"
+   ],
+   "ARTD 248": [
+    "FALL",
+    "MAY"
+   ],
+   "ARTD 310": [
+    "WINTER"
+   ],
+   "ARTD 313": [
+    "WINTER"
+   ],
+   "ARTD 326": [
+    "FALL",
+    "WINTER"
+   ],
+   "ARTD 327": [
+    "FALL",
+    "MAY",
+    "WINTER"
+   ],
+   "ARTD 336": [
+    "FALL",
+    "MAY"
+   ],
+   "ARTD 337": [
+    "FALL",
+    "WINTER"
+   ],
+   "ARTD 348": [
+    "FALL",
+    "MAY"
+   ],
+   "ARTD 402": [
+    "FALL"
+   ],
+   "ARTD 410": [
+    "WINTER"
+   ],
+   "ARTD 413": [
+    "WINTER"
+   ],
+   "ARTD 427": [
+    "FALL",
+    "MAY",
+    "WINTER"
+   ],
+   "ARTD 436": [
+    "FALL",
+    "MAY"
+   ],
+   "ARTD 437": [
+    "FALL",
+    "WINTER"
+   ],
+   "ARTD 448": [
+    "FALL",
+    "MAY"
+   ],
+   "ARTD 471": [
+    "WINTER"
+   ],
+   "ARTH 111": [
+    "WINTER"
+   ],
+   "ARTH 112": [
+    "FALL",
+    "WINTER"
+   ],
+   "ARTH 213": [
+    "WINTER"
+   ],
+   "ARTH 225": [
+    "FALL"
+   ],
+   "ARTH 335": [
+    "FALL"
+   ],
+   "ARTH 362": [
+    "WINTER"
+   ],
+   "ARTH 457": [
+    "FALL"
+   ],
+   "AST 165": [
+    "WINTER"
+   ],
+   "AST 166": [
+    "FALL"
+   ],
+   "BCH 412": [
+    "WINTER"
+   ],
+   "BIO 161": [
+    "FALL"
+   ],
+   "BIO 165": [
+    "WINTER"
+   ],
+   "BIO 185": [
+    "WINTER"
+   ],
+   "BIO 221": [
+    "FALL"
+   ],
+   "BIO 223": [
+    "MAY",
+    "WINTER"
+   ],
+   "BIO 225": [
+    "MAY"
+   ],
+   "BIO 231": [
+    "WINTER"
+   ],
+   "BIO 234": [
+    "MAY"
+   ],
+   "BIO 314": [
+    "WINTER"
+   ],
+   "BIO 315": [
+    "WINTER"
+   ],
+   "BIO 316": [
+    "FALL"
+   ],
+   "BIO 326": [
+    "MAY"
+   ],
+   "BIO 335": [
+    "WINTER"
+   ],
+   "BIO 336": [
+    "FALL"
+   ],
+   "BIO 357": [
+    "FALL"
+   ],
+   "BIO 462": [
+    "FALL"
+   ],
+   "BUSN 211": [
+    "FALL",
+    "WINTER"
+   ],
+   "BUSN 215": [
+    "FALL",
+    "WINTER"
+   ],
+   "BUSN 216": [
+    "FALL",
+    "WINTER"
+   ],
+   "BUSN 260": [
+    "MAY"
+   ],
+   "BUSN 305": [
+    "FALL"
+   ],
+   "BUSN 307": [
+    "FALL",
+    "WINTER"
+   ],
+   "BUSN 319": [
+    "WINTER"
+   ],
+   "BUSN 320": [
+    "FALL"
+   ],
+   "BUSN 322": [
+    "FALL"
+   ],
+   "BUSN 323": [
+    "FALL"
+   ],
+   "BUSN 325": [
+    "FALL",
+    "WINTER"
+   ],
+   "BUSN 327": [
+    "FALL",
+    "WINTER"
+   ],
+   "BUSN 329": [
+    "MAY"
+   ],
+   "BUSN 331": [
+    "MAY"
+   ],
+   "BUSN 333": [
+    "WINTER"
+   ],
+   "BUSN 335": [
+    "WINTER"
+   ],
+   "BUSN 351": [
+    "WINTER"
+   ],
+   "BUSN 352": [
+    "FALL",
+    "WINTER"
+   ],
+   "BUSN 357": [
+    "FALL"
+   ],
+   "BUSN 360": [
+    "MAY"
+   ],
+   "BUSN 411": [
+    "FALL",
+    "WINTER"
+   ],
+   "CHE 161": [
+    "FALL"
+   ],
+   "CHE 185": [
+    "WINTER"
+   ],
+   "CHE 221": [
+    "FALL"
+   ],
+   "CHE 222": [
+    "WINTER"
+   ],
+   "CHE 225": [
+    "WINTER"
+   ],
+   "CHE 260": [
+    "MAY"
+   ],
+   "CHE 309": [
+    "FALL"
+   ],
+   "CHE 311": [
+    "WINTER"
+   ],
+   "CHE 323": [
+    "FALL"
+   ],
+   "CHE 325": [
+    "FALL"
+   ],
+   "CHE 341": [
+    "FALL"
+   ],
+   "CHE 342": [
+    "WINTER"
+   ],
+   "CHE 345": [
+    "MAY"
+   ],
+   "CHE 409": [
+    "FALL"
+   ],
+   "CLA 163": [
+    "FALL",
+    "WINTER"
+   ],
+   "CLA 171": [
+    "WINTER"
+   ],
+   "CLA 172": [
+    "FALL"
+   ],
+   "CLA 225": [
+    "FALL"
+   ],
+   "CLA 228": [
+    "MAY"
+   ],
+   "CLA 251": [
+    "FALL"
+   ],
+   "CLA 260": [
+    "WINTER"
+   ],
+   "CLA 345": [
+    "WINTER"
+   ],
+   "CLA 351": [
+    "MAY"
+   ],
+   "CLA 401": [
+    "WINTER"
+   ],
+   "COM 101": [
+    "FALL",
+    "WINTER"
+   ],
+   "COM 161": [
+    "FALL",
+    "WINTER"
+   ],
+   "COM 163": [
+    "FALL",
+    "WINTER"
+   ],
+   "COM 164": [
+    "FALL",
+    "WINTER"
+   ],
+   "COM 210": [
+    "FALL"
+   ],
+   "COM 211": [
+    "MAY",
+    "WINTER"
+   ],
+   "COM 212": [
+    "FALL",
+    "WINTER"
+   ],
+   "COM 240": [
+    "FALL"
+   ],
+   "COM 242": [
+    "WINTER"
+   ],
+   "COM 243": [
+    "FALL"
+   ],
+   "COM 244": [
+    "MAY"
+   ],
+   "COM 246": [
+    "WINTER"
+   ],
+   "COM 250": [
+    "MAY"
+   ],
+   "COM 251": [
+    "FALL"
+   ],
+   "COM 260": [
+    "MAY"
+   ],
+   "COM 319": [
+    "WINTER"
+   ],
+   "COM 320": [
+    "FALL"
+   ],
+   "COM 324": [
+    "FALL"
+   ],
+   "COM 327": [
+    "FALL"
+   ],
+   "COM 328": [
+    "WINTER"
+   ],
+   "COM 330": [
+    "FALL"
+   ],
+   "COM 342": [
+    "FALL"
+   ],
+   "COM 345": [
+    "MAY"
+   ],
+   "COM 346": [
+    "WINTER"
+   ],
+   "COM 351": [
+    "WINTER"
+   ],
+   "COM 352": [
+    "FALL",
+    "WINTER"
+   ],
+   "COM 357": [
+    "FALL"
+   ],
+   "COM 461": [
+    "WINTER"
+   ],
+   "COM 462": [
+    "FALL",
+    "WINTER"
+   ],
+   "CS 112": [
+    "FALL",
+    "MAY"
+   ],
+   "CS 160": [
+    "WINTER"
+   ],
+   "CS 220": [
+    "FALL",
+    "WINTER"
+   ],
+   "CS 223": [
+    "WINTER"
+   ],
+   "CS 229": [
+    "MAY"
+   ],
+   "CS 231": [
+    "FALL"
+   ],
+   "CS 307": [
+    "FALL"
+   ],
+   "CS 315": [
+    "WINTER"
+   ],
+   "CS 321": [
+    "FALL"
+   ],
+   "CS 327": [
+    "WINTER"
+   ],
+   "CS 328": [
+    "MAY"
+   ],
+   "CS 340": [
+    "WINTER"
+   ],
+   "CS 357": [
+    "FALL"
+   ],
+   "CS 360": [
+    "FALL"
+   ],
+   "CS 461": [
+    "FALL"
+   ],
+   "CS 497": [
+    "FALL",
+    "WINTER"
+   ],
+   "DSCI 110": [
+    "WINTER"
+   ],
+   "DSCI 471": [
+    "FALL"
+   ],
+   "ECO 113": [
+    "FALL",
+    "WINTER"
+   ],
+   "ECO 114": [
+    "FALL",
+    "WINTER"
+   ],
+   "ECO 161": [
+    "WINTER"
+   ],
+   "ECO 213": [
+    "FALL"
+   ],
+   "ECO 214": [
+    "WINTER"
+   ],
+   "ECO 221": [
+    "WINTER"
+   ],
+   "ECO 222": [
+    "MAY"
+   ],
+   "ECO 224": [
+    "MAY"
+   ],
+   "ECO 234": [
+    "FALL",
+    "MAY"
+   ],
+   "ECO 321": [
+    "WINTER"
+   ],
+   "ECO 333": [
+    "FALL"
+   ],
+   "ECO 461": [
+    "WINTER"
+   ],
+   "EDU 172": [
+    "FALL"
+   ],
+   "EDU 203": [
+    "WINTER"
+   ],
+   "EDU 206": [
+    "FALL"
+   ],
+   "EDU 207": [
+    "FALL",
+    "WINTER"
+   ],
+   "EDU 213": [
+    "MAY"
+   ],
+   "EDU 221": [
+    "FALL",
+    "WINTER"
+   ],
+   "EDU 240": [
+    "FALL"
+   ],
+   "EDU 241": [
+    "FALL"
+   ],
+   "EDU 255": [
+    "FALL",
+    "WINTER"
+   ],
+   "EDU 256": [
+    "FALL"
+   ],
+   "EDU 302": [
+    "FALL"
+   ],
+   "EDU 304": [
+    "WINTER"
+   ],
+   "EDU 305": [
+    "FALL"
+   ],
+   "EDU 307": [
+    "FALL"
+   ],
+   "EDU 308": [
+    "WINTER"
+   ],
+   "EDU 310": [
+    "MAY"
+   ],
+   "EDU 312": [
+    "MAY"
+   ],
+   "EDU 314": [
+    "WINTER"
+   ],
+   "EDU 315": [
+    "FALL"
+   ],
+   "EDU 333": [
+    "WINTER"
+   ],
+   "EDU 336": [
+    "WINTER"
+   ],
+   "EDU 337": [
+    "WINTER"
+   ],
+   "EDU 338": [
+    "WINTER"
+   ],
+   "EDU 341": [
+    "WINTER"
+   ],
+   "EDU 403": [
+    "FALL",
+    "WINTER"
+   ],
+   "EDU 455": [
+    "FALL",
+    "WINTER"
+   ],
+   "EDU 456": [
+    "FALL"
+   ],
+   "EDU 458": [
+    "FALL"
+   ],
+   "EDU 461": [
+    "FALL",
+    "WINTER"
+   ],
+   "ENG 172": [
+    "FALL",
+    "WINTER"
+   ],
+   "ENG 175": [
+    "FALL"
+   ],
+   "ENG 177": [
+    "WINTER"
+   ],
+   "ENG 178": [
+    "FALL"
+   ],
+   "ENG 179": [
+    "WINTER"
+   ],
+   "ENG 181": [
+    "FALL"
+   ],
+   "ENG 182": [
+    "FALL",
+    "WINTER"
+   ],
+   "ENG 183": [
+    "WINTER"
+   ],
+   "ENG 186": [
+    "FALL"
+   ],
+   "ENG 240": [
+    "FALL"
+   ],
+   "ENG 243": [
+    "WINTER"
+   ],
+   "ENG 244": [
+    "FALL"
+   ],
+   "ENG 245": [
+    "WINTER"
+   ],
+   "ENG 246": [
+    "WINTER"
+   ],
+   "ENG 251": [
+    "FALL"
+   ],
+   "ENG 252": [
+    "FALL"
+   ],
+   "ENG 253": [
+    "MAY"
+   ],
+   "ENG 322": [
+    "FALL"
+   ],
+   "ENG 327": [
+    "WINTER"
+   ],
+   "ENG 343": [
+    "WINTER"
+   ],
+   "ENG 348": [
+    "MAY"
+   ],
+   "ENG 354": [
+    "FALL"
+   ],
+   "ENG 358": [
+    "WINTER"
+   ],
+   "ENG 461": [
+    "WINTER"
+   ],
+   "ENG 471": [
+    "FALL"
+   ],
+   "ENGR 101": [
+    "FALL"
+   ],
+   "ENGR 190": [
+    "WINTER"
+   ],
+   "ENGR 226": [
+    "WINTER"
+   ],
+   "ENGR 250": [
+    "FALL"
+   ],
+   "ENGR 263": [
+    "FALL"
+   ],
+   "ENGR 302": [
+    "FALL"
+   ],
+   "ENGR 311": [
+    "WINTER"
+   ],
+   "ENGR 315": [
+    "FALL"
+   ],
+   "ENGR 316": [
+    "FALL"
+   ],
+   "ENGR 321": [
+    "FALL"
+   ],
+   "ENGR 325": [
+    "WINTER"
+   ],
+   "ENGR 339": [
+    "WINTER"
+   ],
+   "ENGR 347": [
+    "MAY"
+   ],
+   "ENGR 357": [
+    "FALL"
+   ],
+   "ENGR 401": [
+    "WINTER"
+   ],
+   "ENGR 408": [
+    "FALL"
+   ],
+   "ENGR 409": [
+    "WINTER"
+   ],
+   "ENGR 414": [
+    "WINTER"
+   ],
+   "ENGR 471": [
+    "FALL"
+   ],
+   "ENV 201": [
+    "WINTER"
+   ],
+   "ENV 265": [
+    "FALL"
+   ],
+   "ENV 401": [
+    "WINTER"
+   ],
+   "ENV 471": [
+    "FALL"
+   ],
+   "FRE 115": [
+    "FALL"
+   ],
+   "FRE 116": [
+    "WINTER"
+   ],
+   "FRE 161": [
+    "WINTER"
+   ],
+   "FRE 217": [
+    "FALL"
+   ],
+   "FRE 218": [
+    "WINTER"
+   ],
+   "FRE 222": [
+    "MAY"
+   ],
+   "FRE 240": [
+    "FALL"
+   ],
+   "FRE 312": [
+    "MAY"
+   ],
+   "FY 101": [
+    "FALL"
+   ],
+   "GEO 167": [
+    "FALL",
+    "WINTER"
+   ],
+   "GEO 222": [
+    "WINTER"
+   ],
+   "GEO 235": [
+    "WINTER"
+   ],
+   "GEO 240": [
+    "MAY"
+   ],
+   "GEO 307": [
+    "FALL"
+   ],
+   "GEO 327": [
+    "FALL"
+   ],
+   "GEO 334": [
+    "FALL"
+   ],
+   "GEO 360": [
+    "WINTER"
+   ],
+   "GER 115": [
+    "FALL"
+   ],
+   "GER 116": [
+    "WINTER"
+   ],
+   "GER 217": [
+    "FALL"
+   ],
+   "GER 218": [
+    "WINTER"
+   ],
+   "GER 226": [
+    "MAY"
+   ],
+   "GER 248": [
+    "FALL"
+   ],
+   "GER 260": [
+    "WINTER"
+   ],
+   "GER 326": [
+    "MAY"
+   ],
+   "GER 348": [
+    "FALL"
+   ],
+   "GER 360": [
+    "WINTER"
+   ],
+   "GNDS 471": [
+    "FALL"
+   ],
+   "GRE 115": [
+    "FALL"
+   ],
+   "GRE 116": [
+    "WINTER"
+   ],
+   "GRE 217": [
+    "FALL"
+   ],
+   "GRE 218": [
+    "WINTER"
+   ],
+   "HF 101": [
+    "FALL",
+    "WINTER"
+   ],
+   "HF 105": [
+    "WINTER"
+   ],
+   "HFA 028": [
+    "WINTER"
+   ],
+   "HFA 030": [
+    "FALL"
+   ],
+   "HFA 031": [
+    "WINTER"
+   ],
+   "HFA 032": [
+    "WINTER"
+   ],
+   "HFA 033": [
+    "WINTER"
+   ],
+   "HFA 034": [
+    "WINTER"
+   ],
+   "HFA 035": [
+    "WINTER"
+   ],
+   "HFA 036": [
+    "WINTER"
+   ],
+   "HFA 037": [
+    "FALL"
+   ],
+   "HFA 038": [
+    "FALL"
+   ],
+   "HFA 039": [
+    "FALL"
+   ],
+   "HFA 040": [
+    "WINTER"
+   ],
+   "HFA 045": [
+    "MAY"
+   ],
+   "HFA 048": [
+    "FALL"
+   ],
+   "HFA 060": [
+    "MAY"
+   ],
+   "HFA 066": [
+    "FALL"
+   ],
+   "HFA 067": [
+    "FALL",
+    "WINTER"
+   ],
+   "HFA 074": [
+    "FALL",
+    "WINTER"
+   ],
+   "HFA 076": [
+    "FALL",
+    "WINTER"
+   ],
+   "HFA 077": [
+    "FALL",
+    "WINTER"
+   ],
+   "HFA 096": [
+    "MAY"
+   ],
+   "HIS 162": [
+    "WINTER"
+   ],
+   "HIS 167": [
+    "FALL"
+   ],
+   "HIS 171": [
+    "FALL"
+   ],
+   "HIS 172": [
+    "FALL"
+   ],
+   "HIS 217": [
+    "FALL"
+   ],
+   "HIS 223": [
+    "WINTER"
+   ],
+   "HIS 224": [
+    "MAY"
+   ],
+   "HIS 230": [
+    "FALL"
+   ],
+   "HIS 231": [
+    "WINTER"
+   ],
+   "HIS 232": [
+    "FALL",
+    "WINTER"
+   ],
+   "HIS 236": [
+    "MAY"
+   ],
+   "HIS 242": [
+    "FALL"
+   ],
+   "HIS 251": [
+    "FALL"
+   ],
+   "HIS 260": [
+    "MAY",
+    "WINTER"
+   ],
+   "HIS 264": [
+    "WINTER"
+   ],
+   "HIS 266": [
+    "FALL"
+   ],
+   "HIS 330": [
+    "FALL"
+   ],
+   "HIS 334": [
+    "WINTER"
+   ],
+   "HIS 335": [
+    "FALL"
+   ],
+   "HIS 360": [
+    "FALL",
+    "WINTER"
+   ],
+   "HIS 372": [
+    "WINTER"
+   ],
+   "HIS 457": [
+    "FALL"
+   ],
+   "HIS 471": [
+    "FALL"
+   ],
+   "HMS 231": [
+    "WINTER"
+   ],
+   "HMS 324": [
+    "FALL"
+   ],
+   "HMS 325": [
+    "WINTER"
+   ],
+   "HMS 457": [
+    "FALL"
+   ],
+   "ID 101": [
+    "FALL"
+   ],
+   "INS 161": [
+    "FALL",
+    "WINTER"
+   ],
+   "INS 461": [
+    "WINTER"
+   ],
+   "KIP 161": [
+    "WINTER"
+   ],
+   "KIP 162": [
+    "FALL"
+   ],
+   "KIP 186": [
+    "WINTER"
+   ],
+   "KIP 215": [
+    "FALL"
+   ],
+   "KIP 225": [
+    "WINTER"
+   ],
+   "KIP 230": [
+    "WINTER"
+   ],
+   "KIP 260": [
+    "MAY"
+   ],
+   "KIP 322": [
+    "MAY"
+   ],
+   "KIP 323": [
+    "FALL"
+   ],
+   "KIP 324": [
+    "MAY"
+   ],
+   "KIP 326": [
+    "WINTER"
+   ],
+   "KIP 327": [
+    "FALL"
+   ],
+   "KIP 345": [
+    "FALL"
+   ],
+   "KIP 355": [
+    "WINTER"
+   ],
+   "KIP 356": [
+    "FALL",
+    "MAY",
+    "WINTER"
+   ],
+   "KIP 357": [
+    "FALL"
+   ],
+   "KIP 360": [
+    "MAY",
+    "WINTER"
+   ],
+   "KIP 461": [
+    "FALL"
+   ],
+   "KIP 462": [
+    "FALL"
+   ],
+   "KIP 463": [
+    "WINTER"
+   ],
+   "LAT 115": [
+    "FALL"
+   ],
+   "LAT 116": [
+    "WINTER"
+   ],
+   "LAT 217": [
+    "FALL"
+   ],
+   "LAT 218": [
+    "WINTER"
+   ],
+   "MAT 101": [
+    "FALL",
+    "WINTER"
+   ],
+   "MAT 113": [
+    "FALL",
+    "WINTER"
+   ],
+   "MAT 121": [
+    "FALL",
+    "WINTER"
+   ],
+   "MAT 122": [
+    "WINTER"
+   ],
+   "MAT 212": [
+    "WINTER"
+   ],
+   "MAT 217": [
+    "FALL",
+    "MAY",
+    "WINTER"
+   ],
+   "MAT 220": [
+    "MAY"
+   ],
+   "MAT 243": [
+    "FALL"
+   ],
+   "MAT 260": [
+    "WINTER"
+   ],
+   "MAT 311": [
+    "MAY"
+   ],
+   "MAT 324": [
+    "WINTER"
+   ],
+   "MAT 327": [
+    "FALL"
+   ],
+   "MAT 337": [
+    "FALL"
+   ],
+   "MAT 496": [
+    "WINTER"
+   ],
+   "MUS 001": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 002": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 003": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 071": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 073": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 074": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 101": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 102": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 103": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 104": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 112": [
+    "MAY"
+   ],
+   "MUS 121": [
+    "FALL"
+   ],
+   "MUS 122": [
+    "WINTER"
+   ],
+   "MUS 301": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 303": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 304": [
+    "FALL",
+    "WINTER"
+   ],
+   "MUS 325": [
+    "MAY"
+   ],
+   "NUR 111": [
+    "FALL"
+   ],
+   "NUR 310": [
+    "WINTER"
+   ],
+   "NUR 311": [
+    "WINTER"
+   ],
+   "NUR 312": [
+    "FALL"
+   ],
+   "NUR 313": [
+    "WINTER"
+   ],
+   "NUR 314": [
+    "FALL"
+   ],
+   "NUR 315": [
+    "FALL"
+   ],
+   "NUR 316": [
+    "WINTER"
+   ],
+   "NUR 462": [
+    "MAY"
+   ],
+   "PHI 163": [
+    "WINTER"
+   ],
+   "PHI 165": [
+    "FALL"
+   ],
+   "PHI 167": [
+    "FALL",
+    "WINTER"
+   ],
+   "PHI 224": [
+    "WINTER"
+   ],
+   "PHI 225": [
+    "FALL"
+   ],
+   "PHI 234": [
+    "FALL",
+    "MAY"
+   ],
+   "PHI 260": [
+    "WINTER"
+   ],
+   "PHI 351": [
+    "FALL"
+   ],
+   "PHI 471": [
+    "FALL"
+   ],
+   "PHY 161": [
+    "FALL"
+   ],
+   "PHY 162": [
+    "FALL"
+   ],
+   "PHY 185": [
+    "WINTER"
+   ],
+   "PHY 186": [
+    "WINTER"
+   ],
+   "PHY 226": [
+    "MAY"
+   ],
+   "PHY 245": [
+    "FALL"
+   ],
+   "PHY 320": [
+    "FALL"
+   ],
+   "PHY 332": [
+    "WINTER"
+   ],
+   "PHY 340": [
+    "WINTER"
+   ],
+   "PHY 432": [
+    "MAY"
+   ],
+   "PLS 161": [
+    "FALL",
+    "WINTER"
+   ],
+   "PLS 163": [
+    "MAY"
+   ],
+   "PLS 212": [
+    "MAY"
+   ],
+   "PLS 213": [
+    "WINTER"
+   ],
+   "PLS 222": [
+    "WINTER"
+   ],
+   "PLS 225": [
+    "FALL"
+   ],
+   "PLS 231": [
+    "FALL"
+   ],
+   "PLS 232": [
+    "WINTER"
+   ],
+   "PLS 235": [
+    "WINTER"
+   ],
+   "PLS 239": [
+    "FALL"
+   ],
+   "PLS 322": [
+    "WINTER"
+   ],
+   "PLS 325": [
+    "FALL"
+   ],
+   "PLS 326": [
+    "FALL"
+   ],
+   "PLS 327": [
+    "MAY"
+   ],
+   "PLS 335": [
+    "WINTER"
+   ],
+   "PLS 357": [
+    "FALL"
+   ],
+   "PLS 461": [
+    "FALL"
+   ],
+   "PSY 111": [
+    "FALL",
+    "WINTER"
+   ],
+   "PSY 162": [
+    "FALL"
+   ],
+   "PSY 164": [
+    "WINTER"
+   ],
+   "PSY 217": [
+    "FALL"
+   ],
+   "PSY 220": [
+    "FALL",
+    "WINTER"
+   ],
+   "PSY 231": [
+    "FALL",
+    "WINTER"
+   ],
+   "PSY 234": [
+    "WINTER"
+   ],
+   "PSY 243": [
+    "FALL"
+   ],
+   "PSY 244": [
+    "FALL"
+   ],
+   "PSY 247": [
+    "FALL",
+    "WINTER"
+   ],
+   "PSY 250": [
+    "MAY"
+   ],
+   "PSY 260": [
+    "MAY"
+   ],
+   "PSY 309": [
+    "FALL"
+   ],
+   "PSY 332": [
+    "WINTER"
+   ],
+   "PSY 333": [
+    "FALL"
+   ],
+   "PSY 334": [
+    "WINTER"
+   ],
+   "PSY 336": [
+    "FALL"
+   ],
+   "PSY 346": [
+    "WINTER"
+   ],
+   "PSY 347": [
+    "MAY"
+   ],
+   "PSY 357": [
+    "FALL"
+   ],
+   "PSY 401": [
+    "FALL"
+   ],
+   "PSY 462": [
+    "WINTER"
+   ],
+   "SJ 161": [
+    "WINTER"
+   ],
+   "SJ 257": [
+    "FALL"
+   ],
+   "SJ 260": [
+    "MAY"
+   ],
+   "SJ 402": [
+    "FALL"
+   ],
+   "SJ 403": [
+    "WINTER"
+   ],
+   "SJ 412": [
+    "FALL",
+    "WINTER"
+   ],
+   "SMGT 216": [
+    "FALL",
+    "WINTER"
+   ],
+   "SMGT 320": [
+    "FALL"
+   ],
+   "SMGT 332": [
+    "MAY"
+   ],
+   "SMGT 357": [
+    "FALL"
+   ],
+   "SOC 164": [
+    "FALL",
+    "WINTER"
+   ],
+   "SOC 217": [
+    "WINTER"
+   ],
+   "SOC 228": [
+    "FALL"
+   ],
+   "SOC 235": [
+    "FALL"
+   ],
+   "SOC 238": [
+    "WINTER"
+   ],
+   "SOC 241": [
+    "MAY"
+   ],
+   "SOC 318": [
+    "WINTER"
+   ],
+   "SOC 320": [
+    "FALL"
+   ],
+   "SOC 328": [
+    "FALL"
+   ],
+   "SOC 330": [
+    "FALL"
+   ],
+   "SOC 336": [
+    "FALL"
+   ],
+   "SOC 338": [
+    "WINTER"
+   ],
+   "SOC 461": [
+    "WINTER"
+   ],
+   "SPA 115": [
+    "FALL"
+   ],
+   "SPA 116": [
+    "FALL",
+    "WINTER"
+   ],
+   "SPA 217": [
+    "FALL",
+    "WINTER"
+   ],
+   "SPA 219": [
+    "FALL",
+    "WINTER"
+   ],
+   "SPA 228": [
+    "WINTER"
+   ],
+   "SPA 229": [
+    "MAY"
+   ],
+   "SPA 231": [
+    "FALL",
+    "WINTER"
+   ],
+   "SPA 319": [
+    "FALL"
+   ],
+   "SPA 320": [
+    "WINTER"
+   ],
+   "SPA 330": [
+    "FALL"
+   ],
+   "SPA 336": [
+    "WINTER"
+   ],
+   "SPA 370": [
+    "FALL"
+   ],
+   "SPA 430": [
+    "FALL"
+   ],
+   "SPA 436": [
+    "WINTER"
+   ],
+   "SPA 457": [
+    "FALL"
+   ],
+   "THR 051": [
+    "FALL",
+    "WINTER"
+   ],
+   "THR 114": [
+    "FALL"
+   ],
+   "THR 115": [
+    "FALL"
+   ],
+   "THR 121": [
+    "FALL"
+   ],
+   "THR 122": [
+    "FALL"
+   ],
+   "THR 216": [
+    "MAY"
+   ],
+   "THR 222": [
+    "WINTER"
+   ],
+   "THR 345": [
+    "WINTER"
+   ],
+   "THR 348": [
+    "MAY"
+   ],
+   "THR 471": [
+    "FALL"
+   ],
+   "THS 173": [
+    "WINTER"
+   ],
+   "THS 226": [
+    "FALL"
+   ],
+   "THS 231": [
+    "WINTER"
+   ],
+   "THS 235": [
+    "FALL"
+   ],
+   "THS 237": [
+    "FALL"
+   ],
+   "THS 239": [
+    "WINTER"
+   ],
+   "THS 241": [
+    "FALL"
+   ],
+   "THS 260": [
+    "MAY"
+   ]
+  }
+ },
+ "sections": {
+  "ANTH 162": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "ANTH 228": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      750,
+      1020
+     ]
+    ]
+   }
+  ],
+  "ANTH 316": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "ANTH 325": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "ANTH 336": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "ARTD 126": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "ARTD 171": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "ARTD 172": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "ARTD 210": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "ARTD 213": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "ARTD 224": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   }
+  ],
+  "ARTD 226": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "ARTD 227": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   },
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      750,
+      885
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "ARTD 236": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   },
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "ARTD 237": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "ARTD 248": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      480,
+      585
+     ]
+    ]
+   },
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "ARTD 310": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "ARTD 313": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "ARTD 326": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "ARTD 327": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   },
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      750,
+      885
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "ARTD 336": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   },
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "ARTD 337": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "ARTD 348": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      480,
+      585
+     ]
+    ]
+   },
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "ARTD 402": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "ARTD 410": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "ARTD 413": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "ARTD 427": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   },
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      750,
+      885
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "ARTD 436": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   },
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "ARTD 437": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "ARTD 448": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      480,
+      585
+     ]
+    ]
+   },
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "ARTD 471": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "ARTH 111": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "ARTH 112": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "ARTH 213": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "ARTH 225": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "ARTH 335": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "ARTH 362": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "ARTH 457": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "AST 165": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   }
+  ],
+  "AST 166": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   }
+  ],
+  "BCH 412": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "BIO 161": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "C",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "D",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "BIO 165": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "BIO 185": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "L",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "BIO 221": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "BIO 223": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      480,
+      750
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "BIO 225": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      480,
+      750
+     ]
+    ]
+   }
+  ],
+  "BIO 231": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "T",
+      480,
+      705
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "T",
+      740,
+      960
+     ]
+    ]
+   }
+  ],
+  "BIO 234": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      480,
+      750
+     ]
+    ]
+   }
+  ],
+  "BIO 314": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   }
+  ],
+  "BIO 315": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "BIO 316": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "BIO 326": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      480,
+      750
+     ]
+    ]
+   }
+  ],
+  "BIO 335": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "BIO 336": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   }
+  ],
+  "BIO 357": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "BIO 462": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "BUSN 211": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "TR",
+      480,
+      585
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "TR",
+      480,
+      585
+     ]
+    ]
+   }
+  ],
+  "BUSN 215": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   }
+  ],
+  "BUSN 216": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "BUSN 260": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      750,
+      885
+     ]
+    ]
+   },
+   {
+    "term": "MAY",
+    "sec": "T",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "BUSN 305": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "R",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "BUSN 307": [
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "T",
+      600,
+      705
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "C",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "T",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "BUSN 319": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "BUSN 320": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "BUSN 322": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "BUSN 323": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "BUSN 325": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "BUSN 327": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "BUSN 329": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "BUSN 331": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      480,
+      615
+     ]
+    ]
+   }
+  ],
+  "BUSN 333": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "BUSN 335": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "BUSN 351": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "BUSN 352": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "BUSN 357": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "C",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "D",
+    "meet": []
+   }
+  ],
+  "BUSN 360": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      480,
+      615
+     ]
+    ]
+   }
+  ],
+  "BUSN 411": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "CHE 161": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "C",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "D",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "CHE 185": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "L",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "CHE 221": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "CHE 222": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "CHE 225": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "CHE 260": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      1020
+     ]
+    ]
+   }
+  ],
+  "CHE 309": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": []
+   }
+  ],
+  "CHE 311": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "CHE 323": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "CHE 325": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "T",
+      740,
+      960
+     ]
+    ]
+   }
+  ],
+  "CHE 341": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "CHE 342": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "CHE 345": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      480,
+      1020
+     ]
+    ]
+   }
+  ],
+  "CHE 409": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "CLA 163": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "CLA 171": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "CLA 172": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "CLA 225": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "CLA 228": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      750,
+      1020
+     ]
+    ]
+   }
+  ],
+  "CLA 251": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "CLA 260": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "CLA 345": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "CLA 351": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      1020
+     ]
+    ]
+   }
+  ],
+  "CLA 401": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "COM 101": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "T",
+      600,
+      705
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "COM 161": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "COM 163": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "COM 164": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "COM 210": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "COM 211": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      480,
+      585
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "COM 212": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "COM 240": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "COM 242": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "COM 243": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "COM 244": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      750,
+      1020
+     ]
+    ]
+   }
+  ],
+  "COM 246": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "COM 250": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      480,
+      750
+     ]
+    ]
+   }
+  ],
+  "COM 251": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "COM 260": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": []
+   }
+  ],
+  "COM 319": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "COM 320": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "COM 324": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "COM 327": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "COM 328": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "COM 330": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "COM 342": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "COM 345": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      885
+     ]
+    ]
+   }
+  ],
+  "COM 346": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "COM 351": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "COM 352": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "COM 357": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "C",
+    "meet": []
+   }
+  ],
+  "COM 461": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "COM 462": [
+   {
+    "term": "FALL",
+    "sec": "DS",
+    "meet": []
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "CS 112": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   },
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      480,
+      750
+     ]
+    ]
+   }
+  ],
+  "CS 160": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "CS 220": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "CS 223": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "CS 229": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      750,
+      1020
+     ]
+    ]
+   }
+  ],
+  "CS 231": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "CS 307": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "CS 315": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "CS 321": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "CS 327": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "CS 328": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      750,
+      1020
+     ]
+    ]
+   }
+  ],
+  "CS 340": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "CS 357": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": []
+   }
+  ],
+  "CS 360": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "CS 461": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "CS 497": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "DSCI 110": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   }
+  ],
+  "DSCI 471": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "ECO 113": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      480,
+      585
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   }
+  ],
+  "ECO 114": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "C",
+    "meet": [
+     [
+      "T",
+      540,
+      720
+     ],
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      480,
+      585
+     ]
+    ]
+   }
+  ],
+  "ECO 161": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "ECO 213": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "ECO 214": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "ECO 221": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "ECO 222": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "ECO 224": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      480,
+      615
+     ]
+    ]
+   }
+  ],
+  "ECO 234": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   },
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "ECO 321": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "ECO 333": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "ECO 461": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "EDU 172": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "EDU 203": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "EDU 206": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "EDU 207": [
+   {
+    "term": "FALL",
+    "sec": "DS",
+    "meet": []
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "EDU 213": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": []
+   }
+  ],
+  "EDU 221": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "EDU 240": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "EDU 241": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "EDU 255": [
+   {
+    "term": "FALL",
+    "sec": "DS",
+    "meet": []
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "EDU 256": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "EDU 302": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      480,
+      585
+     ]
+    ]
+   }
+  ],
+  "EDU 304": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      480,
+      585
+     ]
+    ]
+   }
+  ],
+  "EDU 305": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "EDU 307": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "EDU 308": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "EDU 310": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      480,
+      1020
+     ]
+    ]
+   }
+  ],
+  "EDU 312": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      480,
+      1020
+     ]
+    ]
+   }
+  ],
+  "EDU 314": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "EDU 315": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "EDU 333": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "EDU 336": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "EDU 337": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "EDU 338": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "EDU 341": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "EDU 403": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "EDU 455": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "EDU 456": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "EDU 458": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "EDU 461": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "ENG 172": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "ENG 175": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "ENG 177": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "ENG 178": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "ENG 179": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "ENG 181": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      480,
+      585
+     ]
+    ]
+   }
+  ],
+  "ENG 182": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "ENG 183": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "ENG 186": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      480,
+      585
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "ENG 240": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "ENG 243": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "ENG 244": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "ENG 245": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "ENG 246": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "ENG 251": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "ENG 252": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "ENG 253": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "ENG 322": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "ENG 327": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "ENG 343": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "ENG 348": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "ENG 354": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "ENG 358": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "T",
+      1110,
+      1320
+     ]
+    ]
+   }
+  ],
+  "ENG 461": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "ENG 471": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "ENGR 101": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "F",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "ENGR 190": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   }
+  ],
+  "ENGR 226": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "ENGR 250": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "ENGR 263": [
+   {
+    "term": "FALL",
+    "sec": "DS",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "ENGR 302": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "T",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "ENGR 311": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "ENGR 315": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "ENGR 316": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "ENGR 321": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "ENGR 325": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "ENGR 339": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "ENGR 347": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "ENGR 357": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "AA",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "BB",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "C",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "D",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "E",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "F",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "G",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "H",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "I",
+    "meet": []
+   }
+  ],
+  "ENGR 401": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "R",
+      480,
+      585
+     ]
+    ]
+   }
+  ],
+  "ENGR 408": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "R",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "ENGR 409": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "R",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "ENGR 414": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "ENGR 471": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "ENV 201": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "M",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "ENV 265": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "ENV 401": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "M",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "ENV 471": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "FRE 115": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "FRE 116": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "FRE 161": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "FRE 217": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "FRE 218": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "FRE 222": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MWF",
+      615,
+      750
+     ],
+     [
+      "TR",
+      615,
+      1020
+     ]
+    ]
+   }
+  ],
+  "FRE 240": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "FRE 312": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MWF",
+      615,
+      750
+     ],
+     [
+      "TR",
+      615,
+      1020
+     ]
+    ]
+   }
+  ],
+  "FY 101": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "AA",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MW",
+      880,
+      950
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "BB",
+    "meet": [
+     [
+      "MW",
+      880,
+      950
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "C",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "CC",
+    "meet": [
+     [
+      "MW",
+      880,
+      950
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "D",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "DD",
+    "meet": [
+     [
+      "MW",
+      880,
+      950
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "E",
+    "meet": [
+     [
+      "MW",
+      880,
+      950
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "EE",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "F",
+    "meet": [
+     [
+      "MW",
+      880,
+      950
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "FF",
+    "meet": [
+     [
+      "MW",
+      880,
+      950
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "G",
+    "meet": [
+     [
+      "MW",
+      880,
+      950
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "GG",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "H",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "HH",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "I",
+    "meet": [
+     [
+      "MW",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "GEO 167": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "GEO 222": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "GEO 235": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "GEO 240": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      480,
+      1020
+     ]
+    ]
+   }
+  ],
+  "GEO 307": [
+   {
+    "term": "FALL",
+    "sec": "DS",
+    "meet": []
+   }
+  ],
+  "GEO 327": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "GEO 334": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "GEO 360": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "GER 115": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "GER 116": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "GER 217": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "GER 218": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "GER 226": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": []
+   }
+  ],
+  "GER 248": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "GER 260": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "GER 326": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": []
+   }
+  ],
+  "GER 348": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "GER 360": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "GNDS 471": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "GRE 115": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "GRE 116": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "GRE 217": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "GRE 218": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "HF 101": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "HF 105": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "HFA 028": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "HFA 030": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "HFA 031": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": []
+   }
+  ],
+  "HFA 032": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": []
+   }
+  ],
+  "HFA 033": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "HFA 034": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "HFA 035": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "HFA 036": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": []
+   }
+  ],
+  "HFA 037": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "HFA 038": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": []
+   }
+  ],
+  "HFA 039": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "HFA 040": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": []
+   }
+  ],
+  "HFA 045": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      885,
+      1020
+     ]
+    ]
+   }
+  ],
+  "HFA 048": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "HFA 060": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      885,
+      1020
+     ]
+    ]
+   }
+  ],
+  "HFA 066": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "HFA 067": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "HFA 074": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "HFA 076": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "HFA 077": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "HFA 096": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      885,
+      1020
+     ]
+    ]
+   }
+  ],
+  "HIS 162": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "HIS 167": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "HIS 171": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "HIS 172": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   }
+  ],
+  "HIS 217": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "HIS 223": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "HIS 224": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "HIS 230": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "HIS 231": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "HIS 232": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "HIS 236": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ],
+     [
+      "MW",
+      750,
+      1020
+     ]
+    ]
+   }
+  ],
+  "HIS 242": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "HIS 251": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "HIS 260": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      750,
+      885
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "HIS 264": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "HIS 266": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "HIS 330": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "HIS 334": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "HIS 335": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "HIS 360": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "HIS 372": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      480,
+      585
+     ]
+    ]
+   }
+  ],
+  "HIS 457": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "HIS 471": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": []
+   }
+  ],
+  "HMS 231": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "HMS 324": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "HMS 325": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "HMS 457": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "C",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "D",
+    "meet": []
+   }
+  ],
+  "ID 101": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "R",
+      960,
+      1030
+     ]
+    ]
+   }
+  ],
+  "INS 161": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "INS 461": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "KIP 161": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "KIP 162": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      480,
+      585
+     ]
+    ]
+   }
+  ],
+  "KIP 186": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "T",
+      480,
+      705
+     ]
+    ]
+   }
+  ],
+  "KIP 215": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "KIP 225": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "KIP 230": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "KIP 260": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      750,
+      885
+     ]
+    ]
+   }
+  ],
+  "KIP 322": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "KIP 323": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "KIP 324": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      750,
+      1020
+     ]
+    ]
+   }
+  ],
+  "KIP 326": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   }
+  ],
+  "KIP 327": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "KIP 345": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   }
+  ],
+  "KIP 355": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "KIP 356": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": []
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "KIP 357": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "AA",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "BB",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "C",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "CC",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "D",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "E",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "F",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "G",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "H",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "I",
+    "meet": []
+   }
+  ],
+  "KIP 360": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      750,
+      885
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "KIP 461": [
+   {
+    "term": "FALL",
+    "sec": "DS",
+    "meet": []
+   }
+  ],
+  "KIP 462": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "KIP 463": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "LAT 115": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "LAT 116": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "LAT 217": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "LAT 218": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "MAT 101": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "MAT 113": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "MAT 121": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "MAT 122": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "MAT 212": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "MAT 217": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   },
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      480,
+      750
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "L",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "M",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "MAT 220": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      885
+     ]
+    ]
+   }
+  ],
+  "MAT 243": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   }
+  ],
+  "MAT 260": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "MAT 311": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "MAT 324": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "MAT 327": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "MAT 337": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "MAT 496": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "MUS 001": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MW",
+      960,
+      1010
+     ],
+     [
+      "R",
+      970,
+      1020
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "C",
+    "meet": [
+     [
+      "R",
+      1030,
+      1085
+     ],
+     [
+      "T",
+      1140,
+      1250
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MW",
+      960,
+      1010
+     ],
+     [
+      "R",
+      970,
+      1020
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "L",
+    "meet": [
+     [
+      "R",
+      1030,
+      1085
+     ],
+     [
+      "T",
+      1140,
+      1250
+     ]
+    ]
+   }
+  ],
+  "MUS 002": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MW",
+      1020,
+      1095
+     ],
+     [
+      "R",
+      1025,
+      1095
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "R",
+      960,
+      1010
+     ],
+     [
+      "T",
+      960,
+      1070
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MW",
+      1020,
+      1095
+     ],
+     [
+      "R",
+      1025,
+      1095
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "R",
+      960,
+      1010
+     ],
+     [
+      "T",
+      960,
+      1070
+     ]
+    ]
+   }
+  ],
+  "MUS 003": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "C",
+    "meet": []
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": []
+   },
+   {
+    "term": "WINTER",
+    "sec": "L",
+    "meet": []
+   }
+  ],
+  "MUS 071": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "MUS 073": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "MUS 074": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "MUS 101": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MW",
+      960,
+      1010
+     ],
+     [
+      "R",
+      970,
+      1020
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MW",
+      960,
+      1010
+     ],
+     [
+      "R",
+      970,
+      1020
+     ]
+    ]
+   }
+  ],
+  "MUS 102": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MW",
+      1020,
+      1095
+     ],
+     [
+      "R",
+      1025,
+      1095
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MW",
+      1020,
+      1095
+     ],
+     [
+      "R",
+      1025,
+      1095
+     ]
+    ]
+   }
+  ],
+  "MUS 103": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "R",
+      960,
+      1010
+     ],
+     [
+      "T",
+      960,
+      1070
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "R",
+      960,
+      1010
+     ],
+     [
+      "T",
+      960,
+      1070
+     ]
+    ]
+   }
+  ],
+  "MUS 104": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "R",
+      1030,
+      1085
+     ],
+     [
+      "T",
+      1140,
+      1250
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "R",
+      1030,
+      1085
+     ],
+     [
+      "T",
+      1140,
+      1250
+     ]
+    ]
+   }
+  ],
+  "MUS 112": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      750,
+      885
+     ]
+    ]
+   }
+  ],
+  "MUS 121": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "MUS 122": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "R",
+      740,
+      845
+     ],
+     [
+      "T",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "MUS 301": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "MUS 303": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "MUS 304": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "MUS 325": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "NUR 111": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "NUR 310": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "NUR 311": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "NUR 312": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "NUR 313": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "NUR 314": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "NUR 315": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "NUR 316": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "NUR 462": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": []
+   }
+  ],
+  "PHI 163": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "L",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "PHI 165": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "PHI 167": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "C",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "L",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "PHI 224": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "PHI 225": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "PHI 234": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   },
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "PHI 260": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "PHI 351": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "PHI 471": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "PHY 161": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "PHY 162": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "PHY 185": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "PHY 186": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "PHY 226": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": []
+   }
+  ],
+  "PHY 245": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "PHY 320": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "PHY 332": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "PHY 340": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "PHY 432": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "PLS 161": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "C",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "PLS 163": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      750,
+      1020
+     ]
+    ]
+   }
+  ],
+  "PLS 212": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "PLS 213": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "PLS 222": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "PLS 225": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "PLS 231": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "PLS 232": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "PLS 235": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "PLS 239": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "PLS 322": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "PLS 325": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "PLS 326": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   }
+  ],
+  "PLS 327": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": []
+   }
+  ],
+  "PLS 335": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "PLS 357": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "PLS 461": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "PSY 111": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "C",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      480,
+      550
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "PSY 162": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "PSY 164": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "PSY 217": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "PSY 220": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      480,
+      585
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      480,
+      585
+     ]
+    ]
+   }
+  ],
+  "PSY 231": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "PSY 234": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "PSY 243": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "PSY 244": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "PSY 247": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "PSY 250": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      480,
+      750
+     ]
+    ]
+   }
+  ],
+  "PSY 260": [
+   {
+    "term": "MAY",
+    "sec": "T",
+    "meet": [
+     [
+      "MTWRF",
+      750,
+      885
+     ]
+    ]
+   },
+   {
+    "term": "MAY",
+    "sec": "U",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "PSY 309": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "PSY 332": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "PSY 333": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "PSY 334": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "PSY 336": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "PSY 346": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "PSY 347": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "PSY 357": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": []
+   }
+  ],
+  "PSY 401": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "PSY 462": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "SJ 161": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "SJ 257": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "AA",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "BB",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "C",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "D",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "E",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "F",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "G",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "H",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "I",
+    "meet": []
+   }
+  ],
+  "SJ 260": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      750,
+      885
+     ]
+    ]
+   }
+  ],
+  "SJ 402": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "T",
+      1110,
+      1230
+     ]
+    ]
+   }
+  ],
+  "SJ 403": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "T",
+      1110,
+      1230
+     ]
+    ]
+   }
+  ],
+  "SJ 412": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "T",
+      1110,
+      1320
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "T",
+      1110,
+      1320
+     ]
+    ]
+   }
+  ],
+  "SMGT 216": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "SMGT 320": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "SMGT 332": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      480,
+      615
+     ]
+    ]
+   }
+  ],
+  "SMGT 357": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "SOC 164": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "C",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "L",
+    "meet": [
+     [
+      "TR",
+      480,
+      585
+     ]
+    ]
+   }
+  ],
+  "SOC 217": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "SOC 228": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "SOC 235": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "SOC 238": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "SOC 241": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      750,
+      885
+     ]
+    ]
+   }
+  ],
+  "SOC 318": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "SOC 320": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "SOC 328": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "SOC 330": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "SOC 336": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "SOC 338": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "SOC 461": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "SPA 115": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "C",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "SPA 116": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "L",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "SPA 217": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "SPA 219": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "SPA 228": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "SPA 229": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": []
+   }
+  ],
+  "SPA 231": [
+   {
+    "term": "FALL",
+    "sec": "DS",
+    "meet": []
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "SPA 319": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "DS",
+    "meet": []
+   }
+  ],
+  "SPA 320": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      640,
+      710
+     ]
+    ]
+   }
+  ],
+  "SPA 330": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "SPA 336": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "SPA 370": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": []
+   }
+  ],
+  "SPA 430": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "SPA 436": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   }
+  ],
+  "SPA 457": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": []
+   }
+  ],
+  "THR 051": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   },
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": []
+   }
+  ],
+  "THR 114": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      720,
+      790
+     ]
+    ]
+   }
+  ],
+  "THR 115": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "M",
+      1110,
+      1320
+     ]
+    ]
+   }
+  ],
+  "THR 121": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   }
+  ],
+  "THR 122": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "THR 216": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      750,
+      885
+     ]
+    ]
+   }
+  ],
+  "THR 222": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "THR 345": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "THR 348": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": [
+     [
+      "MTWRF",
+      615,
+      750
+     ]
+    ]
+   }
+  ],
+  "THR 471": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": []
+   }
+  ],
+  "THS 173": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "THS 226": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "TR",
+      740,
+      845
+     ]
+    ]
+   }
+  ],
+  "THS 231": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "THS 235": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "THS 237": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      560,
+      630
+     ]
+    ]
+   },
+   {
+    "term": "FALL",
+    "sec": "B",
+    "meet": [
+     [
+      "MWF",
+      880,
+      950
+     ]
+    ]
+   }
+  ],
+  "THS 239": [
+   {
+    "term": "WINTER",
+    "sec": "J",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ]
+   },
+   {
+    "term": "WINTER",
+    "sec": "K",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ]
+   }
+  ],
+  "THS 241": [
+   {
+    "term": "FALL",
+    "sec": "A",
+    "meet": [
+     [
+      "MWF",
+      800,
+      870
+     ]
+    ]
+   }
+  ],
+  "THS 260": [
+   {
+    "term": "MAY",
+    "sec": "S",
+    "meet": []
+   }
+  ]
+ },
+ "labs": {
+  "AST 165": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "R",
+      1170,
+      1260
+     ]
+    ],
+    "parent": "J"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J2",
+    "meet": [
+     [
+      "R",
+      1260,
+      1350
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "AST 166": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "R",
+      740,
+      845
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "FALL",
+    "sec": "A2",
+    "meet": [
+     [
+      "R",
+      855,
+      960
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "BIO 161": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "T",
+      480,
+      585
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "FALL",
+    "sec": "B1",
+    "meet": [
+     [
+      "T",
+      480,
+      585
+     ]
+    ],
+    "parent": "B"
+   },
+   {
+    "term": "FALL",
+    "sec": "C1",
+    "meet": [
+     [
+      "T",
+      740,
+      845
+     ]
+    ],
+    "parent": "C"
+   },
+   {
+    "term": "FALL",
+    "sec": "D1",
+    "meet": [
+     [
+      "T",
+      600,
+      705
+     ]
+    ],
+    "parent": "D"
+   },
+   {
+    "term": "FALL",
+    "sec": "D2",
+    "meet": [
+     [
+      "T",
+      740,
+      845
+     ]
+    ],
+    "parent": "D"
+   }
+  ],
+  "BIO 165": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "R",
+      855,
+      960
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "BIO 185": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "T",
+      740,
+      960
+     ]
+    ],
+    "parent": "J"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J2",
+    "meet": [
+     [
+      "T",
+      740,
+      960
+     ]
+    ],
+    "parent": "J"
+   },
+   {
+    "term": "WINTER",
+    "sec": "K1",
+    "meet": [
+     [
+      "T",
+      480,
+      705
+     ]
+    ],
+    "parent": "K"
+   },
+   {
+    "term": "WINTER",
+    "sec": "K2",
+    "meet": [
+     [
+      "T",
+      480,
+      705
+     ]
+    ],
+    "parent": "K"
+   },
+   {
+    "term": "WINTER",
+    "sec": "L1",
+    "meet": [
+     [
+      "R",
+      480,
+      705
+     ]
+    ],
+    "parent": "L"
+   }
+  ],
+  "BIO 221": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "T",
+      480,
+      585
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "FALL",
+    "sec": "A2",
+    "meet": [
+     [
+      "T",
+      600,
+      705
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "FALL",
+    "sec": "A3",
+    "meet": [
+     [
+      "T",
+      740,
+      845
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "FALL",
+    "sec": "A4",
+    "meet": [
+     [
+      "T",
+      855,
+      960
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "BIO 223": [
+   {
+    "term": "MAY",
+    "sec": "S1",
+    "meet": [
+     [
+      "MTWRF",
+      750,
+      1020
+     ]
+    ],
+    "parent": "S"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "T",
+      740,
+      960
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "BIO 225": [
+   {
+    "term": "MAY",
+    "sec": "S1",
+    "meet": [
+     [
+      "MTWRF",
+      750,
+      1020
+     ]
+    ],
+    "parent": "S"
+   }
+  ],
+  "BIO 231": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "R",
+      480,
+      705
+     ]
+    ],
+    "parent": "J"
+   },
+   {
+    "term": "WINTER",
+    "sec": "K1",
+    "meet": [
+     [
+      "R",
+      740,
+      960
+     ]
+    ],
+    "parent": "K"
+   }
+  ],
+  "BIO 234": [
+   {
+    "term": "MAY",
+    "sec": "S1",
+    "meet": [
+     [
+      "MTWRF",
+      750,
+      1020
+     ]
+    ],
+    "parent": "S"
+   }
+  ],
+  "BIO 314": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "R",
+      480,
+      705
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "BIO 315": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "T",
+      740,
+      960
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "BIO 316": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "R",
+      740,
+      960
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "BIO 326": [
+   {
+    "term": "MAY",
+    "sec": "S1",
+    "meet": [
+     [
+      "MTWRF",
+      750,
+      1020
+     ]
+    ],
+    "parent": "S"
+   }
+  ],
+  "BIO 335": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "R",
+      740,
+      960
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "BIO 336": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "R",
+      740,
+      960
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "BIO 462": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "R",
+      480,
+      585
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "FALL",
+    "sec": "A2",
+    "meet": [
+     [
+      "R",
+      600,
+      705
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "CHE 161": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "T",
+      800,
+      950
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "FALL",
+    "sec": "B1",
+    "meet": [
+     [
+      "W",
+      800,
+      950
+     ]
+    ],
+    "parent": "B"
+   },
+   {
+    "term": "FALL",
+    "sec": "C1",
+    "meet": [
+     [
+      "T",
+      640,
+      790
+     ]
+    ],
+    "parent": "C"
+   },
+   {
+    "term": "FALL",
+    "sec": "D1",
+    "meet": [
+     [
+      "R",
+      480,
+      630
+     ]
+    ],
+    "parent": "D"
+   },
+   {
+    "term": "FALL",
+    "sec": "E1",
+    "meet": [
+     [
+      "R",
+      800,
+      950
+     ]
+    ],
+    "parent": null
+   }
+  ],
+  "CHE 185": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "T",
+      800,
+      950
+     ]
+    ],
+    "parent": "J"
+   },
+   {
+    "term": "WINTER",
+    "sec": "K1",
+    "meet": [
+     [
+      "T",
+      480,
+      705
+     ]
+    ],
+    "parent": "K"
+   },
+   {
+    "term": "WINTER",
+    "sec": "L1",
+    "meet": [
+     [
+      "T",
+      740,
+      960
+     ]
+    ],
+    "parent": "L"
+   },
+   {
+    "term": "WINTER",
+    "sec": "M1",
+    "meet": [
+     [
+      "R",
+      740,
+      960
+     ]
+    ],
+    "parent": null
+   }
+  ],
+  "CHE 221": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "T",
+      480,
+      705
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "FALL",
+    "sec": "A2",
+    "meet": [
+     [
+      "T",
+      740,
+      960
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "FALL",
+    "sec": "A3",
+    "meet": [
+     [
+      "R",
+      480,
+      705
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "FALL",
+    "sec": "A4",
+    "meet": [
+     [
+      "R",
+      740,
+      960
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "CHE 222": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "T",
+      740,
+      960
+     ]
+    ],
+    "parent": "J"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J2",
+    "meet": [
+     [
+      "R",
+      480,
+      705
+     ]
+    ],
+    "parent": "J"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J3",
+    "meet": [
+     [
+      "R",
+      740,
+      960
+     ]
+    ],
+    "parent": "J"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J4",
+    "meet": [
+     [
+      "T",
+      480,
+      705
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "CHE 225": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "T",
+      740,
+      960
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "CHE 311": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "R",
+      740,
+      960
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "CHE 323": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "R",
+      480,
+      705
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "CHE 325": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "R",
+      740,
+      960
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "CHE 342": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "R",
+      480,
+      705
+     ]
+    ],
+    "parent": "J"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J2",
+    "meet": [
+     [
+      "R",
+      740,
+      960
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "CS 220": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "R",
+      740,
+      845
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "R",
+      480,
+      585
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "CS 223": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "R",
+      740,
+      845
+     ]
+    ],
+    "parent": "J"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J2",
+    "meet": [
+     [
+      "R",
+      855,
+      960
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "CS 321": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "TR",
+      855,
+      960
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "CS 327": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "T",
+      855,
+      960
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "ENGR 101": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "R",
+      740,
+      845
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "FALL",
+    "sec": "A2",
+    "meet": [
+     [
+      "R",
+      740,
+      845
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "ENGR 190": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "R",
+      600,
+      705
+     ]
+    ],
+    "parent": "J"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J2",
+    "meet": [
+     [
+      "R",
+      740,
+      845
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "ENGR 250": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "R",
+      600,
+      705
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "FALL",
+    "sec": "A2",
+    "meet": [
+     [
+      "R",
+      480,
+      585
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "ENGR 311": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "R",
+      600,
+      705
+     ]
+    ],
+    "parent": "J"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J2",
+    "meet": [
+     [
+      "R",
+      740,
+      845
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "ENGR 315": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "T",
+      480,
+      585
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "ENGR 316": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "T",
+      600,
+      705
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "ENGR 321": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "T",
+      740,
+      845
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "ENGR 325": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "T",
+      740,
+      845
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "ENGR 347": [
+   {
+    "term": "MAY",
+    "sec": "S1",
+    "meet": [
+     [
+      "MTWRF",
+      885,
+      1020
+     ]
+    ],
+    "parent": "S"
+   }
+  ],
+  "ENGR 414": [
+   {
+    "term": "WINTER",
+    "sec": "L1",
+    "meet": [
+     [
+      "T",
+      855,
+      960
+     ]
+    ],
+    "parent": null
+   }
+  ],
+  "ENV 265": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "T",
+      855,
+      960
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "GEO 167": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "T",
+      600,
+      705
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "FALL",
+    "sec": "A2",
+    "meet": [
+     [
+      "T",
+      855,
+      960
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "T",
+      600,
+      705
+     ]
+    ],
+    "parent": "J"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J2",
+    "meet": [
+     [
+      "T",
+      855,
+      960
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "GEO 222": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "T",
+      740,
+      845
+     ]
+    ],
+    "parent": "J"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J2",
+    "meet": [
+     [
+      "T",
+      855,
+      960
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "GEO 235": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "R",
+      740,
+      845
+     ]
+    ],
+    "parent": "J"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J2",
+    "meet": [
+     [
+      "R",
+      855,
+      960
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "GEO 327": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "R",
+      600,
+      705
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "GEO 334": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "T",
+      600,
+      705
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "GEO 360": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "R",
+      600,
+      705
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "HMS 324": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "T",
+      740,
+      845
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "KIP 161": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "R",
+      480,
+      585
+     ]
+    ],
+    "parent": "J"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J2",
+    "meet": [
+     [
+      "R",
+      600,
+      705
+     ]
+    ],
+    "parent": "J"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J3",
+    "meet": [
+     [
+      "R",
+      740,
+      845
+     ]
+    ],
+    "parent": "J"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J4",
+    "meet": [
+     [
+      "R",
+      855,
+      960
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "KIP 162": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "TR",
+      600,
+      705
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "KIP 186": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "R",
+      480,
+      705
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "KIP 215": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "T",
+      480,
+      705
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "FALL",
+    "sec": "A2",
+    "meet": [
+     [
+      "T",
+      740,
+      960
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "FALL",
+    "sec": "A3",
+    "meet": [
+     [
+      "R",
+      480,
+      705
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "FALL",
+    "sec": "A4",
+    "meet": [
+     [
+      "R",
+      740,
+      960
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "KIP 230": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "T",
+      480,
+      585
+     ]
+    ],
+    "parent": "J"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J2",
+    "meet": [
+     [
+      "T",
+      600,
+      705
+     ]
+    ],
+    "parent": "J"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J3",
+    "meet": [
+     [
+      "T",
+      740,
+      845
+     ]
+    ],
+    "parent": "J"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J4",
+    "meet": [
+     [
+      "T",
+      855,
+      960
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "KIP 326": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "T",
+      480,
+      585
+     ]
+    ],
+    "parent": "J"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J2",
+    "meet": [
+     [
+      "T",
+      600,
+      705
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "KIP 327": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "R",
+      740,
+      845
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "FALL",
+    "sec": "A2",
+    "meet": [
+     [
+      "R",
+      855,
+      960
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "FALL",
+    "sec": "A3",
+    "meet": [
+     [
+      "R",
+      600,
+      705
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "KIP 345": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "T",
+      480,
+      585
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "FALL",
+    "sec": "A2",
+    "meet": [
+     [
+      "T",
+      600,
+      705
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "KIP 355": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "T",
+      740,
+      845
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "KIP 360": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "T",
+      740,
+      845
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "PHY 161": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "T",
+      600,
+      705
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "FALL",
+    "sec": "A2",
+    "meet": [
+     [
+      "R",
+      600,
+      705
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "PHY 162": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "T",
+      740,
+      845
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "PHY 185": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "T",
+      600,
+      705
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "PHY 186": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "T",
+      740,
+      845
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "PSY 162": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "R",
+      855,
+      960
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "FALL",
+    "sec": "A2",
+    "meet": [
+     [
+      "R",
+      600,
+      705
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "PSY 164": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "T",
+      600,
+      705
+     ]
+    ],
+    "parent": "J"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J2",
+    "meet": [
+     [
+      "T",
+      855,
+      960
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "PSY 220": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "T",
+      855,
+      960
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "T",
+      740,
+      845
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "PSY 332": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "R",
+      740,
+      845
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "PSY 333": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "T",
+      600,
+      705
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "PSY 334": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "R",
+      600,
+      705
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "PSY 336": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "T",
+      600,
+      705
+     ]
+    ],
+    "parent": "A"
+   }
+  ],
+  "PSY 346": [
+   {
+    "term": "WINTER",
+    "sec": "J1",
+    "meet": [
+     [
+      "T",
+      740,
+      845
+     ]
+    ],
+    "parent": "J"
+   }
+  ],
+  "THR 121": [
+   {
+    "term": "FALL",
+    "sec": "A1",
+    "meet": [
+     [
+      "T",
+      740,
+      845
+     ]
+    ],
+    "parent": "A"
+   },
+   {
+    "term": "FALL",
+    "sec": "A2",
+    "meet": [
+     [
+      "R",
+      740,
+      845
+     ]
+    ],
+    "parent": "A"
+   }
+  ]
+ },
+ "has_lab": [
+  "AST 165",
+  "AST 166",
+  "BIO 161",
+  "BIO 165",
+  "BIO 185",
+  "BIO 214",
+  "BIO 221",
+  "BIO 223",
+  "BIO 225",
+  "BIO 227",
+  "BIO 231",
+  "BIO 234",
+  "BIO 235",
+  "BIO 312",
+  "BIO 313",
+  "BIO 314",
+  "BIO 315",
+  "BIO 316",
+  "BIO 317",
+  "BIO 326",
+  "BIO 333",
+  "BIO 335",
+  "BIO 336",
+  "BIO 360",
+  "BIO 462",
+  "CHE 161",
+  "CHE 185",
+  "CHE 221",
+  "CHE 222",
+  "CHE 225",
+  "CHE 260",
+  "CHE 311",
+  "CHE 312",
+  "CHE 323",
+  "CHE 324",
+  "CHE 325",
+  "CHE 342",
+  "CS 220",
+  "CS 223",
+  "CS 321",
+  "CS 327",
+  "ENGR 101",
+  "ENGR 190",
+  "ENGR 250",
+  "ENGR 311",
+  "ENGR 315",
+  "ENGR 316",
+  "ENGR 321",
+  "ENGR 323",
+  "ENGR 325",
+  "ENGR 336",
+  "ENGR 347",
+  "ENGR 350",
+  "ENGR 414",
+  "ENGR 422",
+  "ENV 265",
+  "GEO 161",
+  "GEO 167",
+  "GEO 221",
+  "GEO 222",
+  "GEO 224",
+  "GEO 235",
+  "GEO 236",
+  "GEO 262",
+  "GEO 327",
+  "GEO 334",
+  "GEO 360",
+  "HMS 324",
+  "KIP 161",
+  "KIP 162",
+  "KIP 186",
+  "KIP 215",
+  "KIP 230",
+  "KIP 326",
+  "KIP 327",
+  "KIP 345",
+  "KIP 355",
+  "KIP 360",
+  "MUS 221",
+  "PHY 161",
+  "PHY 162",
+  "PHY 185",
+  "PHY 186",
+  "PSY 162",
+  "PSY 164",
+  "PSY 220",
+  "PSY 332",
+  "PSY 333",
+  "PSY 334",
+  "PSY 336",
+  "PSY 337",
+  "PSY 344",
+  "PSY 346",
+  "THR 121"
+ ]
+}
