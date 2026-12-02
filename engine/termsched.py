@@ -144,6 +144,17 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     MAJOR_SET = set(major)
     WL100 = {c for c in wl if c in courses and int(re.search(r"\d{3}", c).group()[0]) == 1}
 
+    def fy_closed(c):  # every Year 1 term left is one the course does not run in (2026-27 schedule, or its stated terms)
+        for t in T:
+            if t < start or terms[t][1] != 0: continue
+            kind = terms[t][0]
+            if acad_year(terms[t]) == KNOWN_AY and scheduled(c): ok = kind in {NAMES[x] for x in S26.get(c, [])}
+            else:
+                o = OFFER.get(c); lim = o and o.get("terms")
+                ok = kind in {NAMES[x] for x in lim} if lim else kind != "Spring/May"
+            if ok: return False
+        return True
+
     def allowed(c, t):
         kind, yr, cal = terms[t]
         if t < start: return False  # already in the past
@@ -172,7 +183,11 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         if c in LATEST and not dl(LATEST[c] + 1, "the catalogue recommends it by the end of Year 2"): return False
         for r in ORD.get("major_deadlines", []):
             if c in r["courses"] and major_id in r["majors"] and not dl(r["by_year"], f"for this major it is due by the end of Year {r['by_year']} ({r['catalogue'][:70]})"): return False
-        if c in FIRST_YEAR and not dl(1, "the catalogue opens it only to first-year students; ask the department"): return False
+        if c in FIRST_YEAR:
+            if not passed(1) and fy_closed(c):  # Year 1 not over, but no Year 1 term left offers it (e.g. BIO 161 runs only in Fall and the student starts planning in Winter)
+                late[c] = "the catalogue opens it only to first-year students and no Year 1 term left offers it; ask the department whether it may be taken in Year 2"
+                if yr + 1 > 2: return False
+            elif not dl(1, "the catalogue opens it only to first-year students; ask the department"): return False
         for piece in (prereq.get(c) or {}).get("unparsed", []):
             sy = standing_year(piece)
             if sy is not None and yr < sy: return False

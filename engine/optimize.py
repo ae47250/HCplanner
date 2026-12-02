@@ -181,6 +181,11 @@ P.setObjective(P.objective + 0.0003 * pulp.lpSum(x[c] for c in universe if any(_
 # a course that is a prerequisite of one already completed (MAT 113 after MAT 121) is planned only if nothing else will do
 BELOW_DONE = {o: c for c in DONE_SET for g in (PREREQ.get(c) or {}).get("all_of", []) for o in g if isinstance(o, str) and o in x and o not in DONE_SET}
 P.setObjective(P.objective + 0.002 * pulp.lpSum(x[o] for o in BELOW_DONE))
+# a student placed into calculus does not take precalculus or basic math (MAT 113 is "a review of the precalculus topics"; MAT 101
+# is "not open to students with prior credit in MAT113 or MAT121"). Tie-break above the others; it never changes the units used.
+# Found Dec 1 2026: an Economics student placed into calculus got MAT 113 and MAT 121 in the same term.
+if MATH == "calc":
+    P.setObjective(P.objective + 0.003 * pulp.lpSum(x[c] for c in ("MAT 101", "MAT 113") if c in x and c not in DONE_SET))
 
 # BIO 161 is "For prospective pre-health-profession students and natural science majors" (catalogue p.66): it is not
 # picked to fill a Core area unless a program names it; it can still be taken as a prerequisite (e.g. for BIO 221)

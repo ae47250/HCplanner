@@ -452,6 +452,16 @@ def check(plan):
     names = {"FALL": "Fall", "WINTER": "Winter", "MAY": "Spring/May"}
     def late_ok(c, D):  # a "by Year D" rule broken only because its window closed before the first planned term (and flagged)
         return c in LATE and start_year > D
+    def fy_closed(c):  # no Year 1 term left offers a first-year-only course (2026-27 schedule or stated terms); flagged LATE
+        nm = {"FALL": "Fall", "WINTER": "Winter", "MAY": "Spring/May"}
+        for i in range(START, 3):
+            kind = ("Fall", "Winter", "Spring/May")[i]
+            if plan.get("entry_year", 2026) == 2026: ok = kind in {nm[x] for x in S26.get(c, [])}
+            else:
+                lim = (OFF.get(c) or {}).get("terms")
+                ok = kind in {nm[x] for x in lim} if lim else kind != "Spring/May"
+            if ok: return False
+        return True
     for c, i, t in [(c, i, t) for c, (i, t) in when.items()] + [(c, i, terms[i]) for c, i in later_times]:
         if c == "FY 101" or i < 0: continue
         o = OFF.get(c) or {}
@@ -482,7 +492,7 @@ def check(plan):
                 p.append(f"prerequisite order: {c} ({t['kind']} {t['calendar']}) comes before or with its prerequisite {opts}")
         if c.startswith("HFA ") and c not in m_assign and t["year"] != 3 and not late_ok(c, 3): p.append(f"owner rule: Core HFA course {c} should be in Year 3, is in Year {t['year']}")
         if c in kn and "WL" in kn[c] and level(c) == 100 and t["year"] > 2 and not late_ok(c, 2): p.append(f"owner rule: language course {c} should be in Years 1-2, is in Year {t['year']}")
-        if c in {e["course"] for e in EXCL["first_year"]} and t["year"] != 1 and not late_ok(c, 1): p.append(f"term: {c} is open only to first-year students; placed in Year {t['year']}")
+        if c in {e["course"] for e in EXCL["first_year"]} and t["year"] != 1 and not late_ok(c, 1) and not (c in LATE and START < 3 and fy_closed(c) and t["year"] == 2): p.append(f"term: {c} is open only to first-year students; placed in Year {t['year']}")
         for e in EXCL["before"]:
             if c == e["first"] and e["then"] in when and when[e["then"]][0] <= i: p.append(f"order: {c} may not be taken after {e['then']} (catalogue)")
         for r_ in ORDER_RULES.get("program_before", []):

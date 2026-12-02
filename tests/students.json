@@ -663,6 +663,42 @@
     "status": 422,
     "error": "ECO 461 (its prerequisite (ECO 214)"
    }
+  },
+  {
+   "id": "C6",
+   "who": "First-year planning Biology from Winter 2027 after ECO 113, ECO 114, MAT 113 in Fall: BIO 161 (first-year only, Fall only) goes to Year 2 with a warning instead of no plan",
+   "input": {
+    "major": "biology-ba",
+    "math": "basic",
+    "entry_year": 2026,
+    "next_year": 1,
+    "next_term": "Winter",
+    "completed": "ECO 113, ECO 114, MAT 113, FY 101"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "LATE: BIO 161"
+    ]
+   }
+  },
+  {
+   "id": "C7",
+   "who": "Economics first-year placed into calculus, planning from Winter 2027: no precalculus (MAT 113) in the plan",
+   "input": {
+    "major": "economics-ba",
+    "math": "calc",
+    "entry_year": 2026,
+    "next_year": 1,
+    "next_term": "Winter",
+    "completed": "COM 164, ECO 114, SPA 115, FY 101"
+   },
+   "expect": {
+    "status": 200,
+    "not_notes": [
+     "MAT 113"
+    ]
+   }
   }
  ]
 }
