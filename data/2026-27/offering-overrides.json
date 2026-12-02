@@ -53,5 +53,23 @@
     "text": "May be taken junior or senior year.",
     "source": "2026-27 catalogue, PHI 351 course description (line 7569); read as junior standing (planner judgement: the sentence names only the junior and senior years)",
     "source_short": "the catalogue"
+  },
+  "THS 111": {
+    "terms": [
+      "MAY"
+    ],
+    "pattern": "stated_terms",
+    "text": "It is taught during Spring Term and may include off-campus travel.",
+    "source": "2026-27 catalogue, THS 111 course description (line 5517); the offering reader missed 'taught during Spring Term'. Registrar schedule: Spring 2026 section S, not on the 2026-27 schedule.",
+    "source_short": "the catalogue"
+  },
+  "HIS 359": {
+    "terms": [
+      "MAY"
+    ],
+    "pattern": "stated_terms",
+    "text": "An off-campus history course in Florence, Italy, during spring term.",
+    "source": "2026-27 catalogue, HIS 359 course description (line 3955); the offering reader missed 'during spring term'.",
+    "source_short": "the catalogue"
   }
 }
