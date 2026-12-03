@@ -63,15 +63,9 @@ for code, o in load("prerequisite-overrides.json").items():
     PRE[code] = {**PRE[code], "all_of": [g + [o["option"]] if o["add_option_to_group_containing"] in g and o["option"] not in g else g for g in PRE[code]["all_of"]]}
 OFF = load("offerings.json")
 OFF.update({k: v for k, v in load("offering-overrides.json").items() if not k.startswith("_")})
-# catalogue "Not open to students with (prior) credit in Y": X may not come after Y (same term allowed). Read from the course text.
-NOT_OPEN = {}
-for _l in open(os.path.join(D, "catalogue-2026-27.md")).read().split("\n"):
-    _m = re.match(r"^([A-Z]{2,4} \d{3}) ", _l)
-    if not _m: continue
-    for _s in re.findall(r"[^.]*not open to students (?:with|who)[^.]*\.", _l, re.I):
-        _d = _m.group(1).split()[0]
-        _ys = {f"{a or _d} {n}" for a, n in re.findall(r"(?:\b([A-Z]{2,4}) ?)?(\d{3})", _s)} - {_m.group(1)}
-        if _ys: NOT_OPEN[_m.group(1)] = (_ys, _s.strip())
+# catalogue "Not open to students with (prior) credit in Y": X may not come after Y (same term allowed). not-open.json is built from
+# the catalogue text (the live site does not ship catalogue-2026-27.md).
+NOT_OPEN = {c: (set(r["not_after"]), r["catalogue"]) for c, r in load("not-open.json")["rules"].items()}
 SCH = load("schedule.json")  # the Registrar's schedules: 2026-27 is final (terms, sections, class times, labs)
 S25, S26 = SCH["terms"]["2025-26"], SCH["terms"]["2026-27"]
 CROSS = [tuple(p["courses"]) for p in load("cross-listed.json")]

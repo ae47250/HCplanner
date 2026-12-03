@@ -1,0 +1,242 @@
+{
+ "_note": "Catalogue sentences 'not open to students with (prior) credit in ...': the course may not come after the listed courses. Built from catalogue-2026-27.md (line numbers given); the live site does not ship the catalogue text, so the checker reads this file.",
+ "rules": {
+  "BIO 165": {
+   "not_after": [
+    "BIO 161"
+   ],
+   "catalogue": "Not open to students with prior credit in Bio 161 or equivalent.",
+   "line": 2069
+  },
+  "BIO 223": {
+   "not_after": [
+    "BIO 333"
+   ],
+   "catalogue": "Not open to students with prior credit in BIO 333.",
+   "line": 2077
+  },
+  "BIO 333": {
+   "not_after": [
+    "BIO 223"
+   ],
+   "catalogue": "Not open to students with prior credit in BIO 223.",
+   "line": 2123
+  },
+  "BUSN 352": {
+   "not_after": [
+    "BUSN 321"
+   ],
+   "catalogue": "Not open to students with credit in BUSN 321.",
+   "line": 2237
+  },
+  "COM 325": {
+   "not_after": [
+    "COM 326"
+   ],
+   "catalogue": "Not open to students with prior credit in COM 326.",
+   "line": 2513
+  },
+  "COM 350": {
+   "not_after": [
+    "COM 349"
+   ],
+   "catalogue": "Not open to students with prior credit in COM349.",
+   "line": 2533
+  },
+  "CS 112": {
+   "not_after": [
+    "CS 220"
+   ],
+   "catalogue": "Not open to students with prior credit in 220 or the equivalent.",
+   "line": 2579
+  },
+  "CS 229": {
+   "not_after": [
+    "CS 328"
+   ],
+   "catalogue": "Not open to students with prior credit in 328.",
+   "line": 2591
+  },
+  "ENG 224": {
+   "not_after": [
+    "ENG 220"
+   ],
+   "catalogue": "Not open to students with prior credit in ENG 220.",
+   "line": 3152
+  },
+  "ENG 252": {
+   "not_after": [
+    "ENG 352"
+   ],
+   "catalogue": "Not open to students with prior credit in ENG 352.",
+   "line": 3172
+  },
+  "GEO 222": {
+   "not_after": [
+    "GEO 221"
+   ],
+   "catalogue": "Not open to students with credit in GEO 221.",
+   "line": 3495
+  },
+  "GEO 225": {
+   "not_after": [
+    "GEO 224"
+   ],
+   "catalogue": "Not open to students with credit in GEO 224.",
+   "line": 3497
+  },
+  "GEO 235": {
+   "not_after": [
+    "GEO 236"
+   ],
+   "catalogue": "Not open to students with prior credit in GEO 236.",
+   "line": 3499
+  },
+  "GEO 263": {
+   "not_after": [
+    "GEO 262"
+   ],
+   "catalogue": "Not open to students with credit in GEO 262.",
+   "line": 3511
+  },
+  "GEO 321": {
+   "not_after": [
+    "GEO 327"
+   ],
+   "catalogue": "Not open to students with credit in GEO 327.",
+   "line": 3515
+  },
+  "GEO 324": {
+   "not_after": [
+    "GEO 323"
+   ],
+   "catalogue": "Not open to students with credit in GEO 323.",
+   "line": 3517
+  },
+  "GEO 335": {
+   "not_after": [
+    "GEO 334"
+   ],
+   "catalogue": "Not open to students with credit in GEO 334.",
+   "line": 3521
+  },
+  "GEO 337": {
+   "not_after": [
+    "GEO 237"
+   ],
+   "catalogue": "Not open to students with credit in GEO 237.",
+   "line": 3523
+  },
+  "KIP 162": {
+   "not_after": [
+    "KIP 215",
+    "KIP 230"
+   ],
+   "catalogue": "Not open to students with prior credit in KIP 215 or KIP 230.",
+   "line": 4061
+  },
+  "KIP 186": {
+   "not_after": [
+    "KIP 215",
+    "KIP 230"
+   ],
+   "catalogue": "Not open to students with prior credit in KIP 215 or KIP 230.",
+   "line": 4063
+  },
+  "MAT 101": {
+   "not_after": [
+    "MAT 113",
+    "MAT 121"
+   ],
+   "catalogue": "Not open to students with prior credit in MAT113 or MAT121 or above.",
+   "line": 4189
+  },
+  "PHY 161": {
+   "not_after": [
+    "PHY 162"
+   ],
+   "catalogue": "Not open to students with prior credit in Phy 162 or equivalent.",
+   "line": 4602
+  },
+  "PHY 162": {
+   "not_after": [
+    "PHY 161"
+   ],
+   "catalogue": "Not open to students with prior credit in Phy 161 or equivalent.",
+   "line": 4604
+  },
+  "PHY 186": {
+   "not_after": [
+    "PHY 185"
+   ],
+   "catalogue": "Not open to students with prior credit in PHY 185 or equivalent.",
+   "line": 4614
+  },
+  "PSY 202": {
+   "not_after": [
+    "PSY 346"
+   ],
+   "catalogue": "Not open to students with prior credit in Psy 346.",
+   "line": 4798
+  },
+  "PSY 234": {
+   "not_after": [
+    "PSY 344"
+   ],
+   "catalogue": "Not open to students with prior credit in PSY 344 or equivalent.",
+   "line": 4812
+  },
+  "PSY 247": {
+   "not_after": [
+    "PSY 202",
+    "PSY 244",
+    "PSY 346"
+   ],
+   "catalogue": "Not open to students with prior credit in PSY 244, PSY 202 or PSY 346.",
+   "line": 4820
+  },
+  "SPA 219": {
+   "not_after": [
+    "SPA 227",
+    "SPA 228"
+   ],
+   "catalogue": "Not open to students with prior credit in SPA 227 or 228.",
+   "line": 5233
+  },
+  "SPA 330": {
+   "not_after": [
+    "SPA 430"
+   ],
+   "catalogue": "Not open to students with prior credit in 430.",
+   "line": 5261
+  },
+  "SPA 336": {
+   "not_after": [
+    "SPA 436"
+   ],
+   "catalogue": "Not open to students with prior credit in 436.",
+   "line": 5271
+  },
+  "SPA 430": {
+   "not_after": [
+    "SPA 330"
+   ],
+   "catalogue": "Not open to students with prior credit in 330.",
+   "line": 5281
+  },
+  "SPA 431": {
+   "not_after": [
+    "SPA 331"
+   ],
+   "catalogue": "Not open to students with prior credit in 331.",
+   "line": 5283
+  },
+  "SPA 436": {
+   "not_after": [
+    "SPA 336"
+   ],
+   "catalogue": "Not open to students with prior credit in 336.",
+   "line": 5285
+  }
+ }
+}
