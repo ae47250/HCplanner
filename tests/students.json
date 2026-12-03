@@ -130,7 +130,7 @@
   },
   {
    "id": "S08",
-   "who": "Student who took algebra-based Physics I and now wants the Physics major (PHY 162 is still open to them)",
+   "who": "Student who took algebra-based Physics I (PHY 161) and now wants the Physics major, which requires PHY 162: the catalogue closes PHY 162 to anyone with PHY 161 credit, so the plan flags the conflict",
    "input": {
     "major": "physics-ba",
     "math": "calc",
@@ -139,7 +139,10 @@
     "next_term": "Fall"
    },
    "expect": {
-    "status": 200
+    "status": 200,
+    "notes": [
+     "CATALOGUE CONFLICT: PHY 162"
+    ]
    }
   },
   {
@@ -697,6 +700,24 @@
     "status": 200,
     "not_notes": [
      "MAT 113"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "who": "Engineering BS, started Fall 2026 with no engineering courses, planning from Winter 2027 (precalculus not yet done): fits in four years only with extra-tuition terms; Senior Thesis in Year 4",
+   "input": {
+    "major": "engineering-bs",
+    "math": "basic",
+    "entry_year": 2026,
+    "next_year": 1,
+    "next_term": "Winter",
+    "completed": "FY 101, ENG 172, SPA 115, HIS 172"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "EXTRA TUITION"
     ]
    }
   }

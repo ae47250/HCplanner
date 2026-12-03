@@ -44,7 +44,10 @@ NAMES = {"FALL": "Fall", "WINTER": "Winter", "MAY": "Spring/May"}
 SCHED = json.load(open("data/2026-27/schedule.json"))
 S25, S26 = SCHED["terms"]["2025-26"], SCHED["terms"]["2026-27"]
 SECTIONS, LABS, HAS_LAB = SCHED["sections"], SCHED["labs"], set(SCHED["has_lab"])
-KNOWN_AY = 2026  # the academic year (by its Fall) with a final schedule
+KNOWN_AY = 2026
+# courses the catalogue titles "Senior ..." (Senior Thesis, Senior Seminar, Senior Recital ...): senior year only (found Dec 2 2026:
+# ENGR 408-409 Senior Thesis was planned in Year 2, DSCI 471 Senior Thesis in Year 3)
+SENIOR_TITLED = {c for c, v in json.load(open("data/2026-27/catalogue-courses.json")).items() if re.match(r"Senior ", v.get("title", ""))}  # the academic year (by its Fall) with a final schedule
 
 def acad_year(term):  # (kind, year index, calendar year) -> the academic year by its Fall: Winter 2027 -> 2026
     return term[2] if term[0] == "Fall" else term[2] - 1
@@ -170,7 +173,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
             elif kind == "Spring/May" and "MAY" not in set(S25.get(c, [])) | set(S26.get(c, [])):
                 return False  # no stated term and never seen in a May term on the schedules: assumed Fall or Winter
         if o and o.get("parity") and kind == "Spring/May" and (cal % 2 == 0) != (o["parity"] == "even"): return False
-        if o and o.get("standing") == "senior" and yr < 3: return False
+        if (o and o.get("standing") == "senior" or c in SENIOR_TITLED) and yr < 3: return False  # a course titled "Senior ..." is senior year
         if o and o.get("standing") == "junior" and yr < 2: return False  # "Open to junior and senior ..." (offering-overrides.json)
         # deadline rules ("by Year D"): when the window closed before the start term, the course is planned anyway, flagged LATE
         def dl(D, why):
@@ -258,12 +261,12 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         P += pulp.lpSum(uni[c] * z[c, t] for c in courses if not xload(c)) + f[t] <= maxu
         if kind == "Spring/May":  # every May term is planned with one unit (advisor decision; catalogue full-time minimum)
             P += pulp.lpSum(uni[c] * z[c, t] for c in courses if not xload(c)) + f[t] >= 1
-        if kind == "Fall":  # catalogue: more than 4.50 units in Fall brings extra tuition, extras included
+        if kind == "Fall" and overload != "tuition":  # catalogue: more than 4.50 units in Fall brings extra tuition, extras included
             P += pulp.lpSum(uni[c] * z[c, t] for c in courses) + f[t] <= 4.5
         if kind != "Spring/May":  # catalogue: full-time status needs at least 3 units in Fall and in Winter
             P += pulp.lpSum(uni[c] * z[c, t] for c in courses) + f[t] >= 3
     for t in T:  # catalogue: more than 5.50 units across Winter and the following Spring brings extra tuition
-        if terms[t][0] == "Winter" and t + 1 in T and terms[t + 1][0] == "Spring/May":
+        if terms[t][0] == "Winter" and t + 1 in T and terms[t + 1][0] == "Spring/May" and overload != "tuition":
             P += pulp.lpSum(uni[c] * (z[c, t] + z[c, t + 1]) for c in courses) + f[t] + f[t + 1] <= 5.5
     tt = {c: pulp.lpSum(t * z[c, t] for t in T) for c in courses}
     inplan = set(courses)
@@ -509,7 +512,12 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     for c, ps in pieces.items():
         t0 = next(t for t in T if (pulp.value(z[ps[0], t]) or 0) > 0.5)
         notes.append(f"EVERY TERM: {c} is {len(ps)} terms of 0.25 unit, planned in {len(ps)} back-to-back Fall/Winter terms starting {terms[t0][0]} Year {terms[t0][1] + 1} (shown as {c} (1/{len(ps)}) and so on; the card shows each term's lessons as one item). Music courses under one unit may be taken on top of the 4-unit load (catalogue, Course Load); the plan still keeps each term's total even.")
-    if overload:
+    if overload == "tuition":
+        over = [f"{terms[t][0]} {terms[t][2]}" for t in T if terms[t][0] == "Fall" and sum(uni[c] * z[c, t].value() for c in courses) + pulp.value(f[t]) > 4.5 + 1e-6]
+        over += [f"Winter+Spring {terms[t][2]}" for t in T if terms[t][0] == "Winter" and t + 1 in T and sum(uni[c] * (z[c, t].value() + z[c, t + 1].value()) for c in courses) + pulp.value(f[t]) + pulp.value(f[t + 1]) > 5.5 + 1e-6]
+        notes.append("EXTRA TUITION: these programs fit in four years only by going over the extra-tuition lines in " + ", ".join(over) +
+                     ". The catalogue (p.14) allows up to 5.25 units in a Fall or Winter term with the advisor's approval, but charges extra tuition above 4.50 units in Fall and 5.50 units in Winter plus Spring. Other ways out: summer courses elsewhere, or a later graduation term.")
+    if overload is True:  # the EXTRA TUITION note already covers a last-resort plan
         heavy = [f"{terms[t][0]} {terms[t][2]}" for t in T if terms[t][0] != "Spring/May" and sum(uni[c] * z[c, t].value() for c in courses if not xload(c)) + pulp.value(f[t]) > 4 + 1e-6]
         notes.append("OVERLOAD: these programs fit in four years only with more than the normal 4 units in " + ", ".join(heavy) +
                      ". The catalogue (p.14) allows up to 5.25 units with the advisor's approval (not while on academic probation); more than 4.50 in Fall or 5.50 in Winter plus Spring costs extra tuition.")

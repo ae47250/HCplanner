@@ -340,6 +340,7 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("meet at the same time", B, f_clash),
     ("but are not planned there", B, f_extra_section),
     ("but the catalogue says it is not open to students with credit in", PH, lambda d: move(d, "MAT 101", fw(d)[-1])),
+    ("a Senior course belongs in Year 4", EC, lambda d: move(d, "ECO 461", yr(d, 2, "Winter"))),
     ("is planned for a student placed into calculus", EC, lambda d: add_course(d, "MAT 113", yr(d, 3, "Fall"))),
     ("has two sections in", B, lambda d: t26(d)[0]["sections"].append(dict(t26(d)[0]["sections"][0]))),
     ("but the final 2026-27 schedule lists it in", B, lambda d: move(d, next(e["course"] for e in t26(d)[0]["sections"] if e["course"] != "FY 101" and "WINTER" not in SCH["terms"]["2026-27"].get(e["course"], [])), 1)),

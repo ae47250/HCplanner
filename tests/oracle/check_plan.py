@@ -443,10 +443,10 @@ def check(plan):
             if core_units + free > lim + 1e-9: p.append(f"load: {t['kind']} {t['calendar']} has {core_units + free:g} units (limit {lim:g})")
             if sum(1 for c in here if units(c) >= 1 and not extra_load(c)) > limc: p.append(f"load: {t['kind']} {t['calendar']} has more than {limc} full courses")
             if all_units + free < 3 - 1e-9: p.append(f"load: {t['kind']} {t['calendar']} has {all_units + free:g} units (full time needs 3)")
-            if t["kind"] == "Fall" and all_units + free > 4.5 + 1e-9: p.append(f"load: Fall {t['calendar']} over 4.5 units (extra tuition)")
+            if t["kind"] == "Fall" and all_units + free > 4.5 + 1e-9 and not plan.get("extra_tuition"): p.append(f"load: Fall {t['calendar']} over 4.5 units (extra tuition)")
         if t["kind"] == "Winter" and i + 1 < len(terms) and terms[i + 1]["kind"] == "Spring/May":
             nx = terms[i + 1]
-            if all_units + free + sum(units(c) for c in nx["courses"]) + nx["free"] > 5.5 + 1e-9: p.append(f"load: Winter+Spring {t['calendar']} over 5.5 units (extra tuition)")
+            if all_units + free + sum(units(c) for c in nx["courses"]) + nx["free"] > 5.5 + 1e-9 and not plan.get("extra_tuition"): p.append(f"load: Winter+Spring {t['calendar']} over 5.5 units (extra tuition)")
     placed_units = sum(units(c) for t in terms for c in t["courses"]) + sum(done_units(c) for c in DONE) + plan.get("transfer_units", 0) + (0.5 if START > 0 else 0)  # every placed time counts; done courses and the First-Year Seminar too
     target = 35 - plan.get("extra_units", 0) + rep_extra
     if (free_total + placed_units) < target - 0.01:
@@ -498,7 +498,8 @@ def check(plan):
         if c in {e["course"] for e in EXCL["first_year"]} and t["year"] != 1 and not late_ok(c, 1) and not (c in LATE and START < 3 and fy_closed(c) and t["year"] == 2): p.append(f"term: {c} is open only to first-year students; placed in Year {t['year']}")
         if c in NOT_OPEN:
             for y in sorted(NOT_OPEN[c][0]):
-                if (y in when and when[y][0] < i) or y in DONE: p.append(f"order: {c} comes after {y}, but the catalogue says it is not open to students with credit in {y}")
+                if ((y in when and when[y][0] < i) or y in DONE) and not (y in DONE and c in (plan.get("closed_flagged") or [])): p.append(f"order: {c} comes after {y}, but the catalogue says it is not open to students with credit in {y}")
+        if re.match(r"Senior ", (CAT.get(c) or {}).get("title", "")) and t["year"] < 4: p.append(f"term: {c} ({CAT[c]['title']}) is placed in Year {t['year']}; a Senior course belongs in Year 4")
         if plan.get("math") == "calc" and c in ("MAT 101", "MAT 113"): p.append(f"placement: {c} is planned for a student placed into calculus")
         for e in EXCL["before"]:
             if c == e["first"] and e["then"] in when and when[e["then"]][0] <= i: p.append(f"order: {c} may not be taken after {e['then']} (catalogue)")

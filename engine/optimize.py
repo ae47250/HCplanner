@@ -184,6 +184,16 @@ P.setObjective(P.objective + 0.002 * pulp.lpSum(x[o] for o in BELOW_DONE))
 # a student placed into calculus does not take precalculus or basic math (MAT 113 is "a review of the precalculus topics"; MAT 101
 # is "not open to students with prior credit in MAT113 or MAT121"). Tie-break above the others; it never changes the units used.
 # Found Dec 1 2026: an Economics student placed into calculus got MAT 113 and MAT 121 in the same term.
+# a student who has started: avoid a first-year-only course (it can only be planned LATE) when another course fills the same need
+# (found Dec 2 2026: Engineering student from Winter 2027 got BIO 161 for a science elective although CHE 185 and others fit)
+# a course the catalogue says is "not open to students with credit in" a course already done: used only when nothing else fills
+# its place (weighted near one unit), and then flagged CATALOGUE CONFLICT (found Dec 2 2026: PHY 161 done, PHY 162 planned)
+_NOT_OPEN = {c: set(r["not_after"]) for c, r in json.load(open("data/2026-27/not-open.json"))["rules"].items()}
+CLOSED = {c for c in universe if c in _NOT_OPEN and _NOT_OPEN[c] & DONE_SET and c not in DONE_SET}
+P.setObjective(P.objective + 0.9 * pulp.lpSum(x[c] for c in CLOSED))
+if START >= 1:
+    _FYO = {e["course"] for e in json.load(open("data/2026-27/exclusions.json"))["first_year"]}
+    P.setObjective(P.objective + 0.003 * pulp.lpSum(x[c] for c in _FYO if c in x and c not in DONE_SET))
 if MATH == "calc":
     P.setObjective(P.objective + 0.003 * pulp.lpSum(x[c] for c in ("MAT 101", "MAT 113") if c in x and c not in DONE_SET))
 
@@ -615,6 +625,13 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
         if _r2 is not None:
             sched_rows, sched_notes, SECS = _r2, _n2, _s2
             print("NOTE: a four-year plan needs some terms above the normal 4 units (advisor approval; see ADVISOR NOTES).")
+        else:  # last resort: cross the extra-tuition lines (allowed with approval, catalogue p.14; it costs extra tuition)
+            _s3 = {}
+            _r3, _n3 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, overload="tuition", spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER, late_out=LATE, done_times=DONE_TIMES, sections_out=_s3)
+            if _r3 is not None:
+                sched_rows, sched_notes, SECS = _r3, _n3, _s3
+                OVER_TUITION = True
+                print("NOTE: a four-year plan needs terms above the extra-tuition lines (advisor approval and extra tuition; see ADVISOR NOTES).")
     print("\nTERM PLAN (courses by term; where a Core area has many options the course shown is one example choice; 'free' = units left for the student's own choices, spread so each Fall and Winter has at least 3 units)")
     if sched_rows:
         for (kind, yr, cal), here, fr in sched_rows:
@@ -648,7 +665,9 @@ if _PJ:
                                                     "sections": [{k_: e_[k_] for k_ in ("course", "section", "lab")} for e_ in SECS.get((kind, yr, cal), [])]} for (kind, yr, cal), here, fr in sched_rows],
         "no_term_plan": bool(major.get("no_term_plan")) or "--no-schedule" in sys.argv,
         "over_four_years": ((OVER.value() or 0) if OVER is not None else 0) if sched_rows is None else 0,
-        "overload": any(str(n_).startswith("OVERLOAD") for n_ in sched_notes),
+        "overload": any(str(n_).startswith(("OVERLOAD", "EXTRA TUITION")) for n_ in sched_notes),
+        "extra_tuition": any(str(n_).startswith("EXTRA TUITION") for n_ in sched_notes),
+        "closed_flagged": [c for c in CLOSED if x[c].value() > 0.5],
         # the course set is valid but no four-year term placement exists (the plan says so and shows no terms)
         "no_schedule_fit": sched_rows is None and not major.get("no_term_plan") and "--no-schedule" not in sys.argv,
         "transfer_core": TCORE, "done": DONE, "done_times": {c_: _done_times(c_) for c_ in DONE if _done_times(c_) > 1}, "transfer_units": TRANSFER, "start_index": START,
@@ -665,6 +684,9 @@ ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-
 _CY = HSTART or ENTRY  # the catalogue year is the year of the first term AT HANOVER (a transfer student's later)
 if _CY < 2026:
     notes.append(f"CATALOGUE YEAR: the student first enrolled at Hanover in Fall {_CY}. The catalogue says the Hanover Core and degree requirements that apply are those of the catalogue for the year the student first enrolled ({_CY}-{str(_CY + 1)[2:]}), and the major's requirements are those of the catalogue in effect when the major was declared (catalogue p.1). This plan uses the 2026-27 catalogue only; check every difference with the advisor or the Registrar.")
+for c_ in sorted(c for c in CLOSED if x[c].value() > 0.5):
+    _r = json.load(open("data/2026-27/not-open.json"))["rules"][c_]
+    notes.append(f"CATALOGUE CONFLICT: {c_} is planned because these programs require it, but the catalogue says \"{_r['catalogue']}\" and the student has done {', '.join(sorted(_NOT_OPEN[c_] & DONE_SET))}. Ask the department whether the completed course counts in its place or whether {c_} may be taken.")
 if TCORE:
     notes.append("TRANSFER CREDIT FOR THE CORE: " + ", ".join(f"{AREA_NAME.get(a_, a_)}" + (f" x{n_}" if n_ > 1 else "") for a_, n_ in sorted(TC.items()))
                  + f" ({len(TCORE)} unit(s), counted toward the 35). The plan does not schedule another course for an area already filled this way."
