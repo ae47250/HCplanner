@@ -35,6 +35,7 @@ CL = plan_for("data/2026-27/majors-auto/classical-studies-ba.json", "Classics: L
 AR = plan_for("data/2026-27/majors-auto/history-ba.json", minors=["archaeology-minor"])
 MR = plan_for("data/2026-27/majors-auto/history-ba.json", minors=["medieval-renaissance-studies-minor"])
 TH = plan_for("data/2026-27/majors-auto/theatre-ba.json")          # THR 051 required four times
+EC = plan_for("data/2026-27/majors/economics-ba.json", math="calc")  # placed into calculus
 PH = plan_for("data/2026-27/majors-auto/physics-ba.json")          # PHY 301 twice; open to juniors and seniors
 SJ = plan_for("data/2026-27/majors-auto/sociology-ba.json", cert="social-justice-leadership-certificate")
 EV = plan_for("data/2026-27/majors-auto/environmental-science-ba.json", "Geochemistry")  # ENV 201 by Year 2
@@ -338,6 +339,8 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("does not go with section", B, f_lab_wrong),
     ("meet at the same time", B, f_clash),
     ("but are not planned there", B, f_extra_section),
+    ("but the catalogue says it is not open to students with credit in", PH, lambda d: move(d, "MAT 101", fw(d)[-1])),
+    ("is planned for a student placed into calculus", EC, lambda d: add_course(d, "MAT 113", yr(d, 3, "Fall"))),
     ("has two sections in", B, lambda d: t26(d)[0]["sections"].append(dict(t26(d)[0]["sections"][0]))),
     ("but the final 2026-27 schedule lists it in", B, lambda d: move(d, next(e["course"] for e in t26(d)[0]["sections"] if e["course"] != "FY 101" and "WINTER" not in SCH["terms"]["2026-27"].get(e["course"], [])), 1)),
 ]

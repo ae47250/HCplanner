@@ -63,6 +63,15 @@ for code, o in load("prerequisite-overrides.json").items():
     PRE[code] = {**PRE[code], "all_of": [g + [o["option"]] if o["add_option_to_group_containing"] in g and o["option"] not in g else g for g in PRE[code]["all_of"]]}
 OFF = load("offerings.json")
 OFF.update({k: v for k, v in load("offering-overrides.json").items() if not k.startswith("_")})
+# catalogue "Not open to students with (prior) credit in Y": X may not come after Y (same term allowed). Read from the course text.
+NOT_OPEN = {}
+for _l in open(os.path.join(D, "catalogue-2026-27.md")).read().split("\n"):
+    _m = re.match(r"^([A-Z]{2,4} \d{3}) ", _l)
+    if not _m: continue
+    for _s in re.findall(r"[^.]*not open to students (?:with|who)[^.]*\.", _l, re.I):
+        _d = _m.group(1).split()[0]
+        _ys = {f"{a or _d} {n}" for a, n in re.findall(r"(?:\b([A-Z]{2,4}) ?)?(\d{3})", _s)} - {_m.group(1)}
+        if _ys: NOT_OPEN[_m.group(1)] = (_ys, _s.strip())
 SCH = load("schedule.json")  # the Registrar's schedules: 2026-27 is final (terms, sections, class times, labs)
 S25, S26 = SCH["terms"]["2025-26"], SCH["terms"]["2026-27"]
 CROSS = [tuple(p["courses"]) for p in load("cross-listed.json")]
@@ -493,6 +502,10 @@ def check(plan):
         if c.startswith("HFA ") and c not in m_assign and t["year"] != 3 and not late_ok(c, 3): p.append(f"owner rule: Core HFA course {c} should be in Year 3, is in Year {t['year']}")
         if c in kn and "WL" in kn[c] and level(c) == 100 and t["year"] > 2 and not late_ok(c, 2): p.append(f"owner rule: language course {c} should be in Years 1-2, is in Year {t['year']}")
         if c in {e["course"] for e in EXCL["first_year"]} and t["year"] != 1 and not late_ok(c, 1) and not (c in LATE and START < 3 and fy_closed(c) and t["year"] == 2): p.append(f"term: {c} is open only to first-year students; placed in Year {t['year']}")
+        if c in NOT_OPEN:
+            for y in sorted(NOT_OPEN[c][0]):
+                if (y in when and when[y][0] < i) or y in DONE: p.append(f"order: {c} comes after {y}, but the catalogue says it is not open to students with credit in {y}")
+        if plan.get("math") == "calc" and c in ("MAT 101", "MAT 113"): p.append(f"placement: {c} is planned for a student placed into calculus")
         for e in EXCL["before"]:
             if c == e["first"] and e["then"] in when and when[e["then"]][0] <= i: p.append(f"order: {c} may not be taken after {e['then']} (catalogue)")
         for r_ in ORDER_RULES.get("program_before", []):

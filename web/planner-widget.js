@@ -202,17 +202,18 @@ function termRows(planText) {
 }
 
 function courseKinds(planText) {
-  // From the course table: a course with an entry in the "counts toward" column counts toward the major; the rest are Core.
+  // From the course table: an entry in the "counts toward" column means major/minor/certificate; otherwise an entry in the
+  // Knowledge or Skills column means Core; a course with neither (a completed course nothing uses) is one of the student's choices.
   const kinds = {};
   const lines = planText.split("\n");
   const h = lines.findIndex((l) => l.startsWith("course") && l.includes("counts toward"));
   if (h < 0) return kinds;
-  const a = lines[h].indexOf("counts toward"), b = lines[h].indexOf("Knowledge");
+  const a = lines[h].indexOf("counts toward"), b = lines[h].indexOf("Knowledge"), e = lines[h].indexOf("conflict");
   for (const l of lines.slice(h + 1)) {
     const m = l.match(/^([A-Z]{2,5} \d{3}[A-Z]?)\s/);
     if (!m) { if (l.startsWith("units used")) break; continue; }
-    const slot = l.slice(a, b).trim();
-    kinds[m[1]] = !slot ? "core" : /^minor /.test(slot) ? "minor" : /^certificate /.test(slot) ? "cert" : "major";
+    const slot = l.slice(a, b).trim(), core = l.slice(b, e < 0 ? undefined : e).trim();
+    kinds[m[1]] = slot ? (/^minor /.test(slot) ? "minor" : /^certificate /.test(slot) ? "cert" : "major") : core ? "core" : "free";
   }
   return kinds;
 }
@@ -256,9 +257,11 @@ function courseList(d, kinds) {
   const t = d.titles || {};
   const codes = Object.keys(kinds);
   if (!codes.length) return "";
-  const row = (c) => `<tr><td class="t">${esc(c)}</td><td>${esc(t[c] || "")}</td><td class="muted">${{ major: "Major", minor: "Minor", cert: "Certificate" }[kinds[c]] || "Core"}</td></tr>`;
+  const done = new Set(String(d.completed || "").split(",").map((x) => x.trim().toUpperCase()).filter(Boolean));
+  const label = { major: "Major", minor: "Minor", cert: "Certificate", core: "Core", free: "Your choice (counts toward the 35)" };
+  const row = (c) => `<tr><td class="t">${esc(c)}</td><td>${esc(t[c] || "")}</td><td class="muted">${label[kinds[c]]}${done.has(c) ? " · done" : ""}</td></tr>`;
   const order = (k) => codes.filter((c) => kinds[c] === k);
-  return `<details><summary>Course names (${codes.length})</summary><table>${order("major").concat(order("minor"), order("cert"), order("core")).map(row).join("")}</table></details>`;
+  return `<details><summary>Course names (${codes.length})</summary><table>${order("major").concat(order("minor"), order("cert"), order("core"), order("free")).map(row).join("")}</table></details>`;
 }
 
 function showForm(show) {
