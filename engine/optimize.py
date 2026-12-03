@@ -21,6 +21,40 @@ Usage: python3 engine/optimize.py data/2026-27/majors/economics-ba.json
 """
 import json, sys, re, pulp
 
+# --- Second look at late 100-level Core courses (Dec 3 2026) -----------------------------------------------------------
+# The catalogue (Enrollment in 100-level courses) lets juniors and seniors take 100-level courses only when no 200/300-level
+# option is possible. Whether a 100-level Core choice lands in Years 3-4 is known only after the term plan is made, so the
+# planner runs once, and if the plan reports such courses it runs again (up to four times) asking for fewer 100-level free
+# choices (--fewer-free-100=N: same units, same penalties). A later plan replaces the first only if it has fewer such courses
+# and is no worse than the first on anything else measured here; otherwise the first plan stands.
+if "--inner" not in sys.argv:
+    import subprocess, os, shutil, tempfile
+    def _run(extra, pj=None):
+        args = [a_ for a_ in sys.argv[1:] if not (pj and a_.startswith("--plan-json="))] + (["--plan-json=" + pj] if pj else [])
+        return subprocess.run([sys.executable, sys.argv[0]] + args + ["--inner"] + extra, capture_output=True, text=True)
+    def _score(out):
+        late = re.search(r"100-LEVEL IN YEAR 3-4: (.*?)\. The catalogue", out)
+        free = re.search(r"FREE COURSES = (-?[\d.]+)", out)
+        return {"late": len(late.group(1).split(", ")) if late else 0, "free": free.group(1) if free else None,
+                "plan": bool(re.search(r"^  Year \d ", out, re.M)),
+                "worse": [len(re.findall(pat, out)) for pat in (r"TERM ESTIMATE:", r"which is not the expected year", r"OVERLOAD", r"EXTRA TUITION",
+                          r"CATALOGUE CONFLICT", r"MORE THAN 35 UNITS", r"check prereq", r"not on the 2025-26 or 2026-27 schedule")]}
+    _r = _run([])
+    _s = _score(_r.stdout) if _r.returncode == 0 else None
+    _pj = next((a_.split("=", 1)[1] for a_ in sys.argv if a_.startswith("--plan-json=")), None)
+    if _s and _s["late"] and _s["plan"]:
+        _first = _s
+        for _n in range(_first["late"], _first["late"] + 4):  # asking for exactly that many fewer is often not enough: other choices shift
+            _tmp = tempfile.mktemp(suffix=".json") if _pj else None
+            _r2 = _run([f"--fewer-free-100={_n}"], _tmp)
+            _s2 = _score(_r2.stdout) if _r2.returncode == 0 else None
+            if _s2 and _s2["plan"] and _s2["free"] == _first["free"] and _s2["late"] < _s["late"] and all(b_ <= a_ for a_, b_ in zip(_first["worse"], _s2["worse"])):
+                if _tmp: shutil.move(_tmp, _pj)
+                _r, _s = _r2, _s2
+            elif _tmp and os.path.exists(_tmp): os.remove(_tmp)
+            if not _s["late"]: break
+    sys.stdout.write(_r.stdout); sys.stderr.write(_r.stderr); sys.exit(_r.returncode)
+
 CORE = json.load(open("data/2026-27/core-map.json"))["courses"]
 CATALOGUE_COURSES = json.load(open("data/2026-27/catalogue-courses.json"))
 major = json.load(open(sys.argv[1]))
@@ -578,6 +612,18 @@ if pulp.LpStatus[P.status] != "Optimal" and SCHED_CONS:  # the 2026-27 schedule 
         print("SCHEDULE-BLOCKED: these programs need " + "; ".join(why_ or ["courses the 2026-27 schedule does not fit"]) + ", which the final 2026-27 schedule cannot fit in the terms left. Infeasible", file=sys.stderr)
         sys.exit(1)
 assert pulp.LpStatus[P.status] == "Optimal", pulp.LpStatus[P.status]
+_FEWER = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--fewer-free-100=")), 0))
+if _FEWER:  # see "Second look at late 100-level Core courses" at the top
+    _F100 = [c for c in universe if c not in _named_all and c not in PH and c not in DONE_SET and c != "FY 101" and re.search(r"\d{3}", c)
+             and level(c) < 200 and "WL" not in areas(c) and c not in ("MAT 101", "MAT 113")]
+    _cur = sum(1 for c in _F100 if x[c].value() > 0.5)
+    P += P.objective <= pulp.value(P.objective) + 0.05, "same_cost"  # units come in quarters, so 0.05 allows only tie-break changes
+    for _n in range(min(_FEWER, _cur), -1, -1):
+        P += pulp.lpSum(x[c] for c in _F100) <= _cur - _n, "fewer100"
+        P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1))
+        if pulp.LpStatus[P.status] == "Optimal": break
+        del P.constraints["fewer100"]
+    assert pulp.LpStatus[P.status] == "Optimal", pulp.LpStatus[P.status]
 taken = [c for c in universe if x[c].value() > 0.5]
 # a course taken more than once (e.g. a 0.25-unit seminar for two terms) adds its extra units
 EXTRA = sum(sl["total_units"] - units(sl["courses"][0]) for sl in ALL_SLOTS if sl.get("total_units") and len(sl.get("courses") or []) == 1)

@@ -810,6 +810,21 @@
      "which is not the expected year"
     ]
    }
+  },
+  {
+   "id": "R7",
+   "who": "Chemistry BS first-year, basic math: Years 1-2 are full of required 100-level courses, so the Core choices are 200-level ones (Dec 3 2026: three 100-level Core courses sat in Year 3)",
+   "input": {
+    "major": "chemistry-bs",
+    "math": "basic"
+   },
+   "expect": {
+    "status": 200,
+    "not_notes": [
+     "100-LEVEL IN YEAR 3-4",
+     "TERM ESTIMATE"
+    ]
+   }
   }
  ]
 }
