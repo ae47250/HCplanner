@@ -775,6 +775,41 @@
    "expect": {
     "status": 200
    }
+  },
+  {
+   "id": "R5",
+   "who": "Computer Science BA with Mathematics and Business minors, calculus placement: gets a term plan (Dec 3 2026: five May-only courses were chosen for four usable May terms, so no plan)",
+   "input": {
+    "major": "computer-science-ba",
+    "math": "calc",
+    "minors": [
+     "mathematics-minor",
+     "business-minor"
+    ]
+   },
+   "expect": {
+    "status": 200,
+    "not_notes": [
+     "no four-year placement",
+     "TERM ESTIMATE"
+    ]
+   }
+  },
+  {
+   "id": "R6",
+   "who": "Psychology BS first-year: no 100-level Core course in Years 3-4 and no course in a term or year it is not expected to run",
+   "input": {
+    "major": "psychology-bs",
+    "math": "basic"
+   },
+   "expect": {
+    "status": 200,
+    "not_notes": [
+     "100-LEVEL IN YEAR 3-4",
+     "TERM ESTIMATE",
+     "which is not the expected year"
+    ]
+   }
   }
  ]
 }

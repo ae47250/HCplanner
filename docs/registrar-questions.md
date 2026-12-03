@@ -1,6 +1,6 @@
 # Questions for the Registrar (rolling list)
 
-Status (Dec 3, 2026): 48 questions, 1 answered (23); sections A-E and the question in 42 are for the Registrar, section G for departments.
+Status (Dec 3, 2026): 49 questions, 1 answered (23); sections A-E and the question in 42 are for the Registrar, section G for departments.
 Status: **on hold. Not sent; we are not asking the Registrar until further notice (owner, Nov 30, 2026).**
 Add new questions at the bottom of the right section. Every open question that affects a student is also printed in that student's plan (the list itself is on hold). When one is answered, move it to `data/2026-27/rulings.md`
 with the answer, who gave it and the date, and change the data or rule it affects.
@@ -143,6 +143,9 @@ From the requirement review of Dec 2, 2026 (`docs/slot-review-2026-12-02.md`). E
     it adds one of MUS 218 or 325 (changed Dec 2, 2026; before, both). Confirm.
 48. **Health and Movement Studies** (p.125): may a 300-level internship, special topics or directed study course count as
     one of "any two" 300-level KIP or HMS courses? HCplanner: plans regular courses and says these may count (see also 38).
+49. **BUSN 328 term** (Business): the catalogue says "Offered in Spring Term", but the Registrar schedule shows it ran in
+    Winter 2025-26 and is not on the 2026-27 schedule. Which term, and how often? HCplanner: follows the catalogue (Spring/May)
+    and flags the year as an estimate. Found by a blind review, Dec 3 2026.
 
 Already listed above and still open: Medieval-Renaissance list (19), Latin repeats and LAT 320 (34), Environmental
 Studies divisions (40), Social Justice SJ 402/403 (16).

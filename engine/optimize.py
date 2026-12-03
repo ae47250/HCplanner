@@ -507,6 +507,32 @@ P += pulp.lpSum(v for c, v in kk("WL")) <= 2
 for sk in ["W1", "W2", "S", "CP", "QL", "HW"]:
     if not TC[sk]: P += pulp.lpSum(x[c] for c in universe if sk in areas(c)) >= 1
 
+# --- May-term room (Dec 3 2026) --------------------------------------------------------------------------------------
+# Each Spring/May term holds one course. A course the catalogue limits to Spring Term, or that ran only in Spring/May on the
+# 2025-26 and 2026-27 schedules, needs one of the May terms left (Spring 2027 only if the final 2026-27 schedule lists it then).
+# Found: Computer Science BA with Math and Business minors chose four catalogue May-only courses (BUSN 328, ENG 219, HIS 226,
+# THS 111) with three usable May terms, so no term plan existed; Elementary Education and Psychology BS chose May-only Core
+# courses, pushing a May-only major course into Fall or Winter. Catalogue May-only: hard unless the programs leave no choice
+# (heavy penalty); seen only in May: strong preference.
+_SEEN_IN_MAY = 0
+if not major.get("no_term_plan"):
+    _ENTRY_M = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
+    _mays = [t_ for t_ in range(START, 12) if t_ % 3 == 2]
+    def _usable_mays(c):
+        return {t_ for t_ in _mays if _ENTRY_M + t_ // 3 != 2026 or "MAY" in _S26.get(c, [])}
+    _cat_may = {c for c in universe if c not in DONE_SET and (_OFF.get(c) or {}).get("terms") == ["MAY"]}
+    _seen_may = {c for c in universe if c not in DONE_SET and c not in _cat_may and _real(c) and not (_OFF.get(c) or {}).get("terms")
+                 and {*_S25.get(c, []), *_S26.get(c, [])} == {"MAY"}}
+    # each chosen May-only course claims one May term it can run in; a May term holds one course (exact matching)
+    _yq = {(c, t_): pulp.LpVariable(f"may_{universe.index(c)}_{t_}", cat="Binary") for c in _cat_may | _seen_may for t_ in _usable_mays(c)}
+    _miss = {c: pulp.LpVariable(f"may_miss_{universe.index(c)}", lowBound=0) for c in _cat_may | _seen_may}
+    for c in _cat_may | _seen_may:
+        P += pulp.lpSum(v for (cc, _), v in _yq.items() if cc == c) + _miss[c] >= x[c]
+    for t_ in _mays:
+        P += pulp.lpSum(v for (_, tt_), v in _yq.items() if tt_ == t_) <= 1
+    P.setObjective(P.objective + 100 * pulp.lpSum(_miss[c] for c in _cat_may) + 3 * pulp.lpSum(_miss[c] for c in _seen_may))  # 3: above a free unit, so a May-only course is not pushed out of May by a Core example (blind review Dec 3 2026: EDU 310 in Fall)
+    # a course seen only in May that gets a May term does not take Fall/Winter room (used by the four-year room limit below)
+    _SEEN_IN_MAY = pulp.lpSum(units(c) * v for (c, _), v in _yq.items() if c in _seen_may)
 # --- Term capacity --------------------------------------------------------------
 # Courses the catalogue does not list for the one-course May term can only go in Fall or Winter terms. If they take
 # more room than the plan leaves there, no four-year schedule exists (the scheduler then fails).
@@ -525,10 +551,10 @@ if not major.get("no_term_plan"):
     # soft limit: if the programs need more than fits in four years, plan anyway and say so (heavy penalty per unit over)
     OVER = pulp.LpVariable("over_four_years", lowBound=0)
     if START == 0:
-        P += pulp.lpSum(units(c) * x[c] for c in universe if not _may_ok(c)) <= 30.5 - _rep + OVER
+        P += pulp.lpSum(units(c) * x[c] for c in universe if not _may_ok(c)) - _SEEN_IN_MAY <= 30.5 - _rep + OVER
     else:  # a student who has started: only the remaining Fall/Winter terms have room (4 units each), done courses need none
         _fw_left = sum(1 for t_ in range(START, 12) if t_ % 3 != 2)
-        P += pulp.lpSum(units(c) * x[c] for c in universe if not _may_ok(c) and c not in DONE_SET) <= 4 * _fw_left - _rep + OVER
+        P += pulp.lpSum(units(c) * x[c] for c in universe if not _may_ok(c) and c not in DONE_SET) - _SEEN_IN_MAY <= 4 * _fw_left - _rep + OVER
     P.setObjective(P.objective + 100 * OVER)
 
 P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1))  # threads=1: same plan on every machine; gapRel=0: solve to the true best, so the small tie-breaks are honoured
@@ -793,7 +819,7 @@ if sched_rows is None:
     for c_, n_ in REPEAT.items():
         notes.append(f"REPEATED COURSE: the program requires {c_} {n_} times ({units(c_) * n_:g} units in total); all {n_} times are counted in the units.")
 notes += [n for n in sched_notes if "EDU GATEWAY" not in n or str(major.get("id", "")).startswith("education-")]
-if sched_rows is not None: notes.append("TERM PLAN assumptions: 2026-27 terms and class times come from the Registrar's final 2026-27 schedule. Courses that ran in 2025-26 or 2026-27 are used in place of courses that ran in neither year, even when that costs one free elective. For later years, a course is expected in the terms it ran in 2025-26 and 2026-27; a course with no stated term that never ran in a Spring/May term is planned in Fall or Winter. Check each year's schedule when it is published, before registering.")
+if sched_rows is not None: notes.append("TERM PLAN assumptions: 2026-27 terms and class times come from the Registrar's final 2026-27 schedule. Courses that ran in 2025-26 or 2026-27 are used in place of courses that ran in neither year, even when that costs one free elective. For later years, a course is expected in the terms it ran in 2025-26 and 2026-27, and a course that ran in only one of those years is expected every other year (estimates; a note names any course placed against them); a course with no stated term that never ran in a Spring/May term is planned in Fall or Winter. Check each year's schedule when it is published, before registering.")
 if sched_rows is None and HEAVY_MSG and not major.get("no_term_plan"):
     print("\n" + HEAVY_MSG.replace("HEAVY:", "WARNING:") + " No four-year schedule was found even with heavier terms. Need more Fall/Winter units than fit in four years: talk to the advisor.")
 print("\nADVISOR NOTES")

@@ -241,9 +241,12 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         stated = OFFER.get(b) and OFFER[b].get("terms")
         for t in T:
             if acad_year(terms[t]) <= KNOWN_AY: continue
-            if par is not None and acad_year(terms[t]) % 2 != par:  # stronger when the catalogue itself says "alternate years"
-                est.append((4.0 if (OFFER.get(b) or {}).get("pattern") == "alternate_years" else 2.0) * z[c, t])
-            if seen and not stated and terms[t][0] not in seen: est.append(6.0 * z[c, t])  # stronger than the planner's own pacing preferences
+            # Dec 3 2026: the schedule evidence outweighs every pacing preference (blind review: EDU 310, KIP 322, MAT 122 placed in
+            # terms they never ran, MAT 221 and MAT 337 in off years, with room elsewhere). Broken only when nothing else fits, e.g.
+            # MAT 327 -> MAT 337, which both ran only in Fall 2026, cannot both keep an every-other-year pattern.
+            if par is not None and acad_year(terms[t]) % 2 != par:
+                est.append((40.0 if (OFFER.get(b) or {}).get("pattern") == "alternate_years" else 30.0) * z[c, t])
+            if seen and not stated and terms[t][0] not in seen: est.append(40.0 * z[c, t])
     # free courses: whatever is left of the 35 units after the required courses, spread over the terms
     free_total = total_units - sum(uni.values()) - done_units - (0.5 if start > 0 else 0)  # done courses and the First-Year Seminar already count
     # free units in quarter-unit steps (the smallest Hanover course is 0.25 unit), so the written plan adds up exactly
@@ -388,7 +391,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         slots = fw_left if start > 0 else [0, 1]
         want = {c: slots[i] for i, c in enumerate(w1sorted[:2]) if i < len(slots)}  # none when no Fall/Winter term is left
         for c, tw in want.items():
-            wlpen.append(8.0 * (1 - z[c, tw]))
+            wlpen.append(25.0 * (1 - z[c, tw]))  # above the 20 per 100-level course in Years 3-4, so the language keeps Year 1 (Dec 3 2026)
     # catalogue line 1974: "A W1 course should be taken in a student's first semester at Hanover if at all possible."
     w1c = [c for c in courses if c in set(w1)]
     if w1c:
@@ -396,12 +399,13 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         P += miss >= 1 - pulp.lpSum(z[c, 0] for c in w1c)
         wlpen.append(6.0 * miss)
     # catalogue line 2589: 100- and 200-level courses are "intended primarily for first-year students and sophomores".
-    # Core courses (not in the major) at the 100 level: strong preference for Years 1-2.
+    # Every 100-level course (Core or major) gets a strong preference for Years 1-2; applying it to Core courses only pushed
+    # major 100-level courses (CHE 161, MAT 121, THR 114) into Years 3-4 (check_plans, Dec 3 2026).
     for c in courses:
-        if c == "FY 101" or base_of.get(c, c) in set(major): continue
+        if c == "FY 101": continue
         if lesson(c): continue
         if int(re.search(r"\d{3}", c).group()[0]) == 1:  # catalogue line 680: juniors/seniors take 100-level courses only when
-            wlpen.append(5.0 * pulp.lpSum(z[c, t] for t in T if terms[t][1] >= 2))  # needed, or with permission -> Years 1-2
+            wlpen.append(20.0 * pulp.lpSum(z[c, t] for t in T if terms[t][1] >= 2))  # needed, or with permission -> Years 1-2 (weight raised Dec 3 2026: blind review found ARTD 171, CLA 172, HIS 172, PHI 165 in Years 3-4 with room in Year 1)
     pace += wlpen
     # a course that opens other planned courses (a prerequisite) is placed early, so the chain after it is not squeezed into
     # the last years (e.g. BUSN 211 -> 325 -> 327 -> 411, PSY 111 -> 220, MAT 101 -> 113 -> 121)
@@ -560,11 +564,11 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         o = OFFER.get(c)
         if ay > KNOWN_AY and scheduled(c) and seen and not (o and o.get("terms")) and kind not in seen:
             notes.append(f"TERM ESTIMATE: {c} ran only in {' and '.join(seen)} on the 2025-26 and 2026-27 schedules; this plan places it in {lab}. Check the {ay}-{str(ay + 1)[2:]} schedule when it is published.")
-        if ay > KNOWN_AY and scheduled(c) and alt_parity(c) is not None and not (o and o.get("pattern") in ("alternate_years", "rare")):
+        if ay > KNOWN_AY and scheduled(c) and alt_parity(c) is not None and ay % 2 != alt_parity(c) and not (o and o.get("pattern") in ("alternate_years", "rare")):
             ran = "2025-26" if alt_parity(c) == 2025 % 2 else "2026-27"
             other = "2026-27" if ran == "2025-26" else "2025-26"
             notes.append(f"YEAR ESTIMATE: {c} is on the {ran} schedule but not the {other} one, so it may run every other year; this plan places it in {lab}"
-                         + (" (the expected year)." if ay % 2 == alt_parity(c) else ", which is not the expected year.") + " Confirm when that year's schedule is published.")
+                         + ", which is not the expected year. Confirm when that year's schedule is published.")
         if ay > KNOWN_AY and scheduled(c) and c not in S25 and c not in S26 and not (o and o.get("pattern") == "alternate_years"):
             notes.append(f"NOT ON RECENT SCHEDULES: {c} is on neither the 2025-26 nor the 2026-27 Registrar schedule; this plan places it in {lab}. Confirm with the department that it will run.")
         if not o: continue
