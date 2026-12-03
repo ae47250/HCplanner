@@ -1,5 +1,6 @@
 # Questions for the Registrar (rolling list)
 
+Status (Dec 3, 2026): 48 questions, 1 answered (23); sections A-E and the question in 42 are for the Registrar, section G for departments.
 Status: **on hold. Not sent; we are not asking the Registrar until further notice (owner, Nov 30, 2026).**
 Add new questions at the bottom of the right section. Every open question that affects a student is also printed in that student's plan (the list itself is on hold). When one is answered, move it to `data/2026-27/rulings.md`
 with the answer, who gave it and the date, and change the data or rule it affects.
@@ -112,7 +113,36 @@ Each entry: the question, where it comes from, and what HCplanner does until it 
 
 41. **CHE 311 and CHE 312 prerequisites** (pp.73-75): they name PHY 185 (algebra-based), but the Chemistry majors accept PHY 185 or PHY 186 (calculus-based), and the two cannot both be taken. Does PHY 186 satisfy CHE 311/312? HCplanner accepts either; read literally, a Chemistry major could not add the Physics minor (every 300-level physics course needs PHY 186).
 
+42. **BIO 161 for a student who starts planning after Fall** (pp.65-67): BIO 161 is "open only to first-year students" and
+    the 2026-27 schedule runs it only in Fall, so a first-year who decides on Biology (or Psychology, Kinesiology...) in
+    Winter cannot take it in Year 1. May such a student take it in Year 2? HCplanner: plans it in Year 2 Fall with a LATE
+    note telling the student to ask the department (found Dec 1, 2026).
+
 ## F. Data the planner needs (not wording questions)
 
-23. **Which term each course is actually offered** (two or three years of class schedules). HCplanner assumes any
-    course without a stated term runs in Fall or Winter.
+23. ~~Which term each course is actually offered~~ **Answered Dec 1, 2026:** the Registrar's 2025-26 and 2026-27 course
+    schedules (2026-27 final), supplied by Agust; see `data/2026-27/rulings.md` and `data/2026-27/schedule.json`.
+
+## G. Questions for departments (not the Registrar)
+
+From the requirement review of Dec 2, 2026 (`docs/slot-review-2026-12-02.md`). Each prints in the plans it affects.
+
+43. **Psychology BS** (p.156): the requirement line says "162 or 164", but its own total (12.5 major courses) and the
+    department site point to both PSY 162 and PSY 164. HCplanner: one, as printed, with a note.
+44. **Psychology BA biology cognate** (p.156): "BIO 165 or some other Biology course with animal emphasis". Which
+    courses count besides BIO 165 and BIO 161 (the department page lists both)? HCplanner: accepts those two; any other
+    needs the department's approval (note printed).
+45. **Physics after algebra-based Physics I** (p.151, PHY 162 entry): the Physics major requires PHY 162, but PHY 162
+    is "not open to students with prior credit in Phy 161". Does PHY 161 count in its place? HCplanner: plans PHY 162
+    with a CATALOGUE CONFLICT note.
+46. **Secondary Education without a teaching licence** (p.93): every version of the major includes student teaching,
+    though the catalogue calls those courses electives "for those students wishing to obtain certification". Is there a
+    non-licence Secondary Education major, or is that Education Studies? HCplanner: student teaching in every version.
+47. **Music BA "three others"** (p.142): "three others from 218, 325, one course credit in major applied area, or one
+    course credit in ensembles". HCplanner reads the required lessons and ensemble terms as supplying two of the three, so
+    it adds one of MUS 218 or 325 (changed Dec 2, 2026; before, both). Confirm.
+48. **Health and Movement Studies** (p.125): may a 300-level internship, special topics or directed study course count as
+    one of "any two" 300-level KIP or HMS courses? HCplanner: plans regular courses and says these may count (see also 38).
+
+Already listed above and still open: Medieval-Renaissance list (19), Latin repeats and LAT 320 (34), Environmental
+Studies divisions (40), Social Justice SJ 402/403 (16).

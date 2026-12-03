@@ -13,7 +13,7 @@ Replace a line's status when it changes; do not add a second line below it.
 | 5 | Check that engine, live site and the ChatGPT tool show the same plan, numbers and notes | Nothing tested that every screen agrees (EconPlanner report-consistency test) | Claude | Done Dec 1: `tests/check_parity.mjs`, 12 samples; first run found live and local plans differing (solver ties), fixed |
 | 6 | Yearly catalogue update checklist and reminder (2027-28 catalogue) | HCplanner covers 2026-27 only; nothing says when it goes stale (PathFinder May 20 rollover) | Claude | Done Dec 1: docs/yearly-update.md (steps in order, each with a check) |
 | 7 | Advisor review: an advisor checks real plans for 3-4 majors before the Provost sees it | No human expert has reviewed plans yet | Agust | Not started |
-| 8 | Registrar questions (40) | Rules the catalogue leaves unclear; each prints in the plans it affects | Agust decides when | On hold |
+| 8 | Registrar and department questions (48: 41 Registrar, 6 department, 1 answered) | Rules the catalogue leaves unclear; each prints in the plans it affects | Agust decides when | On hold |
 
 
 Finish line (Dec 1, 2026, agreed with Agust): after items 3 and 6 and one blind "is it any good" review, no new features. Only defects found in the advisor trial (item 7) or the review get fixed.

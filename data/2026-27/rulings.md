@@ -9,3 +9,14 @@ Decisions that settle something the catalogue leaves unclear. Each has a source 
 
 ## 2026-11-21 - ECO 161 counts as a 100-level Economics elective
 Ruling (Agust, Economics faculty): ECO 161 Foundations of Economics counts toward the Economics major as an elective, in the one 100-level elective slot the major allows (catalogue: any four other ECO courses, only one at the 100 level). Applied in data/2026-27/majors/economics-ba.json (no exclusion). Source: Agust, in chat, 2026-11-21.
+
+## 2026-12-01 - Decisions and answers from Agust (Economics faculty, advisor)
+| Topic | Ruling |
+|---|---|
+| Class schedules | The Registrar's 2026-27 course schedule is final. Known terms, class times and offerings MUST be used when courses are planned; no two classes at the same time. |
+| Labs | A lab course needs one lab section that goes with the lecture section (same letter: lecture A, lab A1); the lab adds no unit. |
+| Later years | No schedule is published: class times are not guessed (checked only for 2026-27); terms are estimated from 2025-26 and 2026-27. |
+| A term with no clash-free combination | Move a course to another term. Seat limits are ignored (they do not show enrollment). The plan shows the chosen sections and times. |
+| Courses that ran in neither 2025-26 nor 2026-27 | Avoided, even when that costs a free elective. |
+| CHE 161 | In Year 1 when the major requires it and it fits. |
+| Comprehensive exams | The Registrar signs students into the exam (two dates in the academic calendar). A department that does not list its exam on the schedule has probably eliminated it; Economics has. HCplanner keeps a catalogue-required exam in the plan and says it may have been dropped. |

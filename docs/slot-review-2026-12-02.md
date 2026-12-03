@@ -31,7 +31,7 @@ Full output: `results/slot-audit.md` (rerun with `python3 scripts/audit-slots.py
 
 Free electives for a first-year student, every major and concentration before vs after: only Music changes (8.75 to 9.75). The other fixes matter for students who have already taken courses.
 
-## Open questions for departments (the catalogue is unclear or contradicts itself; each prints in the plan)
+## Open questions for departments (now tracked in `docs/registrar-questions.md`, section G, questions 43-48)
 
 - Psychology BS: one of PSY 162/164 (as printed) or both (the total of 12.5 and the department site).
 - Secondary Education: every version includes student teaching; the catalogue calls the licensure courses electives "for those students wishing to obtain certification" (p.93) but offers no non-licence version of this major (Education Studies is the non-licence major).
