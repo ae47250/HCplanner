@@ -564,11 +564,11 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         o = OFFER.get(c)
         if ay > KNOWN_AY and scheduled(c) and seen and not (o and o.get("terms")) and kind not in seen:
             notes.append(f"TERM ESTIMATE: {c} ran only in {' and '.join(seen)} on the 2025-26 and 2026-27 schedules; this plan places it in {lab}. Check the {ay}-{str(ay + 1)[2:]} schedule when it is published.")
-        if ay > KNOWN_AY and scheduled(c) and alt_parity(c) is not None and ay % 2 != alt_parity(c) and not (o and o.get("pattern") in ("alternate_years", "rare")):
+        if ay > KNOWN_AY and scheduled(c) and alt_parity(c) is not None and not (o and o.get("pattern") in ("alternate_years", "rare")):
             ran = "2025-26" if alt_parity(c) == 2025 % 2 else "2026-27"
             other = "2026-27" if ran == "2025-26" else "2025-26"
             notes.append(f"YEAR ESTIMATE: {c} is on the {ran} schedule but not the {other} one, so it may run every other year; this plan places it in {lab}"
-                         + ", which is not the expected year. Confirm when that year's schedule is published.")
+                         + (", the expected year." if ay % 2 == alt_parity(c) else ", which is not the expected year.") + " Confirm when that year's schedule is published.")  # printed for the expected year too (Dec 3 2026 review: PHI 222 rested on this guess with no note)
         if ay > KNOWN_AY and scheduled(c) and c not in S25 and c not in S26 and not (o and o.get("pattern") == "alternate_years"):
             notes.append(f"NOT ON RECENT SCHEDULES: {c} is on neither the 2025-26 nor the 2026-27 Registrar schedule; this plan places it in {lab}. Confirm with the department that it will run.")
         if not o: continue
@@ -579,6 +579,8 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
             ran = "2025-26" if alt_parity(c) == 2025 % 2 else "2026-27"
             notes.append(f"ALTERNATE YEARS (ESTIMATE): {c} is offered in alternate years (catalogue: \"{o['text'].strip()}\"). It is on the {ran} schedule"
                          + (" but not the 2026-27 one" if ran == "2025-26" else "") + f", so this plan expects it two years later and places it in {lab}. Confirm when that year's schedule is published.")
+        elif o["pattern"] == "alternate_years" and c in S25 and c in S26:  # was wrongly reported as on neither schedule (review, Dec 3 2026: HIS 334)
+            notes.append(f"CONFIRM YEAR: {c} is offered in alternate years (catalogue: \"{o['text'].strip()}\"), but it is on both the 2025-26 and 2026-27 schedules, so it may now run every year. Placed in {lab}. Confirm when that year's schedule is published.")
         elif o["pattern"] == "alternate_years": notes.append(f"CONFIRM YEAR: {c} is offered in alternate years (catalogue: \"{o['text'].strip()}\"); it is on neither the 2025-26 nor the 2026-27 schedule, so the year is unknown. Placed in {lab}. If it is not offered then, move it one year.")
         elif o["pattern"] == "rare": notes.append(f"RARELY OFFERED: {c} (catalogue: \"{o['text'].strip()}\")" + (" and not on the final 2026-27 schedule" if ay > KNOWN_AY else "") + ". Confirm with the department that it will run.")
         elif o.get("parity"): notes.append(f"TERM-LIMITED: {c} runs only {o['text'].strip()} Placed in {lab}; the Florence offering usually needs an application and permission.")

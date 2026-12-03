@@ -24,9 +24,9 @@ import json, sys, re, pulp
 # --- Second look at late 100-level Core courses (Dec 3 2026) -----------------------------------------------------------
 # The catalogue (Enrollment in 100-level courses) lets juniors and seniors take 100-level courses only when no 200/300-level
 # option is possible. Whether a 100-level Core choice lands in Years 3-4 is known only after the term plan is made, so the
-# planner runs once, and if the plan reports such courses it runs again (up to four times) asking for fewer 100-level free
-# choices (--fewer-free-100=N: same units, same penalties). A later plan replaces the first only if it has fewer such courses
-# and is no worse than the first on anything else measured here; otherwise the first plan stands.
+# planner runs once, and if the plan has warnings it tries variants: without the preference for free choices that ran in
+# both schedule years (--single-year-ok), and asking for fewer 100-level free choices (--fewer-free-100=N: same units, same
+# penalties). A variant replaces the plan in hand only if it has the same free units and a lower warning cost (_cost).
 if "--inner" not in sys.argv:
     import subprocess, os, shutil, tempfile
     def _run(extra, pj=None):
@@ -39,20 +39,28 @@ if "--inner" not in sys.argv:
                 "plan": bool(re.search(r"^  Year \d ", out, re.M)),
                 "worse": [len(re.findall(pat, out)) for pat in (r"TERM ESTIMATE:", r"which is not the expected year", r"OVERLOAD", r"EXTRA TUITION",
                           r"CATALOGUE CONFLICT", r"MORE THAN 35 UNITS", r"check prereq", r"not on the 2025-26 or 2026-27 schedule")]}
+    _pj = next((a_.split("=", 1)[1] for a_ in sys.argv if a_.startswith("--plan-json="))  , None)
+    def _cost(sc):  # lower is better: schedule and catalogue warnings weigh 3, a late 100-level course or an off-year placement 1
+        w = sc["worse"]
+        return 3 * (w[0] + sum(w[2:])) + w[1] + sc["late"]
     _r = _run([])
     _s = _score(_r.stdout) if _r.returncode == 0 else None
-    _pj = next((a_.split("=", 1)[1] for a_ in sys.argv if a_.startswith("--plan-json=")), None)
-    if _s and _s["late"] and _s["plan"]:
-        _first = _s
-        for _n in range(_first["late"], _first["late"] + 4):  # asking for exactly that many fewer is often not enough: other choices shift
+    if _s and _s["plan"] and _cost(_s):
+        _first, _best_extra = _s, []
+        def _try(extra):
+            global _r, _s, _best_extra
             _tmp = tempfile.mktemp(suffix=".json") if _pj else None
-            _r2 = _run([f"--fewer-free-100={_n}"], _tmp)
+            _r2 = _run(extra, _tmp)
             _s2 = _score(_r2.stdout) if _r2.returncode == 0 else None
-            if _s2 and _s2["plan"] and _s2["free"] == _first["free"] and _s2["late"] < _s["late"] and all(b_ <= a_ for a_, b_ in zip(_first["worse"], _s2["worse"])):
+            if _s2 and _s2["plan"] and _s2["free"] == _first["free"] and _cost(_s2) < _cost(_s):
                 if _tmp: shutil.move(_tmp, _pj)
-                _r, _s = _r2, _s2
+                _r, _s, _best_extra = _r2, _s2, extra
             elif _tmp and os.path.exists(_tmp): os.remove(_tmp)
-            if not _s["late"]: break
+        _try(["--single-year-ok"])  # without the preference for free choices that ran in both schedule years
+        _base, _late = [e_ for e_ in _best_extra if e_ == "--single-year-ok"], _s["late"]
+        for _n in range(_late, _late + 4 if _late else 0):  # asking for exactly that many fewer is often not enough: other choices shift
+            if not _cost(_s): break
+            _try(_base + [f"--fewer-free-100={_n}"])
     sys.stdout.write(_r.stdout); sys.stderr.write(_r.stderr); sys.exit(_r.returncode)
 
 CORE = json.load(open("data/2026-27/core-map.json"))["courses"]
@@ -247,6 +255,35 @@ for c in universe:
     if c in NODESC and c not in _named_all:
         if c not in DONE_SET: P += x[c] == 0  # a course already taken stays in the plan
 
+# --- Low math placement: no math-heavy free choices (owner decisions, Dec 3 2026) ---------------------------------------
+# For a student placed below calculus (--math=basic or precalc) who has not finished MAT 121 or a higher Math course:
+#   * a Math, Computer Science, Physics or Data Science course, a course with a calculus prerequisite, a statistics course
+#     (PSY 217, PSY 220, ECO 257, SOC 320) or Formal Logic (PHI 321) is not picked as a free Core choice, even when that costs
+#     a unit (penalty 5, more than any course); courses a program names, courses in a department a program draws from, and
+#     the prerequisites of those are never removed;
+#   * where a program offers a choice, the lighter option is preferred at the same cost (0.01, or 0.02 for calculus and
+#     courses built on it; above every other tie-break).
+_STATS_LOGIC = {"PSY 217", "PSY 220", "ECO 257", "SOC 320", "PHI 321"}
+def _matnum(c): return int(re.search(r"\d{3}", c).group()) if c.startswith("MAT ") and re.search(r"\d{3}", c) else 0
+LOWMATH = MATH in ("basic", "precalc") and not any(_matnum(c) >= 121 for c in DONE_SET)
+HEAVY_FREE = []
+if LOWMATH:
+    def _needs_calc(c):  # a prerequisite that only calculus (or a course above it) meets; "MAT 101 or MAT 121" is not one
+        return any(g and all(_matnum(o) >= 121 or o == "placement:calc" for o in g) for g in (PREREQ.get(c) or {}).get("all_of", []))
+    def _calc(c):  # calculus itself or anything built on it: the heaviest kind (MAT 122 is heavier than MAT 217 or DSCI 110)
+        return _matnum(c) >= 121 and c != "MAT 217" or _needs_calc(c)
+    def _heavy(c):
+        return dept(c) in ("MAT", "CS", "PHY", "DSCI") or c in _STATS_LOGIC or _needs_calc(c)
+    _need = {c for c in universe if c in _named_all or c in PH or dept(c) in _major_depts}
+    _stack = list(_need)
+    while _stack:  # every course that could be a prerequisite of a program course
+        for g in (PREREQ.get(_stack.pop()) or {}).get("all_of", []):
+            for o in g:
+                if o in x and o not in _need: _need.add(o); _stack.append(o)
+    HEAVY_FREE = [c for c in universe if _heavy(c) and c not in _need and c not in DONE_SET]
+    P.setObjective(P.objective + 5 * pulp.lpSum(x[c] for c in HEAVY_FREE)
+                   + 0.01 * pulp.lpSum((2 if _calc(c) else 1) * x[c] for c in universe if _heavy(c) and c in _need and c not in DONE_SET and c not in PH))
+
 # --- prerequisites (A7) ---------------------------------------------------------
 for c in universe:
     if c in DONE_SET: continue  # already taken: its prerequisites are history (a missing one is flagged in the notes)
@@ -428,6 +465,11 @@ _S25, _S26 = _SCH["terms"]["2025-26"], _SCH["terms"]["2026-27"]
 def _real(c): return bool(re.search(r"\d{3}", c)) and int(re.search(r"\d{3}", c).group()) < 900
 UNRUN = {c for c in universe if _real(c) and c not in _S25 and c not in _S26 and c not in DONE_SET}
 P.setObjective(P.objective + 1.1 * pulp.lpSum(x[c] for c in UNRUN))
+# tie-break: for a free choice (no program names it), prefer a course that ran in both schedule years over one that ran in
+# only one, which may run every other year and can land in its off year (Dec 3 2026: off-year placements rose when the Core
+# examples changed). 0.006: above the other tie-breaks, far below a quarter unit.
+if "--single-year-ok" not in sys.argv:
+    P.setObjective(P.objective + 0.006 * pulp.lpSum(x[c] for c in universe if _real(c) and c not in _named_all and c not in PH and c not in DONE_SET and ((c in _S25) != (c in _S26))))
 # - a student starting in Fall 2026: prefer a W1 course the 2026-27 schedule runs in Fall (catalogue: W1 in the first semester
 #   "if at all possible"; tie-break only)
 if START == 0 and int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026)) == 2026:
@@ -756,6 +798,10 @@ AREA_NAME = {"LA": "Literary and Artistic Perspectives (LA)", "HS": "Historical 
              "WL": "World Languages (WL)", "W1": "first-level Writing (W1)", "W2": "second-level Writing (W2)", "S": "Speaking (S)",
              "CP": "Cultural Perspectives (CP)", "QL": "Quantitative Literacy (QL)", "HW": "Health and Wellness (HW)"}  # catalogue PDF p.28 Core list
 notes = []
+if LOWMATH:
+    _hf = sorted(c for c in HEAVY_FREE if x[c].value() > 0.5)
+    notes.append("MATH PLACEMENT: the placement is below calculus, so this plan does not use Math, Computer Science, Physics, Data Science, statistics or logic courses as Hanover Core choices; courses the major or a minor requires stay."
+                 + (f" Kept because nothing else fits: {', '.join(_hf)}." if _hf else ""))
 ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
 _CY = HSTART or ENTRY  # the catalogue year is the year of the first term AT HANOVER (a transfer student's later)
 if _CY < 2026:

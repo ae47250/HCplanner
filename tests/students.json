@@ -825,6 +825,80 @@
      "TERM ESTIMATE"
     ]
    }
+  },
+  {
+   "id": "R8",
+   "who": "History BA first-year, lowest math placement: no Math, Computer Science, Physics, Data Science, statistics or logic course as a Core pick (owner decision Dec 3 2026)",
+   "input": {
+    "major": "history-ba",
+    "math": "basic"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "MATH PLACEMENT"
+    ],
+    "never_in_terms": [
+     "MAT 243",
+     "MAT 122",
+     "MAT 217",
+     "DSCI 110",
+     "CS 112",
+     "CS 220",
+     "PHY 161",
+     "PHY 162",
+     "PSY 220",
+     "PSY 217",
+     "ECO 257",
+     "PHI 321"
+    ]
+   }
+  },
+  {
+   "id": "R9",
+   "who": "English BA first-year, precalculus placement: the same rule applies",
+   "input": {
+    "major": "english-ba",
+    "math": "precalc",
+    "track": "Literary Studies"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "MATH PLACEMENT"
+    ],
+    "never_in_terms": [
+     "MAT 243",
+     "MAT 122",
+     "MAT 217",
+     "DSCI 110",
+     "CS 112",
+     "CS 220",
+     "PHY 161",
+     "PHY 162",
+     "PSY 220",
+     "PSY 217",
+     "ECO 257",
+     "PHI 321"
+    ]
+   }
+  },
+  {
+   "id": "R10",
+   "who": "History BA sophomore who chose lowest placement but has finished MAT 121: the rule is lifted",
+   "input": {
+    "major": "history-ba",
+    "math": "basic",
+    "completed": "MAT 121, FY 101, HIS 215",
+    "next_year": 2,
+    "next_term": "Fall"
+   },
+   "expect": {
+    "status": 200,
+    "not_notes": [
+     "MATH PLACEMENT"
+    ]
+   }
   }
  ]
 }
