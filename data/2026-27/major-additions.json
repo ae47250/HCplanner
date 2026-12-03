@@ -315,7 +315,8 @@
   ],
   "source": "catalogue p.125",
   "approximations": [
-   "'Any two of the following: PSY 231, 300-level KIP course, 300-level HMS course' (p.125) is planned as any two from that pool, so two KIP or two HMS courses can be chosen; the wording may mean two different items. Confirm with the advisor (Registrar question 38)."
+   "'Any two of the following: PSY 231, 300-level KIP course, 300-level HMS course' (p.125) is planned as any two from that pool, so two KIP or two HMS courses can be chosen; the wording may mean two different items. Confirm with the advisor (Registrar question 38).",
+   "\"Any two of the following: PSY 231, 300-level KIP course, 300-level HMS course\" (catalogue p.125): the plan picks regular courses. A 300-level internship (KIP 357, HMS 357), special topics or directed study course may also count; the plan does not schedule those, so ask the department (blind slot review, Dec 2 2026)."
   ],
   "slots": [
    {
@@ -430,19 +431,20 @@
   ],
   "source": "catalogue p.142",
   "approximations": [
-   "Planned as MUS 218 and MUS 325 plus one unit of applied music, which comes from the major-area lessons below (catalogue p.144, Applied Music: \"A total of one unit may be applied toward the major\"), so it is not planned twice.",
+   "\"Three others from 218, 325, one course credit in major applied area, or one course credit in ensembles\" (catalogue p.142): the required lessons (catalogue p.144: \"A total of one unit may be applied toward the major\") and the required ensemble terms (six terms, 1.5 units) already give one applied credit and one ensemble credit, so the plan adds one of MUS 218 or MUS 325. Before Dec 2, 2026 it required both (blind slot review: one course more than the catalogue asks).",
    "Applied music (six to eight terms in the major area, four in a minor area) and ensembles (six to eight terms) are 0.25-unit courses, planned as unnamed items: major-area lessons every Fall and Winter term (eight terms, so they continue through the senior recital, MUS 471); ensemble six terms and minor-area lessons four terms, each in back-to-back terms starting in Year 1 or 2 (planner judgement; confirm with the Music Department).",
    "Catalogue p.142: \"All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major.\""
   ],
   "slots": [
    {
-    "id": "add-two",
-    "type": "all",
+    "id": "add-one",
+    "type": "choose",
+    "n": 1,
     "courses": [
      "MUS 218",
      "MUS 325"
     ],
-    "label": "MUS 218 and 325",
+    "label": "MUS 218 or 325",
     "source": "music-ba:51"
    }
   ],
@@ -628,7 +630,45 @@
     ],
     "label": "Culminating experience: ENV 408-409, ENV 457 or ENV 471 (catalogue p.109: 'either ENV 408-409*, ENV 457 or ENV 471'; '* The ENV 408-409 option is only available to majors in the Environmental Geochemistry or Environmental Geophysics tracks')",
     "source": "catalogue p.109"
+   },
+   {
+    "id": "add-bio-lab-geology",
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "BIO 161",
+     "BIO 165",
+     "BIO 185",
+     "BIO 214",
+     "BIO 221",
+     "BIO 223",
+     "BIO 225",
+     "BIO 227",
+     "BIO 231",
+     "BIO 234",
+     "BIO 235",
+     "BIO 312",
+     "BIO 313",
+     "BIO 314",
+     "BIO 315",
+     "BIO 316",
+     "BIO 326",
+     "BIO 332",
+     "BIO 333",
+     "BIO 334",
+     "BIO 335",
+     "BIO 336"
+    ],
+    "replaces": "85",
+    "source": "environmental-science-ba:85",
+    "tracks": [
+     "Environmental Geology"
+    ],
+    "label": "BIO 161 or BIO 165, or any college-level, laboratory-based biology course"
    }
+  ],
+  "approximations": [
+   "Environmental Geology biology cognate (catalogue p.109): \"or any college-level, laboratory-based biology course\" is accepted (slot audit, Dec 2 2026)."
   ]
  },
  "mathematics-ba": {
@@ -644,6 +684,70 @@
   "slots": [],
   "approximations": [
    "The drawing sequence (ARTD 126, 226, 326) is not planned: ARTD 126 is already required on its own, so a drawing student would be one course short of 'Total of 12.5 major courses' (p.58). A student who wants drawing should ask the department how to reach the total (Registrar question 39)."
+  ]
+ },
+ "psychology-ba": {
+  "source": "catalogue p.156; Psychology department page via the program card (section 6)",
+  "slots": [
+   {
+    "id": "add-bio-cognate",
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "BIO 165",
+     "BIO 161"
+    ],
+    "replaces": "71",
+    "source": "psychology-ba:71",
+    "label": "Biology cognate: BIO 165 or another Biology course with animal emphasis (BIO 161 per the department page)"
+   }
+  ],
+  "approximations": [
+   "Biology cognate (catalogue p.156): \"BIO 165 or some other Biology course with animal emphasis\". BIO 165 is not open to students with credit in BIO 161, so the plan also accepts BIO 161, which the Psychology department page lists with BIO 165. Any other Biology course with animal emphasis needs the department's approval (slot audit, Dec 2 2026)."
+  ]
+ },
+ "geology-ba": {
+  "source": "catalogue p.115",
+  "slots": [
+   {
+    "id": "add-science-cognate",
+    "type": "choose",
+    "n": 1,
+    "courses": [
+     "AST 165",
+     "AST 166",
+     "PHY 161",
+     "PHY 162",
+     "BIO 161",
+     "BIO 165",
+     "BIO 185",
+     "BIO 214",
+     "BIO 221",
+     "BIO 223",
+     "BIO 225",
+     "BIO 227",
+     "BIO 231",
+     "BIO 234",
+     "BIO 235",
+     "BIO 312",
+     "BIO 313",
+     "BIO 314",
+     "BIO 315",
+     "BIO 316",
+     "BIO 326",
+     "BIO 332",
+     "BIO 333",
+     "BIO 334",
+     "BIO 335",
+     "BIO 336"
+    ],
+    "replaces": "67",
+    "source": "geology-ba:67",
+    "label": "AST 165, AST 166, PHY 161 or PHY 162, or any college-level, laboratory-based biology course"
+   }
+  ],
+  "approximations": [
+   "Science cognate (catalogue p.115): \"either AST 165, AST 166, PHY 161 or PHY 162, or any college-level, laboratory-based biology course\". The plan counts any Biology course whose catalogue entry includes a laboratory (directed research and the senior seminar left out) (slot audit, Dec 2 2026)."
   ]
  }
 }

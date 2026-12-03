@@ -116,6 +116,8 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
             return 400, {"error": f"Unknown minor '{mn}'. Valid minors: {sorted(MINORS)}"}
         d = json.load(open(MINORS[mn]))
         if major in d.get("not_with_majors", []):
+            if major == "biochemistry-ba" and d.get("not_with_majors_source"):  # a stated rule, not the same-discipline rule
+                return 400, {"error": f"The {d['name']} minor cannot go with the Biochemistry major. {d['not_with_majors_source']}"}
             return 400, {"error": f"The {d['name']} minor is in the same discipline as this major. The catalogue says: \"A student may not elect a minor in the discipline in which he or she is majoring.\" (p.12)"}
     certificate = certificate or None
     if certificate is not None and certificate not in CERTS:

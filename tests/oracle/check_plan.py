@@ -79,7 +79,7 @@ NOT_FOR_MAJOR = load("not-for-major.json")
 RESTRICTED = {c for c in load("restricted-courses.json") if not c.startswith("_")}
 EXCL = load("exclusions.json")
 TOPIC = re.compile(r"directed study|internship|special topics|senior thesis|independent study|practicum|student teaching|tutorial", re.I)
-GENERIC = re.compile(r"directed study|internship|special topics|senior thesis|independent study|research|practicum|student teaching|tutorial|topics in", re.I)
+GENERIC = re.compile(r"directed study|internship|special topics|senior thesis|independent study|research|practicum|student teaching|tutorial", re.I)  # "topics in" removed Dec 2 2026 (regular courses CLA 224, 345, 353, CS 320, HIS 353)
 
 PLACEHOLDERS = {}  # set per plan: unnamed required courses ("INS 901"), with their units
 ORDER_RULES = load("order-rules.json")
@@ -128,7 +128,7 @@ def eligible(s, c, named):
     if "departments" in s or "department" in s:
         ds = s.get("departments") or [s["department"]]
         if not (depts(c) & set(ds)) and dept(c) not in ds: return False
-        if not s.get("include_named") and c in named: return False
+        if s.get("exclude_named") and c in named: return False
         if units(c) < 1: return False
         if GENERIC.search((CAT.get(c) or {}).get("title") or ""): return False
         if c in NOT_FOR_MAJOR or c in s.get("exclude", []): return False

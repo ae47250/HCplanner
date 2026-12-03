@@ -26,7 +26,9 @@
     "GER 344",
     "GER 345",
     "GER 348",
-    "GER 357"
+    "GER 357",
+    "GER 322",
+    "GER 343"
    ],
    "label": "three courses taught in German, not 115 or 116",
    "source": "german-studies-minor: catalogue p.119"
@@ -63,7 +65,9 @@
     "PHI 163",
     "PHI 224",
     "PHI 246",
-    "PHI 325"
+    "PHI 325",
+    "GER 322",
+    "GER 343"
    ],
    "label": "two more, in German or from the English list",
    "source": "german-studies-minor: catalogue p.119"
@@ -77,5 +81,6 @@
  ],
  "courses_not_in_catalogue": [
   "HIS 327"
- ]
+ ],
+ "slot_review": "Dec 2 2026: GER 322 ('Students will write papers in German') and GER 343 ('Interdisciplinary Works in German') added to the courses taught in German (catalogue p.120-121); GER 243's entry says 'Students wishing for credit in German should register for 343'."
 }

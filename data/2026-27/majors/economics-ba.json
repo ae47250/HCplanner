@@ -56,7 +56,12 @@
    "n": 4,
    "department": "ECO",
    "max_100_level": 1,
-   "source": "economics-ba:77"
+   "source": "economics-ba:77",
+   "exclude": [
+    "ECO 257",
+    "ECO 321"
+   ],
+   "exclude_note": "Owner rules carried from EconPlanner (policy/rules/requirement-allocation.json): ECO 257 counts only as the statistics requirement (ELECTIVE-ECO-257-STATISTICS-ONLY) and ECO 321 only as the finance requirement (ELECTIVE-ECO-321-FINANCE-ONLY)."
   },
   {
    "id": "math-cognate",

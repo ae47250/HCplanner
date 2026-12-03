@@ -223,7 +223,7 @@ for c in universe:
         P += x[c] <= pulp.lpSum(x[o] for o in opts)  # no options available -> course cannot be taken
 
 # --- program requirement slots (major, then each minor) ---------------------------------------
-GENERIC_TITLE = re.compile(r"directed study|internship|special topics|senior thesis|independent study|research|practicum|student teaching|tutorial|topics in", re.I)
+GENERIC_TITLE = re.compile(r"directed study|internship|special topics|senior thesis|independent study|research|practicum|student teaching|tutorial", re.I)  # "topics in" removed Dec 2 2026: CLA 224, 345, 353, CS 320, HIS 353 are regular courses
 gy = {}
 DROPPED = []  # courses left out of a choice because a real, on-campus alternative exists
 def build_slots(slots, tag):
@@ -247,7 +247,11 @@ def build_slots(slots, tag):
         if "departments" in s or "department" in s:
             ds = s.get("departments") or [s["department"]]
             pool = [c for c in universe if dept(c) in ds and c not in PH]
-            pool = [c for c in pool if (s.get("include_named") or c not in named) and units(c) >= 1  # A5, A8
+            # A course another line names may fill an "any N other" pool when that line does not use it: each course still fills
+            # one line only. Before Dec 2 2026 named courses were always left out, so a student with three area and three topics
+            # Anthropology courses was told to take two more (blind slot review). An owner rule that keeps a course out of a pool
+            # is written as that slot's "exclude" (Economics: ECO 257 statistics only, ECO 321 finance only).
+            pool = [c for c in pool if (not s.get("exclude_named") or c not in named) and units(c) >= 1  # A5, A8
                     and not GENERIC_TITLE.search((CATALOGUE_COURSES.get(c) or {}).get("title") or "")
                     and c not in NOMAJOR and c not in s.get("exclude", []) and level(c) >= s.get("min_each_level", 0)
                     and dept(c) not in (s.get("exclude_departments_for_majors") or {}).get(major.get("id"), [])

@@ -20,7 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, "data", "2026-27")
 TEXT = " ".join(open(os.path.join(D, "catalogue-2026-27.txt")).read().split())
 CAT = json.load(open(os.path.join(D, "catalogue-courses.json")))
-GENERIC = re.compile(r"directed study|internship|special topics|senior thesis|independent study|research|practicum|student teaching|tutorial|topics in", re.I)
+GENERIC = re.compile(r"directed study|internship|special topics|senior thesis|independent study|research|practicum|student teaching|tutorial", re.I)  # "topics in" removed Dec 2 2026 (regular courses CLA 224, 345, 353, CS 320, HIS 353)
 OUT = os.path.join(D, "minors"); os.makedirs(OUT, exist_ok=True)
 NOT_FOR = json.load(open(os.path.join(D, "not-for-major.json")))  # "Does not count toward the major or minor"
 

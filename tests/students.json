@@ -720,6 +720,61 @@
      "EXTRA TUITION"
     ]
    }
+  },
+  {
+   "id": "R1",
+   "who": "Psychology BA student who took BIO 161 (BIO 165 is closed to them): gets a plan; BIO 161 fills the biology cognate",
+   "input": {
+    "major": "psychology-ba",
+    "math": "basic",
+    "entry_year": 2026,
+    "next_year": 1,
+    "next_term": "Winter",
+    "completed": "FY 101, BIO 161, ENG 172, PSY 111"
+   },
+   "expect": {
+    "status": 200
+   }
+  },
+  {
+   "id": "R2",
+   "who": "Chemistry BA junior with CHE 311, 312, 314, 323 done: the unused 312 and 323 count as the two 300-level electives, so only CHE 471 is left in the major",
+   "input": {
+    "major": "chemistry-ba",
+    "math": "basic",
+    "completed": "CHE 161, CHE 185, CHE 221, CHE 222, CHE 225, CHE 311, CHE 312, CHE 314, CHE 323, FY 101",
+    "next_year": 3,
+    "next_term": "Fall"
+   },
+   "expect": {
+    "status": 200
+   }
+  },
+  {
+   "id": "R3",
+   "who": "Biochemistry major with a Chemistry minor: refused with the catalogue sentence (p.65)",
+   "input": {
+    "major": "biochemistry-ba",
+    "math": "basic",
+    "minors": [
+     "chemistry-minor"
+    ]
+   },
+   "expect": {
+    "status": 400,
+    "error": "may not also major in Biochemistry"
+   }
+  },
+  {
+   "id": "R4",
+   "who": "Music BA first-year: one of MUS 218/325 (the required lessons and ensembles give the other two of the 'three others')",
+   "input": {
+    "major": "music-ba",
+    "math": "basic"
+   },
+   "expect": {
+    "status": 200
+   }
   }
  ]
 }

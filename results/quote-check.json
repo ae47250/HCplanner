@@ -30,9 +30,40 @@
   ]
  },
  {
+  "source": "data/2026-27/major-additions.json.health-and-movement-studies-ba.approximations[1]",
+  "quote": "Any two of the following: PSY 231, 300-level KIP course, 300-level HMS course",
+  "cited": [
+   125
+  ],
+  "status": "FOUND",
+  "found_on": [
+   124,
+   125
+  ],
+  "blocks": [
+   "p125-b001"
+  ]
+ },
+ {
+  "source": "data/2026-27/major-additions.json.music-ba.approximations[0]",
+  "quote": "Three others from 218, 325, one course credit in major applied area, or one course credit in ensembles",
+  "cited": [
+   142,
+   144
+  ],
+  "status": "FOUND",
+  "found_on": [
+   142
+  ],
+  "blocks": [
+   "p142-b002"
+  ]
+ },
+ {
   "source": "data/2026-27/major-additions.json.music-ba.approximations[0]",
   "quote": "A total of one unit may be applied toward the major",
   "cited": [
+   142,
    144
   ],
   "status": "FOUND",
@@ -158,6 +189,21 @@
   ]
  },
  {
+  "source": "data/2026-27/major-additions.json.environmental-science-ba.approximations[0]",
+  "quote": "or any college-level, laboratory-based biology course",
+  "cited": [
+   109
+  ],
+  "status": "FOUND",
+  "found_on": [
+   109,
+   115
+  ],
+  "blocks": [
+   "p109-b004"
+  ]
+ },
+ {
   "source": "data/2026-27/major-additions.json.mathematics-ba.approximations[0]",
   "quote": "Candidates for secondary teaching certification in Mathematics must include MAT 339",
   "cited": [
@@ -186,6 +232,18 @@
   "blocks": [
    "p058-b005"
   ]
+ },
+ {
+  "source": "data/2026-27/major-additions.json.geology-ba.approximations[0]",
+  "quote": "either AST 165, AST 166, PHY 161 or PHY 162, or any college-level, laboratory-based biology course",
+  "cited": [
+   115
+  ],
+  "status": "FOUND",
+  "found_on": [
+   115
+  ],
+  "blocks": []
  },
  {
   "source": "data/2026-27/majors-auto/biology-bs.json.approximations[1].notes[0]",
@@ -382,6 +440,34 @@
   ]
  },
  {
+  "source": "data/2026-27/minors/biology-minor.json.not_with_majors_source",
+  "quote": "Students majoring or minoring in Chemistry or Biology may not also major in Biochemistry",
+  "cited": [
+   65
+  ],
+  "status": "FOUND",
+  "found_on": [
+   65
+  ],
+  "blocks": [
+   "p065-b002"
+  ]
+ },
+ {
+  "source": "data/2026-27/minors/chemistry-minor.json.not_with_majors_source",
+  "quote": "Students majoring or minoring in Chemistry or Biology may not also major in Biochemistry",
+  "cited": [
+   65
+  ],
+  "status": "FOUND",
+  "found_on": [
+   65
+  ],
+  "blocks": [
+   "p065-b002"
+  ]
+ },
+ {
   "source": "data/2026-27/minors/environmental-science-minor.json.approximations[0]",
   "quote": "must focus coursework for the minor in natural science disciplines other than the major discipline",
   "cited": [
@@ -393,6 +479,96 @@
   ],
   "blocks": [
    "p109-b002"
+  ]
+ },
+ {
+  "source": "data/2026-27/minors/german-minor.json.slot_review",
+  "quote": "Students will write papers in German",
+  "cited": [
+   120,
+   121
+  ],
+  "status": "FOUND",
+  "found_on": [
+   120
+  ],
+  "blocks": [
+   "p120-b010"
+  ]
+ },
+ {
+  "source": "data/2026-27/minors/german-minor.json.slot_review",
+  "quote": "Interdisciplinary Works in German",
+  "cited": [
+   120,
+   121
+  ],
+  "status": "FOUND",
+  "found_on": [
+   121
+  ],
+  "blocks": [
+   "p121-b005"
+  ]
+ },
+ {
+  "source": "data/2026-27/minors/german-minor.json.slot_review",
+  "quote": "Students wishing for credit in German should register for 343",
+  "cited": [
+   120,
+   121
+  ],
+  "status": "FOUND",
+  "found_on": [
+   120
+  ],
+  "blocks": [
+   "p120-b003"
+  ]
+ },
+ {
+  "source": "data/2026-27/minors/german-studies-minor.json.slot_review",
+  "quote": "Students will write papers in German",
+  "cited": [
+   120,
+   121
+  ],
+  "status": "FOUND",
+  "found_on": [
+   120
+  ],
+  "blocks": [
+   "p120-b010"
+  ]
+ },
+ {
+  "source": "data/2026-27/minors/german-studies-minor.json.slot_review",
+  "quote": "Interdisciplinary Works in German",
+  "cited": [
+   120,
+   121
+  ],
+  "status": "FOUND",
+  "found_on": [
+   121
+  ],
+  "blocks": [
+   "p121-b005"
+  ]
+ },
+ {
+  "source": "data/2026-27/minors/german-studies-minor.json.slot_review",
+  "quote": "Students wishing for credit in German should register for 343",
+  "cited": [
+   120,
+   121
+  ],
+  "status": "FOUND",
+  "found_on": [
+   120
+  ],
+  "blocks": [
+   "p120-b003"
   ]
  },
  {
