@@ -351,3 +351,13 @@ final. `scripts/build-schedule.py` turns them into `data/2026-27/schedule.json` 
   a lab section goes with its own lecture letter first.
 - **Checks:** the oracle re-checks the term, section, lab and clash rules from the schedule; 8 planted faults cover them;
   students C1-C5 test a first-year, two seniors stopped by the schedule (with the reason), a senior who now gets a plan, and a lab course.
+
+## Dec 3, 2026: term placement, low math placement, two majors
+
+Owner decisions are in `data/2026-27/rulings.md` (Dec 3 rows). What changed in the code:
+
+- **May-only courses** (`engine/optimize.py`): each course that runs only in Spring/May must claim its own usable May term, so the chooser cannot pick more of them than there are May terms.
+- **Estimates beat pacing** (`engine/termsched.py`): a term a course has never run in, and the off year of an every-other-year course, now cost more than uneven pacing; every 100-level course prefers Years 1-2.
+- **Second look** (top of `engine/optimize.py`): the planner runs once and, if the plan has warnings, tries a few variants (fewer 100-level free choices; free choices that ran in one schedule year) and keeps one only if it has the same free units and fewer warnings. Each variant has 12 seconds, all variants 25.
+- **Low math placement**: below calculus, no Math, Computer Science, Physics, Chemistry, Data Science, calculus-based, statistics or logic course as a free Core pick; a HEAVY TERMS note when calculus shares a term with two other required math or science courses.
+- **Two majors** (`--major2`, `--track2`; form v24): a second Bachelor of Arts major is planned with the minors' machinery, with 7 courses of its own in place of 3. Rules that refuse a pair are in `data/2026-27/double-majors.json`. The independent checker has its own second-major rules and six planted faults for them. `python3 tests/sweep.py --only-double` runs 277 pairs.

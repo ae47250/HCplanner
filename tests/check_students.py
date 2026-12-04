@@ -24,7 +24,8 @@ for s in json.load(open("tests/students.json"))["students"]:
     i, e = s["input"], s["expect"]
     st, b = run_plan(i["major"], i.get("track"), i.get("math", "basic"), False, False, i.get("entry_year", 2026), True, i.get("hs_language"),
                      i.get("minors"), i.get("certificate"), i.get("completed"), i.get("transfer_units", 0), i.get("next_year"), i.get("next_term"),
-                     hanover_start=i.get("hanover_start"), transfer_core=i.get("transfer_core"), transfer_courses=i.get("transfer_courses"))
+                     hanover_start=i.get("hanover_start"), transfer_core=i.get("transfer_core"), transfer_courses=i.get("transfer_courses"),
+                     major2=i.get("major2"), track2=i.get("track2"))
     probs = []
     want = e["status"] if isinstance(e["status"], list) else [e["status"]]
     if st not in want: probs.append(f"status {st}, expected {want}: {b.get('error') or b.get('checker_problems')}")

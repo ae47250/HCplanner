@@ -950,6 +950,91 @@
      "MATH PLACEMENT"
     ]
    }
+  },
+  {
+   "id": "D1",
+   "who": "Secondary Education (5-12) with History as the teaching content major: both majors are in the plan and the second-major warning is gone (Dec 3 2026)",
+   "input": {
+    "major": "education-secondary-ba",
+    "track": "5-12 licensure",
+    "major2": "history-ba"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "TWO MAJORS",
+     "TEACHING CONTENT MAJOR"
+    ],
+    "not_notes": [
+     "SECOND MAJOR REQUIRED"
+    ]
+   }
+  },
+  {
+   "id": "D2",
+   "who": "History and Economics, calculus placement: two BA majors with a term plan",
+   "input": {
+    "major": "history-ba",
+    "major2": "economics-ba",
+    "math": "calc"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "TWO MAJORS"
+    ]
+   }
+  },
+  {
+   "id": "D3",
+   "who": "History with Biology BS as a second major: refused (catalogue p.8 bars two majors with a BS)",
+   "input": {
+    "major": "history-ba",
+    "major2": "biology-bs"
+   },
+   "expect": {
+    "status": 400
+   }
+  },
+  {
+   "id": "D4",
+   "who": "Chemistry BA with Environmental Science - Geochemistry: refused (catalogue p.108)",
+   "input": {
+    "major": "chemistry-ba",
+    "major2": "environmental-science-ba",
+    "track2": "Geochemistry"
+   },
+   "expect": {
+    "status": 400
+   }
+  },
+  {
+   "id": "D5",
+   "who": "Secondary Education alone still says a second major is required",
+   "input": {
+    "major": "education-secondary-ba",
+    "track": "5-12 licensure"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "SECOND MAJOR REQUIRED"
+    ]
+   }
+  },
+  {
+   "id": "D6",
+   "who": "Education Studies with Secondary Education: the two cannot both be met, said plainly",
+   "input": {
+    "major": "education-studies-ba",
+    "track": "Learning theme",
+    "major2": "education-secondary-ba",
+    "track2": "P-12 licensure + Mild Interventions licence (Teaching Diverse Learners)",
+    "math": "precalc"
+   },
+   "expect": {
+    "status": 422
+   }
   }
  ]
 }

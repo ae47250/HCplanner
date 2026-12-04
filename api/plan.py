@@ -25,7 +25,8 @@ class handler(BaseHTTPRequestHandler):
                                 _bool(p.get("major_knowledge_overlap"), False), _bool(p.get("multi_knowledge"), False),
                                 p.get("entry_year") or 2026, _bool(p.get("schedule"), True), p.get("hs_language"), p.get("minors"), p.get("certificate"),
                                 p.get("completed"), p.get("transfer_units") or 0, p.get("next_year"), p.get("next_term"),
-                                hanover_start=p.get("hanover_start"), transfer_core=p.get("transfer_core"), transfer_courses=p.get("transfer_courses"))
+                                hanover_start=p.get("hanover_start"), transfer_core=p.get("transfer_core"), transfer_courses=p.get("transfer_courses"),
+                                major2=p.get("major2"), track2=p.get("track2"))
         self._send(status, body)
 
     def do_GET(self):

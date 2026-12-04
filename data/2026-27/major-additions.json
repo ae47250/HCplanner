@@ -205,6 +205,7 @@
      "ENG"
     ],
     "max_100_level": 1,
+    "max_from": {"courses": ["ENG 243", "ENG 244", "ENG 245", "ENG 246", "ENG 247"], "n": 1, "source": "Literary Studies Track: 'not less than three or more than four of the following: 243, 244, 245, 246 and 247' (three come from the two survey lines, so at most one more; blind review Dec 3 2026)"},
     "label": "other English courses to reach ten",
     "source": "english-ba:62",
     "tracks": [

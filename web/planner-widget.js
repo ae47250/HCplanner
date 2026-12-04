@@ -53,7 +53,7 @@ const root = document.createElement("div");
 root.className = "wrap";
 root.innerHTML = `
   <h2>HCplanner</h2>
-  <p class="formpart">See a four-year plan for one Hanover major, up to two minors, and the Hanover Core (the classes every Hanover student takes), and how many classes you get to pick yourself.</p>
+  <p class="formpart">See a four-year plan for one Hanover major (or two), up to two minors, and the Hanover Core (the classes every Hanover student takes), and how many classes you get to pick yourself.</p>
   <p class="muted formpart">You need 35 classes (course units) to graduate. Your major and the Core use some. The rest are your choice. Already at Hanover, or have AP or dual credit? Fill in the last part of the form.</p>
   <div class="formpart">
   <label for="term">Which fall did you (or will you) start?</label>
@@ -66,6 +66,14 @@ root.innerHTML = `
   <div id="trackBox" hidden>
     <label for="track">Which concentration (track)?</label>
     <select id="track"></select>
+  </div>
+  <div id="major2Box">
+    <label for="major2">Second major <span class="hint">(optional; only when both majors are Bachelor of Arts)</span></label>
+    <select id="major2"><option value="">No second major</option></select>
+    <div id="track2Box" hidden>
+      <label for="track2">Concentration of the second major</label>
+      <select id="track2"></select>
+    </div>
   </div>
   <label for="minor1">Minors <span class="hint">(optional, up to two)</span></label>
   <select id="minor1"><option value="">No minor</option></select>
@@ -119,6 +127,7 @@ let majors = [];
 let prefill = "";
 let prefillTrack = "";
 let minorsList = [];
+let prefillMajor2 = "", prefillTrack2 = "";
 let prefillMinors = [];
 let certList = [];
 let prefillCert = "";
@@ -147,6 +156,26 @@ function onMajor() {
   $("track").innerHTML = `<option value="">Choose a concentration</option>` + tracks.map((t) => `<option value="${esc(t)}">${esc((m.track_labels || {})[t] || t)}</option>`).join("");
   if (prefillTrack && tracks.includes(prefillTrack)) $("track").value = prefillTrack;
   prefillTrack = "";
+  fillMajor2();
+}
+// a second major is offered only when the first is a Bachelor of Arts major, and only other BA majors are listed (catalogue p.8, p.12)
+function fillMajor2() {
+  const major = $("major").value;
+  const keep = $("major2").value || prefillMajor2;
+  prefillMajor2 = "";
+  const ok = /-ba$/.test(major) ? majors.filter((x) => /-ba$/.test(x.id) && x.id !== major) : [];
+  $("major2Box").hidden = ok.length === 0;
+  $("major2").innerHTML = `<option value="">No second major</option>` + ok.map((x) => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("");
+  if (ok.some((x) => x.id === keep)) $("major2").value = keep;
+  onMajor2();
+}
+function onMajor2() {
+  const m2 = majors.find((x) => x.id === $("major2").value);
+  const tracks = m2 ? m2.tracks || [] : [];
+  $("track2Box").hidden = tracks.length === 0;
+  $("track2").innerHTML = `<option value="">Choose a concentration</option>` + tracks.map((t) => `<option value="${esc(t)}">${esc((m2.track_labels || {})[t] || t)}</option>`).join("");
+  if (prefillTrack2 && tracks.includes(prefillTrack2)) $("track2").value = prefillTrack2;
+  prefillTrack2 = "";
   fillMinors();
   checkReady();
 }
@@ -155,7 +184,7 @@ function fillMinors() {
   const major = $("major").value;
   const keep = [$("minor1").value || prefillMinors[0] || "", $("minor2").value || prefillMinors[1] || ""];
   prefillMinors = [];
-  const ok = minorsList.filter((m) => !(m.not_with_majors || []).includes(major));
+  const ok = minorsList.filter((m) => !(m.not_with_majors || []).includes(major) && !(m.not_with_majors || []).includes($("major2").value || "-"));
   const opts = (none) => `<option value="">${none}</option>` + ok.map((m) => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join("");
   $("minor1").innerHTML = opts("No minor");
   $("minor2").innerHTML = opts("No second minor");
@@ -170,10 +199,13 @@ function fillCerts() {
 function checkReady() {
   const m = majors.find((x) => x.id === $("major").value);
   const needsTrack = m && (m.tracks || []).length > 0;
-  $("go").disabled = !m || (needsTrack && !$("track").value);
+  const m2 = majors.find((x) => x.id === $("major2").value);
+  $("go").disabled = !m || (needsTrack && !$("track").value) || (m2 && (m2.tracks || []).length > 0 && !$("track2").value);
 }
 $("major").addEventListener("change", onMajor);
 $("track").addEventListener("change", checkReady);
+$("major2").addEventListener("change", onMajor2);
+$("track2").addEventListener("change", checkReady);
 
 function termRows(planText) {
   // One entry per term: { year, term, courses, free }. Fractions under 1 free unit are dropped (they come from quarter-unit courses).
@@ -280,7 +312,7 @@ function render(result, args) {
   const rows = termRows(d.plan_text || "");
   const ns = notes(d.plan_text || "");
   const mathName = { basic: "math not taken / not sure", precalc: "Precalculus", calc: "Calculus" }[args.math_placement];
-  const minorTxt = ((d.minor_names || []).length ? ` + ${esc(d.minor_names.join(" and "))} minor${d.minor_names.length > 1 ? "s" : ""}` : "") + (d.certificate_name ? ` + ${esc(d.certificate_name)}` : "");
+  const minorTxt = (d.major2_name ? ` + ${esc(d.major2_name)}${d.track2 ? " – " + esc(d.track2) : ""}` : "") + ((d.minor_names || []).length ? ` + ${esc(d.minor_names.join(" and "))} minor${d.minor_names.length > 1 ? "s" : ""}` : "") + (d.certificate_name ? ` + ${esc(d.certificate_name)}` : "");
   $("summary").innerHTML = `<b>${esc(d.name)}${d.track ? " – " + esc(d.track) : ""}${minorTxt}</b> · Fall ${args.entry_year}${args.next_year ? ` · from Year ${args.next_year} ${args.next_term === "Spring" ? "Spring/May" : args.next_term}` : ""} · ${mathName} <a href="#" id="edit">Change</a>`;
   showForm(false);
   $("edit").onclick = (e) => { e.preventDefault(); showForm(true); };
@@ -302,7 +334,7 @@ function render(result, args) {
     ${d.needs_minor ? `<div class="warn">This major also needs a minor of 5-6 courses (unless you have a second major or the Teaching Diverse Learners Program). Pick one under Minors to see the real number.</div>` : ""}
     ${d.needs_overload ? `<div class="warn">This plan fits in four years only with some terms above the normal 4 units. The catalogue allows up to 5.25 units with your advisor's approval. See the advisor notes.</div>` : ""}
     ${Number(d.over_four_years) > 0 ? `<div class="warn">These programs need about ${esc(d.over_four_years)} more units than fit in four years at a normal load. Talk to your advisor: it can mean an overload, a summer course, or dropping a minor.</div>` : ""}
-    ${d.requires_second_major ? `<div class="warn">This major also needs a second major in a teaching subject. That is not in this plan.</div>` : ""}
+    ${d.requires_second_major ? `<div class="warn">This major also needs a second major in a teaching subject. Pick it under Second major to see the real number.</div>` : ""}
     ${d.certificate_name ? `<div class="warn">${esc(d.certificate_name.replace(" (certificate)", ""))} certificate: you must be accepted into the program, and it also needs co-curricular workshops and a paid internship, which are not in this plan.</div>` : ""}
     ${(() => { const nc = [...new Set(((d.plan_text || "").match(/NO CATALOGUE ENTRY: [A-Z]{2,5} \d{3}/g) || []).map((x) => x.slice(20)))]; return nc.length ? `<div class="warn">${esc(nc.join(", "))} ${nc.length > 1 ? "have" : "has"} no course description in the 2026-27 catalogue. The plan counts ${nc.length > 1 ? "them" : "it"} as the program prints ${nc.length > 1 ? "them" : "it"}; ask the department what to take.</div>` : ""; })()}
     ${rows.length ? `<div class="legend"><span class="chip major">Major</span>${Object.values(kinds).includes("minor") ? '<span class="chip minor">Minor</span>' : ""}${Object.values(kinds).includes("cert") ? '<span class="chip cert">Certificate</span>' : ""}<span class="chip core">Core</span><span class="chip free">your choice</span></div>` + years
@@ -331,6 +363,8 @@ app.ontoolresult = (result) => {
     majors = d.majors;
     prefill = d.prefill_major || "";
     prefillTrack = d.prefill_track || "";
+    prefillMajor2 = d.prefill_major2 || "";
+    prefillTrack2 = d.prefill_track2 || "";
     minorsList = Array.isArray(d.minors) ? d.minors : [];
     prefillMinors = Array.isArray(d.prefill_minors) ? d.prefill_minors : [];
     certList = Array.isArray(d.certificates) ? d.certificates : [];
@@ -361,6 +395,14 @@ $("go").addEventListener("click", async () => {
     hs_language: root.querySelector('input[name="lang"]:checked').value,
     minors: [...new Set([$("minor1").value, $("minor2").value].filter(Boolean))]
   };
+  if ($("major2").value) {
+    args.major2 = $("major2").value;
+    const m2 = majors.find((x) => x.id === args.major2);
+    if (m2 && m2.tracks && m2.tracks.length) {
+      if (!$("track2").value) return;  // the second major's concentration must be chosen
+      args.track2 = $("track2").value;
+    }
+  }
   if ($("cert").value) args.certificate = $("cert").value;
   if ($("done").value.trim()) args.completed = $("done").value.trim();
   const xfer = Number($("xfer").value);
@@ -381,7 +423,7 @@ $("go").addEventListener("click", async () => {
     render(result, args);
     const text = (result.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n");
     await app.updateModelContext({
-      content: [{ type: "text", text: `The student filled in the HCplanner form: start Fall ${args.entry_year}${args.next_year ? `, planning from Year ${args.next_year} ${args.next_term}` : ""}${args.completed ? `, completed ${args.completed}` : ""}${args.transfer_units ? `, ${args.transfer_units} other transfer units` : ""}, major ${major}${args.track ? " (" + args.track + ")" : ""}${args.minors.length ? ", minors " + args.minors.join(", ") : ""}${args.certificate ? ", certificate " + args.certificate : ""}, math placement ${args.math_placement}. The card is showing this result:\n\n${text}` }]
+      content: [{ type: "text", text: `The student filled in the HCplanner form: start Fall ${args.entry_year}${args.next_year ? `, planning from Year ${args.next_year} ${args.next_term}` : ""}${args.completed ? `, completed ${args.completed}` : ""}${args.transfer_units ? `, ${args.transfer_units} other transfer units` : ""}, major ${major}${args.track ? " (" + args.track + ")" : ""}${args.major2 ? ", second major " + args.major2 + (args.track2 ? " (" + args.track2 + ")" : "") : ""}${args.minors.length ? ", minors " + args.minors.join(", ") : ""}${args.certificate ? ", certificate " + args.certificate : ""}, math placement ${args.math_placement}. The card is showing this result:\n\n${text}` }]
     }).catch(() => {});
   } catch (e) {
     $("out").innerHTML = `<p class="err">Something went wrong. Try again in a moment.</p>`;

@@ -15,7 +15,7 @@ Replace a line's status when it changes; do not add a second line below it.
 | 7 | Advisor review: an advisor checks real plans for 3-4 majors before the Provost sees it | No human expert has reviewed plans yet | Agust | Not started |
 | 8 | Registrar and department questions (48: 41 Registrar, 6 department, 1 answered) | Rules the catalogue leaves unclear; each prints in the plans it affects | Agust decides when | On hold |
 | 9 | Nursing (1+2+1 with Ivy Tech): show the pathway as blocks instead of "No term plan" | A Nursing student gets a course list but no picture of the four years; the Hanover-side courses in the plan (21.75 units) are more than two normal Hanover years hold (18), and the plan does not say so | Agust decides; needs the Nursing director to confirm which courses go in Year 1 and Year 4 | Proposed Dec 3; not started |
-| 10 | Double majors: a second major on the form (two BA majors; BS waits for Registrar question 22) | Secondary Education students must pair Education with a teaching-subject major; today that major is left out and the free-elective number is too high | Claude | Started Dec 3 (Agust chose this after the Dec 1 finish line) |
+| 10 | Double majors: a second major on the form (two BA majors; BS waits for Registrar question 22) | Secondary Education students must pair Education with a teaching-subject major; today that major is left out and the free-elective number is too high | Claude | Done Dec 3 (Agust chose this after the Dec 1 finish line): form v24, `--major2`, checker rules, 277 pairs in the sweep |
 
 
 Finish line (Dec 1, 2026, agreed with Agust): after items 3 and 6 and one blind "is it any good" review, no new features. Only defects found in the advisor trial (item 7) or the review get fixed.

@@ -53,6 +53,20 @@ def cases():
                         major_knowledge_overlap=rnd.random() < 0.3, hs_language=rnd.choice([None, "none", "some", "three_plus"])))
     for m, t in mv:
         for upto in (1, 2): out.append(dict(major=m, track=t, _follow=upto))
+    # E  two majors (Dec 3 2026): every Secondary Education version with every other BA major, and 120 random BA pairs
+    ba = [(m, t) for m, t in mv if m.endswith("-ba")]
+    first = {}
+    for m, t in ba: first.setdefault(m, t)
+    for m, t in ba:
+        if m != "education-secondary-ba": continue
+        for m2, t2 in first.items():
+            if m2 != m: out.append(dict(major=m, track=t, major2=m2, track2=t2))
+    for _ in range(120):
+        (m, t), (m2, t2) = rnd.sample(ba, 2)
+        if m == m2: continue
+        out.append(dict(major=m, track=t, major2=m2, track2=t2, math=rnd.choice(["basic", "precalc", "calc"]),
+                        minors=[rnd.choice(mins)] if rnd.random() < 0.25 else None, major_knowledge_overlap=rnd.random() < 0.3))
+    if "--only-double" in sys.argv: out = [c_ for c_ in out if c_.get("major2")]
     return out
 
 import re
@@ -89,7 +103,9 @@ def run(c):
             r["verdict"] = "FAIL"; r["error"] = "student followed the planner's own plan, but is told too few courses were entered"
     elif status == 400:
         e = body.get("error", "")
-        r["verdict"] = "REJECTED" if ("same discipline" in e or "chosen twice" in e) else "FAIL"; r["error"] = e
+        r["verdict"] = "REJECTED" if ("same discipline" in e or "chosen twice" in e or "does not allow this pair" in e) else "FAIL"; r["error"] = e
+    elif status == 422 and c.get("major2") and "no way to complete both" in body.get("error", ""):
+        r["verdict"] = "REJECTED"; r["error"] = body["error"]  # the two majors cannot both be met (said plainly)
     else:
         r["verdict"] = "FAIL"; r["error"] = body.get("error"); r["problems"] = body.get("checker_problems"); r["detail"] = body.get("detail")
     return r
@@ -100,7 +116,7 @@ if __name__ == "__main__":
     os.makedirs("results", exist_ok=True)
     from collections import Counter
     n = Counter()
-    with open("results/sweep.jsonl", "w") as fh, Pool(2) as pool:
+    with open("results/sweep-double.jsonl" if "--only-double" in sys.argv else "results/sweep.jsonl", "w") as fh, Pool(2) as pool:
         for i, r in enumerate(pool.imap_unordered(run, cs, chunksize=4), 1):
             fh.write(json.dumps(r) + "\n"); fh.flush(); n[r["verdict"]] += 1
             if i % 100 == 0: print(f"{i}/{len(cs)} {dict(n)}", flush=True)

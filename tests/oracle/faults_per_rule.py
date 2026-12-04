@@ -41,6 +41,22 @@ SJ = plan_for("data/2026-27/majors-auto/sociology-ba.json", cert="social-justice
 EV = plan_for("data/2026-27/majors-auto/environmental-science-ba.json", "Geochemistry")  # ENV 201 by Year 2
 # GPT audit rules (Dec 1 2026)
 HM = plan_for("data/2026-27/majors-auto/history-ba.json", minors=["asian-studies-minor", "race-and-ethnic-studies-minor"])  # 7 unique major courses
+SH = plan_for("data/2026-27/majors-auto/education-secondary-ba.json", "5-12 licensure", extra=("--major2=data/2026-27/majors-auto/history-ba.json",))  # EDU 338
+def f_wrong_methods(d):
+    t = ti(d, "EDU 338"); d["terms"][t]["courses"].remove("EDU 338"); d["terms"][t]["courses"].append("EDU 333")
+    d["taken"] = [c if c != "EDU 338" else "EDU 333" for c in d["taken"]]
+    d["major_slots"] = [[("EDU 333" if c == "EDU 338" else c), sid] for c, sid in d["major_slots"]]
+DM = plan_for("data/2026-27/majors-auto/history-ba.json", math="calc", extra=("--major2=data/2026-27/majors/economics-ba.json",))  # two majors
+def f_m2(d, **kw): d["major2"].update(kw)
+def f_m2_barred(d):
+    d["major_spec"], d["major_id"] = "data/2026-27/majors-auto/chemistry-ba.json", "chemistry-ba"
+    d["major2"].update(spec="data/2026-27/majors-auto/environmental-science-ba.json", track="Geochemistry")
+def f_m2_shared(d):  # count all but six of the second major's courses for the first major too, so fewer than 7 stay its own
+    sid = d["major_slots"][0][1]
+    d["major_slots"] += [[c, sid] for c, _ in d["major2"]["slots"][:len(d["major2"]["slots"]) - 6]]
+def f_m2_core(d):
+    c = next(c for c, _ in d["major2"]["slots"] if areas(c) & {"HS", "LA", "PP", "RP"})
+    d["knowledge"].append([c, next(iter(areas(c) & {"HS", "LA", "PP", "RP"}))])
 GE = plan_for("data/2026-27/majors-auto/geology-ba.json", minors=["environmental-science-minor"])  # minor science outside GEO
 BC = plan_for("data/2026-27/majors-auto/biochemistry-ba.json")       # BCH 412 after four CHE and four BIO
 IN = plan_for("data/2026-27/majors-auto/international-studies-ba.json")  # ECO 114 before the international economics course
@@ -295,6 +311,13 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("is completed but not in the course list", ST, f_done_missing),
     ("should be done by the end of Year 2", ST, f_late_not_allowed),
     ("used for no minor", HM, f_share_major),
+    ("the Secondary Education methods course for", SH, f_wrong_methods),
+    ("the same major twice", DM, lambda d: f_m2(d, spec=d["major_spec"])),
+    ("both must be Bachelor of Arts majors", DM, lambda d: f_m2(d, spec="data/2026-27/majors-auto/biology-bs.json")),
+    ("the catalogue does not allow this pair", DM, f_m2_barred),
+    ("the program data calls for", DM, lambda d: f_m2(d, spec="data/2026-27/majors-auto/international-studies-ba.json")),
+    ("used for no other program; the catalogue requires 7", DM, f_m2_shared),
+    ("counted for both the second major and the Core", DM, f_m2_core),
     ("from the major's own department", GE, f_minor_own_dept),
     ("eligibility: BIO 462", B, lambda d: add_course(d, "BIO 462", yr(d, 4, "Fall"))),
     ("prerequisite count: BCH 412", BC, lambda d: move(d, "BCH 412", yr(d, 2, "Fall"))),

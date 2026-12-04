@@ -15,6 +15,50 @@
   ]
  },
  {
+  "source": "data/2026-27/double-majors.json.ba_only",
+  "quote": "students pursuing a BS major will not be allowed to complete two majors",
+  "cited": [
+   8,
+   12
+  ],
+  "status": "FOUND",
+  "found_on": [
+   8
+  ],
+  "blocks": [
+   "p008-b010"
+  ]
+ },
+ {
+  "source": "data/2026-27/double-majors.json.ba_only",
+  "quote": "dual Bachelor of Arts/Bachelor of Science degrees",
+  "cited": [
+   8,
+   12
+  ],
+  "status": "FOUND",
+  "found_on": [
+   12
+  ],
+  "blocks": [
+   "p012-b015"
+  ]
+ },
+ {
+  "source": "data/2026-27/double-majors.json.barred_tracks_source",
+  "quote": "students cannot double major in Biology, Biochemistry, Geology, Chemistry or Physics and a correlated Environmental Science track (e.g., ... Chemistry and the Env Geochemistry track or ... Geology and the Env Geochemistry track)",
+  "cited": [
+   108
+  ],
+  "status": "FOUND",
+  "found_on": [
+   108
+  ],
+  "blocks": [
+   "p108-b011"
+  ]
+ },
+ {
   "source": "data/2026-27/major-additions.json.health-and-movement-studies-ba.approximations[0]",
   "quote": "Any two of the following: PSY 231, 300-level KIP course, 300-level HMS course",
   "cited": [

@@ -1,6 +1,6 @@
 # Questions for the Registrar (rolling list)
 
-Status (Dec 3, 2026): 49 questions, 1 answered (23); sections A-E and the question in 42 are for the Registrar, section G for departments.
+Status (Dec 3, 2026): 50 questions, 1 answered (23); sections A-E and the question in 42 are for the Registrar, section G for departments.
 Status: **on hold. Not sent; we are not asking the Registrar until further notice (owner, Nov 30, 2026).**
 Add new questions at the bottom of the right section. Every open question that affects a student is also printed in that student's plan (the list itself is on hold). When one is answered, move it to `data/2026-27/rulings.md`
 with the answer, who gave it and the date, and change the data or rule it affects.
@@ -67,7 +67,7 @@ Each entry: the question, where it comes from, and what HCplanner does until it 
 20. **International Studies:** which economics courses have "an emphasis in international economics", and which
     anthropology courses are "area studies" courses? HCplanner: ECO 333/337 and ANTH 233/238/242/243 (its reading).
 21. **Environmental Geology track "(496)"** has no prefix. HCplanner: ENV 496 (its listing says it is only for this track).
-22. **BS students and second majors:** p.8 bars a BS student from two majors, p.12 allows BA/BS dual degrees.
+22. **BS students and second majors:** p.8 bars a BS student from two majors, p.12 allows BA/BS dual degrees. HCplanner (Dec 3 2026): plans two BA majors and refuses a second major when either is a BS.
     HCplanner plans one major only.
 25. **Mild Interventions dual licence with Secondary or P-12 licensure** (p.92): its course list does not repeat the
     certification courses EDU 312 and EDU 499. Are they still required? HCplanner: keeps both.
@@ -146,6 +146,10 @@ From the requirement review of Dec 2, 2026 (`docs/slot-review-2026-12-02.md`). E
 49. **BUSN 328 term** (Business): the catalogue says "Offered in Spring Term", but the Registrar schedule shows it ran in
     Winter 2025-26 and is not on the 2026-27 schedule. Which term, and how often? HCplanner: follows the catalogue (Spring/May)
     and flags the year as an estimate. Found by a blind review, Dec 3 2026.
+50. **Environmental Science double majors** (Environmental Science): p.108 bars a double major with "a correlated Environmental Science
+    track" but names only Chemistry or Geology with Geochemistry. Which other pairs are barred? HCplanner: also refuses Biology with
+    Environmental Biology, Geology with Environmental Geology and Physics with Geophysics (data/2026-27/double-majors.json); every other
+    pair is allowed if each major keeps 7 courses of its own. Added Dec 3 2026 with the second-major feature.
 
 Already listed above and still open: Medieval-Renaissance list (19), Latin repeats and LAT 320 (34), Environmental
 Studies divisions (40), Social Justice SJ 402/403 (16).

@@ -8,9 +8,10 @@ MINORS = {os.path.basename(f)[:-5]: f for f in glob.glob(os.path.join(ROOT, "dat
 CERTS = {os.path.basename(f)[:-5]: f for f in glob.glob(os.path.join(ROOT, "data/2026-27/certificates/*.json"))}
 MATH = ("basic", "precalc", "calc")
 ADDITIONS = json.load(open(os.path.join(ROOT, "data/2026-27/major-additions.json")))
+DOUBLE = json.load(open(os.path.join(ROOT, "data/2026-27/double-majors.json")))  # rules for choosing two majors
 
 
-def unmodelled_lines(mid, track=None, minors=()):
+def unmodelled_lines(mid, track=None, minors=(), other_major=False):
     """Requirement lines the planner still cannot count, after hand additions (a chosen minor meets a 'Minor in ...' line)."""
     if mid in HAND: return 0
     add = ADDITIONS.get(mid, {})
@@ -19,7 +20,8 @@ def unmodelled_lines(mid, track=None, minors=()):
     # a version (track) with its own slot from an unmodelled line meets that line (Teaching Diverse Learners replaces the minor)
     covered |= {s.get("source") for s in ((spec.get("tracks") or {}).get(track) or [])}
     return len([u for u in spec.get("unparsed", []) if u.get("groupId") not in covered
-                and not (minors and u.get("text", "").lower().startswith("minor"))])
+                and not ((minors or other_major) and u.get("text", "").lower().startswith("minor"))
+                and not (other_major and u.get("text", "").lower().startswith("paired content major"))])
 
 
 _TITLES = None
@@ -87,8 +89,9 @@ def parse_courses(v):
 CORE_CODES = {"LA", "HS", "PP", "RP", "SM", "SL", "WL", "W1", "W2", "S", "CP", "QL", "HW"}  # catalogue PDF p.28
 
 def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, multi_knowledge=False, entry_year=2026, schedule=True, hs_language=None, minors=None, certificate=None,
-             completed=None, transfer_units=0, next_year=None, next_term=None, hanover_start=None, transfer_core=None, transfer_courses=None):
-    """Run the engine for one major. Returns (http_status, dict). Every input is checked against a fixed list before it reaches the engine."""
+             completed=None, transfer_units=0, next_year=None, next_term=None, hanover_start=None, transfer_core=None, transfer_courses=None,
+             major2=None, track2=None):
+    """Run the engine for one major (and an optional second major). Returns (http_status, dict). Every input is checked against a fixed list before it reaches the engine."""
     if major not in AUTO:
         return 400, {"error": f"Unknown major '{major}'. Call the majors list for valid ids."}
     spec = json.load(open(spec_path(major)))
@@ -99,6 +102,27 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         track = None
     if math not in MATH:
         return 400, {"error": f"math must be one of {list(MATH)}"}
+    # a second major (catalogue p.12: up to two Bachelor of Arts majors; rules in data/2026-27/double-majors.json)
+    major2 = major2 or None
+    spec2 = None
+    if major2 is not None:
+        if major2 not in AUTO:
+            return 400, {"error": f"Unknown second major '{major2}'. Call the majors list for valid ids."}
+        if major2 == major:
+            return 400, {"error": "The second major is the same as the first. Choose a different one, or leave it empty."}
+        if not (major.endswith("-ba") and major2.endswith("-ba")):
+            return 400, {"error": "Two majors are planned only when both are Bachelor of Arts majors. The catalogue says students pursuing a BS major will not be allowed "
+                                  "to complete two majors (p.8), while another page mentions dual BA/BS degrees (p.12); ask the Registrar which applies."}
+        spec2 = json.load(open(spec_path(major2)))
+        tracks2 = list((spec2.get("tracks") or {}).keys())
+        if tracks2 and track2 not in tracks2:
+            return 400, {"error": f"The second major '{major2}' has several versions; choose one of: {tracks2}", "tracks2": tracks2}
+        if not tracks2: track2 = None
+        if any({b["major"], b["with"]} == {major, major2} and b["track"] in (track, track2) for b in DOUBLE["barred_tracks"]):
+            return 400, {"error": "The catalogue does not allow this pair of majors: students cannot double major in Biology, Biochemistry, Geology, Chemistry or Physics "
+                                  "and a correlated Environmental Science track (p.108). Choose a different Environmental Science track or a different major."}
+    else:
+        track2 = None
     try:
         entry_year = int(entry_year)
     except (TypeError, ValueError):
@@ -115,6 +139,8 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         if mn not in MINORS:
             return 400, {"error": f"Unknown minor '{mn}'. Valid minors: {sorted(MINORS)}"}
         d = json.load(open(MINORS[mn]))
+        if major2 in d.get("not_with_majors", []):
+            return 400, {"error": f"The {d['name']} minor cannot go with the second major (same discipline, or a rule in the catalogue). Choose a different minor."}
         if major in d.get("not_with_majors", []):
             if major == "biochemistry-ba" and d.get("not_with_majors_source"):  # a stated rule, not the same-discipline rule
                 return 400, {"error": f"The {d['name']} minor cannot go with the Biochemistry major. {d['not_with_majors_source']}"}
@@ -173,6 +199,8 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if start != "1:Fall": cmd.append(f"--start={start}")
     if certificate: cmd.append(f"--certificate={CERTS[certificate]}")
     if track: cmd.append(f"--track={track}")
+    if major2: cmd.append(f"--major2={spec_path(major2)}")
+    if track2: cmd.append(f"--track2={track2}")
     if not major_knowledge_overlap: cmd.append("--no-major-knowledge-overlap")
     if multi_knowledge: cmd.append("--multi-knowledge")
     if not schedule: cmd.append("--no-schedule")
@@ -192,6 +220,9 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
             return 422, {"error": f"Every term left is in 2026-27, and with the Registrar's final 2026-27 schedule this program cannot be finished by the end "
                                   f"of 2026-27. The courses that do not fit: {sb.group(1)}. Ask the advisor and the department about a substitute, "
                                   "a course elsewhere, or a later graduation term."}
+        if major2 and "Infeasible" in r.stderr and not (done or transfer_units):  # the solver proved these two majors cannot both be met
+            return 422, {"error": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other "
+                                  "program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor."}
         if (done or transfer_units) and "Infeasible" in r.stderr:  # the solver proved there is no plan; any other stop is our fault, not the student's
             return 422, {"error": "With these completed courses the planner finds no way to finish this major (and the Core and any chosen minor). "
                                   "A completed course may close one the program requires (for example \"not open to students with credit in ...\"), "
@@ -210,7 +241,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         return 500, {"error": "The planner made a plan that the independent checker rejects, so it is not shown. Please tell your advisor or try another choice.",
                      "checker_problems": oracle_problems[:10]}
     auto = json.load(open(AUTO[major]))
-    unmodelled = unmodelled_lines(major, track, minors)
+    unmodelled = unmodelled_lines(major, track, minors, bool(major2)) + (unmodelled_lines(major2, track2, minors, True) if major2 else 0)
     # a chosen minor's own lines the planner does not check also make the free count an upper limit (GPT audit Dec 1 2026)
     minor_unmodelled = sum(len(json.load(open(MINORS[mm])).get("unparsed", [])) for mm in minors)
     titles = course_titles(re.findall(r"^([A-Z]{2,5} \d{3}[A-Z]?)\s", r.stdout, re.M))
@@ -232,14 +263,15 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if (free_now < 0 or over_now > 0) and not major_knowledge_overlap:
         # the cautious reading does not fit: also show what happens if the Registrar lets courses count for both
         st2, b2 = run_plan(major, track, math, True, multi_knowledge, entry_year, schedule, hs_language, minors, certificate,
-                           completed, transfer_units, next_year, next_term, hanover_start, transfer_core, transfer_courses)  # same student, only the overlap reading changes
+                           completed, transfer_units, next_year, next_term, hanover_start, transfer_core, transfer_courses, major2, track2)  # same student, only the overlap reading changes
         if st2 == 200:
             alt = {"free_courses": b2["free_courses"], "fits_four_years": b2["over_four_years"] == 0 and b2["free_courses"] >= 0}
     return 200, {"major": major, "name": spec.get("name", major), "track": track, "math_placement": math, "if_core_overlap_allowed": alt,
                  "units_used": float(m.group(1)), "free_courses": float(m.group(2)),
                  "requirement_lines_not_modelled": unmodelled, "minor_lines_not_modelled": minor_unmodelled,
-                 "requires_second_major": major == "education-secondary-ba",
-                 "free_courses_is_overestimate": unmodelled > 0 or minor_unmodelled > 0 or major == "education-secondary-ba",
+                 "major2": major2, "major2_name": spec2.get("name", major2) if spec2 else None, "track2": track2,
+                 "requires_second_major": major == "education-secondary-ba" and not major2,
+                 "free_courses_is_overestimate": unmodelled > 0 or minor_unmodelled > 0 or (major == "education-secondary-ba" and not major2),
                  "titles": titles, "checked_by_oracle": True, "minors": minors, "minor_names": minor_names,
                  "certificate": certificate, "certificate_name": json.load(open(CERTS[certificate]))["name"] if certificate else None,
                  "over_four_years": float(over.group(1)) if over else 0, "no_schedule_fit": "no four-year placement satisfies" in r.stdout, "needs_overload": overload,

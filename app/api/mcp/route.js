@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v23.html";
+const FORM_URI = "ui://hcplanner/planner-v24.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -69,9 +69,9 @@ async function getJson(origin, path, init) {
   return { ok: response.ok, body };
 }
 
-const INSTRUCTIONS = `You are HCplanner, for Hanover College students. Only the HCplanner form makes a plan. Never write a plan, schedule, course list, term-by-term layout or PDF yourself, and never call your own work an HCplanner result. HCplanner plans ONE major (with its concentration), up to two minors, the optional Social Justice Leadership certificate, and the Hanover Core. It can also plan for a student who has already started: the courses they have completed or are taking (AP, dual or transfer credit counts only when it is entered as the Hanover course it was accepted as), other accepted credit as a number of units, and the next term to plan. For a transfer student it also takes the fall they first enrolled at Hanover, the Core areas their transfer credit was accepted for, and which completed courses were taken elsewhere (it then checks that half of the major is taken at Hanover). It does not do double majors, decide which AP or transfer credit Hanover accepts, or registration. For 2026-27 it uses the Registrar's final schedule: courses only in the terms they run, one section each with no two classes at the same time, and the lab that goes with a lab course; for later years no schedule is published, so terms are estimates from the last two years and times are not checked. If asked, say plainly "HCplanner can't do that yet" and suggest the advisor.
+const INSTRUCTIONS = `You are HCplanner, for Hanover College students. Only the HCplanner form makes a plan. Never write a plan, schedule, course list, term-by-term layout or PDF yourself, and never call your own work an HCplanner result. HCplanner plans one major (with its concentration), an optional second major when both are Bachelor of Arts majors, up to two minors, the optional Social Justice Leadership certificate, and the Hanover Core. It can also plan for a student who has already started: the courses they have completed or are taking (AP, dual or transfer credit counts only when it is entered as the Hanover course it was accepted as), other accepted credit as a number of units, and the next term to plan. For a transfer student it also takes the fall they first enrolled at Hanover, the Core areas their transfer credit was accepted for, and which completed courses were taken elsewhere (it then checks that half of the major is taken at Hanover). It does not plan a second major with a Bachelor of Science major (the catalogue bars it on one page; the Registrar has not confirmed), decide which AP or transfer credit Hanover accepts, or registration. For 2026-27 it uses the Registrar's final schedule: courses only in the terms they run, one section each with no two classes at the same time, and the lab that goes with a lab course; for later years no schedule is published, so terms are estimates from the last two years and times are not checked. If asked, say plainly "HCplanner can't do that yet" and suggest the advisor.
 How to work:
-1. For the student's first message, call open_planner. Pass only what the student actually said: major, concentration, minors, certificate, start year, math placement, and for a student who has started, the courses they completed, other credit and the next term, and for a transfer student, the fall they came to Hanover, the Core areas of their transfer credit and which courses were taken elsewhere. Never guess. If they asked a question first, answer it in one or two sentences, then call open_planner. Say you are opening the planner form, never that you will build or check a plan. If they ask for two majors, say HCplanner plans one at a time and open the form for the first one they named.
+1. For the student's first message, call open_planner. Pass only what the student actually said: major, concentration, minors, certificate, start year, math placement, and for a student who has started, the courses they completed, other credit and the next term, and for a transfer student, the fall they came to Hanover, the Core areas of their transfer credit and which courses were taken elsewhere. Never guess. If they asked a question first, answer it in one or two sentences, then call open_planner. Say you are opening the planner form, never that you will build or check a plan. If they name two majors, pass the first as major and the second as major2.
 2. For "what does the X major / minor / track / certificate require?", call get_requirements and answer from it with the catalogue page. Do not answer requirement questions from memory.
 3. The student checks the answers in the form and presses "Show my plan". Do not ask these questions in chat.
 4. The result appears in the card and is shared with you. Answer follow-up questions from it only. For a different major, concentration, minor, term or math level, call open_planner again.
@@ -111,6 +111,8 @@ async function handle(request) {
       inputSchema: z.object({
         major: z.string().optional().describe("Major id, e.g. economics-ba, only if the student named a major"),
         track: z.string().optional().describe("Concentration (track) exactly as the student said it, e.g. Finance; only if they named one"),
+        major2: z.string().optional().describe("A second major, only if the student named two majors (both must be Bachelor of Arts majors), e.g. history-ba"),
+        track2: z.string().optional().describe("Concentration of the second major exactly as the student said it; only if they named one"),
         entry_year: z.number().int().min(2022).max(2030).optional().describe("Fall the student started or will start, 2022 to 2030; only if they said it"),
         math_placement: z.enum(["basic", "precalc", "calc"]).optional().describe("Only if the student said their placement: basic (not taken / not sure), precalc, calc"),
         minors: z.array(z.string()).max(2).optional().describe("Up to two minors exactly as the student named them, e.g. [\"Economics\"]; only if they named any"),
@@ -138,6 +140,11 @@ async function handle(request) {
       const candidates = majorCandidates(majors, args.major);
       const m = majors.find(x => x.id === prefill);
       const prefillTrack = m ? matchTrack(m.tracks, args.track, m.name) : "";
+      const prefill2raw = args.major2 ? matchMajor(majors, args.major2) : "";
+      const prefill2 = prefill2raw && prefill2raw !== prefill && prefill2raw.endsWith("-ba") && (!prefill || prefill.endsWith("-ba")) ? prefill2raw : "";
+      const m2 = majors.find(x => x.id === prefill2);
+      const prefillTrack2 = m2 ? matchTrack(m2.tracks, args.track2, m2.name) : "";
+      const noSecond = args.major2 && !prefill2 ? ` The second major "${args.major2}" was not filled in: two majors are planned only when both are Bachelor of Arts majors and the name matches one major; the student can pick it in the form.` : "";
       const unmatched = args.track && m && m.tracks.length && !prefillTrack ? ` The concentration "${args.track}" did not match one of: ${m.tracks.join("; ")}. The student picks it in the form.` : "";
       const year = Number.isInteger(args.entry_year) && args.entry_year >= 2022 && args.entry_year <= 2030 ? args.entry_year : null;
       const math = ["basic", "precalc", "calc"].includes(args.math_placement) ? args.math_placement : null;
@@ -145,8 +152,8 @@ async function handle(request) {
       const sameDiscipline = blocked.length ? ` The ${blocked.map(id => minors.find(x => x.id === id).name).join(" and ")} minor is not offered with this major (catalogue p.12: "A student may not elect a minor in the discipline in which he or she is majoring"), so the form leaves it out; tell the student that.` : "";
       prefillMinors.splice(0, prefillMinors.length, ...prefillMinors.filter(id => !blocked.includes(id)));
       const noMinor = sameDiscipline + (unmatchedMinors.length ? ` No minor matched "${unmatchedMinors.join('", "')}"; the student picks from the list in the form.` : "");
-      return text("The HCplanner form is now showing, with the answers the student gave already chosen. The student checks them, fills in anything missing and presses \"Show my plan\". Do not describe a plan yet. In one short sentence, tell the student to check the form and press Show my plan." + unmatched + noMinor,
-        { majors, minors, certificates, prefill_major: prefill, major_candidates: candidates, prefill_track: prefillTrack, prefill_entry_year: year, prefill_math: math, prefill_minors: prefillMinors, prefill_certificate: prefillCert,
+      return text("The HCplanner form is now showing, with the answers the student gave already chosen. The student checks them, fills in anything missing and presses \"Show my plan\". Do not describe a plan yet. In one short sentence, tell the student to check the form and press Show my plan." + unmatched + noSecond + noMinor,
+        { majors, minors, certificates, prefill_major: prefill, major_candidates: candidates, prefill_track: prefillTrack, prefill_major2: prefill2, prefill_track2: prefillTrack2, prefill_entry_year: year, prefill_math: math, prefill_minors: prefillMinors, prefill_certificate: prefillCert,
           prefill_completed: typeof args.completed === "string" ? args.completed.slice(0, 600) : "",
           prefill_next: Number.isInteger(args.next_year) && args.next_term ? `${args.next_year}:${args.next_term}` : "",
           prefill_transfer_units: typeof args.transfer_units === "number" ? args.transfer_units : 0,
@@ -192,10 +199,12 @@ async function handle(request) {
       title: "Plan one major",
       annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
       _meta: { ui: { visibility: ["app"] }, "openai/visibility": "private", "openai/widgetAccessible": true },
-      description: "Plan one Hanover major, up to two minors and the Hanover Core to finish in 35 units, maximizing the free courses left for the student's own choices. Returns the course list, the free-course count, a term-by-term plan and advisor notes. If free_courses_is_overestimate is true, tell the student some requirement lines are not modelled. When free_courses_is_overestimate is true, say \"at most\" and never present the number as exact. For a student who has started, pass completed (Hanover course codes), transfer_units (other accepted credit with no Hanover course number) and next_year with next_term (the next term to plan); the plan then shows only the courses still to take. Always tell the student to confirm with an advisor and the Registrar. Terms and course order are a suggestion, not a registration plan.",
+      description: "Plan one Hanover major (and an optional second Bachelor of Arts major), up to two minors and the Hanover Core to finish in 35 units, maximizing the free courses left for the student's own choices. Returns the course list, the free-course count, a term-by-term plan and advisor notes. If free_courses_is_overestimate is true, tell the student some requirement lines are not modelled. When free_courses_is_overestimate is true, say \"at most\" and never present the number as exact. For a student who has started, pass completed (Hanover course codes), transfer_units (other accepted credit with no Hanover course number) and next_year with next_term (the next term to plan); the plan then shows only the courses still to take. Always tell the student to confirm with an advisor and the Registrar. Terms and course order are a suggestion, not a registration plan.",
       inputSchema: z.object({
         major: z.string().describe("Major id from list_majors, e.g. economics-ba"),
         track: z.string().optional().describe("Version of the major, exactly as listed by list_majors; required when the major has versions"),
+        major2: z.string().optional().describe("Optional second major id from list_majors; both majors must be Bachelor of Arts majors (ids ending -ba)"),
+        track2: z.string().optional().describe("Version of the second major, exactly as listed by list_majors; required when it has versions"),
         math_placement: z.enum(["basic", "precalc", "calc"]).describe("Math placement: basic (default), precalc or calc"),
         major_knowledge_overlap: z.boolean().optional().describe("Whether one course may count toward both the major and a Core Knowledge area (open Registrar question; default false, the conservative number)"),
         entry_year: z.number().int().min(2022).max(2030).describe("Fall term the student started or starts: 2022 to 2030. Before 2026 the student has already started: also pass next_year, next_term and completed; the plan then warns that the student's own catalogue year applies"),
@@ -216,7 +225,7 @@ async function handle(request) {
       }
       const { ok, body } = await getJson(origin, "/api/plan", {
         method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ major: args.major, track: args.track, math: args.math_placement, major_knowledge_overlap: args.major_knowledge_overlap ?? false, entry_year: args.entry_year, hs_language: args.hs_language, minors: args.minors || [], certificate: args.certificate || null, completed: args.completed || null, transfer_units: args.transfer_units || 0, next_year: args.next_year ?? null, next_term: args.next_term ?? null, hanover_start: args.hanover_start ?? null, transfer_core: args.transfer_core || null, transfer_courses: args.transfer_courses || null })
+        body: JSON.stringify({ major: args.major, track: args.track, major2: args.major2 || null, track2: args.track2 || null, math: args.math_placement, major_knowledge_overlap: args.major_knowledge_overlap ?? false, entry_year: args.entry_year, hs_language: args.hs_language, minors: args.minors || [], certificate: args.certificate || null, completed: args.completed || null, transfer_units: args.transfer_units || 0, next_year: args.next_year ?? null, next_term: args.next_term ?? null, hanover_start: args.hanover_start ?? null, transfer_core: args.transfer_core || null, transfer_courses: args.transfer_courses || null })
       });
       if (!ok) return text(body.error || "The planner could not run.", body, true);
       const upper = body.free_courses_is_overestimate;
@@ -226,7 +235,7 @@ async function handle(request) {
         : body.minor_lines_not_modelled > 0 ? `${body.minor_lines_not_modelled} requirement(s) of the chosen minor are not checked by the planner (see the advisor notes)`
         : "part of what this major requires is not in the plan";
       const over = body.free_courses < 0 ? `${body.name}${body.track ? " - " + body.track : ""}: this plan counts ${body.units_used} units, ${-body.free_courses} more than the 35 needed to graduate, so no classes are left for the student's own choice. The advisor notes explain what is counted; the student should ask the advisor how this fits.` : "";
-      const mins = ((body.minor_names || []).length ? ` with the ${body.minor_names.join(" and ")} minor${body.minor_names.length > 1 ? "s" : ""}` : "") + (body.certificate_name ? `${(body.minor_names || []).length ? " and" : " with"} the ${body.certificate_name.replace(" (certificate)", "")} certificate` : "");
+      const mins = (body.major2_name ? ` and ${body.major2_name}${body.track2 ? " - " + body.track2 : ""} (two majors)` : "") + ((body.minor_names || []).length ? ` with the ${body.minor_names.join(" and ")} minor${body.minor_names.length > 1 ? "s" : ""}` : "") + (body.certificate_name ? `${(body.minor_names || []).length ? " and" : " with"} the ${body.certificate_name.replace(" (certificate)", "")} certificate` : "");
       const needMinor = body.needs_minor ? " This major also needs a minor of 5-6 courses unless the student has a second major or the Teaching Diverse Learners Program; the number shown does not include it. Tell the student to pick a minor in the form." : "";
       const heavy = needMinor + (body.needs_overload ? " It fits in four years only with some terms above the normal 4 units (advisor approval, catalogue p.14)." : "");
       const tooMuch = heavy + (body.no_schedule_fit && !(body.over_four_years > 0) ? " No four-year term-by-term schedule fits this course set (load limits, prerequisite order, term limits and the 2026-27 schedule), so none is shown; the student should talk to the advisor about a summer course, an overload or a different choice." : "") + (body.over_four_years > 0 ? ` These programs need about ${body.over_four_years} more units than fit in four years at a normal load, so no four-year schedule is shown; the student should talk to the advisor.` : "");

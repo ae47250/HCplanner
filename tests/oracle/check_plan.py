@@ -100,6 +100,15 @@ def areas(c): return set((CORE.get(c) or {}).get("areas") or [])
 def extra_load(c): return c.startswith("HFA ") or (c.startswith("MUS ") and units(c) < 1)
 
 ADDITIONS = load("major-additions.json")
+# Environmental Science (catalogue p.108): no double major with a "correlated" science major, and one track only. The pairs the
+# catalogue names or that share the track's own science are listed; other pairs are left to the 7-unique rule.
+BARRED_TRACKS = {("biology-ba", "Environmental Biology"), ("geology-ba", "Environmental Geology"), ("geology-ba", "Geochemistry"),
+                 ("chemistry-ba", "Geochemistry"), ("physics-ba", "Geophysics")}
+BARRED_PAIRS = set()
+# Secondary Education's 33X methods course by teaching major (course titles, catalogue p.97; Theatre has none)
+METHODS_FOR = {"EDU 332": {"art-and-design-ba"}, "EDU 333": {"english-ba"}, "EDU 334": {"french-ba", "german-ba", "latin-ba", "spanish-ba"}, "EDU 335": {"mathematics-ba"},
+               "EDU 336": {"health-and-movement-studies-ba"}, "EDU 337": {"biology-ba", "chemistry-ba", "physics-ba"},
+               "EDU 338": {"history-ba", "political-science-ba", "economics-ba", "sociology-ba", "psychology-ba"}}
 def program_slots(spec, track):
     if spec.get("tracks"):
         base = spec["common"] if "common" in spec else spec.get("slots", [])
@@ -211,7 +220,9 @@ def check(plan):
     # --- programs ---
     major_spec = json.load(open(os.path.join(ROOT, plan["major_spec"])))
     global PROGS_IN_PLAN
-    PROGS_IN_PLAN = {major_spec.get("id")} | {json.load(open(os.path.join(ROOT, mm["spec"]))).get("id") for mm in plan.get("minors", [])}
+    m2 = plan.get("major2")  # a second major (catalogue p.12: up to two BA majors, 7 courses of each used for no other program)
+    m2_spec = json.load(open(os.path.join(ROOT, m2["spec"]))) if m2 else None
+    PROGS_IN_PLAN = {major_spec.get("id")} | {json.load(open(os.path.join(ROOT, mm["spec"]))).get("id") for mm in plan.get("minors", [])} | ({m2_spec.get("id")} if m2 else set())
     m_assign = {}
     for c, sid in plan["major_slots"]:
         if c in m_assign: p.append(f"major: {c} fills two requirement lines ('{m_assign[c]}' and '{sid}')")
@@ -250,6 +261,41 @@ def check(plan):
             p.append(f"{lab}: the catalogue requires {len(spec.get('placeholders', []))} unnamed course(s); the plan has a different number")
         if plan["major_id"] in spec.get("not_with_majors", []):
             p.append(f"{lab}: the catalogue does not allow this minor with the {plan['major_id']} major ({spec.get('not_with_majors_source', '')})")
+    m2_assign = {}
+    if m2:
+        lab = f"second major {m2_spec.get('id')}"
+        if m2_spec.get("id") == major_spec.get("id"): p.append("two majors: the same major twice")
+        if not (str(major_spec.get("id")).endswith("-ba") and str(m2_spec.get("id")).endswith("-ba")):
+            p.append("two majors: both must be Bachelor of Arts majors (catalogue p.8: a student pursuing a BS major may not complete two majors)")
+        if (major_spec.get("id"), m2_spec.get("id")) in BARRED_PAIRS or (m2_spec.get("id"), major_spec.get("id")) in BARRED_PAIRS or \
+           any((a_, t_) in BARRED_TRACKS for a_, t_ in ((major_spec.get("id"), m2.get("track")), (m2_spec.get("id"), plan.get("track")))
+               if "environmental-science-ba" in (major_spec.get("id"), m2_spec.get("id"))):
+            p.append("two majors: the catalogue does not allow this pair (Environmental Science, p.108)")
+        if "education-secondary-ba" in (major_spec.get("id"), m2_spec.get("id")):  # the 33X methods course of the teaching subject
+            subj = m2_spec.get("id") if major_spec.get("id") == "education-secondary-ba" else major_spec.get("id")
+            want_m = next((c for c, ms in METHODS_FOR.items() if subj in ms), None)
+            have_m = [c for c in tset if c in METHODS_FOR]
+            if want_m and have_m != [want_m]: p.append(f"two majors: the Secondary Education methods course for {subj} is {want_m}; the plan has {', '.join(have_m) or 'none'}")
+        for c, sid in m2["slots"]:
+            if c in m2_assign: p.append(f"{lab}: {c} fills two requirement lines")
+            m2_assign[c] = sid
+            if c not in tset: p.append(f"{lab}: {c} is counted but not in the course list")
+        allowed_named |= check_program(lab, m2_spec, m2.get("track"), m2_assign, p)
+        for s_ in program_slots(m2_spec, m2.get("track")):
+            if s_.get("condition_only") and sum(1 for c in s_["courses"] if c in tset) < s_.get("n", 1):
+                p.append(f"{lab}: condition '{s_['id']}' needs {s_.get('n', 1)} of {', '.join(s_['courses'])} somewhere in the plan")
+        allowed_depts |= {d for s in program_slots(m2_spec, m2.get("track")) for d in (s.get("departments") or ([s["department"]] if s.get("department") else []))}
+        want2 = [x for x in (ADDITIONS.get(m2_spec.get("id")) or {}).get("placeholders", []) if not x.get("tracks") or m2.get("track") in x["tracks"]]
+        have2 = [ph for c, ph in PLACEHOLDERS.items() if ph.get("program") == m2_spec.get("id")]
+        if len(have2) != len(want2): p.append(f"{lab}: the program data calls for {len(want2)} unnamed course(s); the plan has {len(have2)}")
+        others2 = set(m_assign) | {c for _, b in minor_assigns for c in b}
+        for c in m2.get("extra", []):
+            if c not in tset: p.append(f"{lab}: extra course {c} not in the course list")
+            if c in others2 or c in m2_assign: p.append(f"{lab}: extra course {c} is also used elsewhere")
+        uq2 = [c for c in m2_assign if c not in others2] + [c for c in m2.get("extra", []) if c not in others2] + [c for c, ph in PLACEHOLDERS.items() if ph["program"] == m2_spec.get("id")]
+        if len(uq2) < 7: p.append(f"{lab}: only {len(uq2)} course(s) used for no other program; the catalogue requires 7 (Completing Multiple Programs, p.12)")
+        for spec, _ in minor_assigns:
+            if m2_spec.get("id") in spec.get("not_with_majors", []): p.append(f"minor {spec['id']}: the catalogue does not allow this minor with the {m2_spec.get('id')} major")
     c_assign = {}
     cert = plan.get("certificate")
     if cert:
@@ -263,19 +309,19 @@ def check(plan):
     for spec, a in minor_assigns:  # a minor line that bars the major's own department (Environmental Science minor, p.109)
         sl = {s_["id"]: s_ for s_ in spec.get("slots", [])}
         for c, sid in a.items():
-            bar = (sl.get(sid, {}).get("exclude_departments_for_majors") or {}).get(major_spec.get("id"), [])
+            bar = (sl.get(sid, {}).get("exclude_departments_for_majors") or {}).get(major_spec.get("id"), []) + ((sl.get(sid, {}).get("exclude_departments_for_majors") or {}).get(m2_spec.get("id"), []) if m2 else [])
             if dept(c) in bar: p.append(f"minor {spec['id']}: {c} is from the major's own department, which '{sid}' does not allow")
     _only = {k: v for k, v in load("majors-only.json").items() if not k.startswith("_")}
-    _progs = {major_spec.get("id")} | {sp.get("id") for sp, _ in minor_assigns}
+    _progs = {major_spec.get("id")} | {sp.get("id") for sp, _ in minor_assigns} | ({m2_spec.get("id")} if m2 else set())
     for c in tset:
         if c in _only and not (_progs & set(_only[c]["programs"])):
             if c not in DONE: p.append(f"eligibility: {c} is limited to {', '.join(_only[c]['programs'])} ({_only[c]['catalogue']})")
-    if minor_assigns:  # catalogue p.12: at least 7 of the major's courses used for no minor
-        in_minors = {c for _, b in minor_assigns for c in b}
+    if minor_assigns or m2:  # catalogue p.12: at least 7 of the major's courses used for no other program
+        in_minors = {c for _, b in minor_assigns for c in b} | set(m2_assign)
         uq_major = [c for c in m_assign if c not in in_minors] + [c for c, ph in PLACEHOLDERS.items() if ph["program"] == major_spec.get("id")]
         if len(uq_major) < 7: p.append(f"major: only {len(uq_major)} course(s) used for no minor; the catalogue requires 7 (Completing Multiple Programs, p.12)")
     for i, (spec, a) in enumerate(minor_assigns):
-        others = set(m_assign) | {c for j, (_, b) in enumerate(minor_assigns) if j != i for c in b}
+        others = set(m_assign) | set(m2_assign) | {c for j, (_, b) in enumerate(minor_assigns) if j != i for c in b}
         extra = minors[i].get("extra", [])
         for c in extra:
             if c not in tset: p.append(f"minor {spec['id']}: extra course {c} not in the course list")
@@ -304,6 +350,7 @@ def check(plan):
     if not plan.get("major_knowledge_overlap"):
         for c in kn:
             if c in m_assign: p.append(f"Core: {c} counted for both the major and the Core (plan says no overlap)")
+            if m2 and (c in m2_assign or c in m2.get("extra", [])): p.append(f"Core: {c} counted for both the second major and the Core (plan says no overlap)")
             for i_, (spec_, a_) in enumerate(minor_assigns):
                 if c in a_ or c in minors[i_].get("extra", []): p.append(f"Core: {c} counted for both the {spec_['id']} minor and the Core (plan says no overlap)")
             if c in c_assign: p.append(f"Core: {c} counted for both the certificate and the Core (plan says no overlap)")
@@ -334,7 +381,7 @@ def check(plan):
     if abs(used - plan["units_used"]) > 1e-6: p.append(f"units: oracle counts {used:g}, plan says {plan['units_used']:g}")
     # repeated courses, from the program data: a one-course line carrying more units than the course itself
     repeats = {}
-    for sl in program_slots(major_spec, plan.get("track")) + [s for mn in minors for s in json.load(open(os.path.join(ROOT, mn["spec"]))).get("slots", [])]:
+    for sl in program_slots(major_spec, plan.get("track")) + (program_slots(m2_spec, m2.get("track")) if m2 else []) + [s for mn in minors for s in json.load(open(os.path.join(ROOT, mn["spec"]))).get("slots", [])]:
         if sl.get("total_units") and len(sl.get("courses") or []) == 1 and sl["courses"][0] in tset:
             c = sl["courses"][0]; repeats[c] = max(repeats.get(c, 1), round(sl["total_units"] / units(c)))
     rep_extra = sum(units(c) * (n - 1) for c, n in repeats.items())

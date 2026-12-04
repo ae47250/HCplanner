@@ -1,0 +1,85 @@
+{
+ "_about": "Rules for choosing two majors (catalogue 2026-27). Read by the planner and the web API; the independent checker keeps its own copy.",
+ "ba_only": "Both majors must be Bachelor of Arts majors. Catalogue, Academic Majors (p.8): 'students pursuing a BS major will not be allowed to complete two majors.' Completing Multiple Programs (p.12) also mentions 'dual Bachelor of Arts/Bachelor of Science degrees'; the two sentences disagree (Registrar question 22), so BS majors are not accepted until the Registrar answers.",
+ "barred_tracks": [
+  {
+   "major": "biology-ba",
+   "with": "environmental-science-ba",
+   "track": "Environmental Biology"
+  },
+  {
+   "major": "geology-ba",
+   "with": "environmental-science-ba",
+   "track": "Environmental Geology"
+  },
+  {
+   "major": "geology-ba",
+   "with": "environmental-science-ba",
+   "track": "Geochemistry"
+  },
+  {
+   "major": "chemistry-ba",
+   "with": "environmental-science-ba",
+   "track": "Geochemistry"
+  },
+  {
+   "major": "physics-ba",
+   "with": "environmental-science-ba",
+   "track": "Geophysics"
+  }
+ ],
+ "barred_tracks_source": "Environmental Science (p.108): 'students cannot double major in Biology, Biochemistry, Geology, Chemistry or Physics and a correlated Environmental Science track (e.g., ... Chemistry and the Env Geochemistry track or ... Geology and the Env Geochemistry track).' The catalogue names only the two Geochemistry examples; the other three pairs are the track built on that same science (planner judgement; department question 50). Biochemistry is not paired with a track here for the same reason.",
+ "approved_teaching_majors": [
+  "art-and-design-ba",
+  "theatre-ba",
+  "mathematics-ba",
+  "biology-ba",
+  "chemistry-ba",
+  "physics-ba",
+  "english-ba",
+  "french-ba",
+  "german-ba",
+  "latin-ba",
+  "spanish-ba",
+  "history-ba",
+  "political-science-ba",
+  "health-and-movement-studies-ba",
+  "economics-ba",
+  "sociology-ba",
+  "psychology-ba"
+ ],
+ "approved_teaching_majors_source": "Teacher Licensure Certification: 'Secondary (5-12) teacher certification requires the successful completion of an approved teaching major (visual arts, theatre, mathematics, biology, chemistry, physics, English, French, German, Latin, Spanish, history, political science, health and movement studies, economics, sociology, psychology)'. Visual arts is read as the Art and Design major (planner judgement).",
+ "secondary_methods": {
+  "EDU 332": [
+   "art-and-design-ba"
+  ],
+  "EDU 333": [
+   "english-ba"
+  ],
+  "EDU 334": [
+   "french-ba",
+   "german-ba",
+   "latin-ba",
+   "spanish-ba"
+  ],
+  "EDU 335": [
+   "mathematics-ba"
+  ],
+  "EDU 336": [
+   "health-and-movement-studies-ba"
+  ],
+  "EDU 337": [
+   "biology-ba",
+   "chemistry-ba",
+   "physics-ba"
+  ],
+  "EDU 338": [
+   "history-ba",
+   "political-science-ba",
+   "economics-ba",
+   "sociology-ba",
+   "psychology-ba"
+  ]
+ },
+ "secondary_methods_source": "Course titles (EDU 332 Art, 333 Language Arts, 334 World Languages, 335 Mathematics, 336 Physical Education and Health, 337 Science, 338 Social Studies) matched to the approved teaching majors (planner judgement). Theatre has no methods course in the catalogue, so it is left to the student and the Education Department."
+}

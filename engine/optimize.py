@@ -24,14 +24,17 @@ import json, sys, re, pulp
 # --- Second look at late 100-level Core courses (Dec 3 2026) -----------------------------------------------------------
 # The catalogue (Enrollment in 100-level courses) lets juniors and seniors take 100-level courses only when no 200/300-level
 # option is possible. Whether a 100-level Core choice lands in Years 3-4 is known only after the term plan is made, so the
-# planner runs once, and if the plan has warnings it tries variants: without the preference for free choices that ran in
+# planner runs once, and if the plan has warnings it tries a few variants: without the preference for free choices that ran in
 # both schedule years (--single-year-ok), and asking for fewer 100-level free choices (--fewer-free-100=N: same units, same
 # penalties). A variant replaces the plan in hand only if it has the same free units and a lower warning cost (_cost).
 if "--inner" not in sys.argv:
     import subprocess, os, shutil, tempfile
     def _run(extra, pj=None):
         args = [a_ for a_ in sys.argv[1:] if not (pj and a_.startswith("--plan-json="))] + (["--plan-json=" + pj] if pj else [])
-        return subprocess.run([sys.executable, sys.argv[0]] + args + ["--inner"] + extra, capture_output=True, text=True)
+        try:  # a variant gets 12 seconds (most take under 4; with two majors the term placer can need a minute); the first run has no limit
+            return subprocess.run([sys.executable, sys.argv[0]] + args + ["--inner"] + extra, capture_output=True, text=True, timeout=12 if extra else None)
+        except subprocess.TimeoutExpired:
+            return subprocess.CompletedProcess([], 124, "", "variant timed out")
     def _score(out):
         late = re.search(r"100-LEVEL IN YEAR 3-4: (.*?)\. The catalogue", out)
         free = re.search(r"FREE COURSES = (-?[\d.]+)", out)
@@ -43,7 +46,9 @@ if "--inner" not in sys.argv:
     def _cost(sc):  # lower is better: schedule and catalogue warnings weigh 3, a late 100-level course or an off-year placement 1
         w = sc["worse"]
         return 3 * (w[0] + sum(w[2:])) + w[1] + sc["late"]
+    import time
     _r = _run([])
+    _t0 = time.time()
     _s = _score(_r.stdout) if _r.returncode == 0 else None
     if _s and _s["plan"] and _cost(_s):
         _first, _best_extra = _s, []
@@ -56,41 +61,74 @@ if "--inner" not in sys.argv:
                 if _tmp: shutil.move(_tmp, _pj)
                 _r, _s, _best_extra = _r2, _s2, extra
             elif _tmp and os.path.exists(_tmp): os.remove(_tmp)
+            return _r2.returncode == 0
         _try(["--single-year-ok"])  # without the preference for free choices that ran in both schedule years
         _base, _late = [e_ for e_ in _best_extra if e_ == "--single-year-ok"], _s["late"]
-        for _n in range(_late, _late + 4 if _late else 0):  # asking for exactly that many fewer is often not enough: other choices shift
-            if not _cost(_s): break
-            _try(_base + [f"--fewer-free-100={_n}"])
+        # ask for that many fewer; if that cannot be had, ask for fewer than that; if it can and warnings remain, ask for more
+        # (other choices shift, so the exact number is often not the best). Four tries at most, each limited to 5 seconds.
+        _n, _step, _tries = _late, 0, 0
+        while _late and 0 < _n <= _late + 3 and _tries < 4 and _cost(_s) and time.time() - _t0 < 25:  # 25 seconds in all for variants
+            _ok = _try(_base + [f"--fewer-free-100={_n}"]); _tries += 1
+            if _step == 0: _step = 1 if _ok else -1
+            elif (_step == 1) != _ok: break  # going up and it failed, or going down and it worked: done
+            _n += _step
     sys.stdout.write(_r.stdout); sys.stderr.write(_r.stderr); sys.exit(_r.returncode)
 
 CORE = json.load(open("data/2026-27/core-map.json"))["courses"]
 CATALOGUE_COURSES = json.load(open("data/2026-27/catalogue-courses.json"))
-major = json.load(open(sys.argv[1]))
-track = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--track=")), None)
-if major.get("tracks"):  # a major with tracks: common slots + the chosen track's slots
-    track = track or next(iter(major["tracks"]))
-    base = major.get("common") if "common" in major else major.get("slots", [])
-    major = {**major, "name": f"{major['name']} - {track}", "slots": base + major["tracks"][track]}
-# hand additions for lines the converter left unmodelled (data/2026-27/major-additions.json): extra slots and unnamed courses
-_ADD = json.load(open("data/2026-27/major-additions.json")).get(major.get("id"), {})
-if _ADD and (not _ADD.get("tracks") or track in _ADD["tracks"]):
-    _ok = lambda o: not o.get("tracks") or track in o["tracks"]
-    _new = [s_ for s_ in _ADD.get("slots", []) if _ok(s_)]
-    _gone = {s_["replaces"] for s_ in _new if s_.get("replaces")}  # an added line that takes the place of a card line for its tracks
-    major = {**major, "slots": [s_ for s_ in major["slots"] if s_["id"] not in _gone] + _new,
-             "placeholders": [ph for ph in _ADD.get("placeholders", []) if _ok(ph)],
-             "unparsed": [u for u in major.get("unparsed", []) if u.get("groupId") not in _ADD.get("covers", [])],
-             # hand-added notes print in every plan of this major (before Nov 30, 2026 they printed only when the entry also
-             # had "covers", so Secondary Education's PSY 244 and literacy notes never reached a student); track_notes print
-             # only in the named version
-             "approximations": major.get("approximations", [])
-                               + ([{"groupId": (_ADD.get("covers") or [f"{major.get('id')} (hand additions)"])[0], "notes": _ADD["approximations"]}] if _ADD.get("approximations") else [])
-                               + ([{"groupId": f"{major.get('id')} / {track}", "notes": _ADD["track_notes"][track]}] if track in (_ADD.get("track_notes") or {}) else [])}
+def _load_major(path, track):
+    """A major's requirement lines for one version (track), with the hand additions merged in. Used for both majors."""
+    major = json.load(open(path))
+    if major.get("tracks"):  # a major with tracks: common slots + the chosen track's slots
+        track = track or next(iter(major["tracks"]))
+        base = major.get("common") if "common" in major else major.get("slots", [])
+        major = {**major, "name": f"{major['name']} - {track}", "slots": base + major["tracks"][track]}
+    # hand additions for lines the converter left unmodelled (data/2026-27/major-additions.json): extra slots and unnamed courses
+    _ADD = json.load(open("data/2026-27/major-additions.json")).get(major.get("id"), {})
+    if _ADD and (not _ADD.get("tracks") or track in _ADD["tracks"]):
+        _ok = lambda o: not o.get("tracks") or track in o["tracks"]
+        _new = [s_ for s_ in _ADD.get("slots", []) if _ok(s_)]
+        _gone = {s_["replaces"] for s_ in _new if s_.get("replaces")}  # an added line that takes the place of a card line for its tracks
+        major = {**major, "slots": [s_ for s_ in major["slots"] if s_["id"] not in _gone] + _new,
+                 "placeholders": [ph for ph in _ADD.get("placeholders", []) if _ok(ph)],
+                 "unparsed": [u for u in major.get("unparsed", []) if u.get("groupId") not in _ADD.get("covers", [])],
+                 # hand-added notes print in every plan of this major (before Nov 30, 2026 they printed only when the entry also
+                 # had "covers", so Secondary Education's PSY 244 and literacy notes never reached a student); track_notes print
+                 # only in the named version
+                 "approximations": major.get("approximations", [])
+                                   + ([{"groupId": (_ADD.get("covers") or [f"{major.get('id')} (hand additions)"])[0], "notes": _ADD["approximations"]}] if _ADD.get("approximations") else [])
+                                   + ([{"groupId": f"{major.get('id')} / {track}", "notes": _ADD["track_notes"][track]}] if track in (_ADD.get("track_notes") or {}) else [])}
+    return major, track
+major, track = _load_major(sys.argv[1], next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--track=")), None))
 # a line left unmodelled for the major as a whole is met in a version that models it (Elementary Education's minor line is
 # replaced by the Teaching Diverse Learners courses in those versions): drop it when this version has a slot from that line
 major = {**major, "unparsed": [u for u in major.get("unparsed", []) if not any(s_.get("source") == u.get("groupId") for s_ in major["slots"])]}
-if any(a.startswith("--minor=") for a in sys.argv):  # a chosen minor meets a major's "Minor in an approved area" line
-    major = {**major, "unparsed": [u for u in major.get("unparsed", []) if not u.get("text", "").lower().startswith("minor")]}
+# A SECOND MAJOR (Dec 3 2026): --major2=<spec file> [--track2=<version>]. Catalogue, Completing Multiple Programs (p.12): up
+# to two Bachelor of Arts majors, each with at least 7 courses used for no other program; Academic Majors (p.8): a culminating
+# experience in each. It is planned like a minor (its lines are met from the same course list) with 7 unique courses in
+# place of 3 and none of the minor-only rules. BS majors are not accepted (p.8 bars them; Registrar question 22).
+_M2P = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--major2=")), None)
+MAJOR2 = None
+if _M2P:
+    MAJOR2, _track2 = _load_major(_M2P, next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--track2=")), None))
+    MAJOR2 = {**MAJOR2, "is_major": True, "track": _track2,
+              "unparsed": [u for u in MAJOR2.get("unparsed", []) if not any(s_.get("source") == u.get("groupId") for s_ in MAJOR2["slots"])]}
+    assert MAJOR2.get("id") != major.get("id"), "the same major twice"
+    _DM = json.load(open("data/2026-27/double-majors.json"))
+    assert str(major.get("id")).endswith("-ba") and str(MAJOR2.get("id")).endswith("-ba"), "two majors: both must be Bachelor of Arts majors"
+    assert not any({b_["major"], b_["with"]} == {major.get("id"), MAJOR2.get("id")} and b_["track"] in (track, _track2) for b_ in _DM["barred_tracks"]), "two majors: the catalogue does not allow this pair"
+METHODS = None  # Secondary Education: the 33X methods course that goes with the second (teaching content) major
+if MAJOR2 and "education-secondary-ba" in (major.get("id"), MAJOR2.get("id")):
+    _other = MAJOR2.get("id") if major.get("id") == "education-secondary-ba" else major.get("id")
+    METHODS = next((c for c, ms_ in _DM["secondary_methods"].items() if _other in ms_), None)
+    if METHODS:
+        _fix = lambda sl: [{**s_, "courses": [METHODS]} if set(_DM["secondary_methods"]) <= set(s_.get("courses") or []) else s_ for s_ in sl]
+        major = {**major, "slots": _fix(major["slots"])}; MAJOR2 = {**MAJOR2, "slots": _fix(MAJOR2["slots"])}
+def _waived(u):  # lines of one major that the other program meets: the catalogue waives Elementary Education's minor for a
+    t = u.get("text", "").lower()  # second major (p.93), and Secondary Education's paired content major is the second major
+    return (t.startswith("minor") and (MAJOR2 or any(a.startswith("--minor=") for a in sys.argv))) or (t.startswith("paired content major") and MAJOR2)
+major = {**major, "unparsed": [u for u in major.get("unparsed", []) if not _waived(u)]}
+if MAJOR2: MAJOR2 = {**MAJOR2, "unparsed": [u for u in MAJOR2["unparsed"] if not (u.get("text", "").lower().startswith(("minor", "paired content major")))]}
 A1 = "--no-major-knowledge-overlap" not in sys.argv
 A2 = "--multi-knowledge" not in sys.argv  # default: one Knowledge area per course; --multi-knowledge lets one course fill two (e.g. LA and HS)
 MATH = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--math=")), "basic")  # basic | precalc | calc
@@ -130,6 +168,9 @@ START = (int(_st.split(":")[0]) - 1) * 3 + {"Fall": 0, "Winter": 1, "Spring": 2,
 # minors (up to two): --minor=data/2026-27/minors/<id>.json
 MINOR_PATHS = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--minor=")]
 MINORS = [json.load(open(p_)) for p_ in MINOR_PATHS]
+N_MINORS = len(MINORS)  # the real minors; a second major is added after them and shares their machinery
+if MAJOR2: MINORS.append(MAJOR2); MINOR_PATHS.append(_M2P)
+def _kind(mn): return "major" if mn.get("is_major") else "minor"
 # an optional certificate (Social Justice Leadership): --certificate=data/2026-27/certificates/<id>.json. It is not a minor:
 # the catalogue's minor rules (3 courses of its own, overlap limits, at most two minors) do not apply to it
 CERT_PATH = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--certificate=")), None)
@@ -328,6 +369,7 @@ def build_slots(slots, tag):
                     and not GENERIC_TITLE.search((CATALOGUE_COURSES.get(c) or {}).get("title") or "")
                     and c not in NOMAJOR and c not in s.get("exclude", []) and level(c) >= s.get("min_each_level", 0)
                     and dept(c) not in (s.get("exclude_departments_for_majors") or {}).get(major.get("id"), [])
+                    and dept(c) not in ((s.get("exclude_departments_for_majors") or {}).get(MAJOR2.get("id"), []) if MAJOR2 else [])
                     and (s.get("only_level") is None or level(c) == s["only_level"])
                     and (CATALOGUE_COURSES.get(c) or CORE.get(c))]
         else:
@@ -382,10 +424,10 @@ def build_slots(slots, tag):
 # a "condition" line (e.g. "Students must complete at least one field course", Environmental Science p.109) takes no
 # course of its own: it is met when n of its courses are anywhere in the plan (the catalogue's track totals leave no room
 # for a separate course; judges' ruling F29, Nov 30 2026)
-for _s in (s_ for s_ in major["slots"] if s_.get("condition_only")):
+for _s in (s_ for s_ in major["slots"] + (MAJOR2["slots"] if MAJOR2 else []) if s_.get("condition_only")):
     P += pulp.lpSum(x[c] for c in _s["courses"] if c in x) >= _s.get("n", 1)
 m = build_slots([s_ for s_ in major["slots"] if not s_.get("condition_only")], "M")
-MM = [build_slots(mn["slots"], f"N{i}") for i, mn in enumerate(MINORS)]
+MM = [build_slots([s_ for s_ in mn["slots"] if not s_.get("condition_only")], f"N{i}") for i, mn in enumerate(MINORS)]
 CM = build_slots(CERT["slots"], "C") if CERT else {}
 EXCL = json.load(open("data/2026-27/exclusions.json"))
 for pr in EXCL["pairs"]:  # catalogue "Not open to students with prior credit in ..." / "cannot receive credit for both"
@@ -428,7 +470,7 @@ for i, mn in enumerate(MINORS):
             for j in range(len(MINORS)):
                 if j != i: P += ex[c] <= 1 - in_minor[j][c]
     EXTRA_MINOR.append(ex)
-    P += pulp.lpSum(uq.values()) + pulp.lpSum(ex.values()) + sum(1 for ph in PH.values() if ph["program"] == mn["id"]) >= 3  # unnamed courses of this minor are its own
+    P += pulp.lpSum(uq.values()) + pulp.lpSum(ex.values()) + sum(1 for ph in PH.values() if ph["program"] == mn["id"]) >= (7 if mn.get("is_major") else 3)  # unnamed courses of this program are its own
     if mn.get("max_shared") is not None:  # the minor's own limit; courses the major itself requires do not count against it
         sh = []
         for c in mine:
@@ -662,12 +704,11 @@ if _FEWER:  # see "Second look at late 100-level Core courses" at the top
              and level(c) < 200 and "WL" not in areas(c) and c not in ("MAT 101", "MAT 113")]
     _cur = sum(1 for c in _F100 if x[c].value() > 0.5)
     P += P.objective <= pulp.value(P.objective) + 0.05, "same_cost"  # units come in quarters, so 0.05 allows only tie-break changes
-    for _n in range(min(_FEWER, _cur), -1, -1):
-        P += pulp.lpSum(x[c] for c in _F100) <= _cur - _n, "fewer100"
-        P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1))
-        if pulp.LpStatus[P.status] == "Optimal": break
-        del P.constraints["fewer100"]
-    assert pulp.LpStatus[P.status] == "Optimal", pulp.LpStatus[P.status]
+    # exactly this many fewer, or stop: the outer pass asks for each number in turn, so nothing is gained by trying fewer here.
+    # 5 seconds at most: with two majors this search can take a minute (Education Studies with Business), and the site allows 55.
+    P += pulp.lpSum(x[c] for c in _F100) <= _cur - _FEWER, "fewer100"
+    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, timeLimit=5))
+    if pulp.LpStatus[P.status] != "Optimal" or P.sol_status != pulp.LpSolutionOptimal: sys.exit(3)  # the outer pass keeps the plan it has
 taken = [c for c in universe if x[c].value() > 0.5]
 # a course taken more than once (e.g. a 0.25-unit seminar for two terms) adds its extra units
 EXTRA = sum(sl["total_units"] - units(sl["courses"][0]) for sl in ALL_SLOTS if sl.get("total_units") and len(sl.get("courses") or []) == 1)
@@ -684,13 +725,13 @@ used = sum(units(c) for c in taken) + 0.5 + EXTRA + TRANSFER
 LABEL = {sl["id"]: sl.get("label", sl["id"]) for sl in major["slots"]}
 rows = []
 for c in taken:
-    ms = [LABEL.get(s, s) for (cc, s), v in m.items() if cc == c and v.value() > 0.5]
+    ms = [(f"major {major['name']}: " if MAJOR2 else "") + LABEL.get(s, s) for (cc, s), v in m.items() if cc == c and v.value() > 0.5]
     for i_, mn in enumerate(MINORS):
         lab_ = {sl["id"]: sl.get("label", sl["id"]) for sl in mn["slots"]}
-        ms += [f"minor {mn['name']}: {lab_.get(s, s)}" for (cc, s), v in MM[i_].items() if cc == c and v.value() > 0.5]
+        ms += [f"{_kind(mn)} {mn['name']}: {lab_.get(s, s)}" for (cc, s), v in MM[i_].items() if cc == c and v.value() > 0.5]
     for i_, mn in enumerate(MINORS):
         if c in EXTRA_MINOR[i_] and EXTRA_MINOR[i_][c].value() > 0.5:
-            ms.append(f"minor {mn['name']}: extra course so 3 count only for the minor (catalogue p.12)")
+            ms.append(f"{_kind(mn)} {mn['name']}: extra course so {7 if mn.get('is_major') else 3} count only for this {_kind(mn)} (catalogue p.12)")
     if CERT:
         lab_ = {sl["id"]: sl.get("label", sl["id"]) for sl in CERT["slots"]}
         ms += [f"certificate {CERT['name']}: {lab_.get(s, s)}" for (cc, s), v in CM.items() if cc == c and v.value() > 0.5]
@@ -706,10 +747,10 @@ if OVER is not None and OVER.value() and OVER.value() > 1e-6:
     HEAVY_MSG = f"HEAVY: these programs need about {OVER.value():g} more Fall/Winter units than fit in " + ("four years" if START == 0 else "the terms left before the end of Year 4") + " at the normal load of 4 units a term."
 if major.get("unparsed"):
     print(f"WARNING: {len(major['unparsed'])} requirement line(s) of this major are NOT modelled, so the free-course figure below is an UPPER LIMIT, not an estimate. Details under ADVISOR NOTES.")
-if major.get("id") == "education-secondary-ba":
+if major.get("id") == "education-secondary-ba" and not MAJOR2:
     print("WARNING: the catalogue requires a second major in a liberal arts teaching subject for Secondary Education. That second major is NOT included, so the free-course figure below is an UPPER LIMIT for the education courses alone (a second major of about 10 courses would reduce it, less any overlap).")
 print(f"MAJOR: {major['name']}   a major course may also count for a Core Knowledge area: {'yes (open Registrar question)' if A1 else 'no'}   math placement = {MATH}")
-for mn in MINORS: print(f"MINOR: {mn['name']}")
+for mn in MINORS: print(f"{'SECOND MAJOR' if mn.get('is_major') else 'MINOR'}: {mn['name']}")
 if CERT: print(f"CERTIFICATE: {CERT['name']}")
 for c_, ph in PH.items(): print(f"PLACEHOLDER {c_}: {ph['label']}")
 print("(Knowledge and Skills columns use the catalogue's Hanover Core area codes, listed in the catalogue, PDF p.28; SM/SL = science and mathematics.)")
@@ -727,7 +768,7 @@ if major.get("no_term_plan"): print("\n(No term plan: this pathway has its own s
 if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     from termsched import schedule as _schedule
     ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
-    _major_set = [c for c in taken if sum(v.value() for (cc, _), v in m.items() if cc == c) > 0.5]
+    _major_set = [c for c in taken if sum(v.value() for (cc, _), v in list(m.items()) + (list(MM[-1].items()) if MAJOR2 else []) if cc == c) > 0.5]  # both majors
     _wl = [cc for (cc, a), v in k.items() if a == "WL" and v.value() > 0.5]
     _w1 = [cc for cc in taken if "W1" in areas(cc)]
     # unnamed items that are several 0.25-unit terms (applied lessons, ensembles; catalogue p.142) are spread one term at a time
@@ -776,7 +817,9 @@ if _PJ:
         "taken": taken,
         "major_slots": [[cc, s] for (cc, s), v in m.items() if v.value() > 0.5],
         "minors": [{"spec": MINOR_PATHS[i_], "id": mn["id"], "slots": [[cc, s] for (cc, s), v in MM[i_].items() if v.value() > 0.5],
-                    "extra": [cc for cc, v in EXTRA_MINOR[i_].items() if v.value() > 0.5]} for i_, mn in enumerate(MINORS)],
+                    "extra": [cc for cc, v in EXTRA_MINOR[i_].items() if v.value() > 0.5]} for i_, mn in enumerate(MINORS) if not mn.get("is_major")],
+        "major2": {"spec": _M2P, "id": MAJOR2["id"], "track": MAJOR2["track"], "slots": [[cc, s] for (cc, s), v in MM[-1].items() if v.value() > 0.5],
+                   "extra": [cc for cc, v in EXTRA_MINOR[-1].items() if v.value() > 0.5]} if MAJOR2 else None,
         "certificate": {"spec": CERT_PATH, "id": CERT["id"], "slots": [[cc, s] for (cc, s), v in CM.items() if v.value() > 0.5]} if CERT else None,
         "placeholders": {c_: ph for c_, ph in PH.items()},
         "knowledge": [[cc, a] for (cc, a), v in k.items() if v.value() > 0.5],
@@ -836,7 +879,7 @@ if TCORE:
                  + f" ({len(TCORE)} unit(s), counted toward the 35). The plan does not schedule another course for an area already filled this way."
                  + (" One World Languages unit does not finish the two-course sequence, so the plan still schedules both courses; ask the Registrar whether the transfer course counts as the first." if TC["WL"] == 1 else ""))
 _progs = [("major", major["name"], {c for c in universe if pulp.value(in_major[c]) and pulp.value(in_major[c]) > 0.5})]
-_progs += [("minor", mn["name"], {c for c in universe if pulp.value(im[c]) and pulp.value(im[c]) > 0.5}) for mn, im in zip(MINORS, in_minor)]
+_progs += [(_kind(mn), mn["name"], {c for c in universe if pulp.value(im[c]) and pulp.value(im[c]) > 0.5}) for mn, im in zip(MINORS, in_minor)]
 for kind_, name_, cs_ in _progs:
     tr_ = sorted(cs_ & TCOURSES)
     if cs_ and 2 * len(tr_) > len(cs_):
@@ -908,8 +951,13 @@ for c, u, ms, ks, sk, conf in rows:
 for c, u, ms, ks, sk, conf in rows:
     for a in (PREREQ.get(c) or {}).get("assumed", []):
         notes.append(f"PREREQUISITE ASSUMED: {c} - {a}")
-if major.get("id") == "education-secondary-ba":
-    notes.append("SECOND MAJOR REQUIRED: the catalogue says 'A dual major in a liberal arts teaching content is required' for Secondary Education (p.93) and for certification (p.92). The second major is not in this plan, and its own teaching requirements are not either (for example, Mathematics candidates must include MAT 339, p.138). HCplanner plans the licensure versions of this major only.")
+if major.get("id") == "education-secondary-ba" and MAJOR2:
+    notes.append(f"TEACHING CONTENT MAJOR: this plan pairs Secondary Education with {MAJOR2['name']} as the required liberal arts teaching content major (pp.92-93). "
+                 + (f"The methods course for that subject, {METHODS}, is in the plan. " if METHODS else "The plan does not know which 33X methods course goes with that subject; the one shown is an example. ")
+                 + ("" if MAJOR2.get("id") in _DM["approved_teaching_majors"] else f"{MAJOR2['name']} is not in the catalogue's list of approved teaching majors (Teacher Licensure Certification section). ")
+                 + "Some content majors have their own teaching requirements (for example, Mathematics candidates must include MAT 339, p.138), which this plan does not check. Confirm with the Education Department.")
+if major.get("id") == "education-secondary-ba" and not MAJOR2:
+    notes.append("SECOND MAJOR REQUIRED: the catalogue says 'A dual major in a liberal arts teaching content is required' for Secondary Education (p.93) and for certification (p.92). Choose it as the second major on the form: it is not in this plan, and its own teaching requirements are not either (for example, Mathematics candidates must include MAT 339, p.138). HCplanner plans the licensure versions of this major only.")
 for u in major.get("unparsed", []):
     notes.append(f"MAJOR REQUIREMENT NOT MODELLED: {u['text']} (reason: {u['reason']}). Free-course figure is an OVERESTIMATE until this is added.")
 # Educator Preparation Program checkpoints (catalogue pp.91-94), printed in every Elementary and Secondary Education plan
@@ -918,17 +966,20 @@ if major.get("id") in ("education-elementary-ba", "education-secondary-ba"):
                  "Decision Point 1 (admission): GPA 2.67, EDU 221 with level one dispositional feedback, two interviews, passing Praxis Core exams in Reading, Writing and Mathematics. "
                  "Decision Point 2 (approval to student teach): GPA 3.0 in the major, 300-level methods courses at level two, an interview, and passing all needed Praxis content area exams. "
                  "Decision Point 3: student teaching, an interview, and the Praxis pedagogy exam. Field experience needs a current background check; the licence also needs CPR and suicide prevention training.")
-if major.get("id") == "education-elementary-ba" and MINORS:
+if major.get("id") == "education-elementary-ba" and N_MINORS:
     notes.append("APPROVED MINOR: the catalogue requires an approved content-area minor for this major (pp.91, 93); the approved list is on the program's advising sheets, not in the catalogue. Confirm the " + " and ".join(mn["name"] for mn in MINORS) + " minor with the Education Department.")
 for n_ in (CERT or {}).get("notes", []):
     notes.append(f"CERTIFICATE {n_}")
+if MAJOR2:
+    notes.append(f"TWO MAJORS: {major['name']} and {MAJOR2['name']}. The catalogue allows two Bachelor of Arts majors when at least 7 courses of each count for no other program "
+                 "(Completing Multiple Programs, p.12; this plan meets that) and requires a senior culminating experience in each major (p.8). Declare both with the Registrar.")
 for a in major.get("approximations", []):
-    notes.append("APPROXIMATION in the major's requirements: " + "; ".join(a["notes"]))
+    notes.append("APPROXIMATION in the major's requirements: " + "; ".join(a["notes"]).replace(" The planner does not know your teaching subject, so the course shown is an example (all are 1 unit)." if METHODS else "\0", ""))
 for mn in MINORS:  # minor notes never printed before Dec 1 2026 (found while checking GPT review 6/judge case 5)
     for u in mn.get("unparsed", []):
-        notes.append(f"MINOR REQUIREMENT NOT MODELLED ({mn['name']}): {u['text']} (reason: {u['reason']}). The free-course figure is an upper limit until the advisor checks this.")
+        notes.append(f"{_kind(mn).upper()} REQUIREMENT NOT MODELLED ({mn['name']}): {u['text']} (reason: {u['reason']}). The free-course figure is an upper limit until the advisor checks this.")
     for a_ in mn.get("approximations", []):
-        notes.append(f"APPROXIMATION in the {mn['name']} minor: {a_}")
+        notes.append(f"APPROXIMATION in the {mn['name']} {_kind(mn)}: {a_ if isinstance(a_, str) else '; '.join(a_.get('notes') or []) if isinstance(a_.get('notes'), list) else a_.get('notes') or a_}")
 if sched_rows is None:
     for c_, n_ in REPEAT.items():
         notes.append(f"REPEATED COURSE: the program requires {c_} {n_} times ({units(c_) * n_:g} units in total); all {n_} times are counted in the units.")
