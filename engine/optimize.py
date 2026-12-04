@@ -983,7 +983,7 @@ def _prog_of(ms):  # which programs a course counts toward, from its requirement
 used_a1 = [(c, _prog_of(ms)) for c, u, ms, ks, sk, conf in rows if ms and ks]
 if used_a1:
     notes.append("OPEN RULE (Registrar): this plan counts " + ", ".join(f"{c} (toward {p_})" for c, p_ in used_a1) + " AND a Core Knowledge area. "
-                 "The catalogue does not say whether that is allowed. If it is not, see the figure for the case the Registrar does not allow it.")
+                 "The catalogue does not say whether that is allowed. If it is not, those courses cannot fill the Core areas, other Core courses are needed, and fewer classes are left for your own choice.")
 used_a2 = [c for c, u, ms, ks, sk, conf in rows if len(ks) > 1]
 if used_a2:
     notes.append("OPEN RULE (Registrar): this plan counts " + ", ".join(used_a2) + " toward TWO Knowledge areas at once. "

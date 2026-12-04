@@ -90,7 +90,7 @@ CORE_CODES = {"LA", "HS", "PP", "RP", "SM", "SL", "WL", "W1", "W2", "S", "CP", "
 
 def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, multi_knowledge=False, entry_year=2026, schedule=True, hs_language=None, minors=None, certificate=None,
              completed=None, transfer_units=0, next_year=None, next_term=None, hanover_start=None, transfer_core=None, transfer_courses=None,
-             major2=None, track2=None):
+             major2=None, track2=None, _inner=False):
     """Run the engine for one major (and an optional second major). Returns (http_status, dict). Every input is checked against a fixed list before it reaches the engine."""
     if major not in AUTO:
         return 400, {"error": f"Unknown major '{major}'. Call the majors list for valid ids."}
@@ -260,10 +260,20 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     plan_text = plan_text.replace("--multi-knowledge", "multi_knowledge = true")
     alt = None
     free_now = float(m.group(2)); over_now = float(over.group(1)) if over else 0
-    if (free_now < 0 or over_now > 0) and not major_knowledge_overlap:
+    _args = (completed, transfer_units, next_year, next_term, hanover_start, transfer_core, transfer_courses, major2, track2)
+    _gap = "If it is not, those courses cannot fill the Core areas, other Core courses are needed, and fewer classes are left for your own choice."
+    if major_knowledge_overlap and not _inner and _gap in plan_text:
+        # put the other reading's number in the note itself (Dec 4 2026: the note pointed to "the figure" for that case, which was nowhere)
+        st3, b3 = run_plan(major, track, math, False, multi_knowledge, entry_year, schedule, hs_language, minors, certificate, *_args, _inner=True)
+        if st3 == 200:
+            f3 = b3["free_courses"]
+            plan_text = plan_text.replace(_gap, f"If it is not, those courses cannot fill the Core areas and other Core courses are needed: this plan would leave "
+                                          + (f"{f3:g} classes of your own choice instead of {free_now:g}" if f3 >= 0 else f"no classes of your own choice (it would need {-f3:g} more than the 35), instead of {free_now:g}")
+                                          + ("" if b3["over_four_years"] == 0 else ", and it would not fit in four years at a normal load") + ".")
+    if (free_now < 0 or over_now > 0) and not major_knowledge_overlap and not _inner:
         # the cautious reading does not fit: also show what happens if the Registrar lets courses count for both
         st2, b2 = run_plan(major, track, math, True, multi_knowledge, entry_year, schedule, hs_language, minors, certificate,
-                           completed, transfer_units, next_year, next_term, hanover_start, transfer_core, transfer_courses, major2, track2)  # same student, only the overlap reading changes
+                           *_args, _inner=True)  # same student, only the overlap reading changes
         if st2 == 200:
             alt = {"free_courses": b2["free_courses"], "fits_four_years": b2["over_four_years"] == 0 and b2["free_courses"] >= 0}
     return 200, {"major": major, "name": spec.get("name", major), "track": track, "math_placement": math, "if_core_overlap_allowed": alt,
