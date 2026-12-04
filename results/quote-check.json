@@ -15,6 +15,48 @@
   ]
  },
  {
+  "source": "data/2026-27/declare-requirements.json.music-ba.source",
+  "quote": "All prospective music majors must pass an audition in their principal applied area of performance for the Department of Music faculty prior to formal declaration of the major",
+  "cited": [
+   142
+  ],
+  "status": "FOUND",
+  "found_on": [
+   142
+  ],
+  "blocks": [
+   "p142-b005"
+  ]
+ },
+ {
+  "source": "data/2026-27/declare-requirements.json.gender-studies-ba.source",
+  "quote": "Students wishing to declare this major must have their major program approved by the Gender Studies Committee; subsequent changes must also be approved by the committee",
+  "cited": [
+   114
+  ],
+  "status": "FOUND",
+  "found_on": [
+   114
+  ],
+  "blocks": [
+   "p114-b012"
+  ]
+ },
+ {
+  "source": "data/2026-27/declare-requirements.json.medieval-renaissance-studies-ba.source",
+  "quote": "Students wishing to declare this major must have their major programs approved by the Medieval-Renaissance Committee before entering the junior year; subsequent changes in major programs must also be approved by the Committee",
+  "cited": [
+   141
+  ],
+  "status": "FOUND",
+  "found_on": [
+   141
+  ],
+  "blocks": [
+   "p141-b011"
+  ]
+ },
+ {
   "source": "data/2026-27/double-majors.json.ba_only",
   "quote": "students pursuing a BS major will not be allowed to complete two majors",
   "cited": [

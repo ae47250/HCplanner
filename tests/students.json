@@ -141,7 +141,8 @@
    "expect": {
     "status": 200,
     "notes": [
-     "CATALOGUE CONFLICT: PHY 162"
+     "CATALOGUE CONFLICT",
+     "PHY 162"
     ]
    }
   },
@@ -438,7 +439,9 @@
     "status": 200,
     "not_notes": [
      "OFF-CAMPUS / TRAVEL: ECO 331",
-     "PREREQUISITE NOT CHECKED: BUSN 211"
+     "PREREQUISITE NOT CHECKED: BUSN 211",
+     "BUSN 211: Sophomore",
+     "BUSN 211, BUSN 215: Sophomore"
     ]
    }
   },
@@ -807,7 +810,7 @@
     "not_notes": [
      "100-LEVEL IN YEAR 3-4",
      "TERM ESTIMATE",
-     "which is not the expected year"
+     "not the expected year"
     ]
    }
   },

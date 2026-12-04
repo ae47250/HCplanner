@@ -540,9 +540,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
                                                 "lab_meet": pick[1]["meet"] if pick else None,
                                                 "text": f"{c} {s['sec']} {meet_text(s['meet'])}" + (f" + lab {pick[1]['sec']} {meet_text(pick[1]['meet'])}" if pick else "")})
     if so:
-        notes.append("CLASS TIMES (2026-27): the plan places 2026-27 courses only in terms the Registrar's final 2026-27 schedule lists them, "
-                     "and the sections shown under each 2026-27 term are one choice with no two classes at the same time. Seats can fill, so "
-                     "register early; a free choice must fit around these times. Later years have no published schedule, so their times are not checked.")
+        notes.append("CLASS TIMES (2026-27): the sections shown for 2026-27 are one choice with no time clashes (Registrar's final schedule). Seats fill, so register early, and a free choice must fit around these times. Times for later years are not checked.")
     labc = sorted({base_of.get(c, c) for c in courses if base_of.get(c, c) in HAS_LAB})
     if labc:
         notes.append(f"LAB: {', '.join(labc)} include{'s' if len(labc) == 1 else ''} a lab section (part of the course, no extra unit). Register for one lab "

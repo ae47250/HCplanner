@@ -35,7 +35,9 @@ if "--inner" not in sys.argv:
             return subprocess.run([sys.executable, sys.argv[0]] + args + ["--inner"] + extra, capture_output=True, text=True, timeout=12 if extra else None)
         except subprocess.TimeoutExpired:
             return subprocess.CompletedProcess([], 124, "", "variant timed out")
-    def _score(out):
+    def _score(r_):  # scored on the notes as written before they are grouped and merged (the inner run sends them on stderr)
+        raw = next((l_[9:] for l_ in r_.stderr.split("\n") if l_.startswith("RAWNOTES ")), "")
+        out = (r_.stdout.split("\nADVISOR NOTES\n")[0] if raw else r_.stdout) + "\n" + "\n".join(json.loads(raw) if raw else [])  # each note counted once
         late = re.search(r"100-LEVEL IN YEAR 3-4: (.*?)\. The catalogue", out)
         free = re.search(r"FREE COURSES = (-?[\d.]+)", out)
         return {"late": len(late.group(1).split(", ")) if late else 0, "free": free.group(1) if free else None,
@@ -49,14 +51,14 @@ if "--inner" not in sys.argv:
     import time
     _r = _run([])
     _t0 = time.time()
-    _s = _score(_r.stdout) if _r.returncode == 0 else None
+    _s = _score(_r) if _r.returncode == 0 else None
     if _s and _s["plan"] and _cost(_s):
         _first, _best_extra = _s, []
         def _try(extra):
             global _r, _s, _best_extra
             _tmp = tempfile.mktemp(suffix=".json") if _pj else None
             _r2 = _run(extra, _tmp)
-            _s2 = _score(_r2.stdout) if _r2.returncode == 0 else None
+            _s2 = _score(_r2) if _r2.returncode == 0 else None
             if _s2 and _s2["plan"] and _s2["free"] == _first["free"] and _cost(_s2) < _cost(_s):
                 if _tmp: shutil.move(_tmp, _pj)
                 _r, _s, _best_extra = _r2, _s2, extra
@@ -72,7 +74,7 @@ if "--inner" not in sys.argv:
             if _step == 0: _step = 1 if _ok else -1
             elif (_step == 1) != _ok: break  # going up and it failed, or going down and it worked: done
             _n += _step
-    sys.stdout.write(_r.stdout); sys.stderr.write(_r.stderr); sys.exit(_r.returncode)
+    sys.stdout.write(_r.stdout); sys.stderr.write("\n".join(l_ for l_ in _r.stderr.split("\n") if not l_.startswith("RAWNOTES "))); sys.exit(_r.returncode)
 
 CORE = json.load(open("data/2026-27/core-map.json"))["courses"]
 CATALOGUE_COURSES = json.load(open("data/2026-27/catalogue-courses.json"))
@@ -1092,8 +1094,117 @@ if sched_rows is None:
     for c_, n_ in REPEAT.items():
         notes.append(f"REPEATED COURSE: the program requires {c_} {n_} times ({units(c_) * n_:g} units in total); all {n_} times are counted in the units.")
 notes += [n for n in sched_notes if "EDU GATEWAY" not in n or str(major.get("id", "")).startswith("education-")]
-if sched_rows is not None: notes.append("TERM PLAN assumptions: 2026-27 terms and class times come from the Registrar's final 2026-27 schedule. Courses that ran in 2025-26 or 2026-27 are used in place of courses that ran in neither year, even when that costs one free elective. For later years, a course is expected in the terms it ran in 2025-26 and 2026-27, and a course that ran in only one of those years is expected every other year (estimates; a note names any course placed against them); a course with no stated term that never ran in a Spring/May term is planned in Fall or Winter. Check each year's schedule when it is published, before registering.")
+if sched_rows is not None: notes.append("TERM PLAN assumptions: terms for later years are guesses from the 2025-26 and 2026-27 schedules (a course that ran in only one of them is expected every other year; the notes name any course placed against that); a course that ran in neither is used only when nothing else fits, even when that costs one free elective; a course with no stated term that never ran in Spring/May is planned in Fall or Winter. Check each year's schedule before registering.")
 if sched_rows is None and HEAVY_MSG and not major.get("no_term_plan"):
     print("\n" + HEAVY_MSG.replace("HEAVY:", "WARNING:") + " No four-year schedule was found even with heavier terms. Need more Fall/Winter units than fit in four years: talk to the advisor.")
+_DECL = json.load(open("data/2026-27/declare-requirements.json"))
+for _p in [major] + ([MAJOR2] if MAJOR2 else []):
+    if _p.get("id") in _DECL:
+        notes.append(f"BEFORE DECLARING: to declare the {_p['name']} major the student must {_DECL[_p['id']]['text']} (catalogue).")
+
+# --- Advisor notes, grouped (owner decision Dec 4 2026, after two blind advisor reviews) --------------------------------
+# One heading per kind of action, in the order an advisor needs them; notes of one kind that differ only in the course are
+# merged into one note with a list; the text that is the same in every plan goes in a short "how this plan was built"
+# section; notes about how the catalogue's requirement lines were read go last, for the planner's builders.
+def _label(n):  # the note's leading capitalised words, e.g. "ALTERNATE YEARS (ESTIMATE)", "OFF-CAMPUS / TRAVEL"
+    if n.startswith("TERM PLAN assumptions"): return "TERM PLAN assumptions"
+    if n.startswith("APPROXIMATION"): return "APPROXIMATION"
+    w_ = r"(?:[A-Z0-9][A-Z0-9/\-]*|\((?:ESTIMATE|Registrar|2026-27)\)|/)"
+    m_ = re.match(w_ + r"(?: " + w_ + r")*", n)
+    return m_.group(0) if m_ else ""
+_GROUPS = [
+    ("ACT NOW", {"BEFORE DECLARING", "EXTRA TUITION", "OVERLOAD", "MORE THAN 35 UNITS", "EDU GATEWAY", "PATHWAY", "FEW COURSES ENTERED", "AT LEAST HALF AT HANOVER",
+                 "SECOND MAJOR REQUIRED", "EDUCATION CHECKPOINTS", "ALREADY STARTED", "TAKEN WITHOUT THE LISTED PREREQUISITE", "PLANNED BELOW A COMPLETED COURSE", "PLACEMENT ASSUMED"}),
+    ("PLAN AT RISK", {"NO ROOM TO SLIP", "HEAVY TERMS", "PATHWAY ROOM", "PATHWAY FREE UNITS", "LATE", "SAME TERM", "100-LEVEL IN YEAR 3-4"}),
+    ("DEADLINES", {"TWO MAJORS", "THESIS DEADLINE"}),
+    ("REGISTRATION", {"LAB", "LAB NOT LISTED", "CLASS TIMES (2026-27)", "OFF-CAMPUS / TRAVEL"}),
+    ("CHOOSE WITH THE DEPARTMENT", {"COURSE TO CHOOSE", "EVERY TERM", "TEACHING CONTENT MAJOR", "ASK EDUCATION", "APPROVED MINOR", "REPEATED COURSE"}),
+    ("CONDITIONS THE STUDENT MUST MEET (the plan cannot check these)", {"PREREQUISITE NOT CHECKED", "PREREQUISITE ASSUMED", "TERM-LIMITED", "COUNTS ONLY TOWARD THE 35 UNITS", "TRANSFER CREDIT FOR THE CORE"}),
+    ("CONFIRM WHEN SCHEDULES ARE PUBLISHED", {"YEAR ESTIMATE", "ALTERNATE YEARS (ESTIMATE)", "CONFIRM YEAR", "NOT ON RECENT SCHEDULES", "TERM ESTIMATE", "RARELY OFFERED", "100-LEVEL IN YEAR 3-4"}),
+    ("QUESTIONS FOR THE REGISTRAR OR DEPARTMENT", {"OPEN RULE (Registrar)", "OPEN RULE", "CATALOGUE CONFLICT", "EXAM", "NO CATALOGUE ENTRY", "NOT IN THE 2026-27 CATALOGUE", "CATALOGUE YEAR",
+                                                  "MAJOR REQUIREMENT NOT MODELLED", "MINOR REQUIREMENT NOT MODELLED", "CERTIFICATE REQUIREMENT NOT MODELLED"}),
+    ("OTHER NOTES", None),
+    ("HOW THE CATALOGUE'S REQUIREMENTS WERE READ", {"HOW A REQUIREMENT WAS READ"}),
+    ("HOW THIS PLAN WAS BUILT", {"TERM PLAN assumptions", "MATH PLACEMENT", "ALTERNATE YEARS"}),
+    ("TECHNICAL NOTES (how the catalogue's requirement lines were read; for the planner's builders)", {"APPROXIMATION"}),
+]
+def _builder(n):  # only notes with nothing for an advisor beyond how the program data was built
+    return n.startswith("Switch --") or any(w_ in n for w_ in ("see the line text", "converter", "assumed to be the major's own"))
+def _plain(n):  # a requirement note keeps its advice but loses the builders' wording
+    n = re.sub(r"^APPROXIMATION in the [^:]+?: ", "HOW A REQUIREMENT WAS READ: ", n)
+    n = n.replace("HAND CORRECTION (not read by the converter): ", "").replace("Card line: ", "")
+    n = re.sub(r"The card marks this line '[^']*' and lists ([^.]*)\. ", r"The catalogue line lists \1. ", n)
+    return re.sub(r"\s+", " ", n.replace("post- licensure", "post-licensure"))
+notes = [n if _builder(_plain(n)) else _plain(n) for n in notes]
+_C = r"([A-Z]{2,5} \d{3}[A-Z]?)"
+_MERGE = {  # label: (pattern for one note's body: course and detail, opening of the merged note)
+    "YEAR ESTIMATE": (_C + r" is on the \S+ schedule but not the \S+ one, so it may run every other year; this plan places it in (.+?), (the expected year|which is not the expected year)",
+                      "these ran in only one of the last two years, so they may run every other year; check each year's schedule"),
+    "ALTERNATE YEARS (ESTIMATE)": (_C + r" is offered in alternate years .*?places it in (.+?)\. Confirm", "the catalogue says these run in alternate years; the planned year is a guess from the last two schedules"),
+    "CONFIRM YEAR": (_C + r" is offered in alternate years .*?Placed in (.+?)\. Confirm", "the catalogue says these run in alternate years, but they ran in both of the last two years, so they may now run every year"),
+    "NOT ON RECENT SCHEDULES": (_C + r" is on neither the 2025-26 nor the 2026-27 Registrar schedule; this plan places it in (.+?)\. Confirm", "these are on neither the 2025-26 nor the 2026-27 schedule; ask the department whether they still run"),
+    "COURSE AT IVY TECH": (_C + r" is an Ivy Tech course()", "Ivy Tech courses the catalogue names as cognates for this major; they are taken there and have no Hanover course description"),
+    "CATALOGUE CONFLICT": (_C + r" - the catalogue's Core list and its course description disagree about (.+?)\. Confirm", "the catalogue's Core list and the course description disagree; confirm with the Registrar before relying on them"),
+    "COURSE TO CHOOSE": (_C + r" stands for '(.+?)'; the catalogue names no course", "the catalogue names no course for these; choose them with the department"),
+    "PREREQUISITE ASSUMED": (_C + r" - (.+)", ""),
+    "TERM-LIMITED": (_C + r" - (.+)", ""),
+}
+def _merge(label, ns_):
+    if len(ns_) < 2: return ns_
+    bodies = [n_[len(label) + 2:] if n_.startswith(label + ": ") else n_ for n_ in ns_]
+    if label == "PREREQUISITE NOT CHECKED":  # one line per condition, listing its courses
+        by, rest = {}, []
+        for b_ in bodies:
+            m_ = re.match(_C + r" - (.+)", b_)
+            if not m_: rest.append(label + ": " + b_); continue
+            cond = re.sub(r"\s*Student must confirm they qualify\.?\s*$", "", m_.group(2)).strip().rstrip(".").strip()
+            by.setdefault(cond, []).append(m_.group(1))
+        return [label + ": the student must meet these; the plan cannot check them. " + " ".join(f"{', '.join(cs)}: {cd}." for cd, cs in by.items())] + rest
+    if label == "EVERY TERM":
+        items, tail, rest = [], None, []
+        for b_ in bodies:
+            m_ = re.match(r"(.+? is \d+ terms of [\d.]+ unit, planned in \d+ back-to-back Fall/Winter terms starting [^(]+?) \((shown as .*? and so on)[^)]*\)\. (.*)$", b_)
+            if m_: items.append(f"{m_.group(1)} ({m_.group(2)})"); tail = m_.group(3)
+            else: rest.append(label + ": " + b_)
+        return ([label + ": " + "; ".join(items) + ". " + (tail or "")] if items else []) + rest
+    if label not in _MERGE: return ns_
+    pat, intro = _MERGE[label]
+    items, rest = [], []
+    for b_ in bodies:
+        m_ = re.match(pat, b_)
+        if not m_: rest.append(label + ": " + b_); continue
+        det = m_.group(2) + (", not the expected year" if len(m_.groups()) > 2 and m_.group(3) == "which is not the expected year" else "")
+        items.append(f"{m_.group(1)} ({det})" if det else m_.group(1))
+    if not items: return ns_
+    return [label + ": " + (intro + ": " if intro else "") + "; ".join(items) + "."] + rest
+print("RAWNOTES " + json.dumps(notes), file=sys.stderr)  # for the second-look pass at the top
+_kinds = {}
+for n in notes: _kinds.setdefault(_label(n), []).append(n)
+_merged = []
+for k_, ns_ in _kinds.items(): _merged += _merge(k_, ns_)
+_sections = {g: [] for g, _ in _GROUPS}
+for n in _merged:
+    lab_ = _label(n)
+    g = next((g for g, ls in _GROUPS if ls and lab_ in ls), None)
+    if lab_ == "HOW A REQUIREMENT WAS READ" and re.search(r"\bAsk (the|your)\b", n):
+        g = "QUESTIONS FOR THE REGISTRAR OR DEPARTMENT"; n = n.replace("HOW A REQUIREMENT WAS READ: ", "OPEN QUESTION: ", 1)
+    if _builder(n): g = _GROUPS[-1][0]
+    _sections[g or "OTHER NOTES"].append(n)
+_RISK = {"EXTRA TUITION": "extra tuition", "OVERLOAD": "terms above the normal load", "MORE THAN 35 UNITS": "more than 35 units", "PATHWAY ROOM": "courses that do not fit",
+         "NO ROOM TO SLIP": "no term to spare", "100-LEVEL IN YEAR 3-4": "100-level courses in Years 3-4", "HEAVY TERMS": "heavy math and science terms", "LATE": "courses planned late", "SECOND MAJOR REQUIRED": "a second major is missing"}
+_why = [w_ for k_, w_ in _RISK.items() if k_ in _kinds]
+if sched_rows is None and not PATHWAY: _why.insert(0, "no four-year schedule fits")
+if 35 - used < 0: _why = [f"{used - 35:g} units over the 35"] + [w_ for w_ in _why if w_ != "more than 35 units"]
+_act = [g for g in ("ACT NOW", "PLAN AT RISK") if _sections[g]]
 print("\nADVISOR NOTES")
-for i, n in enumerate(notes, 1): print(f" {i}. {n}")
+_offyear = any("not the expected year" in n for n in _merged)
+if _offyear: _why.append("a course planned in a year it may not run")
+print("STATUS: " + ("At risk: " + "; ".join(dict.fromkeys(_why)) + "." if _why else "No warning that stops this plan.")
+      + (f" Act on: {' and '.join(_act)}." if _act else ""))
+_i = 0
+for g, _ in _GROUPS:
+    if not _sections[g]: continue
+    print(f"{g}")
+    for n in _sections[g]:
+        _i += 1
+        print(f" {_i}. {n}")

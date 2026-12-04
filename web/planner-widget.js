@@ -290,10 +290,25 @@ function yearBlock(rows, y, startYear, kinds) {
   return `<div class="year"><div class="yh">Year ${y} <span class="muted">${startYear + y - 1}–${String(startYear + y).slice(2)}</span></div>${r.map(line).join("")}</div>`;
 }
 
-function notes(planText) {
+// Advisor notes: a STATUS line, then headings (lines in capitals with no number) each followed by numbered notes.
+function noteLines(planText) {
   const i = planText.search(/^ADVISOR NOTES\s*$/m);
-  if (i < 0) return [];
-  return planText.slice(i).split("\n").slice(1).map((l) => l.replace(/^\s*\d+\.\s*/, "").trim()).filter(Boolean);
+  return i < 0 ? [] : planText.slice(i).split("\n").slice(1).filter((l) => l.trim());
+}
+function notes(planText) {
+  return noteLines(planText).filter((l) => /^\s*\d+\.\s/.test(l)).map((l) => l.replace(/^\s*\d+\.\s*/, "").trim());
+}
+function noteGroups(planText) {
+  const out = { status: "", groups: [] };
+  for (const l of noteLines(planText)) {
+    if (/^STATUS: /.test(l)) out.status = l.slice(8);
+    else if (/^\s*\d+\.\s/.test(l)) {
+      if (!out.groups.length) out.groups.push({ head: "", items: [] });
+      out.groups[out.groups.length - 1].items.push(l.replace(/^\s*\d+\.\s*/, "").trim());
+    } else out.groups.push({ head: l.trim(), items: [] });
+  }
+  out.groups = out.groups.filter((g) => g.items.length);
+  return out;
 }
 
 function courseList(d, kinds) {
@@ -360,7 +375,9 @@ function render(result, args) {
     ${courseList(d, kinds)}
     <details><summary>Fine print${ns.length ? " and advisor notes (" + ns.length + ")" : ""}</summary>
       <p class="muted">The order of classes is a suggestion. Where the Core offers many choices, the class shown is one example. This number counts each class once; if the Registrar lets some classes count for both the major and the Core, you get a few more choices.</p>
-      ${ns.length ? `<ol>${ns.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
+      ${(() => { const g = noteGroups(d.plan_text || ""); let n = 0;
+        return (g.status ? `<p><b>Status:</b> ${esc(g.status)}</p>` : "")
+          + g.groups.map((x) => `${x.head ? `<p class="nh"><b>${esc(x.head.charAt(0) + x.head.slice(1).toLowerCase())}</b></p>` : ""}<ol start="${n + 1}">${x.items.map((t) => (n++, `<li>${esc(t)}</li>`)).join("")}</ol>`).join(""); })()}
     </details>
     <p class="next"><b>Next step:</b> take this to your advisor before you register.</p>
   `;

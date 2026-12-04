@@ -88,6 +88,24 @@ def parse_courses(v):
 
 CORE_CODES = {"LA", "HS", "PP", "RP", "SM", "SL", "WL", "W1", "W2", "S", "CP", "QL", "HW"}  # catalogue PDF p.28
 
+def add_note(plan_text, heading, text):
+    """Put a note under a heading of the ADVISOR NOTES (making the heading first if missing) and renumber the notes."""
+    head, sep, tail = plan_text.partition("\nADVISOR NOTES\n")
+    if not sep: return plan_text
+    ls = tail.rstrip("\n").split("\n")
+    if heading in ls:
+        j = ls.index(heading) + 1
+        while j < len(ls) and re.match(r"^ \d+\. ", ls[j]): j += 1
+        ls.insert(j, " 0. " + text)
+    else:
+        j = 1 if ls and ls[0].startswith("STATUS: ") else 0
+        ls[j:j] = [heading, " 0. " + text]
+    k = 0
+    for i, l in enumerate(ls):
+        if re.match(r"^ \d+\. ", l):
+            k += 1; ls[i] = re.sub(r"^ \d+\. ", f" {k}. ", l)
+    return head + sep + "\n".join(ls) + "\n"
+
 def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, multi_knowledge=False, entry_year=2026, schedule=True, hs_language=None, minors=None, certificate=None,
              completed=None, transfer_units=0, next_year=None, next_term=None, hanover_start=None, transfer_core=None, transfer_courses=None,
              major2=None, track2=None, _inner=False):
@@ -255,8 +273,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     minor_names = [json.load(open(MINORS[m]))["name"] for m in minors]
     plan_text = "\n".join(l for l in r.stdout.split("\n") if not l.startswith(("Running HiGHS", "Includes third-party")))
     if hs_language in LANG_NOTES and re.search(r"^ADVISOR NOTES\s*$", plan_text, re.M):
-        n = len(re.findall(r"^ \d+\. ", plan_text, re.M)) + 1
-        plan_text = plan_text.rstrip("\n") + f"\n {n}. {LANG_NOTES[hs_language]}\n"
+        plan_text = add_note(plan_text, "ACT NOW", LANG_NOTES[hs_language])
     plan_text = plan_text.replace("--multi-knowledge", "multi_knowledge = true")
     alt = None
     free_now = float(m.group(2)); over_now = float(over.group(1)) if over else 0
