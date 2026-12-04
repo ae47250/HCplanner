@@ -233,6 +233,17 @@ function termRows(planText) {
   return rows;
 }
 
+// A program partly at another school (Nursing 1+2+1): the years away are one line in the plan text, and courses that do not
+// fit the Hanover terms are listed on another.
+function awayBlock(planText) {
+  const m = planText.match(/^\s+Years (\d)-(\d) (.*?) (\d{4})-(\d{2}): (.*)$/m);
+  return m ? { from: Number(m[1]), to: Number(m[2]), where: m[3], text: m[6] } : null;
+}
+function notPlaced(planText) {
+  const m = planText.match(/^\s+Not placed in a Hanover term: (.*?) \(see/m);
+  return m ? m[1].split(",").map((x) => x.trim()) : [];
+}
+
 function courseKinds(planText) {
   // From the course table: an entry in the "counts toward" column means major/minor/certificate; otherwise an entry in the
   // Knowledge or Skills column means Core; a course with neither (a completed course nothing uses) is one of the student's choices.
@@ -317,7 +328,10 @@ function render(result, args) {
   showForm(false);
   $("edit").onclick = (e) => { e.preventDefault(); showForm(true); };
   const kinds = courseKinds(d.plan_text || "");
-  const years = [1, 2, 3, 4].map((y) => yearBlock(rows, y, args.entry_year, kinds)).join("");
+  const away = awayBlock(d.plan_text || ""), left = notPlaced(d.plan_text || "");
+  const awayHtml = away ? `<div class="year"><div class="yh">Years ${away.from}–${away.to} <span class="muted">${esc(away.where)}, ${args.entry_year + away.from - 1}–${String(args.entry_year + away.to).slice(2)}</span></div><div class="term"><span class="chips"><span class="chip major">${esc(away.text)}</span></span></div></div>` : "";
+  const leftHtml = left.length ? `<div class="year"><div class="yh">Not yet placed</div><div class="term"><span class="chips">${left.map((c) => `<span class="chip ${kinds[c] || "core"}">${esc(c)}</span>`).join("")}</span></div><div class="muted">These do not fit in the Hanover terms at a normal load. See the warning above.</div></div>` : "";
+  const years = [1, 2, 3, 4].map((y) => (away && y === away.from ? awayHtml : "") + yearBlock(rows, y, args.entry_year, kinds)).join("") + leftHtml;
   $("out").innerHTML = `
     ${d.if_core_overlap_allowed ? `<div class="warn">Read the cautious way (a major or minor course does not also count for the Core), this plan ${Number(d.free_courses) < 0 ? "needs more than 35 units" : "does not fit in four years"}. If the Registrar allows a course to count for both, it leaves ${esc(d.if_core_overlap_allowed.free_courses)} classes of your choice${d.if_core_overlap_allowed.fits_four_years ? " and fits in four years" : ""}. Ask your advisor which rule applies.</div>` : ""}
     ${Number(d.free_courses) < 0
@@ -327,6 +341,8 @@ function render(result, args) {
     ${(d.completed || []).length || d.transfer_units || (d.transfer_core || []).length ? `<div class="warn">Counted as done: ${esc((d.completed || []).join(", ") || "none")}${d.transfer_units ? ` plus ${esc(d.transfer_units)} unit(s) of other credit` : ""}${(d.transfer_core || []).length ? `, and ${esc(d.transfer_core.length)} unit(s) of transfer credit filling Core areas (${esc(d.transfer_core.join(", "))})` : ""}. The plan below shows only what is still to take, and the number above counts only the choices you still have.</div>` : ""}
     ${ns.some((x) => /^FEW COURSES ENTERED: /.test(x)) ? `<div class="warn">${esc(ns.find((x) => /^FEW COURSES ENTERED: /.test(x)).replace(/^FEW COURSES ENTERED: /, ""))}</div>` : ""}
     ${ns.some((x) => /^AT LEAST HALF AT HANOVER: /.test(x)) ? `<div class="warn">${esc(ns.find((x) => /^AT LEAST HALF AT HANOVER: /.test(x)).replace(/^AT LEAST HALF AT HANOVER: /, ""))}</div>` : ""}
+    ${ns.some((x) => /^PATHWAY ROOM: /.test(x)) ? `<div class="warn">${esc(ns.find((x) => /^PATHWAY ROOM: /.test(x)).replace(/^PATHWAY ROOM: /, ""))}</div>` : ""}
+    ${away ? `<div class="warn">Year 1 is a suggested order: the catalogue lists these courses but not when to take them. Confirm it with the Nursing director.</div>` : ""}
     ${ns.some((x) => /^LATE: /.test(x)) ? `<div class="warn">Some courses are planned later than the catalogue expects (see the LATE notes in the fine print). Ask your advisor what this means for you.</div>` : ""}
     ${upper ? `<div class="warn">This planner doesn't include every requirement for this major yet. Expect fewer choices than shown.</div>` : ""}
     ${d.hs_language === "three_plus" ? `<div class="warn">You took 3 or more years of a language. To continue it, you start at 116 or higher, set by the placement test. The language courses below are an example.</div>` : d.hs_language === "some" ? `<div class="warn">To continue your high-school language, take the placement test first. You may start above the first course shown below.</div>` : ""}

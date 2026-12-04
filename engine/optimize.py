@@ -207,6 +207,8 @@ for s in ALL_SLOTS:
     for g in s.get("groups", []):
         universe |= {c for term in g for c in term}
 universe = sorted(universe)
+PATHWAY = json.load(open("data/2026-27/pathways.json")).get(major.get("id"))  # a program partly at another school (Nursing 1+2+1)
+_AWAY = set(PATHWAY["away_courses"]) if PATHWAY else set()  # courses taken at the other school: not on Hanover's schedule
 _unknown = [c for c in DONE if c not in set(universe)]
 if _unknown:  # not in this catalogue: an older Hanover course, or a typo. Counted as 1 unit toward the 35 only, with a note
     DONE = [c for c in DONE if c not in _unknown]; DONE_SET = set(DONE)
@@ -380,7 +382,9 @@ def build_slots(slots, tag):
             # cannot be met without it
             # ("does not count toward the major" notes are not used here: a list that names the course outright wins, e.g.
             # MAT 217's note means the Mathematics major only; rulings.md 2026-11-21)
-            hard = [c for c in pool if (c not in CATALOGUE_COURSES and c not in PH) or c in OFFCAMPUS]
+            # (never a course the student has done: it counts where the program names it; nor a course the program takes at
+            # its partner school: Dec 4 2026, a returning Nursing student's APHY 201 was ignored and KIP 230 planned)
+            hard = [c for c in pool if ((c not in CATALOGUE_COURSES and c not in PH) or c in OFFCAMPUS) and c not in DONE_SET and c not in _AWAY]
             if hard and len(pool) - len(hard) >= s.get("n", 1) and "--keep-hard" not in sys.argv:
                 pool = [c for c in pool if c not in hard]
                 DROPPED.extend(hard)
@@ -507,7 +511,7 @@ P.setObjective(P.objective - 0.0004 * pulp.lpSum(x[c] for c in _REC if c in x) +
 _SCH = json.load(open("data/2026-27/schedule.json"))
 _S25, _S26 = _SCH["terms"]["2025-26"], _SCH["terms"]["2026-27"]
 def _real(c): return bool(re.search(r"\d{3}", c)) and int(re.search(r"\d{3}", c).group()) < 900
-UNRUN = {c for c in universe if _real(c) and c not in _S25 and c not in _S26 and c not in DONE_SET}
+UNRUN = {c for c in universe if _real(c) and c not in _S25 and c not in _S26 and c not in DONE_SET and c not in _AWAY}
 P.setObjective(P.objective + 1.1 * pulp.lpSum(x[c] for c in UNRUN))
 # tie-break: for a free choice (no program names it), prefer a course that ran in both schedule years over one that ran in
 # only one, which may run every other year and can land in its off year (Dec 3 2026: off-year placements rose when the Core
@@ -626,6 +630,45 @@ P += pulp.lpSum(v for c, v in kk("WL")) <= 2
 # --- Core Skills -------------------------------------------------------------
 for sk in ["W1", "W2", "S", "CP", "QL", "HW"]:
     if not TC[sk]: P += pulp.lpSum(x[c] for c in universe if sk in areas(c)) >= 1
+
+# --- A program partly at another school (owner decision Dec 4 2026; data/2026-27/pathways.json) -------------------------
+# Nursing 1+2+1: Year 1 at Hanover, Years 2-3 at Ivy Tech, Year 4 at Hanover. The Hanover courses are placed in the Hanover
+# terms here, inside the chooser, so the Core choices can follow the terms: a term holds 4 units (the First-Year Seminar and
+# Health and Fitness activity courses are on top, catalogue Course Load), a course goes only in a term kind it ran in (Year 1
+# of 2026-27 uses the final schedule, other years either schedule year), a prerequisite named in the plan comes in an earlier
+# term, and the post-licensure courses go in the last Hanover year. What does not fit is listed, not hidden (penalty 0.5).
+PW_Z, PW_OVER, PW_TERMS = {}, {}, []
+if PATHWAY:
+    _away = {3 * (y_ - 1) + k_ for y_ in PATHWAY["away_years"] for k_ in range(3)}
+    PW_TERMS = [t_ for t_ in range(START, 12) if t_ not in _away]
+    def _pw_kinds(t_):
+        yrs = [_S26] if _ENTRY0 + t_ // 3 == 2026 else [_S25, _S26]
+        return yrs
+    def _pw_ok(c, t_):
+        if not _real(c): return _KN[t_ % 3] != "MAY"
+        if c in UNRUN: return _KN[t_ % 3] != "MAY"  # never on either schedule: Fall or Winter (estimate)
+        return any(_KN[t_ % 3] in yr_.get(c, []) for yr_ in _pw_kinds(t_))
+    def _extra_load(c): return dept(c) == "HFA" or units(c) < 1  # activity and part-unit courses go on top of the normal load
+    for c in universe:
+        if c in DONE_SET or c in _AWAY or c == "FY 101": continue
+        for t_ in PW_TERMS:
+            if c in PATHWAY["last_year"] and t_ // 3 != 3: continue
+            if _pw_ok(c, t_): PW_Z[c, t_] = pulp.LpVariable(f"pw_{universe.index(c)}_{t_}", cat="Binary")
+        PW_OVER[c] = pulp.LpVariable(f"pw_over_{universe.index(c)}", lowBound=0, upBound=1)
+        P += pulp.lpSum(v for (cc, _), v in PW_Z.items() if cc == c) + PW_OVER[c] == x[c]
+    for t_ in PW_TERMS:
+        P += pulp.lpSum(units(c) * v for (c, tt_), v in PW_Z.items() if tt_ == t_ and not _extra_load(c)) <= (1 if t_ % 3 == 2 else 4)
+    for c in universe:  # a prerequisite in the plan comes first (a course at the other school counts as before the last year)
+        for g in (PREREQ.get(c) or {}).get("all_of", []):
+            opts = [o for o in g if o in x]
+            if not opts or any(o in DONE_SET for o in g) or len(opts) < len(g): continue
+            for t_ in PW_TERMS:
+                if (c, t_) in PW_Z:
+                    P += PW_Z[c, t_] <= pulp.lpSum(v for (o, tt_), v in PW_Z.items() if o in opts and tt_ < t_) + pulp.lpSum(x[o] for o in opts if o in _AWAY and t_ // 3 == 3)
+    # a course the program names must get a term before a Core example does (3 against 0.5 per unit left out)
+    P.setObjective(P.objective + pulp.lpSum((3 if c in _named_all else 0.5) * units(c) * v for c, v in PW_OVER.items())
+                   + 0.3 * pulp.lpSum(v for (c, t_), v in PW_Z.items() if c in PATHWAY["first_year_suggested"] and t_ // 3 != 0)
+                   + 0.01 * pulp.lpSum(v for (c, t_), v in PW_Z.items() if level(c) < 200 and t_ // 3 != 0))
 
 # --- May-term room (Dec 3 2026) --------------------------------------------------------------------------------------
 # Each Spring/May term holds one course. A course the catalogue limits to Spring Term, or that ran only in Spring/May on the
@@ -764,7 +807,29 @@ print(f"units used = {used:g} (incl. First-Year Seminar 0.5)   FREE COURSES = {3
 sys.path.insert(0, "engine")
 sched_rows, sched_notes, SECS = None, [], {}
 LATE = {}  # course -> deadline rule whose window had passed before the start term (filled by the scheduler)
-if major.get("no_term_plan"): print("\n(No term plan: this pathway has its own sequence; see ADVISOR NOTES.)")
+PW_ROWS, PW_LEFT = [], []
+if PATHWAY:
+    _KL = {"FALL": "Fall", "WINTER": "Winter", "MAY": "Spring/May"}
+    print("\nTERM PLAN (a program partly at another school: Hanover terms are filled; the years away are one block; Year 1 is a suggested order)")
+    _shown_away = False
+    for t_ in range(START, 12):
+        if t_ // 3 + 1 in PATHWAY["away_years"]:
+            if not _shown_away:
+                _ac = [c for c in taken if c in _AWAY]
+                ys = PATHWAY["away_years"]
+                print(f"  Years {ys[0]}-{ys[-1]} {PATHWAY['away_label']} {_ENTRY0 + ys[0] - 1}-{str(_ENTRY0 + ys[-1])[2:]}: {PATHWAY['away_text']}" + (f"; also {', '.join(_ac)} (counts toward the major)" if _ac else ""))
+                _shown_away = True
+            continue
+        here = ([] if t_ else ["FY 101"]) * (START == 0) + [c for c in taken if (c, t_) in PW_Z and PW_Z[c, t_].value() > 0.5]
+        if not here: continue
+        u = sum(0.5 if c == "FY 101" else units(c) for c in here)
+        cal = _ENTRY0 + t_ // 3 + (0 if t_ % 3 == 0 else 1)
+        cap = 1.0 if t_ % 3 == 2 else 4.0
+        PW_ROWS.append({"kind": _KL[_KN[t_ % 3]], "year": t_ // 3 + 1, "calendar": cal, "courses": here})
+        print(f"  Year {t_ // 3 + 1} {_KL[_KN[t_ % 3]]:10} {cal}: {', '.join(here):58}  {u:g} required + 0 free = {u:g} of {cap:g}")
+    PW_LEFT = [c for c in taken if c in PW_OVER and (PW_OVER[c].value() or 0) > 0.5]
+    if PW_LEFT: print(f"  Not placed in a Hanover term: {', '.join(PW_LEFT)} (see PATHWAY ROOM in ADVISOR NOTES)")
+elif major.get("no_term_plan"): print("\n(No term plan: this pathway has its own sequence; see ADVISOR NOTES.)")
 if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     from termsched import schedule as _schedule
     ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
@@ -827,6 +892,7 @@ if _PJ:
         "terms": None if sched_rows is None else [{"kind": kind, "year": yr + 1, "calendar": cal, "courses": here, "free": fr,
                                                     "sections": [{k_: e_[k_] for k_ in ("course", "section", "lab")} for e_ in SECS.get((kind, yr, cal), [])]} for (kind, yr, cal), here, fr in sched_rows],
         "no_term_plan": bool(major.get("no_term_plan")) or "--no-schedule" in sys.argv,
+        "pathway": {"terms": PW_ROWS, "not_placed": PW_LEFT, "away": [c for c in taken if c in _AWAY]} if PATHWAY else None,
         "over_four_years": ((OVER.value() or 0) if OVER is not None else 0) if sched_rows is None else 0,
         "overload": any(str(n_).startswith(("OVERLOAD", "EXTRA TUITION")) for n_ in sched_notes),
         "extra_tuition": any(str(n_).startswith("EXTRA TUITION") for n_ in sched_notes),
@@ -893,7 +959,7 @@ if DONE or TRANSFER or START:
                  f"{_done_units():g} units): {', '.join(c_ + (f' ({_done_times(c_)} times)' if _done_times(c_) > 1 else '') for c_ in DONE) or 'none'}" + (f"; plus {TRANSFER:g} unit(s) of other accepted credit" if TRANSFER else "")
                  + ". Each counts wherever it fits best; the term plan shows only the courses still to take."
                  + (" The First-Year Seminar is assumed done (or waived for a transfer student)." if START > 0 else ""))
-    _usual = 4 * sum(1 for t_ in range(START) if t_ % 3 != 2)  # normal load: 4 units in each Fall and Winter already past (Spring/May left out: optional)
+    _usual = 4 * sum(1 for t_ in range(START) if t_ % 3 != 2 and not (PATHWAY and t_ // 3 + 1 in PATHWAY["away_years"]))  # normal load: 4 units in each Hanover Fall and Winter already past (Spring/May left out: optional; years at a partner school left out, Dec 4 2026)
     if START > 0 and _done_units() + TRANSFER < _usual - 2:
         notes.append(f"FEW COURSES ENTERED: {_done_units() + TRANSFER:g} units were entered, but a student starting {_T[START % 3]} of Year {START // 3 + 1} "
                      f"has usually taken about {_usual} (4 a term in each Fall and Winter so far). If courses are missing, add them: every course "
@@ -940,6 +1006,8 @@ for _d in sorted(_mj_wl):
 for c, u, ms, ks, sk, conf in rows:
     if c in PH:
         notes.append(f"COURSE TO CHOOSE: {c} stands for '{PH[c]['label']}'; the catalogue names no course, so choose it with the department.")
+    elif c in _AWAY:
+        notes.append(f"COURSE AT IVY TECH: {c} is an Ivy Tech course the catalogue names as a cognate for this major; it is taken there and has no Hanover course description.")
     elif c in NODESC or (c not in CATALOGUE_COURSES and c != "FY 101"):
         notes.append(f"NO CATALOGUE ENTRY: {c} is named by a program in this plan but has no course description in the 2026-27 catalogue (units assumed 1.0). Confirm with the Registrar that it is offered.")
 for c, u, ms, ks, sk, conf in rows:
@@ -970,6 +1038,25 @@ if major.get("id") == "education-elementary-ba" and N_MINORS:
     notes.append("APPROVED MINOR: the catalogue requires an approved content-area minor for this major (pp.91, 93); the approved list is on the program's advising sheets, not in the catalogue. Confirm the " + " and ".join(mn["name"] for mn in MINORS) + " minor with the Education Department.")
 for n_ in (CERT or {}).get("notes", []):
     notes.append(f"CERTIFICATE {n_}")
+if PATHWAY:
+    _hu = sum(0.5 if c == "FY 101" else units(c) for c in taken + (["FY 101"] if START == 0 else []) if c not in _AWAY and c not in DONE_SET)
+    _room = sum(4 if t_ % 3 != 2 else 1 for t_ in PW_TERMS)
+    notes.append("PATHWAY: Nursing is 1+2+1: Year 1 at Hanover, Years 2-3 at Ivy Tech for the Associate of Science in Nursing, then Year 4 at Hanover (catalogue, Nursing). "
+                 "Before Ivy Tech: at least two semesters at Hanover, and Ivy Tech's own admission requirements for its nursing degree (ask Ivy Tech; this plan does not check them). "
+                 f"Year 4 is post-licensure coursework: {', '.join(PATHWAY['last_year'])} need admission to the post-licensure program, so the Ivy Tech degree and nursing licensure come first. "
+                 + ("The order in Year 1 is a suggestion: the catalogue lists the cognates but not when to take them; confirm it with the Nursing director. " if START < 3 else "")
+                 + ("KIP 162 needs the Nursing director's permission: ask before registering for it. " if "KIP 162" in taken and "KIP 162" not in DONE_SET else "")
+                 + "The catalogue requires at least 17 units at Hanover.")
+    if PW_LEFT:
+        _lu = sum(units(c) for c in PW_LEFT)
+        notes.append(f"PATHWAY ROOM: the Hanover courses in this plan come to {_hu:g} units, but the Hanover terms left in this plan hold {_room:g} at a normal load (4 units each Fall and Winter, 1 in Spring, "
+                     f"plus the First-Year Seminar and activity courses). Not placed: {', '.join(PW_LEFT)} ({_lu:g} units), which this plan still needs: without one of these options it does not finish on time. Options: a heavier term (up to 5.25 units with your advisor's approval; above 4.5 in Fall "
+                     "or 5.5 in Winter and Spring together costs extra tuition), a summer course, or credit from Ivy Tech courses that transfer. Ask the Nursing director which applies.")
+    if 35 - used > 0:
+        _nl = sum(units(c) for c in PW_LEFT)
+        notes.append(f"PATHWAY FREE UNITS: the {35 - used:g} units of your own choice have no term either"
+                     + (f", so with the {_nl:g} not placed, {35 - used + _nl:g} of the 35 units have no term yet" if PW_LEFT else "")
+                     + ". They can come from Ivy Tech courses that transfer to Hanover, a summer course or extra Hanover courses; ask the Nursing director.")
 if MAJOR2:
     notes.append(f"TWO MAJORS: {major['name']} and {MAJOR2['name']}. The catalogue allows two Bachelor of Arts majors when at least 7 courses of each count for no other program "
                  "(Completing Multiple Programs, p.12; this plan meets that) and requires a senior culminating experience in each major (p.8). "

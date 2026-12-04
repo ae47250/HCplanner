@@ -1,0 +1,15 @@
+{
+ "_about": "Programs taken partly at another school. The planner fills the Hanover years term by term and shows the years away as one block. Owner decision Dec 4 2026 (rulings.md).",
+ "nursing-bs": {
+  "away_years": [2, 3],
+  "away_label": "at Ivy Tech",
+  "away_text": "Ivy Tech Associate of Science in Nursing (8.75 units), on Ivy Tech's schedule",
+  "away_source": "Nursing (catalogue): 'The 1+2+1 program is offered in partnership with Ivy Tech Community College. Students seeking entry into the 1+2+1 pathway must complete at least two semesters of residency coursework at Hanover ... The successful completion of this major is contingent upon the successful completion of Ivy Tech Community College's Associate of Science in Nursing degree. Fourth-year post-licensure coursework at Hanover College leads to the Bachelor of Science with a major in Nursing.'",
+  "away_courses": ["APHY 201", "BIOL 201", "BIOL 211"],
+  "away_courses_source": "Cognate courses: 'KIP 162; KIP 186; Ivy Tech APHY 201 or KIP 230; CHE 161, BIOL 201, or BIOL 211; COM 211 or 327; PSY 111.' APHY 201 is named as an Ivy Tech course; BIOL 201 and 211 are not Hanover course numbers, so they are read as Ivy Tech courses too (planner judgement).",
+  "last_year": ["NUR 312", "NUR 313", "NUR 314", "NUR 315", "NUR 462"],
+  "last_year_source": "Each of these requires 'Admission to the post-licensure BSN program' (course descriptions), which follows the Ivy Tech degree.",
+  "first_year_suggested": ["NUR 111", "KIP 162", "KIP 186", "CHE 161", "PSY 111", "COM 211"],
+  "first_year_source": "NUR 111 is the first-year course (it provides information on admission to the Hanover College - Ivy Tech program). Putting the science and psychology cognates in Year 1 is planner judgement (the usual order before nursing school); the catalogue gives no order."
+ }
+}

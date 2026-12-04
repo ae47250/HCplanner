@@ -407,6 +407,39 @@ def check(plan):
         if c not in allowed_named and c not in PLACEHOLDERS and TOPIC.search((CAT.get(c) or CORE.get(c) or {}).get("title") or ""):
             p.append(f"choice: {c} ({(CAT.get(c) or CORE.get(c))['title']}) is a special-topics, directed-study or placement course and no program names it")
 
+    # --- a program partly at another school (Nursing 1+2+1, catalogue: Year 1 and Year 4 at Hanover, Years 2-3 at Ivy Tech) ---
+    pw = plan.get("pathway")
+    if pw is not None:
+        if major_spec.get("id") != "nursing-bs": p.append("pathway: only the Nursing 1+2+1 program is taken partly at another school")
+        nm = {"FALL": "Fall", "WINTER": "Winter", "MAY": "Spring/May"}
+        seen = {}
+        for t in pw["terms"]:
+            ti_ = (t["year"] - 1) * 3 + ["Fall", "Winter", "Spring/May"].index(t["kind"])
+            if t["year"] in (2, 3): p.append(f"pathway: {t['kind']} Year {t['year']} is a year at Ivy Tech, but Hanover courses are placed in it")
+            if ti_ < START: p.append(f"pathway: {t['kind']} Year {t['year']} is before the first term to plan")
+            tload = sum(units(c) for c in t["courses"] if c != "FY 101" and not c.startswith("HFA ") and units(c) >= 1)
+            if tload > (1 if t["kind"] == "Spring/May" else 4) + 1e-9: p.append(f"pathway: {t['kind']} Year {t['year']} holds {tload:g} units, above the normal load")
+            for c in t["courses"]:
+                if c in seen: p.append(f"pathway: {c} is placed twice")
+                seen[c] = ti_
+                if c == "FY 101": continue
+                if c in ("APHY 201", "BIOL 201", "BIOL 211"): p.append(f"pathway: {c} is an Ivy Tech course but is placed in a Hanover term")
+                yrs = [S26] if plan.get("entry_year", 2026) + ti_ // 3 == 2026 else [S25, S26]
+                if any(c in y for y in (S25, S26)) and not any(t["kind"] in {nm[k] for k in y.get(c, [])} for y in yrs):
+                    p.append(f"pathway: {c} is placed in {t['kind']}, a term it did not run in (Registrar schedule{'' if len(yrs) == 1 else 's'})")
+                if "post-licensure" in ((PRE.get(c) or {}).get("text") or "").replace("post- licensure", "post-licensure").lower() and t["year"] != 4:
+                    p.append(f"pathway: {c} needs admission to the post-licensure program, so it belongs in Year 4")
+        for c in seen:
+            for g in (PRE.get(c) or {}).get("all_of", []):
+                inplan = [o for o in g if o in seen]
+                if inplan and all(o in tset for o in g) and not any(seen[o] < seen[c] for o in inplan):
+                    p.append(f"pathway: {c} comes before its prerequisite ({', '.join(inplan)})")
+        hanover = [c for c in taken if c not in DONE and c not in ("APHY 201", "BIOL 201", "BIOL 211")]
+        for c in hanover:
+            if c not in seen and c not in pw.get("not_placed", []): p.append(f"pathway: {c} is neither placed in a Hanover term nor listed as not placed")
+        for c in pw.get("not_placed", []):
+            if c in seen: p.append(f"pathway: {c} is listed as not placed but is placed")
+
     # --- term plan ---
     terms = plan.get("terms")
     if terms is None:

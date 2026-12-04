@@ -46,6 +46,18 @@ def f_wrong_methods(d):
     t = ti(d, "EDU 338"); d["terms"][t]["courses"].remove("EDU 338"); d["terms"][t]["courses"].append("EDU 333")
     d["taken"] = [c if c != "EDU 338" else "EDU 333" for c in d["taken"]]
     d["major_slots"] = [[("EDU 333" if c == "EDU 338" else c), sid] for c, sid in d["major_slots"]]
+NU = plan_for("data/2026-27/majors-auto/nursing-bs.json", math="basic")  # 1+2+1 pathway
+def f_pw_y1(d):  # a post-licensure course in Year 1 Winter, swapped with a course from there
+    w = next(t for t in d["pathway"]["terms"] if t["kind"] == "Winter" and t["year"] == 1)
+    out = next(c for c in w["courses"] if not c.startswith("KIP")); w["courses"].remove(out); d["pathway"]["not_placed"].append(out)
+    f_pw_move(d, "NUR 314", "Winter", 1)
+def f_pw_move(d, c, kind, year):  # move course c into another term (made up if missing)
+    pw = d["pathway"]
+    for t in pw["terms"]:
+        if c in t["courses"]: t["courses"].remove(c)
+    t = next((t for t in pw["terms"] if t["kind"] == kind and t["year"] == year), None)
+    if t is None: t = {"kind": kind, "year": year, "calendar": 2026 + year, "courses": []}; pw["terms"].append(t)
+    t["courses"].append(c)
 DM = plan_for("data/2026-27/majors-auto/history-ba.json", math="calc", extra=("--major2=data/2026-27/majors/economics-ba.json",))  # two majors
 def f_m2(d, **kw): d["major2"].update(kw)
 def f_m2_barred(d):
@@ -312,6 +324,17 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("should be done by the end of Year 2", ST, f_late_not_allowed),
     ("used for no minor", HM, f_share_major),
     ("the Secondary Education methods course for", SH, f_wrong_methods),
+    ("is a year at Ivy Tech, but Hanover courses are placed in it", NU, lambda d: f_pw_move(d, "PSY 111", "Fall", 2)),
+    ("above the normal load", NU, lambda d: f_pw_move(d, "PSY 111", "Fall", 4)),
+    ("is placed twice", NU, lambda d: d["pathway"]["terms"][1]["courses"].append(d["pathway"]["terms"][0]["courses"][1])),
+    ("is an Ivy Tech course but is placed in a Hanover term", NU, lambda d: f_pw_move(d, "APHY 201", "Spring/May", 1) or d["pathway"]["terms"][2]["courses"].pop(0)),
+    ("a term it did not run in", NU, lambda d: f_pw_move(d, "NUR 462", "Fall", 4) or next(t for t in d["pathway"]["terms"] if t["kind"] == "Fall" and t["year"] == 4)["courses"].remove("COM 327") or d["pathway"]["not_placed"].append("COM 327")),
+    ("belongs in Year 4", NU, f_pw_y1),
+    ("is before the first term to plan", NU, lambda d: d.__setitem__("start_index", 1)),
+    ("comes before its prerequisite", NU, lambda d: (lambda w, f: (w["courses"].remove("KIP 186"), f["courses"].remove("KIP 162"), w["courses"].append("KIP 162"), f["courses"].append("KIP 186")))(next(t for t in d["pathway"]["terms"] if t["kind"] == "Winter" and t["year"] == 1), next(t for t in d["pathway"]["terms"] if t["kind"] == "Fall" and t["year"] == 1))),
+    ("is neither placed in a Hanover term nor listed as not placed", NU, lambda d: d["pathway"]["not_placed"].pop()),
+    ("is listed as not placed but is placed", NU, lambda d: d["pathway"]["not_placed"].append("PSY 111")),
+    ("only the Nursing 1+2+1 program is taken partly at another school", HM, lambda d: d.__setitem__("pathway", {"terms": [], "not_placed": [], "away": []})),
     ("the same major twice", DM, lambda d: f_m2(d, spec=d["major_spec"])),
     ("both must be Bachelor of Arts majors", DM, lambda d: f_m2(d, spec="data/2026-27/majors-auto/biology-bs.json")),
     ("the catalogue does not allow this pair", DM, f_m2_barred),

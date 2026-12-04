@@ -1069,6 +1069,44 @@
      "NO ROOM TO SLIP"
     ]
    }
+  },
+  {
+   "id": "N1",
+   "who": "Nursing first-year (2026): Year 1 and Year 4 term by term, Years 2-3 at Ivy Tech, and the courses that do not fit are named (owner decision Dec 4 2026)",
+   "input": {
+    "major": "nursing-bs",
+    "math": "basic"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "PATHWAY:",
+     "PATHWAY ROOM"
+    ],
+    "not_notes": [
+     "No term plan"
+    ]
+   }
+  },
+  {
+   "id": "N2",
+   "who": "Nursing student back for Year 4 who took APHY 201 at Ivy Tech: it counts as the physiology cognate (it was ignored and KIP 230 planned before Dec 4 2026)",
+   "input": {
+    "major": "nursing-bs",
+    "math": "basic",
+    "next_year": 4,
+    "next_term": "Fall",
+    "completed": "NUR 111, KIP 162, KIP 186, CHE 161, PSY 111, SPA 115, SPA 116, ARTH 111, ENG 186, THR 115, APHY 201"
+   },
+   "expect": {
+    "status": 200,
+    "never_in_terms": [
+     "KIP 230"
+    ],
+    "notes": [
+     "PATHWAY:"
+    ]
+   }
   }
  ]
 }
