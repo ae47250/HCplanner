@@ -920,6 +920,36 @@
      "CHE 185"
     ]
    }
+  },
+  {
+   "id": "R12",
+   "who": "Chemistry BS first-year, lowest math placement: the plan warns that calculus, physics and organic chemistry share Year 2 and names the BA (Dec 3 2026)",
+   "input": {
+    "major": "chemistry-bs",
+    "math": "basic"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "HEAVY TERMS",
+     "Chemistry (BA)"
+    ]
+   }
+  },
+  {
+   "id": "R13",
+   "who": "Chemistry BS first-year, calculus placement: no heavy-term warning",
+   "input": {
+    "major": "chemistry-bs",
+    "math": "calc"
+   },
+   "expect": {
+    "status": 200,
+    "not_notes": [
+     "HEAVY TERMS",
+     "MATH PLACEMENT"
+    ]
+   }
   }
  ]
 }

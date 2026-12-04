@@ -804,6 +804,26 @@ if LOWMATH:
     _hf = sorted(c for c in HEAVY_FREE if x[c].value() > 0.5)
     notes.append("MATH PLACEMENT: the placement is below calculus, so this plan does not use Math, Computer Science, Physics, Chemistry, Data Science, statistics or logic courses as Hanover Core choices; courses the major or a minor requires stay."
                  + (f" Kept because nothing else fits: {', '.join(_hf)}." if _hf else ""))
+    # Heavy terms (owner decision, Dec 3 2026): a student placed below calculus starts calculus late, so a major that needs it
+    # can stack calculus with other required math and science courses in one term. The courses are required and stay; the
+    # plan says so, and names the BA version of the major when its requirements list fewer calculus-level Math courses.
+    if sched_rows:
+        _q = lambda c: dept(c) in ("MAT", "PHY", "CHE", "CS", "ENGR", "DSCI") and c != "MAT 101"
+        _hv = [(f"Year {yr + 1} {kind} {cal}", [c for c in here if _q(c)]) for (kind, yr, cal), here, fr in sched_rows
+               if kind != "Spring/May" and any(c in ("MAT 121", "MAT 122") for c in here) and sum(1 for c in here if _q(c)) >= 3]  # calculus itself, not every term of a math major
+        if _hv:
+            import os as _os2
+            _alt = ""
+            if major.get("id", "").endswith("-bs"):
+                _bid = major["id"][:-3] + "-ba"
+                _bp = next((f_ for f_ in (f"data/2026-27/majors/{_bid}.json", f"data/2026-27/majors-auto/{_bid}.json") if _os2.path.exists(f_)), None)
+                _cm = lambda d_: {c for c in re.findall(r"MAT \d{3}", json.dumps(d_.get("slots", []))) if _matnum(c) >= 121}
+                if _bp:
+                    _ba = json.load(open(_bp))
+                    if len(_cm(_ba)) < len(_cm(major)):
+                        _alt = f" The {_ba['name']} lists fewer calculus-level Math courses; ask your advisor whether it is a better fit."
+            notes.append("HEAVY TERMS: because the math placement is below calculus, calculus starts late and lands in the same term as other required math and science courses: "
+                         + "; ".join(f"{lab} ({', '.join(cs)})" for lab, cs in _hv[:3]) + ". These courses are required, so the plan keeps them; talk to your advisor before registering." + _alt)
 ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
 _CY = HSTART or ENTRY  # the catalogue year is the year of the first term AT HANOVER (a transfer student's later)
 if _CY < 2026:
