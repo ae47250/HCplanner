@@ -329,7 +329,7 @@ function render(result, args) {
   $("edit").onclick = (e) => { e.preventDefault(); showForm(true); };
   const kinds = courseKinds(d.plan_text || "");
   const away = awayBlock(d.plan_text || ""), left = notPlaced(d.plan_text || "");
-  const awayHtml = away ? `<div class="year"><div class="yh">Years ${away.from}–${away.to} <span class="muted">${esc(away.where)}, ${args.entry_year + away.from - 1}–${String(args.entry_year + away.to).slice(2)}</span></div><div class="term"><span class="chips"><span class="chip major">${esc(away.text)}</span></span></div></div>` : "";
+  const awayHtml = away ? `<div class="year"><div class="yh">Years ${away.from}–${away.to} <span class="muted">${esc(away.where)}, ${args.entry_year + away.from - 1}–${String(args.entry_year + away.to).slice(2)}</span></div><div class="term"><span class="chips"><span class="chip major" style="white-space:normal">${esc(away.text)}</span></span></div></div>` : "";
   const leftHtml = left.length ? `<div class="year"><div class="yh">Not yet placed</div><div class="term"><span class="chips">${left.map((c) => `<span class="chip ${kinds[c] || "core"}">${esc(c)}</span>`).join("")}</span></div><div class="muted">These do not fit in the Hanover terms at a normal load. See the warning above.</div></div>` : "";
   const years = [1, 2, 3, 4].map((y) => (away && y === away.from ? awayHtml : "") + yearBlock(rows, y, args.entry_year, kinds)).join("") + leftHtml;
   $("out").innerHTML = `
