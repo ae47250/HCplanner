@@ -1017,8 +1017,10 @@ for c, u, ms, ks, sk, conf in rows:
 for c, u, ms, ks, sk, conf in rows:
     if c in OFFCAMPUS and c not in DONE_SET:  # a completed course needs no travel warning
         notes.append(f"OFF-CAMPUS / TRAVEL: {c} - catalogue: \"{'; '.join(_RJ[c]['why'].values())[:180]}\". It costs travel and may need an application; the program names it and no campus course fills the same line.")
+from termsched import standing_year as _standing_year
 for c, u, ms, ks, sk, conf in rows:
     for pu in ((PREREQ.get(c) or {}).get("unparsed", []) if c not in DONE_SET else []):  # already taken: nothing to confirm
+        if _standing_year(pu) is not None: continue  # class standing ("Sophomore standing or above"): the term plan already places the course in that year or later
         notes.append(f"PREREQUISITE NOT CHECKED: {c} - {pu}. Student must confirm they qualify.")
 for c, u, ms, ks, sk, conf in rows:
     for a in (PREREQ.get(c) or {}).get("assumed", []):
