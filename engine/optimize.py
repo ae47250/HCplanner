@@ -643,6 +643,7 @@ PW_Z, PW_OVER, PW_TERMS = {}, {}, []
 if PATHWAY:
     _away = {3 * (y_ - 1) + k_ for y_ in PATHWAY["away_years"] for k_ in range(3)}
     PW_TERMS = [t_ for t_ in range(START, 12) if t_ not in _away]
+    _hfa_y = next(y_ for y_ in (2, 3) if y_ + 1 not in PATHWAY["away_years"])
     def _pw_kinds(t_):
         yrs = [_S26] if _ENTRY0 + t_ // 3 == 2026 else [_S25, _S26]
         return yrs
@@ -655,6 +656,7 @@ if PATHWAY:
         if c in DONE_SET or c in _AWAY or c == "FY 101": continue
         for t_ in PW_TERMS:
             if c in PATHWAY["last_year"] and t_ // 3 != 3: continue
+            if dept(c) == "HFA" and t_ // 3 != _hfa_y: continue  # owner rule: the HFA course goes in Year 3, or the first Hanover year after it
             if _pw_ok(c, t_): PW_Z[c, t_] = pulp.LpVariable(f"pw_{universe.index(c)}_{t_}", cat="Binary")
         PW_OVER[c] = pulp.LpVariable(f"pw_over_{universe.index(c)}", lowBound=0, upBound=1)
         P += pulp.lpSum(v for (cc, _), v in PW_Z.items() if cc == c) + PW_OVER[c] == x[c]

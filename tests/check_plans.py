@@ -91,7 +91,7 @@ for mid in sorted(auto):
         wl_late = [c for c in wl100 if c in terms and terms[c][0] > 2]
         if wl_late: failures.append(f"{label}: 100-level language course after Year 2: {wl_late}")
         wl_not_ideal = bool(terms) and len(wl100) == 2 and not (terms.get(wl100[0]) == (1, "Fall") and terms.get(wl100[1]) == (1, "Winter"))
-        hfa_bad = [c for c, slot in taken if c.startswith("HFA ") and not slot and c in terms and terms[c][0] != 3]
+        hfa_bad = [c for c, slot in taken if c.startswith("HFA ") and not slot and c in terms and terms[c][0] != (4 if "Years 2-3 at" in r.stdout else 3)]  # Year 3 at another school: the first Hanover year after it
         if hfa_bad: failures.append(f"{label}: Health and Fitness course not in Year 3: {hfa_bad}")
         no_w1_first = bool(terms) and not any("W1" in ks.get(c, ("", ""))[1] and terms[c] == (1, "Fall") for c in terms)
         results.append({"plan": label, "solved": True, "wl_not_year1_fall_winter": wl_not_ideal, "no_w1_first_fall": no_w1_first, "units": float(m.group(1)), "free": float(m.group(2)), "secs": secs,

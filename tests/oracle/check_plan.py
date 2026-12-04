@@ -429,6 +429,7 @@ def check(plan):
                     p.append(f"pathway: {c} is placed in {t['kind']}, a term it did not run in (Registrar schedule{'' if len(yrs) == 1 else 's'})")
                 if "post-licensure" in ((PRE.get(c) or {}).get("text") or "").replace("post- licensure", "post-licensure").lower() and t["year"] != 4:
                     p.append(f"pathway: {c} needs admission to the post-licensure program, so it belongs in Year 4")
+                if c.startswith("HFA ") and t["year"] != 4: p.append(f"owner rule: Core HFA course {c} should be in Year 3, or Year 4 when Year 3 is at Ivy Tech; it is in Year {t['year']}")
         for c in seen:
             for g in (PRE.get(c) or {}).get("all_of", []):
                 inplan = [o for o in g if o in seen]

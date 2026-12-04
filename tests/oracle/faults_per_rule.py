@@ -330,6 +330,7 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("is an Ivy Tech course but is placed in a Hanover term", NU, lambda d: f_pw_move(d, "APHY 201", "Spring/May", 1) or d["pathway"]["terms"][2]["courses"].pop(0)),
     ("a term it did not run in", NU, lambda d: f_pw_move(d, "NUR 462", "Fall", 4) or next(t for t in d["pathway"]["terms"] if t["kind"] == "Fall" and t["year"] == 4)["courses"].remove("COM 327") or d["pathway"]["not_placed"].append("COM 327")),
     ("belongs in Year 4", NU, f_pw_y1),
+    ("when Year 3 is at Ivy Tech", NU, lambda d: f_pw_move(d, "HFA 066", "Fall", 1)),
     ("is before the first term to plan", NU, lambda d: d.__setitem__("start_index", 1)),
     ("comes before its prerequisite", NU, lambda d: (lambda w, f: (w["courses"].remove("KIP 186"), f["courses"].remove("KIP 162"), w["courses"].append("KIP 162"), f["courses"].append("KIP 186")))(next(t for t in d["pathway"]["terms"] if t["kind"] == "Winter" and t["year"] == 1), next(t for t in d["pathway"]["terms"] if t["kind"] == "Fall" and t["year"] == 1))),
     ("is neither placed in a Hanover term nor listed as not placed", NU, lambda d: d["pathway"]["not_placed"].pop()),
