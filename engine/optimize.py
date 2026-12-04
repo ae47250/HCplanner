@@ -972,7 +972,28 @@ for n_ in (CERT or {}).get("notes", []):
     notes.append(f"CERTIFICATE {n_}")
 if MAJOR2:
     notes.append(f"TWO MAJORS: {major['name']} and {MAJOR2['name']}. The catalogue allows two Bachelor of Arts majors when at least 7 courses of each count for no other program "
-                 "(Completing Multiple Programs, p.12; this plan meets that) and requires a senior culminating experience in each major (p.8). Declare both with the Registrar.")
+                 "(Completing Multiple Programs, p.12; this plan meets that) and requires a senior culminating experience in each major (p.8). "
+                 "The first major must be declared no later than the Friday before Winter Term Break of the sophomore year (p.8); declare both with the Registrar.")
+# Notes found missing by the Dec 3 2026 review of two-major plans (they apply to any plan):
+if "ENG 471" in taken and "ENG 471" not in DONE_SET:
+    notes.append("THESIS DEADLINE: ENG 471 Senior Thesis needs a proposal, with your preferred director, submitted to the English chair for approval before Winter Term registration "
+                 "of your junior year (catalogue, ENG 471; due dates are announced each year).")
+if sched_rows:
+    # NO ROOM TO SLIP: a run of courses, each needing the one before, that fills every Fall and Winter term from its first
+    # course to the end of the plan (a Spanish major starting at SPA 115: eight courses in eight terms).
+    _fw = [(lab_k, here) for (lab_k, here, fr) in sched_rows if lab_k[0] != "Spring/May"]
+    _pos = {c: i for i, (_, here) in enumerate(_fw) for c in here}
+    _best = {}
+    for c in sorted(_pos, key=_pos.get):
+        _pre = [o for g in (PREREQ.get(c) or {}).get("all_of", []) for o in g if o in _pos and _pos[o] < _pos[c]]
+        _best[c] = max(([*_best[o], c] for o in _pre if o in _best), key=len, default=[c])
+    _ch = max(_best.values(), key=len, default=[])
+    if len(_ch) >= 5 and len(_ch) >= len(_fw) - _pos[_ch[0]]:
+        _k0 = _fw[_pos[_ch[0]]][0]
+        notes.append(f"NO ROOM TO SLIP: {', '.join(_ch)} must be taken one after another, and they fill every Fall and Winter term from Year {_k0[1] + 1} {_k0[0]} to the end of this plan. "
+                     "Failing, dropping or missing one of them pushes graduation past the last term shown."
+                     + (" If you have studied this language before, take the department's placement test: starting above the first course frees a term (catalogue, language placement)." if "WL" in areas(_ch[0]) else ""))
+
 for a in major.get("approximations", []):
     notes.append("APPROXIMATION in the major's requirements: " + "; ".join(a["notes"]).replace(" The planner does not know your teaching subject, so the course shown is an example (all are 1 unit)." if METHODS else "\0", ""))
 for mn in MINORS:  # minor notes never printed before Dec 1 2026 (found while checking GPT review 6/judge case 5)

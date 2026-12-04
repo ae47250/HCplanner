@@ -1035,6 +1035,40 @@
    "expect": {
     "status": 422
    }
+  },
+  {
+   "id": "D7",
+   "who": "English (Literary Studies) with Spanish: the plan gives the major-declaration deadline, the thesis proposal deadline, and warns that the Spanish chain fills every term (Dec 4 2026)",
+   "input": {
+    "major": "english-ba",
+    "track": "Literary Studies",
+    "major2": "spanish-ba",
+    "math": "precalc"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "declared no later than",
+     "THESIS DEADLINE",
+     "NO ROOM TO SLIP"
+    ]
+   }
+  },
+  {
+   "id": "D8",
+   "who": "History alone: none of those three notes (no second major, no thesis course, no full-length chain)",
+   "input": {
+    "major": "history-ba",
+    "math": "calc"
+   },
+   "expect": {
+    "status": 200,
+    "not_notes": [
+     "TWO MAJORS",
+     "THESIS DEADLINE",
+     "NO ROOM TO SLIP"
+    ]
+   }
   }
  ]
 }
