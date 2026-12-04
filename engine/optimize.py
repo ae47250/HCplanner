@@ -280,7 +280,9 @@ if LOWMATH:
         for g in (PREREQ.get(_stack.pop()) or {}).get("all_of", []):
             for o in g:
                 if o in x and o not in _need: _need.add(o); _stack.append(o)
-    HEAVY_FREE = [c for c in universe if _heavy(c) and c not in _need and c not in DONE_SET]
+    # Chemistry is avoided as a free pick too (owner decision, Dec 3 2026: lighter lab sciences meet the same Core area);
+    # it is not ranked as heavier among a program's own choices.
+    HEAVY_FREE = [c for c in universe if (_heavy(c) or dept(c) == "CHE") and c not in _need and c not in DONE_SET]
     P.setObjective(P.objective + 5 * pulp.lpSum(x[c] for c in HEAVY_FREE)
                    + 0.01 * pulp.lpSum((2 if _calc(c) else 1) * x[c] for c in universe if _heavy(c) and c in _need and c not in DONE_SET and c not in PH))
 
@@ -800,7 +802,7 @@ AREA_NAME = {"LA": "Literary and Artistic Perspectives (LA)", "HS": "Historical 
 notes = []
 if LOWMATH:
     _hf = sorted(c for c in HEAVY_FREE if x[c].value() > 0.5)
-    notes.append("MATH PLACEMENT: the placement is below calculus, so this plan does not use Math, Computer Science, Physics, Data Science, statistics or logic courses as Hanover Core choices; courses the major or a minor requires stay."
+    notes.append("MATH PLACEMENT: the placement is below calculus, so this plan does not use Math, Computer Science, Physics, Chemistry, Data Science, statistics or logic courses as Hanover Core choices; courses the major or a minor requires stay."
                  + (f" Kept because nothing else fits: {', '.join(_hf)}." if _hf else ""))
 ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
 _CY = HSTART or ENTRY  # the catalogue year is the year of the first term AT HANOVER (a transfer student's later)

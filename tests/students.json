@@ -850,7 +850,8 @@
      "PSY 220",
      "PSY 217",
      "ECO 257",
-     "PHI 321"
+     "PHI 321",
+     "CHE 161"
     ]
    }
   },
@@ -879,7 +880,8 @@
      "PSY 220",
      "PSY 217",
      "ECO 257",
-     "PHI 321"
+     "PHI 321",
+     "CHE 161"
     ]
    }
   },
@@ -897,6 +899,25 @@
     "status": 200,
     "not_notes": [
      "MATH PLACEMENT"
+    ]
+   }
+  },
+  {
+   "id": "R11",
+   "who": "Business BA Finance, precalculus placement: Chemistry is not the Core lab science (Dec 3 2026: CHE 161 was picked)",
+   "input": {
+    "major": "business-ba",
+    "track": "Finance",
+    "math": "precalc"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "MATH PLACEMENT"
+    ],
+    "never_in_terms": [
+     "CHE 161",
+     "CHE 185"
     ]
    }
   }
