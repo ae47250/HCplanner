@@ -382,7 +382,7 @@ def check(plan):
         if not TC[sk] and not any(sk in areas(c) for c in taken): p.append(f"Core: no course meets {sk}")
 
     # --- units ---
-    used = sum(units(c) for c in taken) + 0.5 + plan.get("extra_units", 0) + plan.get("transfer_units", 0)
+    used = sum(units(c) for c in taken) + plan.get("fy_units", 0.5) + plan.get("extra_units", 0) + plan.get("transfer_units", 0)
     if abs(used - plan["units_used"]) > 1e-6: p.append(f"units: oracle counts {used:g}, plan says {plan['units_used']:g}")
     # repeated courses, from the program data: a one-course line carrying more units than the course itself
     repeats = {}
@@ -445,12 +445,29 @@ def check(plan):
             if c not in seen and c not in pw.get("not_placed", []): p.append(f"pathway: {c} is neither placed in a Hanover term nor listed as not placed")
         for c in pw.get("not_placed", []):
             if c in seen: p.append(f"pathway: {c} is listed as not placed but is placed")
+        # 2026-27 terms: some choice of one section (and its lab) per course must have no two classes at the same time
+        # (Dec 5 2026, ChatGPT review: Fall 2026 held ENG 186 and KIP 162, which share no workable times)
+        import itertools as _it
+        def _ch(m1, m2): return any(set(d1) & set(d2) and a1 < b2 and a2 < b1 for d1, a1, b1 in m1 for d2, a2, b2 in m2)
+        for t in pw.get("terms", []):
+            if t["calendar"] - (0 if t["kind"] == "Fall" else 1) != 2026: continue
+            k_ = {"Fall": "FALL", "Winter": "WINTER", "Spring/May": "MAY"}[t["kind"]]; opts = []
+            for c in t["courses"]:
+                labs = [l for l in SCH["labs"].get(c, []) if l["term"] == k_]
+                o = [[s["meet"]] + ([l["meet"]] if l else []) for s in SCH["sections"].get(c, []) if s["term"] == k_
+                     for l in ([l for l in labs if l.get("parent") == s["sec"]] or [l for l in labs if l.get("parent") is None] or [None])]
+                if o: opts.append(o)
+            if opts and not any(all(not _ch(a, b) for a, b in _it.combinations([m for x in sel for m in x], 2)) for sel in _it.product(*opts)):
+                p.append(f"class times: no choice of sections lets {', '.join(t['courses'])} all be taken in {t['kind']} {t['calendar']}")
 
     # --- term plan ---
     terms = plan.get("terms")
     if terms is None:
         if not plan.get("no_term_plan") and not plan.get("over_four_years") and not plan.get("no_schedule_fit"): p.append("term plan: missing")
         return p
+    for t in terms:  # catalogue p.15: two Senior Thesis courses in one term need the Student Academic Assistance Committee
+        th = [c for c in t["courses"] if "senior thesis" in (CAT.get(c) or {}).get("title", "").lower()]
+        if len(th) > 1: p.append(f"two theses: {', '.join(th)} are both in {t['kind']} {t['calendar']} (catalogue p.15: needs committee permission)")
     when, piece_terms = {}, {}
     for c in DONE: when[c] = (-1, {"kind": "done", "year": 0, "calendar": 0, "courses": [], "free": 0})  # earlier than any planned term
     for t in terms:
@@ -533,7 +550,7 @@ def check(plan):
         if t["kind"] == "Winter" and i + 1 < len(terms) and terms[i + 1]["kind"] == "Spring/May":
             nx = terms[i + 1]
             if all_units + free + sum(units(c) for c in nx["courses"]) + nx["free"] > 5.5 + 1e-9 and not plan.get("extra_tuition"): p.append(f"load: Winter+Spring {t['calendar']} over 5.5 units (extra tuition)")
-    placed_units = sum(units(c) for t in terms for c in t["courses"]) + sum(done_units(c) for c in DONE) + plan.get("transfer_units", 0) + (0.5 if START > 0 else 0)  # every placed time counts; done courses and the First-Year Seminar too
+    placed_units = sum(units(c) for t in terms for c in t["courses"]) + sum(done_units(c) for c in DONE) + plan.get("transfer_units", 0) + (plan.get("fy_units", 0.5) if START > 0 else 0)  # every placed time counts; done courses and the First-Year Seminar too
     target = 35 - plan.get("extra_units", 0) + rep_extra
     if (free_total + placed_units) < target - 0.01:
         p.append(f"term plan: courses plus free units add to {free_total + placed_units:g}, less than {target:g}")

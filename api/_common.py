@@ -187,8 +187,11 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     tcourses = parse_courses(transfer_courses)
     if [c for c in tcourses if c not in done]:
         return 400, {"error": f"transfer_courses: {[c for c in tcourses if c not in done]} must also be in the completed list (enter each as the Hanover course it was accepted as)."}
-    if not 0 <= transfer_units + len(tcore) <= 18:
-        return 400, {"error": "transfer_units plus transfer_core must be between 0 and 18 units (Hanover requires at least 17 units earned at Hanover, p.7)"}
+    # named courses taken elsewhere count too (Dec 5 2026, ChatGPT review: 12 units plus 8 named courses left 15.25 at Hanover)
+    _cu = json.load(open(os.path.join(ROOT, "data/2026-27/catalogue-courses.json")))
+    away = transfer_units + len(tcore) + sum((_cu.get(c) or {}).get("units", 1.0) for c in tcourses)
+    if not 0 <= away <= 18:
+        return 400, {"error": f"Credit from other schools comes to {away:g} units (transfer_units, transfer_core and transfer_courses together); at most 18 can count, because Hanover requires at least 17 of the 35 units to be earned at Hanover (catalogue p.7)"}
     try:
         hanover_start = int(hanover_start) if hanover_start not in (None, "") else entry_year
     except (TypeError, ValueError):

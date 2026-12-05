@@ -1109,6 +1109,45 @@
      "Nursing pathway:"
     ]
    }
+  },
+  {
+   "id": "T17",
+   "who": "Transfer student with 12 units of credit plus 8 named courses taken elsewhere: 20 units from other schools, above the 18 that can count (catalogue p.7: at least 17 at Hanover; ChatGPT review Dec 5 2026)",
+   "input": {
+    "major": "economics-ba",
+    "math": "basic",
+    "completed": "ECO 113, ECO 114, ENG 176, MAT 121, PSY 111, SOC 161, HIS 121, PHI 163",
+    "transfer_units": 12,
+    "transfer_courses": "ECO 113, ECO 114, ENG 176, MAT 121, PSY 111, SOC 161, HIS 121, PHI 163",
+    "next_year": 3,
+    "next_term": "Fall"
+   },
+   "expect": {
+    "status": 400
+   }
+  },
+  {
+   "id": "T18",
+   "who": "Transfer student at the 18-unit limit: the First-Year Seminar is waived (catalogue p.28), so no seminar half-unit is counted",
+   "input": {
+    "major": "economics-ba",
+    "math": "basic",
+    "completed": "ECO 113, ECO 114, ENG 176, MAT 121, PSY 111, SOC 161, HIS 121, PHI 163",
+    "transfer_units": 10,
+    "transfer_courses": "ECO 113, ECO 114, ENG 176, MAT 121, PSY 111, SOC 161, HIS 121, PHI 163",
+    "next_year": 3,
+    "next_term": "Fall"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "First-Year Seminar waived",
+     "catalogue waives the First-Year Seminar"
+    ],
+    "not_notes": [
+     "At least 17 units at Hanover"
+    ]
+   }
   }
  ]
 }

@@ -53,7 +53,10 @@ _SW = [c for c in S25 if c in S26 and len(_fw(S25[c])) == 1 and len(_fw(S26[c]))
 SWAP_PAIRS = [(a, b) for a in _SW for b in _SW if a < b and a.split()[0] == b.split()[0] and _fw(S25[a]) != _fw(S25[b]) and _fw(S26[a]) != _fw(S26[b])]
 # courses the catalogue titles "Senior ..." (Senior Thesis, Senior Seminar, Senior Recital ...): senior year only (found Dec 2 2026:
 # ENGR 408-409 Senior Thesis was planned in Year 2, DSCI 471 Senior Thesis in Year 3)
-SENIOR_TITLED = {c for c, v in json.load(open("data/2026-27/catalogue-courses.json")).items() if re.match(r"Senior ", v.get("title", ""))}  # the academic year (by its Fall) with a final schedule
+SENIOR_TITLED = {c for c, v in json.load(open("data/2026-27/catalogue-courses.json")).items() if re.match(r"Senior ", v.get("title", ""))}
+# catalogue p.15: two Senior Thesis courses in the same term need the Student Academic Assistance Committee's permission
+# (Dec 5 2026, ChatGPT review: English + History put ENG 471 and HIS 471 together in Fall 2029 with "Nothing blocks")
+THESIS = {c for c, v in json.load(open("data/2026-27/catalogue-courses.json")).items() if "senior thesis" in v.get("title", "").lower()}  # the academic year (by its Fall) with a final schedule
 
 def acad_year(term):  # (kind, year index, calendar year) -> the academic year by its Fall: Winter 2027 -> 2026
     return term[2] if term[0] == "Fall" else term[2] - 1
@@ -275,6 +278,10 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     # later years (no published schedule): prefer the terms a course ran in 2025-26 / 2026-27, and for an "alternate years"
     # course seen in only one of those years, the academic years two apart from it (both estimates, flagged in the notes)
     est = []
+    thes = [c for c in courses if base_of.get(c, c) in THESIS]
+    if len(thes) > 1:  # one Senior Thesis per term unless nothing else fits (then the note below names the committee)
+        for t in T:
+            two = pulp.LpVariable(f"thesis2_{t}", lowBound=0); P += two >= pulp.lpSum(z[c, t] for c in thes) - 1; est.append(200.0 * two)
     for c in courses:
         b = base_of.get(c, c)
         if lesson(c) or not scheduled(b): continue
@@ -557,6 +564,9 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         notes.append(f"SAME TERM: {c} is placed with student teaching (catalogue: \"{SAME_TERM[c]['catalogue']}\"). {SAME_TERM[c]['load']}")
     for c in (c for c in courses if c in SAME_TERM and c not in with_st):
         notes.append(f"ASK EDUCATION: the catalogue says {c} is done with student teaching (\"{SAME_TERM[c]['catalogue']}\"), but this plan has no student teaching (the major without a licence still lists {c}). Ask the Education Department whether and when to take it.")
+    for t in T:
+        both = [c for c in courses if base_of.get(c, c) in THESIS and (pulp.value(z[c, t]) or 0) > 0.5]
+        if len(both) > 1: notes.append(f"TWO THESES: {' and '.join(both)} are both in {terms[t][0]} Year {terms[t][1] + 1}. Two Senior Thesis courses in one term need permission from the Student Academic Assistance Committee (catalogue p.15): ask your advisor how to request it before you register.")
     for c, ps in rpieces.items():
         where = [next(f"{terms[t][0]} Year {terms[t][1] + 1}" for t in T if (pulp.value(z[q, t]) or 0) > 0.5) for q in ps]
         notes.append(f"REPEATED COURSE: the program requires {c} {len(ps)} times ({uni[ps[0]]:g} unit each, {uni[ps[0]] * len(ps):g} in total); planned in {len(ps)} different terms: {', '.join(where)} (shown as {c} (1/{len(ps)}) and so on).")
