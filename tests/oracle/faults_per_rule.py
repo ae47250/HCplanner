@@ -243,16 +243,20 @@ def f_minor_extra_shared(d): d["minors"][0].setdefault("extra", []).append(d["ma
 # 2026-27 sections (schedule.json): the base plans start in Fall 2026, so Year 1 is 2026-27
 SCH = check_plan.SCH
 def t26(d): return [t for t in (d.get("terms") or []) + ((d.get("pathway") or {}).get("terms") or []) if (t["calendar"] if t["kind"] == "Fall" else t["calendar"] - 1) == 2026 and t.get("sections")]
-def f_lab_lab_clash(d):  # two assigned labs that meet at the same time, though other sections could work (Dec 5 2026, ChatGPT review)
-    kinds = {"Fall": "FALL", "Winter": "WINTER", "Spring/May": "MAY"}
-    for t in t26(d):
-        k = kinds[t["kind"]]; labbed = [e for e in t["sections"] if e["lab"]]
-        for i, a in enumerate(labbed):
-            for b in labbed[i + 1:]:
-                for x in [l for l in SCH["labs"].get(a["course"], []) if l["term"] == k and l["parent"] in (None, a["section"])]:
-                    for y in [l for l in SCH["labs"].get(b["course"], []) if l["term"] == k and l["parent"] in (None, b["section"])]:
-                        if check_plan_clash(x["meet"], y["meet"]): a["lab"], b["lab"] = x["sec"], y["sec"]; return
-    raise ValueError("no two labs that can be made to clash")
+def nu_fall(d): return next(t for t in d["pathway"]["terms"] if t["kind"] == "Fall" and t["year"] == 1)
+def nu_sec(d, c): return next(e for e in nu_fall(d)["sections"] if e["course"] == c)
+def f_nu_collision(d):  # fixed case (Dec 5 2026, ChatGPT review): CHE 161 C with lab C1 (Tue 10:40-1:10) against KIP 162 A, lab A1 (Tue/Thu 10:00-11:45)
+    t = nu_fall(d)
+    if "CHE 161" not in t["courses"]: t["courses"].append("CHE 161"); t["sections"].append({"course": "CHE 161", "section": "C", "lab": "C1"})
+    e = nu_sec(d, "CHE 161"); e["section"], e["lab"] = "C", "C1"
+    k = nu_sec(d, "KIP 162"); k["section"], k["lab"] = "A", "A1"
+def f_nu_no_lecture(d): t = nu_fall(d); t["sections"] = [e for e in t["sections"] if e["course"] != "KIP 162"]
+def f_nu_bad_section(d): nu_sec(d, "KIP 162")["section"] = "ZZ"
+def f_nu_no_lab(d): nu_sec(d, "KIP 162")["lab"] = None
+def f_nu_load(d, kind, year, total, overload):  # set a Hanover term's own-choice units so it holds `total` units
+    d["overload"] = overload
+    t = next(t for t in d["pathway"]["terms"] if t["kind"] == kind and t["year"] == year)
+    t["free"] = total - sum(check_plan.units(c) for c in t["courses"] if not check_plan.extra_load(c))
 def f_pw_no_fy(d):  # the First-Year Seminar removed from the first Fall while its half unit stays counted
     t = next(t for t in d["pathway"]["terms"] if t["kind"] == "Fall" and t["year"] == 1)
     t["courses"].remove("FY 101"); t["sections"] = [e for e in t["sections"] if e["course"] != "FY 101"]
@@ -401,10 +405,13 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("does not go with section", B, f_lab_wrong),
     ("meet at the same time", B, f_clash),
     # Nursing's 2026-27 Hanover terms: the exact lecture and lab named (Dec 5 2026, ChatGPT review)
-    ("with no section from the 2026-27 schedule", NU, f_no_section),
-    ("is not on the 2026-27 schedule for", NU, f_bad_section),
-    ("needs one of its lab sections", NU, f_lab_missing),
-    ("meet at the same time", NU, f_lab_lab_clash),
+    ("class times: CHE 161 and KIP 162 meet at the same time", NU, f_nu_collision),
+    ("sections: KIP 162 is in Fall 2026 with no section from the 2026-27 schedule", NU, f_nu_no_lecture),
+    ("sections: KIP 162 section ZZ is not on the 2026-27 schedule for Fall", NU, f_nu_bad_section),
+    ("sections: KIP 162 section A needs one of its lab sections", NU, f_nu_no_lab),
+    ("above the normal load (4)", NU, lambda d: f_nu_load(d, "Winter", 1, 4.25, False)),
+    ("above the most the catalogue allows with the advisor's approval (5.25)", NU, lambda d: f_nu_load(d, "Fall", 1, 5.5, True)),
+    ("above the most the catalogue allows with the advisor's approval (1.25)", NU, lambda d: f_nu_load(d, "Spring/May", 1, 1.5, True)),
     ("the First-Year Seminar (FY 101) is counted but not in the first Fall", NU, f_pw_no_fy),
     ("units (limit 1)", B, lambda d: next(t for t in d["terms"] if t["kind"] == "Spring/May").update(free=1.5 - sum(check_plan.units(c) for c in next(t for t in d["terms"] if t["kind"] == "Spring/May")["courses"] if not check_plan.extra_load(c)))),
     ("but are not planned there", B, f_extra_section),
@@ -415,6 +422,18 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("but the final 2026-27 schedule lists it in", B, lambda d: move(d, next(e["course"] for e in t26(d)[0]["sections"] if e["course"] != "FY 101" and "WINTER" not in SCH["terms"]["2026-27"].get(e["course"], [])), 1)),
 ]
 
+# Controls (Dec 5 2026, ChatGPT review): plans that must pass. A checker that rejects these is wrong in the other direction.
+CONTROLS = [
+    ("valid Nursing plan as made", NU, lambda d: None),
+    ("Nursing Fall at 5.25 units with an approved overload (p.14)", NU, lambda d: f_nu_load(d, "Fall", 1, 5.25, True)),
+    ("Nursing Winter at 5.25 units with an approved overload (p.14)", NU, lambda d: f_nu_load(d, "Winter", 1, 5.25, True)),
+    ("Nursing Spring at 1.25 units with an approved overload (p.14)", NU, lambda d: f_nu_load(d, "Spring/May", 1, 1.25, True)),
+    ("Nursing Fall with CHE 161 B, lab B1 beside KIP 162 A, lab A1 (no clash)", NU, lambda d: (f_nu_collision(d), nu_sec(d, "CHE 161").update(section="B", lab="B1"))),
+]
+bad_controls = []
+for name, base, f in CONTROLS:
+    d = copy.deepcopy(base); f(d); got = check(d)
+    if got: bad_controls.append(f"{name}: rejected: {got[:2]}")
 missed, setup = [], []
 caught_msgs = []
 for want, base, f in FAULTS:
@@ -438,6 +457,8 @@ uncovered = [(n, txt) for n, parts, txt in sites if not any(all(p in msg for p i
 
 print(f"{len(FAULTS)} planted faults: {len(FAULTS) - len(missed) - len(setup)} caught by their own rule, {len(missed)} missed, {len(setup)} could not be planted")
 for x in missed + setup: print("  " + x)
+print(f"{len(CONTROLS)} controls that must pass: {len(CONTROLS) - len(bad_controls)} passed")
+for x in bad_controls: print("  " + x)
 print(f"{len(sites)} oracle messages; {len(sites) - len(uncovered)} exercised by a fault; {len(uncovered)} not exercised:")
 for n, txt in uncovered: print(f"  line {n}: {txt}")
-sys.exit(1 if missed or setup or uncovered else 0)
+sys.exit(1 if missed or setup or uncovered or bad_controls else 0)

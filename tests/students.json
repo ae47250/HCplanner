@@ -1250,6 +1250,39 @@
      "Units with no term yet"
     ]
    }
+  },
+  {
+   "id": "UT1",
+   "who": "Art History third-year: ARTH 225 has no published 2026-27 time beside other Fall classes, so a clash cannot be ruled out (Dec 5 2026, ChatGPT review)",
+   "input": {
+    "major": "art-history-ba",
+    "math": "basic",
+    "entry_year": 2024,
+    "completed": "ARTH 112, ARTH 213, ARTD 171, ENG 176, MAT 101, PSY 111, SPA 115, SPA 116, BIO 161, PHI 163, COM 163, PLS 121, SOC 161, THR 115, ARTH 111, MUS 112, ECO 113",
+    "next_year": 3,
+    "next_term": "Fall"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "Class time not published yet: ARTH 225"
+    ]
+   }
+  },
+  {
+   "id": "UT2",
+   "who": "Elementary Education K-6 first-year: EDU 213 has no published time but is the only May 2027 class, so no clash note (control)",
+   "input": {
+    "major": "education-elementary-ba",
+    "track": "K-6 licensure",
+    "math": "basic"
+   },
+   "expect": {
+    "status": 200,
+    "not_notes": [
+     "Class time not published yet"
+    ]
+   }
   }
  ]
 }

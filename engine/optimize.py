@@ -876,7 +876,7 @@ if PATHWAY:
         for c_, w_, m_, s_, lw_ in _pwit.get(t_, []):
             if s_ is None or (w_.value() or 0) < 0.5: continue
             l_ = next((l for a, l in lw_ if (a.value() or 0) > 0.5), None)
-            _sx.append({"course": c_, "section": s_["sec"], "lab": l_["sec"] if l_ else None,
+            _sx.append({"course": c_, "section": s_["sec"], "lab": l_["sec"] if l_ else None, "meet": m_,
                         "text": f"{c_} {s_['sec']} {_meet_text(m_)}" + (f" + lab {l_['sec']} {_meet_text(l_['meet'])}" if l_ else "")})
         _pw_terms.append((t_, here, _sx))
     PW_LEFT = [c for c in taken if c in PW_OVER and (PW_OVER[c].value() or 0) > 0.5]
@@ -898,7 +898,7 @@ if PATHWAY:
         fr = int(fr * 4 + 1e-9) / 4; _fleft -= fr
         if not here and not fr: continue
         cal = _ENTRY0 + t_ // 3 + (0 if t_ % 3 == 0 else 1)
-        PW_ROWS.append({"kind": _KL[_KN[t_ % 3]], "year": t_ // 3 + 1, "calendar": cal, "courses": here, "free": fr, "sections": [{k_: e_[k_] for k_ in ("course", "section", "lab")} for e_ in _sx]})
+        PW_ROWS.append({"kind": _KL[_KN[t_ % 3]], "year": t_ // 3 + 1, "calendar": cal, "courses": here, "free": fr, "sections": [{k_: e_[k_] for k_ in ("course", "section", "lab")} for e_ in _sx], "_sx": _sx})
         print(f"  Year {t_ // 3 + 1} {_KL[_KN[t_ % 3]]:10} {cal}: {', '.join(here) or '-':58}  {u:g} required + {fr:g} free = {u + fr:g} of {cap:g}"); _TERM_TOTALS.append((u + fr, cap))
         if _sx: print("      sections: " + " | ".join(e_["text"] for e_ in _sx))
     PW_FREE_NOTERM = _fleft
@@ -971,7 +971,7 @@ if _PJ:
         "terms": None if sched_rows is None else [{"kind": kind, "year": yr + 1, "calendar": cal, "courses": here, "free": fr,
                                                     "sections": [{k_: e_[k_] for k_ in ("course", "section", "lab")} for e_ in SECS.get((kind, yr, cal), [])]} for (kind, yr, cal), here, fr in sched_rows],
         "no_term_plan": bool(major.get("no_term_plan")) or "--no-schedule" in sys.argv,
-        "pathway": {"terms": PW_ROWS, "not_placed": PW_LEFT, "away": [c for c in taken if c in _AWAY]} if PATHWAY else None,
+        "pathway": {"terms": [{k_: v_ for k_, v_ in r_.items() if k_ != "_sx"} for r_ in PW_ROWS], "not_placed": PW_LEFT, "away": [c for c in taken if c in _AWAY]} if PATHWAY else None,
         "over_four_years": ((OVER.value() or 0) if OVER is not None else 0) if sched_rows is None else 0,
         "overload": any(str(n_).startswith(("OVERLOAD", "EXTRA TUITION")) for n_ in sched_notes),
         "extra_tuition": any(str(n_).startswith("EXTRA TUITION") for n_ in sched_notes),
@@ -1196,6 +1196,11 @@ if any(tot_ > cap_ + 1e-9 for tot_, cap_ in _TERM_TOTALS) and not any(n.startswi
 if FY_U == 0: notes.append("SEMINAR WAIVED: the catalogue waives the First-Year Seminar for a transfer student who finished at least one full-time college term with C- or above (catalogue p.28), so this plan counts no seminar unit. If that does not describe you, ask the Registrar.")
 _here = used - TRANSFER + sum(1 for c in _unknown if c not in TCOURSES) - sum(units(c) for c in TCOURSES if c in DONE_SET)  # unknown courses already sit in TRANSFER
 if _here < 17 - 1e-9: notes.append(f"AT LEAST 17 AT HANOVER: this plan has {_here:g} units earned at Hanover, {17 - _here:g} short of the 17 of 35 the catalogue requires (p.7). Ask the Registrar which credit counts before you register.")
+# a 2026-27 section the plan names but whose meeting time the Registrar has not published: a clash cannot be ruled out
+# (Dec 5 2026, ChatGPT review: 153 sections on the 2026-27 schedule have no time; the time check passed them silently)
+# Only when the term has another class it could clash with (a May term with one course cannot clash).
+_untimed = sorted({e_["course"] for g_ in list(SECS.values()) + [r_.get("_sx", []) for r_ in PW_ROWS] if len(g_) > 1 for e_ in g_ if not e_.get("meet")})
+if _untimed: notes.append(f"TIME NOT PUBLISHED: {', '.join(_untimed)} {'has' if len(_untimed) == 1 else 'have'} no class time on the Registrar's 2026-27 schedule yet, so a clash with your other classes cannot be ruled out. Check the schedule again before you register.")
 # The next registration in the 2026-27 calendar (catalogue pp.2-3), the courses this plan puts in the terms it covers, and what
 # to do for them first (Dec 5 2026: the advisor reviewer's first request was a dated "do this before you register" list)
 import datetime as _dt
@@ -1244,7 +1249,7 @@ _KIND = {  # the engine's label: (heading, the label the reader sees)
     "PLANNED BELOW A COMPLETED COURSE": (0, "Planned below a completed course"), "TEACHING CONTENT MAJOR": (0, "Teaching content major"), "APPROVED MINOR": (0, "Approved minor"),
     "EXTRA TUITION": (1, "Extra tuition"), "OVERLOAD": (1, "More than 4 units in a term"), "MORE THAN 35 UNITS": (1, "More than 35 units"), "NO ROOM TO SLIP": (1, "No spare term"),
     "HEAVY TERMS": (1, "Heavy terms"), "LANGUAGE GAP": (1, "Language courses apart"), "PATHWAY ROOM": (1, "Courses that do not fit yet"), "PATHWAY FREE UNITS": (1, "Units with no term yet"), "LATE": (1, "Planned late"),
-    "BEFORE CLASS STANDING": (1, "Before class standing"), "SEMINAR WAIVED": (2, "First-Year Seminar"), "AT LEAST 17 AT HANOVER": (1, "At least 17 units at Hanover"), "TWO THESES": (1, "Two theses in one term"), "100-LEVEL IN YEAR 3-4": (1, "100-level course in Year 3 or 4"), "AT LEAST HALF AT HANOVER": (1, "At least half at Hanover"),
+    "BEFORE CLASS STANDING": (1, "Before class standing"), "SEMINAR WAIVED": (2, "First-Year Seminar"), "AT LEAST 17 AT HANOVER": (1, "At least 17 units at Hanover"), "TWO THESES": (1, "Two theses in one term"), "TIME NOT PUBLISHED": (1, "Class time not published yet"), "100-LEVEL IN YEAR 3-4": (1, "100-level course in Year 3 or 4"), "AT LEAST HALF AT HANOVER": (1, "At least half at Hanover"),
     "MAJOR REQUIREMENT NOT MODELLED": (1, "Not in this plan yet (major)"), "MINOR REQUIREMENT NOT MODELLED": (1, "Not in this plan yet (minor)"), "CERTIFICATE REQUIREMENT NOT MODELLED": (1, "Not in this plan yet (certificate)"),
     "OPEN RULE (Registrar)": (2, "Ask the Registrar"), "OPEN RULE": (2, "Ask the Registrar"), "CATALOGUE CONFLICT": (2, "The catalogue disagrees with itself"), "NO CATALOGUE ENTRY": (2, "No catalogue entry"),
     "NOT IN THE 2026-27 CATALOGUE": (2, "Not in the 2026-27 catalogue"), "CATALOGUE YEAR": (2, "Catalogue year"), "OPEN QUESTION": (2, "Open question"), "ASK EDUCATION": (2, "Ask the Education Department"),

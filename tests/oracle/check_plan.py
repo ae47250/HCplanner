@@ -412,6 +412,44 @@ def check(plan):
         if c not in allowed_named and c not in PLACEHOLDERS and TOPIC.search((CAT.get(c) or CORE.get(c) or {}).get("title") or ""):
             p.append(f"choice: {c} ({(CAT.get(c) or CORE.get(c))['title']}) is a special-topics, directed-study or placement course and no program names it")
 
+    # 2026-27 terms: one listed section per course, the lab that goes with it, and no two classes at the same time
+    # Nursing's Hanover terms are checked the same way (Dec 5 2026, ChatGPT review: the early return below skipped them)
+    def check_sections(tlist):
+        def clash(m1, m2): return any(set(d1) & set(d2) and a1 < b2 and a2 < b1 for d1, a1, b1 in m1 for d2, a2, b2 in m2)
+        for t in tlist:
+            ay = t["calendar"] if t["kind"] == "Fall" else t["calendar"] - 1
+            if ay != 2026: continue
+            kind = {"Fall": "FALL", "Winter": "WINTER", "Spring/May": "MAY"}[t["kind"]]
+            chosen = {}
+            for e in t.get("sections") or []:
+                if e["course"] in chosen: p.append(f"sections: {e['course']} has two sections in {t['kind']} {t['calendar']}")
+                chosen[e["course"]] = e
+            meets = []
+            for c in t["courses"]:
+                pm = re.match(r"^(.*) \((\d+)/(\d+)\)$", c)
+                b = pm.group(1) if pm else c
+                if int(re.search(r"\d{3}", b).group()) >= 900: continue
+                if b not in S26 and "Comprehensive Evaluation" in (CAT.get(b) or {}).get("title", ""): continue
+                e = chosen.get(c)
+                if not e:
+                    p.append(f"sections: {c} is in {t['kind']} {t['calendar']} with no section from the 2026-27 schedule")
+                    continue
+                sec = next((x for x in SCH["sections"].get(b, []) if x["term"] == kind and x["sec"] == e["section"]), None)
+                if not sec:
+                    p.append(f"sections: {c} section {e['section']} is not on the 2026-27 schedule for {t['kind']}")
+                    continue
+                tl = [l for l in SCH["labs"].get(b, []) if l["term"] == kind]
+                compat = [l for l in tl if l["parent"] == sec["sec"]] or [l for l in tl if l["parent"] is None]
+                lab = next((l for l in compat if l["sec"] == e.get("lab")), None)
+                if compat and not lab: p.append(f"sections: {c} section {sec['sec']} needs one of its lab sections {[l['sec'] for l in compat]}; plan has {e.get('lab')}")
+                if not compat and e.get("lab"): p.append(f"sections: {c} lab {e['lab']} does not go with section {sec['sec']}")
+                meets.append((c, sec["meet"] + (lab["meet"] if lab else [])))
+            for i in range(len(meets)):
+                for j in range(i + 1, len(meets)):
+                    if clash(meets[i][1], meets[j][1]): p.append(f"class times: {meets[i][0]} and {meets[j][0]} meet at the same time in {t['kind']} {t['calendar']}")
+            extra = set(chosen) - set(t["courses"])
+            if extra: p.append(f"sections: {sorted(extra)} have sections in {t['kind']} {t['calendar']} but are not planned there")
+
     # --- a program partly at another school (Nursing 1+2+1, catalogue: Year 1 and Year 4 at Hanover, Years 2-3 at Ivy Tech) ---
     pw = plan.get("pathway")
     if pw is not None:
@@ -423,7 +461,9 @@ def check(plan):
             if t["year"] in (2, 3): p.append(f"pathway: {t['kind']} Year {t['year']} is a year at Ivy Tech, but Hanover courses are placed in it")
             if ti_ < START: p.append(f"pathway: {t['kind']} Year {t['year']} is before the first term to plan")
             tload = sum(units(c) for c in t["courses"] if not extra_load(c)) + t.get("free", 0)  # p.14: the First-Year Seminar and own-choice units count; only activity and music go on top
-            if tload > (1 if t["kind"] == "Spring/May" else 4) + 1e-9: p.append(f"pathway: {t['kind']} Year {t['year']} holds {tload:g} units, above the normal load")
+            ov = bool(plan.get("overload"))  # p.14: up to 5.25 (Fall, Winter) and 1.25 (Spring) with the advisor's approval, for a student not on probation
+            lim = (1.25 if t["kind"] == "Spring/May" else 5.25) if ov else (1 if t["kind"] == "Spring/May" else 4)
+            if tload > lim + 1e-9: p.append(f"pathway: {t['kind']} Year {t['year']} holds {tload:g} units, above {'the most the catalogue allows with the advisor' + chr(39) + 's approval' if ov else 'the normal load'} ({lim:g})")
             for c in t["courses"]:
                 if c in seen: p.append(f"pathway: {c} is placed twice")
                 seen[c] = ti_
@@ -454,6 +494,7 @@ def check(plan):
     terms = plan.get("terms")
     if terms is None:
         if not plan.get("no_term_plan") and not plan.get("over_four_years") and not plan.get("no_schedule_fit"): p.append("term plan: missing")
+        if pw is not None: check_sections(pw.get("terms") or [])
         return p
     for t in terms:  # catalogue p.15: two Senior Thesis courses in one term need the Student Academic Assistance Committee
         th = [c for c in t["courses"] if "senior thesis" in (CAT.get(c) or {}).get("title", "").lower()]
@@ -617,41 +658,7 @@ def check(plan):
                 p.append(f"term: {c} must be done by the end of Year {r_['by_year']} for this major ({r_['catalogue'][:60]})")
         if c in ("ECO 113", "ECO 114") and t["year"] > 2 and not late_ok(c, 2): p.append(f"term: {c} should be done by the end of Year 2 (catalogue: 'highly recommended by the end of sophomore year')")
         if c == "EDU 221" and t["year"] > 1 and not late_ok(c, 1): p.append("term: EDU 221 (Education gateway) should be in Year 1")
-    # 2026-27 terms: one listed section per course, the lab that goes with it, and no two classes at the same time
-    def clash(m1, m2): return any(set(d1) & set(d2) and a1 < b2 and a2 < b1 for d1, a1, b1 in m1 for d2, a2, b2 in m2)
-    for t in terms + ((plan.get("pathway") or {}).get("terms") or []):  # Nursing's Hanover terms too (Dec 5 2026, ChatGPT review)
-        ay = t["calendar"] if t["kind"] == "Fall" else t["calendar"] - 1
-        if ay != 2026: continue
-        kind = {"Fall": "FALL", "Winter": "WINTER", "Spring/May": "MAY"}[t["kind"]]
-        chosen = {}
-        for e in t.get("sections") or []:
-            if e["course"] in chosen: p.append(f"sections: {e['course']} has two sections in {t['kind']} {t['calendar']}")
-            chosen[e["course"]] = e
-        meets = []
-        for c in t["courses"]:
-            pm = re.match(r"^(.*) \((\d+)/(\d+)\)$", c)
-            b = pm.group(1) if pm else c
-            if int(re.search(r"\d{3}", b).group()) >= 900: continue
-            if b not in S26 and "Comprehensive Evaluation" in (CAT.get(b) or {}).get("title", ""): continue
-            e = chosen.get(c)
-            if not e:
-                p.append(f"sections: {c} is in {t['kind']} {t['calendar']} with no section from the 2026-27 schedule")
-                continue
-            sec = next((x for x in SCH["sections"].get(b, []) if x["term"] == kind and x["sec"] == e["section"]), None)
-            if not sec:
-                p.append(f"sections: {c} section {e['section']} is not on the 2026-27 schedule for {t['kind']}")
-                continue
-            tl = [l for l in SCH["labs"].get(b, []) if l["term"] == kind]
-            compat = [l for l in tl if l["parent"] == sec["sec"]] or [l for l in tl if l["parent"] is None]
-            lab = next((l for l in compat if l["sec"] == e.get("lab")), None)
-            if compat and not lab: p.append(f"sections: {c} section {sec['sec']} needs one of its lab sections {[l['sec'] for l in compat]}; plan has {e.get('lab')}")
-            if not compat and e.get("lab"): p.append(f"sections: {c} lab {e['lab']} does not go with section {sec['sec']}")
-            meets.append((c, sec["meet"] + (lab["meet"] if lab else [])))
-        for i in range(len(meets)):
-            for j in range(i + 1, len(meets)):
-                if clash(meets[i][1], meets[j][1]): p.append(f"class times: {meets[i][0]} and {meets[j][0]} meet at the same time in {t['kind']} {t['calendar']}")
-        extra = set(chosen) - set(t["courses"])
-        if extra: p.append(f"sections: {sorted(extra)} have sections in {t['kind']} {t['calendar']} but are not planned there")
+    check_sections(terms)
     return p
 
 if __name__ == "__main__":
