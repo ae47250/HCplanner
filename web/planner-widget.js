@@ -322,8 +322,9 @@ function courseList(d, kinds) {
   if (!codes.length) return "";
   const done = new Set(String(d.completed || "").split(",").map((x) => x.trim().toUpperCase()).filter(Boolean));
   const label = { major: "Major", minor: "Minor", cert: "Certificate", core: "Core", free: "Your choice (counts toward the 35)" };
-  const row = (c) => `<tr><td class="t">${esc(shown(c))}</td><td>${esc(t[c] || "")}</td><td class="muted">${label[kinds[c]]}${done.has(c) ? " · done" : ""}</td></tr>`;
-  const order = (k) => codes.filter((c) => kinds[c] === k);
+  const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+  const row = (c) => `<tr><td class="t">${esc(shown(c))}</td><td>${esc(cap(t[c] || ""))}</td><td class="muted">${label[kinds[c]]}${done.has(c) ? " · done" : ""}</td></tr>`;
+  const order = (k) => codes.filter((c) => kinds[c] === k).sort((a, b) => shown(a).localeCompare(shown(b), "en", { numeric: true }));  // "Focus course 1 of 4" before "2 of 4"
   return `<details><summary>Course names (${codes.length})</summary><table>${order("major").concat(order("minor"), order("cert"), order("core"), order("free")).map(row).join("")}</table></details>`;
 }
 
