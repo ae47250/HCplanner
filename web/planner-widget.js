@@ -274,7 +274,7 @@ function yearBlock(rows, y, startYear, kinds) {
     const d = x.detail || { sections: {}, labs: new Set() };
     const chips = x.courses.filter((c) => !lesson(c)).map((c) => {
       const sec = d.sections[c];
-      const label = c + (d.labs.has(c) ? " + lab" : "") + (sec ? ` · ${sec.split(" + lab ")[0]}` : "");
+      const label = /^MINOR 9\d\d$/.test(c) ? "minor course" : c + (d.labs.has(c) ? " + lab" : "") + (sec ? ` · ${sec.split(" + lab ")[0]}` : "");
       const tip = sec ? `Section ${sec} (one choice with no time clash, from the final 2026-27 schedule)` : d.labs.has(c) ? "Includes a lab: register for one lab section that goes with your lecture section" : "";
       return `<span class="chip ${kindOf(c)}"${tip ? ` title="${esc(tip)}"` : ""}>${esc(label)}</span>`;
     });
@@ -317,7 +317,7 @@ function courseList(d, kinds) {
   if (!codes.length) return "";
   const done = new Set(String(d.completed || "").split(",").map((x) => x.trim().toUpperCase()).filter(Boolean));
   const label = { major: "Major", minor: "Minor", cert: "Certificate", core: "Core", free: "Your choice (counts toward the 35)" };
-  const row = (c) => `<tr><td class="t">${esc(c)}</td><td>${esc(t[c] || "")}</td><td class="muted">${label[kinds[c]]}${done.has(c) ? " · done" : ""}</td></tr>`;
+  const row = (c) => /^MINOR 9\d\d$/.test(c) ? `<tr><td class="t">minor course</td><td>one course of the minor you choose (5-6 courses)</td><td class="muted">Minor</td></tr>` : `<tr><td class="t">${esc(c)}</td><td>${esc(t[c] || "")}</td><td class="muted">${label[kinds[c]]}${done.has(c) ? " · done" : ""}</td></tr>`;
   const order = (k) => codes.filter((c) => kinds[c] === k);
   return `<details><summary>Course names (${codes.length})</summary><table>${order("major").concat(order("minor"), order("cert"), order("core"), order("free")).map(row).join("")}</table></details>`;
 }

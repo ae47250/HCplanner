@@ -20,7 +20,7 @@ def unmodelled_lines(mid, track=None, minors=(), other_major=False):
     # a version (track) with its own slot from an unmodelled line meets that line (Teaching Diverse Learners replaces the minor)
     covered |= {s.get("source") for s in ((spec.get("tracks") or {}).get(track) or [])}
     return len([u for u in spec.get("unparsed", []) if u.get("groupId") not in covered
-                and not ((minors or other_major) and u.get("text", "").lower().startswith("minor"))
+                and not u.get("text", "").lower().startswith("minor")  # a chosen minor meets it; otherwise the plan holds 5 places for it
                 and not (other_major and u.get("text", "").lower().startswith("paired content major"))])
 
 

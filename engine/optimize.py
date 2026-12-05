@@ -137,6 +137,13 @@ def _waived(u):  # lines of one major that the other program meets: the catalogu
     t = u.get("text", "").lower()  # second major (p.93), and Secondary Education's paired content major is the second major
     return (t.startswith("minor") and (MAJOR2 or any(a.startswith("--minor=") for a in sys.argv))) or (t.startswith("paired content major") and MAJOR2)
 major = {**major, "unparsed": [u for u in major.get("unparsed", []) if not _waived(u)]}
+# A minor the major requires and the student has not chosen (Elementary Education, catalogue p.93: "Minor in an additional
+# approved liberal arts area is also required (5-6 courses depending on area selected)"): the plan holds 5 places for it
+# (the smallest minor), so the free-course figure is not too high (Dec 4 2026: K-6 licensure showed 5 free classes and no minor)
+MINOR_TO_CHOOSE = next((u for u in major["unparsed"] if u.get("text", "").lower().startswith("minor")), None)
+if MINOR_TO_CHOOSE:
+    major = {**major, "unparsed": [u for u in major["unparsed"] if u is not MINOR_TO_CHOOSE],
+             "placeholders": major.get("placeholders", []) + [{"dept": "MINOR", "label": "one of its 5-6 courses", "units": 1.0, "minor_to_choose": True}] * 5}
 if MAJOR2: MAJOR2 = {**MAJOR2, "unparsed": [u for u in MAJOR2["unparsed"] if not (u.get("text", "").lower().startswith(("minor", "paired content major")))]}
 A1 = "--no-major-knowledge-overlap" not in sys.argv
 A2 = "--multi-knowledge" not in sys.argv  # default: one Knowledge area per course; --multi-knowledge lets one course fill two (e.g. LA and HS)
@@ -190,7 +197,7 @@ PH = {}
 for prog in [major] + MINORS:
     for i_, ph in enumerate(prog.get("placeholders", [])):
         code_ = f"{ph['dept']} {901 + sum(1 for c_ in PH if c_.startswith(ph['dept'] + ' '))}"
-        PH[code_] = {**ph, "program": prog["id"]}
+        PH[code_] = {**ph, "program": "you choose" if ph.get("minor_to_choose") else prog["id"]}
 UNIT_FIX = {k: v["units"] for k, v in json.load(open("data/2026-27/unit-overrides.json")).items() if not k.startswith("_")}
 def units(c):
     if c in PH: return PH[c]["units"]
@@ -1031,6 +1038,7 @@ for _d in sorted(_mj_wl):
     if _lv and _lv[0] >= 200 and not any(c == f"{_d} 115" for c, *_ in rows):
         notes.append(f"PLACEMENT ASSUMED: the {_d} courses in this plan start at the {_lv[0]}-level. The catalogue sets a student's starting {_d} course by placement test. A student who places lower must add beginning or intermediate {_d} courses, which lowers the free-course figure.")
 for c, u, ms, ks, sk, conf in rows:
+    if c in PH and PH[c].get("minor_to_choose"): continue  # explained once, in MINOR TO CHOOSE
     if c in PH:
         notes.append(f"COURSE TO CHOOSE: {c} stands for '{PH[c]['label']}'; the catalogue names no course, so choose it with the department.")
     elif c in _AWAY:
@@ -1054,6 +1062,12 @@ if major.get("id") == "education-secondary-ba" and MAJOR2:
                  + "Some content majors have their own teaching requirements (for example, Mathematics candidates must include MAT 339, p.138), which this plan does not check. Confirm with the Education Department.")
 if major.get("id") == "education-secondary-ba" and not MAJOR2:
     notes.append("SECOND MAJOR REQUIRED: the catalogue says 'A dual major in a liberal arts teaching content is required' for Secondary Education (p.93) and for certification (p.92). Choose it as the second major on the form: it is not in this plan, and its own teaching requirements are not either (for example, Mathematics candidates must include MAT 339, p.138). HCplanner plans the licensure versions of this major only.")
+if MINOR_TO_CHOOSE:
+    _mc = ", ".join(c_ for c_ in PH if PH[c_].get("minor_to_choose"))
+    notes.append(f"MINOR TO CHOOSE: this major requires a minor in an approved liberal arts area, 5-6 courses depending on the area (catalogue p.93). "
+                 f"This plan holds 5 places for it ({_mc}, shown as 'minor course'), so the classes of your own choice are already reduced. "
+                 "Choose the minor on the form to see its real courses; a 6-course minor needs one more class. "
+                 "No minor is needed with a second major or the Teaching Diverse Learners courses (other versions of this major on the form).")
 for u in major.get("unparsed", []):
     notes.append(f"MAJOR REQUIREMENT NOT MODELLED: {u['text']} (reason: {u['reason']}). Free-course figure is an OVERESTIMATE until this is added.")
 # Educator Preparation Program checkpoints (catalogue pp.91-94), printed in every Elementary and Secondary Education plan
@@ -1144,7 +1158,7 @@ def _label(n):  # the note's leading capitalised words, e.g. "ALTERNATE YEARS (E
 _H = ["Do before you register", "Tight spots in this plan", "Questions to ask, and whom", "Courses whose term may change", "Rules for your program", "How this plan was built"]
 _KIND = {  # the engine's label: (heading, the label the reader sees)
     "PATHWAY": (0, "Nursing pathway"),
-    "BEFORE DECLARING": (0, "Before you declare"), "EDU GATEWAY": (0, "Start Education in Year 1"), "EDUCATION CHECKPOINTS": (0, "Education checkpoints"),
+    "BEFORE DECLARING": (0, "Before you declare"), "MINOR TO CHOOSE": (0, "Minor to choose"), "EDU GATEWAY": (0, "Start Education in Year 1"), "EDUCATION CHECKPOINTS": (0, "Education checkpoints"),
     "SECOND MAJOR REQUIRED": (0, "Second major required"), "PLACEMENT ASSUMED": (0, "Language placement"), "NEEDS PERMISSION": (0, "Needs permission"),
     "OTHER CONDITIONS": (0, "Other conditions"), "COURSE TO CHOOSE": (0, "Courses to choose"), "TWO MAJORS": (0, "Two majors"), "THESIS DEADLINE": (0, "Thesis deadline"),
     "FEW COURSES ENTERED": (0, "Few courses entered"), "ALREADY STARTED": (0, "Already started"), "TAKEN WITHOUT THE LISTED PREREQUISITE": (0, "Taken without the listed prerequisite"),
