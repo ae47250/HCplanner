@@ -660,6 +660,8 @@ if PATHWAY:
             if _pw_ok(c, t_): PW_Z[c, t_] = pulp.LpVariable(f"pw_{universe.index(c)}_{t_}", cat="Binary")
         PW_OVER[c] = pulp.LpVariable(f"pw_over_{universe.index(c)}", lowBound=0, upBound=1)
         P += pulp.lpSum(v for (cc, _), v in PW_Z.items() if cc == c) + PW_OVER[c] == x[c]
+    for c in [c for c in PW_OVER if c.endswith(" 115") and c[:-3] + "116" in PW_OVER]:  # a beginning language pair gets terms together or not at all
+        P += PW_OVER[c] == PW_OVER[c[:-3] + "116"]
     for t_ in PW_TERMS:
         P += pulp.lpSum(units(c) * v for (c, tt_), v in PW_Z.items() if tt_ == t_ and not _extra_load(c)) <= (1 if t_ % 3 == 2 else 4)
     for c in universe:  # a prerequisite in the plan comes first (a course at the other school counts as before the last year)
@@ -807,6 +809,7 @@ for c, u, ms, ks, sk, conf in sorted(rows, key=lambda r: (not r[2], r[0])):
 NOTMOD = len(major.get("unparsed", []))
 print(f"units used = {used:g} (incl. First-Year Seminar 0.5)   FREE COURSES = {35 - used:g}" + (f"  (AT MOST: {NOTMOD} requirement line(s) of this major are NOT modelled - see ADVISOR NOTES)" if NOTMOD else ""))
 
+_TERM_TOTALS = []  # (units shown, normal load) of each printed term
 # --- Term schedule (engine/termsched.py) ---
 sys.path.insert(0, "engine")
 sched_rows, sched_notes, SECS = None, [], {}
@@ -830,7 +833,7 @@ if PATHWAY:
         cal = _ENTRY0 + t_ // 3 + (0 if t_ % 3 == 0 else 1)
         cap = 1.0 if t_ % 3 == 2 else 4.0
         PW_ROWS.append({"kind": _KL[_KN[t_ % 3]], "year": t_ // 3 + 1, "calendar": cal, "courses": here})
-        print(f"  Year {t_ // 3 + 1} {_KL[_KN[t_ % 3]]:10} {cal}: {', '.join(here):58}  {u:g} required + 0 free = {u:g} of {cap:g}")
+        print(f"  Year {t_ // 3 + 1} {_KL[_KN[t_ % 3]]:10} {cal}: {', '.join(here):58}  {u:g} required + 0 free = {u:g} of {cap:g}"); _TERM_TOTALS.append((u, cap))
     PW_LEFT = [c for c in taken if c in PW_OVER and (PW_OVER[c].value() or 0) > 0.5]
     if PW_LEFT: print(f"  Not placed in a Hanover term: {', '.join(PW_LEFT)} (see 'Courses that do not fit yet' in ADVISOR NOTES)")
 elif major.get("no_term_plan"): print("\n(No term plan: this pathway has its own sequence; see ADVISOR NOTES.)")
@@ -867,7 +870,7 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
         for (kind, yr, cal), here, fr in sched_rows:
             cap = 1.0 if kind == "Spring/May" else 4.0
             u = sum(0.5 if c == "FY 101" else units(c.rsplit(" (", 1)[0]) if c.endswith(")") and c.rsplit(" (", 1)[0] in REPEAT else 0.25 if c.endswith(")") else units(c) for c in here)
-            print(f"  Year {yr + 1} {kind:10} {cal}: {', '.join(here) or '-':58}  {u:g} required + {fr:g} free = {u + fr:g} of {cap:g}")
+            print(f"  Year {yr + 1} {kind:10} {cal}: {', '.join(here) or '-':58}  {u:g} required + {fr:g} free = {u + fr:g} of {cap:g}"); _TERM_TOTALS.append((u + fr, cap))
             if SECS.get((kind, yr, cal)):  # 2026-27: the Registrar's final schedule
                 print("      sections: " + " | ".join(e_["text"] for e_ in SECS[(kind, yr, cal)]))
             else:
@@ -1055,7 +1058,7 @@ if PATHWAY:
                  f"Year 4 is post-licensure coursework: {', '.join(PATHWAY['last_year'])} need admission to the post-licensure program, so the Ivy Tech degree and nursing licensure come first. "
                  + ("The order in Year 1 is a suggestion: the catalogue lists the cognates but not when to take them; confirm it with the Nursing director. " if START < 3 else "")
                  + ("KIP 162 needs the Nursing director's permission: ask before registering for it. " if "KIP 162" in taken and "KIP 162" not in DONE_SET else "")
-                 + "The catalogue requires at least 17 units at Hanover.")
+                 + "The catalogue requires at least 17 units at Hanover. This plan does not check class times for Nursing or name lab sections: register for the lab that goes with each lab course.")
     if PW_LEFT:
         _lu = sum(units(c) for c in PW_LEFT)
         notes.append(f"PATHWAY ROOM: the Hanover courses in this plan come to {_hu:g} units, but the Hanover terms left in this plan hold {_room:g} at a normal load (4 units each Fall and Winter, 1 in Spring, "
@@ -1104,6 +1107,8 @@ notes += [n for n in sched_notes if "EDU GATEWAY" not in n or str(major.get("id"
 if sched_rows is not None: notes.append("TERM PLAN assumptions: terms for later years are guesses from the 2025-26 and 2026-27 schedules (a course that ran in only one of them is expected every other year; the notes name any course placed against that); a course that ran in neither is used only when nothing else fits, even when that costs one free elective; a course with no stated term that never ran in Spring/May is planned in Fall or Winter. Check each year's schedule before registering.")
 if sched_rows is None and HEAVY_MSG and not major.get("no_term_plan"):
     print("\n" + HEAVY_MSG.replace("HEAVY:", "WARNING:") + " No four-year schedule was found even with heavier terms. Need more Fall/Winter units than fit in four years: talk to the advisor.")
+if any(tot_ > cap_ + 1e-9 for tot_, cap_ in _TERM_TOTALS) and not any(n.startswith(("OVERLOAD", "EXTRA TUITION")) for n in notes):
+    notes.append("TERM TOTALS: a term can show more than 4 units (or more than 1 in Spring/May) because the First-Year Seminar (0.5 unit), activity courses (0.25) and music lessons or ensembles (0.25) are taken on top of the normal load (catalogue, Course Load).")
 _DECL = json.load(open("data/2026-27/declare-requirements.json"))
 for _p in [major] + ([MAJOR2] if MAJOR2 else []):
     if _p.get("id") in _DECL:
@@ -1129,7 +1134,7 @@ _KIND = {  # the engine's label: (heading, the label the reader sees)
     "FEW COURSES ENTERED": (0, "Few courses entered"), "ALREADY STARTED": (0, "Already started"), "TAKEN WITHOUT THE LISTED PREREQUISITE": (0, "Taken without the listed prerequisite"),
     "PLANNED BELOW A COMPLETED COURSE": (0, "Planned below a completed course"), "TEACHING CONTENT MAJOR": (0, "Teaching content major"), "APPROVED MINOR": (0, "Approved minor"),
     "EXTRA TUITION": (1, "Extra tuition"), "OVERLOAD": (1, "More than 4 units in a term"), "MORE THAN 35 UNITS": (1, "More than 35 units"), "NO ROOM TO SLIP": (1, "No spare term"),
-    "HEAVY TERMS": (1, "Heavy terms"), "PATHWAY ROOM": (1, "Courses that do not fit yet"), "PATHWAY FREE UNITS": (1, "Units with no term yet"), "LATE": (1, "Planned late"),
+    "HEAVY TERMS": (1, "Heavy terms"), "LANGUAGE GAP": (1, "Language courses apart"), "PATHWAY ROOM": (1, "Courses that do not fit yet"), "PATHWAY FREE UNITS": (1, "Units with no term yet"), "LATE": (1, "Planned late"),
     "BEFORE CLASS STANDING": (1, "Before class standing"), "100-LEVEL IN YEAR 3-4": (1, "100-level course in Year 3 or 4"), "AT LEAST HALF AT HANOVER": (1, "At least half at Hanover"),
     "MAJOR REQUIREMENT NOT MODELLED": (1, "Not in this plan yet (major)"), "MINOR REQUIREMENT NOT MODELLED": (1, "Not in this plan yet (minor)"), "CERTIFICATE REQUIREMENT NOT MODELLED": (1, "Not in this plan yet (certificate)"),
     "OPEN RULE (Registrar)": (2, "Ask the Registrar"), "OPEN RULE": (2, "Ask the Registrar"), "CATALOGUE CONFLICT": (2, "The catalogue disagrees with itself"), "NO CATALOGUE ENTRY": (2, "No catalogue entry"),
@@ -1140,7 +1145,7 @@ _KIND = {  # the engine's label: (heading, the label the reader sees)
     "COURSE AT IVY TECH": (4, "Courses at Ivy Tech"), "EXAM": (4, "Senior exam"), "OFF-CAMPUS / TRAVEL": (4, "Off campus"), "REPEATED COURSE": (4, "Repeated course"),
     "EVERY TERM": (4, "Every term"), "COUNTS ONLY TOWARD THE 35 UNITS": (4, "Counts only toward the 35 units"), "TRANSFER CREDIT FOR THE CORE": (4, "Transfer credit for the Core"), "LAB NOT LISTED": (4, "Lab not listed"),
     "HOW A REQUIREMENT WAS READ": (5, "How we read the catalogue"), "PREREQUISITE ASSUMED": (5, "Courses to take first"), "TERM PLAN assumptions": (5, "How we chose terms"),
-    "CLASS TIMES (2026-27)": (5, "Class times for 2026-27"), "LAB": (5, "Labs"), "MATH PLACEMENT": (5, "Math placement"),
+    "CLASS TIMES (2026-27)": (5, "Class times for 2026-27"), "TERM TOTALS": (5, "Term totals"), "LAB": (5, "Labs"), "MATH PLACEMENT": (5, "Math placement"),
 }
 _DROP = {"APPROXIMATION", "ALTERNATE YEARS"}  # for the planner's builders only, or a report that nothing is wrong
 _REWRITE = [  # (pattern, replacement): the reader's wording
@@ -1174,7 +1179,8 @@ _REWRITE = [  # (pattern, replacement): the reader's wording
     (r"\bHCplanner plans\b", "This plan covers"), (r"\bHCplanner\b", "this planner"), (r"\bnot modelled\b", "not in this plan"), (r"\bmodelled as\b", "planned as"), (r"\bModelled as\b", "Planned as"),
     (r"\bPlanner judgement: ", ""), (r"\(planner judgement; ", "("), (r"\bASSUMED\b", "assumed"), (r"\bORDER: ", "Order: "), (r"\bthe advisor\b", "your advisor"),
     (r"\b[A-Z]{2,}(?: [A-Z]{2,})+(?=[ :(])", lambda m_: m_.group(0).capitalize()), (r"\bcognates\b", "required courses from other departments"), (r"\bas a cognate\b", "as a required course from another department"),
-    (r"\bthe 400-level\b", "the 400 level"), (r"\.;", "."), (r"(?<!\.)\.\.(?!\.)", "."), (r"\bRead by hand: ", ""), (r"\b[Tt]hese programs fit\b", "this plan fits"), (r"choose a 200/300-level course for that Core area or ask\.", "choose a 200/300-level course for that Core area, or ask the instructor and your advisor."), (r"\bis garbled\b", "is unclear"),
+    (r"\bthe 400-level\b", "the 400 level"), (r"\.;", "."), (r"(?<!\.)\.\.(?!\.)", "."), (r"\bRead by hand: ", ""), (r"\bEach set above is\b", "Each three-course sequence in this plan is"), (r" Drawing starts with ARTD 126, which every$", ""),  # the program data cut this sentence short
+    (r"(use another course)$", r"\1."), (r"\b[Tt]hese programs fit\b", "this plan fits"), (r"choose a 200/300-level course for that Core area or ask\.", "choose a 200/300-level course for that Core area, or ask the instructor and your advisor."), (r"\bis garbled\b", "is unclear"),
     (r"\bIndependent catalogue check \([^)]*\): ", ""), (r"^\((catalogue[^)]*)\): ", r"(\1) "),
 ]
 def _reader(n, lab_):

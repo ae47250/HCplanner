@@ -109,7 +109,7 @@
   ],
   "source": "catalogue (Engineering BS)",
   "approximations": [
-   "The requirement sentence says eleven additional units; the next sentence calls them 'those twelve additional units'. Planned as eleven. Up to four may be Math and Basic Science electives instead; not modelled.",
+   "The requirement sentence says eleven additional units; the next sentence calls them 'those twelve additional units'. Planned as eleven; ask the Engineering Department which number is right. Up to four may be Math and Basic Science electives instead; not modelled.",
    "Without counting major courses toward the Core, this major needs more than 35 units; ask the Registrar whether major courses may also count for the Core."
   ],
   "slots": [
@@ -684,7 +684,7 @@
   "source": "catalogue p.58",
   "slots": [],
   "approximations": [
-   "The drawing sequence (ARTD 126, 226, 326) is not planned: ARTD 126 is already required on its own, so a drawing student would be one course short of 'Total of 12.5 major courses' (p.58). A student who wants drawing should ask the department how to reach the total (Registrar question 39)."
+   "Drawing (ARTD 126, 226, 326) is not used as the three-course studio sequence: ARTD 126 is already required on its own, so a student whose medium is drawing would be one course short of 'Total of 12.5 major courses' (p.58). Drawing courses may still appear in this plan as art electives. If you want drawing as your medium, ask the Art and Design Department how to reach the total (Registrar question 39)."
   ]
  },
  "psychology-ba": {

@@ -530,7 +530,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         notes.append(f"REPEATED COURSE: the program requires {c} {len(ps)} times ({uni[ps[0]]:g} unit each, {uni[ps[0]] * len(ps):g} in total); planned in {len(ps)} different terms: {', '.join(where)} (shown as {c} (1/{len(ps)}) and so on).")
     for c, ps in pieces.items():
         t0 = next(t for t in T if (pulp.value(z[ps[0], t]) or 0) > 0.5)
-        notes.append(f"EVERY TERM: {c} is {len(ps)} terms of 0.25 unit, planned in {len(ps)} back-to-back Fall/Winter terms starting {terms[t0][0]} Year {terms[t0][1] + 1} (shown as {c} (1/{len(ps)}) and so on; the card shows each term's lessons as one item). Music courses under one unit may be taken on top of the 4-unit load (catalogue, Course Load); the plan still keeps each term's total even.")
+        notes.append(f"EVERY TERM: {c} is {len(ps)} terms of 0.25 unit, planned in {len(ps)} back-to-back Fall/Winter terms starting {terms[t0][0]} Year {terms[t0][1] + 1} (shown as {c} (1/{len(ps)}) and so on; the form shows each term's lessons as one item). Music courses under one unit may be taken on top of the 4-unit load (catalogue, Course Load).")
     if overload == "tuition":
         over = [f"{terms[t][0]} {terms[t][2]}" for t in T if terms[t][0] == "Fall" and sum(uni[c] * z[c, t].value() for c in courses) + pulp.value(f[t]) > 4.5 + 1e-6]
         over += [f"Winter+Spring {terms[t][2]}" for t in T if terms[t][0] == "Winter" and t + 1 in T and sum(uni[c] * (z[c, t].value() + z[c, t + 1].value()) for c in courses) + pulp.value(f[t]) + pulp.value(f[t + 1]) > 5.5 + 1e-6]
@@ -555,6 +555,13 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
                                                 "lab_meet": pick[1]["meet"] if pick else None,
                                                 "text": f"{c} {s['sec']} {meet_text(s['meet'])}" + (f" + lab {pick[1]['sec']} {meet_text(pick[1]['meet'])}" if pick else "")})
     if so:
+        for a_ in sorted(WL100):  # a beginning language pair more than one term apart
+            b_ = a_[:-3] + "116"
+            if a_.endswith(" 115") and b_ in WL100:
+                ta_, tb_ = (next(t for t in T if (pulp.value(z[q, t]) or 0) > 0.5) for q in (a_, b_))
+                if tb_ - ta_ > 2 or (tb_ - ta_ == 2 and terms[ta_][0] != "Winter"):
+                    notes.append(f"LANGUAGE GAP: {a_} is planned in {terms[ta_][0]} {terms[ta_][2]} and {b_} not until {terms[tb_][0]} {terms[tb_][2]}, because {b_} does not fit the terms between (class times or a full term). "
+                                 "A language is easier without a gap: ask the Modern Languages Department whether another section or another language fits, and take the placement test if you have studied a language before.")
         notes.append("CLASS TIMES (2026-27): the sections shown for 2026-27 are one choice with no time clashes (Registrar's final schedule). Seats fill, so register early, and a free choice must fit around these times. Times for later years are not checked.")
     labc = sorted({base_of.get(c, c) for c in courses if base_of.get(c, c) in HAS_LAB})
     if labc:
