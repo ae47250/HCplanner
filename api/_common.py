@@ -52,8 +52,8 @@ def list_majors():
 
 
 LANG_NOTES = {
-    "some": "LANGUAGE PLACEMENT: you studied a language in high school. To continue that language you MUST take the Modern Languages placement test before enrolling, and you may place above the first course (catalogue: French, German, Spanish sections). The plan shows the first two courses as an example; your real starting course comes from the test. Starting a new language at 115 also meets the requirement.",
-    "three_plus": "LANGUAGE PLACEMENT: with three or more years of one language in high school, the catalogue says you must start that language at 116 or above, set by the placement test (French, German, Spanish sections). The plan's 115 course does not apply if you continue that language; the placement test decides your two courses. Starting a new language at 115 also meets the requirement.",
+    "some": "Language placement: you studied a language in high school. To continue that language you must take the Modern Languages placement test before enrolling, and you may place above the first course (catalogue: French, German, Spanish sections). The plan shows the first two courses as an example; your real starting course comes from the test. Starting a new language at 115 also meets the requirement.",
+    "three_plus": "Language placement: with three or more years of one language in high school, the catalogue says you must start that language at 116 or above, set by the placement test (French, German, Spanish sections). The plan's 115 course does not apply if you continue that language; the placement test decides your two courses. Starting a new language at 115 also meets the requirement.",
 }
 
 
@@ -100,6 +100,9 @@ def add_note(plan_text, heading, text):
     else:
         j = 1 if ls and ls[0].startswith("STATUS: ") else 0
         ls[j:j] = [heading, " 0. " + text]
+        if j:  # the status line names the headings to start with: add this one
+            st, _, rest = ls[0].partition(" Start with the notes under ")
+            ls[0] = st + f" Start with the notes under '{heading}'" + (" and " + rest if rest else ".")
     k = 0
     for i, l in enumerate(ls):
         if re.match(r"^ \d+\. ", l):
@@ -273,18 +276,18 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     minor_names = [json.load(open(MINORS[m]))["name"] for m in minors]
     plan_text = "\n".join(l for l in r.stdout.split("\n") if not l.startswith(("Running HiGHS", "Includes third-party")))
     if hs_language in LANG_NOTES and re.search(r"^ADVISOR NOTES\s*$", plan_text, re.M):
-        plan_text = add_note(plan_text, "ACT NOW", LANG_NOTES[hs_language])
+        plan_text = add_note(plan_text, "Do before you register", LANG_NOTES[hs_language])
     plan_text = plan_text.replace("--multi-knowledge", "multi_knowledge = true")
     alt = None
     free_now = float(m.group(2)); over_now = float(over.group(1)) if over else 0
     _args = (completed, transfer_units, next_year, next_term, hanover_start, transfer_core, transfer_courses, major2, track2)
-    _gap = "If it is not, those courses cannot fill the Core areas, other Core courses are needed, and fewer classes are left for your own choice."
+    _gap = "If the answer is no, you need other Core courses and have fewer classes left for your own choice."
     if major_knowledge_overlap and not _inner and _gap in plan_text:
         # put the other reading's number in the note itself (Dec 4 2026: the note pointed to "the figure" for that case, which was nowhere)
         st3, b3 = run_plan(major, track, math, False, multi_knowledge, entry_year, schedule, hs_language, minors, certificate, *_args, _inner=True)
         if st3 == 200:
             f3 = b3["free_courses"]
-            plan_text = plan_text.replace(_gap, f"If it is not, those courses cannot fill the Core areas and other Core courses are needed: this plan would leave "
+            plan_text = plan_text.replace(_gap, f"If the answer is no, you need other Core courses: this plan would leave "
                                           + (f"{f3:g} classes of your own choice instead of {free_now:g}" if f3 >= 0 else f"no classes of your own choice (it would need {-f3:g} more than the 35), instead of {free_now:g}")
                                           + ("" if b3["over_four_years"] == 0 else ", and it would not fit in four years at a normal load") + ".")
     if (free_now < 0 or over_now > 0) and not major_knowledge_overlap and not _inner:

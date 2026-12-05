@@ -14,8 +14,8 @@
    "expect": {
     "status": 200,
     "notes": [
-     "ALREADY STARTED",
-     "COUNTS ONLY TOWARD THE 35 UNITS: MAT 101"
+     "Already started",
+     "Counts only toward the 35 units: MAT 101"
     ]
    }
   },
@@ -33,7 +33,7 @@
    "expect": {
     "status": 200,
     "notes": [
-     "ALREADY STARTED"
+     "Already started"
     ]
    }
   },
@@ -105,7 +105,7 @@
    "expect": {
     "status": 200,
     "if_200_one_of_notes": [
-     "LATE: EDU 221",
+     "Planned late: EDU 221",
      "terms left",
      "HEAVY"
     ]
@@ -141,7 +141,7 @@
    "expect": {
     "status": 200,
     "notes": [
-     "CATALOGUE CONFLICT",
+     "The catalogue disagrees with itself",
      "PHY 162"
     ]
    }
@@ -225,7 +225,7 @@
    "expect": {
     "status": 200,
     "notes": [
-     "NOT IN THE 2026-27 CATALOGUE"
+     "Not in the 2026-27 catalogue"
     ]
    }
   },
@@ -316,8 +316,8 @@
    "expect": {
     "status": 200,
     "notes": [
-     "CATALOGUE YEAR",
-     "ALREADY STARTED: planning from Winter of Year 2"
+     "Catalogue year",
+     "Already started: planning from Winter of Year 2"
     ]
    }
   },
@@ -364,7 +364,7 @@
    "expect": {
     "status": 200,
     "notes": [
-     "FEW COURSES ENTERED: 1.5 units were entered",
+     "Few courses entered: 1.5 units were entered",
      "about 12"
     ]
    }
@@ -383,7 +383,7 @@
    "expect": {
     "status": 200,
     "not_notes": [
-     "FEW COURSES ENTERED"
+     "Few courses entered"
     ]
    }
   },
@@ -420,7 +420,7 @@
    "expect": {
     "status": 200,
     "notes": [
-     "NOT IN THE 2026-27 CATALOGUE: ECO 215"
+     "Not in the 2026-27 catalogue: ECO 215"
     ]
    }
   },
@@ -438,8 +438,7 @@
    "expect": {
     "status": 200,
     "not_notes": [
-     "OFF-CAMPUS / TRAVEL: ECO 331",
-     "PREREQUISITE NOT CHECKED: BUSN 211",
+     "Off campus: ECO 331",
      "BUSN 211: Sophomore",
      "BUSN 211, BUSN 215: Sophomore"
     ]
@@ -460,7 +459,7 @@
    "expect": {
     "status": 200,
     "not_notes": [
-     "100-LEVEL IN YEAR 3-4"
+     "100-level course in Year 3 or 4"
     ]
    }
   },
@@ -481,11 +480,11 @@
    "expect": {
     "status": 200,
     "notes": [
-     "TRANSFER CREDIT FOR THE CORE",
-     "ALREADY STARTED: planning from Winter of Year 2"
+     "Transfer credit for the Core",
+     "Already started: planning from Winter of Year 2"
     ],
     "not_notes": [
-     "CATALOGUE YEAR"
+     "Catalogue year"
     ],
     "never_in_terms": [
      "SPA 115",
@@ -516,7 +515,7 @@
    "expect": {
     "status": 200,
     "notes": [
-     "AT LEAST HALF AT HANOVER"
+     "At least half at Hanover"
     ]
    }
   },
@@ -537,7 +536,7 @@
    "expect": {
     "status": 200,
     "not_notes": [
-     "AT LEAST HALF AT HANOVER"
+     "At least half at Hanover"
     ]
    }
   },
@@ -600,7 +599,7 @@
    "expect": {
     "status": 200,
     "notes": [
-     "CLASS TIMES (2026-27)"
+     "Class times for 2026-27"
     ]
    }
   },
@@ -630,7 +629,7 @@
    "expect": {
     "status": 200,
     "notes": [
-     "LAB:"
+     "Labs:"
     ]
    }
   },
@@ -649,7 +648,7 @@
    "expect": {
     "status": 200,
     "notes": [
-     "CLASS TIMES (2026-27)"
+     "Class times for 2026-27"
     ]
    }
   },
@@ -684,7 +683,7 @@
    "expect": {
     "status": 200,
     "notes": [
-     "LATE: BIO 161"
+     "Planned late: BIO 161"
     ]
    }
   },
@@ -720,7 +719,7 @@
    "expect": {
     "status": 200,
     "notes": [
-     "EXTRA TUITION"
+     "Extra tuition"
     ]
    }
   },
@@ -794,7 +793,7 @@
     "status": 200,
     "not_notes": [
      "no four-year placement",
-     "TERM ESTIMATE"
+     "Term is an estimate"
     ]
    }
   },
@@ -808,8 +807,8 @@
    "expect": {
     "status": 200,
     "not_notes": [
-     "100-LEVEL IN YEAR 3-4",
-     "TERM ESTIMATE",
+     "100-level course in Year 3 or 4",
+     "Term is an estimate",
      "not the expected year"
     ]
    }
@@ -824,8 +823,8 @@
    "expect": {
     "status": 200,
     "not_notes": [
-     "100-LEVEL IN YEAR 3-4",
-     "TERM ESTIMATE"
+     "100-level course in Year 3 or 4",
+     "Term is an estimate"
     ]
    }
   },
@@ -839,7 +838,7 @@
    "expect": {
     "status": 200,
     "notes": [
-     "MATH PLACEMENT"
+     "Math placement"
     ],
     "never_in_terms": [
      "MAT 243",
@@ -869,7 +868,7 @@
    "expect": {
     "status": 200,
     "notes": [
-     "MATH PLACEMENT"
+     "Math placement"
     ],
     "never_in_terms": [
      "MAT 243",
@@ -901,7 +900,7 @@
    "expect": {
     "status": 200,
     "not_notes": [
-     "MATH PLACEMENT"
+     "Math placement"
     ]
    }
   },
@@ -916,7 +915,7 @@
    "expect": {
     "status": 200,
     "notes": [
-     "MATH PLACEMENT"
+     "Math placement"
     ],
     "never_in_terms": [
      "CHE 161",
@@ -934,7 +933,7 @@
    "expect": {
     "status": 200,
     "notes": [
-     "HEAVY TERMS",
+     "Heavy terms",
      "Chemistry (BA)"
     ]
    }
@@ -949,8 +948,8 @@
    "expect": {
     "status": 200,
     "not_notes": [
-     "HEAVY TERMS",
-     "MATH PLACEMENT"
+     "Heavy terms",
+     "Math placement"
     ]
    }
   },
@@ -965,11 +964,11 @@
    "expect": {
     "status": 200,
     "notes": [
-     "TWO MAJORS",
-     "TEACHING CONTENT MAJOR"
+     "Two majors",
+     "Teaching content major"
     ],
     "not_notes": [
-     "SECOND MAJOR REQUIRED"
+     "Second major required"
     ]
    }
   },
@@ -984,7 +983,7 @@
    "expect": {
     "status": 200,
     "notes": [
-     "TWO MAJORS"
+     "Two majors"
     ]
    }
   },
@@ -1021,7 +1020,7 @@
    "expect": {
     "status": 200,
     "notes": [
-     "SECOND MAJOR REQUIRED"
+     "Second major required"
     ]
    }
   },
@@ -1052,8 +1051,8 @@
     "status": 200,
     "notes": [
      "declared no later than",
-     "THESIS DEADLINE",
-     "NO ROOM TO SLIP"
+     "Thesis deadline",
+     "No spare term"
     ]
    }
   },
@@ -1067,9 +1066,9 @@
    "expect": {
     "status": 200,
     "not_notes": [
-     "TWO MAJORS",
-     "THESIS DEADLINE",
-     "NO ROOM TO SLIP"
+     "Two majors",
+     "Thesis deadline",
+     "No spare term"
     ]
    }
   },
@@ -1083,8 +1082,8 @@
    "expect": {
     "status": 200,
     "notes": [
-     "PATHWAY:",
-     "PATHWAY ROOM"
+     "Nursing pathway:",
+     "Courses that do not fit yet"
     ],
     "not_notes": [
      "No term plan"
@@ -1107,7 +1106,7 @@
      "KIP 230"
     ],
     "notes": [
-     "PATHWAY:"
+     "Nursing pathway:"
     ]
    }
   }

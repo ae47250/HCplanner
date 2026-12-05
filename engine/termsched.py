@@ -106,18 +106,28 @@ def standing_year(text):
         if t.startswith(word): return yr
     return None
 
-def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None, major_id=None, programs=(), done=(), start=0, done_units=0.0, late_out=None, done_times=None, sections_out=None):
+def standing_floor(text):
+    """(first year index the course may be taken in, True when the catalogue also allows permission instead): 'Sophomore
+    standing or above' -> (1, False); 'Sophomore standing or above or instructor permission' -> (1, True); else (None, False)."""
+    y = standing_year(text)
+    if y is not None: return y, False
+    m = re.match(r"^(sophomore|junior|senior)\b.*\bor (?:instructor )?permission", text.strip().lower())
+    return ({"sophomore": 1, "junior": 2, "senior": 3}[m.group(1)], True) if m else (None, False)
+
+def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None, major_id=None, programs=(), done=(), start=0, done_units=0.0, late_out=None, done_times=None, sections_out=None, relax_standing=False):
     """taken: list of course codes; returns (rows, notes) or (None, notes) when no schedule exists.
     spread: {placeholder code: n} for unnamed items that are n terms of 0.25 unit (applied lessons, ensembles; catalogue p.142);
     each is split into n pieces "CODE (k/n)" placed in n different Fall/Winter terms, in order, from Year 1.
     repeat: {course: n} for a named course the program requires n times (THR 051 four times, catalogue "May be repeated for
     up to 1 unit"); each time is a piece "CODE (k/n)" with the course's own units, in n different terms, and each piece keeps
     the course's own term limits, standing and prerequisites."""
+    _args = dict(locals())  # the call's own arguments, for the last-resort second try below
     terms = term_list(entry_year)
     T = range(len(terms))
     # a student who has already started (Dec 1 2026): courses in `done` are completed or in progress before term `start`;
     # nothing is planned before `start`; a completed course satisfies prerequisites and order rules as an earlier course
     done = set(done)
+    early = {}  # (course, term) -> (catalogue text, permission allowed): placements before the class standing, last resort only
     sy = start // 3 + 1  # the Year (1-4) of the first term to plan
     def passed(D): return sy > D  # a "by Year D" window that closed before planning starts
     late = late_out if late_out is not None else {}
@@ -161,6 +171,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     def allowed(c, t):
         kind, yr, cal = terms[t]
         if t < start: return False  # already in the past
+        c0 = c
         c = base_of.get(c, c)  # each time of a repeated course keeps that course's own term rules
         if c == "FY 101": return t == 0
         o = OFFER.get(c)
@@ -192,8 +203,10 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
                 if yr + 1 > 2: return False
             elif not dl(1, "the catalogue opens it only to first-year students; ask the department"): return False
         for piece in (prereq.get(c) or {}).get("unparsed", []):
-            sy = standing_year(piece)
-            if sy is not None and yr < sy: return False
+            fy_, perm_ = standing_floor(piece)
+            if fy_ is not None and yr < fy_:  # class standing: a hard rule, dropped only when no plan fits any other way
+                if not relax_standing: return False
+                early[c0, t] = (piece, perm_)
         return True
 
     for c in courses:
@@ -478,9 +491,11 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     for t in rq: P += rhi >= rq[t]; P += rlo <= rq[t]
     pace.append(1.0 * (rhi - rlo))
     # free courses go to Fall/Winter first; the one-course Spring/May terms only take what does not fit (my preference)
-    P += 50 * beyond + pulp.lpSum(pen) + 0.3 * pulp.lpSum(gap) + 2.0 * Lmax + 0.3 * pulp.lpSum(f[t] for t in T if terms[t][0] == "Spring/May") + pulp.lpSum(pace)
+    P += 40 * pulp.lpSum(z[k] for k in early) + 50 * beyond + pulp.lpSum(pen) + 0.3 * pulp.lpSum(gap) + 2.0 * Lmax + 0.3 * pulp.lpSum(f[t] for t in T if terms[t][0] == "Spring/May") + pulp.lpSum(pace)
     P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1))  # one thread, solved to the best: the same inputs give the same plan on every machine (Dec 1 2026: live and local differed)
     if pulp.LpStatus[P.status] != "Optimal":
+        if overload == "tuition" and not relax_standing and any(standing_floor(u_)[0] is not None for c in courses for u_ in (prereq.get(base_of.get(c, c)) or {}).get("unparsed", [])):
+            return schedule(**{**_args, "relax_standing": True})  # last resort: a course before its class standing, flagged BEFORE CLASS STANDING
         left = len([t for t in T if t >= start])
         need = sum(uni.values())
         miss26 = sorted({base_of.get(c, c) for c in courses if scheduled(base_of.get(c, c)) and base_of.get(c, c) not in S26 and all(acad_year(terms[t]) == KNOWN_AY for t in T if t >= start)})
@@ -549,6 +564,10 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         notes.append(f"LAB NOT LISTED: the 2026-27 schedule lists no lab section for {', '.join(nolab)}, although the course has labs. Ask the department.")
     for c, why in sorted(late.items()):
         if c in courses: notes.append(f"LATE: {c} is planned now although {why}; that window had closed before the first planned term. Ask the advisor.")
+    for (c, t), (piece, perm_) in early.items():
+        if (pulp.value(z[c, t]) or 0) > 0.5:
+            notes.append(f"BEFORE CLASS STANDING: {c} is planned in {terms[t][0]} Year {terms[t][1] + 1}, before the class standing the catalogue asks for (\"{piece.strip().rstrip('.')}\"); no plan fits otherwise. "
+                         + ("The student needs the instructor's permission to take it then: ask the instructor teaching the course." if perm_ else "The catalogue names no exception: ask the department whether the student may take it then, or change the plan."))
     for c in taken:
         if c in base_of:
             if lesson(c) or c != rpieces[base_of[c]][0]: continue

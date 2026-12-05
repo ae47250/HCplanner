@@ -290,7 +290,7 @@ function yearBlock(rows, y, startYear, kinds) {
   return `<div class="year"><div class="yh">Year ${y} <span class="muted">${startYear + y - 1}–${String(startYear + y).slice(2)}</span></div>${r.map(line).join("")}</div>`;
 }
 
-// Advisor notes: a STATUS line, then headings (lines in capitals with no number) each followed by numbered notes.
+// Advisor notes: a STATUS line, then headings (lines with no number) each followed by numbered notes.
 function noteLines(planText) {
   const i = planText.search(/^ADVISOR NOTES\s*$/m);
   return i < 0 ? [] : planText.slice(i).split("\n").slice(1).filter((l) => l.trim());
@@ -358,7 +358,7 @@ function render(result, args) {
     ${ns.some((x) => /^AT LEAST HALF AT HANOVER: /.test(x)) ? `<div class="warn">${esc(ns.find((x) => /^AT LEAST HALF AT HANOVER: /.test(x)).replace(/^AT LEAST HALF AT HANOVER: /, ""))}</div>` : ""}
     ${ns.some((x) => /^PATHWAY ROOM: /.test(x)) ? `<div class="warn">${esc(ns.find((x) => /^PATHWAY ROOM: /.test(x)).replace(/^PATHWAY ROOM: /, ""))}</div>` : ""}
     ${away ? `<div class="warn">Year 1 is a suggested order: the catalogue lists these courses but not when to take them. Confirm it with the Nursing director.</div>` : ""}
-    ${ns.some((x) => /^LATE: /.test(x)) ? `<div class="warn">Some courses are planned later than the catalogue expects (see the LATE notes in the fine print). Ask your advisor what this means for you.</div>` : ""}
+    ${ns.some((x) => /^Planned late: /.test(x)) ? `<div class="warn">Some courses are planned later than the catalogue expects (see 'Planned late' in the fine print). Ask your advisor what this means for you.</div>` : ""}
     ${upper ? `<div class="warn">This planner doesn't include every requirement for this major yet. Expect fewer choices than shown.</div>` : ""}
     ${d.hs_language === "three_plus" ? `<div class="warn">You took 3 or more years of a language. To continue it, you start at 116 or higher, set by the placement test. The language courses below are an example.</div>` : d.hs_language === "some" ? `<div class="warn">To continue your high-school language, take the placement test first. You may start above the first course shown below.</div>` : ""}
     ${d.total_units_beyond_35 ? `<div class="warn">This plan totals about ${esc(d.total_units_beyond_35)} units, more than the 35 minimum, because the required courses leave too little room for every Spring/May term. Ask your advisor whether a Spring term can be skipped.</div>` : ""}
@@ -377,7 +377,7 @@ function render(result, args) {
       <p class="muted">The order of classes is a suggestion. Where the Core offers many choices, the class shown is one example. This number counts each class once; if the Registrar lets some classes count for both the major and the Core, you get a few more choices.</p>
       ${(() => { const g = noteGroups(d.plan_text || ""); let n = 0;
         return (g.status ? `<p><b>Status:</b> ${esc(g.status)}</p>` : "")
-          + g.groups.map((x) => `${x.head ? `<p class="nh"><b>${esc(x.head.charAt(0) + x.head.slice(1).toLowerCase())}</b></p>` : ""}<ol start="${n + 1}">${x.items.map((t) => (n++, `<li>${esc(t)}</li>`)).join("")}</ol>`).join(""); })()}
+          + g.groups.map((x) => `${x.head ? `<p class="nh"><b>${esc(x.head)}</b></p>` : ""}<ol start="${n + 1}">${x.items.map((t) => (n++, `<li>${esc(t)}</li>`)).join("")}</ol>`).join(""); })()}
     </details>
     <p class="next"><b>Next step:</b> take this to your advisor before you register.</p>
   `;

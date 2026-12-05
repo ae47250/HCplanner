@@ -565,9 +565,12 @@ def check(plan):
         if o.get("by_year") and t["year"] > o["by_year"] and not late_ok(c, o["by_year"]): p.append(f"term: {c} must be taken by Year {o['by_year']} (catalogue: '{o.get('text', '').strip()}'); placed in Year {t['year']}")
         for piece in (PRE.get(c) or {}).get("unparsed", []):
             low = piece.strip().lower()
-            if re.search(r"permission|\bor a\b|\bor above or\b|major", low) and low not in ("senior major status", "senior major standing"): continue
+            perm = bool(re.match(r"^(sophomore|junior|senior)\b.*\bor (instructor )?permission", low))  # standing, or permission instead
+            if re.search(r"permission|\bor a\b|\bor above or\b|major", low) and low not in ("senior major status", "senior major standing") and not perm: continue
             for word, yr in (("senior", 4), ("junior", 3), ("sophomore", 2)):
-                if low.startswith(word) and t["year"] < yr: p.append(f"term: {c} needs {word} standing; placed in Year {t['year']}")
+                if low.startswith(word) and t["year"] < yr and c not in (plan.get("early_standing") or []):  # allowed only as a flagged last resort
+                    if perm: p.append(f"term: {c} needs {word} standing or permission, which the plan must flag; placed in Year {t['year']}")
+                    else: p.append(f"term: {c} needs {word} standing; placed in Year {t['year']}")
         for g in (PRE.get(c) or {}).get("all_of", []):
             if any(plc.get(o2) for o2 in g): continue
             opts = [o2 for o2 in g if o2 in when]
