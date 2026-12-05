@@ -1,0 +1,8 @@
+{
+ "_note": "Registration windows from the 2026-27 Academic Calendar (catalogue pp.2-3). Summer registration is left out: plans do not use Summer.",
+ "registration": [
+  {"for": "Winter and Spring 2027", "terms": [["Winter", 2027], ["Spring/May", 2027]], "advising": "October 14-23, 2026", "online": "October 19-23, 2026", "ends": "2026-10-23", "page": 2},
+  {"for": "Fall 2027", "terms": [["Fall", 2027]], "advising": "March 8-19, 2027", "online": "March 15-19, 2027", "ends": "2027-03-19", "page": 3}
+ ],
+ "declare_by": {"text": "Friday, February 26, 2027", "date": "2027-02-26", "who": "sophomores in 2026-27", "page": 2}
+}

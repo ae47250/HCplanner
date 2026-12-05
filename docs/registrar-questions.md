@@ -151,5 +151,11 @@ From the requirement review of Dec 2, 2026 (`docs/slot-review-2026-12-02.md`). E
     Environmental Biology, Geology with Environmental Geology and Physics with Geophysics (data/2026-27/double-majors.json); every other
     pair is allowed if each major keeps 7 courses of its own. Added Dec 3 2026 with the second-major feature.
 
+51. **Varsity sport credit and the Core's Health and Wellness** (pp.52-53, 123): p.123 says one year of a varsity sport earns a
+    0.25-unit activity credit once the student registers for the sport's HFA course (HFA 028-040). The new Core's Health and
+    Wellness list (pp.52-53) names only the fitness activity courses (HFA 043-096) and HF 105, not the varsity courses. Does a varsity
+    credit meet Health and Wellness? Every plan with an HFA course now says to ask (added Dec 5 2026, owner: many students are
+    athletes).
+
 Already listed above and still open: Medieval-Renaissance list (19), Latin repeats and LAT 320 (34), Environmental
 Studies divisions (40), Social Justice SJ 402/403 (16).

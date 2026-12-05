@@ -29,6 +29,8 @@ const css = `
   .chip.core { background: rgba(37,99,235,.13); border: 1px solid rgba(37,99,235,.4); }
   .chip.minor { background: rgba(160,90,200,.15); border: 1px solid rgba(160,90,200,.45); }
   .chip.cert { background: rgba(217,119,6,.15); border: 1px solid rgba(217,119,6,.5); }
+  .chip.tl { border-radius: 8px; padding: 2px 8px; line-height: 17px; }
+  .chip .ct { display: block; font-size: 11px; line-height: 14px; opacity: .75; max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
   .chip.free { border: 1px dashed rgba(128,128,128,.7); opacity: .8; }
   .legend { display: flex; gap: 6px; margin-top: 8px; font-size: 12px; }
   .term { align-items: flex-start; }
@@ -263,7 +265,7 @@ function courseKinds(planText) {
 
 // Unnamed courses are shown by name ("Focus course 1 of 4"), never by the planner's internal code (INS 901), which Hanover
 // does not have (Dec 4 2026). LABELS comes from the planner; it is set for each plan in render().
-let LABELS = {};
+let LABELS = {}, TITLES = {};  // TITLES: catalogue course titles, shown under each course code (Dec 5 2026)
 const shown = (c) => LABELS[c] || c;
 const shownText = (s) => String(s).replace(/\b[A-Z]{2,5} 9\d\d\b/g, shown);
 function yearBlock(rows, y, startYear, kinds) {
@@ -279,9 +281,11 @@ function yearBlock(rows, y, startYear, kinds) {
     const d = x.detail || { sections: {}, labs: new Set() };
     const chips = x.courses.filter((c) => !lesson(c)).map((c) => {
       const sec = d.sections[c];
+      const b = piece.test(c) ? c.match(piece)[1] : c, ttl = LABELS[b] ? "" : TITLES[b] || "";
       const label = shown(c) + (d.labs.has(c) ? " + lab" : "") + (sec ? ` · ${sec.split(" + lab ")[0]}` : "");
       const tip = sec ? `Section ${sec} (one choice with no time clash, from the final 2026-27 schedule)` : d.labs.has(c) ? "Includes a lab: register for one lab section that goes with your lecture section" : "";
-      return `<span class="chip ${kindOf(c)}"${tip ? ` title="${esc(tip)}"` : ""}>${esc(label)}</span>`;
+      const tip2 = [ttl, tip].filter(Boolean).join(". ");
+      return `<span class="chip ${kindOf(c)}${ttl ? " tl" : ""}"${tip2 ? ` title="${esc(tip2)}"` : ""}>${esc(label)}${ttl ? `<span class="ct">${esc(ttl)}</span>` : ""}</span>`;
     });
     for (const p of parts) {  // one chip per lesson or ensemble term: "Main-area lessons", "Ensemble" (0.25 unit each)
       const b = p.match(piece)[1];
@@ -340,7 +344,7 @@ function render(result, args) {
     $("out").innerHTML = `<p class="err">${esc(msg)}</p>`;
     return;
   }
-  LABELS = d.labels || {};
+  LABELS = d.labels || {}; TITLES = d.titles || {};
   const upper = d.free_courses_is_overestimate;
   const rows = termRows(d.plan_text || "");
   const ns = notes(d.plan_text || "");

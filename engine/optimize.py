@@ -1075,10 +1075,15 @@ for u in major.get("unparsed", []):
     notes.append(f"MAJOR REQUIREMENT NOT MODELLED: {u['text']} (reason: {u['reason']}). Free-course figure is an OVERESTIMATE until this is added.")
 # Educator Preparation Program checkpoints (catalogue pp.91-94), printed in every Elementary and Secondary Education plan
 if major.get("id") in ("education-elementary-ba", "education-secondary-ba"):
-    notes.append("EDUCATION CHECKPOINTS (catalogue pp.91-94; not in the course plan): admission to the Educator Preparation Program comes before declaring the major and before any 300- or 400-level EDU course (apply from Winter of Year 1; deadline October 1 of Year 2; so a 300-level EDU course in Year 2 Fall needs admission before that term). "
-                 "Decision Point 1 (admission): GPA 2.67, EDU 221 with level one dispositional feedback, two interviews, passing Praxis Core exams in Reading, Writing and Mathematics. "
-                 "Decision Point 2 (approval to student teach): GPA 3.0 in the major, 300-level methods courses at level two, an interview, and passing all needed Praxis content area exams. "
-                 "Decision Point 3: student teaching, an interview, and the Praxis pedagogy exam. Field experience needs a current background check; the licence also needs CPR and suicide prevention training.")
+    notes += [  # catalogue pp.91 and 93, as three steps in the order they happen (Dec 5 2026: one long paragraph before)
+        "EDUCATION STEP: 1 of 3, admission to the Educator Preparation Program. Apply from Winter of Year 1; the deadline is October 1 of Year 2 (p.91). "
+        "You need it before you declare the major and before any 300- or 400-level EDU course. It asks for a GPA of at least 2.67, EDU 221 completed with "
+        "'level one dispositional feedback' (the catalogue's words; ask the Education Department what it means), two interviews, and passing scores on the "
+        "Praxis Core tests in Reading, Writing and Mathematics (p.93). Field experience also needs a current background check (p.91).",
+        "EDUCATION STEP: 2 of 3, approval to student teach. It asks for a GPA of at least 3.0 in the major, the 300-level methods courses with a final evaluation "
+        "at level two (80% effectiveness), an interview with Clinical Educators, and passing scores on the Praxis tests for your teaching subject (p.93).",
+        "EDUCATION STEP: 3 of 3, licence. Student teaching completed, an interview, the major completed, and the Praxis pedagogy test 'Principles of Learning and Teaching' (p.93). "
+        "The licence also needs CPR and suicide prevention training certificates (p.94)."]
 if major.get("id") == "education-elementary-ba" and N_MINORS:
     notes.append("APPROVED MINOR: the catalogue requires an approved content-area minor for this major (pp.91, 93); the approved list is on the program's advising sheets, not in the catalogue. Confirm the " + " and ".join(mn["name"] for mn in MINORS) + " minor with the Education Department.")
 for n_ in (CERT or {}).get("notes", []):
@@ -1142,6 +1147,27 @@ if sched_rows is None and HEAVY_MSG and not major.get("no_term_plan"):
     print("\n" + HEAVY_MSG.replace("HEAVY:", "WARNING:") + " No four-year schedule was found even with heavier terms. Need more Fall/Winter units than fit in four years: talk to the advisor.")
 if any(tot_ > cap_ + 1e-9 for tot_, cap_ in _TERM_TOTALS) and not any(n.startswith(("OVERLOAD", "EXTRA TUITION")) for n in notes):
     notes.append("TERM TOTALS: a term can show more than 4 units (or more than 1 in Spring/May) because the First-Year Seminar (0.5 unit), activity courses (0.25) and music lessons or ensembles (0.25) are taken on top of the normal load (catalogue, Course Load).")
+# The next registration in the 2026-27 calendar (catalogue pp.2-3), the courses this plan puts in the terms it covers, and what
+# to do for them first (Dec 5 2026: the advisor reviewer's first request was a dated "do this before you register" list)
+import datetime as _dt
+_CAL = json.load(open("data/2026-27/calendar.json"))
+_today = _dt.date.today()
+_win = next((w_ for w_ in _CAL["registration"] if _dt.date.fromisoformat(w_["ends"]) >= _today), None)
+_trows = [(k_, cal_, here_) for (k_, yr_, cal_), here_, fr_ in (sched_rows or [])] + [(r_["kind"], r_["calendar"], r_["courses"]) for r_ in PW_ROWS]
+if _win:
+    _then = list(dict.fromkeys(re.sub(r" \(\d+/\d+\)$", "", c_) for k_, cal_, here_ in _trows if [k_, cal_] in _win["terms"] for c_ in here_ if c_ != "FY 101"))
+    _todo = [f"{c_}: {pu_.strip().rstrip('.')}" for c_ in _then for pu_ in (PREREQ.get(c_) or {}).get("unparsed", [])
+             if re.search(r"(?i)permission|consent|admission", pu_) and not _met_by_plan(pu_, c_ in _named_all)]
+    _decl = _CAL["declare_by"] if ENTRY == 2025 and _today <= _dt.date.fromisoformat(_CAL["declare_by"]["date"]) else None
+    if _then:
+        notes.append(f"NEXT REGISTRATION: for {_win['for']}, online registration is {_win['online']}; see your advisor in the advising period, {_win['advising']} (catalogue calendar, p.{_win['page']}). "
+                     f"This plan has you take {', '.join(_then)} then."
+                     + (f" Before you register, arrange: {'; '.join(_todo)}." if _todo else "")
+                     + (f" Sophomores must declare a major by {_decl['text']} (calendar, p.{_decl['page']})." if _decl else ""))
+_hfa = [c for c, *_ in rows if dept(c) == "HFA" and c not in DONE_SET]
+if _hfa:  # catalogue p.123: one year of a varsity sport earns a 0.25-unit HFA credit; p.52 lists only fitness courses for HW
+    notes.append(f"VARSITY SPORT: one year of a varsity sport earns a 0.25-unit activity credit once you register for that sport's HFA course (HFA 028-040, catalogue p.123). "
+                 f"The Core's Health and Wellness list (pp.52-53) names only the fitness activity courses, not the varsity ones, so ask the Registrar whether a varsity credit meets Health and Wellness. If it does, you do not need {', '.join(_hfa)} in this plan.")
 _DECL = json.load(open("data/2026-27/declare-requirements.json"))
 for _p in [major] + ([MAJOR2] if MAJOR2 else []):
     if _p.get("id") in _DECL:
@@ -1160,8 +1186,9 @@ def _label(n):  # the note's leading capitalised words, e.g. "ALTERNATE YEARS (E
 # labels in plain words, "you" for the student, every question with a named office, nothing written for the planner's builders.
 _H = ["Do before you register", "Tight spots in this plan", "Questions to ask, and whom", "Courses whose term may change", "Rules for your program", "How this plan was built"]
 _KIND = {  # the engine's label: (heading, the label the reader sees)
+    "NEXT REGISTRATION": (0, "Next registration"),
     "PATHWAY": (0, "Nursing pathway"),
-    "BEFORE DECLARING": (0, "Before you declare"), "MINOR TO CHOOSE": (0, "Minor to choose"), "EDU GATEWAY": (0, "Start Education in Year 1"), "EDUCATION CHECKPOINTS": (0, "Education checkpoints"),
+    "BEFORE DECLARING": (0, "Before you declare"), "MINOR TO CHOOSE": (0, "Minor to choose"), "EDU GATEWAY": (0, "Start Education in Year 1"), "EDUCATION STEP": (0, "Education step"),
     "SECOND MAJOR REQUIRED": (0, "Second major required"), "PLACEMENT ASSUMED": (0, "Language placement"), "NEEDS PERMISSION": (0, "Needs permission"),
     "OTHER CONDITIONS": (0, "Other conditions"), "COURSE TO CHOOSE": (0, "Courses to choose"), "TWO MAJORS": (0, "Two majors"), "THESIS DEADLINE": (0, "Thesis deadline"),
     "FEW COURSES ENTERED": (0, "Few courses entered"), "ALREADY STARTED": (0, "Already started"), "TAKEN WITHOUT THE LISTED PREREQUISITE": (0, "Taken without the listed prerequisite"),
@@ -1172,7 +1199,7 @@ _KIND = {  # the engine's label: (heading, the label the reader sees)
     "MAJOR REQUIREMENT NOT MODELLED": (1, "Not in this plan yet (major)"), "MINOR REQUIREMENT NOT MODELLED": (1, "Not in this plan yet (minor)"), "CERTIFICATE REQUIREMENT NOT MODELLED": (1, "Not in this plan yet (certificate)"),
     "OPEN RULE (Registrar)": (2, "Ask the Registrar"), "OPEN RULE": (2, "Ask the Registrar"), "CATALOGUE CONFLICT": (2, "The catalogue disagrees with itself"), "NO CATALOGUE ENTRY": (2, "No catalogue entry"),
     "NOT IN THE 2026-27 CATALOGUE": (2, "Not in the 2026-27 catalogue"), "CATALOGUE YEAR": (2, "Catalogue year"), "OPEN QUESTION": (2, "Open question"), "ASK EDUCATION": (2, "Ask the Education Department"),
-    "SAME TERM": (2, "With student teaching"),
+    "SAME TERM": (2, "With student teaching"), "VARSITY SPORT": (2, "If you play a varsity sport"),
     "YEAR ESTIMATE": (3, "Ran in only one of the last two years"), "ALTERNATE YEARS (ESTIMATE)": (3, "Runs every other year"), "CONFIRM YEAR": (3, "Runs every other year, year unknown"),
     "NOT ON RECENT SCHEDULES": (3, "Not on the last two schedules"), "TERM ESTIMATE": (3, "Term is an estimate"), "RARELY OFFERED": (3, "Rarely offered"), "TERM-LIMITED": (3, "Offered in one term only"), "OPPOSITE TERMS": (3, "Offered in opposite terms"),
     "COURSE AT IVY TECH": (4, "Courses at Ivy Tech"), "EXAM": (4, "Senior exam"), "OFF-CAMPUS / TRAVEL": (4, "Off campus"), "REPEATED COURSE": (4, "Repeated course"),

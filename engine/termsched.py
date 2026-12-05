@@ -62,8 +62,10 @@ def scheduled(c):  # a real catalogue course (not an unnamed item numbered 900 o
     m = re.search(r"\d{3}", c)
     return bool(m) and int(m.group()) < 900
 
-def clock(m): return f"{m // 60}:{m % 60:02d}"
-def meet_text(meets): return "; ".join(f"{d} {clock(a)}-{clock(b)}" for d, a, b in meets) if meets else "time not listed"
+def clock(m, ampm=True): return f"{(m // 60 - 1) % 12 + 1}:{m % 60:02d}" + ((" am" if m < 720 else " pm") if ampm else "")
+def days(d): return d.replace("R", "Th")  # the schedule's R is Thursday
+def meet_text(meets):  # 12-hour times, e.g. "MWF 9:20-10:30 am", "TTh 11:00 am-12:45 pm" (Dec 5 2026: readers misread 14:15 and R)
+    return "; ".join(f"{days(d)} {clock(a, (a < 720) != (b < 720))}-{clock(b)}" for d, a, b in meets) if meets else "time not listed"
 def clash(m1, m2):  # two lists of meetings share a day and overlap in time
     return any(set(d1) & set(d2) and a1 < b2 and a2 < b1 for d1, a1, b1 in m1 for d2, a2, b2 in m2)
 
