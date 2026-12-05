@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v30.html";
+const FORM_URI = "ui://hcplanner/planner-v31.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -236,24 +236,26 @@ async function handle(request) {
         : "part of what this major requires is not in the plan";
       const over = body.free_courses < 0 ? `${body.name}${body.track ? " - " + body.track : ""}: this plan counts ${body.units_used} units, ${-body.free_courses} more than the 35 needed to graduate, so no classes are left for the student's own choice. The advisor notes explain what is counted; the student should ask the advisor how this fits.` : "";
       const mins = (body.major2_name ? ` and ${body.major2_name}${body.track2 ? " - " + body.track2 : ""} (two majors)` : "") + ((body.minor_names || []).length ? ` with the ${body.minor_names.join(" and ")} minor${body.minor_names.length > 1 ? "s" : ""}` : "") + (body.certificate_name ? `${(body.minor_names || []).length ? " and" : " with"} the ${body.certificate_name.replace(" (certificate)", "")} certificate` : "");
-      const needMinor = body.needs_minor ? " This major also needs a minor of 5-6 courses unless the student has a second major or the Teaching Diverse Learners Program; the number shown does not include it. Tell the student to pick a minor in the form." : "";
+      const needMinor = body.needs_minor ? " This major also needs a minor of 5-6 courses unless the student has a second major or the Teaching Diverse Learners Program; the plan holds 5 places for it, shown as Minor course, and the number shown already counts them. Tell the student to pick a minor in the form to see its real courses." : "";
       const heavy = needMinor + (body.needs_overload ? " It fits in four years only with some terms above the normal 4 units (advisor approval, catalogue p.14)." : "");
       const tooMuch = heavy + (body.no_schedule_fit && !(body.over_four_years > 0) ? " No four-year term-by-term schedule fits this course set (load limits, prerequisite order, term limits and the 2026-27 schedule), so none is shown; the student should talk to the advisor about a summer course, an overload or a different choice." : "") + (body.over_four_years > 0 ? ` These programs need about ${body.over_four_years} more units than fit in four years at a normal load, so no four-year schedule is shown; the student should talk to the advisor.` : "");
-      const noDesc = [...new Set(((body.plan_text || "").match(/NO CATALOGUE ENTRY: [A-Z]{2,5} \d{3}/g) || []).map(x => x.slice(20)))];
+      const noDesc = [...new Set(((body.plan_text || "").match(/No catalogue entry: [A-Z]{2,5} \d{3}/g) || []).map(x => x.slice(20)))];
       const certTxt = (body.certificate_name ? ` The ${body.certificate_name.replace(" (certificate)", "")} certificate needs acceptance into the program, co-curricular workshops and a paid internship, which are not in the plan.` : "") + (noDesc.length ? ` ${noDesc.join(", ")} ${noDesc.length > 1 ? "have" : "has"} no course description in the 2026-27 catalogue; the plan counts ${noDesc.length > 1 ? "them" : "it"} as printed, so the student should ask the department.` : "");
       const altTxt = body.if_core_overlap_allowed ? ` If the Registrar allows a major or minor course to also count for the Core, it leaves ${body.if_core_overlap_allowed.free_courses} free courses${body.if_core_overlap_allowed.fits_four_years ? " and fits in four years" : ""}; the plan shown uses the cautious reading.` : "";
       const [ntYear, ntTerm] = String(body.next_term || "1:Fall").split(":");
       const started = (ntYear !== "1" || ntTerm !== "Fall" || (body.completed || []).length || body.transfer_units)
         ? ` Planned from ${ntTerm === "Spring" ? "Spring/May" : ntTerm} of Year ${ntYear}, counting ${(body.completed || []).length} completed course(s)${body.transfer_units ? ` and ${body.transfer_units} transfer unit(s)` : ""}; the term plan shows only what is still to take, and the free-course number counts only the choices still open (other credit, and completed courses that fill no requirement, have used some).` : "";
-      const fewTxt = /^\s*\d+\. FEW COURSES ENTERED: /m.test(body.plan_text || "") ? " Fewer courses were entered than a student at this point has usually taken (see the FEW COURSES ENTERED note); ask the student whether any are missing." : "";
-      const lateTxt = /^\s*\d+\. LATE: /m.test(body.plan_text || "") ? " Some courses are planned later than the catalogue expects (see the LATE notes); the student should ask the advisor." : "";
+      const fewTxt = /^\s*\d+\. Few courses entered: /m.test(body.plan_text || "") ? " Fewer courses were entered than a student at this point has usually taken (see the 'Few courses entered' note); ask the student whether any are missing." : "";
+      const lateTxt = /^\s*\d+\. Planned late: /m.test(body.plan_text || "") ? " Some courses are planned later than the catalogue expects (see the 'Planned late' notes); the student should ask the advisor." : "";
       const headline = (over ? over : upper
         ? `${body.name}${body.track ? " - " + body.track : ""}: AT MOST ${body.free_courses} free courses of 35. This is an upper limit, not an estimate: ${why}, so the real number is lower (see the notes below).${second}`
         : `${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} free courses of 35.`).replace(`${body.name}${body.track ? " - " + body.track : ""}:`, `${body.name}${body.track ? " - " + body.track : ""}${mins}:`) + started + fewTxt + lateTxt + tooMuch + altTxt + certTxt;
       const overlap = args.major_knowledge_overlap === true
         ? "\n\nThis number may be higher than you will get. It assumes one course can count toward both the major and a Core Knowledge area, and the catalogue does not say whether that is allowed."
         : "";
-      return text(`${headline}${overlap}\n\n${body.plan_text}`, body);
+      // unnamed courses are shown by name, never by a made-up number such as INS 901 (Dec 4 2026)
+      const shown = Object.entries(body.labels || {}).reduce((t, [c, l]) => t.replace(new RegExp(`\\b${c}\\b`, "g"), l), body.plan_text || "");
+      return text(`${headline}${overlap}\n\n${shown}`, body);
     });
   }, { serverInfo: { name: "hcplanner", version: "0.1.0" }, instructions: INSTRUCTIONS });
   return handler(request);

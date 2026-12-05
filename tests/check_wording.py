@@ -45,8 +45,20 @@ def lines(c):
     whole = [l for l in t.split("\n") if any(re.search(b_, clean(l)) for b_ in BAD)]  # flags, paths and ids are banned anywhere in the text
     return c, st, ns + head + whole
 
+def label_lookups():
+    """The form and the ChatGPT reply look for some notes by label (banners such as 'Planned late'). Every label they look for
+    must be one the planner prints (Dec 4 2026: renaming the labels silently removed four banners)."""
+    eng = open("engine/optimize.py").read()
+    printed = set(re.findall(r'": \(\d, "([^"]+)"\)', eng))
+    out = []
+    for f in ("web/planner-widget.js", "app/api/mcp/route.js"):
+        for lab in re.findall(r"/\^(?:\\s\*\\d\+\\\. )?([A-Z][A-Za-z][^:/]*): ", open(f).read()) + re.findall(r"/([A-Z][A-Za-z][^:/]*): \[A-Z\]", open(f).read()):
+            if lab not in printed and lab != "STATUS": out.append(f"{f} looks for notes labelled '{lab}', but the planner prints no such label")
+    return out
+
 def main():
-    probs = []
+    probs = label_lookups()
+    print("label lookups checked:", "problems" if probs else "all found")
     with Pool(2) as p:
         for c, st, ls in p.imap_unordered(lines, cases()):
             for l in map(clean, ls):

@@ -37,17 +37,20 @@
   {
    "dept": "MRS",
    "label": "Medieval-Renaissance course from the department's list",
-   "units": 1.0
+   "units": 1.0,
+   "short": "Medieval-Renaissance course"
   },
   {
    "dept": "MRS",
    "label": "Medieval-Renaissance course from the department's list",
-   "units": 1.0
+   "units": 1.0,
+   "short": "Medieval-Renaissance course"
   },
   {
    "dept": "MRS",
    "label": "Medieval-Renaissance course from the department's list",
-   "units": 1.0
+   "units": 1.0,
+   "short": "Medieval-Renaissance course"
   }
  ],
  "not_with_majors": [

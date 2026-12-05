@@ -143,7 +143,7 @@ major = {**major, "unparsed": [u for u in major.get("unparsed", []) if not _waiv
 MINOR_TO_CHOOSE = next((u for u in major["unparsed"] if u.get("text", "").lower().startswith("minor")), None)
 if MINOR_TO_CHOOSE:
     major = {**major, "unparsed": [u for u in major["unparsed"] if u is not MINOR_TO_CHOOSE],
-             "placeholders": major.get("placeholders", []) + [{"dept": "MINOR", "label": "one of its 5-6 courses", "units": 1.0, "minor_to_choose": True}] * 5}
+             "placeholders": major.get("placeholders", []) + [{"dept": "MINOR", "label": "one course of the minor you choose (5-6 courses)", "short": "Minor course", "units": 1.0, "minor_to_choose": True}] * 5}
 if MAJOR2: MAJOR2 = {**MAJOR2, "unparsed": [u for u in MAJOR2["unparsed"] if not (u.get("text", "").lower().startswith(("minor", "paired content major")))]}
 A1 = "--no-major-knowledge-overlap" not in sys.argv
 A2 = "--multi-knowledge" not in sys.argv  # default: one Knowledge area per course; --multi-knowledge lets one course fill two (e.g. LA and HS)
@@ -1037,11 +1037,15 @@ for _d in sorted(_mj_wl):
     _lv = sorted(level(c) for c, *_ in rows if dept(c) == _d and "WL" in areas(c))
     if _lv and _lv[0] >= 200 and not any(c == f"{_d} 115" for c, *_ in rows):
         notes.append(f"PLACEMENT ASSUMED: the {_d} courses in this plan start at the {_lv[0]}-level. The catalogue sets a student's starting {_d} course by placement test. A student who places lower must add beginning or intermediate {_d} courses, which lowers the free-course figure.")
+_pick = {}  # unnamed courses to choose, by the name the student sees and the catalogue's wording
+for c in (c for c, *_ in rows if c in PH and not PH[c].get("minor_to_choose")):  # the minor's places are explained in MINOR TO CHOOSE
+    _pick.setdefault((PH[c]["short"], PH[c]["label"]), []).append(c)
+if _pick:
+    notes.append("COURSE TO CHOOSE: the catalogue names no course number for these; choose each one with the department: "
+                 + "; ".join(f"{len(cs)} courses shown as '{sh}' ({lb})" if len(cs) > 1 else f"'{sh}' ({lb})" for (sh, lb), cs in _pick.items()) + ".")
 for c, u, ms, ks, sk, conf in rows:
-    if c in PH and PH[c].get("minor_to_choose"): continue  # explained once, in MINOR TO CHOOSE
-    if c in PH:
-        notes.append(f"COURSE TO CHOOSE: {c} stands for '{PH[c]['label']}'; the catalogue names no course, so choose it with the department.")
-    elif c in _AWAY:
+    if c in PH: continue
+    if c in _AWAY:
         notes.append(f"COURSE AT IVY TECH: {c} is an Ivy Tech course the catalogue names as a cognate for this major; it is taken there and has no Hanover course description.")
     elif c in NODESC or (c not in CATALOGUE_COURSES and c != "FY 101"):
         notes.append(f"NO CATALOGUE ENTRY: {c} is named by a program in this plan but has no course description in the 2026-27 catalogue (units assumed 1.0). Confirm with the Registrar that it is offered.")
@@ -1063,9 +1067,8 @@ if major.get("id") == "education-secondary-ba" and MAJOR2:
 if major.get("id") == "education-secondary-ba" and not MAJOR2:
     notes.append("SECOND MAJOR REQUIRED: the catalogue says 'A dual major in a liberal arts teaching content is required' for Secondary Education (p.93) and for certification (p.92). Choose it as the second major on the form: it is not in this plan, and its own teaching requirements are not either (for example, Mathematics candidates must include MAT 339, p.138). HCplanner plans the licensure versions of this major only.")
 if MINOR_TO_CHOOSE:
-    _mc = ", ".join(c_ for c_ in PH if PH[c_].get("minor_to_choose"))
     notes.append(f"MINOR TO CHOOSE: this major requires a minor in an approved liberal arts area, 5-6 courses depending on the area (catalogue p.93). "
-                 f"This plan holds 5 places for it ({_mc}, shown as 'minor course'), so the classes of your own choice are already reduced. "
+                 "This plan holds 5 places for it, shown as 'Minor course', so the classes of your own choice are already reduced. "
                  "Choose the minor on the form to see its real courses; a 6-course minor needs one more class. "
                  "No minor is needed with a second major or the Teaching Diverse Learners courses (other versions of this major on the form).")
 for u in major.get("unparsed", []):
@@ -1300,6 +1303,17 @@ if sched_rows is None and not PATHWAY: _why.insert(0, "no four-year schedule fit
 if 35 - used < 0: _why = [f"{used - 35:g} units over the 35"] + [w_ for w_ in _why if w_ != "more than 35 units"]
 if any("not the expected year" in n for n in _merged): _why.append("a course planned in a year it may not run (see 'Courses whose term may change')")
 _todo = [f"'{h_}'" for h_ in _H[:2] if _sections[h_]]
+# The name each unnamed course is shown under (Dec 4 2026, owner: Hanover has no INS 901): its short name, numbered in the
+# order the plan takes them when a program has several ("Focus course 1 of 4"). The code stays inside the planner.
+_when = {}
+for i_, ((kind_, yr_, cal_), here_, fr_) in enumerate(sched_rows or []):
+    for c_ in here_: _when.setdefault(re.sub(r" \(\d+/\d+\)$", "", c_), i_)
+for r_ in PW_ROWS:
+    for c_ in r_["courses"]: _when.setdefault(c_, 100 + 3 * r_["year"] + ["Fall", "Winter", "Spring/May"].index(r_["kind"]))
+_grp = {}
+for c_ in sorted(PH, key=lambda c_: (_when.get(c_, 999), c_)): _grp.setdefault((PH[c_]["program"], PH[c_]["short"]), []).append(c_)
+for (_, sh_), cs_ in _grp.items():
+    for i_, c_ in enumerate(cs_): print(f"SHOWN AS {c_}: {sh_}" + (f" {i_ + 1} of {len(cs_)}" if len(cs_) > 1 else ""))
 print("\nADVISOR NOTES")
 print("STATUS: " + ("At risk: " + "; ".join(dict.fromkeys(_why)) + "." if _why else "Nothing blocks this plan.") + (f" Start with the notes under {' and '.join(_todo)}." if _todo else ""))
 _i = 0

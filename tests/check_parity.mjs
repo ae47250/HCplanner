@@ -21,6 +21,8 @@ const SAMPLES = [
   { major: "business-ba", track: "Finance", math: "calc", entry_year: 2027, minors: ["economics-minor"] },
   { major: "history-ba", math: "basic", entry_year: 2026, minors: ["asian-studies-minor", "race-and-ethnic-studies-minor"] },
   { major: "music-ba", math: "basic", entry_year: 2026 },
+  { major: "international-studies-ba", math: "basic", entry_year: 2026 },
+  { major: "education-elementary-ba", track: "K-6 licensure", math: "basic", entry_year: 2026 },
   { major: "theatre-ba", math: "precalc", entry_year: 2028 },
   { major: "education-elementary-ba", track: "K-6 licensure", math: "basic", entry_year: 2026, minors: ["history-minor"] },
   { major: "education-secondary-ba", track: "5-12 licensure", math: "basic", entry_year: 2026 },
@@ -99,8 +101,10 @@ for (const s of SAMPLES) {
     const num = String(b.free_courses);
     if (b.free_courses >= 0 && !first.includes(num)) problems.push(`b: tool's first line does not show ${num}: "${first.slice(0, 120)}"`);
     if (b.free_courses >= 0 && /AT MOST/.test(first) !== Boolean(b.free_courses_is_overestimate)) problems.push(`b: tool says AT MOST=${/AT MOST/.test(first)} but upper limit=${b.free_courses_is_overestimate}`);
-    // c
-    if (!txt.includes(b.plan_text)) problems.push("c: tool text does not contain the whole plan text");
+    // c (unnamed courses appear by name, "Focus course 1 of 4", never by the internal code)
+    const named = (t) => Object.entries(b.labels || {}).reduce((x, [c, l]) => x.replace(new RegExp(`\\b${c}\\b`, "g"), l), t);
+    if (!txt.includes(named(b.plan_text))) problems.push("c: tool text does not contain the whole plan text");
+    if (/\b[A-Z]{2,5} 9\d\d\b/.test(txt)) problems.push(`c: tool text shows an internal course code: ${txt.match(/\b[A-Z]{2,5} 9\d\d\b/)[0]}`);
     // d
     const html = renderForm(R, { math_placement: s.math, entry_year: s.entry_year, next_year: s.next_year, next_term: s.next_term, completed: s.completed, transfer_units: s.transfer_units });
     const shown = strip(html);
@@ -115,7 +119,8 @@ for (const s of SAMPLES) {
     const missing = inSchedule.filter(c => !shown.includes(c) && !/ 9\d\d$/.test(c));
     if (/No term plan|No four-year schedule|no four-year schedule/.test(b.plan_text) === false && missing.length) problems.push(`d: form leaves out ${missing.slice(0, 6).join(", ")}`);
     const { notes } = planFacts(b.plan_text);
-    const lostNotes = notes.filter(n => !shown.includes(n.replace(/\s+/g, " ").slice(0, 80)));
+    const lostNotes = notes.filter(n => !shown.includes(named(n).replace(/\s+/g, " ").slice(0, 80)));
+    if (/\b[A-Z]{2,5} 9\d\d\b/.test(shown)) problems.push(`d: form shows an internal course code: ${shown.match(/\b[A-Z]{2,5} 9\d\d\b/)[0]}`);
     if (lostNotes.length) problems.push(`d: form leaves out ${lostNotes.length} of ${notes.length} advisor notes, e.g. "${lostNotes[0].slice(0, 90)}"`);
     if (!notes.length && /ADVISOR NOTES/.test(b.plan_text)) problems.push("d: plan has an ADVISOR NOTES heading but no numbered notes were found");
   }

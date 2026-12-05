@@ -25,12 +25,14 @@
   {
    "dept": "MUS",
    "label": "four terms of lessons in one applied area (0.25 unit each)",
-   "units": 1.0
+   "units": 1.0,
+   "short": "Lessons"
   },
   {
    "dept": "MUS",
    "label": "four terms of ensemble (0.25 unit each)",
-   "units": 1.0
+   "units": 1.0,
+   "short": "Ensemble"
   }
  ],
  "not_with_majors": [

@@ -268,13 +268,14 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     titles = course_titles(re.findall(r"^([A-Z]{2,5} \d{3}[A-Z]?)\s", r.stdout, re.M))
     for code, lab in re.findall(r"^PLACEHOLDER ([A-Z]{2,5} \d{3}): (.*)$", r.stdout, re.M):
         titles[code] = lab
+    labels = dict(re.findall(r"^SHOWN AS ([A-Z]{2,5} \d{3}): (.*)$", r.stdout, re.M))  # unnamed courses: the name a reader sees ("Focus course 1 of 4")
     over = re.search(r"need about ([\d.]+) more Fall/Winter units", r.stdout)
     overload = "some terms above the normal 4 units" in r.stdout
     has_terms = bool(re.search(r"^\s+Year 1 Fall", r.stdout, re.M))
     if overload or has_terms: over = None  # a four-year term plan exists (perhaps with heavier terms or a few units past 35)
     beyond35 = re.search(r"this plan totals about ([\d.]+) units", r.stdout)
     minor_names = [json.load(open(MINORS[m]))["name"] for m in minors]
-    plan_text = "\n".join(l for l in r.stdout.split("\n") if not l.startswith(("Running HiGHS", "Includes third-party")))
+    plan_text = "\n".join(l for l in r.stdout.split("\n") if not l.startswith(("Running HiGHS", "Includes third-party", "PLACEHOLDER ", "SHOWN AS ")))
     if hs_language in LANG_NOTES and re.search(r"^ADVISOR NOTES\s*$", plan_text, re.M):
         plan_text = add_note(plan_text, "Do before you register", LANG_NOTES[hs_language])
     plan_text = plan_text.replace("--multi-knowledge", "multi_knowledge = true")
@@ -302,7 +303,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
                  "major2": major2, "major2_name": spec2.get("name", major2) if spec2 else None, "track2": track2,
                  "requires_second_major": major == "education-secondary-ba" and not major2,
                  "free_courses_is_overestimate": unmodelled > 0 or minor_unmodelled > 0 or (major == "education-secondary-ba" and not major2),
-                 "titles": titles, "checked_by_oracle": True, "minors": minors, "minor_names": minor_names,
+                 "titles": titles, "labels": labels, "checked_by_oracle": True, "minors": minors, "minor_names": minor_names,
                  "certificate": certificate, "certificate_name": json.load(open(CERTS[certificate]))["name"] if certificate else None,
                  "over_four_years": float(over.group(1)) if over else 0, "no_schedule_fit": "no four-year placement satisfies" in r.stdout, "needs_overload": overload,
                  "needs_minor": (not minors) and major in AUTO and major not in HAND and any(u.get("text", "").lower().startswith("minor") and u.get("groupId") not in {sl.get("source") for sl in ((json.load(open(AUTO[major])).get("tracks") or {}).get(track) or [])} for u in json.load(open(AUTO[major])).get("unparsed", [])), "total_units_beyond_35": float(beyond35.group(1)) if beyond35 else None, "hs_language": hs_language if hs_language in LANG_NOTES else None,

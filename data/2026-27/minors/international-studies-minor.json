@@ -158,17 +158,20 @@
   {
    "dept": "INS",
    "label": "International Studies course approved by the department",
-   "units": 1.0
+   "units": 1.0,
+   "short": "International Studies course"
   },
   {
    "dept": "INS",
    "label": "International Studies course approved by the department",
-   "units": 1.0
+   "units": 1.0,
+   "short": "International Studies course"
   },
   {
    "dept": "INS",
    "label": "International Studies course approved by the department (one of the three at the 300 level or above)",
-   "units": 1.0
+   "units": 1.0,
+   "short": "International Studies course"
   }
  ],
  "not_with_majors": [

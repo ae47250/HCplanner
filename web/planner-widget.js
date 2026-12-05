@@ -261,6 +261,11 @@ function courseKinds(planText) {
   return kinds;
 }
 
+// Unnamed courses are shown by name ("Focus course 1 of 4"), never by the planner's internal code (INS 901), which Hanover
+// does not have (Dec 4 2026). LABELS comes from the planner; it is set for each plan in render().
+let LABELS = {};
+const shown = (c) => LABELS[c] || c;
+const shownText = (s) => String(s).replace(/\b[A-Z]{2,5} 9\d\d\b/g, shown);
 function yearBlock(rows, y, startYear, kinds) {
   const r = rows.filter((x) => x.year === y);
   if (!r.length) return "";
@@ -274,15 +279,15 @@ function yearBlock(rows, y, startYear, kinds) {
     const d = x.detail || { sections: {}, labs: new Set() };
     const chips = x.courses.filter((c) => !lesson(c)).map((c) => {
       const sec = d.sections[c];
-      const label = /^MINOR 9\d\d$/.test(c) ? "minor course" : c + (d.labs.has(c) ? " + lab" : "") + (sec ? ` · ${sec.split(" + lab ")[0]}` : "");
+      const label = shown(c) + (d.labs.has(c) ? " + lab" : "") + (sec ? ` · ${sec.split(" + lab ")[0]}` : "");
       const tip = sec ? `Section ${sec} (one choice with no time clash, from the final 2026-27 schedule)` : d.labs.has(c) ? "Includes a lab: register for one lab section that goes with your lecture section" : "";
       return `<span class="chip ${kindOf(c)}"${tip ? ` title="${esc(tip)}"` : ""}>${esc(label)}</span>`;
     });
-    if (parts.length) {
-      const k = kinds[parts[0].match(piece)[1]] || "major";
-      chips.push(`<span class="chip ${k}" title="${esc(parts.join(", "))}">Lessons/ensemble ${(parts.length * 0.25).toFixed(2).replace(/0$/, "")}</span>`);
+    for (const p of parts) {  // one chip per lesson or ensemble term: "Main-area lessons", "Ensemble" (0.25 unit each)
+      const b = p.match(piece)[1];
+      chips.push(`<span class="chip ${kinds[b] || "major"}" title="${esc(shown(b) + ", term " + p.match(piece)[2] + " of " + p.match(piece)[3] + ", 0.25 unit")}">${esc(shown(b))}</span>`);
     }
-    for (let i = 0; i < x.free; i++) chips.push(`<span class="chip free">your choice</span>`);
+    for (let i = 0; i < x.free; i++) chips.push(`<span class="chip free">Your choice</span>`);
     const labLines = Object.entries(d.sections).filter(([, v]) => / \+ lab /.test(v)).map(([c, v]) => `${c} lab ${v.split(" + lab ")[1]}`);
     const labNote = labLines.length ? `<div class="muted labs">${esc(labLines.join(" · "))}</div>` : "";
     return `<div class="term"><span class="tn">${x.term}</span><span class="chips">${chips.join("")}${labNote}</span></div>`;
@@ -296,7 +301,7 @@ function noteLines(planText) {
   return i < 0 ? [] : planText.slice(i).split("\n").slice(1).filter((l) => l.trim());
 }
 function notes(planText) {
-  return noteLines(planText).filter((l) => /^\s*\d+\.\s/.test(l)).map((l) => l.replace(/^\s*\d+\.\s*/, "").trim());
+  return noteLines(planText).filter((l) => /^\s*\d+\.\s/.test(l)).map((l) => shownText(l.replace(/^\s*\d+\.\s*/, "").trim()));
 }
 function noteGroups(planText) {
   const out = { status: "", groups: [] };
@@ -304,7 +309,7 @@ function noteGroups(planText) {
     if (/^STATUS: /.test(l)) out.status = l.slice(8);
     else if (/^\s*\d+\.\s/.test(l)) {
       if (!out.groups.length) out.groups.push({ head: "", items: [] });
-      out.groups[out.groups.length - 1].items.push(l.replace(/^\s*\d+\.\s*/, "").trim());
+      out.groups[out.groups.length - 1].items.push(shownText(l.replace(/^\s*\d+\.\s*/, "").trim()));
     } else out.groups.push({ head: l.trim(), items: [] });
   }
   out.groups = out.groups.filter((g) => g.items.length);
@@ -317,7 +322,7 @@ function courseList(d, kinds) {
   if (!codes.length) return "";
   const done = new Set(String(d.completed || "").split(",").map((x) => x.trim().toUpperCase()).filter(Boolean));
   const label = { major: "Major", minor: "Minor", cert: "Certificate", core: "Core", free: "Your choice (counts toward the 35)" };
-  const row = (c) => /^MINOR 9\d\d$/.test(c) ? `<tr><td class="t">minor course</td><td>one course of the minor you choose (5-6 courses)</td><td class="muted">Minor</td></tr>` : `<tr><td class="t">${esc(c)}</td><td>${esc(t[c] || "")}</td><td class="muted">${label[kinds[c]]}${done.has(c) ? " · done" : ""}</td></tr>`;
+  const row = (c) => `<tr><td class="t">${esc(shown(c))}</td><td>${esc(t[c] || "")}</td><td class="muted">${label[kinds[c]]}${done.has(c) ? " · done" : ""}</td></tr>`;
   const order = (k) => codes.filter((c) => kinds[c] === k);
   return `<details><summary>Course names (${codes.length})</summary><table>${order("major").concat(order("minor"), order("cert"), order("core"), order("free")).map(row).join("")}</table></details>`;
 }
@@ -334,6 +339,7 @@ function render(result, args) {
     $("out").innerHTML = `<p class="err">${esc(msg)}</p>`;
     return;
   }
+  LABELS = d.labels || {};
   const upper = d.free_courses_is_overestimate;
   const rows = termRows(d.plan_text || "");
   const ns = notes(d.plan_text || "");
@@ -345,7 +351,7 @@ function render(result, args) {
   const kinds = courseKinds(d.plan_text || "");
   const away = awayBlock(d.plan_text || ""), left = notPlaced(d.plan_text || "");
   const awayHtml = away ? `<div class="year"><div class="yh">Years ${away.from}–${away.to} <span class="muted">${esc(away.where)}, ${args.entry_year + away.from - 1}–${String(args.entry_year + away.to).slice(2)}</span></div><div class="term"><span class="chips"><span class="chip major" style="white-space:normal">${esc(away.text)}</span></span></div></div>` : "";
-  const leftHtml = left.length ? `<div class="year"><div class="yh">Not yet placed</div><div class="term"><span class="chips">${left.map((c) => `<span class="chip ${kinds[c] || "core"}">${esc(c)}</span>`).join("")}</span></div><div class="muted">These do not fit in the Hanover terms at a normal load. See the warning above.</div></div>` : "";
+  const leftHtml = left.length ? `<div class="year"><div class="yh">Not yet placed</div><div class="term"><span class="chips">${left.map((c) => `<span class="chip ${kinds[c] || "core"}">${esc(shown(c))}</span>`).join("")}</span></div><div class="muted">These do not fit in the Hanover terms at a normal load. See the warning above.</div></div>` : "";
   const years = [1, 2, 3, 4].map((y) => (away && y === away.from ? awayHtml : "") + yearBlock(rows, y, args.entry_year, kinds)).join("") + leftHtml;
   $("out").innerHTML = `
     ${d.if_core_overlap_allowed ? `<div class="warn">Read the cautious way (a major or minor course does not also count for the Core), this plan ${Number(d.free_courses) < 0 ? "needs more than 35 units" : "does not fit in four years"}. If the Registrar allows a course to count for both, it leaves ${esc(d.if_core_overlap_allowed.free_courses)} classes of your choice${d.if_core_overlap_allowed.fits_four_years ? " and fits in four years" : ""}. Ask your advisor which rule applies.</div>` : ""}
@@ -354,9 +360,9 @@ function render(result, args) {
       : `<p class="big">${upper ? "At most " : ""}${esc(d.free_courses)} of 35 <span class="bigsub">classes are your choice</span></p>`}
     ${(() => { const fr = Math.round((Number(d.free_courses) % 1) * 100) / 100; return fr > 0 ? `<p class="muted">The extra ${String(fr).replace(/^0/, "")} is room for short part-unit classes, such as fitness or music.</p>` : ""; })()}
     ${(d.completed || []).length || d.transfer_units || (d.transfer_core || []).length ? `<div class="warn">Counted as done: ${esc((d.completed || []).join(", ") || "none")}${d.transfer_units ? ` plus ${esc(d.transfer_units)} unit(s) of other credit` : ""}${(d.transfer_core || []).length ? `, and ${esc(d.transfer_core.length)} unit(s) of transfer credit filling Core areas (${esc(d.transfer_core.join(", "))})` : ""}. The plan below shows only what is still to take, and the number above counts only the choices you still have.</div>` : ""}
-    ${ns.some((x) => /^FEW COURSES ENTERED: /.test(x)) ? `<div class="warn">${esc(ns.find((x) => /^FEW COURSES ENTERED: /.test(x)).replace(/^FEW COURSES ENTERED: /, ""))}</div>` : ""}
-    ${ns.some((x) => /^AT LEAST HALF AT HANOVER: /.test(x)) ? `<div class="warn">${esc(ns.find((x) => /^AT LEAST HALF AT HANOVER: /.test(x)).replace(/^AT LEAST HALF AT HANOVER: /, ""))}</div>` : ""}
-    ${ns.some((x) => /^PATHWAY ROOM: /.test(x)) ? `<div class="warn">${esc(ns.find((x) => /^PATHWAY ROOM: /.test(x)).replace(/^PATHWAY ROOM: /, ""))}</div>` : ""}
+    ${ns.some((x) => /^Few courses entered: /.test(x)) ? `<div class="warn">${esc(ns.find((x) => /^Few courses entered: /.test(x)).replace(/^Few courses entered: /, ""))}</div>` : ""}
+    ${ns.some((x) => /^At least half at Hanover: /.test(x)) ? `<div class="warn">${esc(ns.find((x) => /^At least half at Hanover: /.test(x)).replace(/^At least half at Hanover: /, ""))}</div>` : ""}
+    ${ns.some((x) => /^Courses that do not fit yet: /.test(x)) ? `<div class="warn">${esc(ns.find((x) => /^Courses that do not fit yet: /.test(x)).replace(/^Courses that do not fit yet: /, ""))}</div>` : ""}
     ${away ? `<div class="warn">Year 1 is a suggested order: the catalogue lists these courses but not when to take them. Confirm it with the Nursing director.</div>` : ""}
     ${ns.some((x) => /^Planned late: /.test(x)) ? `<div class="warn">Some courses are planned later than the catalogue expects (see 'Planned late' in the fine print). Ask your advisor what this means for you.</div>` : ""}
     ${upper ? `<div class="warn">This planner doesn't include every requirement for this major yet. Expect fewer choices than shown.</div>` : ""}
@@ -367,7 +373,7 @@ function render(result, args) {
     ${Number(d.over_four_years) > 0 ? `<div class="warn">These programs need about ${esc(d.over_four_years)} more units than fit in four years at a normal load. Talk to your advisor: it can mean an overload, a summer course, or dropping a minor.</div>` : ""}
     ${d.requires_second_major ? `<div class="warn">This major also needs a second major in a teaching subject. Pick it under Second major to see the real number.</div>` : ""}
     ${d.certificate_name ? `<div class="warn">${esc(d.certificate_name.replace(" (certificate)", ""))} certificate: you must be accepted into the program, and it also needs co-curricular workshops and a paid internship, which are not in this plan.</div>` : ""}
-    ${(() => { const nc = [...new Set(((d.plan_text || "").match(/NO CATALOGUE ENTRY: [A-Z]{2,5} \d{3}/g) || []).map((x) => x.slice(20)))]; return nc.length ? `<div class="warn">${esc(nc.join(", "))} ${nc.length > 1 ? "have" : "has"} no course description in the 2026-27 catalogue. The plan counts ${nc.length > 1 ? "them" : "it"} as the program prints ${nc.length > 1 ? "them" : "it"}; ask the department what to take.</div>` : ""; })()}
+    ${(() => { const nc = [...new Set(((d.plan_text || "").match(/No catalogue entry: [A-Z]{2,5} \d{3}/g) || []).map((x) => x.slice(20)))]; return nc.length ? `<div class="warn">${esc(nc.join(", "))} ${nc.length > 1 ? "have" : "has"} no course description in the 2026-27 catalogue. The plan counts ${nc.length > 1 ? "them" : "it"} as the program prints ${nc.length > 1 ? "them" : "it"}; ask the department what to take.</div>` : ""; })()}
     ${rows.length ? `<div class="legend"><span class="chip major">Major</span>${Object.values(kinds).includes("minor") ? '<span class="chip minor">Minor</span>' : ""}${Object.values(kinds).includes("cert") ? '<span class="chip cert">Certificate</span>' : ""}<span class="chip core">Core</span><span class="chip free">your choice</span></div>` + years
       : /No term plan: this pathway has its own sequence/.test(d.plan_text || "")
         ? `<div class="warn">This program has its own course sequence, so no term-by-term plan is shown. See the notes below and ask your advisor.</div>`

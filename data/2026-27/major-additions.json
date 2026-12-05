@@ -35,7 +35,8 @@
     "units": 1.0,
     "tracks": [
      "Classics: Archaeology and History"
-    ]
+    ],
+    "short": "300-level ancient course"
    },
    {
     "dept": "CLA",
@@ -43,7 +44,8 @@
     "units": 1.0,
     "tracks": [
      "Classics: Archaeology and History"
-    ]
+    ],
+    "short": "300-level ancient course"
    },
    {
     "dept": "CLA",
@@ -51,7 +53,8 @@
     "units": 1.0,
     "tracks": [
      "Classics: Archaeology and History"
-    ]
+    ],
+    "short": "Classics course"
    },
    {
     "dept": "CLA",
@@ -59,7 +62,8 @@
     "units": 1.0,
     "tracks": [
      "Classics: Archaeology and History"
-    ]
+    ],
+    "short": "Classics course"
    },
    {
     "dept": "CLA",
@@ -67,7 +71,8 @@
     "units": 1.0,
     "tracks": [
      "Classics: Archaeology and History"
-    ]
+    ],
+    "short": "Classics course"
    },
    {
     "dept": "CLA",
@@ -75,7 +80,8 @@
     "units": 1.0,
     "tracks": [
      "Classics: Language and Literature"
-    ]
+    ],
+    "short": "Classics course"
    },
    {
     "dept": "CLA",
@@ -83,7 +89,8 @@
     "units": 1.0,
     "tracks": [
      "Classics: Language and Literature"
-    ]
+    ],
+    "short": "Classics course"
    },
    {
     "dept": "CLA",
@@ -91,7 +98,8 @@
     "units": 1.0,
     "tracks": [
      "Classics: Language and Literature"
-    ]
+    ],
+    "short": "Classics course"
    },
    {
     "dept": "CLA",
@@ -99,7 +107,8 @@
     "units": 1.0,
     "tracks": [
      "Classics: Language and Literature"
-    ]
+    ],
+    "short": "Classics course"
    }
   ]
  },
@@ -205,7 +214,17 @@
      "ENG"
     ],
     "max_100_level": 1,
-    "max_from": {"courses": ["ENG 243", "ENG 244", "ENG 245", "ENG 246", "ENG 247"], "n": 1, "source": "Literary Studies Track: 'not less than three or more than four of the following: 243, 244, 245, 246 and 247' (three come from the two survey lines, so at most one more; blind review Dec 3 2026)"},
+    "max_from": {
+     "courses": [
+      "ENG 243",
+      "ENG 244",
+      "ENG 245",
+      "ENG 246",
+      "ENG 247"
+     ],
+     "n": 1,
+     "source": "Literary Studies Track: 'not less than three or more than four of the following: 243, 244, 245, 246 and 247' (three come from the two survey lines, so at most one more; blind review Dec 3 2026)"
+    },
     "label": "other English courses to reach ten",
     "source": "english-ba:62",
     "tracks": [
@@ -371,22 +390,26 @@
    {
     "dept": "INS",
     "label": "focus course approved by the department (two of the four at the 300 level or above)",
-    "units": 1.0
+    "units": 1.0,
+    "short": "Focus course"
    },
    {
     "dept": "INS",
     "label": "focus course approved by the department (two of the four at the 300 level or above)",
-    "units": 1.0
+    "units": 1.0,
+    "short": "Focus course"
    },
    {
     "dept": "INS",
     "label": "focus course approved by the department (two of the four at the 300 level or above)",
-    "units": 1.0
+    "units": 1.0,
+    "short": "Focus course"
    },
    {
     "dept": "INS",
     "label": "focus course approved by the department (two of the four at the 300 level or above)",
-    "units": 1.0
+    "units": 1.0,
+    "short": "Focus course"
    }
   ]
  },
@@ -402,27 +425,32 @@
    {
     "dept": "MRS",
     "label": "Medieval-Renaissance course from the committee's list",
-    "units": 1.0
+    "units": 1.0,
+    "short": "Medieval-Renaissance course"
    },
    {
     "dept": "MRS",
     "label": "Medieval-Renaissance course from the committee's list",
-    "units": 1.0
+    "units": 1.0,
+    "short": "Medieval-Renaissance course"
    },
    {
     "dept": "MRS",
     "label": "Medieval-Renaissance course from the committee's list",
-    "units": 1.0
+    "units": 1.0,
+    "short": "Medieval-Renaissance course"
    },
    {
     "dept": "MRS",
     "label": "Medieval-Renaissance course from the committee's list",
-    "units": 1.0
+    "units": 1.0,
+    "short": "Medieval-Renaissance course"
    },
    {
     "dept": "MRS",
     "label": "Medieval-Renaissance course from the committee's list",
-    "units": 1.0
+    "units": 1.0,
+    "short": "Medieval-Renaissance course"
    }
   ]
  },
@@ -453,17 +481,20 @@
    {
     "dept": "MUS",
     "label": "applied lessons in your major area: every Fall and Winter term, eight terms at 0.25 unit (catalogue: six to eight terms; planned at eight so lessons continue through the senior recital, MUS 471)",
-    "units": 2.0
+    "units": 2.0,
+    "short": "Main-area lessons"
    },
    {
     "dept": "MUS",
     "label": "applied lessons in a minor area: four terms at 0.25 unit",
-    "units": 1.0
+    "units": 1.0,
+    "short": "Second-area lessons"
    },
    {
     "dept": "MUS",
     "label": "ensemble: six terms at 0.25 unit (catalogue: six to eight terms)",
-    "units": 1.5
+    "units": 1.5,
+    "short": "Ensemble"
    }
   ]
  },
