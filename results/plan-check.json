@@ -33,7 +33,7 @@
    "no_w1_first_fall": false,
    "units": 20.75,
    "free": 14.25,
-   "secs": 0.8,
+   "secs": 0.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -45,7 +45,7 @@
    "no_w1_first_fall": true,
    "units": 30.25,
    "free": 4.75,
-   "secs": 2.9,
+   "secs": 6.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -57,7 +57,7 @@
    "no_w1_first_fall": true,
    "units": 22.75,
    "free": 12.25,
-   "secs": 1.0,
+   "secs": 0.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -66,10 +66,10 @@
    "plan": "biology-bs",
    "solved": true,
    "wl_not_year1_fall_winter": false,
-   "no_w1_first_fall": true,
+   "no_w1_first_fall": false,
    "units": 31.25,
    "free": 3.75,
-   "secs": 2.9,
+   "secs": 1.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -81,7 +81,7 @@
    "no_w1_first_fall": false,
    "units": 22.75,
    "free": 12.25,
-   "secs": 1.1,
+   "secs": 0.6,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -93,7 +93,7 @@
    "no_w1_first_fall": false,
    "units": 25.25,
    "free": 9.75,
-   "secs": 0.9,
+   "secs": 0.6,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -105,7 +105,7 @@
    "no_w1_first_fall": false,
    "units": 24.75,
    "free": 10.25,
-   "secs": 1.0,
+   "secs": 0.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -117,7 +117,7 @@
    "no_w1_first_fall": false,
    "units": 24.75,
    "free": 10.25,
-   "secs": 0.9,
+   "secs": 0.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -129,7 +129,7 @@
    "no_w1_first_fall": false,
    "units": 24.75,
    "free": 10.25,
-   "secs": 0.9,
+   "secs": 0.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -141,7 +141,7 @@
    "no_w1_first_fall": false,
    "units": 24.75,
    "free": 10.25,
-   "secs": 1.0,
+   "secs": 0.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -153,7 +153,7 @@
    "no_w1_first_fall": false,
    "units": 24.25,
    "free": 10.75,
-   "secs": 0.9,
+   "secs": 0.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -165,7 +165,7 @@
    "no_w1_first_fall": false,
    "units": 26.25,
    "free": 8.75,
-   "secs": 2.8,
+   "secs": 4.8,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -177,7 +177,7 @@
    "no_w1_first_fall": false,
    "units": 30.25,
    "free": 4.75,
-   "secs": 2.8,
+   "secs": 5.6,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -189,7 +189,7 @@
    "no_w1_first_fall": false,
    "units": 23.25,
    "free": 11.75,
-   "secs": 0.5,
+   "secs": 0.4,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -201,7 +201,7 @@
    "no_w1_first_fall": false,
    "units": 23.25,
    "free": 11.75,
-   "secs": 3.0,
+   "secs": 3.2,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -213,7 +213,7 @@
    "no_w1_first_fall": false,
    "units": 21.75,
    "free": 13.25,
-   "secs": 0.8,
+   "secs": 0.7,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -225,7 +225,7 @@
    "no_w1_first_fall": false,
    "units": 23.75,
    "free": 11.25,
-   "secs": 0.9,
+   "secs": 0.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -249,7 +249,7 @@
    "no_w1_first_fall": false,
    "units": 23.75,
    "free": 11.25,
-   "secs": 1.1,
+   "secs": 1.2,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -261,7 +261,7 @@
    "no_w1_first_fall": false,
    "units": 23.75,
    "free": 11.25,
-   "secs": 0.8,
+   "secs": 0.7,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -270,10 +270,10 @@
    "plan": "computer-science-ba",
    "solved": true,
    "wl_not_year1_fall_winter": false,
-   "no_w1_first_fall": true,
+   "no_w1_first_fall": false,
    "units": 24.75,
    "free": 10.25,
-   "secs": 0.8,
+   "secs": 0.6,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -285,7 +285,7 @@
    "no_w1_first_fall": false,
    "units": 32.75,
    "free": 2.25,
-   "secs": 2.7,
+   "secs": 2.1,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -297,7 +297,7 @@
    "no_w1_first_fall": true,
    "units": 26.25,
    "free": 8.75,
-   "secs": 0.7,
+   "secs": 0.9,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -309,7 +309,7 @@
    "no_w1_first_fall": false,
    "units": 24.25,
    "free": 10.75,
-   "secs": 0.4,
+   "secs": 0.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -321,7 +321,7 @@
    "no_w1_first_fall": false,
    "units": 35.0,
    "free": 0.0,
-   "secs": 0.8,
+   "secs": 1.0,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -333,7 +333,7 @@
    "no_w1_first_fall": false,
    "units": 40.0,
    "free": -5.0,
-   "secs": 1.9,
+   "secs": 2.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -345,7 +345,7 @@
    "no_w1_first_fall": false,
    "units": 40.0,
    "free": -5.0,
-   "secs": 1.8,
+   "secs": 2.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -357,7 +357,7 @@
    "no_w1_first_fall": false,
    "units": 28.0,
    "free": 7.0,
-   "secs": 0.9,
+   "secs": 1.0,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -369,7 +369,7 @@
    "no_w1_first_fall": false,
    "units": 33.0,
    "free": 2.0,
-   "secs": 1.6,
+   "secs": 1.7,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -381,7 +381,7 @@
    "no_w1_first_fall": false,
    "units": 30.75,
    "free": 4.25,
-   "secs": 1.1,
+   "secs": 1.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -405,7 +405,7 @@
    "no_w1_first_fall": false,
    "units": 33.75,
    "free": 1.25,
-   "secs": 0.9,
+   "secs": 1.0,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -417,7 +417,7 @@
    "no_w1_first_fall": false,
    "units": 33.75,
    "free": 1.25,
-   "secs": 0.9,
+   "secs": 1.0,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -441,7 +441,7 @@
    "no_w1_first_fall": false,
    "units": 21.75,
    "free": 13.25,
-   "secs": 1.1,
+   "secs": 1.2,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -453,7 +453,7 @@
    "no_w1_first_fall": false,
    "units": 21.75,
    "free": 13.25,
-   "secs": 1.2,
+   "secs": 1.1,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -465,7 +465,7 @@
    "no_w1_first_fall": false,
    "units": 38.75,
    "free": -3.75,
-   "secs": 3.9,
+   "secs": 7.0,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -477,7 +477,7 @@
    "no_w1_first_fall": false,
    "units": 29.25,
    "free": 5.75,
-   "secs": 2.7,
+   "secs": 6.7,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -489,7 +489,7 @@
    "no_w1_first_fall": false,
    "units": 21.75,
    "free": 13.25,
-   "secs": 1.2,
+   "secs": 0.6,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -501,7 +501,7 @@
    "no_w1_first_fall": false,
    "units": 21.75,
    "free": 13.25,
-   "secs": 0.7,
+   "secs": 0.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -513,7 +513,7 @@
    "no_w1_first_fall": false,
    "units": 24.25,
    "free": 10.75,
-   "secs": 0.9,
+   "secs": 1.1,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -525,7 +525,7 @@
    "no_w1_first_fall": false,
    "units": 23.5,
    "free": 11.5,
-   "secs": 0.9,
+   "secs": 1.0,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -549,7 +549,7 @@
    "no_w1_first_fall": false,
    "units": 25.75,
    "free": 9.25,
-   "secs": 2.7,
+   "secs": 5.7,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -561,7 +561,7 @@
    "no_w1_first_fall": false,
    "units": 20.75,
    "free": 14.25,
-   "secs": 1.5,
+   "secs": 1.6,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -585,7 +585,7 @@
    "no_w1_first_fall": false,
    "units": 23.0,
    "free": 12.0,
-   "secs": 1.1,
+   "secs": 1.0,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -597,7 +597,7 @@
    "no_w1_first_fall": true,
    "units": 29.5,
    "free": 5.5,
-   "secs": 3.3,
+   "secs": 8.2,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -621,7 +621,7 @@
    "no_w1_first_fall": false,
    "units": 20.75,
    "free": 14.25,
-   "secs": 0.9,
+   "secs": 1.0,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -681,7 +681,7 @@
    "no_w1_first_fall": false,
    "units": 28.75,
    "free": 6.25,
-   "secs": 3.5,
+   "secs": 6.2,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -717,7 +717,7 @@
    "no_w1_first_fall": false,
    "units": 22.75,
    "free": 12.25,
-   "secs": 1.7,
+   "secs": 1.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -741,7 +741,7 @@
    "no_w1_first_fall": false,
    "units": 35.5,
    "free": -0.5,
-   "secs": 1.4,
+   "secs": 1.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -765,7 +765,7 @@
    "no_w1_first_fall": true,
    "units": 26.75,
    "free": 8.25,
-   "secs": 2.8,
+   "secs": 4.3,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -789,7 +789,7 @@
    "no_w1_first_fall": false,
    "units": 23.25,
    "free": 11.75,
-   "secs": 0.9,
+   "secs": 0.6,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -801,7 +801,7 @@
    "no_w1_first_fall": false,
    "units": 26.25,
    "free": 8.75,
-   "secs": 0.9,
+   "secs": 1.0,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -813,7 +813,7 @@
    "no_w1_first_fall": false,
    "units": 21.75,
    "free": 13.25,
-   "secs": 1.1,
+   "secs": 0.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -825,7 +825,7 @@
    "no_w1_first_fall": false,
    "units": 20.75,
    "free": 14.25,
-   "secs": 0.7,
+   "secs": 0.8,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -837,7 +837,7 @@
    "no_w1_first_fall": false,
    "units": 23.75,
    "free": 11.25,
-   "secs": 0.9,
+   "secs": 0.6,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -849,7 +849,7 @@
    "no_w1_first_fall": false,
    "units": 22.75,
    "free": 12.25,
-   "secs": 0.8,
+   "secs": 0.9,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -861,7 +861,7 @@
    "no_w1_first_fall": false,
    "units": 22.25,
    "free": 12.75,
-   "secs": 2.5,
+   "secs": 4.5,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false
@@ -873,7 +873,7 @@
    "no_w1_first_fall": false,
    "units": 20.75,
    "free": 14.25,
-   "secs": 1.3,
+   "secs": 0.8,
    "restricted": [],
    "upper_level_open_choices": [],
    "no_schedule": false

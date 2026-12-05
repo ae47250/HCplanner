@@ -53,9 +53,11 @@ if "--inner" not in sys.argv:
     _t0 = time.time()
     _s = _score(_r) if _r.returncode == 0 else None
     if _s and _s["plan"] and _cost(_s):
-        _first, _best_extra = _s, []
+        _first, _best_extra, _tried = _s, [], set()
         def _try(extra):
             global _r, _s, _best_extra
+            if tuple(extra) in _tried: return False
+            _tried.add(tuple(extra))
             _tmp = tempfile.mktemp(suffix=".json") if _pj else None
             _r2 = _run(extra, _tmp)
             _s2 = _score(_r2) if _r2.returncode == 0 else None
@@ -74,6 +76,11 @@ if "--inner" not in sys.argv:
             if _step == 0: _step = 1 if _ok else -1
             elif (_step == 1) != _ok: break  # going up and it failed, or going down and it worked: done
             _n += _step
+        # then every other count, with and without the single-year preference, while warnings remain and time allows (Dec 4 2026:
+        # the stepping above missed the plan with no late 100-level course whenever an unrelated change moved its starting point)
+        for _b in ([], ["--single-year-ok"]):
+            for _n in range(1, _late + 4):
+                if _late and _cost(_s) and time.time() - _t0 < 25: _try(_b + [f"--fewer-free-100={_n}"])
     sys.stdout.write(_r.stdout); sys.stderr.write("\n".join(l_ for l_ in _r.stderr.split("\n") if not l_.startswith("RAWNOTES "))); sys.exit(_r.returncode)
 
 CORE = json.load(open("data/2026-27/core-map.json"))["courses"]
@@ -773,6 +780,14 @@ for sl in ALL_SLOTS:
 used = sum(units(c) for c in taken) + 0.5 + EXTRA + TRANSFER
 LABEL = {sl["id"]: sl.get("label", sl["id"]) for sl in major["slots"]}
 rows = []
+from termsched import standing_floor as _standing_floor
+def _met_by_plan(pu, ms):
+    """A condition the plan itself meets, so there is nothing for the student to confirm: a class standing, with or without
+    "or permission" (the term plan places the course in that year or later, or warns under BEFORE CLASS STANDING), and
+    "Biology major" on a course this plan counts toward that major."""
+    if _standing_floor(pu)[0] is not None and ("major" not in pu.lower() or ms): return True
+    return bool(ms) and bool(re.fullmatch(r"(?i)[a-z ]+ major", pu.strip(". ")))
+
 for c in taken:
     ms = [(f"major {major['name']}: " if MAJOR2 else "") + LABEL.get(s, s) for (cc, s), v in m.items() if cc == c and v.value() > 0.5]
     for i_, mn in enumerate(MINORS):
@@ -788,8 +803,8 @@ for c in taken:
     ks = [a for (cc, a), v in k.items() if cc == c and v.value() > 0.5]
     sk = [s for s in ["W1", "W2", "S", "CP", "QL", "HW"] if s in areas(c)]
     conf = (CORE.get(c) or {}).get("catalogue_conflict", [])
-    if (PREREQ.get(c) or {}).get("unparsed"):
-        conf = conf + ["check prereq: " + "; ".join(PREREQ[c]["unparsed"])]
+    _open = [pu for pu in (PREREQ.get(c) or {}).get("unparsed", []) if not _met_by_plan(pu, ms)]
+    if _open: conf = conf + ["check prereq: " + "; ".join(_open)]
     rows.append((c, units(c), ms, ks, sk, conf))
 HEAVY_MSG = None
 if OVER is not None and OVER.value() and OVER.value() > 1e-6:
@@ -835,6 +850,10 @@ if PATHWAY:
         PW_ROWS.append({"kind": _KL[_KN[t_ % 3]], "year": t_ // 3 + 1, "calendar": cal, "courses": here})
         print(f"  Year {t_ // 3 + 1} {_KL[_KN[t_ % 3]]:10} {cal}: {', '.join(here):58}  {u:g} required + 0 free = {u:g} of {cap:g}"); _TERM_TOTALS.append((u, cap))
     PW_LEFT = [c for c in taken if c in PW_OVER and (PW_OVER[c].value() or 0) > 0.5]
+    from termsched import evidence_notes as _evidence
+    for r_ in PW_ROWS:  # what the schedules say about the Hanover courses in the later years (Dec 4 2026: NUR courses ran only in 2026-27)
+        for c in r_["courses"]:
+            if c != "FY 101": sched_notes += _evidence(c, r_["kind"], r_["calendar"], r_["calendar"] - (0 if r_["kind"] == "Fall" else 1))
     if PW_LEFT: print(f"  Not placed in a Hanover term: {', '.join(PW_LEFT)} (see 'Courses that do not fit yet' in ADVISOR NOTES)")
 elif major.get("no_term_plan"): print("\n(No term plan: this pathway has its own sequence; see ADVISOR NOTES.)")
 if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
@@ -1021,12 +1040,9 @@ for c, u, ms, ks, sk, conf in rows:
 for c, u, ms, ks, sk, conf in rows:
     if c in OFFCAMPUS and c not in DONE_SET:  # a completed course needs no travel warning
         notes.append(f"OFF-CAMPUS / TRAVEL: {c} - catalogue: \"{'; '.join(_RJ[c]['why'].values())[:180]}\". It costs travel and may need an application; the program names it and no campus course fills the same line.")
-from termsched import standing_floor as _standing_floor
 for c, u, ms, ks, sk, conf in rows:
     for pu in ((PREREQ.get(c) or {}).get("unparsed", []) if c not in DONE_SET else []):  # already taken: nothing to confirm
-        if _standing_floor(pu)[0] is not None and ("major" not in pu.lower() or ms): continue
-        if ms and re.fullmatch(r"(?i)[a-z ]+ major", pu.strip(". ")): continue  # "Biology major" on a course this plan counts toward that major
-        # class standing, with or without "or permission": the term plan places the course in that year or later, or says so under BEFORE CLASS STANDING
+        if _met_by_plan(pu, ms): continue
         notes.append(f"PREREQUISITE NOT CHECKED: {c} - {pu}. Student must confirm they qualify.")
 for c, u, ms, ks, sk, conf in rows:
     for a in (PREREQ.get(c) or {}).get("assumed", []):
@@ -1141,7 +1157,7 @@ _KIND = {  # the engine's label: (heading, the label the reader sees)
     "NOT IN THE 2026-27 CATALOGUE": (2, "Not in the 2026-27 catalogue"), "CATALOGUE YEAR": (2, "Catalogue year"), "OPEN QUESTION": (2, "Open question"), "ASK EDUCATION": (2, "Ask the Education Department"),
     "SAME TERM": (2, "With student teaching"),
     "YEAR ESTIMATE": (3, "Ran in only one of the last two years"), "ALTERNATE YEARS (ESTIMATE)": (3, "Runs every other year"), "CONFIRM YEAR": (3, "Runs every other year, year unknown"),
-    "NOT ON RECENT SCHEDULES": (3, "Not on the last two schedules"), "TERM ESTIMATE": (3, "Term is an estimate"), "RARELY OFFERED": (3, "Rarely offered"), "TERM-LIMITED": (3, "Offered in one term only"),
+    "NOT ON RECENT SCHEDULES": (3, "Not on the last two schedules"), "TERM ESTIMATE": (3, "Term is an estimate"), "RARELY OFFERED": (3, "Rarely offered"), "TERM-LIMITED": (3, "Offered in one term only"), "OPPOSITE TERMS": (3, "Offered in opposite terms"),
     "COURSE AT IVY TECH": (4, "Courses at Ivy Tech"), "EXAM": (4, "Senior exam"), "OFF-CAMPUS / TRAVEL": (4, "Off campus"), "REPEATED COURSE": (4, "Repeated course"),
     "EVERY TERM": (4, "Every term"), "COUNTS ONLY TOWARD THE 35 UNITS": (4, "Counts only toward the 35 units"), "TRANSFER CREDIT FOR THE CORE": (4, "Transfer credit for the Core"), "LAB NOT LISTED": (4, "Lab not listed"),
     "HOW A REQUIREMENT WAS READ": (5, "How we read the catalogue"), "PREREQUISITE ASSUMED": (5, "Courses to take first"), "TERM PLAN assumptions": (5, "How we chose terms"),

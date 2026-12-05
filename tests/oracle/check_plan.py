@@ -68,6 +68,11 @@ OFF.update({k: v for k, v in load("offering-overrides.json").items() if not k.st
 NOT_OPEN = {c: (set(r["not_after"]), r["catalogue"]) for c, r in load("not-open.json")["rules"].items()}
 SCH = load("schedule.json")  # the Registrar's schedules: 2026-27 is final (terms, sections, class times, labs)
 S25, S26 = SCH["terms"]["2025-26"], SCH["terms"]["2026-27"]
+def one_fw(c, y): return [k for k in ("FALL", "WINTER") if k in y.get(c, [])]
+def opposite_pair(a, b):  # same department, each in exactly one Fall/Winter term in both years, never together, and swapped between the years
+    if a.split()[0] != b.split()[0]: return False
+    f = [one_fw(c, y) for c in (a, b) for y in (S25, S26)]  # a25, a26, b25, b26
+    return all(len(x) == 1 for x in f) and f[0] != f[1] and f[0] != f[2] and f[1] != f[3]
 CROSS = [tuple(p["courses"]) for p in load("cross-listed.json")]
 TWINS = {}
 for a, b in CROSS:
@@ -550,6 +555,9 @@ def check(plan):
         if c == "FY 101" or i < 0: continue
         o = OFF.get(c) or {}
         ay = t["calendar"] if t["kind"] == "Fall" else t["calendar"] - 1
+        if ay > 2026 and t["kind"] != "Spring/May":
+            for c2 in t["courses"]:
+                if c < c2 and opposite_pair(c, c2): p.append(f"offering pattern: {c} and {c2} ran in opposite terms in both schedule years; both are in {t['kind']} {t['calendar']}")
         real = int(re.search(r"\d{3}", c).group()) < 900
         exam = "Comprehensive Evaluation" in (CAT.get(c) or {}).get("title", "")
         if ay == 2026 and real and not (exam and c not in S26):  # owner rule: the final 2026-27 schedule decides the term (an omitted comprehensive exam is dated by the catalogue calendar)

@@ -8,6 +8,9 @@ Checks (each one names the student problem it guards against):
   5. a 100-level World Language course is in Years 1-2 (fail otherwise); report plans where it is not Year 1 Fall then Winter
   6. a Core Health and Fitness activity course (HFA) is in Year 3 (owner rule)
   7. report plans with no W1 course in the first Fall (catalogue: "if at all possible")
+  8. offering patterns from the 2025-26 and 2026-27 schedules, in Years 2-4 (Dec 4 2026, after ChatGPT found ECO 213 and
+     ECO 214 in one term): a course in a term it never ran, or in the year it did not run when it ran in only one of the
+     two years, must carry a note saying so; two courses that swapped opposite terms between the years are never together
   4. the original failure: Business - Finance returns the Finance electives (3 of BUSN 323, BUSN 351, ECO 234, ECO 321,
      ECO 333, at least one outside Business)
 Usage (from the project folder): python3 tests/check_plans.py [--math=basic] [--entry-year=2026]
@@ -20,6 +23,21 @@ MATH = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--math=")), "
 YEAR = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), "2026")
 auto = {os.path.basename(f)[:-5]: f for f in glob.glob("data/2026-27/majors-auto/*.json")}
 hand = {os.path.basename(f)[:-5]: f for f in glob.glob("data/2026-27/majors/*.json")}
+sys.path.insert(0, "engine")
+import termsched as TS
+NM = {"Fall": "FALL", "Winter": "WINTER", "Spring/May": "MAY"}
+def pattern_failures(label, terms, stdout):
+    notes = stdout[stdout.find("\nADVISOR NOTES"):]; out = []
+    for c, (y, k) in terms.items():
+        b = re.sub(r" \(\d+/\d+\)$", "", c)
+        if y == 1 or not re.match(r"[A-Z]{2,5} \d{3}$", b) or int(b[-3:]) >= 900 or b not in TS.S25 and b not in TS.S26: continue
+        ay = int(YEAR) + y - 1; seen = set(TS.S25.get(b, [])) | set(TS.S26.get(b, [])); stated = (TS.OFFER.get(b) or {}).get("terms")
+        if NM[k] not in seen and not stated and not re.search(re.escape(b) + r" ran only in", notes): out.append(f"{label}: {b} in {k} Year {y}, a term it never ran, with no note")
+        if (b in TS.S25) != (b in TS.S26) and ay % 2 != (2025 if b in TS.S25 else 2026) % 2 and (TS.OFFER.get(b) or {}).get("pattern") not in ("alternate_years", "rare") \
+                and not re.search(re.escape(b) + r"[^\n]*?not the expected year", notes): out.append(f"{label}: {b} in Year {y}, a year it may not run, with no note")
+    for a_, b_ in TS.SWAP_PAIRS:
+        if a_ in terms and terms.get(a_) == terms.get(b_) and terms[a_][0] > 1: out.append(f"{label}: {a_} and {b_} swapped opposite terms in both schedule years but are together in {terms[a_][1]} Year {terms[a_][0]}")
+    return out
 RESTRICTED = {c for c in json.load(open("data/2026-27/restricted-courses.json")) if not c.startswith("_")}
 row_re = re.compile(r"^([A-Z]{2,5} \d{3}[A-Z]?)\s")
 
@@ -92,6 +110,7 @@ for mid in sorted(auto):
         if wl_late: failures.append(f"{label}: 100-level language course after Year 2: {wl_late}")
         wl_not_ideal = bool(terms) and len(wl100) == 2 and not (terms.get(wl100[0]) == (1, "Fall") and terms.get(wl100[1]) == (1, "Winter"))
         hfa_bad = [c for c, slot in taken if c.startswith("HFA ") and not slot and c in terms and terms[c][0] != (4 if "Years 2-3 at" in r.stdout else 3)]  # Year 3 at another school: the first Hanover year after it
+        failures += pattern_failures(label, terms, r.stdout)
         if hfa_bad: failures.append(f"{label}: Health and Fitness course not in Year 3: {hfa_bad}")
         no_w1_first = bool(terms) and not any("W1" in ks.get(c, ("", ""))[1] and terms[c] == (1, "Fall") for c in terms)
         results.append({"plan": label, "solved": True, "wl_not_year1_fall_winter": wl_not_ideal, "no_w1_first_fall": no_w1_first, "units": float(m.group(1)), "free": float(m.group(2)), "secs": secs,

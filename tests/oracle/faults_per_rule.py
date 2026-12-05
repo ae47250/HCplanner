@@ -372,6 +372,7 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("-numbered years", B, f_parity),
     ("needs senior standing", B, lambda d: move(d, "BUSN 411", 3)),
     ("needs sophomore standing", B, f_standing_word),
+    ("ran in opposite terms in both schedule years", EC, lambda d: move(d, "ECO 214", ti(d, "ECO 213"))),
     ("standing or permission, which the plan must flag", B, lambda d: add_course(d, "COM 210" if "COM 210" not in d["taken"] else "ARTD 210", 0)),
     ("prerequisite order:", B, f_prereq_order),
     ("Core HFA course", B, lambda d: move(d, next(c for c in d["taken"] if c.startswith("HFA ")), 0)),
