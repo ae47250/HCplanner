@@ -19,10 +19,11 @@ os.chdir(ROOT); sys.path.insert(0, ROOT)
 from api._common import run_plan
 
 TERMS = ["Fall", "Winter", "Spring/May"]
+CAT_UNITS = {c: v.get("units", 1.0) for c, v in json.load(open("data/2026-27/catalogue-courses.json")).items()}
 bad = 0
 for s in json.load(open("tests/students.json"))["students"]:
     i, e = s["input"], s["expect"]
-    st, b = run_plan(i["major"], i.get("track"), i.get("math", "basic"), False, False, i.get("entry_year", 2026), True, i.get("hs_language"),
+    st, b = run_plan(i["major"], i.get("track"), i.get("math", "basic"), i.get("overlap", False), i.get("multi_knowledge", False), i.get("entry_year", 2026), True, i.get("hs_language"),
                      i.get("minors"), i.get("certificate"), i.get("completed"), i.get("transfer_units", 0), i.get("next_year"), i.get("next_term"),
                      hanover_start=i.get("hanover_start"), transfer_core=i.get("transfer_core"), transfer_courses=i.get("transfer_courses"),
                      major2=i.get("major2"), track2=i.get("track2"))
@@ -48,6 +49,15 @@ for s in json.load(open("tests/students.json"))["students"]:
         for frag in e.get("not_notes", []):
             if frag in t: probs.append(f"c: note should not appear: '{frag}'")
         if e.get("if_200_one_of_notes") and not any(f_ in t for f_ in e["if_200_one_of_notes"]): probs.append(f"c: none of {e['if_200_one_of_notes']} in the plan")
+        # f. units with no term (Nursing 1+2+1; Dec 5 2026, ChatGPT review): the amounts equal the units of the courses named, the
+        #    other reading never "fits in four years" while something has no term, and the expectations below hold
+        for tag, u in (("plan", b.get("unplaced")), ("other reading", (b.get("if_core_overlap_allowed") or {}).get("unplaced"))):
+            if u and abs(sum(CAT_UNITS.get(c, 1.0) for c in u["required"]) - u["required_units"]) > 1e-9: probs.append(f"f: {tag}: required_units {u['required_units']} differ from the courses named {u['required']}")
+        alt = b.get("if_core_overlap_allowed") or {}
+        if alt.get("fits_four_years") and any((alt.get("unplaced") or {}).get(k_) for k_ in ("required_units", "free_units")): probs.append("f: other reading said to fit in four years while units have no term")
+        has = any((b.get("unplaced") or {}).get(k_) for k_ in ("required_units", "free_units"))
+        if "has_unplaced" in e and has != e["has_unplaced"]: probs.append(f"f: units with no term: {b.get('unplaced')}, expected {'some' if e['has_unplaced'] else 'none'}")
+        if "alt_fits_four_years" in e and alt.get("fits_four_years") != e["alt_fits_four_years"]: probs.append(f"f: other reading fits_four_years {alt.get('fits_four_years')}, expected {e['alt_fits_four_years']}")
         m = re.search(r"units used = ([\d.]+).*FREE COURSES = ([\d.-]+)", t)
         if m and abs(35 - float(m.group(1)) - float(m.group(2))) > 1e-9: probs.append("d: free courses is not 35 minus units used")
     elif e.get("error") and e["error"] not in (b.get("error") or ""): probs.append(f"error does not mention '{e['error']}': {b.get('error')}")

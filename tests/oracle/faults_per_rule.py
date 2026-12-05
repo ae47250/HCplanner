@@ -242,7 +242,20 @@ def f_minor_extra_shared(d): d["minors"][0].setdefault("extra", []).append(d["ma
 
 # 2026-27 sections (schedule.json): the base plans start in Fall 2026, so Year 1 is 2026-27
 SCH = check_plan.SCH
-def t26(d): return [t for t in d["terms"] if (t["calendar"] if t["kind"] == "Fall" else t["calendar"] - 1) == 2026 and t.get("sections")]
+def t26(d): return [t for t in (d.get("terms") or []) + ((d.get("pathway") or {}).get("terms") or []) if (t["calendar"] if t["kind"] == "Fall" else t["calendar"] - 1) == 2026 and t.get("sections")]
+def f_lab_lab_clash(d):  # two assigned labs that meet at the same time, though other sections could work (Dec 5 2026, ChatGPT review)
+    kinds = {"Fall": "FALL", "Winter": "WINTER", "Spring/May": "MAY"}
+    for t in t26(d):
+        k = kinds[t["kind"]]; labbed = [e for e in t["sections"] if e["lab"]]
+        for i, a in enumerate(labbed):
+            for b in labbed[i + 1:]:
+                for x in [l for l in SCH["labs"].get(a["course"], []) if l["term"] == k and l["parent"] in (None, a["section"])]:
+                    for y in [l for l in SCH["labs"].get(b["course"], []) if l["term"] == k and l["parent"] in (None, b["section"])]:
+                        if check_plan_clash(x["meet"], y["meet"]): a["lab"], b["lab"] = x["sec"], y["sec"]; return
+    raise ValueError("no two labs that can be made to clash")
+def f_pw_no_fy(d):  # the First-Year Seminar removed from the first Fall while its half unit stays counted
+    t = next(t for t in d["pathway"]["terms"] if t["kind"] == "Fall" and t["year"] == 1)
+    t["courses"].remove("FY 101"); t["sections"] = [e for e in t["sections"] if e["course"] != "FY 101"]
 def f_no_section(d): t = t26(d)[0]; t["sections"].pop(0)
 def f_bad_section(d): t = t26(d)[0]; t["sections"][0]["section"] = "ZZ"
 def f_lab_missing(d):
@@ -387,6 +400,13 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("needs one of its lab sections", EV, f_lab_missing),
     ("does not go with section", B, f_lab_wrong),
     ("meet at the same time", B, f_clash),
+    # Nursing's 2026-27 Hanover terms: the exact lecture and lab named (Dec 5 2026, ChatGPT review)
+    ("with no section from the 2026-27 schedule", NU, f_no_section),
+    ("is not on the 2026-27 schedule for", NU, f_bad_section),
+    ("needs one of its lab sections", NU, f_lab_missing),
+    ("meet at the same time", NU, f_lab_lab_clash),
+    ("the First-Year Seminar (FY 101) is counted but not in the first Fall", NU, f_pw_no_fy),
+    ("units (limit 1)", B, lambda d: next(t for t in d["terms"] if t["kind"] == "Spring/May").update(free=1.5 - sum(check_plan.units(c) for c in next(t for t in d["terms"] if t["kind"] == "Spring/May")["courses"] if not check_plan.extra_load(c)))),
     ("but are not planned there", B, f_extra_section),
     ("but the catalogue says it is not open to students with credit in", PH, lambda d: move(d, "MAT 101", fw(d)[-1])),
     ("a Senior course belongs in Year 4", EC, lambda d: move(d, "ECO 461", yr(d, 2, "Winter"))),

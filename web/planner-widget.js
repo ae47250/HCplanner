@@ -267,6 +267,13 @@ function courseKinds(planText) {
 // does not have (Dec 4 2026). LABELS comes from the planner; it is set for each plan in render().
 let LABELS = {}, TITLES = {};  // TITLES: catalogue course titles, shown under each course code (Dec 5 2026)
 const shown = (c) => LABELS[c] || c;
+// What still has no term in a Nursing plan read the other way (Dec 5 2026, ChatGPT review: the card said it fits while 3 required and 3.5 own-choice units had no term)
+const noTerm = (u) => {
+  if (!u || !(u.required_units || u.free_units)) return "";
+  const req = u.required_units ? `${u.required.length} required course${u.required.length > 1 ? "s" : ""} (${u.required.map(shown).join(", ")})` : "";
+  const fr = u.free_units ? `${u.free_units} unit${u.free_units === 1 ? "" : "s"} of your own choice` : "";
+  return ` Even then, ${[req, fr].filter(Boolean).join(" and ")} would still need a term.`;
+};
 const shownText = (s) => String(s).replace(/\b[A-Z]{2,5} 9\d\d\b/g, shown);
 function yearBlock(rows, y, startYear, kinds) {
   const r = rows.filter((x) => x.year === y);
@@ -359,7 +366,7 @@ function render(result, args) {
   const leftHtml = left.length ? `<div class="year"><div class="yh">Not yet placed</div><div class="term"><span class="chips">${left.map((c) => `<span class="chip ${kinds[c] || "core"}">${esc(shown(c))}</span>`).join("")}</span></div><div class="muted">These do not fit in the Hanover terms at a normal load. See the warning above.</div></div>` : "";
   const years = [1, 2, 3, 4].map((y) => (away && y === away.from ? awayHtml : "") + yearBlock(rows, y, args.entry_year, kinds)).join("") + leftHtml;
   $("out").innerHTML = `
-    ${d.if_core_overlap_allowed ? `<div class="warn">Read the cautious way (a major or minor course does not also count for the Core), this plan ${Number(d.free_courses) < 0 ? "needs more than 35 units" : "does not fit in four years"}. If the Registrar allows a course to count for both, it leaves ${esc(d.if_core_overlap_allowed.free_courses)} classes of your choice${d.if_core_overlap_allowed.fits_four_years ? " and fits in four years" : ""}. Ask your advisor which rule applies.</div>` : ""}
+    ${d.if_core_overlap_allowed ? `<div class="warn">Read the cautious way (a major or minor course does not also count for the Core), this plan ${Number(d.free_courses) < 0 ? "needs more than 35 units" : "does not fit in four years"}. If the Registrar allows a course to count for both, it leaves ${esc(d.if_core_overlap_allowed.free_courses)} classes of your choice${d.if_core_overlap_allowed.fits_four_years ? " and fits in four years" : ""}.${esc(noTerm(d.if_core_overlap_allowed.unplaced))} Ask your advisor which rule applies.</div>` : ""}
     ${Number(d.free_courses) < 0
       ? `<p class="big">No room <span class="bigsub">for classes of your choice</span></p><div class="warn">This plan counts ${esc(d.units_used)} units, ${esc(-Number(d.free_courses))} more than the 35 you need to graduate, so no classes are left for your own choice. Ask your advisor how this fits; the notes below explain what is counted.</div>`
       : `<p class="big">${upper ? "At most " : ""}${esc(d.free_courses)} of 35 <span class="bigsub">classes are your choice</span></p>`}
@@ -367,7 +374,7 @@ function render(result, args) {
     ${(d.completed || []).length || d.transfer_units || (d.transfer_core || []).length ? `<div class="warn">Counted as done: ${esc([...new Set((d.completed || []).map(shown))].join(", ") || "none")}${d.transfer_units ? ` plus ${esc(d.transfer_units)} unit(s) of other credit` : ""}${(d.transfer_core || []).length ? `, and ${esc(d.transfer_core.length)} unit(s) of transfer credit filling Core areas (${esc(d.transfer_core.join(", "))})` : ""}. The plan below shows only what is still to take, and the number above counts only the choices you still have.</div>` : ""}
     ${ns.some((x) => /^Few courses entered: /.test(x)) ? `<div class="warn">${esc(ns.find((x) => /^Few courses entered: /.test(x)).replace(/^Few courses entered: /, ""))}</div>` : ""}
     ${ns.some((x) => /^At least half at Hanover: /.test(x)) ? `<div class="warn">${esc(ns.find((x) => /^At least half at Hanover: /.test(x)).replace(/^At least half at Hanover: /, ""))}</div>` : ""}
-    ${ns.some((x) => /^Courses that do not fit yet: /.test(x)) ? `<div class="warn">${esc(ns.find((x) => /^Courses that do not fit yet: /.test(x)).replace(/^Courses that do not fit yet: /, ""))}</div>` : ""}
+    ${d.unplaced && (d.unplaced.required_units || d.unplaced.free_units) ? `<div class="warn">Not yet in a term: ${esc([d.unplaced.required_units ? `${d.unplaced.required_units} required unit${d.unplaced.required_units === 1 ? "" : "s"} (${d.unplaced.required.map(shown).join(", ")})` : "", d.unplaced.free_units ? `${d.unplaced.free_units} unit${d.unplaced.free_units === 1 ? "" : "s"} of your own choice` : ""].filter(Boolean).join(" and "))}. Core and language courses here are examples: another course that meets the same requirement works too. Ask the Nursing director how to fit them: a summer course, Ivy Tech credit that transfers, or a heavier term with your advisor's approval.</div>` : ""}
     ${away ? `<div class="warn">Year 1 is a suggested order: the catalogue lists these courses but not when to take them. Confirm it with the Nursing director.</div>` : ""}
     ${ns.some((x) => /^Planned late: /.test(x)) ? `<div class="warn">Some courses are planned later than the catalogue expects (see 'Planned late' in the fine print). Ask your advisor what this means for you.</div>` : ""}
     ${upper ? `<div class="warn">This planner doesn't include every requirement for this major yet. Expect fewer choices than shown.</div>` : ""}

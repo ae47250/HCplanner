@@ -422,7 +422,7 @@ def check(plan):
             ti_ = (t["year"] - 1) * 3 + ["Fall", "Winter", "Spring/May"].index(t["kind"])
             if t["year"] in (2, 3): p.append(f"pathway: {t['kind']} Year {t['year']} is a year at Ivy Tech, but Hanover courses are placed in it")
             if ti_ < START: p.append(f"pathway: {t['kind']} Year {t['year']} is before the first term to plan")
-            tload = sum(units(c) for c in t["courses"] if c != "FY 101" and not c.startswith("HFA ") and units(c) >= 1)
+            tload = sum(units(c) for c in t["courses"] if not extra_load(c)) + t.get("free", 0)  # p.14: the First-Year Seminar and own-choice units count; only activity and music go on top
             if tload > (1 if t["kind"] == "Spring/May" else 4) + 1e-9: p.append(f"pathway: {t['kind']} Year {t['year']} holds {tload:g} units, above the normal load")
             for c in t["courses"]:
                 if c in seen: p.append(f"pathway: {c} is placed twice")
@@ -445,20 +445,10 @@ def check(plan):
             if c not in seen and c not in pw.get("not_placed", []): p.append(f"pathway: {c} is neither placed in a Hanover term nor listed as not placed")
         for c in pw.get("not_placed", []):
             if c in seen: p.append(f"pathway: {c} is listed as not placed but is placed")
-        # 2026-27 terms: some choice of one section (and its lab) per course must have no two classes at the same time
-        # (Dec 5 2026, ChatGPT review: Fall 2026 held ENG 186 and KIP 162, which share no workable times)
-        import itertools as _it
-        def _ch(m1, m2): return any(set(d1) & set(d2) and a1 < b2 and a2 < b1 for d1, a1, b1 in m1 for d2, a2, b2 in m2)
-        for t in pw.get("terms", []):
-            if t["calendar"] - (0 if t["kind"] == "Fall" else 1) != 2026: continue
-            k_ = {"Fall": "FALL", "Winter": "WINTER", "Spring/May": "MAY"}[t["kind"]]; opts = []
-            for c in t["courses"]:
-                labs = [l for l in SCH["labs"].get(c, []) if l["term"] == k_]
-                o = [[s["meet"]] + ([l["meet"]] if l else []) for s in SCH["sections"].get(c, []) if s["term"] == k_
-                     for l in ([l for l in labs if l.get("parent") == s["sec"]] or [l for l in labs if l.get("parent") is None] or [None])]
-                if o: opts.append(o)
-            if opts and not any(all(not _ch(a, b) for a, b in _it.combinations([m for x in sel for m in x], 2)) for sel in _it.product(*opts)):
-                p.append(f"class times: no choice of sections lets {', '.join(t['courses'])} all be taken in {t['kind']} {t['calendar']}")
+        # an entering student's first Fall holds the First-Year Seminar whenever its half unit is counted (p.28)
+        # (Dec 5 2026, ChatGPT review: removing FY 101 while keeping its 0.5 unit in the total was accepted)
+        if START == 0 and plan.get("fy_units", 0.5) > 0 and not any(t["kind"] == "Fall" and t["year"] == 1 and "FY 101" in t["courses"] for t in pw["terms"]):
+            p.append("pathway: the First-Year Seminar (FY 101) is counted but not in the first Fall")
 
     # --- term plan ---
     terms = plan.get("terms")
@@ -539,7 +529,8 @@ def check(plan):
         core_units = sum(units(c) for c in here if not extra_load(c) and c not in with_st)
         all_units = sum(units(c) for c in here)
         if t["kind"] == "Spring/May":
-            if core_units > 1 + 1e-9: p.append(f"load: {t['kind']} {t['calendar']} has {core_units:g} units (limit 1)")
+            mlim = 1.25 if plan.get("overload") else 1  # p.14: up to 1.25 in Spring with the advisor's approval; own-choice units count too
+            if core_units + free > mlim + 1e-9: p.append(f"load: {t['kind']} {t['calendar']} has {core_units + free:g} units (limit {mlim:g})")
             if core_units + free < 1 - 1e-9: p.append(f"load: {t['kind']} {t['calendar']} is not planned (every May term has 1 unit)")
         else:
             lim, limc = (5.25, 5) if plan.get("overload") else (4, 4)  # p.14: up to 5.25 with the advisor's approval, flagged in the notes
@@ -628,7 +619,7 @@ def check(plan):
         if c == "EDU 221" and t["year"] > 1 and not late_ok(c, 1): p.append("term: EDU 221 (Education gateway) should be in Year 1")
     # 2026-27 terms: one listed section per course, the lab that goes with it, and no two classes at the same time
     def clash(m1, m2): return any(set(d1) & set(d2) and a1 < b2 and a2 < b1 for d1, a1, b1 in m1 for d2, a2, b2 in m2)
-    for t in terms:
+    for t in terms + ((plan.get("pathway") or {}).get("terms") or []):  # Nursing's Hanover terms too (Dec 5 2026, ChatGPT review)
         ay = t["calendar"] if t["kind"] == "Fall" else t["calendar"] - 1
         if ay != 2026: continue
         kind = {"Fall": "FALL", "Winter": "WINTER", "Spring/May": "MAY"}[t["kind"]]

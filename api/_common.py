@@ -274,11 +274,14 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     labels = dict(re.findall(r"^SHOWN AS ([A-Z]{2,5} \d{3}): (.*)$", r.stdout, re.M))  # unnamed courses: the name a reader sees ("Focus course 1 of 4")
     over = re.search(r"need about ([\d.]+) more Fall/Winter units", r.stdout)
     overload = "some terms above the normal 4 units" in r.stdout
+    # Nursing 1+2+1: what still has no term (Dec 5 2026, ChatGPT review: the overlap reading was said to fit with 3 required and 3.5 own-choice units unplaced)
+    up = re.search(r"^PATHWAY UNPLACED: ([\d.]+) required units \((.*?)\); ([\d.]+) free units$", r.stdout, re.M)
+    unplaced = {"required_units": float(up.group(1)), "required": [c for c in up.group(2).split(", ") if c], "free_units": float(up.group(3))} if up else None
     has_terms = bool(re.search(r"^\s+Year 1 Fall", r.stdout, re.M))
     if overload or has_terms: over = None  # a four-year term plan exists (perhaps with heavier terms or a few units past 35)
     beyond35 = re.search(r"this plan totals about ([\d.]+) units", r.stdout)
     minor_names = [json.load(open(MINORS[m]))["name"] for m in minors]
-    plan_text = "\n".join(l for l in r.stdout.split("\n") if not l.startswith(("Running HiGHS", "Includes third-party", "PLACEHOLDER ", "SHOWN AS ")))
+    plan_text = "\n".join(l for l in r.stdout.split("\n") if not l.startswith(("Running HiGHS", "Includes third-party", "PLACEHOLDER ", "SHOWN AS ", "PATHWAY UNPLACED: ")))
     if hs_language in LANG_NOTES and re.search(r"^ADVISOR NOTES\s*$", plan_text, re.M):
         plan_text = add_note(plan_text, "Do before you register", LANG_NOTES[hs_language])
     plan_text = plan_text.replace("--multi-knowledge", "multi_knowledge = true")
@@ -293,13 +296,15 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
             f3 = b3["free_courses"]
             plan_text = plan_text.replace(_gap, f"If the answer is no, you need other Core courses: this plan would leave "
                                           + (f"{f3:g} classes of your own choice instead of {free_now:g}" if f3 >= 0 else f"no classes of your own choice (it would need {-f3:g} more than the 35), instead of {free_now:g}")
-                                          + ("" if b3["over_four_years"] == 0 else ", and it would not fit in four years at a normal load") + ".")
+                                          + ("" if b3["over_four_years"] == 0 and not ((b3.get("unplaced") or {}).get("required_units") or (b3.get("unplaced") or {}).get("free_units")) else ", and it would not fit in four years at a normal load") + ".")
     if (free_now < 0 or over_now > 0) and not major_knowledge_overlap and not _inner:
         # the cautious reading does not fit: also show what happens if the Registrar lets courses count for both
         st2, b2 = run_plan(major, track, math, True, multi_knowledge, entry_year, schedule, hs_language, minors, certificate,
                            *_args, _inner=True)  # same student, only the overlap reading changes
         if st2 == 200:
-            alt = {"free_courses": b2["free_courses"], "fits_four_years": b2["over_four_years"] == 0 and b2["free_courses"] >= 0}
+            u2 = b2.get("unplaced") or {"required_units": 0, "required": [], "free_units": 0}
+            alt = {"free_courses": b2["free_courses"], "unplaced": b2.get("unplaced"),
+                   "fits_four_years": b2["over_four_years"] == 0 and b2["free_courses"] >= 0 and u2["required_units"] == 0 and u2["free_units"] == 0}
     return 200, {"major": major, "name": spec.get("name", major), "track": track, "math_placement": math, "if_core_overlap_allowed": alt,
                  "units_used": float(m.group(1)), "free_courses": float(m.group(2)),
                  "requirement_lines_not_modelled": unmodelled, "minor_lines_not_modelled": minor_unmodelled,
@@ -308,6 +313,6 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
                  "free_courses_is_overestimate": unmodelled > 0 or minor_unmodelled > 0 or (major == "education-secondary-ba" and not major2),
                  "titles": titles, "labels": labels, "checked_by_oracle": True, "minors": minors, "minor_names": minor_names,
                  "certificate": certificate, "certificate_name": json.load(open(CERTS[certificate]))["name"] if certificate else None,
-                 "over_four_years": float(over.group(1)) if over else 0, "no_schedule_fit": "no four-year placement satisfies" in r.stdout, "needs_overload": overload,
+                 "over_four_years": float(over.group(1)) if over else 0, "unplaced": unplaced, "no_schedule_fit": "no four-year placement satisfies" in r.stdout, "needs_overload": overload,
                  "needs_minor": (not minors) and major in AUTO and major not in HAND and any(u.get("text", "").lower().startswith("minor") and u.get("groupId") not in {sl.get("source") for sl in ((json.load(open(AUTO[major])).get("tracks") or {}).get(track) or [])} for u in json.load(open(AUTO[major])).get("unparsed", [])), "total_units_beyond_35": float(beyond35.group(1)) if beyond35 else None, "hs_language": hs_language if hs_language in LANG_NOTES else None,
                  "completed": done, "transfer_units": transfer_units, "transfer_core": tcore, "transfer_courses": tcourses, "hanover_start": hanover_start, "next_term": start, "plan_text": plan_text}

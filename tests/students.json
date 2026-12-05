@@ -1148,6 +1148,108 @@
      "At least 17 units at Hanover"
     ]
    }
+  },
+  {
+   "id": "N1a",
+   "who": "Nursing first-year, basic math, website default (cautious reading): required courses with no term are listed; the other reading is not said to fit (Dec 5 2026, ChatGPT review of Batch 1)",
+   "input": {
+    "major": "nursing-bs",
+    "math": "basic"
+   },
+   "expect": {
+    "status": 200,
+    "has_unplaced": true,
+    "alt_fits_four_years": false,
+    "notes": [
+     "Courses that do not fit yet"
+    ]
+   }
+  },
+  {
+   "id": "N1b",
+   "who": "Nursing first-year, major courses may also count for the Core: required and own-choice units with no term",
+   "input": {
+    "major": "nursing-bs",
+    "math": "basic",
+    "overlap": true
+   },
+   "expect": {
+    "status": 200,
+    "has_unplaced": true,
+    "notes": [
+     "Courses that do not fit yet",
+     "Units with no term yet"
+    ]
+   }
+  },
+  {
+   "id": "N1c",
+   "who": "Nursing first-year, cautious reading, several Core areas from one course",
+   "input": {
+    "major": "nursing-bs",
+    "math": "basic",
+    "multi_knowledge": true
+   },
+   "expect": {
+    "status": 200,
+    "has_unplaced": true
+   }
+  },
+  {
+   "id": "N1d",
+   "who": "Nursing first-year, overlap and several Core areas from one course",
+   "input": {
+    "major": "nursing-bs",
+    "math": "basic",
+    "overlap": true,
+    "multi_knowledge": true
+   },
+   "expect": {
+    "status": 200,
+    "has_unplaced": true
+   }
+  },
+  {
+   "id": "N1e",
+   "who": "Nursing student starting Year 1 Spring with Year 1 courses done, overlap: only own-choice units have no term",
+   "input": {
+    "major": "nursing-bs",
+    "math": "basic",
+    "overlap": true,
+    "completed": "NUR 111, KIP 162, CHE 161, PSY 111, KIP 186, PSY 164, BIO 165, AST 166, PHI 165, ENG 186, SPA 115, SPA 116, THS 173, ARTH 111",
+    "next_year": 1,
+    "next_term": "Spring"
+   },
+   "expect": {
+    "status": 200,
+    "has_unplaced": true,
+    "notes": [
+     "Units with no term yet"
+    ],
+    "not_notes": [
+     "Courses that do not fit yet"
+    ]
+   }
+  },
+  {
+   "id": "N1f",
+   "who": "Nursing student starting Year 1 Winter with most Year 1 courses done, overlap: everything has a term (control)",
+   "input": {
+    "major": "nursing-bs",
+    "math": "basic",
+    "overlap": true,
+    "completed": "NUR 111, KIP 162, CHE 161, PSY 111, KIP 186, PSY 164, BIO 165, AST 166, PHI 165, ENG 186, SPA 115, SPA 116",
+    "next_year": 1,
+    "next_term": "Winter"
+   },
+   "expect": {
+    "status": 200,
+    "has_unplaced": false,
+    "not_notes": [
+     "Courses that do not fit yet",
+     "Units with no term yet"
+    ]
+   }
   }
  ]
 }
