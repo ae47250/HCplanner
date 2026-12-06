@@ -31,5 +31,5 @@ jobs:
         run: python3 tests/check_wording.py
       - name: Planted faults, one per checker rule
         run: python3 tests/oracle/faults_per_rule.py
-      - name: The form ChatGPT shows is built from the current source (catches a forgotten "npm run build:widget")
-        run: npm ci && npm run build:widget && git diff --exit-code app/api/mcp/widget-html.js
+      - name: The form ChatGPT shows and the printable plan page are built from the current source (catches a forgotten "npm run build:widget")
+        run: npm ci && npm run build:widget && git diff --exit-code app/api/mcp/widget-html.js app/print/print-html.js

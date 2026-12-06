@@ -362,3 +362,17 @@ Owner decisions are in `data/2026-27/rulings.md` (Dec 3 rows). What changed in t
 - **Low math placement**: below calculus, no Math, Computer Science, Physics, Chemistry, Data Science, calculus-based, statistics or logic course as a free Core pick; a HEAVY TERMS note when calculus shares a term with two other required math or science courses.
 - **Two majors** (`--major2`, `--track2`; form v24): a second Bachelor of Arts major is planned with the minors' machinery, with 7 courses of its own in place of 3. Rules that refuse a pair are in `data/2026-27/double-majors.json`. The independent checker has its own second-major rules and six planted faults for them. `python3 tests/sweep.py --only-double` runs 277 pairs.
 - **Nursing 1+2+1** (`data/2026-27/pathways.json`): Year 1 and Year 4 at Hanover are placed term by term inside the chooser (so Core choices follow the terms); Years 2-3 are one Ivy Tech block; courses that do not fit are listed, not hidden. The checker has its own pathway rules and eleven planted faults for them.
+
+## Dec 6, 2026: Get PDF (printable one-page plan)
+
+- The form (v36) has a **Get PDF** button under the free-course number. It opens `/print` on this site with the form's answers in the
+  address; that page asks `/api/plan` for the same plan (same call as the ChatGPT tool) and lays it out on one US Letter sheet. The student
+  presses Print and chooses Save as PDF. ChatGPT cannot save files from a form, so the file is made by the student's browser.
+- ChatGPT opens the page with `window.openai.openExternal` (the form's resource lists this site under `openai/widgetCSP.redirect_domains`);
+  other hosts use the MCP Apps `openLink`. A copyable link appears under the button in case neither opens a page.
+- Sheet: summary numbers, next step (the plan's first "Do before you register" notes), short warnings, the four-year grid with a letter on
+  every course (M major, Mi minor, Ce certificate, C Core, S First-Year Seminar, F a course that counts only toward the 35), program and Core
+  checklists, the first three other notes (long ones cut, the rest counted), and "Not an official degree audit". The sheet shrinks to fit one page.
+- The plan-text readers moved to `web/plan-parse.js`, shared by the form and the print page (form output checked unchanged on 18 sample plans).
+- Print test, Dec 6 (rule written first: 1 page, every term-plan course and the free-course number in the PDF text, shrink 0.75 or more,
+  no console errors): 18 of 18 sample plans pass in Chromium; smallest shrink 0.76 (Elementary Education K-6). Safari and Firefox not tested.

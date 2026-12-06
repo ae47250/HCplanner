@@ -1,4 +1,5 @@
 import { App } from "@modelcontextprotocol/ext-apps";
+import { termRows, awayBlock, notPlaced, courseKinds, planNotes, planNoteGroups } from "./plan-parse.js";
 
 const css = `
   :root { color-scheme: light dark; }
@@ -45,6 +46,9 @@ const css = `
   details { margin-top: 10px; }
   summary { cursor: pointer; font-weight: 600; }
   ol { padding-left: 20px; margin: 6px 0; font-size: 14px; }
+  .pdfrow { margin: 6px 0 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .pdfrow button { margin-top: 0; padding: 7px 14px; }
+  #pdflink input { margin-top: 4px; font-size: 12px; }
 `;
 
 const style = document.createElement("style");
@@ -134,6 +138,7 @@ let prefillMinors = [];
 let certList = [];
 let prefillCert = "";
 let candidates = [];
+let printOrigin = "https://hcplanner.vercel.app";  // the planner's own site; the server sends its address with the form
 
 function esc(s) {
   return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -209,60 +214,6 @@ $("track").addEventListener("change", checkReady);
 $("major2").addEventListener("change", onMajor2);
 $("track2").addEventListener("change", checkReady);
 
-function termRows(planText) {
-  // One entry per term: { year, term, courses, free }. Fractions under 1 free unit are dropped (they come from quarter-unit courses).
-  const rows = [];
-  // The line under a term may name the 2026-27 sections ("      sections: BIO 161 A MWF 8:00-9:10 + lab A1 T 8:00-9:45 | ...")
-  // or, for later years, the courses that include a lab ("      lab: BIO 185 (...)").
-  const re = /Year (\d) (Fall|Winter|Spring\/May)\s+(\d{4}): (.*?)\s{2,}([\d.]+) required \+ ([\d.]+) free/;
-  const lines = planText.split("\n");
-  for (let i = 0; i < lines.length; i++) {
-    const m = lines[i].match(re);
-    if (!m) continue;
-    const courses = m[4].trim() === "-" ? [] : m[4].split(",").map((x) => x.trim()).filter(Boolean);
-    const free = Math.floor(parseFloat(m[6]) + 1e-9);
-    const detail = { sections: {}, labs: new Set() };
-    const nx = lines[i + 1] || "";
-    const sm = nx.match(/^\s+sections: (.*)$/), lm = nx.match(/^\s+lab: (.*?) \(/);
-    if (sm) for (const part of sm[1].split(" | ")) {
-      const c = courses.find((cc) => part.startsWith(cc + " "));
-      if (c) { detail.sections[c] = part.slice(c.length + 1); if (/ \+ lab /.test(part)) detail.labs.add(c); }
-    }
-    if (lm) for (const c of lm[1].split(",").map((x) => x.trim())) detail.labs.add(c);
-    if (!courses.length && !free) continue;
-    rows.push({ year: Number(m[1]), term: m[2] === "Spring/May" ? "May" : m[2], courses, free, detail });
-  }
-  return rows;
-}
-
-// A program partly at another school (Nursing 1+2+1): the years away are one line in the plan text, and courses that do not
-// fit the Hanover terms are listed on another.
-function awayBlock(planText) {
-  const m = planText.match(/^\s+Years (\d)-(\d) (.*?) (\d{4})-(\d{2}): (.*)$/m);
-  return m ? { from: Number(m[1]), to: Number(m[2]), where: m[3], text: m[6] } : null;
-}
-function notPlaced(planText) {
-  const m = planText.match(/^\s+Not placed in a Hanover term: (.*?) \(see/m);
-  return m ? m[1].split(",").map((x) => x.trim()) : [];
-}
-
-function courseKinds(planText) {
-  // From the course table: an entry in the "counts toward" column means major/minor/certificate; otherwise an entry in the
-  // Knowledge or Skills column means Core; a course with neither (a completed course nothing uses) is one of the student's choices.
-  const kinds = {};
-  const lines = planText.split("\n");
-  const h = lines.findIndex((l) => l.startsWith("course") && l.includes("counts toward"));
-  if (h < 0) return kinds;
-  const a = lines[h].indexOf("counts toward"), b = lines[h].indexOf("Knowledge"), e = lines[h].indexOf("conflict");
-  for (const l of lines.slice(h + 1)) {
-    const m = l.match(/^([A-Z]{2,5} \d{3}[A-Z]?)\s/);
-    if (!m) { if (l.startsWith("units used")) break; continue; }
-    const slot = l.slice(a, b).trim(), core = l.slice(b, e < 0 ? undefined : e).trim();
-    kinds[m[1]] = slot ? (/^minor /.test(slot) ? "minor" : /^certificate /.test(slot) ? "cert" : "major") : core ? "core" : "free";
-  }
-  return kinds;
-}
-
 // Unnamed courses are shown by name ("Focus course 1 of 4"), never by the planner's internal code (INS 901), which Hanover
 // does not have (Dec 4 2026). LABELS comes from the planner; it is set for each plan in render().
 let LABELS = {}, TITLES = {};  // TITLES: catalogue course titles, shown under each course code (Dec 5 2026)
@@ -299,26 +250,9 @@ function yearBlock(rows, y, startYear, kinds) {
   return `<div class="year"><div class="yh">Year ${y} <span class="muted">${startYear + y - 1}–${String(startYear + y).slice(2)}</span></div>${r.map(line).join("")}</div>`;
 }
 
-// Advisor notes: a STATUS line, then headings (lines with no number) each followed by numbered notes.
-function noteLines(planText) {
-  const i = planText.search(/^ADVISOR NOTES\s*$/m);
-  return i < 0 ? [] : planText.slice(i).split("\n").slice(1).filter((l) => l.trim());
-}
-function notes(planText) {
-  return noteLines(planText).filter((l) => /^\s*\d+\.\s/.test(l)).map((l) => shownText(l.replace(/^\s*\d+\.\s*/, "").trim()));
-}
-function noteGroups(planText) {
-  const out = { status: "", groups: [] };
-  for (const l of noteLines(planText)) {
-    if (/^STATUS: /.test(l)) out.status = l.slice(8);
-    else if (/^\s*\d+\.\s/.test(l)) {
-      if (!out.groups.length) out.groups.push({ head: "", items: [] });
-      out.groups[out.groups.length - 1].items.push(shownText(l.replace(/^\s*\d+\.\s*/, "").trim()));
-    } else out.groups.push({ head: l.trim(), items: [] });
-  }
-  out.groups = out.groups.filter((g) => g.items.length);
-  return out;
-}
+// Advisor notes: a STATUS line, then headings (lines with no number) each followed by numbered notes (web/plan-parse.js).
+function notes(planText) { return planNotes(planText, shownText); }
+function noteGroups(planText) { return planNoteGroups(planText, shownText); }
 
 function courseList(d, kinds) {
   const t = d.titles || {};
@@ -330,6 +264,27 @@ function courseList(d, kinds) {
   const row = (c) => `<tr><td class="t">${esc(shown(c))}</td><td>${esc(cap(t[c] || ""))}</td><td class="muted">${label[kinds[c]]}${done.has(c) ? " · done" : ""}</td></tr>`;
   const order = (k) => codes.filter((c) => kinds[c] === k).sort((a, b) => shown(a).localeCompare(shown(b), "en", { numeric: true }));  // "Focus course 1 of 4" before "2 of 4"
   return `<details><summary>Course names (${codes.length})</summary><table>${order("major").concat(order("minor"), order("cert"), order("core"), order("free")).map(row).join("")}</table></details>`;
+}
+
+// "Get PDF": open the printable plan page on the planner's site with the form's answers in the address. The student prints it
+// or saves it as a PDF there; ChatGPT cannot save files from a form (Dec 6 2026). ChatGPT opens links with openExternal,
+// other hosts with the MCP Apps openLink; if neither opens a page, the link is shown to copy.
+function printUrl(args) {
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(args)) {
+    if (v === undefined || v === null || v === "" || (Array.isArray(v) && !v.length)) continue;
+    q.set(k, Array.isArray(v) ? v.join(",") : String(v));
+  }
+  return printOrigin + "/print?" + q.toString();
+}
+async function openPrint(args) {
+  const url = printUrl(args);
+  const showLink = () => { const l = $("pdflink"); if (l) { l.hidden = false; l.innerHTML = `If no page opened, copy this link into your browser:<input type="text" readonly value="${esc(url)}">`; } };
+  try {
+    if (typeof window !== "undefined" && window.openai && typeof window.openai.openExternal === "function") { await window.openai.openExternal({ href: url, redirectUrl: false }); showLink(); return; }
+  } catch {}
+  try { await app.openLink({ url }); } catch {}
+  showLink();
 }
 
 function showForm(show) {
@@ -363,6 +318,8 @@ function render(result, args) {
     ${Number(d.free_courses) < 0
       ? `<p class="big">No room <span class="bigsub">for classes of your choice</span></p><div class="warn">This plan counts ${esc(d.units_used)} units, ${esc(-Number(d.free_courses))} more than the 35 you need to graduate, so no classes are left for your own choice. Ask your advisor how this fits; the notes below explain what is counted.</div>`
       : `<p class="big">${upper ? "At most " : ""}${esc(d.free_courses)} of 35 <span class="bigsub">classes are your choice</span></p>`}
+    <div class="pdfrow"><button id="pdf">Get PDF</button><span class="muted">Opens a one-page copy of this plan to print or save as a PDF.</span></div>
+    <div class="muted" id="pdflink" hidden></div>
     ${(() => { const fr = Math.round((Number(d.free_courses) % 1) * 100) / 100; return fr > 0 ? `<p class="muted">The extra ${String(fr).replace(/^0/, "")} is room for short part-unit classes, such as fitness or music.</p>` : ""; })()}
     ${(d.completed || []).length || d.transfer_units || (d.transfer_core || []).length ? `<div class="warn">Counted as done: ${esc([...new Set((d.completed || []).map(shown))].join(", ") || "none")}${d.transfer_units ? ` plus ${esc(d.transfer_units)} unit(s) of other credit` : ""}${(d.transfer_core || []).length ? `, and ${esc(d.transfer_core.length)} unit(s) of transfer credit filling Core areas (${esc(d.transfer_core.join(", "))})` : ""}. The plan below shows only what is still to take, and the number above counts only the choices you still have.</div>` : ""}
     ${ns.some((x) => /^Few courses entered: /.test(x)) ? `<div class="warn">${esc(ns.find((x) => /^Few courses entered: /.test(x)).replace(/^Few courses entered: /, ""))}</div>` : ""}
@@ -392,6 +349,8 @@ function render(result, args) {
     </details>
     <p class="next"><b>Next step:</b> take this to your advisor before you register.</p>
   `;
+  const pdf = $("pdf");
+  if (pdf) pdf.onclick = () => openPrint(args);
 }
 
 const app = new App({ name: "HCplanner form", version: "1.0.0" });
@@ -404,6 +363,7 @@ app.ontoolresult = (result) => {
     return;
   }
   if (Array.isArray(d.majors)) {
+    if (typeof d.print_origin === "string" && /^https:\/\/[a-z0-9.-]+$/i.test(d.print_origin)) printOrigin = d.print_origin;
     majors = d.majors;
     prefill = d.prefill_major || "";
     prefillTrack = d.prefill_track || "";

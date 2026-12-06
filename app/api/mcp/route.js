@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v35.html";
+const FORM_URI = "ui://hcplanner/planner-v36.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -102,7 +102,9 @@ async function handle(request) {
   const origin = new URL(request.url).origin;
   const handler = createMcpHandler(server => {
     server.registerResource("planner-form", FORM_URI, { mimeType: FORM_MIME, description: "HCplanner form: start term, major, concentration, math placement" }, async () => ({
-      contents: [{ uri: FORM_URI, mimeType: FORM_MIME, text: WIDGET_HTML, _meta: { ui: { prefersBorder: true } } }]
+      contents: [{ uri: FORM_URI, mimeType: FORM_MIME, text: WIDGET_HTML, _meta: { ui: { prefersBorder: true },
+        // the form's Get PDF button opens the printable plan page on this site (ChatGPT: window.openai.openExternal needs it listed here)
+        "openai/widgetCSP": { connect_domains: [], resource_domains: [], redirect_domains: [origin] } } }]
     }));
     server.registerTool("open_planner", {
       title: "Open the HCplanner form",
@@ -153,7 +155,7 @@ async function handle(request) {
       prefillMinors.splice(0, prefillMinors.length, ...prefillMinors.filter(id => !blocked.includes(id)));
       const noMinor = sameDiscipline + (unmatchedMinors.length ? ` No minor matched "${unmatchedMinors.join('", "')}"; the student picks from the list in the form.` : "");
       return text("The HCplanner form is now showing, with the answers the student gave already chosen. The student checks them, fills in anything missing and presses \"Show my plan\". Do not describe a plan yet. In one short sentence, tell the student to check the form and press Show my plan." + unmatched + noSecond + noMinor,
-        { majors, minors, certificates, prefill_major: prefill, major_candidates: candidates, prefill_track: prefillTrack, prefill_major2: prefill2, prefill_track2: prefillTrack2, prefill_entry_year: year, prefill_math: math, prefill_minors: prefillMinors, prefill_certificate: prefillCert,
+        { majors, minors, certificates, print_origin: origin, prefill_major: prefill, major_candidates: candidates, prefill_track: prefillTrack, prefill_major2: prefill2, prefill_track2: prefillTrack2, prefill_entry_year: year, prefill_math: math, prefill_minors: prefillMinors, prefill_certificate: prefillCert,
           prefill_completed: typeof args.completed === "string" ? args.completed.slice(0, 600) : "",
           prefill_next: Number.isInteger(args.next_year) && args.next_term ? `${args.next_year}:${args.next_term}` : "",
           prefill_transfer_units: typeof args.transfer_units === "number" ? args.transfer_units : 0,

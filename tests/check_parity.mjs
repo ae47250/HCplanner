@@ -65,13 +65,15 @@ async function live(s) {
 const src = readFileSync(new URL("../web/planner-widget.js", import.meta.url), "utf8").split("\n");
 const from = src.findIndex(l => l.startsWith("function esc("));
 const to = src.findIndex(l => l.startsWith("const app = new App("));
+// the form's plan-text readers live in web/plan-parse.js (shared with the printable plan page); load them first, as plain functions
+const parse = readFileSync(new URL("../web/plan-parse.js", import.meta.url), "utf8").replace(/^export /gm, "");
 function renderForm(result, args) {
   const els = {};
   const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, addEventListener() {}, querySelectorAll: () => [] });
   const ctx = { root: { querySelectorAll: () => [], querySelector: q => el(q.slice(1)) }, majors: [], document: {} };
   ctx.$ = id => el(id);
   vm.createContext(ctx);
-  vm.runInContext(src.slice(from, to).join("\n") + "\nrender(__r, __a);", Object.assign(ctx, { __r: result, __a: args }));
+  vm.runInContext(parse + "\n" + src.slice(from, to).join("\n") + "\nrender(__r, __a);", Object.assign(ctx, { __r: result, __a: args }));
   return els.out.innerHTML;
 }
 const strip = h => h.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ");
