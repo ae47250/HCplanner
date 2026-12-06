@@ -228,8 +228,8 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if not major_knowledge_overlap: cmd.append("--no-major-knowledge-overlap")
     if multi_knowledge: cmd.append("--multi-knowledge")
     if not schedule: cmd.append("--no-schedule")
-    import tempfile
-    plan_json = os.path.join(tempfile.gettempdir(), f"hcplan-{os.getpid()}-{abs(hash(tuple(cmd)))}.json")
+    import tempfile, uuid
+    plan_json = os.path.join(tempfile.gettempdir(), f"hcplan-{uuid.uuid4().hex}.json")  # one file per request: two identical requests at once must not share it
     cmd.append(f"--plan-json={plan_json}")
     try:
         r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=55, env={**os.environ, "PYTHONHASHSEED": "0"})  # same inputs -> same plan every time
