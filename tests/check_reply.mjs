@@ -7,6 +7,12 @@
 //      and both say what would still have no term;
 //   c. when nothing lacks a term, neither shows "Not yet in a term" (controls: Economics BA precalc, Nursing Year 4 returner);
 //   d. the plan's own unplaced amounts equal the units of the courses it names (catalogue units).
+//   e. (Dec 6 2026, ChatGPT Batch 2 review) when two Senior Theses share a term, the committee-permission sentence from the plan's
+//      own record is in the tool reply BEFORE the term plan and in the form above the Fine print, with both courses and the term;
+//   f. the terms that need the advisor's approval and the terms that cost extra tuition equal the expected lists, and each is named
+//      in the tool reply (before the term plan) and in the form above the Fine print, the approval ones with "advisor's approval"
+//      and the tuition ones with "extra tuition";
+//   g. controls (a plan with neither): the lists are empty and none of those phrases is in the reply head or the form.
 // Usage: node tests/check_reply.mjs     (needs Python with the planner's packages; starts a local copy of the API)
 import { readFileSync } from "node:fs";
 import { spawn, execFileSync } from "node:child_process";
@@ -23,7 +29,13 @@ const CASES = [
       completed: "NUR 111, KIP 162, CHE 161, PSY 111, KIP 186, PSY 164, BIO 165, AST 166, PHI 165, ENG 186, SPA 115, SPA 116, THS 173, ARTH 111" }, expectUnplaced: true },
   { name: "Nursing, everything has a term (control)", args: { major: "nursing-bs", math_placement: "basic", entry_year: 2026, major_knowledge_overlap: true, next_year: 1, next_term: "Winter",
       completed: "NUR 111, KIP 162, CHE 161, PSY 111, KIP 186, PSY 164, BIO 165, AST 166, PHI 165, ENG 186, SPA 115, SPA 116" }, expectUnplaced: false },
-  { name: "Economics BA, precalculus (control)", args: { major: "economics-ba", math_placement: "precalc", entry_year: 2026 }, expectUnplaced: false },
+  { name: "Economics BA, precalculus (control)", args: { major: "economics-ba", math_placement: "precalc", entry_year: 2026 }, expectUnplaced: false, quiet: true },
+  { name: "English + History, both theses in Fall 2026 (committee permission)", args: { major: "english-ba", track: "Literary Studies", major2: "history-ba", math_placement: "basic", entry_year: 2023, next_year: 4, next_term: "Fall",
+      completed: "AST 166, BIO 165, COM 164, ENG 172, ENG 175, ENG 240, ENG 243, ENG 244, ENG 245, ENG 246, ENG 251, ENG 354, ENG 461, HFA 096, HIS 172, HIS 217, HIS 231, HIS 232, HIS 242, HIS 252, HIS 264, HIS 334, HIS 372, PHI 167, PSY 162, SPA 115, SPA 116, THR 115, THS 173" },
+    expectUnplaced: false, theses: [{ kind: "Fall", calendar: 2026, courses: ["ENG 471", "HIS 471"] }], approval: [], tuition: [] },
+  { name: "English + History, first year: theses in different terms (control)", args: { major: "english-ba", track: "Literary Studies", major2: "history-ba", math_placement: "basic", entry_year: 2026 }, expectUnplaced: false, theses: [] },
+  { name: "Geology + Engineering Science: two terms above the normal load, no extra tuition", args: { major: "geology-ba", major2: "engineering-science-ba", math_placement: "calc", entry_year: 2026 }, expectUnplaced: false, theses: [], approval: ["Fall 2026", "Winter 2030"], tuition: [] },
+  { name: "Engineering BS from Winter: extra tuition and approval, named separately", args: { major: "engineering-bs", math_placement: "basic", entry_year: 2026, next_year: 1, next_term: "Winter", completed: "FY 101, ENG 172, SPA 115, HIS 172" }, expectUnplaced: false, tuitionSome: true, approvalSome: true },
 ];
 
 // a local copy of the API: the same Python handlers the live site runs
@@ -75,6 +87,26 @@ for (const c of CASES) {
         if (u.free_units && !new RegExp(`${u.free_units} unit`).test(t)) p.push(`a: ${where} does not give the ${u.free_units} own-choice units`);
       }
     } else for (const [where, t] of [["tool reply", txt], ["form", form]]) if (t.includes("Not yet in a term")) p.push(`c: ${where} says "Not yet in a term" but nothing lacks a term`);
+    // e, f, g: the thesis permission, the approval terms and the extra-tuition terms, said before the term plan and above the Fine print
+    const flat = x => String(x).replace(/\s+/g, " "), head = flat(txt.includes("TERM PLAN") ? txt.slice(0, txt.indexOf("TERM PLAN")) : txt), fform = flat(form);
+    const same = (a, e) => JSON.stringify(a) === JSON.stringify(e);
+    if (c.theses && !same((b.two_theses || []).map(r => ({ kind: r.kind, calendar: r.calendar, courses: r.courses })), c.theses)) p.push(`e: two_theses ${JSON.stringify(b.two_theses)} differ from the expected ${JSON.stringify(c.theses)}`);
+    for (const r of b.two_theses || []) for (const [where, t] of [["tool reply", head], ["form", fform]]) {
+      if (!t.includes(flat(r.text))) p.push(`e: ${where} does not carry the committee sentence for ${r.courses.join(" and ")}`);
+      if (!t.includes("Student Academic Assistance Committee") || !r.courses.every(x => t.includes(x)) || !t.includes(`${r.kind} ${r.calendar}`)) p.push(`e: ${where} lacks the committee, a course or the term`);
+    }
+    if (c.approval && !same(b.approval_terms, c.approval)) p.push(`f: approval_terms ${JSON.stringify(b.approval_terms)} differ from the expected ${JSON.stringify(c.approval)}`);
+    if (c.tuition && !same(b.tuition_terms, c.tuition)) p.push(`f: tuition_terms ${JSON.stringify(b.tuition_terms)} differ from the expected ${JSON.stringify(c.tuition)}`);
+    if (c.approvalSome && !(b.approval_terms || []).length) p.push("f: expected terms needing approval, the plan names none");
+    if (c.tuitionSome && !(b.tuition_terms || []).length) p.push("f: expected terms with extra tuition, the plan names none");
+    for (const [where, t] of [["tool reply", head], ["form", fform]]) {
+      for (const x of b.approval_terms || []) if (!t.includes(x)) p.push(`f: ${where} does not name ${x} as needing approval`);
+      for (const x of b.tuition_terms || []) if (!t.includes(x)) p.push(`f: ${where} does not name ${x} as costing extra tuition`);
+      if ((b.approval_terms || []).length && !t.includes("advisor's approval")) p.push(`f: ${where} does not say the advisor's approval`);
+      if ((b.tuition_terms || []).length && !t.includes("extra tuition")) p.push(`f: ${where} does not say extra tuition`);
+      if (c.quiet || (c.theses && !c.theses.length)) for (const w of c.quiet ? ["Student Academic Assistance Committee", "advisor's approval", "extra tuition"] : ["Student Academic Assistance Committee"]) if (t.includes(w)) p.push(`g: ${where} says "${w}" for a plan without it`);
+    }
+    if (c.quiet && ((b.approval_terms || []).length || (b.tuition_terms || []).length || (b.two_theses || []).length)) p.push("g: control plan has approval, tuition or thesis records");
     const alt = b.if_core_overlap_allowed, au = alt && alt.unplaced;
     if (au && (au.required_units || au.free_units)) {  // b
       if (alt.fits_four_years) p.push("b: other reading flagged as fitting in four years while units have no term");

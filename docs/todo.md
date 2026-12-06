@@ -4,10 +4,11 @@ Goal: make HCplanner as trustworthy and accurate as it can be, apart from the qu
 (`docs/registrar-questions.md`, on hold). Items come from what worked in EconPlanner and PathFinder (review of Dec 1, 2026).
 Replace a line's status when it changes; do not add a second line below it.
 
-## Open (9)
+## Open (10)
 
 | # | Item | Why it matters | Who | Status |
 |---|---|---|---|---|
+| P | TOP PRIORITY, next after item F passes every test and review-dec5 is merged: a basic PDF of the finished plan (Dec 6 2026, owner request) | A student or advisor can keep, print and bring the plan to a meeting; the PDF is made only from a plan the independent checker has passed, and shows the same courses, terms, warnings and notes as the card | Claude builds, ChatGPT reviews | Not started: first write the plain template (title block, term-by-term table, warnings above it, notes after it), then check it against the card with the same tests |
 | 1 | Compare HCplanner with Hanover's own degree audit (MyHanover What-If) for 4-6 majors, de-identified | The Registrar's audit is the closest thing to a right answer; it may settle some Registrar questions without asking (PathFinder `docs/PURDUE_OFFICIAL_AUDIT_INTAKE.md`) | Agust supplies audits (needs his MyHanover access; student records do not pass through Claude); Claude compares and fixes | Maybe; not started |
 | 7 | Advisor review: an advisor checks real plans for 3-4 majors before the Provost sees it | No human expert has reviewed plans yet | Agust | Not started |
 | 8 | Registrar and department questions (48: 41 Registrar, 6 department, 1 answered) | Rules the catalogue leaves unclear; each prints in the plans it affects | Agust decides when | On hold |

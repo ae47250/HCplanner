@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v35.html";
+const FORM_URI = "ui://hcplanner/planner-v36.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -237,8 +237,12 @@ async function handle(request) {
       const over = body.free_courses < 0 ? `${body.name}${body.track ? " - " + body.track : ""}: this plan counts ${body.units_used} units, ${-body.free_courses} more than the 35 needed to graduate, so no classes are left for the student's own choice. The advisor notes explain what is counted; the student should ask the advisor how this fits.` : "";
       const mins = (body.major2_name ? ` and ${body.major2_name}${body.track2 ? " - " + body.track2 : ""} (two majors)` : "") + ((body.minor_names || []).length ? ` with the ${body.minor_names.join(" and ")} minor${body.minor_names.length > 1 ? "s" : ""}` : "") + (body.certificate_name ? `${(body.minor_names || []).length ? " and" : " with"} the ${body.certificate_name.replace(" (certificate)", "")} certificate` : "");
       const needMinor = body.needs_minor ? " This major also needs a minor of 5-6 courses unless the student has a second major or the Teaching Diverse Learners Program; the plan holds 5 places for it, shown as Minor course, and the number shown already counts them. Tell the student to pick a minor in the form to see its real courses." : "";
-      const heavy = needMinor + (body.needs_overload ? " It fits in four years only with some terms above the normal 4 units (advisor approval, catalogue p.14)." : "");
-      const tooMuch = heavy + (body.no_schedule_fit && !(body.over_four_years > 0) ? " No four-year term-by-term schedule fits this course set (load limits, prerequisite order, term limits and the 2026-27 schedule), so none is shown; the student should talk to the advisor about a summer course, an overload or a different choice." : "") + (body.over_four_years > 0 ? ` These programs need about ${body.over_four_years} more units than fit in four years at a normal load, so no four-year schedule is shown; the student should talk to the advisor.` : "");
+      // what the student must ask for or pay, from the checked plan's own term totals (Dec 6 2026, ChatGPT review), said near the top of the reply
+      const tt = body.tuition_terms || [], ap = body.approval_terms || [];
+      const loadTxt = (tt.length ? ` This plan costs extra tuition in ${tt.join(", ")} (more than 4.50 units in Fall, or more than 5.50 across a Winter and the Spring after it; catalogue p.14).` : "")
+        + (ap.length ? ` ${ap.join(", ")} ${ap.length > 1 ? "have" : "has"} more than the normal load and ${ap.length > 1 ? "need" : "needs"} the advisor's approval (up to 5.25 units; catalogue p.14).` : "");
+      const thesisTxt = (body.two_theses || []).map((r) => ` ${r.text}`).join("");
+      const tooMuch = needMinor + (body.no_schedule_fit && !(body.over_four_years > 0) ? " No four-year term-by-term schedule fits this course set (load limits, prerequisite order, term limits and the 2026-27 schedule), so none is shown; the student should talk to the advisor about a summer course, an overload or a different choice." : "") + (body.over_four_years > 0 ? ` These programs need about ${body.over_four_years} more units than fit in four years at a normal load, so no four-year schedule is shown; the student should talk to the advisor.` : "");
       const noDesc = [...new Set(((body.plan_text || "").match(/No catalogue entry: [A-Z]{2,5} \d{3}/g) || []).map(x => x.slice(20)))];
       const certTxt = (body.certificate_name ? ` The ${body.certificate_name.replace(" (certificate)", "")} certificate needs acceptance into the program, co-curricular workshops and a paid internship, which are not in the plan.` : "") + (noDesc.length ? ` ${noDesc.join(", ")} ${noDesc.length > 1 ? "have" : "has"} no course description in the 2026-27 catalogue; the plan counts ${noDesc.length > 1 ? "them" : "it"} as printed, so the student should ask the department.` : "");
       const altTxt = body.if_core_overlap_allowed ? ` If the Registrar allows a major or minor course to also count for the Core, it leaves ${body.if_core_overlap_allowed.free_courses} free courses${body.if_core_overlap_allowed.fits_four_years ? " and fits in four years" : ""}${(() => { const u = body.if_core_overlap_allowed.unplaced; if (!u || !(u.required_units || u.free_units)) return ""; return `, but ${[u.required_units ? `${u.required.length} required course(s) (${u.required.join(", ")})` : "", u.free_units ? `${u.free_units} unit(s) of the student's own choice` : ""].filter(Boolean).join(" and ")} would still have no term`; })()}; the plan shown uses the cautious reading.` : "";
@@ -251,7 +255,7 @@ async function handle(request) {
       const lateTxt = /^\s*\d+\. Planned late: /m.test(body.plan_text || "") ? " Some courses are planned later than the catalogue expects (see the 'Planned late' notes); the student should ask the advisor." : "";
       const headline = (over ? over : upper
         ? `${body.name}${body.track ? " - " + body.track : ""}: AT MOST ${body.free_courses} free courses of 35. This is an upper limit, not an estimate: ${why}, so the real number is lower (see the notes below).${second}`
-        : `${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} free courses of 35.`).replace(`${body.name}${body.track ? " - " + body.track : ""}:`, `${body.name}${body.track ? " - " + body.track : ""}${mins}:`) + started + fewTxt + unplacedTxt + lateTxt + tooMuch + altTxt + certTxt;
+        : `${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} free courses of 35.`).replace(`${body.name}${body.track ? " - " + body.track : ""}:`, `${body.name}${body.track ? " - " + body.track : ""}${mins}:`) + started + thesisTxt + loadTxt + fewTxt + unplacedTxt + lateTxt + tooMuch + altTxt + certTxt;
       const overlap = args.major_knowledge_overlap === true
         ? "\n\nThis number may be higher than you will get. It assumes one course can count toward both the major and a Core Knowledge area, and the catalogue does not say whether that is allowed."
         : "";

@@ -198,6 +198,31 @@ def check_program(label, spec, track, assign, problems):
                 problems.append(f"{label}: '{s['id']}' needs {ml['n']} at the {ml['level']} level ({src})")
     return named
 
+def load_record(plan):
+    """The plan's own record of the terms that need the advisor's approval and the terms that cost extra tuition, as sorted (kind, calendar) pairs."""
+    return (sorted((r["kind"], r["calendar"]) for r in plan.get("load_approval") or []),
+            sorted((r["kind"], r["calendar"]) for r in plan.get("load_tuition") or []))
+
+def load_mismatch(terms, plan, with_st=()):
+    """Catalogue p.14, worked out from the terms alone: a term above the normal load (4 units in Fall or Winter, 1 in Spring/May; the
+    activity and music courses on top left out) needs the advisor's approval; more than 4.50 units in Fall, or more than 5.50 across a
+    Winter and the Spring after it (everything counted), costs extra tuition. The plan's record must name exactly those terms:
+    none missing, none extra, none twice (Dec 6 2026, ChatGPT review: the warning came from one sentence, not from the totals)."""
+    ap, tu = [], []
+    for i, t in enumerate(terms):
+        free = t.get("free", 0)
+        core = sum(units(c) for c in t["courses"] if not extra_load(c) and c not in with_st) + free
+        every = sum(units(c) for c in t["courses"]) + free
+        if core > (1 if t["kind"] == "Spring/May" else 4) + 1e-9: ap.append((t["kind"], t["calendar"]))
+        if t["kind"] == "Fall" and every > 4.5 + 1e-9: tu.append((t["kind"], t["calendar"]))
+        nx = terms[i + 1] if i + 1 < len(terms) else None
+        if t["kind"] == "Winter" and nx and nx["kind"] == "Spring/May" and nx["year"] == t["year"] and every + sum(units(c) for c in nx["courses"]) + nx.get("free", 0) > 5.5 + 1e-9:
+            tu.append((t["kind"], t["calendar"]))
+    out = []
+    for what, calc, rec in (("needing the advisor's approval", sorted(ap), load_record(plan)[0]), ("costing extra tuition", sorted(tu), load_record(plan)[1])):
+        if calc != rec: out.append(f"load: the terms {what} are {calc or 'none'} but the plan says {rec or 'none'}")
+    return out
+
 def check(plan):
     p = []
     PLACEHOLDERS.clear(); PLACEHOLDERS.update(plan.get("placeholders") or {})
@@ -461,7 +486,7 @@ def check(plan):
             if t["year"] in (2, 3): p.append(f"pathway: {t['kind']} Year {t['year']} is a year at Ivy Tech, but Hanover courses are placed in it")
             if ti_ < START: p.append(f"pathway: {t['kind']} Year {t['year']} is before the first term to plan")
             tload = sum(units(c) for c in t["courses"] if not extra_load(c)) + t.get("free", 0)  # p.14: the First-Year Seminar and own-choice units count; only activity and music go on top
-            ov = bool(plan.get("overload"))  # p.14: up to 5.25 (Fall, Winter) and 1.25 (Spring) with the advisor's approval, for a student not on probation
+            ov = (t["kind"], t["calendar"]) in load_record(plan)[0]  # p.14: up to 5.25 (Fall, Winter) and 1.25 (Spring) with the advisor's approval, only in a term the plan names as needing it
             lim = (1.25 if t["kind"] == "Spring/May" else 5.25) if ov else (1 if t["kind"] == "Spring/May" else 4)
             if tload > lim + 1e-9: p.append(f"pathway: {t['kind']} Year {t['year']} holds {tload:g} units, above {'the most the catalogue allows with the advisor' + chr(39) + 's approval' if ov else 'the normal load'} ({lim:g})")
             for c in t["courses"]:
@@ -475,6 +500,7 @@ def check(plan):
                 if "post-licensure" in ((PRE.get(c) or {}).get("text") or "").replace("post- licensure", "post-licensure").lower() and t["year"] != 4:
                     p.append(f"pathway: {c} needs admission to the post-licensure program, so it belongs in Year 4")
                 if c.startswith("HFA ") and t["year"] != 4: p.append(f"owner rule: Core HFA course {c} should be in Year 3, or Year 4 when Year 3 is at Ivy Tech; it is in Year {t['year']}")
+        p += load_mismatch(pw["terms"], plan)
         for c in seen:
             for g in (PRE.get(c) or {}).get("all_of", []):
                 inplan = [o for o in g if o in seen]
@@ -496,16 +522,22 @@ def check(plan):
         if not plan.get("no_term_plan") and not plan.get("over_four_years") and not plan.get("no_schedule_fit"): p.append("term plan: missing")
         if pw is not None: check_sections(pw.get("terms") or [])
         return p
-    # catalogue p.15: two Senior Thesis courses in one term need the Student Academic Assistance Committee. Allowed only when the
-    # plan records those exact courses and that term (the record writes the student's note); a record must match the terms too.
-    rec = [(r["kind"], r["calendar"], tuple(sorted(r["courses"]))) for r in plan.get("two_theses") or []]
-    for t in terms:
-        th = tuple(sorted(c for c in t["courses"] if "senior thesis" in (CAT.get(re.sub(r" \(\d+/\d+\)$", "", c)) or {}).get("title", "").lower()))
-        if len(th) > 1 and (t["kind"], t["calendar"], th) not in rec:
-            p.append(f"two theses: {', '.join(th)} are both in {t['kind']} {t['calendar']} and the plan does not say they need the committee's permission (catalogue p.15)")
-    for k, cal, th in rec:
-        t = next((t for t in terms if t["kind"] == k and t["calendar"] == cal), None)
-        if t is None or not set(th) <= set(t["courses"]): p.append(f"two theses: the plan says {', '.join(th)} share {k} {cal}, but they are not both planned there")
+    # catalogue p.15: two Senior Thesis courses in one term need the Student Academic Assistance Committee. The plan's record of those
+    # terms must match the terms EXACTLY (Dec 6 2026, ChatGPT review: a record with an extra, empty, repeated or non-thesis course used to pass):
+    # one record for each term that holds two or more theses, naming exactly those theses and that term, none twice, none for any other
+    # term, and the sentence the student reads must name the committee, the term and every one of the courses.
+    def theses_in(t): return tuple(sorted(c for c in t["courses"] if "senior thesis" in (CAT.get(re.sub(r" \(\d+/\d+\)$", "", c)) or {}).get("title", "").lower()))
+    want = sorted((t["kind"], t["calendar"], th) for t in terms for th in [theses_in(t)] if len(th) > 1)
+    got = sorted((r.get("kind"), r.get("calendar"), tuple(sorted(r.get("courses") or []))) for r in plan.get("two_theses") or [])
+    for k, cal, th in want:
+        if (k, cal, th) not in got: p.append(f"two theses: {', '.join(th)} are both in {k} {cal} and the plan does not say they need the committee's permission (catalogue p.15)")
+    for k, cal, th in sorted(set(got)):
+        if (k, cal, th) not in want: p.append(f"two theses: the plan says {', '.join(th) or 'no courses'} share {k} {cal}, but that is not what the terms hold (the two or more theses of that term)")
+    for k, cal, th in sorted(x for x in set(got) if got.count(x) > 1): p.append(f"two theses: the plan records {', '.join(th)} in {k} {cal} more than once")
+    for r in plan.get("two_theses") or []:
+        txt = r.get("text") or ""
+        if not ("Student Academic Assistance Committee" in txt and f"{r.get('kind')} {r.get('calendar')}" in txt and all(c in txt for c in r.get("courses") or [])) or not r.get("courses"):
+            p.append(f"two theses: the sentence for {', '.join(r.get('courses') or []) or 'no courses'} in {r.get('kind')} {r.get('calendar')} does not name the committee, the term and each course")
     when, piece_terms = {}, {}
     for c in DONE: when[c] = (-1, {"kind": "done", "year": 0, "calendar": 0, "courses": [], "free": 0})  # earlier than any planned term
     for t in terms:
@@ -572,23 +604,24 @@ def check(plan):
             if "Comprehensive Evaluation" in (CAT.get(c) or {}).get("title", "") and i != lw:
                 p.append(f"exam: {c} is not in the final Winter term (senior comprehensive exams are in Winter)")
     free_total = 0.0
+    # the approval and extra-tuition terms are matched to the plan's record by load_mismatch below
+    ap_rec, tu_rec = load_record(plan)
     for i, t in enumerate(terms):
         here = t["courses"]; free = t["free"]; free_total += free
         core_units = sum(units(c) for c in here if not extra_load(c) and c not in with_st)
         all_units = sum(units(c) for c in here)
         if t["kind"] == "Spring/May":
-            mlim = 1.25 if plan.get("overload") else 1  # p.14: up to 1.25 in Spring with the advisor's approval; own-choice units count too
+            mlim = 1.25 if (t["kind"], t["calendar"]) in ap_rec else 1  # p.14: up to 1.25 in Spring with the advisor's approval, in a term the plan names; own-choice units count too
             if core_units + free > mlim + 1e-9: p.append(f"load: {t['kind']} {t['calendar']} has {core_units + free:g} units (limit {mlim:g})")
             if core_units + free < 1 - 1e-9: p.append(f"load: {t['kind']} {t['calendar']} is not planned (every May term has 1 unit)")
         else:
-            lim, limc = (5.25, 5) if plan.get("overload") else (4, 4)  # p.14: up to 5.25 with the advisor's approval, flagged in the notes
+            lim, limc = (5.25, 5) if (t["kind"], t["calendar"]) in ap_rec else (4, 4)  # p.14: up to 5.25 with the advisor's approval, only in a term the plan names
             if core_units + free > lim + 1e-9: p.append(f"load: {t['kind']} {t['calendar']} has {core_units + free:g} units (limit {lim:g})")
             if sum(1 for c in here if units(c) >= 1 and not extra_load(c)) > limc: p.append(f"load: {t['kind']} {t['calendar']} has more than {limc} full courses")
             if all_units + free < 3 - 1e-9: p.append(f"load: {t['kind']} {t['calendar']} has {all_units + free:g} units (full time needs 3)")
-            if t["kind"] == "Fall" and all_units + free > 4.5 + 1e-9 and not plan.get("extra_tuition"): p.append(f"load: Fall {t['calendar']} over 4.5 units (extra tuition)")
         if t["kind"] == "Winter" and i + 1 < len(terms) and terms[i + 1]["kind"] == "Spring/May":
             nx = terms[i + 1]
-            if all_units + free + sum(units(c) for c in nx["courses"]) + nx["free"] > 5.5 + 1e-9 and not plan.get("extra_tuition"): p.append(f"load: Winter+Spring {t['calendar']} over 5.5 units (extra tuition)")
+    p += load_mismatch(terms, plan, with_st)
     placed_units = sum(units(c) for t in terms for c in t["courses"]) + sum(done_units(c) for c in DONE) + plan.get("transfer_units", 0) + (plan.get("fy_units", 0.5) if START > 0 else 0)  # every placed time counts; done courses and the First-Year Seminar too
     target = 35 - plan.get("extra_units", 0) + rep_extra
     if (free_total + placed_units) < target - 0.01:

@@ -142,7 +142,7 @@ def evidence_notes(c, kind, cal, ay):
         notes.append(f"NOT ON RECENT SCHEDULES: {c} is on neither the 2025-26 nor the 2026-27 Registrar schedule; this plan places it in {lab}. Confirm with the department that it will run.")
     return notes
 
-def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None, major_id=None, programs=(), done=(), start=0, done_units=0.0, late_out=None, done_times=None, sections_out=None, relax_standing=False):
+def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None, major_id=None, programs=(), done=(), start=0, done_units=0.0, late_out=None, done_times=None, sections_out=None, relax_standing=False, load_out=None):
     """taken: list of course codes; returns (rows, notes) or (None, notes) when no schedule exists.
     spread: {placeholder code: n} for unnamed items that are n terms of 0.25 unit (applied lessons, ensembles; catalogue p.142);
     each is split into n pieces "CODE (k/n)" placed in n different Fall/Winter terms, in order, from Year 1.
@@ -570,15 +570,25 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     for c, ps in pieces.items():
         t0 = next(t for t in T if (pulp.value(z[ps[0], t]) or 0) > 0.5)
         notes.append(f"EVERY TERM: {c} is {len(ps)} terms of 0.25 unit, planned in {len(ps)} back-to-back Fall/Winter terms starting {terms[t0][0]} Year {terms[t0][1] + 1} (shown as {c} (1/{len(ps)}) and so on; the form shows each term's lessons as one item). Music courses under one unit may be taken on top of the 4-unit load (catalogue, Course Load).")
-    if overload == "tuition":
-        over = [f"{terms[t][0]} {terms[t][2]}" for t in T if terms[t][0] == "Fall" and sum(uni[c] * z[c, t].value() for c in courses) + pulp.value(f[t]) > 4.5 + 1e-6]
-        over += [f"Winter+Spring {terms[t][2]}" for t in T if terms[t][0] == "Winter" and t + 1 in T and sum(uni[c] * (z[c, t].value() + z[c, t + 1].value()) for c in courses) + pulp.value(f[t]) + pulp.value(f[t + 1]) > 5.5 + 1e-6]
-        notes.append("EXTRA TUITION: these programs fit in four years only by going over the extra-tuition lines in " + ", ".join(over) +
-                     ". The catalogue (p.14) allows up to 5.25 units in a Fall or Winter term with the advisor's approval, but charges extra tuition above 4.50 units in Fall and 5.50 units in Winter plus Spring. Other ways out: summer courses elsewhere, or a later graduation term.")
-    if overload is True:  # the EXTRA TUITION note already covers a last-resort plan
-        heavy = [f"{terms[t][0]} {terms[t][2]}" for t in T if terms[t][0] != "Spring/May" and sum(uni[c] * z[c, t].value() for c in courses if not xload(c)) + pulp.value(f[t]) > 4 + 1e-6]
-        notes.append("OVERLOAD: these programs fit in four years only with more than the normal 4 units in " + ", ".join(heavy) +
-                     ". The catalogue (p.14) allows up to 5.25 units with the advisor's approval (not while on academic probation); more than 4.50 in Fall or 5.50 in Winter plus Spring costs extra tuition.")
+    # Which terms need the advisor's approval, and which cost extra tuition, read from the solved totals themselves (not from the
+    # way the plan was found). Approval: more than the normal load, activity and music courses on top left out (catalogue p.14).
+    # Extra tuition: more than 4.50 units in Fall, or more than 5.50 across a Winter and the Spring after it, extras included.
+    def _tot(t, extras=True): return sum(uni[c] * z[c, t].value() for c in courses if extras or not xload(c)) + pulp.value(f[t])
+    appr = [t for t in T if t >= start and _tot(t, False) > (1 if terms[t][0] == "Spring/May" else 4) + 1e-6]
+    tuit = [t for t in T if t >= start and ((terms[t][0] == "Fall" and _tot(t) > 4.5 + 1e-6)
+                                            or (terms[t][0] == "Winter" and t + 1 in T and _tot(t) + _tot(t + 1) > 5.5 + 1e-6))]
+    if load_out is not None:
+        load_out["approval"] = [{"kind": terms[t][0], "calendar": terms[t][2]} for t in appr]
+        load_out["tuition"] = [{"kind": terms[t][0], "calendar": terms[t][2]} for t in tuit]
+    appr_txt = ", ".join(f"{terms[t][0]} {terms[t][2]}" for t in appr)
+    if tuit:
+        notes.append("EXTRA TUITION: this plan goes over an extra-tuition line in " + ", ".join(f"Winter+Spring {terms[t][2]}" if terms[t][0] == "Winter" else f"{terms[t][0]} {terms[t][2]}" for t in tuit)
+                     + " (more than 4.50 units in Fall, or more than 5.50 across a Winter and the Spring after it; catalogue p.14). No four-year plan under those lines was found among the courses, terms and offerings this tool checks. "
+                     + (f"The terms above the normal 4 units are {appr_txt}; each needs your advisor's approval (up to 5.25 units in Fall or Winter; not while on academic probation). " if appr else "")
+                     + "Other ways out: summer courses elsewhere, or a later graduation term.")
+    elif appr:
+        notes.append(f"OVERLOAD: this plan has more than the normal load (4 units in Fall or Winter, 1 in Spring/May) in {appr_txt}. Each of those terms needs your advisor's approval (catalogue p.14: up to 5.25 units in Fall or Winter, 1.25 in Spring/May; "
+                     "not while on academic probation). None goes over an extra-tuition line (more than 4.50 units in Fall, or more than 5.50 across a Winter and the Spring after it).")
     for t in T:
         if t < start: continue  # past terms are not shown
         here = [c for c in courses if z[c, t].value() > 0.5]

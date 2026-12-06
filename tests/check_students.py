@@ -58,6 +58,13 @@ for s in json.load(open("tests/students.json"))["students"]:
         has = any((b.get("unplaced") or {}).get(k_) for k_ in ("required_units", "free_units"))
         if "has_unplaced" in e and has != e["has_unplaced"]: probs.append(f"f: units with no term: {b.get('unplaced')}, expected {'some' if e['has_unplaced'] else 'none'}")
         if "alt_fits_four_years" in e and alt.get("fits_four_years") != e["alt_fits_four_years"]: probs.append(f"f: other reading fits_four_years {alt.get('fits_four_years')}, expected {e['alt_fits_four_years']}")
+        # g. the terms that need the advisor's approval and the terms that cost extra tuition (Dec 6 2026, ChatGPT Batch 2 review): the
+        #    lists equal the expected ones, every listed term is named in the plan's notes, and the two theses records match the expected courses
+        for key in ("approval_terms", "tuition_terms"):
+            if key in e and b.get(key) != e[key]: probs.append(f"g: {key} {b.get(key)}, expected {e[key]}")
+            for x_ in b.get(key) or []:
+                if x_ not in t: probs.append(f"g: {key}: {x_} is not named in the plan's notes")
+        if "two_theses" in e and [r["courses"] for r in b.get("two_theses", [])] != e["two_theses"]: probs.append(f"g: two_theses {[r['courses'] for r in b.get('two_theses', [])]}, expected {e['two_theses']}")
         m = re.search(r"units used = ([\d.]+).*FREE COURSES = ([\d.-]+)", t)
         if m and abs(35 - float(m.group(1)) - float(m.group(2))) > 1e-9: probs.append("d: free courses is not 35 minus units used")
     elif e.get("error") and e["error"] not in (b.get("error") or ""): probs.append(f"error does not mention '{e['error']}': {b.get('error')}")

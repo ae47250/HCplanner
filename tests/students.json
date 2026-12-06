@@ -720,6 +720,20 @@
     "status": 200,
     "notes": [
      "Extra tuition"
+    ],
+    "tuition_terms": [
+     "Fall 2027",
+     "Winter+Spring 2028",
+     "Fall 2028",
+     "Winter+Spring 2029"
+    ],
+    "approval_terms": [
+     "Winter 2027",
+     "Fall 2027",
+     "Winter 2028",
+     "Fall 2028",
+     "Winter 2029",
+     "Fall 2029"
     ]
    }
   },
@@ -1298,13 +1312,19 @@
      "Two theses in one term"
     ],
     "notes": [
-     "allows up to 5.25 units with your advisor's approval",
+     "Each of those terms needs your advisor's approval",
      "At risk: terms above the normal load"
     ],
     "never_in_terms": [
      "ENGR 408",
      "ENGR 409"
-    ]
+    ],
+    "approval_terms": [
+     "Fall 2026",
+     "Winter 2030"
+    ],
+    "tuition_terms": [],
+    "two_theses": []
    }
   },
   {
@@ -1326,7 +1346,15 @@
      "Two theses in one term: ENG 471 and HIS 471 are both in Fall 2026",
      "permission from the Student Academic Assistance Committee",
      "At risk: two theses in one term"
-    ]
+    ],
+    "two_theses": [
+     [
+      "ENG 471",
+      "HIS 471"
+     ]
+    ],
+    "approval_terms": [],
+    "tuition_terms": []
    }
   },
   {
@@ -1342,7 +1370,10 @@
     "status": 200,
     "not_notes": [
      "Two theses in one term"
-    ]
+    ],
+    "two_theses": [],
+    "approval_terms": [],
+    "tuition_terms": []
    }
   }
  ]

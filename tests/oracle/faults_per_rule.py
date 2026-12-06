@@ -46,7 +46,12 @@ def f_theses_together(d, record):  # HIS 471 moved beside ENG 471, swapped with 
     f = next(t for t in d["terms"] if "ENG 471" in t["courses"]); w = next(t for t in d["terms"] if "HIS 471" in t["courses"])
     out = next(c for c in f["courses"] if c not in ("ENG 471",) and not c.startswith("ENG")) if any(not c.startswith("ENG") for c in f["courses"]) else f["courses"][0]
     f["courses"].remove(out); w["courses"].remove("HIS 471"); f["courses"].append("HIS 471"); w["courses"].append(out)
-    if record: d["two_theses"] = [{"kind": f["kind"], "calendar": f["calendar"], "courses": ["ENG 471", "HIS 471"]}]
+    if record: d["two_theses"] = [{"kind": f["kind"], "calendar": f["calendar"], "courses": ["ENG 471", "HIS 471"],
+                                   "text": f"ENG 471 and HIS 471 are both in {f['kind']} {f['calendar']}. You need permission from the Student Academic Assistance Committee to take both theses in the same term (catalogue p.15)."}]
+def f_theses_rec(d, change):  # both theses in one term with a correct record, then a change to the record (Dec 6 2026, ChatGPT review)
+    f_theses_together(d, True); change(d["two_theses"], d)
+def f_theses_single_term(d, change):  # no term holds two theses, and the plan records some anyway
+    d["two_theses"] = []; change(d["two_theses"], d)
 SH = plan_for("data/2026-27/majors-auto/education-secondary-ba.json", "5-12 licensure", extra=("--major2=data/2026-27/majors-auto/history-ba.json",))  # EDU 338
 def f_wrong_methods(d):
     t = ti(d, "EDU 338"); d["terms"][t]["courses"].remove("EDU 338"); d["terms"][t]["courses"].append("EDU 333")
@@ -209,6 +214,9 @@ def f_winter_tuition(d):
     w = yr(d, 2, "Winter"); m = w + 1
     for c in [c for t in d["terms"] for c in t["courses"] if c.startswith("MUS 902 (")][:3]: d["terms"][ti(d, c)]["courses"].remove(c); d["terms"][w]["courses"].append(c)
     d["terms"][w]["free"] += 0.5
+def f_unflagged_overload(d):  # a Fall at 4.5 units of required courses and own choice, the plan not naming it as needing the advisor's approval
+    i = yr(d, 1, "Fall"); t = d["terms"][i]
+    t["free"] = 4.5 - sum(check_plan.units(c) for c in t["courses"] if not check_plan.extra_load(c)); d["load_approval"] = []
 def f_short_total(d):
     i = max(fw(d), key=lambda i: d["terms"][i]["free"]); d["terms"][i]["free"] -= 1
 def f_term_limit(d):  # a Winter-only course placed in Fall
@@ -267,10 +275,14 @@ def f_nu_collision(d): nu_fixed_fall(d, "C", "C1")  # fixed case (Dec 5 2026, Ch
 def f_nu_no_lecture(d): t = nu_fall(d); t["sections"] = [e for e in t["sections"] if e["course"] != "KIP 162"]
 def f_nu_bad_section(d): nu_sec(d, "KIP 162")["section"] = "ZZ"
 def f_nu_no_lab(d): nu_sec(d, "KIP 162")["lab"] = None
-def f_nu_load(d, kind, year, total, overload):  # set a Hanover term's own-choice units so it holds `total` units
-    d["overload"] = overload
-    t = next(t for t in d["pathway"]["terms"] if t["kind"] == kind and t["year"] == year)
+def f_nu_load(d, kind, year, total, approved):  # set a Hanover term's own-choice units so it holds `total` units; `approved` records the approval and any extra tuition
+    tt = d["pathway"]["terms"]
+    t = next(t for t in tt if t["kind"] == kind and t["year"] == year)
     t["free"] = total - sum(check_plan.units(c) for c in t["courses"] if not check_plan.extra_load(c))
+    d["load_approval"] = [{"kind": kind, "calendar": t["calendar"]}] if approved else []
+    spring = next((u for u in tt if u["year"] == year and u["kind"] == "Spring/May"), None)
+    over = (kind == "Fall" and total > 4.5) or (kind == "Winter" and spring is not None and total + sum(check_plan.units(c) for c in spring["courses"]) + spring["free"] > 5.5)
+    d["load_tuition"] = [{"kind": kind, "calendar": t["calendar"]}] if over else []  # written out by hand here, not by the checker's own function
 def f_pw_no_fy(d):  # the First-Year Seminar removed from the first Fall while its half unit stays counted
     t = next(t for t in d["pathway"]["terms"] if t["kind"] == "Fall" and t["year"] == 1)
     t["courses"].remove("FY 101"); t["sections"] = [e for e in t["sections"] if e["course"] != "FY 101"]
@@ -394,8 +406,9 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("units (limit", B, lambda d: d["terms"][0].update(free=d["terms"][0]["free"] + 2)),
     ("full courses", B, f_five_full),
     ("full time needs 3", B, f_below_full_time),
-    ("over 4.5 units", MU, f_fall_tuition),
-    ("over 5.5 units", MU, f_winter_tuition),
+    ("the terms costing extra tuition are", MU, f_fall_tuition),
+    ("the terms costing extra tuition are", MU, f_winter_tuition),
+    ("the terms needing the advisor's approval are", MU, f_unflagged_overload),
     ("courses plus free units add to", B, f_short_total),
     ("First-Year Seminar is not in the first Fall", B, lambda d: move(d, "FY 101", 1)),
     ("but the catalogue limits it to", B, f_term_limit),
@@ -422,7 +435,15 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("class times: CHE 161 and KIP 162 meet at the same time", NU, f_nu_collision),
     # two Senior Theses in one term (catalogue p.15; Dec 5 2026, ChatGPT review, Batch 2)
     ("and the plan does not say they need the committee's permission", EH, lambda d: f_theses_together(d, False)),
-    ("but they are not both planned there", EH, lambda d: d.__setitem__("two_theses", [{"kind": "Fall", "calendar": 2029, "courses": ["ENG 471", "HIS 471"]}])),
+    ("but that is not what the terms hold", EH, lambda d: d.__setitem__("two_theses", [{"kind": "Fall", "calendar": 2029, "courses": ["ENG 471", "HIS 471"], "text": "x"}])),
+    ("but that is not what the terms hold", EH, lambda d: f_theses_single_term(d, lambda r, d: r.append({"kind": "Fall", "calendar": 2026, "courses": ["ENG 471"], "text": "ENG 471 in Fall 2026, Student Academic Assistance Committee"}))),  # one thesis in the term, recorded as two
+    ("but that is not what the terms hold", EH, lambda d: f_theses_rec(d, lambda r, d: r.append({"kind": r[0]["kind"], "calendar": r[0]["calendar"], "courses": [], "text": ""}))),  # an empty extra record
+    ("but that is not what the terms hold", EH, lambda d: f_theses_rec(d, lambda r, d: r[0].update(courses=["ENG 471", "HIS 471", "ENG 240"]))),  # a course that is not a thesis in the record
+    ("but that is not what the terms hold", EH, lambda d: f_theses_rec(d, lambda r, d: r[0].update(courses=["ENG 471"]))),  # a record that leaves a thesis out
+    ("more than once", EH, lambda d: f_theses_rec(d, lambda r, d: r.append(dict(r[0])))),  # the same record twice
+    ("does not name the committee, the term and each course", EH, lambda d: f_theses_rec(d, lambda r, d: r[0].update(text="ENG 471 and HIS 471 share a term."))),  # the sentence leaves out the committee
+    ("does not name the committee, the term and each course", EH, lambda d: f_theses_rec(d, lambda r, d: r[0].update(text=r[0]["text"].replace("HIS 471", "HIS 472")))),  # the sentence names another course
+
     ("sections: KIP 162 is in Fall 2026 with no section from the 2026-27 schedule", NU, f_nu_no_lecture),
     ("sections: KIP 162 section ZZ is not on the 2026-27 schedule for Fall", NU, f_nu_bad_section),
     ("sections: KIP 162 section A needs one of its lab sections", NU, f_nu_no_lab),

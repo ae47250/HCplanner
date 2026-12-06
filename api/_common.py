@@ -254,10 +254,12 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         return 500, {"error": "The planner could not solve this major.", "detail": r.stderr.strip().split("\n")[-1][:200]}
     # independent oracle (tests/oracle/check_plan.py): every plan is re-checked from the data before a student sees it
     oracle_problems = None
+    plan_rec = {}
     try:
         sys.path.insert(0, os.path.join(ROOT, "tests", "oracle"))
         from check_plan import check as oracle_check
-        oracle_problems = oracle_check(json.load(open(plan_json)))
+        plan_rec = json.load(open(plan_json))
+        oracle_problems = oracle_check(plan_rec)
         os.remove(plan_json)
     except Exception as e:  # the oracle itself failed: say so rather than pass the plan silently
         oracle_problems = [f"oracle could not run: {type(e).__name__}: {e}"]
@@ -273,12 +275,15 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         titles[code] = lab
     labels = dict(re.findall(r"^SHOWN AS ([A-Z]{2,5} \d{3}): (.*)$", r.stdout, re.M))  # unnamed courses: the name a reader sees ("Focus course 1 of 4")
     over = re.search(r"need about ([\d.]+) more Fall/Winter units", r.stdout)
-    overload = "some terms above the normal 4 units" in r.stdout
+    # the terms that need the advisor's approval and the terms that cost extra tuition: the plan's own record, which the checker
+    # has just matched against the term totals (Dec 6 2026, ChatGPT review: this was read from one exact sentence of the plan text)
+    approval_terms = [f"{r_['kind']} {r_['calendar']}" for r_ in plan_rec.get("load_approval", [])]
+    tuition_terms = [f"Winter+Spring {r_['calendar']}" if r_["kind"] == "Winter" else f"{r_['kind']} {r_['calendar']}" for r_ in plan_rec.get("load_tuition", [])]  # a Winter entry means that Winter and the Spring after it
     # Nursing 1+2+1: what still has no term (Dec 5 2026, ChatGPT review: the overlap reading was said to fit with 3 required and 3.5 own-choice units unplaced)
     up = re.search(r"^PATHWAY UNPLACED: ([\d.]+) required units \((.*?)\); ([\d.]+) free units$", r.stdout, re.M)
     unplaced = {"required_units": float(up.group(1)), "required": [c for c in up.group(2).split(", ") if c], "free_units": float(up.group(3))} if up else None
     has_terms = bool(re.search(r"^\s+Year 1 Fall", r.stdout, re.M))
-    if overload or has_terms: over = None  # a four-year term plan exists (perhaps with heavier terms or a few units past 35)
+    if approval_terms or tuition_terms or has_terms: over = None  # a four-year term plan exists (perhaps with heavier terms or a few units past 35)
     beyond35 = re.search(r"this plan totals about ([\d.]+) units", r.stdout)
     minor_names = [json.load(open(MINORS[m]))["name"] for m in minors]
     plan_text = "\n".join(l for l in r.stdout.split("\n") if not l.startswith(("Running HiGHS", "Includes third-party", "PLACEHOLDER ", "SHOWN AS ", "PATHWAY UNPLACED: ")))
@@ -313,6 +318,6 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
                  "free_courses_is_overestimate": unmodelled > 0 or minor_unmodelled > 0 or (major == "education-secondary-ba" and not major2),
                  "titles": titles, "labels": labels, "checked_by_oracle": True, "minors": minors, "minor_names": minor_names,
                  "certificate": certificate, "certificate_name": json.load(open(CERTS[certificate]))["name"] if certificate else None,
-                 "over_four_years": float(over.group(1)) if over else 0, "unplaced": unplaced, "no_schedule_fit": "no four-year placement satisfies" in r.stdout, "needs_overload": overload,
+                 "over_four_years": float(over.group(1)) if over else 0, "unplaced": unplaced, "no_schedule_fit": "no four-year placement satisfies" in r.stdout, "approval_terms": approval_terms, "tuition_terms": tuition_terms, "two_theses": plan_rec.get("two_theses", []),
                  "needs_minor": (not minors) and major in AUTO and major not in HAND and any(u.get("text", "").lower().startswith("minor") and u.get("groupId") not in {sl.get("source") for sl in ((json.load(open(AUTO[major])).get("tracks") or {}).get(track) or [])} for u in json.load(open(AUTO[major])).get("unparsed", [])), "total_units_beyond_35": float(beyond35.group(1)) if beyond35 else None, "hs_language": hs_language if hs_language in LANG_NOTES else None,
                  "completed": done, "transfer_units": transfer_units, "transfer_core": tcore, "transfer_courses": tcourses, "hanover_start": hanover_start, "next_term": start, "plan_text": plan_text}

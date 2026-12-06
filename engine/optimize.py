@@ -868,6 +868,7 @@ NOTMOD = len(major.get("unparsed", []))
 print(f"units used = {used:g}" + (" (incl. First-Year Seminar 0.5)" if FY_U else " (First-Year Seminar waived)") + f"   FREE COURSES = {35 - used:g}" + (f"  (AT MOST: {NOTMOD} requirement line(s) of this major are NOT modelled - see ADVISOR NOTES)" if NOTMOD else ""))
 
 _TERM_TOTALS = []  # (units shown, normal load) of each printed term
+LOAD_OUT = {}  # the terms that need the advisor's approval and the terms that cost extra tuition, written by the pass that found the plan
 # --- Term schedule (engine/termsched.py) ---
 sys.path.insert(0, "engine")
 sched_rows, sched_notes, SECS = None, [], {}
@@ -933,20 +934,17 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     _total = 35 - EXTRA + sum(units(c_) * (n_ - 1) for c_, n_ in REPEAT.items())
     from termsched import HAS_LAB as _HAS_LAB
     SECS = {}  # 2026-27 terms: the chosen section (and lab) of each course, no two at the same time
-    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=SECS)
+    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=SECS, load_out=LOAD_OUT)
     if sched_rows is None:  # try again with heavier terms, which the catalogue allows with the advisor's approval (p.14)
         _s2 = {}
-        _r2, _n2 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, overload=True, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=_s2)
+        _r2, _n2 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, overload=True, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=_s2, load_out=LOAD_OUT)
         if _r2 is not None:
             sched_rows, sched_notes, SECS = _r2, _n2, _s2
-            print("NOTE: a four-year plan needs some terms above the normal 4 units (advisor approval; see ADVISOR NOTES).")
         else:  # last resort: cross the extra-tuition lines (allowed with approval, catalogue p.14; it costs extra tuition)
             _s3 = {}
-            _r3, _n3 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, overload="tuition", spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=_s3)
+            _r3, _n3 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, overload="tuition", spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=_s3, load_out=LOAD_OUT)
             if _r3 is not None:
                 sched_rows, sched_notes, SECS = _r3, _n3, _s3
-                OVER_TUITION = True
-                print("NOTE: a four-year plan needs terms above the extra-tuition lines (advisor approval and extra tuition; see ADVISOR NOTES).")
     print("\nTERM PLAN (courses by term; where a Core area has many options the course shown is one example choice; 'free' = units left for the student's own choices, spread so each Fall and Winter has at least 3 units)")
     if sched_rows:
         for (kind, yr, cal), here, fr in sched_rows:
@@ -964,7 +962,8 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
 # --- Machine-readable plan for the independent oracle (tests/oracle/check_plan.py) ---
 # Two Senior Thesis courses in one term (catalogue p.15): recorded in the plan file with the exact courses and term, and the
 # same record writes the student's note, so the checker can match what the student is told (Dec 5 2026, ChatGPT review)
-TWO_THESES = [{"kind": k_, "calendar": cal_, "courses": th_} for (k_, yr_, cal_), here_, fr_ in (sched_rows or [])
+TWO_THESES = [{"kind": k_, "calendar": cal_, "courses": th_,
+               "text": f"{' and '.join(th_)} are both in {k_} {cal_}. You need permission from the Student Academic Assistance Committee to take both theses in the same term (catalogue p.15). Ask your advisor how to request it before you register for {k_} {cal_}."} for (k_, yr_, cal_), here_, fr_ in (sched_rows or [])
               for th_ in [[c_ for c_ in here_ if "senior thesis" in ((CATALOGUE_COURSES.get(re.sub(r" \(\d+/\d+\)$", "", c_)) or {}).get("title") or "").lower()]] if len(th_) > 1]
 _PJ = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--plan-json=")), None)
 if _PJ:
@@ -987,8 +986,7 @@ if _PJ:
         "no_term_plan": bool(major.get("no_term_plan")) or "--no-schedule" in sys.argv,
         "two_theses": TWO_THESES, "pathway": {"terms": [{k_: v_ for k_, v_ in r_.items() if k_ != "_sx"} for r_ in PW_ROWS], "not_placed": PW_LEFT, "away": [c for c in taken if c in _AWAY]} if PATHWAY else None,
         "over_four_years": ((OVER.value() or 0) if OVER is not None else 0) if sched_rows is None else 0,
-        "overload": any(str(n_).startswith(("OVERLOAD", "EXTRA TUITION")) for n_ in sched_notes),
-        "extra_tuition": any(str(n_).startswith("EXTRA TUITION") for n_ in sched_notes),
+        "load_approval": LOAD_OUT.get("approval", []), "load_tuition": LOAD_OUT.get("tuition", []),  # [{"kind","calendar"}]; the checker recomputes both from the terms
         "closed_flagged": [c for c in CLOSED if x[c].value() > 0.5],
         # the course set is valid but no four-year term placement exists (the plan says so and shows no terms)
         "no_schedule_fit": sched_rows is None and not major.get("no_term_plan") and "--no-schedule" not in sys.argv,
@@ -1211,7 +1209,7 @@ if FY_U == 0: notes.append("SEMINAR WAIVED: the catalogue waives the First-Year 
 _here = used - TRANSFER + sum(1 for c in _unknown if c not in TCOURSES) - sum(units(c) for c in TCOURSES if c in DONE_SET)  # unknown courses already sit in TRANSFER
 if _here < 17 - 1e-9: notes.append(f"AT LEAST 17 AT HANOVER: this plan has {_here:g} units earned at Hanover, {17 - _here:g} short of the 17 of 35 the catalogue requires (p.7). Ask the Registrar which credit counts before you register.")
 for r_ in TWO_THESES:
-    notes.append(f"TWO THESES: {' and '.join(r_['courses'])} are both in {r_['kind']} {r_['calendar']}. You need permission from the Student Academic Assistance Committee to take both theses in the same term (catalogue p.15). Ask your advisor how to request it before you register for {r_['kind']} {r_['calendar']}.")
+    notes.append("TWO THESES: " + r_["text"])
 # a 2026-27 section the plan names but whose meeting time the Registrar has not published: a clash cannot be ruled out
 # (Dec 5 2026, ChatGPT review: 153 sections on the 2026-27 schedule have no time; the time check passed them silently)
 # Only when the term has another class it could clash with (a May term with one course cannot clash).
