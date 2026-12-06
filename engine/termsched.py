@@ -279,7 +279,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     # course seen in only one of those years, the academic years two apart from it (both estimates, flagged in the notes)
     est = []
     thes = [c for c in courses if base_of.get(c, c) in THESIS]
-    if len(thes) > 1:  # one Senior Thesis per term unless nothing else fits (then the note below names the committee)
+    if len(thes) > 1:  # one Senior Thesis per term unless nothing else fits (then optimize.py's TWO THESES note names the committee)
         for t in T:
             two = pulp.LpVariable(f"thesis2_{t}", lowBound=0); P += two >= pulp.lpSum(z[c, t] for c in thes) - 1; est.append(200.0 * two)
     for c in courses:
@@ -564,9 +564,6 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         notes.append(f"SAME TERM: {c} is placed with student teaching (catalogue: \"{SAME_TERM[c]['catalogue']}\"). {SAME_TERM[c]['load']}")
     for c in (c for c in courses if c in SAME_TERM and c not in with_st):
         notes.append(f"ASK EDUCATION: the catalogue says {c} is done with student teaching (\"{SAME_TERM[c]['catalogue']}\"), but this plan has no student teaching (the major without a licence still lists {c}). Ask the Education Department whether and when to take it.")
-    for t in T:
-        both = [c for c in courses if base_of.get(c, c) in THESIS and (pulp.value(z[c, t]) or 0) > 0.5]
-        if len(both) > 1: notes.append(f"TWO THESES: {' and '.join(both)} are both in {terms[t][0]} Year {terms[t][1] + 1}. Two Senior Thesis courses in one term need permission from the Student Academic Assistance Committee (catalogue p.15): ask your advisor how to request it before you register.")
     for c, ps in rpieces.items():
         where = [next(f"{terms[t][0]} Year {terms[t][1] + 1}" for t in T if (pulp.value(z[q, t]) or 0) > 0.5) for q in ps]
         notes.append(f"REPEATED COURSE: the program requires {c} {len(ps)} times ({uni[ps[0]]:g} unit each, {uni[ps[0]] * len(ps):g} in total); planned in {len(ps)} different terms: {', '.join(where)} (shown as {c} (1/{len(ps)}) and so on).")

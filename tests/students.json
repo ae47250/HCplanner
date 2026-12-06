@@ -1283,6 +1283,67 @@
      "Class time not published yet"
     ]
    }
+  },
+  {
+   "id": "TH1",
+   "who": "Geology BA + Engineering Science, calculus: the one-term ENGR 471 keeps the two theses apart, so a timetable is shown (was an error; catalogue p.15; Dec 5 2026, ChatGPT review, Batch 2)",
+   "input": {
+    "major": "geology-ba",
+    "math": "calc",
+    "major2": "engineering-science-ba"
+   },
+   "expect": {
+    "status": 200,
+    "not_notes": [
+     "Two theses in one term"
+    ],
+    "notes": [
+     "allows up to 5.25 units with your advisor's approval",
+     "At risk: terms above the normal load"
+    ],
+    "never_in_terms": [
+     "ENGR 408",
+     "ENGR 409"
+    ]
+   }
+  },
+  {
+   "id": "TH2",
+   "who": "Senior English (Literary Studies) + History with only ENG 471 and HIS 471 left, both offered only in Fall 2026: shown together with the committee permission note and an At risk status",
+   "input": {
+    "major": "english-ba",
+    "track": "Literary Studies",
+    "major2": "history-ba",
+    "math": "basic",
+    "entry_year": 2023,
+    "completed": "AST 166, BIO 165, COM 164, ENG 172, ENG 175, ENG 240, ENG 243, ENG 244, ENG 245, ENG 246, ENG 251, ENG 354, ENG 461, HFA 096, HIS 172, HIS 217, HIS 231, HIS 232, HIS 242, HIS 252, HIS 264, HIS 334, HIS 372, PHI 167, PSY 162, SPA 115, SPA 116, THR 115, THS 173",
+    "next_year": 4,
+    "next_term": "Fall"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "Two theses in one term: ENG 471 and HIS 471 are both in Fall 2026",
+     "permission from the Student Academic Assistance Committee",
+     "At risk: two theses in one term"
+    ]
+   }
+  },
+  {
+   "id": "TH3",
+   "who": "First-year English (Literary Studies) + History: the theses go in different terms, no committee note (control)",
+   "input": {
+    "major": "english-ba",
+    "track": "Literary Studies",
+    "major2": "history-ba",
+    "math": "basic"
+   },
+   "expect": {
+    "status": 200,
+    "not_notes": [
+     "Two theses in one term"
+    ]
+   }
   }
  ]
 }

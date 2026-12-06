@@ -496,9 +496,16 @@ def check(plan):
         if not plan.get("no_term_plan") and not plan.get("over_four_years") and not plan.get("no_schedule_fit"): p.append("term plan: missing")
         if pw is not None: check_sections(pw.get("terms") or [])
         return p
-    for t in terms:  # catalogue p.15: two Senior Thesis courses in one term need the Student Academic Assistance Committee
-        th = [c for c in t["courses"] if "senior thesis" in (CAT.get(c) or {}).get("title", "").lower()]
-        if len(th) > 1: p.append(f"two theses: {', '.join(th)} are both in {t['kind']} {t['calendar']} (catalogue p.15: needs committee permission)")
+    # catalogue p.15: two Senior Thesis courses in one term need the Student Academic Assistance Committee. Allowed only when the
+    # plan records those exact courses and that term (the record writes the student's note); a record must match the terms too.
+    rec = [(r["kind"], r["calendar"], tuple(sorted(r["courses"]))) for r in plan.get("two_theses") or []]
+    for t in terms:
+        th = tuple(sorted(c for c in t["courses"] if "senior thesis" in (CAT.get(re.sub(r" \(\d+/\d+\)$", "", c)) or {}).get("title", "").lower()))
+        if len(th) > 1 and (t["kind"], t["calendar"], th) not in rec:
+            p.append(f"two theses: {', '.join(th)} are both in {t['kind']} {t['calendar']} and the plan does not say they need the committee's permission (catalogue p.15)")
+    for k, cal, th in rec:
+        t = next((t for t in terms if t["kind"] == k and t["calendar"] == cal), None)
+        if t is None or not set(th) <= set(t["courses"]): p.append(f"two theses: the plan says {', '.join(th)} share {k} {cal}, but they are not both planned there")
     when, piece_terms = {}, {}
     for c in DONE: when[c] = (-1, {"kind": "done", "year": 0, "calendar": 0, "courses": [], "free": 0})  # earlier than any planned term
     for t in terms:

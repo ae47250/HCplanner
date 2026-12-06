@@ -41,6 +41,12 @@ SJ = plan_for("data/2026-27/majors-auto/sociology-ba.json", cert="social-justice
 EV = plan_for("data/2026-27/majors-auto/environmental-science-ba.json", "Geochemistry")  # ENV 201 by Year 2
 # GPT audit rules (Dec 1 2026)
 HM = plan_for("data/2026-27/majors-auto/history-ba.json", minors=["asian-studies-minor", "race-and-ethnic-studies-minor"])  # 7 unique major courses
+EH = plan_for("data/2026-27/majors-auto/english-ba.json", "Literary Studies", extra=("--major2=data/2026-27/majors-auto/history-ba.json",))  # two Senior Theses
+def f_theses_together(d, record):  # HIS 471 moved beside ENG 471, swapped with a course from that term (catalogue p.15)
+    f = next(t for t in d["terms"] if "ENG 471" in t["courses"]); w = next(t for t in d["terms"] if "HIS 471" in t["courses"])
+    out = next(c for c in f["courses"] if c not in ("ENG 471",) and not c.startswith("ENG")) if any(not c.startswith("ENG") for c in f["courses"]) else f["courses"][0]
+    f["courses"].remove(out); w["courses"].remove("HIS 471"); f["courses"].append("HIS 471"); w["courses"].append(out)
+    if record: d["two_theses"] = [{"kind": f["kind"], "calendar": f["calendar"], "courses": ["ENG 471", "HIS 471"]}]
 SH = plan_for("data/2026-27/majors-auto/education-secondary-ba.json", "5-12 licensure", extra=("--major2=data/2026-27/majors-auto/history-ba.json",))  # EDU 338
 def f_wrong_methods(d):
     t = ti(d, "EDU 338"); d["terms"][t]["courses"].remove("EDU 338"); d["terms"][t]["courses"].append("EDU 333")
@@ -245,11 +251,19 @@ SCH = check_plan.SCH
 def t26(d): return [t for t in (d.get("terms") or []) + ((d.get("pathway") or {}).get("terms") or []) if (t["calendar"] if t["kind"] == "Fall" else t["calendar"] - 1) == 2026 and t.get("sections")]
 def nu_fall(d): return next(t for t in d["pathway"]["terms"] if t["kind"] == "Fall" and t["year"] == 1)
 def nu_sec(d, c): return next(e for e in nu_fall(d)["sections"] if e["course"] == c)
-def f_nu_collision(d):  # fixed case (Dec 5 2026, ChatGPT review): CHE 161 C with lab C1 (Tue 10:40-1:10) against KIP 162 A, lab A1 (Tue/Thu 10:00-11:45)
-    t = nu_fall(d)
-    if "CHE 161" not in t["courses"]: t["courses"].append("CHE 161"); t["sections"].append({"course": "CHE 161", "section": "C", "lab": "C1"})
-    e = nu_sec(d, "CHE 161"); e["section"], e["lab"] = "C", "C1"
-    k = nu_sec(d, "KIP 162"); k["section"], k["lab"] = "A", "A1"
+def nu_fixed_fall(d, che_sec, che_lab):  # first Fall = FY 101, CHE 161, KIP 162, NUR 111 with the given CHE 161 section (fixed case, not solver ties)
+    pw = d["pathway"]; t = nu_fall(d)
+    for u in pw["terms"]:
+        if u is not t and "CHE 161" in u["courses"]: u["courses"].remove("CHE 161"); u["sections"] = [e for e in u.get("sections", []) if e["course"] != "CHE 161"]
+    pw["not_placed"] = [c for c in pw["not_placed"] if c != "CHE 161"] + [c for c in t["courses"] if c not in ("FY 101", "KIP 162", "NUR 111", "CHE 161")]
+    t["courses"], t["free"] = ["FY 101", "CHE 161", "KIP 162", "NUR 111"], 0
+    meet = lambda c, sec: next(x["meet"] for x in SCH["sections"][c] if x["term"] == "FALL" and x["sec"] == sec)
+    lab = lambda c, sec: next(x["meet"] for x in SCH["labs"][c] if x["term"] == "FALL" and x["sec"] == sec)
+    fixed = [meet("CHE 161", che_sec), lab("CHE 161", che_lab), meet("KIP 162", "A"), lab("KIP 162", "A1"), meet("NUR 111", "A")]
+    fy = next(x["sec"] for x in SCH["sections"]["FY 101"] if x["term"] == "FALL" and x["meet"] and not any(check_plan_clash(x["meet"], m) for m in fixed))
+    t["sections"] = [{"course": "FY 101", "section": fy, "lab": None}, {"course": "CHE 161", "section": che_sec, "lab": che_lab},
+                     {"course": "KIP 162", "section": "A", "lab": "A1"}, {"course": "NUR 111", "section": "A", "lab": None}]
+def f_nu_collision(d): nu_fixed_fall(d, "C", "C1")  # fixed case (Dec 5 2026, ChatGPT review): CHE 161 lab C1 Tue 10:40-1:10 against KIP 162 lab A1 Tue/Thu 10:00-11:45
 def f_nu_no_lecture(d): t = nu_fall(d); t["sections"] = [e for e in t["sections"] if e["course"] != "KIP 162"]
 def f_nu_bad_section(d): nu_sec(d, "KIP 162")["section"] = "ZZ"
 def f_nu_no_lab(d): nu_sec(d, "KIP 162")["lab"] = None
@@ -406,6 +420,9 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("meet at the same time", B, f_clash),
     # Nursing's 2026-27 Hanover terms: the exact lecture and lab named (Dec 5 2026, ChatGPT review)
     ("class times: CHE 161 and KIP 162 meet at the same time", NU, f_nu_collision),
+    # two Senior Theses in one term (catalogue p.15; Dec 5 2026, ChatGPT review, Batch 2)
+    ("and the plan does not say they need the committee's permission", EH, lambda d: f_theses_together(d, False)),
+    ("but they are not both planned there", EH, lambda d: d.__setitem__("two_theses", [{"kind": "Fall", "calendar": 2029, "courses": ["ENG 471", "HIS 471"]}])),
     ("sections: KIP 162 is in Fall 2026 with no section from the 2026-27 schedule", NU, f_nu_no_lecture),
     ("sections: KIP 162 section ZZ is not on the 2026-27 schedule for Fall", NU, f_nu_bad_section),
     ("sections: KIP 162 section A needs one of its lab sections", NU, f_nu_no_lab),
@@ -425,10 +442,11 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
 # Controls (Dec 5 2026, ChatGPT review): plans that must pass. A checker that rejects these is wrong in the other direction.
 CONTROLS = [
     ("valid Nursing plan as made", NU, lambda d: None),
+    ("English + History with both theses in one term, recorded so the committee note prints (p.15)", EH, lambda d: f_theses_together(d, True)),
     ("Nursing Fall at 5.25 units with an approved overload (p.14)", NU, lambda d: f_nu_load(d, "Fall", 1, 5.25, True)),
     ("Nursing Winter at 5.25 units with an approved overload (p.14)", NU, lambda d: f_nu_load(d, "Winter", 1, 5.25, True)),
     ("Nursing Spring at 1.25 units with an approved overload (p.14)", NU, lambda d: f_nu_load(d, "Spring/May", 1, 1.25, True)),
-    ("Nursing Fall with CHE 161 B, lab B1 beside KIP 162 A, lab A1 (no clash)", NU, lambda d: (f_nu_collision(d), nu_sec(d, "CHE 161").update(section="B", lab="B1"))),
+    ("Nursing Fall with CHE 161 B, lab B1 beside KIP 162 A, lab A1 (no clash)", NU, lambda d: nu_fixed_fall(d, "B", "B1")),
 ]
 bad_controls = []
 for name, base, f in CONTROLS:

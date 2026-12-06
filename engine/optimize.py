@@ -524,6 +524,16 @@ _OFF = json.load(open("data/2026-27/offerings.json"))
 _OFF.update({kk_: vv_ for kk_, vv_ in json.load(open("data/2026-27/offering-overrides.json")).items() if not kk_.startswith("_")})
 _may_only = {c for c, o in _OFF.items() if isinstance(o, dict) and (o.get("terms") or []) == ["MAY"]}
 P.setObjective(P.objective - 0.0004 * pulp.lpSum(x[c] for c in _REC if c in x) + 0.0003 * pulp.lpSum(v for (cc, _), v in m.items() if cc in _may_only))
+# Two theses (catalogue p.15: two Senior Thesis courses in one term need the Student Academic Assistance Committee): when the
+# student has another thesis, prefer a one-term thesis option (ENGR 471) to a two-part one (ENGR 408 + 409), which takes a
+# term on each side and can land beside the other thesis (Dec 5 2026, ChatGPT review: Geology + Engineering Science put
+# ENGR 409 beside GEO 471, although ENGR 471 would keep them apart, p.99)
+_THES = [c for c in universe if "senior thesis" in ((CATALOGUE_COURSES.get(c) or {}).get("title") or "").lower()]
+_tpen = []
+for s_ in [c for c in _THES if units(c) < 1]:
+    for o_ in [c for c in _THES if dept(c) != dept(s_)]:
+        y_ = pulp.LpVariable(f"thes2_{universe.index(s_)}_{universe.index(o_)}", lowBound=0); P += y_ >= x[s_] + x[o_] - 1; _tpen.append(y_)
+if _tpen: P.setObjective(P.objective + 0.05 * pulp.lpSum(_tpen))
 # - avoid a course on neither the 2025-26 nor the 2026-27 Registrar schedule: weighted above one unit, so the plan uses a course that
 #   actually runs even when that costs one free elective (owner decision, Dec 1 2026, after a blind review found PSY 348 and CS 263
 #   planned although neither had run in two years); a program that names such a course with no alternative still gets it
@@ -952,6 +962,10 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
         print("  (none: " + next((n_.replace("SCHEDULE: ", "") for n_ in (sched_notes or []) if n_.startswith("SCHEDULE:")), "no four-year placement fits; see ADVISOR NOTES") + ")")
 
 # --- Machine-readable plan for the independent oracle (tests/oracle/check_plan.py) ---
+# Two Senior Thesis courses in one term (catalogue p.15): recorded in the plan file with the exact courses and term, and the
+# same record writes the student's note, so the checker can match what the student is told (Dec 5 2026, ChatGPT review)
+TWO_THESES = [{"kind": k_, "calendar": cal_, "courses": th_} for (k_, yr_, cal_), here_, fr_ in (sched_rows or [])
+              for th_ in [[c_ for c_ in here_ if "senior thesis" in ((CATALOGUE_COURSES.get(re.sub(r" \(\d+/\d+\)$", "", c_)) or {}).get("title") or "").lower()]] if len(th_) > 1]
 _PJ = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--plan-json=")), None)
 if _PJ:
     json.dump({
@@ -971,7 +985,7 @@ if _PJ:
         "terms": None if sched_rows is None else [{"kind": kind, "year": yr + 1, "calendar": cal, "courses": here, "free": fr,
                                                     "sections": [{k_: e_[k_] for k_ in ("course", "section", "lab")} for e_ in SECS.get((kind, yr, cal), [])]} for (kind, yr, cal), here, fr in sched_rows],
         "no_term_plan": bool(major.get("no_term_plan")) or "--no-schedule" in sys.argv,
-        "pathway": {"terms": [{k_: v_ for k_, v_ in r_.items() if k_ != "_sx"} for r_ in PW_ROWS], "not_placed": PW_LEFT, "away": [c for c in taken if c in _AWAY]} if PATHWAY else None,
+        "two_theses": TWO_THESES, "pathway": {"terms": [{k_: v_ for k_, v_ in r_.items() if k_ != "_sx"} for r_ in PW_ROWS], "not_placed": PW_LEFT, "away": [c for c in taken if c in _AWAY]} if PATHWAY else None,
         "over_four_years": ((OVER.value() or 0) if OVER is not None else 0) if sched_rows is None else 0,
         "overload": any(str(n_).startswith(("OVERLOAD", "EXTRA TUITION")) for n_ in sched_notes),
         "extra_tuition": any(str(n_).startswith("EXTRA TUITION") for n_ in sched_notes),
@@ -1196,6 +1210,8 @@ if any(tot_ > cap_ + 1e-9 for tot_, cap_ in _TERM_TOTALS) and not any(n.startswi
 if FY_U == 0: notes.append("SEMINAR WAIVED: the catalogue waives the First-Year Seminar for a transfer student who finished at least one full-time college term with C- or above (catalogue p.28), so this plan counts no seminar unit. If that does not describe you, ask the Registrar.")
 _here = used - TRANSFER + sum(1 for c in _unknown if c not in TCOURSES) - sum(units(c) for c in TCOURSES if c in DONE_SET)  # unknown courses already sit in TRANSFER
 if _here < 17 - 1e-9: notes.append(f"AT LEAST 17 AT HANOVER: this plan has {_here:g} units earned at Hanover, {17 - _here:g} short of the 17 of 35 the catalogue requires (p.7). Ask the Registrar which credit counts before you register.")
+for r_ in TWO_THESES:
+    notes.append(f"TWO THESES: {' and '.join(r_['courses'])} are both in {r_['kind']} {r_['calendar']}. You need permission from the Student Academic Assistance Committee to take both theses in the same term (catalogue p.15). Ask your advisor how to request it before you register for {r_['kind']} {r_['calendar']}.")
 # a 2026-27 section the plan names but whose meeting time the Registrar has not published: a clash cannot be ruled out
 # (Dec 5 2026, ChatGPT review: 153 sections on the 2026-27 schedule have no time; the time check passed them silently)
 # Only when the term has another class it could clash with (a May term with one course cannot clash).
