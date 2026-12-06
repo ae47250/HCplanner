@@ -32,25 +32,32 @@ const css = `
   .box ul { margin: 2px 0 0; padding-left: 16px; }
   .box.warn { border-left-color: #b26a00; background: #fdf5e6; }
   h3 { font-size: 13.5px; margin: 7px 0 3px; }
+  /* Courses-by-term grid, styled after EconPlanner's Dec 6 2026 redesign: light header over a rule, no cell boxes or stripes,
+     each course a small card (code on top, full title below, colored stripe on the left), dashed cards for open places. */
   table.grid { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; }
-  .grid th { background: #f3f4f5; text-align: left; font-weight: 700; padding: 3px 5px; border: 1px solid var(--rule); }
+  .grid th { text-align: left; font-weight: 700; font-size: 10.5px; letter-spacing: .5px; text-transform: uppercase; color: #244e79; padding: 2px 5px 3px; border-bottom: 1.5px solid #244e79; }
   .grid th:first-child { width: 58px; }
-  .grid td { vertical-align: top; border: 1px solid var(--rule); padding: 3px 4px; }
-  .grid td.yr { font-weight: 700; background: #f3f4f5; }
+  .grid td { vertical-align: top; border-bottom: 1px solid #e1e7ee; padding: 3px 3px; }
+  .grid tbody tr:last-child > td { border-bottom: 0; }
+  .grid td.yr { font-weight: 700; color: #244e79; padding-top: 5px; }
   .grid td.yr small { display: block; font-weight: 400; color: var(--mute); }
+  .grid td.none { color: #b5c0cc; padding-top: 5px; }
   .grid td.wide { font-size: 12px; }
-  .c { display: block; border-radius: 4px; padding: 0 4px; margin: 0 0 2px; line-height: 1.22; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .c i { font-style: normal; font-weight: 800; font-size: 10.5px; float: right; margin-left: 4px; }
-  .c em { font-style: normal; font-size: 11px; color: #3c4248; margin-left: 4px; }
-  .c.major { background: var(--majbg); border: 1.5px solid var(--maj); }
-  .c.core { background: var(--corebg); border: 1px solid var(--core); }
-  .c.minor { background: var(--minbg); border: 1px solid var(--min); }
-  .c.cert { background: var(--certbg); border: 1px solid var(--cert); }
-  .c.sem { border: 1px solid var(--ink); }
-  .c.free { border: 1px dashed var(--free); color: var(--mute); }
+  .c { display: block; border: 1px solid var(--rule); border-left: 3px solid var(--ink); border-radius: 3px; padding: 1px 4px 1px 5px; margin: 0 0 2px; line-height: 1.2; font-weight: 700; overflow-wrap: anywhere; }
+  .c i { font-style: normal; font-weight: 800; font-size: 10px; float: right; margin-left: 4px; }
+  .c em { display: block; font-style: normal; font-weight: 400; font-size: 10.5px; line-height: 1.15; color: #4a5560; }
+  /* crowded plans: the title moves up beside the code on one line (cut with "…" if long), so the page does not have to shrink as far */
+  .compact .c { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .compact .c em { display: inline; margin-left: 4px; }
+  .c.major { background: var(--majbg); border-color: #b9dcc7; border-left-color: var(--maj); }
+  .c.core { background: var(--corebg); border-color: #c3d2f2; border-left-color: var(--core); }
+  .c.minor { background: var(--minbg); border-color: #dcc7ea; border-left-color: var(--min); }
+  .c.cert { background: var(--certbg); border-color: #efd2ad; border-left-color: var(--cert); }
+  .c.sem { background: #fff; border-left-color: var(--ink); }
+  .c.free { background: #fff; border-style: dashed; border-left: 3px solid #9fb3c8; color: var(--mute); font-weight: 400; }
   .tot { display: block; font-size: 10px; line-height: 1.1; color: var(--mute); }
   .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: var(--mute); margin: 4px 0 0; }
-  .legend .c { display: inline-block; margin: 0 2px 0 0; padding: 0 5px; }
+  .legend .c { display: inline-block; margin: 0 2px 0 0; padding: 0 5px; font-weight: 400; }
   .two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px; }
   ul.chk { list-style: none; margin: 0; padding: 0; font-size: 11.5px; line-height: 1.28; }
   ul.chk li { padding: 1px 0 1px 17px; position: relative; border-bottom: 1px dotted var(--rule); }
@@ -176,7 +183,7 @@ function render(d, args) {
     return `<span class="c ${k}"><i>${LETTER[k]}</i>${esc(label)}${ttl ? `<em>${esc(ttl)}</em>` : ""}</span>`;
   };
   const cell = (r) => {
-    if (!r) return "<td></td>";
+    if (!r) return `<td class="none">&ndash;</td>`;
     const free = r.freeUnits > 0.001 ? `<span class="c free">Your choice: ${r.freeUnits} unit${r.freeUnits === 1 ? "" : "s"}</span>` : "";
     // placeholders in a row ("Minor course 3 of 5", "4 of 5", "5 of 5") share one line: "Minor course 3-5 of 5"
     const parts = [];
@@ -186,10 +193,11 @@ function render(d, args) {
       parts.push({ c, m, to: m ? Number(m[2]) : 0 });
     }
     const chips = parts.map((p) => p.m && p.to > Number(p.m[2]) ? `<span class="c ${kindOf(p.c)}"><i>${LETTER[kindOf(p.c)]}</i>${esc(`${p.m[1]} ${p.m[2]}-${p.to} of ${p.m[3]}`)}</span>` : chip(p.c));
+    if (!chips.length && !free) return `<td class="none">&ndash;</td>`;
     return `<td>${chips.join("")}${free}${r.units !== null && r.units > r.load + 0.001 ? `<span class="tot">${r.units} units (normal load ${r.load})</span>` : ""}</td>`;
   };
   const years = [1, 2, 3, 4].map((y) => {
-    const yr = `<td class="yr">Year ${y}<small>${args.entry_year + y - 1}-${String(args.entry_year + y).slice(2)}</small></td>`;
+    const yr = `<td class="yr">Year ${y}<small>${args.entry_year + y - 1}&ndash;${String(args.entry_year + y).slice(2)}</small></td>`;
     if (away && y >= away.from && y <= away.to) return y === away.from ? `<tr>${yr.replace("Year " + y, `Years ${away.from}-${away.to}`)}<td colspan="3" class="wide"><b>${esc(away.where)}:</b> ${esc(away.text)}</td></tr>` : "";
     const r = rows.filter((x) => x.year === y);
     if (!r.length) return "";
@@ -251,17 +259,24 @@ function render(d, args) {
 }
 
 // Shrink the sheet just enough to fit one Letter page (7.7 x 10.2 inches inside 0.4-inch margins). The screen shows the same size.
-const PAGE_W = 7.7 * 96, PAGE_H = 10.2 * 96 - 6;
+const PAGE_W = 7.7 * 96, PAGE_H = 10.2 * 96 - 6, COMPACT_BELOW = 0.75;
 function fit() {
   const s = $("sheet");
-  let z = 1;
-  for (let i = 0; i < 8; i++) {
-    s.style.zoom = z; s.style.width = PAGE_W / z + "px";
-    const h = s.getBoundingClientRect().height;
-    if (h <= PAGE_H + 0.5) break;
-    z = Math.max(0.55, z * (PAGE_H / h) * 0.995);
-    if (z === 0.55) { s.style.zoom = z; s.style.width = PAGE_W / z + "px"; break; }
-  }
+  const shrink = () => {
+    let z = 1;
+    for (let i = 0; i < 8; i++) {
+      s.style.zoom = z; s.style.width = PAGE_W / z + "px";
+      const h = s.getBoundingClientRect().height;
+      if (h <= PAGE_H + 0.5) break;
+      z = Math.max(0.55, z * (PAGE_H / h) * 0.995);
+      if (z === 0.55) { s.style.zoom = z; s.style.width = PAGE_W / z + "px"; break; }
+    }
+    return z;
+  };
+  s.classList.remove("compact");
+  let z = shrink();
+  // course cards put the title on its own line; if that would make the page shrink a lot, put titles beside the codes instead
+  if (z < COMPACT_BELOW) { s.classList.add("compact"); z = shrink(); }
   s.dataset.zoom = String(Math.round(z * 1000) / 1000);
 }
 
