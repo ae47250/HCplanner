@@ -10,6 +10,7 @@ Usage: python3 tests/oracle/faults_per_rule.py      exit 0 = every fault caught 
 import copy, glob, json, os, re, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.chdir(ROOT)
+sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tests", "oracle"))
 import check_plan
 from check_plan import check
@@ -46,8 +47,7 @@ def f_theses_together(d, record):  # HIS 471 moved beside ENG 471, swapped with 
     f = next(t for t in d["terms"] if "ENG 471" in t["courses"]); w = next(t for t in d["terms"] if "HIS 471" in t["courses"])
     out = next(c for c in f["courses"] if c not in ("ENG 471",) and not c.startswith("ENG")) if any(not c.startswith("ENG") for c in f["courses"]) else f["courses"][0]
     f["courses"].remove(out); w["courses"].remove("HIS 471"); f["courses"].append("HIS 471"); w["courses"].append(out)
-    if record: d["two_theses"] = [{"kind": f["kind"], "calendar": f["calendar"], "courses": ["ENG 471", "HIS 471"],
-                                   "text": f"ENG 471 and HIS 471 are both in {f['kind']} {f['calendar']}. You need permission from the Student Academic Assistance Committee to take both theses in the same term (catalogue p.15)."}]
+    if record: d["two_theses"] = [{"kind": f["kind"], "calendar": f["calendar"], "courses": ["ENG 471", "HIS 471"]}]
 def f_theses_rec(d, change):  # both theses in one term with a correct record, then a change to the record (Dec 6 2026, ChatGPT review)
     f_theses_together(d, True); change(d["two_theses"], d)
 def f_theses_single_term(d, change):  # no term holds two theses, and the plan records some anyway
@@ -435,14 +435,20 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("class times: CHE 161 and KIP 162 meet at the same time", NU, f_nu_collision),
     # two Senior Theses in one term (catalogue p.15; Dec 5 2026, ChatGPT review, Batch 2)
     ("and the plan does not say they need the committee's permission", EH, lambda d: f_theses_together(d, False)),
-    ("but that is not what the terms hold", EH, lambda d: d.__setitem__("two_theses", [{"kind": "Fall", "calendar": 2029, "courses": ["ENG 471", "HIS 471"], "text": "x"}])),
-    ("but that is not what the terms hold", EH, lambda d: f_theses_single_term(d, lambda r, d: r.append({"kind": "Fall", "calendar": 2026, "courses": ["ENG 471"], "text": "ENG 471 in Fall 2026, Student Academic Assistance Committee"}))),  # one thesis in the term, recorded as two
-    ("but that is not what the terms hold", EH, lambda d: f_theses_rec(d, lambda r, d: r.append({"kind": r[0]["kind"], "calendar": r[0]["calendar"], "courses": [], "text": ""}))),  # an empty extra record
+    ("but that is not what the terms hold", EH, lambda d: d.__setitem__("two_theses", [{"kind": "Fall", "calendar": 2029, "courses": ["ENG 471", "HIS 471"]}])),
+    ("two theses: record needs only the checked term and thesis courses", EH, lambda d: f_theses_single_term(d, lambda r, d: r.append({"kind": "Fall", "calendar": 2026, "courses": ["ENG 471"]}))),
+    ("two theses: record needs only the checked term and thesis courses", EH, lambda d: f_theses_rec(d, lambda r, d: r.append({"kind": r[0]["kind"], "calendar": r[0]["calendar"], "courses": []}))),
     ("but that is not what the terms hold", EH, lambda d: f_theses_rec(d, lambda r, d: r[0].update(courses=["ENG 471", "HIS 471", "ENG 240"]))),  # a course that is not a thesis in the record
-    ("but that is not what the terms hold", EH, lambda d: f_theses_rec(d, lambda r, d: r[0].update(courses=["ENG 471"]))),  # a record that leaves a thesis out
+    ("but that is not what the terms hold", EH, lambda d: f_theses_rec(d, lambda r, d: r[0].update(courses=["ENG 471", "GEO 471"]))),
     ("more than once", EH, lambda d: f_theses_rec(d, lambda r, d: r.append(dict(r[0])))),  # the same record twice
-    ("does not name the committee, the term and each course", EH, lambda d: f_theses_rec(d, lambda r, d: r[0].update(text="ENG 471 and HIS 471 share a term."))),  # the sentence leaves out the committee
-    ("does not name the committee, the term and each course", EH, lambda d: f_theses_rec(d, lambda r, d: r[0].update(text=r[0]["text"].replace("HIS 471", "HIS 472")))),  # the sentence names another course
+    ("two theses: record needs only the checked term and thesis courses", EH, lambda d: f_theses_rec(d, lambda r, d: r[0].update(text="Permission already granted by Student Academic Assistance Committee for ENG 471 and HIS 471 in Fall 2026."))),
+    ("two theses: record needs only the checked term and thesis courses", EH, lambda d: f_theses_rec(d, lambda r, d: r[0].update(text=["Permission already granted"]))),
+    ("two theses: records must be a list", EH, lambda d: d.update(two_theses=4)),
+    ("no timetable: two_theses must be empty", B, lambda d: d.update(terms=None, no_term_plan=True, two_theses=[{"kind": "Fall", "calendar": 2029, "courses": ["ENG 471", "HIS 471"]}])),
+    ("no timetable: load_approval must be empty", B, lambda d: d.update(terms=None, no_term_plan=True, load_approval=[{"kind": "Fall", "calendar": 2029}])),
+    ("no timetable: load_tuition must be empty", B, lambda d: d.update(terms=None, no_term_plan=True, load_tuition=[{"kind": "Fall", "calendar": 2029}])),
+    ("winter load: Spring/May start must carry", B, lambda d: d.update(start_index=2, winter_load_unknown=False)),
+    ("winter load: Spring/May start must carry", B, lambda d: d.update(winter_load_unknown=True)),
 
     ("sections: KIP 162 is in Fall 2026 with no section from the 2026-27 schedule", NU, f_nu_no_lecture),
     ("sections: KIP 162 section ZZ is not on the 2026-27 schedule for Fall", NU, f_nu_bad_section),
@@ -464,6 +470,8 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
 CONTROLS = [
     ("valid Nursing plan as made", NU, lambda d: None),
     ("English + History with both theses in one term, recorded so the committee note prints (p.15)", EH, lambda d: f_theses_together(d, True)),
+    ("two theses with checked fields only", EH, lambda d: f_theses_together(d, True)),
+    ("no timetable and empty records", B, lambda d: d.update(terms=None, no_term_plan=True)),
     ("Nursing Fall at 5.25 units with an approved overload (p.14)", NU, lambda d: f_nu_load(d, "Fall", 1, 5.25, True)),
     ("Nursing Winter at 5.25 units with an approved overload (p.14)", NU, lambda d: f_nu_load(d, "Winter", 1, 5.25, True)),
     ("Nursing Spring at 1.25 units with an approved overload (p.14)", NU, lambda d: f_nu_load(d, "Spring/May", 1, 1.25, True)),
@@ -473,7 +481,13 @@ bad_controls = []
 for name, base, f in CONTROLS:
     d = copy.deepcopy(base); f(d); got = check(d)
     if got: bad_controls.append(f"{name}: rejected: {got[:2]}")
+from engine.plan_text import thesis_text
+three = thesis_text({"kind": "Winter", "calendar": 2029, "courses": ["ARTD 471", "ENG 471", "HIS 471"]})
+if "Registrar" not in three or "both" in three or "permission already" in three: bad_controls.append("three theses: wording does not ask the Registrar to confirm")
 missed, setup = [], []
+spring = copy.deepcopy(B); spring.update(start_index=2, winter_load_unknown=True)
+if not any("winter load:" in x for x in check(spring, "")): missed.append("Spring-start warning missing from printed plan was not caught")
+if any("winter load:" in x for x in check(B, "")): bad_controls.append("ordinary start wrongly needs the Spring warning")
 caught_msgs = []
 for want, base, f in FAULTS:
     d = copy.deepcopy(base)

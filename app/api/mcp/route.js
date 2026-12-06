@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v36.html";
+const FORM_URI = "ui://hcplanner/planner-v37.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -240,7 +240,8 @@ async function handle(request) {
       // what the student must ask for or pay, from the checked plan's own term totals (Dec 6 2026, ChatGPT review), said near the top of the reply
       const tt = body.tuition_terms || [], ap = body.approval_terms || [];
       const loadTxt = (tt.length ? ` This plan costs extra tuition in ${tt.join(", ")} (more than 4.50 units in Fall, or more than 5.50 across a Winter and the Spring after it; catalogue p.14).` : "")
-        + (ap.length ? ` ${ap.join(", ")} ${ap.length > 1 ? "have" : "has"} more than the normal load and ${ap.length > 1 ? "need" : "needs"} the advisor's approval (up to 5.25 units; catalogue p.14).` : "");
+        + (ap.length ? ` ${ap.join(", ")} ${ap.length > 1 ? "have" : "has"} more than the normal load and ${ap.length > 1 ? "need" : "needs"} the advisor's approval (up to 5.25 units; not while on academic probation; catalogue p.14).` : "")
+        + (body.winter_load_note ? ` ${body.winter_load_note}` : "");
       const thesisTxt = (body.two_theses || []).map((r) => ` ${r.text}`).join("");
       const tooMuch = needMinor + (body.no_schedule_fit && !(body.over_four_years > 0) ? " No four-year term-by-term schedule fits this course set (load limits, prerequisite order, term limits and the 2026-27 schedule), so none is shown; the student should talk to the advisor about a summer course, an overload or a different choice." : "") + (body.over_four_years > 0 ? ` These programs need about ${body.over_four_years} more units than fit in four years at a normal load, so no four-year schedule is shown; the student should talk to the advisor.` : "");
       const noDesc = [...new Set(((body.plan_text || "").match(/No catalogue entry: [A-Z]{2,5} \d{3}/g) || []).map(x => x.slice(20)))];

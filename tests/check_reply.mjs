@@ -27,6 +27,8 @@ const CASES = [
       completed: "NUR 111, KIP 162, KIP 186, CHE 161, PSY 111, PSY 164, BIO 165, AST 166, PHI 165, ENG 186, SPA 115, SPA 116, THS 173, ARTH 111, HIS 172, ANTH 162, ENG 181, THR 115, COM 211" }, expectUnplaced: null },
   { name: "Nursing, only own-choice units lack a term", args: { major: "nursing-bs", math_placement: "basic", entry_year: 2026, major_knowledge_overlap: true, next_year: 1, next_term: "Spring",
       completed: "NUR 111, KIP 162, CHE 161, PSY 111, KIP 186, PSY 164, BIO 165, AST 166, PHI 165, ENG 186, SPA 115, SPA 116, THS 173, ARTH 111" }, expectUnplaced: true },
+  { name: "Spring-start Nursing, precalculus: Winter load unknown", args: { major: "nursing-bs", math_placement: "precalc", entry_year: 2026, major_knowledge_overlap: true, next_year: 1, next_term: "Spring",
+      completed: "NUR 111, KIP 162, CHE 161, PSY 111, KIP 186, PSY 164, BIO 165, AST 166, PHI 165, ENG 186, SPA 115, SPA 116, THS 173, ARTH 111" }, expectUnplaced: true },
   { name: "Nursing, everything has a term (control)", args: { major: "nursing-bs", math_placement: "basic", entry_year: 2026, major_knowledge_overlap: true, next_year: 1, next_term: "Winter",
       completed: "NUR 111, KIP 162, CHE 161, PSY 111, KIP 186, PSY 164, BIO 165, AST 166, PHI 165, ENG 186, SPA 115, SPA 116" }, expectUnplaced: false },
   { name: "Economics BA, precalculus (control)", args: { major: "economics-ba", math_placement: "precalc", entry_year: 2026 }, expectUnplaced: false, quiet: true },
@@ -34,7 +36,7 @@ const CASES = [
       completed: "AST 166, BIO 165, COM 164, ENG 172, ENG 175, ENG 240, ENG 243, ENG 244, ENG 245, ENG 246, ENG 251, ENG 354, ENG 461, HFA 096, HIS 172, HIS 217, HIS 231, HIS 232, HIS 242, HIS 252, HIS 264, HIS 334, HIS 372, PHI 167, PSY 162, SPA 115, SPA 116, THR 115, THS 173" },
     expectUnplaced: false, theses: [{ kind: "Fall", calendar: 2026, courses: ["ENG 471", "HIS 471"] }], approval: [], tuition: [] },
   { name: "English + History, first year: theses in different terms (control)", args: { major: "english-ba", track: "Literary Studies", major2: "history-ba", math_placement: "basic", entry_year: 2026 }, expectUnplaced: false, theses: [] },
-  { name: "Geology + Engineering Science: two terms above the normal load, no extra tuition", args: { major: "geology-ba", major2: "engineering-science-ba", math_placement: "calc", entry_year: 2026 }, expectUnplaced: false, theses: [], approval: ["Fall 2026", "Winter 2030"], tuition: [] },
+  { name: "Geology + Engineering Science: no extra tuition", args: { major: "geology-ba", major2: "engineering-science-ba", math_placement: "calc", entry_year: 2026 }, expectUnplaced: false, theses: [], approval: ["Fall 2026", "Winter 2030"], approvalAlso: [["Fall 2026", "Fall 2028", "Winter 2030"]], tuition: [] },
   { name: "Engineering BS from Winter: extra tuition and approval, named separately", args: { major: "engineering-bs", math_placement: "basic", entry_year: 2026, next_year: 1, next_term: "Winter", completed: "FY 101, ENG 172, SPA 115, HIS 172" }, expectUnplaced: false, tuitionSome: true, approvalSome: true },
 ];
 
@@ -58,6 +60,7 @@ async function tool(args) {
   return data.result;
 }
 const src = readFileSync(new URL("../web/planner-widget.js", import.meta.url), "utf8").split("\n");
+const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v37.html");
 const from = src.findIndex(l => l.startsWith("function esc(")), to = src.findIndex(l => l.startsWith("const app = new App("));
 function formAboveFinePrint(result, args) {
   const els = {}; const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, addEventListener() {}, querySelectorAll: () => [] });
@@ -95,14 +98,17 @@ for (const c of CASES) {
       if (!t.includes(flat(r.text))) p.push(`e: ${where} does not carry the committee sentence for ${r.courses.join(" and ")}`);
       if (!t.includes("Student Academic Assistance Committee") || !r.courses.every(x => t.includes(x)) || !t.includes(`${r.kind} ${r.calendar}`)) p.push(`e: ${where} lacks the committee, a course or the term`);
     }
-    if (c.approval && !same(b.approval_terms, c.approval)) p.push(`f: approval_terms ${JSON.stringify(b.approval_terms)} differ from the expected ${JSON.stringify(c.approval)}`);
+    if (c.approval && ![c.approval, ...(c.approvalAlso || [])].some(x => same(b.approval_terms, x))) p.push(`f: approval_terms ${JSON.stringify(b.approval_terms)} differ from the expected ${JSON.stringify(c.approval)}`);
     if (c.tuition && !same(b.tuition_terms, c.tuition)) p.push(`f: tuition_terms ${JSON.stringify(b.tuition_terms)} differ from the expected ${JSON.stringify(c.tuition)}`);
     if (c.approvalSome && !(b.approval_terms || []).length) p.push("f: expected terms needing approval, the plan names none");
     if (c.tuitionSome && !(b.tuition_terms || []).length) p.push("f: expected terms with extra tuition, the plan names none");
     for (const [where, t] of [["tool reply", head], ["form", fform]]) {
+      if (c.args.next_term === "Spring" && !t.includes("Your Winter load is not known to this planner")) p.push(`h: ${where} misses the Spring-start tuition note`);
+      if (c.args.next_term === "Winter" && t.includes("Your Winter load is not known to this planner")) p.push(`h: ${where} shows the Spring-start note for a Winter start`);
       for (const x of b.approval_terms || []) if (!t.includes(x)) p.push(`f: ${where} does not name ${x} as needing approval`);
       for (const x of b.tuition_terms || []) if (!t.includes(x)) p.push(`f: ${where} does not name ${x} as costing extra tuition`);
       if ((b.approval_terms || []).length && !t.includes("advisor's approval")) p.push(`f: ${where} does not say the advisor's approval`);
+      if ((b.approval_terms || []).length && !t.includes("not while on academic probation")) p.push(`f: ${where} omits the academic probation condition`);
       if ((b.tuition_terms || []).length && !t.includes("extra tuition")) p.push(`f: ${where} does not say extra tuition`);
       if (c.quiet || (c.theses && !c.theses.length)) for (const w of c.quiet ? ["Student Academic Assistance Committee", "advisor's approval", "extra tuition"] : ["Student Academic Assistance Committee"]) if (t.includes(w)) p.push(`g: ${where} says "${w}" for a plan without it`);
     }
@@ -121,5 +127,6 @@ for (const c of CASES) {
   bad += p.length ? 1 : 0;
 }
 server.kill();
+if (!formVersionOk) { console.log("FAIL  form version is not planner-v37"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
 process.exit(bad ? 1 : 0);

@@ -1238,7 +1238,8 @@
     "status": 200,
     "has_unplaced": true,
     "notes": [
-     "Units with no term yet"
+     "Units with no term yet",
+     "Your Winter load is not known to this planner"
     ],
     "not_notes": [
      "Courses that do not fit yet"
@@ -1261,7 +1262,8 @@
     "has_unplaced": false,
     "not_notes": [
      "Courses that do not fit yet",
-     "Units with no term yet"
+     "Units with no term yet",
+     "Your Winter load is not known to this planner"
     ]
    }
   },
@@ -1299,6 +1301,19 @@
    }
   },
   {
+   "id": "N1g",
+   "who": "Spring-start Nursing student with precalculus placement: Winter load warning",
+   "input": {
+    "major": "nursing-bs",
+    "math": "precalc",
+    "overlap": true,
+    "completed": "NUR 111, KIP 162, CHE 161, PSY 111, KIP 186, PSY 164, BIO 165, AST 166, PHI 165, ENG 186, SPA 115, SPA 116, THS 173, ARTH 111",
+    "next_year": 1,
+    "next_term": "Spring"
+   },
+   "expect": {"status": 200, "notes": ["Your Winter load is not known to this planner"]}
+  },
+  {
    "id": "TH1",
    "who": "Geology BA + Engineering Science, calculus: the one-term ENGR 471 keeps the two theses apart, so a timetable is shown (was an error; catalogue p.15; Dec 5 2026, ChatGPT review, Batch 2)",
    "input": {
@@ -1323,6 +1338,7 @@
      "Fall 2026",
      "Winter 2030"
     ],
+    "approval_terms_also": [["Fall 2026", "Fall 2028", "Winter 2030"]],
     "tuition_terms": [],
     "two_theses": []
    }

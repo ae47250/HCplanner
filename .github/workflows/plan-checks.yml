@@ -13,12 +13,17 @@ jobs:
     name: Every plan through the engine and the independent oracle
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      PYTHONHASHSEED: "0"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - name: Confirm pinned HiGHS version
+        run: |
+          python3 -c 'import highspy; from pathlib import Path; expected = next(line.split("==")[1] for line in Path("requirements.txt").read_text().splitlines() if line.startswith("highspy==")); actual = highspy.Highs().version(); print(actual); assert actual == expected, f"expected {expected}, installed {actual}"'
       - name: Plan checks (restricted courses, Finance, timing rules)
         run: python3 tests/check_plans.py
       - name: Independent oracle (all plans + planted faults)

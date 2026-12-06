@@ -223,7 +223,7 @@ def load_mismatch(terms, plan, with_st=()):
         if calc != rec: out.append(f"load: the terms {what} are {calc or 'none'} but the plan says {rec or 'none'}")
     return out
 
-def check(plan):
+def check(plan, rendered=None):
     p = []
     PLACEHOLDERS.clear(); PLACEHOLDERS.update(plan.get("placeholders") or {})
     taken = list(plan["taken"])
@@ -235,6 +235,7 @@ def check(plan):
     def quarter_item(c): ph = PLACEHOLDERS.get(c); return bool(ph) and c.startswith("MUS ") and "0.25" in ph.get("label", "") and ph["units"] > 0.25
     def done_units(c): return 0.25 * dn(c) if quarter_item(c) else units(c) * dn(c)  # one listed lesson term = 0.25 unit
     START = plan.get("start_index", 0)
+    if plan.get("winter_load_unknown") is not (START % 3 == 2) or (rendered is not None and ("Your Winter load is not known to this planner" in rendered) != (START % 3 == 2)): p.append("winter load: Spring/May start must carry the unknown Winter load warning, and other starts must not")
     start_year = START // 3 + 1
     LATE = plan.get("late") or {}
     for c in DONE:
@@ -519,25 +520,34 @@ def check(plan):
     # --- term plan ---
     terms = plan.get("terms")
     if terms is None:
+        for key in (("two_theses",) if pw and pw.get("terms") else ("two_theses", "load_approval", "load_tuition")):
+            if plan.get(key) != []: p.append(f"no timetable: {key} must be empty")
         if not plan.get("no_term_plan") and not plan.get("over_four_years") and not plan.get("no_schedule_fit"): p.append("term plan: missing")
         if pw is not None: check_sections(pw.get("terms") or [])
         return p
     # catalogue p.15: two Senior Thesis courses in one term need the Student Academic Assistance Committee. The plan's record of those
     # terms must match the terms EXACTLY (Dec 6 2026, ChatGPT review: a record with an extra, empty, repeated or non-thesis course used to pass):
     # one record for each term that holds two or more theses, naming exactly those theses and that term, none twice, none for any other
-    # term, and the sentence the student reads must name the committee, the term and every one of the courses.
+    # term. Student wording is built from these checked fields after this check passes.
     def theses_in(t): return tuple(sorted(c for c in t["courses"] if "senior thesis" in (CAT.get(re.sub(r" \(\d+/\d+\)$", "", c)) or {}).get("title", "").lower()))
     want = sorted((t["kind"], t["calendar"], th) for t in terms for th in [theses_in(t)] if len(th) > 1)
-    got = sorted((r.get("kind"), r.get("calendar"), tuple(sorted(r.get("courses") or []))) for r in plan.get("two_theses") or [])
+    records = plan.get("two_theses") or []
+    if not isinstance(records, list):
+        p.append("two theses: records must be a list")
+        records = []
+    valid = []
+    for r in records:
+        if (not isinstance(r, dict) or set(r) != {"kind", "calendar", "courses"} or r.get("kind") not in ("Fall", "Winter", "Spring/May")
+                or not isinstance(r.get("calendar"), int) or not isinstance(r.get("courses"), list)
+                or len(r["courses"]) < 2 or any(not isinstance(c, str) for c in r["courses"]) or len(set(r["courses"])) != len(r["courses"])):
+            p.append("two theses: record needs only the checked term and thesis courses")
+        else: valid.append(r)
+    got = sorted((r["kind"], r["calendar"], tuple(sorted(r["courses"]))) for r in valid)
     for k, cal, th in want:
         if (k, cal, th) not in got: p.append(f"two theses: {', '.join(th)} are both in {k} {cal} and the plan does not say they need the committee's permission (catalogue p.15)")
     for k, cal, th in sorted(set(got)):
         if (k, cal, th) not in want: p.append(f"two theses: the plan says {', '.join(th) or 'no courses'} share {k} {cal}, but that is not what the terms hold (the two or more theses of that term)")
     for k, cal, th in sorted(x for x in set(got) if got.count(x) > 1): p.append(f"two theses: the plan records {', '.join(th)} in {k} {cal} more than once")
-    for r in plan.get("two_theses") or []:
-        txt = r.get("text") or ""
-        if not ("Student Academic Assistance Committee" in txt and f"{r.get('kind')} {r.get('calendar')}" in txt and all(c in txt for c in r.get("courses") or [])) or not r.get("courses"):
-            p.append(f"two theses: the sentence for {', '.join(r.get('courses') or []) or 'no courses'} in {r.get('kind')} {r.get('calendar')} does not name the committee, the term and each course")
     when, piece_terms = {}, {}
     for c in DONE: when[c] = (-1, {"kind": "done", "year": 0, "calendar": 0, "courses": [], "free": 0})  # earlier than any planned term
     for t in terms:

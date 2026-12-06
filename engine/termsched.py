@@ -583,7 +583,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     appr_txt = ", ".join(f"{terms[t][0]} {terms[t][2]}" for t in appr)
     if tuit:
         notes.append("EXTRA TUITION: this plan goes over an extra-tuition line in " + ", ".join(f"Winter+Spring {terms[t][2]}" if terms[t][0] == "Winter" else f"{terms[t][0]} {terms[t][2]}" for t in tuit)
-                     + " (more than 4.50 units in Fall, or more than 5.50 across a Winter and the Spring after it; catalogue p.14). No four-year plan under those lines was found among the courses, terms and offerings this tool checks. "
+                     + " (more than 4.50 units in Fall, or more than 5.50 across a Winter and the Spring after it; catalogue p.14). For the courses this plan chose, no four-year timetable under those lines was found. "
                      + (f"The terms above the normal 4 units are {appr_txt}; each needs your advisor's approval (up to 5.25 units in Fall or Winter; not while on academic probation). " if appr else "")
                      + "Other ways out: summer courses elsewhere, or a later graduation term.")
     elif appr:

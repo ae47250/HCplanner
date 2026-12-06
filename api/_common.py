@@ -259,13 +259,16 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         sys.path.insert(0, os.path.join(ROOT, "tests", "oracle"))
         from check_plan import check as oracle_check
         plan_rec = json.load(open(plan_json))
-        oracle_problems = oracle_check(plan_rec)
+        oracle_problems = oracle_check(plan_rec, r.stdout)
         os.remove(plan_json)
     except Exception as e:  # the oracle itself failed: say so rather than pass the plan silently
         oracle_problems = [f"oracle could not run: {type(e).__name__}: {e}"]
     if oracle_problems:
         return 500, {"error": "The planner made a plan that the independent checker rejects, so it is not shown. Please tell your advisor or try another choice.",
                      "checker_problems": oracle_problems[:10]}
+    sys.path.insert(0, os.path.join(ROOT, "engine"))
+    from plan_text import thesis_text, WINTER_LOAD_NOTE
+    thesis_records = [{**r_, "text": thesis_text(r_)} for r_ in plan_rec.get("two_theses", [])]
     auto = json.load(open(AUTO[major]))
     unmodelled = unmodelled_lines(major, track, minors, bool(major2)) + (unmodelled_lines(major2, track2, minors, True) if major2 else 0)
     # a chosen minor's own lines the planner does not check also make the free count an upper limit (GPT audit Dec 1 2026)
@@ -318,6 +321,6 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
                  "free_courses_is_overestimate": unmodelled > 0 or minor_unmodelled > 0 or (major == "education-secondary-ba" and not major2),
                  "titles": titles, "labels": labels, "checked_by_oracle": True, "minors": minors, "minor_names": minor_names,
                  "certificate": certificate, "certificate_name": json.load(open(CERTS[certificate]))["name"] if certificate else None,
-                 "over_four_years": float(over.group(1)) if over else 0, "unplaced": unplaced, "no_schedule_fit": "no four-year placement satisfies" in r.stdout, "approval_terms": approval_terms, "tuition_terms": tuition_terms, "two_theses": plan_rec.get("two_theses", []),
+                 "over_four_years": float(over.group(1)) if over else 0, "unplaced": unplaced, "no_schedule_fit": "no four-year placement satisfies" in r.stdout, "approval_terms": approval_terms, "tuition_terms": tuition_terms, "two_theses": thesis_records, "winter_load_note": WINTER_LOAD_NOTE if plan_rec["winter_load_unknown"] else None,
                  "needs_minor": (not minors) and major in AUTO and major not in HAND and any(u.get("text", "").lower().startswith("minor") and u.get("groupId") not in {sl.get("source") for sl in ((json.load(open(AUTO[major])).get("tracks") or {}).get(track) or [])} for u in json.load(open(AUTO[major])).get("unparsed", [])), "total_units_beyond_35": float(beyond35.group(1)) if beyond35 else None, "hs_language": hs_language if hs_language in LANG_NOTES else None,
                  "completed": done, "transfer_units": transfer_units, "transfer_core": tcore, "transfer_courses": tcourses, "hanover_start": hanover_start, "next_term": start, "plan_text": plan_text}

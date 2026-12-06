@@ -97,6 +97,7 @@ def run(c):
     if status == 200:
         r["verdict"] = "PASS"; r["free"] = body.get("free_courses"); r["upper"] = body.get("free_courses_is_overestimate")
         r["over_four_years"] = body.get("over_four_years"); r["approval_terms"] = body.get("approval_terms"); r["tuition_terms"] = body.get("tuition_terms")
+        if any(len(t["courses"]) >= 3 for t in body.get("two_theses", [])): r["three_theses"] = True
         if c.get("completed") and body.get("no_schedule_fit"):  # the first plan had a schedule and the student followed it
             r["verdict"] = "FAIL"; r["error"] = "student followed the planner's own plan, and the rest no longer fits a schedule"
         if c.get("completed") and "FEW COURSES ENTERED" in body.get("plan_text", ""):  # false alarm: the student entered everything the plan had
@@ -116,9 +117,12 @@ if __name__ == "__main__":
     os.makedirs("results", exist_ok=True)
     from collections import Counter
     n = Counter()
+    three = 0
     with open("results/sweep-double.jsonl" if "--only-double" in sys.argv else "results/sweep.jsonl", "w") as fh, Pool(2) as pool:
         for i, r in enumerate(pool.imap_unordered(run, cs, chunksize=4), 1):
             fh.write(json.dumps(r) + "\n"); fh.flush(); n[r["verdict"]] += 1
+            three += bool(r.get("three_theses"))
             if i % 100 == 0: print(f"{i}/{len(cs)} {dict(n)}", flush=True)
     print(f"{len(cs)} combinations: {dict(n)}")
+    print(f"Plans with three or more theses in one term: {three}")
     sys.exit(1 if n["FAIL"] else 0)

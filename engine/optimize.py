@@ -960,10 +960,8 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
         print("  (none: " + next((n_.replace("SCHEDULE: ", "") for n_ in (sched_notes or []) if n_.startswith("SCHEDULE:")), "no four-year placement fits; see ADVISOR NOTES") + ")")
 
 # --- Machine-readable plan for the independent oracle (tests/oracle/check_plan.py) ---
-# Two Senior Thesis courses in one term (catalogue p.15): recorded in the plan file with the exact courses and term, and the
-# same record writes the student's note, so the checker can match what the student is told (Dec 5 2026, ChatGPT review)
-TWO_THESES = [{"kind": k_, "calendar": cal_, "courses": th_,
-               "text": f"{' and '.join(th_)} are both in {k_} {cal_}. You need permission from the Student Academic Assistance Committee to take both theses in the same term (catalogue p.15). Ask your advisor how to request it before you register for {k_} {cal_}."} for (k_, yr_, cal_), here_, fr_ in (sched_rows or [])
+# Same-term Senior Theses: the record holds only courses and the term; plan_text builds the student sentence from those fields.
+TWO_THESES = [{"kind": k_, "calendar": cal_, "courses": th_} for (k_, yr_, cal_), here_, fr_ in (sched_rows or [])
               for th_ in [[c_ for c_ in here_ if "senior thesis" in ((CATALOGUE_COURSES.get(re.sub(r" \(\d+/\d+\)$", "", c_)) or {}).get("title") or "").lower()]] if len(th_) > 1]
 _PJ = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--plan-json=")), None)
 if _PJ:
@@ -987,6 +985,7 @@ if _PJ:
         "two_theses": TWO_THESES, "pathway": {"terms": [{k_: v_ for k_, v_ in r_.items() if k_ != "_sx"} for r_ in PW_ROWS], "not_placed": PW_LEFT, "away": [c for c in taken if c in _AWAY]} if PATHWAY else None,
         "over_four_years": ((OVER.value() or 0) if OVER is not None else 0) if sched_rows is None else 0,
         "load_approval": LOAD_OUT.get("approval", []), "load_tuition": LOAD_OUT.get("tuition", []),  # [{"kind","calendar"}]; the checker recomputes both from the terms
+        "winter_load_unknown": START % 3 == 2,
         "closed_flagged": [c for c in CLOSED if x[c].value() > 0.5],
         # the course set is valid but no four-year term placement exists (the plan says so and shows no terms)
         "no_schedule_fit": sched_rows is None and not major.get("no_term_plan") and "--no-schedule" not in sys.argv,
@@ -1001,6 +1000,9 @@ AREA_NAME = {"LA": "Literary and Artistic Perspectives (LA)", "HS": "Historical 
              "WL": "World Languages (WL)", "W1": "first-level Writing (W1)", "W2": "second-level Writing (W2)", "S": "Speaking (S)",
              "CP": "Cultural Perspectives (CP)", "QL": "Quantitative Literacy (QL)", "HW": "Health and Wellness (HW)"}  # catalogue PDF p.28 Core list
 notes = []
+if START % 3 == 2:
+    from plan_text import WINTER_LOAD_NOTE
+    notes.append("WINTER LOAD UNKNOWN: " + WINTER_LOAD_NOTE)
 if LOWMATH:
     _hf = sorted(c for c in HEAVY_FREE if x[c].value() > 0.5)
     notes.append("MATH PLACEMENT: the placement is below calculus, so this plan does not use Math, Computer Science, Physics, Chemistry, Data Science, statistics or logic courses as Hanover Core choices; courses the major or a minor requires stay."
@@ -1209,7 +1211,8 @@ if FY_U == 0: notes.append("SEMINAR WAIVED: the catalogue waives the First-Year 
 _here = used - TRANSFER + sum(1 for c in _unknown if c not in TCOURSES) - sum(units(c) for c in TCOURSES if c in DONE_SET)  # unknown courses already sit in TRANSFER
 if _here < 17 - 1e-9: notes.append(f"AT LEAST 17 AT HANOVER: this plan has {_here:g} units earned at Hanover, {17 - _here:g} short of the 17 of 35 the catalogue requires (p.7). Ask the Registrar which credit counts before you register.")
 for r_ in TWO_THESES:
-    notes.append("TWO THESES: " + r_["text"])
+    from plan_text import thesis_text
+    notes.append(("TWO THESES: " if len(r_["courses"]) == 2 else "THREE THESES: ") + thesis_text(r_))
 # a 2026-27 section the plan names but whose meeting time the Registrar has not published: a clash cannot be ruled out
 # (Dec 5 2026, ChatGPT review: 153 sections on the 2026-27 schedule have no time; the time check passed them silently)
 # Only when the term has another class it could clash with (a May term with one course cannot clash).
@@ -1262,6 +1265,7 @@ _KIND = {  # the engine's label: (heading, the label the reader sees)
     "FEW COURSES ENTERED": (0, "Few courses entered"), "ALREADY STARTED": (0, "Already started"), "TAKEN WITHOUT THE LISTED PREREQUISITE": (0, "Taken without the listed prerequisite"),
     "PLANNED BELOW A COMPLETED COURSE": (0, "Planned below a completed course"), "TEACHING CONTENT MAJOR": (0, "Teaching content major"), "APPROVED MINOR": (0, "Approved minor"),
     "EXTRA TUITION": (1, "Extra tuition"), "OVERLOAD": (1, "More than 4 units in a term"), "MORE THAN 35 UNITS": (1, "More than 35 units"), "NO ROOM TO SLIP": (1, "No spare term"),
+    "WINTER LOAD UNKNOWN": (1, "Winter and May tuition"), "THREE THESES": (1, "Three theses in one term"),
     "HEAVY TERMS": (1, "Heavy terms"), "LANGUAGE GAP": (1, "Language courses apart"), "PATHWAY ROOM": (1, "Courses that do not fit yet"), "PATHWAY FREE UNITS": (1, "Units with no term yet"), "LATE": (1, "Planned late"),
     "BEFORE CLASS STANDING": (1, "Before class standing"), "SEMINAR WAIVED": (2, "First-Year Seminar"), "AT LEAST 17 AT HANOVER": (1, "At least 17 units at Hanover"), "TWO THESES": (1, "Two theses in one term"), "TIME NOT PUBLISHED": (1, "Class time not published yet"), "100-LEVEL IN YEAR 3-4": (1, "100-level course in Year 3 or 4"), "AT LEAST HALF AT HANOVER": (1, "At least half at Hanover"),
     "MAJOR REQUIREMENT NOT MODELLED": (1, "Not in this plan yet (major)"), "MINOR REQUIREMENT NOT MODELLED": (1, "Not in this plan yet (minor)"), "CERTIFICATE REQUIREMENT NOT MODELLED": (1, "Not in this plan yet (certificate)"),
@@ -1390,7 +1394,7 @@ for n in _merged:
         n = n.replace("HOW A REQUIREMENT WAS READ: ", "OPEN QUESTION: ", 1); lab_ = "OPEN QUESTION"
     _sections[_H[_KIND[lab_][0]] if lab_ in _KIND else _H[4]].append((list(_KIND).index(lab_) if lab_ in _KIND else 999, _reader(n, lab_)))
 for h_ in _H: _sections[h_] = [n for _, n in sorted(_sections[h_], key=lambda x_: x_[0])]  # within a heading, the order of the table above
-_RISK = {"EXTRA TUITION": "extra tuition", "AT LEAST 17 AT HANOVER": "fewer than 17 units at Hanover", "TWO THESES": "two theses in one term (needs committee permission)", "BEFORE CLASS STANDING": "a course before its class standing", "OVERLOAD": "terms above the normal load", "MORE THAN 35 UNITS": "more than 35 units", "PATHWAY ROOM": "courses that do not fit", "PATHWAY FREE UNITS": "units of your own choice with no term",
+_RISK = {"EXTRA TUITION": "extra tuition", "AT LEAST 17 AT HANOVER": "fewer than 17 units at Hanover", "TWO THESES": "two theses in one term (needs committee permission)", "THREE THESES": "three or more theses in one term (ask the Registrar)", "BEFORE CLASS STANDING": "a course before its class standing", "OVERLOAD": "terms above the normal load", "MORE THAN 35 UNITS": "more than 35 units", "PATHWAY ROOM": "courses that do not fit", "PATHWAY FREE UNITS": "units of your own choice with no term",
          "NO ROOM TO SLIP": "no term to spare", "100-LEVEL IN YEAR 3-4": "100-level courses in Years 3-4", "HEAVY TERMS": "heavy math and science terms", "LATE": "courses planned late", "SECOND MAJOR REQUIRED": "a second major is missing", "NOT ON RECENT SCHEDULES": "a required course on neither recent schedule",
          "MAJOR REQUIREMENT NOT MODELLED": "a requirement this plan leaves out", "MINOR REQUIREMENT NOT MODELLED": "a requirement this plan leaves out", "CERTIFICATE REQUIREMENT NOT MODELLED": "a requirement this plan leaves out"}
 _why = [w_ for k_, w_ in _RISK.items() if k_ in _kinds]

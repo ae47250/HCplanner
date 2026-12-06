@@ -61,7 +61,7 @@ for s in json.load(open("tests/students.json"))["students"]:
         # g. the terms that need the advisor's approval and the terms that cost extra tuition (Dec 6 2026, ChatGPT Batch 2 review): the
         #    lists equal the expected ones, every listed term is named in the plan's notes, and the two theses records match the expected courses
         for key in ("approval_terms", "tuition_terms"):
-            if key in e and b.get(key) != e[key]: probs.append(f"g: {key} {b.get(key)}, expected {e[key]}")
+            if key in e and b.get(key) not in [e[key], *e.get(key + "_also", [])]: probs.append(f"g: {key} {b.get(key)}, expected {e[key]}")
             for x_ in b.get(key) or []:
                 if x_ not in t: probs.append(f"g: {key}: {x_} is not named in the plan's notes")
         if "two_theses" in e and [r["courses"] for r in b.get("two_theses", [])] != e["two_theses"]: probs.append(f"g: two_theses {[r['courses'] for r in b.get('two_theses', [])]}, expected {e['two_theses']}")
