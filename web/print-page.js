@@ -46,8 +46,7 @@ const css = `
   .c { display: block; border: 1px solid var(--rule); border-left: 3px solid var(--ink); border-radius: 3px; padding: 1px 4px 1px 5px; margin: 0 0 2px; line-height: 1.2; font-weight: 700; overflow-wrap: anywhere; }
   .c i { font-style: normal; font-weight: 800; font-size: 10px; float: right; margin-left: 4px; }
   .c em { display: block; font-style: normal; font-weight: 400; font-size: 10.5px; line-height: 1.15; color: #4a5560; }
-  /* crowded plans: the title moves up beside the code on one line (cut with "…" if long), so the page does not have to shrink as far */
-  .compact .c { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* crowded plans: the title moves up beside the code (still in full, wrapping if long), so the page does not have to shrink as far */
   .compact .c em { display: inline; margin-left: 4px; }
   .c.major { background: var(--majbg); border-color: #b9dcc7; border-left-color: var(--maj); }
   .c.core { background: var(--corebg); border-color: #c3d2f2; border-left-color: var(--core); }
