@@ -314,13 +314,15 @@ function noteLines(planText) {
 function notes(planText) {
   return noteLines(planText).filter((l) => /^\s*\d+\.\s/.test(l)).map((l) => shownText(l.replace(/^\s*\d+\.\s*/, "").trim()));
 }
+const REG_NOTE = /^Ask the Registrar: may one course count for both/;  // the planner's own sentence when a course counts twice; shown first in the advisor notes, not on top of the card
 function noteGroups(planText) {
   const out = { status: "", groups: [] };
   for (const l of noteLines(planText)) {
     if (/^STATUS: /.test(l)) out.status = l.slice(8);
     else if (/^\s*\d+\.\s/.test(l)) {
       if (!out.groups.length) out.groups.push({ head: "", items: [] });
-      out.groups[out.groups.length - 1].items.push(shownText(l.replace(/^\s*\d+\.\s*/, "").trim()));
+      const t = shownText(l.replace(/^\s*\d+\.\s*/, "").trim());
+      if (!REG_NOTE.test(t)) out.groups[out.groups.length - 1].items.push(t);
     } else out.groups.push({ head: l.trim(), items: [] });
   }
   out.groups = out.groups.filter((g) => g.items.length);
@@ -372,12 +374,11 @@ function render(result, args) {
       : `<p class="big">${upper ? "At most " : ""}${esc(d.free_courses)} of 35 <span class="bigsub">classes are your choice</span></p>`}
     ${(() => { const fr = Math.round((Number(d.free_courses) % 1) * 100) / 100; return fr > 0 ? `<p class="muted">The extra ${String(fr).replace(/^0/, "")} is room for short part-unit classes, such as fitness or music.</p>` : ""; })()}
     ${(d.completed || []).length || d.transfer_units || (d.transfer_core || []).length ? `<div class="warn">Counted as done: ${esc([...new Set((d.completed || []).map(shown))].join(", ") || "none")}${d.transfer_units ? ` plus ${esc(d.transfer_units)} unit(s) of other credit` : ""}${(d.transfer_core || []).length ? `, and ${esc(d.transfer_core.length)} unit(s) of transfer credit filling Core areas (${esc(d.transfer_core.join(", "))})` : ""}. The plan below shows only what is still to take, and the number above counts only the choices you still have.</div>` : ""}
-    ${ns.filter((x) => /^Ask the Registrar: may one course count for both/.test(x)).map((x) => `<div class="warn">${esc(x)}</div>`).join("")}
     ${ns.some((x) => /^Few courses entered: /.test(x)) ? `<div class="warn">${esc(ns.find((x) => /^Few courses entered: /.test(x)).replace(/^Few courses entered: /, ""))}</div>` : ""}
     ${ns.some((x) => /^At least half at Hanover: /.test(x)) ? `<div class="warn">${esc(ns.find((x) => /^At least half at Hanover: /.test(x)).replace(/^At least half at Hanover: /, ""))}</div>` : ""}
     ${d.unplaced && (d.unplaced.required_units || d.unplaced.free_units) ? `<div class="warn">Not yet in a term: ${esc([d.unplaced.required_units ? `${d.unplaced.required_units} required unit${d.unplaced.required_units === 1 ? "" : "s"} (${d.unplaced.required.map(shown).join(", ")})` : "", d.unplaced.free_units ? `${d.unplaced.free_units} unit${d.unplaced.free_units === 1 ? "" : "s"} of your own choice` : ""].filter(Boolean).join(" and "))}. Core and language courses here are examples: another course that meets the same requirement works too. Ask the Nursing director how to fit them: a summer course, Ivy Tech credit that transfers, or a heavier term with your advisor's approval.</div>` : ""}
     ${away ? `<div class="warn">Year 1 is a suggested order: the catalogue lists these courses but not when to take them. Confirm it with the Nursing director.</div>` : ""}
-    ${ns.some((x) => /^Planned late: /.test(x)) ? `<div class="warn">Some courses are planned later than the catalogue expects (see 'Planned late' in the fine print). Ask your advisor what this means for you.</div>` : ""}
+    ${ns.some((x) => /^Planned late: /.test(x)) ? `<div class="warn">Some courses are planned later than the catalogue expects (see 'Planned late' in the advisor notes). Ask your advisor what this means for you.</div>` : ""}
     ${upper ? `<div class="warn">This planner doesn't include every requirement for this major yet. Expect fewer choices than shown.</div>` : ""}
     ${d.hs_language === "three_plus" ? `<div class="warn">You took 3 or more years of a language. To continue it, you start at 116 or higher, set by the placement test. The language courses below are an example.</div>` : d.hs_language === "some" ? `<div class="warn">To continue your high-school language, take the placement test first. You may start above the first course shown below.</div>` : ""}
     ${d.total_units_beyond_35 ? `<div class="warn">This plan totals about ${esc(d.total_units_beyond_35)} units, more than the 35 minimum, because the required courses leave too little room for every Spring/May term. Ask your advisor whether a Spring term can be skipped.</div>` : ""}
@@ -395,8 +396,9 @@ function render(result, args) {
         ? `<div class="warn">This program has its own course sequence, so no term-by-term plan is shown. See the notes below and ask your advisor.</div>`
         : `<div class="warn">No four-year schedule fits this plan. See the notes below and talk to your advisor.</div>`}
     ${courseList(d, kinds)}
-    <details><summary>Fine print${ns.length ? " and advisor notes (" + ns.length + ")" : ""}</summary>
-      <p class="muted">The order of classes is a suggestion. Where the Core offers many choices, the class shown is one example. This number counts each class once; if the Registrar lets some classes count for both the major and the Core, you get a few more choices.</p>
+    <details><summary>Advisor Notes and Important Assumptions${ns.length ? " (" + ns.length + ")" : ""}</summary>
+      <p class="muted">The order of classes is a suggestion. Where the Core offers many choices, the class shown is one example.${/Core Knowledge area: no/.test(d.plan_text || "") ? " This number counts each class once; if the Registrar lets some classes count for both the major and the Core, you get a few more choices." : ""}</p>
+      ${ns.filter((x) => REG_NOTE.test(x)).map((x) => `<div class="warn">${esc(x)}</div>`).join("")}
       ${(() => { const g = noteGroups(d.plan_text || ""); let n = 0;
         return (g.status ? `<p><b>Status:</b> ${esc(g.status)}</p>` : "")
           + g.groups.map((x) => `${x.head ? `<p class="nh"><b>${esc(x.head)}</b></p>` : ""}<ol start="${n + 1}">${x.items.map((t) => (n++, `<li>${esc(t)}</li>`)).join("")}</ol>`).join(""); })()}
