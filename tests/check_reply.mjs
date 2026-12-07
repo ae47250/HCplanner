@@ -15,8 +15,9 @@
 //   g. controls (a plan with neither): the lists are empty and none of those phrases is in the reply head or the form.
 //   i. (Dec 6 2026, owner decision: a major's courses also count toward the Core) a request that sends no overlap setting gets the
 //      same free-course number as one that sends true and a different one from one that sends false (Business Finance: 13.25, 13.25, 10.25);
-//      when the plan counts a course twice, the tool reply (before the term plan) and the form (above the Fine print) both say
-//      "This plan assumes yes for" with the courses and the number if the answer is no; the cautious request has no such sentence.
+//      when the plan counts a course twice, the tool reply (before the term plan) says "This plan assumes yes for" with the courses and the
+//      number if the answer is no; in the form that sentence is the FIRST advisor note inside the Fine print (Dec 7 2026, owner: not on top
+//      of the card, nothing about it above the Fine print); the cautious request has no such sentence.
 // Usage: node tests/check_reply.mjs     (needs Python with the planner's packages; starts a local copy of the API)
 import { readFileSync } from "node:fs";
 import { spawn, execFileSync } from "node:child_process";
@@ -69,15 +70,19 @@ async function tool(args) {
   return data.result;
 }
 const src = readFileSync(new URL("../web/planner-widget.js", import.meta.url), "utf8").split("\n");
-const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v38.html");
+const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v39.html");
 const from = src.findIndex(l => l.startsWith("function esc(")), to = src.findIndex(l => l.startsWith("const app = new App("));
-function formAboveFinePrint(result, args) {
+function formHtml(result, args) {
   const els = {}; const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, addEventListener() {}, querySelectorAll: () => [] });
   const ctx = { root: { querySelectorAll: () => [], querySelector: q => el(q.slice(1)) }, majors: [], document: {} }; ctx.$ = id => el(id);
   vm.createContext(ctx);
   vm.runInContext(src.slice(from, to).join("\n") + "\nrender(__r, __a);", Object.assign(ctx, { __r: result, __a: args }));
-  return els.out.innerHTML.replace(/<details>[\s\S]*<\/details>/, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+  return els.out.innerHTML;
 }
+const plain = h => h.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+const formAboveFinePrint = (r, a) => plain(formHtml(r, a).replace(/<details>[\s\S]*<\/details>/, ""));  // the card as the student first sees it
+// the Fine print and advisor notes block: its first thing is the Registrar sentence (Dec 7 2026, owner: not on top of the card)
+const formFirstAdvisorNote = (r, a) => { const m = formHtml(r, a).match(/<summary>Fine print[\s\S]*?<\/summary>\s*<p class="muted">[\s\S]*?<\/p>\s*([\s\S]*?)<\/details>/); return m ? plain(m[1]) : ""; };
 const UNITS = JSON.parse(readFileSync(new URL("../data/2026-27/catalogue-courses.json", import.meta.url), "utf8"));
 
 let bad = 0;
@@ -123,7 +128,20 @@ for (const c of CASES) {
     }
     if (c.quiet && ((b.approval_terms || []).length || (b.tuition_terms || []).length || (b.two_theses || []).length)) p.push("g: control plan has approval, tuition or thesis records");
     if (c.free !== undefined && b.free_courses !== c.free) p.push(`i: free courses ${b.free_courses}, expected ${c.free}`);
-    if (c.assumes !== undefined) for (const [where, t] of [["tool reply", head], ["form", fform]]) {
+    if (c.assumes !== undefined) {  // the Fine print must not say "counts each class once" when the plan counts a course twice (stale since PR #2)
+      if ((formHtml(R, c.args).includes("counts each class once")) !== (c.assumes === false)) p.push(`i: the Fine print sentence "counts each class once" is ${c.assumes === false ? "missing from" : "shown in"} the ${c.assumes === false ? "cautious" : "default"} reading`);
+    }
+    if (c.assumes !== undefined) {  // the form: short grey line on top, the full sentence first in the advisor notes
+      const note = flat(formFirstAdvisorNote(R, c.args)).trim();
+      if (c.assumes === false) { if (note.includes("Ask the Registrar")) p.push("i: form shows the Registrar question although the cautious reading was asked for"); }
+      else {
+        if (fform.includes("Ask the Registrar") || fform.includes("This plan assumes yes for") || fform.includes("assumes a course can count")) p.push("i: form shows the Registrar question on the card above the Fine print");
+        if (!note.startsWith("Ask the Registrar: may one course count for both") || !note.includes("This plan assumes yes for")) p.push("i: the first advisor note is not the Registrar question");
+        for (const x of c.assumes) if (!note.includes(x)) p.push(`i: advisor note does not name ${x} as counted twice`);
+        if (!note.includes(c.noText || `would leave ${c.noAnswer} classes of your own choice`)) p.push(`i: advisor note does not give ${c.noText || c.noAnswer} as the number if the answer is no`);
+      }
+    }
+    if (c.assumes !== undefined) for (const [where, t] of [["tool reply", head]]) {
       if (c.assumes === false) { if (t.includes("This plan assumes yes for")) p.push(`i: ${where} says the plan assumes a course counts twice, but the cautious reading was asked for`); continue; }
       if (!t.includes("This plan assumes yes for")) p.push(`i: ${where} does not say the plan assumes a course counts twice`);
       for (const x of c.assumes) if (!t.includes(x)) p.push(`i: ${where} does not name ${x} as counted twice`);
@@ -143,6 +161,6 @@ for (const c of CASES) {
   bad += p.length ? 1 : 0;
 }
 server.kill();
-if (!formVersionOk) { console.log("FAIL  form version is not planner-v38"); bad++; }
+if (!formVersionOk) { console.log("FAIL  form version is not planner-v39"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
 process.exit(bad ? 1 : 0);
