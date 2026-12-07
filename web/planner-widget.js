@@ -117,7 +117,7 @@ root.innerHTML = `
   <label for="tcourses">Which of your finished courses were taken at another college <span class="hint">(Hanover course numbers from the list above)</span></label>
   <input id="tcourses" type="text" maxlength="600" placeholder="ECO 113, PSY 111">
   </details>
-  <button id="go" disabled>Show my plan</button>
+  <button id="go" disabled>Show my plan</button> <span id="goHint" class="hint" hidden>Choose a concentration above to continue.</span>
   </div>
   <p id="summary" hidden></p>
   <div id="out"></div>
@@ -150,13 +150,16 @@ function fillMajors() {
   onMajor();
 }
 
+const generalTrack = (tracks) => tracks.find((t) => /\bno track\b|\(general\)/i.test(t)) || "";
+const trackLabel = (m, t) => (m.track_labels || {})[t] || t.replace(/\(no track\)/i, "(general)");
 function onMajor() {
   const m = majors.find((x) => x.id === $("major").value);
   const tracks = m ? m.tracks || [] : [];
   $("trackBox").hidden = tracks.length === 0;
-  // no concentration is chosen for the student: they pick one (or ChatGPT passes the one they named)
-  $("track").innerHTML = `<option value="">Choose a concentration</option>` + tracks.map((t) => `<option value="${esc(t)}">${esc((m.track_labels || {})[t] || t)}</option>`).join("");
-  if (prefillTrack && tracks.includes(prefillTrack)) $("track").value = prefillTrack;
+  // the general version is chosen for the student when the major has one (Business, Communication; owner, Dec 7 2026); otherwise
+  // they pick one. A concentration ChatGPT passes (the one the student named) replaces the default
+  $("track").innerHTML = `<option value="">Choose a concentration</option>` + tracks.map((t) => `<option value="${esc(t)}">${esc(trackLabel(m, t))}</option>`).join("");
+  $("track").value = prefillTrack && tracks.includes(prefillTrack) ? prefillTrack : generalTrack(tracks);
   prefillTrack = "";
   fillMajor2();
 }
@@ -175,8 +178,8 @@ function onMajor2() {
   const m2 = majors.find((x) => x.id === $("major2").value);
   const tracks = m2 ? m2.tracks || [] : [];
   $("track2Box").hidden = tracks.length === 0;
-  $("track2").innerHTML = `<option value="">Choose a concentration</option>` + tracks.map((t) => `<option value="${esc(t)}">${esc((m2.track_labels || {})[t] || t)}</option>`).join("");
-  if (prefillTrack2 && tracks.includes(prefillTrack2)) $("track2").value = prefillTrack2;
+  $("track2").innerHTML = `<option value="">Choose a concentration</option>` + tracks.map((t) => `<option value="${esc(t)}">${esc(trackLabel(m2, t))}</option>`).join("");
+  $("track2").value = prefillTrack2 && tracks.includes(prefillTrack2) ? prefillTrack2 : generalTrack(tracks);
   prefillTrack2 = "";
   fillMinors();
   checkReady();
@@ -202,7 +205,9 @@ function checkReady() {
   const m = majors.find((x) => x.id === $("major").value);
   const needsTrack = m && (m.tracks || []).length > 0;
   const m2 = majors.find((x) => x.id === $("major2").value);
-  $("go").disabled = !m || (needsTrack && !$("track").value) || (m2 && (m2.tracks || []).length > 0 && !$("track2").value);
+  const trackMissing = Boolean((needsTrack && !$("track").value) || (m2 && (m2.tracks || []).length > 0 && !$("track2").value));
+  $("go").disabled = !m || trackMissing;
+  $("goHint").hidden = !trackMissing;
 }
 $("major").addEventListener("change", onMajor);
 $("track").addEventListener("change", checkReady);
@@ -358,8 +363,8 @@ function render(result, args) {
   const rows = termRows(d.plan_text || "");
   const ns = notes(d.plan_text || "");
   const mathName = { basic: "math not taken / not sure", precalc: "Precalculus", calc: "Calculus" }[args.math_placement];
-  const minorTxt = (d.major2_name ? ` + ${esc(d.major2_name)}${d.track2 ? " – " + esc(d.track2) : ""}` : "") + ((d.minor_names || []).length ? ` + ${esc(d.minor_names.join(" and "))} minor${d.minor_names.length > 1 ? "s" : ""}` : "") + (d.certificate_name ? ` + ${esc(d.certificate_name)}` : "");
-  $("summary").innerHTML = `<b>${esc(d.name)}${d.track ? " – " + esc(d.track) : ""}${minorTxt}</b> · Fall ${args.entry_year}${args.next_year ? ` · from Year ${args.next_year} ${args.next_term === "Spring" ? "Spring/May" : args.next_term}` : ""} · ${mathName} <a href="#" id="edit">Change</a>`;
+  const minorTxt = (d.major2_name ? ` + ${esc(d.major2_name)}${d.track2 ? " – " + esc(trackLabel(majors.find((x) => x.id === d.major2) || {}, d.track2)) : ""}` : "") + ((d.minor_names || []).length ? ` + ${esc(d.minor_names.join(" and "))} minor${d.minor_names.length > 1 ? "s" : ""}` : "") + (d.certificate_name ? ` + ${esc(d.certificate_name)}` : "");
+  $("summary").innerHTML = `<b>${esc(d.name)}${d.track ? " – " + esc(trackLabel(majors.find((x) => x.id === d.major) || {}, d.track)) : ""}${minorTxt}</b> · Fall ${args.entry_year}${args.next_year ? ` · from Year ${args.next_year} ${args.next_term === "Spring" ? "Spring/May" : args.next_term}` : ""} · ${mathName} <a href="#" id="edit">Change</a>`;
   showForm(false);
   $("edit").onclick = (e) => { e.preventDefault(); showForm(true); };
   const kinds = courseKinds(d.plan_text || "");
