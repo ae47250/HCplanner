@@ -52,7 +52,7 @@ if "--inner" not in sys.argv:
     _r = _run([])
     _t0 = time.time()
     _s = _score(_r) if _r.returncode == 0 else None
-    if _s and _s["plan"] and _cost(_s):
+    if _s and _s["plan"] and _cost(_s) and "--no-second-look" not in sys.argv:  # the site's "if the answer is no" run needs only the free-class count and fit, which the variants never change: skip them (Dec 7 2026)
         _first, _best_extra, _tried = _s, [], set()
         def _try(extra):
             global _r, _s, _best_extra

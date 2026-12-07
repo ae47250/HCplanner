@@ -30,6 +30,8 @@ jobs:
         run: python3 tests/oracle/run_all.py
       - name: Students who have already started (fictional students, expected results fixed in advance)
         run: python3 tests/check_students.py
+      - name: The "if the Registrar says no" number is the same when the search for a better order is skipped (what keeps Engineering fast)
+        run: python3 tests/check_if_no.py
       - name: The same three checks under the cautious Core reading (a course counts for the major or the Core, not both)
         run: |
           HC_READING=cautious python3 tests/check_plans.py
