@@ -83,6 +83,7 @@ def f_m2_core(d):
 def f_m2_wrong_dept(d):  # PSY 111 fix (Dec 7 2026): Economics' statistics slot offers PSY 217 as an alternative, but Psychology
     d["major2"].setdefault("extra", []).append("PSY 111")              # is not Economics' own department
     add_course(d, "PSY 111", yr(d, 4, "Spring/May"))
+JN = plan_for("data/2026-27/majors-auto/communication-ba.json", "Communication (general)", minors=["journalism-minor"])  # its extra course is ENG: ENG/COM 251 is one course in both departments
 GE = plan_for("data/2026-27/majors-auto/geology-ba.json", minors=["environmental-science-minor"])  # minor science outside GEO
 BC = plan_for("data/2026-27/majors-auto/biochemistry-ba.json")       # BCH 412 after four CHE and four BIO
 IN = plan_for("data/2026-27/majors-auto/international-studies-ba.json")  # ECO 114 before the international economics course
@@ -477,6 +478,7 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
 # Controls (Dec 5 2026, ChatGPT review): plans that must pass. A checker that rejects these is wrong in the other direction.
 CONTROLS = [
     ("valid Nursing plan as made", NU, lambda d: None),
+    ("Journalism minor with an English extra course (ENG/COM 251 is cross-listed, so English is its own department)", JN, lambda d: None),
     ("English + History with both theses in one term, recorded so the committee note prints (p.15)", EH, lambda d: f_theses_together(d, True)),
     ("two theses with checked fields only", EH, lambda d: f_theses_together(d, True)),
     ("no timetable and empty records", B, lambda d: d.update(terms=None, no_term_plan=True)),
