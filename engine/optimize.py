@@ -1283,7 +1283,7 @@ _KIND = {  # the engine's label: (heading, the label the reader sees)
 _DROP = {"APPROXIMATION", "ALTERNATE YEARS"}  # for the planner's builders only, or a report that nothing is wrong
 _REWRITE = [  # (pattern, replacement): the reader's wording
     (r"this plan counts (.+?) AND a Core Knowledge area\. The catalogue does not say whether that is allowed\. If it is not, those courses cannot fill the Core areas, other Core courses are needed, and fewer classes are left for your own choice\.",
-     lambda m_: "may one course count for both your major or minor and a Hanover Core area? The catalogue does not say. This plan assumes yes for " + re.sub(r" \(toward [^)]*\)", "", m_.group(1))
+     lambda m_: "may one course count for both your major" + (", minor or certificate" if CERT else " or minor") + " and a Hanover Core area? The catalogue does not say. This plan assumes yes for " + re.sub(r" \(toward [^)]*\)", "", m_.group(1))
                 + ". If the answer is no, you need other Core courses and have fewer classes left for your own choice."),
     (r"this plan counts (.+?) toward TWO Knowledge areas at once\. The catalogue lists such courses under both areas but never says one course may fill both\.",
      r"may one course fill two Hanover Core areas at once? The catalogue lists such courses under both areas but never says so. This plan assumes yes for \1. If the answer is no, you need one more Core course for each."),
