@@ -80,6 +80,9 @@ def f_m2_shared(d):  # count all but six of the second major's courses for the f
 def f_m2_core(d):
     c = next(c for c, _ in d["major2"]["slots"] if areas(c) & {"HS", "LA", "PP", "RP"})
     d["knowledge"].append([c, next(iter(areas(c) & {"HS", "LA", "PP", "RP"}))])
+def f_m2_wrong_dept(d):  # PSY 111 fix (Dec 7 2026): Economics' statistics slot offers PSY 217 as an alternative, but Psychology
+    d["major2"].setdefault("extra", []).append("PSY 111")              # is not Economics' own department
+    add_course(d, "PSY 111", yr(d, 4, "Spring/May"))
 GE = plan_for("data/2026-27/majors-auto/geology-ba.json", minors=["environmental-science-minor"])  # minor science outside GEO
 BC = plan_for("data/2026-27/majors-auto/biochemistry-ba.json")       # BCH 412 after four CHE and four BIO
 IN = plan_for("data/2026-27/majors-auto/international-studies-ba.json")  # ECO 114 before the international economics course
@@ -252,6 +255,9 @@ def f_placeholder_missing(d):
     k = next(k for k, v in d["placeholders"].items() if v["program"] == "classical-studies-ba"); del d["placeholders"][k]
 def f_minor_extra_unlisted(d): d["minors"][0].setdefault("extra", []).append("ECO 999")
 def f_minor_extra_shared(d): d["minors"][0].setdefault("extra", []).append(d["major_slots"][0][0])
+def f_minor_wrong_dept(d):  # the economics-minor's own department is ECO only; PSY is not, even as a planted "extra" pick
+    d["minors"][0].setdefault("extra", []).append("PSY 111")
+    add_course(d, "PSY 111", yr(d, 4, "Spring/May"))
 
 
 # 2026-27 sections (schedule.json): the base plans start in Fall 2026, so Year 1 is 2026-27
@@ -326,6 +332,7 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("does not allow this minor with", M, lambda d: d.update(major_id="economics-ba")),
     ("extra course ECO 999 not in the course list", M, f_minor_extra_unlisted),
     ("is also used elsewhere", M, f_minor_extra_shared),
+    ("is not from the minor's own department", M, f_minor_wrong_dept),
     ("course(s) used for no other program", M, lambda d: d["minors"][0].update(slots=[x for x in d["minors"][0]["slots"] if x[0] in {c for c, _ in d["major_slots"]}] + [x for x in d["minors"][0]["slots"] if x[0] not in {c for c, _ in d["major_slots"]}][:1])),
     ("courses shared with another program", AR, f_shared),
     ("but not in the course list", B, lambda d: d["knowledge"].append(["HIS 264", "HS"])),
@@ -385,6 +392,7 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("the program data calls for", DM, lambda d: f_m2(d, spec="data/2026-27/majors-auto/international-studies-ba.json")),
     ("used for no other program; the catalogue requires 7", DM, f_m2_shared),
     ("counted for both the second major and the Core", DM, f_m2_core),
+    ("is not from the second major's own department", DM, f_m2_wrong_dept),
     ("from the major's own department", GE, f_minor_own_dept),
     ("eligibility: BIO 462", B, lambda d: add_course(d, "BIO 462", yr(d, 4, "Fall"))),
     ("prerequisite count: BCH 412", BC, lambda d: move(d, "BCH 412", yr(d, 2, "Fall"))),

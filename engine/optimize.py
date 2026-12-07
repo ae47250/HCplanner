@@ -482,7 +482,7 @@ for i, mn in enumerate(MINORS):
     # catalogue p.12: if a minor overlaps too much, the student "will be expected to complete sufficient extra coursework";
     # extra courses come from the minor's own departments and count only for the minor
     mdepts = {d_ for s_ in mn["slots"] for d_ in (s_.get("departments") or ([s_["department"]] if s_.get("department") else []))}
-    mdepts |= {dept(c) for s_ in mn["slots"] for c in (s_.get("courses") or [])}
+    mdepts |= {dept(c) for s_ in mn["slots"] if s_.get("type") == "all" for c in (s_.get("courses") or [])}  # only required slots name the program's own courses; a "choose" slot's listed alternatives (e.g. a statistics slot offering ECO/MAT/PSY options) are not the program's own department (Dec 7 2026, PSY 111 fix)
     ex = {}
     for c in universe:
         if dept(c) in mdepts and c not in mine and c not in PH and units(c) >= 1 and c not in NOMAJOR and c not in RESTRICTED \

@@ -320,9 +320,15 @@ def check(plan, rendered=None):
         have2 = [ph for c, ph in PLACEHOLDERS.items() if ph.get("program") == m2_spec.get("id")]
         if len(have2) != len(want2): p.append(f"{lab}: the program data calls for {len(want2)} unnamed course(s); the plan has {len(have2)}")
         others2 = set(m_assign) | {c for _, b in minor_assigns for c in b}
+        # an extra course only comes from the second major's own department(s): its slots' explicit department(s), plus the
+        # department of a course in a required ("all") slot; a "choose" slot's listed alternatives are not its own department
+        # (Dec 7 2026, PSY 111 fix: the engine no longer picks a course like PSY 111 just because a choose slot offered it)
+        m2_own_depts = {d for s in program_slots(m2_spec, m2.get("track")) for d in (s.get("departments") or ([s["department"]] if s.get("department") else []))}
+        m2_own_depts |= {dept(c) for s in program_slots(m2_spec, m2.get("track")) if s["type"] == "all" for c in (s.get("courses") or [])}
         for c in m2.get("extra", []):
             if c not in tset: p.append(f"{lab}: extra course {c} not in the course list")
             if c in others2 or c in m2_assign: p.append(f"{lab}: extra course {c} is also used elsewhere")
+            if dept(c) not in m2_own_depts: p.append(f"{lab}: extra course {c} is not from the second major's own department")
         uq2 = [c for c in m2_assign if c not in others2] + [c for c in m2.get("extra", []) if c not in others2] + [c for c, ph in PLACEHOLDERS.items() if ph["program"] == m2_spec.get("id")]
         if len(uq2) < 7: p.append(f"{lab}: only {len(uq2)} course(s) used for no other program; the catalogue requires 7 (Completing Multiple Programs, p.12)")
         for spec, _ in minor_assigns:
@@ -354,9 +360,13 @@ def check(plan, rendered=None):
     for i, (spec, a) in enumerate(minor_assigns):
         others = set(m_assign) | set(m2_assign) | {c for j, (_, b) in enumerate(minor_assigns) if j != i for c in b}
         extra = minors[i].get("extra", [])
+        # same own-department rule as the second major, above
+        minor_own_depts = {d for s in spec.get("slots", []) for d in (s.get("departments") or ([s["department"]] if s.get("department") else []))}
+        minor_own_depts |= {dept(c) for s in spec.get("slots", []) if s.get("type") == "all" for c in (s.get("courses") or [])}
         for c in extra:
             if c not in tset: p.append(f"minor {spec['id']}: extra course {c} not in the course list")
             if c in others or c in a: p.append(f"minor {spec['id']}: extra course {c} is also used elsewhere")
+            if dept(c) not in minor_own_depts: p.append(f"minor {spec['id']}: extra course {c} is not from the minor's own department")
         unique = [c for c in a if c not in others] + [c for c in extra if c not in others] + [c for c, ph in PLACEHOLDERS.items() if ph["program"] == spec["id"]]
         if len(unique) < 3: p.append(f"minor {spec['id']}: only {len(unique)} course(s) used for no other program; the catalogue requires 3 (Completing Multiple Programs)")
         lim = spec.get("max_shared")
