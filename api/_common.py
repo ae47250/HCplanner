@@ -228,7 +228,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if track2: cmd.append(f"--track2={track2}")
     if not major_knowledge_overlap: cmd.append("--no-major-knowledge-overlap")
     if multi_knowledge: cmd.append("--multi-knowledge")
-    if _inner: cmd.append("--no-second-look")  # the other reading's run gives only a number (free classes, fit); the search for a better order would take the same time again
+    if _inner and not major_knowledge_overlap: cmd.append("--no-second-look")  # the "if the answer is no" run gives only numbers (free classes, fit, units without a term; never the course names); the search for a better order would take the same time again
     if not schedule: cmd.append("--no-schedule")
     import tempfile, uuid
     plan_json = os.path.join(tempfile.gettempdir(), f"hcplan-{uuid.uuid4().hex}.json")  # one file per request: two identical requests at once must not share it
