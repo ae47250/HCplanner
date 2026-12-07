@@ -12,7 +12,7 @@ jobs:
   plans:
     name: Every plan through the engine and the independent oracle
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       PYTHONHASHSEED: "0"
     steps:
@@ -30,6 +30,11 @@ jobs:
         run: python3 tests/oracle/run_all.py
       - name: Students who have already started (fictional students, expected results fixed in advance)
         run: python3 tests/check_students.py
+      - name: The same three checks under the cautious Core reading (a course counts for the major or the Core, not both)
+        run: |
+          HC_READING=cautious python3 tests/check_plans.py
+          HC_READING=cautious python3 tests/oracle/run_all.py
+          HC_READING=cautious python3 tests/check_students.py
       - name: Plans work without the files the live site leaves out
         run: python3 tests/check_bundle.py
       - name: No insider wording in what students see
@@ -40,3 +45,5 @@ jobs:
         run: python3 tests/oracle/faults_per_rule.py
       - name: The form ChatGPT shows is built from the current source (catches a forgotten "npm run build:widget")
         run: npm ci && npm run build:widget && git diff --exit-code app/api/mcp/widget-html.js
+      - name: What the student receives (ChatGPT reply and form) from the real code
+        run: node tests/check_reply.mjs

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v37.html";
+const FORM_URI = "ui://hcplanner/planner-v38.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -206,7 +206,7 @@ async function handle(request) {
         major2: z.string().optional().describe("Optional second major id from list_majors; both majors must be Bachelor of Arts majors (ids ending -ba)"),
         track2: z.string().optional().describe("Version of the second major, exactly as listed by list_majors; required when it has versions"),
         math_placement: z.enum(["basic", "precalc", "calc"]).describe("Math placement: basic (default), precalc or calc"),
-        major_knowledge_overlap: z.boolean().optional().describe("Whether one course may count toward both the major and a Core Knowledge area (open Registrar question; default false, the conservative number)"),
+        major_knowledge_overlap: z.boolean().optional().describe("Whether one course may count toward both the major and a Core Knowledge area (open Registrar question; default true, owner decision Dec 6 2026: the plan names the courses it counts twice and says what the number would be if the answer is no. Pass false only to see the cautious number)"),
         entry_year: z.number().int().min(2022).max(2030).describe("Fall term the student started or starts: 2022 to 2030. Before 2026 the student has already started: also pass next_year, next_term and completed; the plan then warns that the student's own catalogue year applies"),
         hs_language: z.enum(["none", "some", "three_plus"]).optional().describe("Years of one language in high school: none (0-1), some (2), three_plus (3 or more)"),
         minors: z.array(z.string()).max(2).optional().describe("Up to two minor ids from list_majors"),
@@ -225,7 +225,7 @@ async function handle(request) {
       }
       const { ok, body } = await getJson(origin, "/api/plan", {
         method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ major: args.major, track: args.track, major2: args.major2 || null, track2: args.track2 || null, math: args.math_placement, major_knowledge_overlap: args.major_knowledge_overlap ?? false, entry_year: args.entry_year, hs_language: args.hs_language, minors: args.minors || [], certificate: args.certificate || null, completed: args.completed || null, transfer_units: args.transfer_units || 0, next_year: args.next_year ?? null, next_term: args.next_term ?? null, hanover_start: args.hanover_start ?? null, transfer_core: args.transfer_core || null, transfer_courses: args.transfer_courses || null })
+        body: JSON.stringify({ major: args.major, track: args.track, major2: args.major2 || null, track2: args.track2 || null, math: args.math_placement, major_knowledge_overlap: args.major_knowledge_overlap ?? true, entry_year: args.entry_year, hs_language: args.hs_language, minors: args.minors || [], certificate: args.certificate || null, completed: args.completed || null, transfer_units: args.transfer_units || 0, next_year: args.next_year ?? null, next_term: args.next_term ?? null, hanover_start: args.hanover_start ?? null, transfer_core: args.transfer_core || null, transfer_courses: args.transfer_courses || null })
       });
       if (!ok) return text(body.error || "The planner could not run.", body, true);
       const upper = body.free_courses_is_overestimate;
@@ -257,9 +257,8 @@ async function handle(request) {
       const headline = (over ? over : upper
         ? `${body.name}${body.track ? " - " + body.track : ""}: AT MOST ${body.free_courses} free courses of 35. This is an upper limit, not an estimate: ${why}, so the real number is lower (see the notes below).${second}`
         : `${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} free courses of 35.`).replace(`${body.name}${body.track ? " - " + body.track : ""}:`, `${body.name}${body.track ? " - " + body.track : ""}${mins}:`) + started + thesisTxt + loadTxt + fewTxt + unplacedTxt + lateTxt + tooMuch + altTxt + certTxt;
-      const overlap = args.major_knowledge_overlap === true
-        ? "\n\nThis number may be higher than you will get. It assumes one course can count toward both the major and a Core Knowledge area, and the catalogue does not say whether that is allowed."
-        : "";
+      const ovNote = ((body.plan_text || "").match(/^\s*\d+\. (Ask the Registrar: may one course count for both[^\n]*)/m) || [])[1];  // said only when this plan really counts a course twice (Dec 6 2026)
+      const overlap = ovNote ? `\n\nThis number may be higher than you will get. ${ovNote}` : "";
       // unnamed courses are shown by name, never by a made-up number such as INS 901 (Dec 4 2026)
       const shown = Object.entries(body.labels || {}).reduce((t, [c, l]) => t.replace(new RegExp(`\\b${c}\\b`, "g"), l), body.plan_text || "");
       return text(`${headline}${overlap}\n\n${shown}`, body);

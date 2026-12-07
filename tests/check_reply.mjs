@@ -13,6 +13,10 @@
 //      in the tool reply (before the term plan) and in the form above the Fine print, the approval ones with "advisor's approval"
 //      and the tuition ones with "extra tuition";
 //   g. controls (a plan with neither): the lists are empty and none of those phrases is in the reply head or the form.
+//   i. (Dec 6 2026, owner decision: a major's courses also count toward the Core) a request that sends no overlap setting gets the
+//      same free-course number as one that sends true and a different one from one that sends false (Business Finance: 13.25, 13.25, 10.25);
+//      when the plan counts a course twice, the tool reply (before the term plan) and the form (above the Fine print) both say
+//      "This plan assumes yes for" with the courses and the number if the answer is no; the cautious request has no such sentence.
 // Usage: node tests/check_reply.mjs     (needs Python with the planner's packages; starts a local copy of the API)
 import { readFileSync } from "node:fs";
 import { spawn, execFileSync } from "node:child_process";
@@ -36,8 +40,13 @@ const CASES = [
       completed: "AST 166, BIO 165, COM 164, ENG 172, ENG 175, ENG 240, ENG 243, ENG 244, ENG 245, ENG 246, ENG 251, ENG 354, ENG 461, HFA 096, HIS 172, HIS 217, HIS 231, HIS 232, HIS 242, HIS 252, HIS 264, HIS 334, HIS 372, PHI 167, PSY 162, SPA 115, SPA 116, THR 115, THS 173" },
     expectUnplaced: false, theses: [{ kind: "Fall", calendar: 2026, courses: ["ENG 471", "HIS 471"] }], approval: [], tuition: [] },
   { name: "English + History, first year: theses in different terms (control)", args: { major: "english-ba", track: "Literary Studies", major2: "history-ba", math_placement: "basic", entry_year: 2026 }, expectUnplaced: false, theses: [] },
-  { name: "Geology + Engineering Science: no extra tuition", args: { major: "geology-ba", major2: "engineering-science-ba", math_placement: "calc", entry_year: 2026 }, expectUnplaced: false, theses: [], approval: ["Fall 2026", "Winter 2030"], approvalAlso: [["Fall 2026", "Fall 2028", "Winter 2030"]], tuition: [] },
+  { name: "Geology + Engineering Science: no extra tuition", args: { major: "geology-ba", major2: "engineering-science-ba", math_placement: "calc", entry_year: 2026, major_knowledge_overlap: false }, expectUnplaced: false, theses: [], approval: ["Fall 2026", "Winter 2030"], approvalAlso: [["Fall 2026", "Fall 2028", "Winter 2030"]], tuition: [] },
   { name: "Engineering BS from Winter: extra tuition and approval, named separately", args: { major: "engineering-bs", math_placement: "basic", entry_year: 2026, next_year: 1, next_term: "Winter", completed: "FY 101, ENG 172, SPA 115, HIS 172" }, expectUnplaced: false, tuitionSome: true, approvalSome: true },
+  { name: "Business Finance, no overlap setting sent (the default reading)", args: { major: "business-ba", track: "Finance", math_placement: "basic", entry_year: 2026 }, expectUnplaced: false, free: 13.25, assumes: ["ECO 114", "ECO 234", "MAT 217"], noAnswer: "10.25" },
+  { name: "Business Finance, overlap true sent", args: { major: "business-ba", track: "Finance", math_placement: "basic", entry_year: 2026, major_knowledge_overlap: true }, expectUnplaced: false, free: 13.25, assumes: ["ECO 114", "ECO 234", "MAT 217"], noAnswer: "10.25" },
+  { name: "Economics + Business Finance, calculus (the case ChatGPT reviewed): 6.25, 3.25 if no", args: { major: "economics-ba", major2: "business-ba", track2: "Finance", math_placement: "calc", entry_year: 2026 }, expectUnplaced: false, free: 6.25, assumes: [], noAnswer: "3.25" },
+  { name: "Engineering BS, calculus: 0.75, and if no it needs 2.25 more than the 35", args: { major: "engineering-bs", math_placement: "calc", entry_year: 2026 }, expectUnplaced: false, free: 0.75, assumes: [], noText: "it would need 2.25 more than the 35", approvalSome: true },
+  { name: "Business Finance, cautious reading asked for", args: { major: "business-ba", track: "Finance", math_placement: "basic", entry_year: 2026, major_knowledge_overlap: false }, expectUnplaced: false, free: 10.25, assumes: false },
 ];
 
 // a local copy of the API: the same Python handlers the live site runs
@@ -60,7 +69,7 @@ async function tool(args) {
   return data.result;
 }
 const src = readFileSync(new URL("../web/planner-widget.js", import.meta.url), "utf8").split("\n");
-const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v37.html");
+const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v38.html");
 const from = src.findIndex(l => l.startsWith("function esc(")), to = src.findIndex(l => l.startsWith("const app = new App("));
 function formAboveFinePrint(result, args) {
   const els = {}; const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, addEventListener() {}, querySelectorAll: () => [] });
@@ -113,6 +122,13 @@ for (const c of CASES) {
       if (c.quiet || (c.theses && !c.theses.length)) for (const w of c.quiet ? ["Student Academic Assistance Committee", "advisor's approval", "extra tuition"] : ["Student Academic Assistance Committee"]) if (t.includes(w)) p.push(`g: ${where} says "${w}" for a plan without it`);
     }
     if (c.quiet && ((b.approval_terms || []).length || (b.tuition_terms || []).length || (b.two_theses || []).length)) p.push("g: control plan has approval, tuition or thesis records");
+    if (c.free !== undefined && b.free_courses !== c.free) p.push(`i: free courses ${b.free_courses}, expected ${c.free}`);
+    if (c.assumes !== undefined) for (const [where, t] of [["tool reply", head], ["form", fform]]) {
+      if (c.assumes === false) { if (t.includes("This plan assumes yes for")) p.push(`i: ${where} says the plan assumes a course counts twice, but the cautious reading was asked for`); continue; }
+      if (!t.includes("This plan assumes yes for")) p.push(`i: ${where} does not say the plan assumes a course counts twice`);
+      for (const x of c.assumes) if (!t.includes(x)) p.push(`i: ${where} does not name ${x} as counted twice`);
+      if (!t.includes(c.noText || `would leave ${c.noAnswer} classes of your own choice`)) p.push(`i: ${where} does not give ${c.noText || c.noAnswer} as the number if the answer is no`);
+    }
     const alt = b.if_core_overlap_allowed, au = alt && alt.unplaced;
     if (au && (au.required_units || au.free_units)) {  // b
       if (alt.fits_four_years) p.push("b: other reading flagged as fitting in four years while units have no term");
@@ -127,6 +143,6 @@ for (const c of CASES) {
   bad += p.length ? 1 : 0;
 }
 server.kill();
-if (!formVersionOk) { console.log("FAIL  form version is not planner-v37"); bad++; }
+if (!formVersionOk) { console.log("FAIL  form version is not planner-v38"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
 process.exit(bad ? 1 : 0);

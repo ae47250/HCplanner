@@ -23,7 +23,7 @@ CAT_UNITS = {c: v.get("units", 1.0) for c, v in json.load(open("data/2026-27/cat
 bad = 0
 for s in json.load(open("tests/students.json"))["students"]:
     i, e = s["input"], s["expect"]
-    st, b = run_plan(i["major"], i.get("track"), i.get("math", "basic"), i.get("overlap", False), i.get("multi_knowledge", False), i.get("entry_year", 2026), True, i.get("hs_language"),
+    st, b = run_plan(i["major"], i.get("track"), i.get("math", "basic"), i.get("overlap", os.environ.get("HC_READING") != "cautious"), i.get("multi_knowledge", False), i.get("entry_year", 2026), True, i.get("hs_language"),
                      i.get("minors"), i.get("certificate"), i.get("completed"), i.get("transfer_units", 0), i.get("next_year"), i.get("next_term"),
                      hanover_start=i.get("hanover_start"), transfer_core=i.get("transfer_core"), transfer_courses=i.get("transfer_courses"),
                      major2=i.get("major2"), track2=i.get("track2"))
@@ -71,5 +71,18 @@ for s in json.load(open("tests/students.json"))["students"]:
     print(f"{'PASS' if not probs else 'FAIL'}  {s['id']} {s['who'][:70]}  (status {st}{', free ' + str(b.get('free_courses')) if st == 200 else ''})")
     for x in probs: print("      " + x)
     bad += bool(probs)
+# the second planner run (the other reading's number) fails: the plan still arrives and says the number could not be calculated (ChatGPT review of PR #2)
+import subprocess, api._common as _C
+_real, _n = _C.subprocess.run, [0]
+def _second_fails(*a, **k):
+    _n[0] += 1
+    if _n[0] == 2: raise subprocess.TimeoutExpired(a[0], 1)
+    return _real(*a, **k)
+_C.subprocess.run = _second_fails
+_st, _b = run_plan("business-ba", "Finance", "basic", True)
+_C.subprocess.run = _real
+_ok = _st == 200 and "could not be calculated just now" in _b["plan_text"] and "this plan would leave" not in _b["plan_text"]
+print(f"{'PASS' if _ok else 'FAIL'}  second run fails: the plan arrives and says the other number could not be calculated (status {_st})")
+bad += not _ok
 print("RESULT:", "PASS" if not bad else f"FAIL ({bad})")
 sys.exit(1 if bad else 0)

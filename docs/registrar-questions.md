@@ -1,6 +1,7 @@
 # Questions for the Registrar (rolling list)
 
-Status (Dec 3, 2026): 50 questions, 1 answered (23); sections A-E and the question in 42 are for the Registrar, section G for departments.
+Status (Dec 6, 2026): 52 questions, 1 answered (23). This one file holds both lists: sections A-E are for the Registrar; section G is for departments (it also holds
+questions 47-51, added later at the bottom; 49 and 51 are Registrar questions, the others department questions). Question 52 is for Engineering and Modern Languages.
 Status: **on hold. Not sent; we are not asking the Registrar until further notice (owner, Nov 30, 2026).**
 Add new questions at the bottom of the right section. Every open question that affects a student is also printed in that student's plan (the list itself is on hold). When one is answered, move it to `data/2026-27/rulings.md`
 with the answer, who gave it and the date, and change the data or rule it affects.
@@ -9,11 +10,20 @@ Each entry: the question, where it comes from, and what HCplanner does until it 
 
 ## A. Counting rules
 
-1. **Can a major's courses also count toward the Core?** Plans assume no (the stricter reading). With overlap allowed,
+1. **Can a major's courses also count toward the Core?** Plans now assume yes (owner decision below); the stricter reading (no) stays available. With overlap allowed,
    several heavy majors fit in 35 units; without it, some need more than 35. Source: catalogue p.12 is silent; noted in
-   `major-additions.json`. HCplanner: assumes no overlap and shows an "if overlap is allowed" alternative.
-2. **Can a minor's courses also count toward the Core?** Same question for minors. HCplanner: assumes yes (catalogue
-   p.12 limits sharing only between programs, and the Core is not called a program). Independent reader also flagged it.
+   `major-additions.json`. **Owner decision, Dec 6, 2026 (Agust): plans count a major's courses toward Core Knowledge areas** (the
+   Registrar has not confirmed it). Measured Dec 6, 2026 (first-year Fall 2026 students, basic math; Engineering with calculus):
+   Business Finance 10.25 -> 13.25 free courses; Economics + Business 3.75 -> 6.75; Engineering BS -2.25 -> 0.75, and its approval terms 6 -> 2
+   and extra-tuition periods 4 -> 0. A course can fill only one Knowledge area, and two courses of one department cannot both fill HS, LA or
+   SM/SL (different disciplines), so ECO 113 and ECO 114 cannot both be the two HS courses. HCplanner: each plan names the courses it counts
+   twice and says what the free number would be if the answer is no (plan note "Ask the Registrar: may one course count for both ...").
+   Status of the change: built in PR #2 (to-do item I); the live plugin assumes no until it is merged, and yes after. If the Registrar says no,
+   switch the default back (the cautious reading stays available).
+2. **Can a minor's courses also count toward the Core?** Same question for minors. **Owner decision, Dec 7, 2026 (Agust): yes, majors and
+   minors.** HCplanner: plans count minor courses toward Core Knowledge areas (catalogue p.12 limits sharing only between programs, and the
+   Core is not called a program). One setting controls majors and minors; the one certificate (Social Justice Leadership) is on the same
+   setting, which the owner has not decided separately (see question 28). Independent reader also flagged it.
 3. **42 courses whose Core area differs between the Core list and the course's own description.** List:
    `data/2026-27/core-conflicts-for-registrar.md`. HCplanner: counts the course either way and flags it.
 
@@ -156,6 +166,16 @@ From the requirement review of Dec 2, 2026 (`docs/slot-review-2026-12-02.md`). E
     Wellness list (pp.52-53) names only the fitness activity courses (HFA 043-096) and HF 105, not the varsity courses. Does a varsity
     credit meet Health and Wellness? Every plan with an HFA course now says to ask (added Dec 5 2026, owner: many students are
     athletes).
+
+52. **Engineering BS: language courses back to back** (for the Engineering Program Director and the Modern Languages Department; found Dec 6, 2026):
+    on the final 2026-27 schedule every Winter section of SPA 116 meets at the same time as MAT 122 (MWF 2:40-3:50) or PHY 186 (MWF 9:20-10:30),
+    and each of those two has one Winter section. A first-year Engineering student with calculus placement who takes MAT 122 and PHY 186 in
+    Winter cannot also take SPA 116, so the plan puts SPA 116 in Fall of Year 2. Of 73 programs this is the only one (146 plans: basic math and
+    calculus, entering 2026). Questions: (a) Engineering: may PHY 186 move to Winter of Year 2 (ENGR 250 and other courses that need it then
+    move too; a test plan with SPA 116 in Year 1 Winter had 5 approval terms and 3 extra-tuition periods, against 6 and 4 now)? Hanover's
+    catalogue tells students to build a four-year schedule with the Director. (b) Modern Languages: will a Winter SPA 116 section outside
+    those two times be offered, or does another language fit better? HCplanner: keeps physics in Year 1, plans SPA 116 in Year 2 Fall and
+    prints "Language courses apart". Later entry years show no clash only because class times after 2026-27 are unknown.
 
 Already listed above and still open: Medieval-Renaissance list (19), Latin repeats and LAT 320 (34), Environmental
 Studies divisions (40), Social Justice SJ 402/403 (16).
