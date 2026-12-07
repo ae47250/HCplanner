@@ -470,6 +470,7 @@ in_cert = {c: pulp.lpSum(v for (cc, _), v in CM.items() if cc == c) for c in uni
 # Completing Multiple Programs (catalogue p.12): at least 3 courses of each minor are used for no other program
 _major_required = {c for s_ in major["slots"] if s_["type"] == "all" for c in s_["courses"]}
 EXTRA_MINOR = []  # per minor: extra courses added only to meet the 3-unique rule
+_twin_depts = lambda c: {dept(c)} | {dept(o) for p in CROSS if c in p for o in p}  # one course under two codes is in both departments
 for i, mn in enumerate(MINORS):
     mine = {cc for (cc, _) in MM[i]}
     uq = {}
@@ -482,7 +483,7 @@ for i, mn in enumerate(MINORS):
     # catalogue p.12: if a minor overlaps too much, the student "will be expected to complete sufficient extra coursework";
     # extra courses come from the minor's own departments and count only for the minor
     mdepts = {d_ for s_ in mn["slots"] for d_ in (s_.get("departments") or ([s_["department"]] if s_.get("department") else []))}
-    mdepts |= {dept(c) for s_ in mn["slots"] for c in (s_.get("courses") or [])}
+    mdepts |= {d_ for s_ in mn["slots"] if s_.get("courses") for d_ in (set().union(*map(_twin_depts, s_["courses"])) if s_.get("type") == "all" else set.intersection(*map(_twin_depts, s_["courses"])))}  # a department is the program's own when a required slot names it or every option of a choice slot is in it (a cross-listed course, ENG/COM 251, is in both); one option among several departments (Economics' statistics slot: ECO 257, MAT 217 or PSY 217) is not (Dec 7 2026, PSY 111 fix)
     ex = {}
     for c in universe:
         if dept(c) in mdepts and c not in mine and c not in PH and units(c) >= 1 and c not in NOMAJOR and c not in RESTRICTED \
