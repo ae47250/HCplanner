@@ -159,7 +159,7 @@ function onMajor() {
   // the general version is chosen for the student when the major has one (Business, Communication; owner, Dec 7 2026); otherwise
   // they pick one. A concentration ChatGPT passes (the one the student named) replaces the default
   $("track").innerHTML = `<option value="">Choose a concentration</option>` + tracks.map((t) => `<option value="${esc(t)}">${esc(trackLabel(m, t))}</option>`).join("");
-  $("track").value = prefillTrack && tracks.includes(prefillTrack) ? prefillTrack : generalTrack(tracks);
+  $("track").value = tracks.includes(prefillTrack) ? prefillTrack : prefillTrack === "?" ? "" : generalTrack(tracks);  // "?": a named concentration matched none
   prefillTrack = "";
   fillMajor2();
 }
@@ -177,9 +177,10 @@ function fillMajor2() {
 function onMajor2() {
   const m2 = majors.find((x) => x.id === $("major2").value);
   const tracks = m2 ? m2.tracks || [] : [];
+  const keep2 = prefillTrack2 || $("track2").value;  // changing the first major must not reset a concentration already chosen
   $("track2Box").hidden = tracks.length === 0;
   $("track2").innerHTML = `<option value="">Choose a concentration</option>` + tracks.map((t) => `<option value="${esc(t)}">${esc(trackLabel(m2, t))}</option>`).join("");
-  $("track2").value = prefillTrack2 && tracks.includes(prefillTrack2) ? prefillTrack2 : generalTrack(tracks);
+  $("track2").value = tracks.includes(keep2) ? keep2 : keep2 === "?" ? "" : generalTrack(tracks);
   prefillTrack2 = "";
   fillMinors();
   checkReady();
