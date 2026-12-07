@@ -160,6 +160,18 @@ for (const c of CASES) {
   for (const x of p) console.log("      " + x);
   bad += p.length ? 1 : 0;
 }
+// the form tool's reply says when the form starts on the general concentration (Dec 7 2026: ChatGPT told a Business student to choose one)
+async function opener(args) {
+  const req = new Request(`http://127.0.0.1:${PORT}/api/mcp`, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "open_planner", arguments: args } }) });
+  const raw = await (await POST(req)).text();
+  return ((raw.split("\n").filter(l => l.startsWith("data: ")).map(l => JSON.parse(l.slice(6))).find(x => x.result) || {}).result?.content || []).map(x => x.text).join(" ");
+}
+for (const [args, want] of [[{ major: "business" }, true], [{ major: "business", track: "finance" }, false], [{ major: "elementary education" }, false]]) {
+  const said = /starts on "Business \(general\)"/.test(await opener(args));
+  if (said !== want) { console.log(`FAIL  form tool reply for ${JSON.stringify(args)}: ${want ? "does not say" : "wrongly says"} the concentration starts on Business (general)`); bad++; }
+  else console.log(`PASS  form tool reply for ${JSON.stringify(args)}`);
+}
 server.kill();
 if (!formVersionOk) { console.log("FAIL  form version is not planner-v40"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);

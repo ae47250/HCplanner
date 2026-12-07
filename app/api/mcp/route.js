@@ -146,13 +146,16 @@ async function handle(request) {
       const prefillTrack2 = m2 ? matchTrack(m2.tracks, args.track2, m2.name) : "";
       const noSecond = args.major2 && !prefill2 ? ` The second major "${args.major2}" was not filled in: two majors are planned only when both are Bachelor of Arts majors and the name matches one major; the student can pick it in the form.` : "";
       const unmatched = args.track && m && m.tracks.length && !prefillTrack ? ` The concentration "${args.track}" did not match one of: ${m.tracks.join("; ")}. The student picks it in the form.` : "";
+      // the form starts a major with a general version on it (web/planner-widget.js generalTrack); say so, or ChatGPT tells the student to choose one (Dec 7 2026)
+      const startsOn = [[m, args.track], [m2, args.track2]].map(([mm, named]) => mm && !named ? mm.tracks.find(t => /\bno track\b|\(general\)/i.test(t)) : "").filter(Boolean).map(t => `"${t.replace(/\(no track\)/i, "(general)")}"`);
+      const generalNote = startsOn.length ? ` The concentration starts on ${startsOn.join(" and ")}, the general version; the student can change it. Do not tell the student to choose a concentration.` : "";
       const year = Number.isInteger(args.entry_year) && args.entry_year >= 2022 && args.entry_year <= 2030 ? args.entry_year : null;
       const math = ["basic", "precalc", "calc"].includes(args.math_placement) ? args.math_placement : null;
       const blocked = prefillMinors.filter(id => (minors.find(x => x.id === id)?.not_with_majors || []).includes(prefill));
       const sameDiscipline = blocked.length ? ` The ${blocked.map(id => minors.find(x => x.id === id).name).join(" and ")} minor is not offered with this major (catalogue p.12: "A student may not elect a minor in the discipline in which he or she is majoring"), so the form leaves it out; tell the student that.` : "";
       prefillMinors.splice(0, prefillMinors.length, ...prefillMinors.filter(id => !blocked.includes(id)));
       const noMinor = sameDiscipline + (unmatchedMinors.length ? ` No minor matched "${unmatchedMinors.join('", "')}"; the student picks from the list in the form.` : "");
-      return text("The HCplanner form is now showing, with the answers the student gave already chosen. The student checks them, fills in anything missing and presses \"Show my plan\". Do not describe a plan yet. In one short sentence, tell the student to check the form and press Show my plan." + unmatched + noSecond + noMinor,
+      return text("The HCplanner form is now showing, with the answers the student gave already chosen. The student checks them, fills in anything missing and presses \"Show my plan\". Do not describe a plan yet. In one short sentence, tell the student to check the form and press Show my plan." + unmatched + generalNote + noSecond + noMinor,
         { majors, minors, certificates, prefill_major: prefill, major_candidates: candidates, prefill_track: prefillTrack || (unmatched ? "?" : ""), prefill_major2: prefill2, prefill_track2: prefillTrack2 || (args.track2 && m2 && m2.tracks.length ? "?" : ""), prefill_entry_year: year, prefill_math: math, prefill_minors: prefillMinors, prefill_certificate: prefillCert,
           prefill_completed: typeof args.completed === "string" ? args.completed.slice(0, 600) : "",
           prefill_next: Number.isInteger(args.next_year) && args.next_term ? `${args.next_year}:${args.next_term}` : "",
