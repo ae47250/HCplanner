@@ -9,6 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 os.chdir(ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tests", "oracle"))
 from check_plan import check
+FLAG = ["--no-major-knowledge-overlap"] if os.environ.get("HC_READING") == "cautious" else []  # default = the planner's default reading (a course may count for a major and a Core area); HC_READING=cautious tests the other reading
 
 auto = {os.path.basename(f)[:-5]: f for f in glob.glob("data/2026-27/majors-auto/*.json")}
 hand = {os.path.basename(f)[:-5]: f for f in glob.glob("data/2026-27/majors/*.json")}
@@ -16,7 +17,7 @@ tmp = tempfile.mkdtemp()
 
 def plan_for(path, track, math, minors=()):
     out = os.path.join(tmp, "p.json")
-    cmd = [sys.executable, "engine/optimize.py", path, f"--math={math}", "--entry-year=2026", "--no-major-knowledge-overlap", f"--plan-json={out}"]
+    cmd = [sys.executable, "engine/optimize.py", path, f"--math={math}", "--entry-year=2026", *FLAG, f"--plan-json={out}"]
     if track: cmd.append(f"--track={track}")
     for m in minors: cmd.append(f"--minor={m}")
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=120, env={**os.environ, "PYTHONHASHSEED": "0"})
@@ -59,7 +60,7 @@ for maj, t, ms in PAIRS:
 CERT = "data/2026-27/certificates/social-justice-leadership-certificate.json"
 def cert_plan(path, track, minors):
     out = os.path.join(tmp, "p.json")
-    cmd = [sys.executable, "engine/optimize.py", path, "--math=basic", "--entry-year=2026", "--no-major-knowledge-overlap", f"--plan-json={out}", f"--certificate={CERT}"]
+    cmd = [sys.executable, "engine/optimize.py", path, "--math=basic", "--entry-year=2026", *FLAG, f"--plan-json={out}", f"--certificate={CERT}"]
     if track: cmd.append(f"--track={track}")
     cmd += [f"--minor=data/2026-27/minors/{m}.json" for m in minors]
     subprocess.run(cmd, capture_output=True, text=True, timeout=120, env={**os.environ, "PYTHONHASHSEED": "0"})

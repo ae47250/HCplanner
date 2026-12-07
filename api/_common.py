@@ -1,5 +1,5 @@
 """Shared helpers for the web API. Files starting with an underscore are not served as endpoints."""
-import glob, json, os, re, subprocess, sys
+import glob, json, os, re, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUTO = {os.path.basename(f)[:-5]: f for f in glob.glob(os.path.join(ROOT, "data/2026-27/majors-auto/*.json"))}
@@ -111,8 +111,9 @@ def add_note(plan_text, heading, text):
 
 def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, multi_knowledge=False, entry_year=2026, schedule=True, hs_language=None, minors=None, certificate=None,
              completed=None, transfer_units=0, next_year=None, next_term=None, hanover_start=None, transfer_core=None, transfer_courses=None,
-             major2=None, track2=None, _inner=False):
+             major2=None, track2=None, _inner=False, _t0=None):
     """Run the engine for one major (and an optional second major). Returns (http_status, dict). Every input is checked against a fixed list before it reaches the engine."""
+    _t0 = _t0 or time.time()  # the second (inner) run gets only what is left of the function's 60 seconds (Dec 7 2026, ChatGPT review of PR #2)
     if major not in AUTO:
         return 400, {"error": f"Unknown major '{major}'. Call the majors list for valid ids."}
     spec = json.load(open(spec_path(major)))
@@ -232,7 +233,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     plan_json = os.path.join(tempfile.gettempdir(), f"hcplan-{uuid.uuid4().hex}.json")  # one file per request: two identical requests at once must not share it
     cmd.append(f"--plan-json={plan_json}")
     try:
-        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=55, env={**os.environ, "PYTHONHASHSEED": "0"})  # same inputs -> same plan every time
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=max(1, min(55, 57 - (time.time() - _t0))), env={**os.environ, "PYTHONHASHSEED": "0"})  # same inputs -> same plan every time
     except subprocess.TimeoutExpired:
         return 504, {"error": "The planner took too long for this major. Try again."}
     m = re.search(r"units used = ([\d.]+).*FREE COURSES = ([\d.-]+)", r.stdout)
@@ -299,16 +300,18 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     _gap = "If the answer is no, you need other Core courses and have fewer classes left for your own choice."
     if major_knowledge_overlap and not _inner and _gap in plan_text:
         # put the other reading's number in the note itself (Dec 4 2026: the note pointed to "the figure" for that case, which was nowhere)
-        st3, b3 = run_plan(major, track, math, False, multi_knowledge, entry_year, schedule, hs_language, minors, certificate, *_args, _inner=True)
+        st3, b3 = run_plan(major, track, math, False, multi_knowledge, entry_year, schedule, hs_language, minors, certificate, *_args, _inner=True, _t0=_t0)
         if st3 == 200:
             f3 = b3["free_courses"]
             plan_text = plan_text.replace(_gap, f"If the answer is no, you need other Core courses: this plan would leave "
                                           + (f"{f3:g} classes of your own choice instead of {free_now:g}" if f3 >= 0 else f"no classes of your own choice (it would need {-f3:g} more than the 35), instead of {free_now:g}")
                                           + ("" if b3["over_four_years"] == 0 and not ((b3.get("unplaced") or {}).get("required_units") or (b3.get("unplaced") or {}).get("free_units")) else ", and it would not fit in four years at a normal load") + ".")
+        else:  # the other reading's run failed or ran out of time: say so instead of leaving the question without a number
+            plan_text = plan_text.replace(_gap, _gap + " The number for that case could not be calculated just now; ask again, or ask your advisor.")
     if (free_now < 0 or over_now > 0) and not major_knowledge_overlap and not _inner:
         # the cautious reading does not fit: also show what happens if the Registrar lets courses count for both
         st2, b2 = run_plan(major, track, math, True, multi_knowledge, entry_year, schedule, hs_language, minors, certificate,
-                           *_args, _inner=True)  # same student, only the overlap reading changes
+                           *_args, _inner=True, _t0=_t0)  # same student, only the overlap reading changes
         if st2 == 200:
             u2 = b2.get("unplaced") or {"required_units": 0, "required": [], "free_units": 0}
             alt = {"free_courses": b2["free_courses"], "unplaced": b2.get("unplaced"),

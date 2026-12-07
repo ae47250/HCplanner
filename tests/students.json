@@ -15,7 +15,8 @@
     "status": 200,
     "notes": [
      "Already started",
-     "Counts only toward the 35 units: MAT 101"
+     "Counts only toward the 35 units:",
+   "MAT 101 (already taken; no requirement of these programs or the Core uses it)"
     ]
    }
   },
@@ -267,6 +268,7 @@
    "id": "S16",
    "who": "Elementary Education with the History minor, starting Year 2 (more units than fit)",
    "input": {
+    "overlap": false,
     "major": "education-elementary-ba",
     "track": "K-6 licensure",
     "math": "basic",
@@ -709,6 +711,7 @@
    "id": "C8",
    "who": "Engineering BS, started Fall 2026 with no engineering courses, planning from Winter 2027 (precalculus not yet done): fits in four years only with extra-tuition terms; Senior Thesis in Year 4",
    "input": {
+    "overlap": false,
     "major": "engineering-bs",
     "math": "basic",
     "entry_year": 2026,
@@ -941,6 +944,7 @@
    "id": "R12",
    "who": "Chemistry BS first-year, lowest math placement: the plan warns that calculus, physics and organic chemistry share Year 2 and names the BA (Dec 3 2026)",
    "input": {
+    "overlap": false,
     "major": "chemistry-bs",
     "math": "basic"
    },
@@ -1165,8 +1169,9 @@
   },
   {
    "id": "N1a",
-   "who": "Nursing first-year, basic math, website default (cautious reading): required courses with no term are listed; the other reading is not said to fit (Dec 5 2026, ChatGPT review of Batch 1)",
+   "who": "Nursing first-year, basic math, cautious reading, asked for: required courses with no term are listed; the other reading is not said to fit (Dec 5 2026, ChatGPT review of Batch 1)",
    "input": {
+    "overlap": false,
     "major": "nursing-bs",
     "math": "basic"
    },
@@ -1317,6 +1322,7 @@
    "id": "TH1",
    "who": "Geology BA + Engineering Science, calculus: the one-term ENGR 471 keeps the two theses apart, so a timetable is shown (was an error; catalogue p.15; Dec 5 2026, ChatGPT review, Batch 2)",
    "input": {
+    "overlap": false,
     "major": "geology-ba",
     "math": "calc",
     "major2": "engineering-science-ba"
@@ -1390,6 +1396,44 @@
     "two_theses": [],
     "approval_terms": [],
     "tuition_terms": []
+   }
+  },
+  {
+   "id": "X1",
+   "who": "Elementary Education with the History minor, starting Year 2, default reading (a major's and a minor's courses count toward the Core): the same student as S16 now fits",
+   "input": {
+    "overlap": true,
+    "major": "education-elementary-ba",
+    "track": "K-6 licensure",
+    "math": "basic",
+    "completed": "ENG 176, PSY 111, HIS 215, MAT 101",
+    "next_year": 2,
+    "next_term": "Fall",
+    "minors": [
+     "history-minor"
+    ]
+   },
+   "expect": {
+    "status": 200,
+    "not_notes": [
+     "no four-year placement satisfies"
+    ]
+   }
+  },
+  {
+   "id": "X2",
+   "who": "First-year Engineering BS, default reading: the plan says it counts a course twice and gives the number if the Registrar says no",
+   "input": {
+    "overlap": true,
+    "major": "engineering-bs",
+    "math": "calc"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "Ask the Registrar: may one course count for both",
+     "this plan would leave"
+    ]
    }
   }
  ]

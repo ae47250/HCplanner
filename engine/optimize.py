@@ -1208,7 +1208,7 @@ if sched_rows is None and HEAVY_MSG and not major.get("no_term_plan"):
 if any(tot_ > cap_ + 1e-9 for tot_, cap_ in _TERM_TOTALS) and not any(n.startswith(("OVERLOAD", "EXTRA TUITION")) for n in notes):
     notes.append("TERM TOTALS: a term can show more than 4 units (or more than 1 in Spring/May) because activity courses (0.25) and music lessons or ensembles (0.25) are taken on top of the normal load (catalogue p.14). The First-Year Seminar counts toward the 4.")
 if FY_U == 0: notes.append("SEMINAR WAIVED: the catalogue waives the First-Year Seminar for a transfer student who finished at least one full-time college term with C- or above (catalogue p.28), so this plan counts no seminar unit. If that does not describe you, ask the Registrar.")
-_here = used - TRANSFER + sum(1 for c in _unknown if c not in TCOURSES) - sum(units(c) for c in TCOURSES if c in DONE_SET)  # unknown courses already sit in TRANSFER
+_here = max(used, 35) - TRANSFER + sum(1 for c in _unknown if c not in TCOURSES) - sum(units(c) for c in TCOURSES if c in DONE_SET)  # unknown courses already sit in TRANSFER
 if _here < 17 - 1e-9: notes.append(f"AT LEAST 17 AT HANOVER: this plan has {_here:g} units earned at Hanover, {17 - _here:g} short of the 17 of 35 the catalogue requires (p.7). Ask the Registrar which credit counts before you register.")
 for r_ in TWO_THESES:
     from plan_text import thesis_text

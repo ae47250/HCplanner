@@ -44,6 +44,8 @@ const CASES = [
   { name: "Engineering BS from Winter: extra tuition and approval, named separately", args: { major: "engineering-bs", math_placement: "basic", entry_year: 2026, next_year: 1, next_term: "Winter", completed: "FY 101, ENG 172, SPA 115, HIS 172" }, expectUnplaced: false, tuitionSome: true, approvalSome: true },
   { name: "Business Finance, no overlap setting sent (the default reading)", args: { major: "business-ba", track: "Finance", math_placement: "basic", entry_year: 2026 }, expectUnplaced: false, free: 13.25, assumes: ["ECO 114", "ECO 234", "MAT 217"], noAnswer: "10.25" },
   { name: "Business Finance, overlap true sent", args: { major: "business-ba", track: "Finance", math_placement: "basic", entry_year: 2026, major_knowledge_overlap: true }, expectUnplaced: false, free: 13.25, assumes: ["ECO 114", "ECO 234", "MAT 217"], noAnswer: "10.25" },
+  { name: "Economics + Business Finance, calculus (the case ChatGPT reviewed): 6.25, 3.25 if no", args: { major: "economics-ba", major2: "business-ba", track2: "Finance", math_placement: "calc", entry_year: 2026 }, expectUnplaced: false, free: 6.25, assumes: [], noAnswer: "3.25" },
+  { name: "Engineering BS, calculus: 0.75, and if no it needs 2.25 more than the 35", args: { major: "engineering-bs", math_placement: "calc", entry_year: 2026 }, expectUnplaced: false, free: 0.75, assumes: [], noText: "it would need 2.25 more than the 35", approvalSome: true },
   { name: "Business Finance, cautious reading asked for", args: { major: "business-ba", track: "Finance", math_placement: "basic", entry_year: 2026, major_knowledge_overlap: false }, expectUnplaced: false, free: 10.25, assumes: false },
 ];
 
@@ -125,7 +127,7 @@ for (const c of CASES) {
       if (c.assumes === false) { if (t.includes("This plan assumes yes for")) p.push(`i: ${where} says the plan assumes a course counts twice, but the cautious reading was asked for`); continue; }
       if (!t.includes("This plan assumes yes for")) p.push(`i: ${where} does not say the plan assumes a course counts twice`);
       for (const x of c.assumes) if (!t.includes(x)) p.push(`i: ${where} does not name ${x} as counted twice`);
-      if (!t.includes(`would leave ${c.noAnswer} classes of your own choice`)) p.push(`i: ${where} does not give ${c.noAnswer} as the number if the answer is no`);
+      if (!t.includes(c.noText || `would leave ${c.noAnswer} classes of your own choice`)) p.push(`i: ${where} does not give ${c.noText || c.noAnswer} as the number if the answer is no`);
     }
     const alt = b.if_core_overlap_allowed, au = alt && alt.unplaced;
     if (au && (au.required_units || au.free_units)) {  // b

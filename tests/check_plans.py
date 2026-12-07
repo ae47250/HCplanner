@@ -13,7 +13,7 @@ Checks (each one names the student problem it guards against):
      two years, must carry a note saying so; two courses that swapped opposite terms between the years are never together
   4. the original failure: Business - Finance returns the Finance electives (3 of BUSN 323, BUSN 351, ECO 234, ECO 321,
      ECO 333, at least one outside Business)
-Usage (from the project folder): python3 tests/check_plans.py [--math=basic] [--entry-year=2026]
+Usage (from the project folder): python3 tests/check_plans.py [--math=basic] [--entry-year=2026]   (HC_READING=cautious: the other Core-overlap reading)
 Exit code 0 = all checks passed. Results are also written to results/plan-check.json.
 """
 import glob, json, os, re, subprocess, sys, time
@@ -24,6 +24,7 @@ YEAR = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=
 auto = {os.path.basename(f)[:-5]: f for f in glob.glob("data/2026-27/majors-auto/*.json")}
 hand = {os.path.basename(f)[:-5]: f for f in glob.glob("data/2026-27/majors/*.json")}
 sys.path.insert(0, "engine")
+FLAG = ["--no-major-knowledge-overlap"] if os.environ.get("HC_READING") == "cautious" else []  # default = the planner's default reading (a course may count for a major and a Core area); HC_READING=cautious tests the other reading
 import termsched as TS
 NM = {"Fall": "FALL", "Winter": "WINTER", "Spring/May": "MAY"}
 def pattern_failures(label, terms, stdout):
@@ -91,7 +92,7 @@ results, failures = [], []
 for mid in sorted(auto):
     path = hand.get(mid, auto[mid]); spec = json.load(open(path))
     for t in (list((spec.get("tracks") or {}).keys()) or [None]):
-        cmd = [sys.executable, "engine/optimize.py", path, f"--math={MATH}", f"--entry-year={YEAR}", "--no-major-knowledge-overlap"] + ([f"--track={t}"] if t else [])
+        cmd = [sys.executable, "engine/optimize.py", path, f"--math={MATH}", f"--entry-year={YEAR}", *FLAG] + ([f"--track={t}"] if t else [])
         t0 = time.time()
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=120, env={**os.environ, "PYTHONHASHSEED": "0"})
         secs = round(time.time() - t0, 1)
@@ -127,7 +128,7 @@ for mid in sorted(auto):
             if len(got) != 3 or not set(got) <= fin or not any(not c.startswith("BUSN") for c in got):
                 failures.append(f"Business / Finance: Finance electives wrong: {got}")
 os.makedirs("results", exist_ok=True)
-json.dump({"math": MATH, "entry_year": YEAR, "plans": results, "failures": failures}, open("results/plan-check.json", "w"), indent=1)
+json.dump({"reading": "cautious" if FLAG else "default", "math": MATH, "entry_year": YEAR, "plans": results, "failures": failures}, open("results/plan-check.json", "w"), indent=1)
 ok = [x for x in results if x.get("solved")]
 print(f"{len(results)} plans, {len(ok)} solved, slowest {max((x['secs'] for x in ok), default=0)} s")
 print(f"open choices at 300/400 level: {sum(1 for x in ok if x['upper_level_open_choices'])} plans "

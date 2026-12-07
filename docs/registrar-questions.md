@@ -10,7 +10,7 @@ Each entry: the question, where it comes from, and what HCplanner does until it 
 
 ## A. Counting rules
 
-1. **Can a major's courses also count toward the Core?** Plans assume no (the stricter reading). With overlap allowed,
+1. **Can a major's courses also count toward the Core?** Plans now assume yes (owner decision below); the stricter reading (no) stays available. With overlap allowed,
    several heavy majors fit in 35 units; without it, some need more than 35. Source: catalogue p.12 is silent; noted in
    `major-additions.json`. **Owner decision, Dec 6, 2026 (Agust): plans count a major's courses toward Core Knowledge areas** (the
    Registrar has not confirmed it). Measured Dec 6, 2026 (first-year Fall 2026 students, basic math; Engineering with calculus):
@@ -18,10 +18,12 @@ Each entry: the question, where it comes from, and what HCplanner does until it 
    and extra-tuition periods 4 -> 0. A course can fill only one Knowledge area, and two courses of one department cannot both fill HS, LA or
    SM/SL (different disciplines), so ECO 113 and ECO 114 cannot both be the two HS courses. HCplanner: each plan names the courses it counts
    twice and says what the free number would be if the answer is no (plan note "Ask the Registrar: may one course count for both ...").
-   Status of the change: the live plugin still assumes no until the new default is merged (to-do item I). If the Registrar says no,
+   Status of the change: built in PR #2 (to-do item I); the live plugin assumes no until it is merged, and yes after. If the Registrar says no,
    switch the default back (the cautious reading stays available).
-2. **Can a minor's courses also count toward the Core?** Same question for minors. HCplanner: assumes yes (catalogue
-   p.12 limits sharing only between programs, and the Core is not called a program). Independent reader also flagged it.
+2. **Can a minor's courses also count toward the Core?** Same question for minors. **Owner decision, Dec 7, 2026 (Agust): yes, majors and
+   minors.** HCplanner: plans count minor courses toward Core Knowledge areas (catalogue p.12 limits sharing only between programs, and the
+   Core is not called a program). One setting controls majors and minors; the one certificate (Social Justice Leadership) is on the same
+   setting, which the owner has not decided separately (see question 28). Independent reader also flagged it.
 3. **42 courses whose Core area differs between the Core list and the course's own description.** List:
    `data/2026-27/core-conflicts-for-registrar.md`. HCplanner: counts the course either way and flags it.
 
