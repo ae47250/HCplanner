@@ -37,6 +37,8 @@ jobs:
           HC_READING=cautious python3 tests/check_plans.py
           HC_READING=cautious python3 tests/oracle/run_all.py
           HC_READING=cautious python3 tests/check_students.py
+      - name: Free units land as whole classes where the plan allows (at most one term with a part-unit rest)
+        run: python3 tests/check_whole_electives.py
       - name: Plans work without the files the live site leaves out
         run: python3 tests/check_bundle.py
       - name: No insider wording in what students see

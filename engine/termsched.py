@@ -532,6 +532,23 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     # free courses go to Fall/Winter first; the one-course Spring/May terms only take what does not fit (my preference)
     P += 40 * pulp.lpSum(z[k] for k in early) + 50 * beyond + pulp.lpSum(pen) + 0.3 * pulp.lpSum(gap) + 2.0 * Lmax + 0.3 * pulp.lpSum(f[t] for t in T if terms[t][0] == "Spring/May") + pulp.lpSum(pace)
     P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1))  # one thread, solved to the best: the same inputs give the same plan on every machine (Dec 1 2026: live and local differed)
+    # WHOLE ELECTIVE CLASSES (owner decision Dec 8 2026, after the elective-fraction review): the even-load goal above tops every
+    # light term up with a quarter or half unit, so 2.75 free units could land as 0.5 + 0.75 + 0.75 + 0.75 and no whole class of
+    # the student's choice. Second pass: keep every course in the term just chosen, and re-spread only the free units, now also
+    # charging 2 for each term that holds a leftover fraction (0.25, 0.5 or 0.75 beyond whole units). Same rules, same 35 units,
+    # same courses in the same terms. The extra variables are added only now, so the first pass (course placement) is unchanged.
+    # Weight 2 is my own setting, compared on 125 plans against 1 and 3 (Dec 8 2026); it is not a Hanover rule.
+    if pulp.LpStatus[P.status] == "Optimal":
+        for v_ in z.values(): v_.lowBound = v_.upBound = round(v_.value() or 0)
+        frac_term = []
+        for t in T:
+            w_ = pulp.LpVariable(f"whole_free_{t}", lowBound=0, cat="Integer")
+            h_ = pulp.LpVariable(f"frac_free_{t}", cat="Binary")
+            P += fq[t] - 4 * w_ >= 0          # whole units of free choice in term t
+            P += fq[t] - 4 * w_ <= 3 * h_     # a leftover quarter-unit fraction switches h_ on
+            frac_term.append(h_)
+        P.setObjective(P.objective + 2.0 * pulp.lpSum(frac_term))
+        P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1))
     if pulp.LpStatus[P.status] != "Optimal":
         if overload == "tuition" and not relax_standing and any(standing_floor(u_)[0] is not None for c in courses for u_ in (prereq.get(base_of.get(c, c)) or {}).get("unparsed", [])):
             return schedule(**{**_args, "relax_standing": True})  # last resort: a course before its class standing, flagged BEFORE CLASS STANDING

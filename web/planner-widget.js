@@ -56,7 +56,7 @@ root.className = "wrap";
 root.innerHTML = `
   <h2>HCplanner</h2>
   <p class="formpart">See a four-year plan for one Hanover major (or two), up to two minors, and the Hanover Core (the classes every Hanover student takes), and how many classes you get to pick yourself.</p>
-  <p class="muted formpart">You need 35 classes (course units) to graduate. Your major and the Core use some. The rest are your choice. Already at Hanover, or have AP or dual credit? Fill in the last part of the form.</p>
+  <p class="muted formpart">You need 35 course units to graduate (most classes are 1 unit). Your major and the Core use some. The rest are your choice. Already at Hanover, or have AP or dual credit? Fill in the last part of the form.</p>
   <div class="formpart">
   <label for="term">Which fall did you (or will you) start?</label>
   <select id="term">
@@ -377,8 +377,15 @@ function render(result, args) {
     ${d.if_core_overlap_allowed ? `<div class="warn">Read the cautious way (a major or minor course does not also count for the Core), this plan ${Number(d.free_courses) < 0 ? "needs more than 35 units" : "does not fit in four years"}. If the Registrar allows a course to count for both, it leaves ${esc(d.if_core_overlap_allowed.free_courses)} classes of your choice${d.if_core_overlap_allowed.fits_four_years ? " and fits in four years" : ""}.${esc(noTerm(d.if_core_overlap_allowed.unplaced))} Ask your advisor which rule applies.</div>` : ""}
     ${Number(d.free_courses) < 0
       ? `<p class="big">No room <span class="bigsub">for classes of your choice</span></p><div class="warn">This plan counts ${esc(d.units_used)} units, ${esc(-Number(d.free_courses))} more than the 35 you need to graduate, so no classes are left for your own choice. Ask your advisor how this fits; the notes below explain what is counted.</div>`
-      : `<p class="big">${upper ? "At most " : ""}${esc(d.free_courses)} of 35 <span class="bigsub">classes are your choice</span></p>`}
-    ${(() => { const fr = Math.round((Number(d.free_courses) % 1) * 100) / 100; return fr > 0 ? `<p class="muted">The extra ${String(fr).replace(/^0/, "")} is room for short part-unit classes, such as fitness or music.</p>` : ""; })()}
+      : `<p class="big">${upper ? "At most " : ""}${esc(d.free_courses)} of 35 <span class="bigsub">units are your choice</span></p>`}
+    ${(() => {  // units are not classes (Dec 8 2026 review): say how many full classes the term plan holds, and what is left as part-units
+      const fc = Number(d.free_courses); if (!(fc > 0)) return "";
+      const part = (x) => String(x).replace(/^0\./, ".");
+      if (!rows.length) { const fr = Math.round((fc % 1) * 100) / 100; return fr > 0 ? `<p class="muted">The extra ${part(fr)} unit is room for short part-unit classes, such as fitness or music.</p>` : ""; }
+      const whole = rows.reduce((s, x) => s + x.free, 0), rest = Math.max(0, Math.round((fc - whole) * 100) / 100);
+      const restTxt = rest <= 0 ? "" : rest < 1 ? `${part(rest)} unit for short part-unit classes, such as fitness or music` : `${part(rest)} units still to arrange with your advisor`;
+      return `<p class="muted">${whole ? `In the plan below that is ${whole} full class${whole === 1 ? "" : "es"} of your choice${restTxt ? `, plus ${restTxt}` : ""}.` : `None of it is a full class: it is ${restTxt}.`}</p>`;
+    })()}
     ${(d.completed || []).length || d.transfer_units || (d.transfer_core || []).length ? `<div class="warn">Counted as done: ${esc([...new Set((d.completed || []).map(shown))].join(", ") || "none")}${d.transfer_units ? ` plus ${esc(d.transfer_units)} unit(s) of other credit` : ""}${(d.transfer_core || []).length ? `, and ${esc(d.transfer_core.length)} unit(s) of transfer credit filling Core areas (${esc(d.transfer_core.join(", "))})` : ""}. The plan below shows only what is still to take, and the number above counts only the choices you still have.</div>` : ""}
     ${ns.some((x) => /^Few courses entered: /.test(x)) ? `<div class="warn">${esc(ns.find((x) => /^Few courses entered: /.test(x)).replace(/^Few courses entered: /, ""))}</div>` : ""}
     ${ns.some((x) => /^At least half at Hanover: /.test(x)) ? `<div class="warn">${esc(ns.find((x) => /^At least half at Hanover: /.test(x)).replace(/^At least half at Hanover: /, ""))}</div>` : ""}

@@ -18,6 +18,10 @@
 //      when the plan counts a course twice, the tool reply (before the term plan) says "This plan assumes yes for" with the courses and the
 //      number if the answer is no; in the form that sentence is the FIRST advisor note inside the advisor notes (Dec 7 2026, owner: not on top
 //      of the card, nothing about it above the advisor notes); the cautious request has no such sentence.
+//   j. (Dec 8 2026, owner decision after the elective-fraction review: units are not classes) every plan's tool reply says
+//      "of 35 units are free choices" (or no room), never "free courses of 35", and the form says "units are your choice", never
+//      "classes are your choice"; for a case with fixed expectations the tool reply and the form both give the number of full
+//      classes of choice in the term plan and the part-unit rest (Business Analytics + Economics and History minors: 2 and .75).
 // Usage: node tests/check_reply.mjs     (needs Python with the planner's packages; starts a local copy of the API)
 import { readFileSync } from "node:fs";
 import { spawn, execFileSync } from "node:child_process";
@@ -25,6 +29,7 @@ import vm from "node:vm";
 
 const PORT = 8765 + Math.floor(Math.random() * 1000);
 const CASES = [
+  { name: "Business Analytics + Economics and History minors: 2 full classes of choice and .75 unit", args: { major: "business-ba", track: "Analytics", minors: ["economics-minor", "history-minor"], math_placement: "basic", entry_year: 2026 }, expectUnplaced: false, free: 2.75, whole: 2, rest: "0.75" },
   { name: "Nursing, default", args: { major: "nursing-bs", math_placement: "basic", entry_year: 2026 }, expectUnplaced: true },
   { name: "Nursing, overlap on", args: { major: "nursing-bs", math_placement: "basic", entry_year: 2026, major_knowledge_overlap: true }, expectUnplaced: true },
   { name: "Nursing, precalculus", args: { major: "nursing-bs", math_placement: "precalc", entry_year: 2026 }, expectUnplaced: null },
@@ -70,7 +75,7 @@ async function tool(args) {
   return data.result;
 }
 const src = readFileSync(new URL("../web/planner-widget.js", import.meta.url), "utf8").split("\n");
-const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v40.html");
+const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v41.html");
 const from = src.findIndex(l => l.startsWith("function esc(")), to = src.findIndex(l => l.startsWith("const app = new App("));
 function formHtml(result, args) {
   const els = {}; const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, addEventListener() {}, querySelectorAll: () => [] });
@@ -147,6 +152,16 @@ for (const c of CASES) {
       for (const x of c.assumes) if (!t.includes(x)) p.push(`i: ${where} does not name ${x} as counted twice`);
       if (!t.includes(c.noText || `would leave ${c.noAnswer} classes of your own choice`)) p.push(`i: ${where} does not give ${c.noText || c.noAnswer} as the number if the answer is no`);
     }
+    // j: units, not classes
+    if (b.free_courses >= 0) {
+      if (txt.includes("free courses of 35") || !txt.includes(`${b.free_courses} of 35 units are free choices`)) p.push("j: tool reply does not say the number as units of 35");
+      if (form.includes("classes are your choice") || !form.includes("units are your choice")) p.push("j: form does not say units are your choice");
+    }
+    if (c.whole !== undefined) {
+      const cls = `${c.whole} full class${c.whole === 1 ? "" : "es"}`;
+      if (!head.includes(`The term plan holds ${cls} of the student's choice, plus ${c.rest} unit`)) p.push(`j: tool reply does not give ${cls} plus ${c.rest} unit`);
+      if (!fform.includes(`In the plan below that is ${cls} of your choice, plus ${c.rest.replace(/^0/, "")} unit`)) p.push(`j: form does not give ${cls} plus ${c.rest} unit`);
+    }
     const alt = b.if_core_overlap_allowed, au = alt && alt.unplaced;
     if (au && (au.required_units || au.free_units)) {  // b
       if (alt.fits_four_years) p.push("b: other reading flagged as fitting in four years while units have no term");
@@ -173,6 +188,6 @@ for (const [args, want] of [[{ major: "business" }, true], [{ major: "business",
   else console.log(`PASS  form tool reply for ${JSON.stringify(args)}`);
 }
 server.kill();
-if (!formVersionOk) { console.log("FAIL  form version is not planner-v40"); bad++; }
+if (!formVersionOk) { console.log("FAIL  form version is not planner-v41"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
 process.exit(bad ? 1 : 0);
