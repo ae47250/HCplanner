@@ -408,7 +408,7 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("is not in the same term as student teaching", E, lambda d: move(d, "EDU 403", 0 if ti(d, "EDU 456") != 0 else 1)),
     ("must be finished before student teaching", E, lambda d: move(d, "EDU 302", min(ti(d, "EDU 456") + 1, len(d["terms"]) - 2))),
     ("even load: Years 2-4", MU, lambda d: (d["terms"][fw(d)[2]].update(free=d["terms"][fw(d)[2]]["free"] + 1.25), d["terms"][fw(d)[7]].update(free=d["terms"][fw(d)[7]]["free"] - 1.25))),
-    ("even load: Year 1", MU, lambda d: (d["terms"][0].update(free=d["terms"][0]["free"] + 1.25), d["terms"][fw(d)[7]].update(free=d["terms"][fw(d)[7]]["free"] - 1.25))),
+    ("even load: Year 1", MU, lambda d: (d["terms"][0].update(free=d["terms"][0]["free"] + 2), d["terms"][fw(d)[7]].update(free=d["terms"][fw(d)[7]]["free"] - 2))),
     ("exam:", MU, lambda d: move(d, "MUS 499", fw(d)[-2])),
     ("(limit 1)", B, f_may_heavy),
     ("is not planned", B, f_may_empty),

@@ -620,8 +620,8 @@ def check(plan, rendered=None):
         if lv and max(lv) - min(lv) > 1 + 1e-9:
             p.append(f"even load: Years 2-4 Fall/Winter terms range from {min(lv):g} to {max(lv):g} units (more than 1 apart)")
         for x in (x for x in fw if x[0] == 1):
-            if lv and x[1] > max(lv) + 1e-9:
-                p.append(f"even load: Year 1 {x[2]['kind']} has {x[1]:g} units, heavier than any later term ({max(lv):g})")
+            if lv and x[1] - (0.5 if "FY 101" in x[2]["courses"] else 0) > max(lv) + 1e-9:
+                p.append(f"even load: Year 1 {x[2]['kind']} has {x[1]:g} units, heavier than any later term ({max(lv):g}) even after allowing the First-Year Seminar")
         lw = max(i for i, t in enumerate(terms) if t["kind"] == "Winter")
         for c, (i, t) in when.items():
             if "Comprehensive Evaluation" in (CAT.get(c) or {}).get("title", "") and i != lw:

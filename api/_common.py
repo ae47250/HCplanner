@@ -305,7 +305,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         if st3 == 200:
             f3 = b3["free_courses"]
             plan_text = plan_text.replace(_gap, f"If the answer is no, you need other Core courses: this plan would leave "
-                                          + (f"{f3:g} classes of your own choice instead of {free_now:g}" if f3 >= 0 else f"no classes of your own choice (it would need {-f3:g} more than the 35), instead of {free_now:g}")
+                                          + (f"{f3:g} elective units instead of {free_now:g}" if f3 >= 0 else f"no elective units (it would need {-f3:g} more than the 35), instead of {free_now:g}")
                                           + ("" if b3["over_four_years"] == 0 and not ((b3.get("unplaced") or {}).get("required_units") or (b3.get("unplaced") or {}).get("free_units")) else ", and it would not fit in four years at a normal load") + ".")
         else:  # the other reading's run failed or ran out of time: say so instead of leaving the question without a number
             plan_text = plan_text.replace(_gap, _gap + " The number for that case could not be calculated just now; ask again, or ask your advisor.")
@@ -319,6 +319,8 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
                    "fits_four_years": b2["over_four_years"] == 0 and b2["free_courses"] >= 0 and u2["required_units"] == 0 and u2["free_units"] == 0}
     return 200, {"major": major, "name": spec.get("name", major), "track": track, "math_placement": math, "if_core_overlap_allowed": alt,
                  "units_used": float(m.group(1)), "free_courses": float(m.group(2)),
+                 "course_units": plan_rec["course_units"], "programs": plan_rec["programs"], "core_groups": plan_rec["core_groups"],
+                 "terms": plan_rec.get("terms") or (plan_rec.get("pathway") or {}).get("terms", []),
                  "requirement_lines_not_modelled": unmodelled, "minor_lines_not_modelled": minor_unmodelled,
                  "major2": major2, "major2_name": spec2.get("name", major2) if spec2 else None, "track2": track2,
                  "requires_second_major": major == "education-secondary-ba" and not major2,

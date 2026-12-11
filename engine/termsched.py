@@ -298,9 +298,8 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
             if seen and not stated and terms[t][0] not in seen: est.append(40.0 * z[c, t])
     # free courses: whatever is left of the 35 units after the required courses, spread over the terms
     free_total = total_units - sum(uni.values()) - done_units - (0.5 if start > 0 else 0)  # done courses and the First-Year Seminar already count
-    # free units in quarter-unit steps (the smallest Hanover course is 0.25 unit), so the written plan adds up exactly
-    fq = {t: pulp.LpVariable(f"fq_{t}", lowBound=0, cat="Integer") for t in T}
-    f = {t: 0.25 * fq[t] for t in T}
+    # Ordinary elective courses occupy one full unit, including the last fractional gap to 35.
+    f = {t: pulp.LpVariable(f"free_{t}", lowBound=0, cat="Integer") for t in T}
     # at least the units left to reach 35; more only if needed to give every Spring/May term its one unit (heavily penalised)
     P += pulp.lpSum(f.values()) >= free_total
     beyond = pulp.LpVariable("beyond_35", lowBound=0)
@@ -518,12 +517,13 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     for t in (t for t in FW if terms[t][1] > 0): P += hi >= load_t[t]; P += lo <= load_t[t]
     pace.append(4.0 * (hi - lo))
     P += hi - lo <= 1  # Years 2-4: heaviest and lightest Fall/Winter terms at most 1 unit apart (owner rule, checked by the oracle)
-    # the first year is never the heaviest (owner rule): each Year 1 term is matched by some later term at least as heavy
+    # Owner approved Dec 11: exclude FY101 only from this balance comparison, never actual loads or tuition.
     later_fw = [t for t in FW if terms[t][1] > 0]
     for t in (t for t in FW if terms[t][1] == 0 and later_fw):
         b = {s_: pulp.LpVariable(f"y1cmp_{t}_{s_}", cat="Binary") for s_ in later_fw}
         P += pulp.lpSum(b.values()) >= 1
-        for s_ in later_fw: P += load_t[s_] >= load_t[t] - 10 * (1 - b[s_])
+        fy_allowance = .5 * z["FY 101", t] if ("FY 101", t) in z else 0
+        for s_ in later_fw: P += load_t[s_] >= load_t[t] - fy_allowance - 10 * (1 - b[s_])
     #   required courses (not free choices) also spread over Years 2-4, so no year is all free choices and another all required
     rq = {t: pulp.lpSum(uni[c] * z[c, t] for c in courses) for t in FW if terms[t][1] > 0}
     rhi, rlo = pulp.LpVariable("req_hi", lowBound=0), pulp.LpVariable("req_lo", lowBound=0)
@@ -545,7 +545,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
                       + "Needs a course in a Summer term, an overload approval, a later graduation date, or a different course choice."]
     rows = []
     if beyond.value() and beyond.value() > 1e-6:
-        notes.append(f"MORE THAN 35 UNITS: the required courses leave too little room for every Spring/May term to have its one unit, so this plan totals about {35 + beyond.value():g} units. Ask the advisor whether a Spring term may be skipped or used for a required course.")
+        notes.append(f"TOTAL PLANNED UNITS: this plan totals about {35 + beyond.value():g} units. Graduation requires at least 35 units; ordinary one-unit electives and a course in each Spring/May term can bring the total above that minimum.")
     late100 = [r[1] for r in []]
     for c in courses:
         if c == "FY 101" or PIECE.match(c) or c in set(major): continue
@@ -573,7 +573,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     # Which terms need the advisor's approval, and which cost extra tuition, read from the solved totals themselves (not from the
     # way the plan was found). Approval: more than the normal load, activity and music courses on top left out (catalogue p.14).
     # Extra tuition: more than 4.50 units in Fall, or more than 5.50 across a Winter and the Spring after it, extras included.
-    def _tot(t, extras=True): return sum(uni[c] * z[c, t].value() for c in courses if extras or not xload(c)) + pulp.value(f[t])
+    def _tot(t, extras=True): return sum(uni[c] for c in courses if (extras or not xload(c)) and (z[c, t].value() or 0) > .5) + round(pulp.value(f[t]))
     appr = [t for t in T if t >= start and _tot(t, False) > (1 if terms[t][0] == "Spring/May" else 4) + 1e-6]
     tuit = [t for t in T if t >= start and ((terms[t][0] == "Fall" and _tot(t) > 4.5 + 1e-6)
                                             or (terms[t][0] == "Winter" and t + 1 in T and _tot(t) + _tot(t + 1) > 5.5 + 1e-6))]

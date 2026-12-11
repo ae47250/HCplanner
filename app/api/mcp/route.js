@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v40.html";
+const FORM_URI = "ui://hcplanner/planner-v41.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -230,6 +230,7 @@ async function handle(request) {
         method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify({ major: args.major, track: args.track, major2: args.major2 || null, track2: args.track2 || null, math: args.math_placement, major_knowledge_overlap: args.major_knowledge_overlap ?? true, entry_year: args.entry_year, hs_language: args.hs_language, minors: args.minors || [], certificate: args.certificate || null, completed: args.completed || null, transfer_units: args.transfer_units || 0, next_year: args.next_year ?? null, next_term: args.next_term ?? null, hanover_start: args.hanover_start ?? null, transfer_core: args.transfer_core || null, transfer_courses: args.transfer_courses || null })
       });
+      if (ok) body.print_url = origin + "/print";
       if (!ok) return text(body.error || "The planner could not run.", body, true);
       const upper = body.free_courses_is_overestimate;
       const second = body.requires_second_major ? " This major also requires a second major in a teaching subject, which is not included." : "";
@@ -258,8 +259,8 @@ async function handle(request) {
       const unplacedTxt = up && (up.required_units || up.free_units) ? ` Not yet in a term: ${[up.required_units ? `${up.required_units} required unit(s) (${up.required.join(", ")})` : "", up.free_units ? `${up.free_units} unit(s) of the student's own choice` : ""].filter(Boolean).join(" and ")}; Core and language courses there are examples (another course meeting the same requirement works); the student should ask the Nursing director how to fit them (a summer course, transferable Ivy Tech credit, or a heavier term with the advisor's approval).` : "";
       const lateTxt = /^\s*\d+\. Planned late: /m.test(body.plan_text || "") ? " Some courses are planned later than the catalogue expects (see the 'Planned late' notes); the student should ask the advisor." : "";
       const headline = (over ? over : upper
-        ? `${body.name}${body.track ? " - " + body.track : ""}: AT MOST ${body.free_courses} free courses of 35. This is an upper limit, not an estimate: ${why}, so the real number is lower (see the notes below).${second}`
-        : `${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} free courses of 35.`).replace(`${body.name}${body.track ? " - " + body.track : ""}:`, `${body.name}${body.track ? " - " + body.track : ""}${mins}:`) + started + thesisTxt + loadTxt + fewTxt + unplacedTxt + lateTxt + tooMuch + altTxt + certTxt;
+        ? `${body.name}${body.track ? " - " + body.track : ""}: AT MOST ${body.free_courses} elective units remaining to reach the 35-unit minimum. This is an upper limit, not an estimate: ${why}, so the real number is lower (see the notes below).${second}`
+        : `${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} elective units remaining to reach the 35-unit minimum.`).replace(`${body.name}${body.track ? " - " + body.track : ""}:`, `${body.name}${body.track ? " - " + body.track : ""}${mins}:`) + started + thesisTxt + loadTxt + fewTxt + unplacedTxt + lateTxt + tooMuch + altTxt + certTxt;
       const ovNote = ((body.plan_text || "").match(/^\s*\d+\. (Ask the Registrar: may one course count for both[^\n]*)/m) || [])[1];  // said only when this plan really counts a course twice (Dec 6 2026)
       const overlap = ovNote ? `\n\nThis number may be higher than you will get. ${ovNote}` : "";
       // unnamed courses are shown by name, never by a made-up number such as INS 901 (Dec 4 2026)
