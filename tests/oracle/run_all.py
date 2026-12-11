@@ -131,8 +131,10 @@ def shift_free(d, src, dst, amt):
 def uneven(d):  # one later term 1.25 units lighter, another 1.25 heavier
     ix = fw_idx(d); src = max(ix[2:], key=lambda i: d["terms"][i]["free"]); dst = next(i for i in ix[2:] if i != src)
     shift_free(d, src, dst, 1.25)
-def y1_heavy(d):  # Year 1 Fall gets 1.25 more than before, taken from a later term
-    ix = fw_idx(d); src = max(ix[2:], key=lambda i: d["terms"][i]["free"]); shift_free(d, src, ix[0], 1.25)
+def y1_heavy(d):  # exceed the later maximum even after the approved FY101 allowance
+    ix = fw_idx(d); src = max(ix[2:], key=lambda i: d["terms"][i]["free"])
+    load = lambda i: sum(__import__("check_plan").units(c) for c in d["terms"][i]["courses"]) + d["terms"][i]["free"]
+    shift_free(d, src, ix[0], max(.75, max(load(i) for i in ix[2:]) - load(ix[0]) + .75))
 rule_faults = {
     "Years 2-4 uneven": (musbase, uneven, "even load"),
     "Year 1 heaviest": (musbase, y1_heavy, "even load: Year 1"),

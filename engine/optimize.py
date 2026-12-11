@@ -913,7 +913,7 @@ if PATHWAY:
         cap = 1.0 if t_ % 3 == 2 else 4.0
         u = sum(0.5 if c == "FY 101" else units(c) for c in here)
         fr = min(_fleft, max(0.0, cap - sum(0.5 if c == "FY 101" else units(c) for c in here if not _extra_load(c))))
-        fr = int(fr * 4 + 1e-9) / 4; _fleft -= fr
+        fr = min(__import__("math").ceil(_fleft), int(max(0.0, cap - sum(0.5 if c == "FY 101" else units(c) for c in here if not _extra_load(c))) + 1e-9)); _fleft = max(0, _fleft - fr)
         if not here and not fr: continue
         cal = _ENTRY0 + t_ // 3 + (0 if t_ % 3 == 0 else 1)
         PW_ROWS.append({"kind": _KL[_KN[t_ % 3]], "year": t_ // 3 + 1, "calendar": cal, "courses": here, "free": fr, "sections": [{k_: e_[k_] for k_ in ("course", "section", "lab")} for e_ in _sx], "_sx": _sx})
@@ -972,7 +972,24 @@ TWO_THESES = [{"kind": k_, "calendar": cal_, "courses": th_} for (k_, yr_, cal_)
               for th_ in [[c_ for c_ in here_ if "senior thesis" in ((CATALOGUE_COURSES.get(re.sub(r" \(\d+/\d+\)$", "", c_)) or {}).get("title") or "").lower()]] if len(th_) > 1]
 _PJ = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--plan-json=")), None)
 if _PJ:
+    def display_program(prog, allocations, role, extra=()):
+        groups = [{"label": sl.get("label", sl["id"]).replace("-", " "),
+                   "courses": [c for (c, slot), value in allocations.items() if slot == sl["id"] and value.value() > .5]}
+                  for sl in prog["slots"]]
+        if extra: groups.append({"label": "Additional courses required for this program", "courses": list(extra)})
+        placeholders = [c for c, ph in PH.items() if ph["program"] == prog["id"] and c in taken]
+        if placeholders: groups.append({"label": "Required choices", "courses": placeholders})
+        return {"role": role, "name": prog["name"], "groups": [g for g in groups if g["courses"]]}
+    programs = [display_program(major, m, "M1")]
+    for i_, mn in enumerate(MINORS):
+        role = "M2" if mn.get("is_major") else ("MI" if N_MINORS == 1 else f"MI{i_ + 1}")
+        programs.append(display_program(mn, MM[i_], role, [c for c, v in EXTRA_MINOR[i_].items() if v.value() > .5]))
+    if CERT: programs.append(display_program(CERT, CM, "CT"))
     json.dump({
+        "programs": programs,
+        "course_units": {**{c: units(c) for c in taken}, "FY 101": .5},
+        "core_groups": [{"area": a, "courses": [c for c, u, ms, ks, sk, conf in rows if a in ks + sk]} for a in ["LA", "HS", "PP", "RP", "SMSL", "WL", "W1", "W2", "S", "CP", "QL", "HW"]],
+
         "major_spec": sys.argv[1], "major_id": major.get("id"), "track": track, "math": MATH,
         "major_knowledge_overlap": A1, "multi_knowledge": not A2,
         "entry_year": int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026)),

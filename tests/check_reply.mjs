@@ -22,6 +22,7 @@
 import { readFileSync } from "node:fs";
 import { spawn, execFileSync } from "node:child_process";
 import vm from "node:vm";
+import {renderPlan} from "../web/plan-view.js";
 
 const PORT = 8765 + Math.floor(Math.random() * 1000);
 const CASES = [
@@ -70,19 +71,19 @@ async function tool(args) {
   return data.result;
 }
 const src = readFileSync(new URL("../web/planner-widget.js", import.meta.url), "utf8").split("\n");
-const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v40.html");
+const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v41.html");
 const from = src.findIndex(l => l.startsWith("function esc(")), to = src.findIndex(l => l.startsWith("const app = new App("));
 function formHtml(result, args) {
   const els = {}; const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, addEventListener() {}, querySelectorAll: () => [] });
-  const ctx = { root: { querySelectorAll: () => [], querySelector: q => el(q.slice(1)) }, majors: [], document: {} }; ctx.$ = id => el(id);
+  const ctx = { root: { querySelectorAll: () => [], querySelector: q => el(q.slice(1)) }, majors: [], document: {}, renderPlan }; ctx.$ = id => el(id);
   vm.createContext(ctx);
   vm.runInContext(src.slice(from, to).join("\n") + "\nrender(__r, __a);", Object.assign(ctx, { __r: result, __a: args }));
   return els.out.innerHTML;
 }
 const plain = h => h.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
-const formAboveNotes = (r, a) => plain(formHtml(r, a).replace(/<details>[\s\S]*<\/details>/, ""));  // the card as the student first sees it
+const formAboveNotes = (r, a) => plain(formHtml(r, a).replace(/<section class="notes">[\s\S]*?<\/section>/, ""));  // the card as the student first sees it
 // the advisor notes block: its first thing is the Registrar sentence (Dec 7 2026, owner: not on top of the card)
-const formFirstAdvisorNote = (r, a) => { const m = formHtml(r, a).match(/<summary>Advisor Notes and Important Assumptions[\s\S]*?<\/summary>\s*<p class="muted">[\s\S]*?<\/p>\s*([\s\S]*?)<\/details>/); return m ? plain(m[1]) : ""; };
+const formFirstAdvisorNote = (r,a) => { const m=formHtml(r,a).match(/<section class="notes">[\s\S]*?<p class="muted">[\s\S]*?<\/p>\s*([\s\S]*?)<\/section>/);return m?plain(m[1]):""; };
 const UNITS = JSON.parse(readFileSync(new URL("../data/2026-27/catalogue-courses.json", import.meta.url), "utf8"));
 
 let bad = 0;
@@ -138,14 +139,14 @@ for (const c of CASES) {
         if (fform.includes("Ask the Registrar") || fform.includes("This plan assumes yes for") || fform.includes("assumes a course can count")) p.push("i: form shows the Registrar question on the card above the advisor notes");
         if (!note.startsWith("Ask the Registrar: may one course count for both") || !note.includes("This plan assumes yes for")) p.push("i: the first advisor note is not the Registrar question");
         for (const x of c.assumes) if (!note.includes(x)) p.push(`i: advisor note does not name ${x} as counted twice`);
-        if (!note.includes(c.noText || `would leave ${c.noAnswer} classes of your own choice`)) p.push(`i: advisor note does not give ${c.noText || c.noAnswer} as the number if the answer is no`);
+        if (!note.includes(c.noText || `would leave ${c.noAnswer} elective units`)) p.push(`i: advisor note does not give ${c.noText || c.noAnswer} as the number if the answer is no`);
       }
     }
     if (c.assumes !== undefined) for (const [where, t] of [["tool reply", head]]) {
       if (c.assumes === false) { if (t.includes("This plan assumes yes for")) p.push(`i: ${where} says the plan assumes a course counts twice, but the cautious reading was asked for`); continue; }
       if (!t.includes("This plan assumes yes for")) p.push(`i: ${where} does not say the plan assumes a course counts twice`);
       for (const x of c.assumes) if (!t.includes(x)) p.push(`i: ${where} does not name ${x} as counted twice`);
-      if (!t.includes(c.noText || `would leave ${c.noAnswer} classes of your own choice`)) p.push(`i: ${where} does not give ${c.noText || c.noAnswer} as the number if the answer is no`);
+      if (!t.includes(c.noText || `would leave ${c.noAnswer} elective units`)) p.push(`i: ${where} does not give ${c.noText || c.noAnswer} as the number if the answer is no`);
     }
     const alt = b.if_core_overlap_allowed, au = alt && alt.unplaced;
     if (au && (au.required_units || au.free_units)) {  // b

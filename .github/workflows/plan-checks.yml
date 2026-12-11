@@ -46,6 +46,9 @@ jobs:
       - name: Planted faults, one per checker rule
         run: python3 tests/oracle/faults_per_rule.py
       - name: The form ChatGPT shows is built from the current source (catches a forgotten "npm run build:widget")
-        run: npm ci && npm run build:widget && git diff --exit-code app/api/mcp/widget-html.js
+        run: npm ci && npm run build:widget && git diff --exit-code app/api/mcp/widget-html.js app/print/print-html.js
       - name: What the student receives (ChatGPT reply and form) from the real code
         run: node tests/check_reply.mjs
+
+      - name: Selected plan exports without replanning
+        run: node tests/check_presentation.mjs
