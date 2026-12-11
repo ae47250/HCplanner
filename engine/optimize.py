@@ -183,7 +183,13 @@ _st = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--start=")), "
 START = (int(_st.split(":")[0]) - 1) * 3 + {"Fall": 0, "Winter": 1, "Spring": 2, "Spring/May": 2}[_st.split(":")[1]]  # term index 0-11
 # catalogue p.28: the First-Year Seminar is waived for a transfer student with a full-time college term elsewhere (C- or above),
 # so a transfer student starting after Year 1 Fall earns no seminar half-unit (Dec 5 2026, ChatGPT review: counted 0.5 anyway)
-FY_U = 0.0 if (TCOURSES or TRANSFER) and START > 0 else 0.5
+# Dec 11 2026 fix: the waiver was keyed on "has any transfer_units/transfer_courses", which also fires for a native (non-transfer)
+# student who simply has AP or dual-enrollment credit from high school, wrongly waiving a seminar they actually sat and paid for
+# (found running a real continuing student's plan). hanover_start > entry_year is the real transfer signal: it means the student's
+# first year of college was somewhere other than Hanover. HSTART is 0 (its "not passed" default) for every student whose Hanover
+# start equals their entry year, i.e. every non-transfer student, so this is also false for them.
+_FY_ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
+FY_U = 0.0 if START > 0 and HSTART > _FY_ENTRY else 0.5
 # minors (up to two): --minor=data/2026-27/minors/<id>.json
 MINOR_PATHS = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--minor=")]
 MINORS = [json.load(open(p_)) for p_ in MINOR_PATHS]

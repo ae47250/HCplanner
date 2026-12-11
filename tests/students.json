@@ -40,10 +40,12 @@
   },
   {
    "id": "S03",
-   "who": "Transfer student in Psychology with 8 units of credit that has no Hanover course number",
+   "who": "Transfer student in Psychology with 8 units of credit that has no Hanover course number (hanover_start after entry_year is what should waive the seminar, not merely having transfer credit; see X3)",
    "input": {
     "major": "psychology-ba",
     "math": "basic",
+    "entry_year": 2025,
+    "hanover_start": 2026,
     "completed": "PSY 111, MAT 217",
     "transfer_units": 8,
     "next_year": 2,
@@ -53,7 +55,8 @@
     "status": 200,
     "notes": [
      "other accepted credit",
-     "First-Year Seminar is assumed done"
+     "First-Year Seminar is assumed done",
+     "(First-Year Seminar waived)"
     ]
    }
   },
@@ -1150,6 +1153,8 @@
    "input": {
     "major": "economics-ba",
     "math": "basic",
+    "entry_year": 2024,
+    "hanover_start": 2026,
     "completed": "ECO 113, ECO 114, ENG 176, MAT 121, PSY 111, SOC 161, HIS 121, PHI 163",
     "transfer_units": 10,
     "transfer_courses": "ECO 113, ECO 114, ENG 176, MAT 121, PSY 111, SOC 161, HIS 121, PHI 163",
@@ -1433,6 +1438,28 @@
     "notes": [
      "Ask the Registrar: may one course count for both",
      "this plan would leave"
+    ]
+   }
+  },
+  {
+   "id": "X3",
+   "who": "Native (non-transfer) Sophomore in Psychology who has 1 unit of AP credit and already sat the First-Year Seminar: having transfer_units must not by itself waive the seminar (Dec 2026 regression for the fix in S03; a real case found running a continuing student's plan)",
+   "input": {
+    "major": "psychology-ba",
+    "math": "basic",
+    "entry_year": 2025,
+    "completed": "PSY 111, MAT 217, FY 101",
+    "transfer_units": 1,
+    "next_year": 2,
+    "next_term": "Fall"
+   },
+   "expect": {
+    "status": 200,
+    "notes": [
+     "(incl. First-Year Seminar 0.5)"
+    ],
+    "not_notes": [
+     "(First-Year Seminar waived)"
     ]
    }
   }
