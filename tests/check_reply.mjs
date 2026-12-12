@@ -52,7 +52,7 @@ const CASES = [
 ];
 
 // a local copy of the API: the same Python handlers the live site runs
-const server = spawn("python3", ["-c", `
+const server = spawn(process.env.PYTHON || "python3", ["-c", `
 import sys; sys.path.insert(0, "api")
 from http.server import ThreadingHTTPServer
 import plan, majors
@@ -71,13 +71,13 @@ async function tool(args) {
   return data.result;
 }
 const src = readFileSync(new URL("../web/planner-widget.js", import.meta.url), "utf8").split("\n");
-const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v41.html");
+const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v42.html");
 const from = src.findIndex(l => l.startsWith("function esc(")), to = src.findIndex(l => l.startsWith("const app = new App("));
 function formHtml(result, args) {
   const els = {}; const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, addEventListener() {}, querySelectorAll: () => [] });
   const ctx = { root: { querySelectorAll: () => [], querySelector: q => el(q.slice(1)) }, majors: [], document: {}, renderPlan }; ctx.$ = id => el(id);
   vm.createContext(ctx);
-  vm.runInContext(src.slice(from, to).join("\n") + "\nrender(__r, __a);", Object.assign(ctx, { __r: result, __a: args }));
+  vm.runInContext(src.slice(from, to).join("\n") + "\noptions=[__r.structuredContent,__r.structuredContent]; baseArgs=__a; render();", Object.assign(ctx, { __r: result, __a: args }));
   return els.out.innerHTML;
 }
 const plain = h => h.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
@@ -173,7 +173,13 @@ for (const [args, want] of [[{ major: "business" }, true], [{ major: "business",
   if (said !== want) { console.log(`FAIL  form tool reply for ${JSON.stringify(args)}: ${want ? "does not say" : "wrongly says"} the concentration starts on Business (general)`); bad++; }
   else console.log(`PASS  form tool reply for ${JSON.stringify(args)}`);
 }
+const choiceArgs = {major:"economics-ba", math_placement:"basic", entry_year:2026, language:"FRE", language_year:2, strategy:"explore"};
+const choice = (await tool(choiceArgs)).structuredContent;
+if (choice?.checked_by_oracle && choice.language === "FRE" && choice.strategy === "explore" &&
+    choice.terms.some(t=>t.year===2&&t.courses.includes("FRE 115")) && choice.print_url && formHtml({structuredContent:choice},choiceArgs).includes("Compare your plans"))
+  console.log("PASS  selected language, strategy, comparison form and print link through the real tool");
+else {console.log("FAIL  selected language/strategy did not reach the checked comparison form", JSON.stringify({keys:Object.keys(choice||{}),error:choice?.error,detail:choice?.detail,oracle:choice?.checked_by_oracle,language:choice?.language,strategy:choice?.strategy,french:choice?.terms?.some(t=>t.year===2&&t.courses.includes("FRE 115")),print:choice?.print_url,form:choice?formHtml({structuredContent:choice},choiceArgs).includes("Compare your plans"):false}));bad++;}
 server.kill();
-if (!formVersionOk) { console.log("FAIL  form version is not planner-v40"); bad++; }
+if (!formVersionOk) { console.log("FAIL  form version is not planner-v42"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
 process.exit(bad ? 1 : 0);

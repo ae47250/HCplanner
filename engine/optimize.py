@@ -243,6 +243,8 @@ areas = lambda c: (CORE.get(c) or {}).get("areas", [])
 
 P = pulp.LpProblem("hcplanner", pulp.LpMinimize)
 x = {c: pulp.LpVariable(f"x_{i}", cat="Binary") for i, c in enumerate(universe)}
+for _force in (a.split("=", 1)[1] for a in sys.argv if a.startswith("--force-course=")): P += x[_force] == 1
+for _exclude in (a.split("=", 1)[1] for a in sys.argv if a.startswith("--exclude-course=")): P += x[_exclude] == 0
 def conflicted(c): return bool((CORE.get(c) or {}).get("catalogue_conflict"))
 P += pulp.lpSum(units(c) * x[c] for c in universe) + 0.001 * pulp.lpSum(x[c] for c in universe if conflicted(c))
 for c in PH: P += x[c] == 1  # placeholders are required units
@@ -658,6 +660,11 @@ langs = sorted({dept(c) for c, _ in kk("WL")})
 seq = {d: [f"{d} 115", f"{d} 116"] for d in langs if all(f"{d} {n}" in x for n in ("115", "116"))}
 z = {d: pulp.LpVariable(f"z_{d}", cat="Binary") for d in seq}
 P += pulp.lpSum(z.values()) == (0 if TC["WL"] >= 2 else 1)  # A4 (a two-course sequence accepted in transfer fills World Languages)
+_lang = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--language=")), None)
+if _lang and TC["WL"] < 2:
+    if _lang not in z:
+        print(f"LANGUAGE-BLOCKED: {_lang} has no available 115-116 pair", file=sys.stderr); sys.exit(2)
+    P += z[_lang] == 1
 for d, pair in seq.items():
     for c in pair:
         P += k[(c, "WL")] >= z[d]
@@ -931,6 +938,10 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     from termsched import schedule as _schedule
     ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
     _major_set = [c for c in taken if sum(v.value() for (cc, _), v in list(m.items()) + (list(MM[-1].items()) if MAJOR2 else []) if cc == c) > 0.5]  # both majors
+    _dual_core = [c for c, u, ms, ks, sk, conf in rows if c in _major_set and (ks or sk)]  # actual selected major + Core roles, not merely catalogue eligibility
+    _major_ids = [major.get("id")] + ([MAJOR2.get("id")] if MAJOR2 else [])
+    _rec2 = json.load(open("data/2026-27/major-recommended.json")).get(MAJOR2.get("id"), {}).get("courses", []) if MAJOR2 else []
+    _schedule_rec = [c for c in set(_REC + _rec2) if c in _major_set]
     _wl = [cc for (cc, a), v in k.items() if a == "WL" and v.value() > 0.5]
     _w1 = [cc for cc in taken if "W1" in areas(cc)]
     # unnamed items that are several 0.25-unit terms (applied lessons, ensembles; catalogue p.142) are spread one term at a time
@@ -941,15 +952,16 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     _total = 35 - EXTRA + sum(units(c_) * (n_ - 1) for c_, n_ in REPEAT.items())
     from termsched import HAS_LAB as _HAS_LAB
     SECS = {}  # 2026-27 terms: the chosen section (and lab) of each course, no two at the same time
-    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=SECS, load_out=LOAD_OUT)
+    _edit = dict(strategy=next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--strategy=")), "balanced"), language_year=int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--language-year=")), 1)), moves=[a.split("=", 1)[1] for a in sys.argv if a.startswith("--move=")], dual_core=_dual_core, major_ids=_major_ids)
+    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, _schedule_rec, _wl, _w1, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=SECS, load_out=LOAD_OUT, **_edit)
     if sched_rows is None:  # try again with heavier terms, which the catalogue allows with the advisor's approval (p.14)
         _s2 = {}
-        _r2, _n2 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, overload=True, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=_s2, load_out=LOAD_OUT)
+        _r2, _n2 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, _schedule_rec, _wl, _w1, overload=True, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=_s2, load_out=LOAD_OUT, **_edit)
         if _r2 is not None:
             sched_rows, sched_notes, SECS = _r2, _n2, _s2
         else:  # last resort: cross the extra-tuition lines (allowed with approval, catalogue p.14; it costs extra tuition)
             _s3 = {}
-            _r3, _n3 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, [c for c in _REC if c in _major_set], _wl, _w1, overload="tuition", spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=_s3, load_out=LOAD_OUT)
+            _r3, _n3 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, _schedule_rec, _wl, _w1, overload="tuition", spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=_s3, load_out=LOAD_OUT, **_edit)
             if _r3 is not None:
                 sched_rows, sched_notes, SECS = _r3, _n3, _s3
     print("\nTERM PLAN (courses by term; where a Core area has many options the course shown is one example choice; 'free' = units left for the student's own choices, spread so each Fall and Winter has at least 3 units)")

@@ -717,7 +717,7 @@ def check(plan, rendered=None):
                     if k_ < nd["n"]: p.append(f"prerequisite count: {c} needs {nd['n']} earlier {'/'.join(nd['departments'])} courses, has {k_} ({r_['catalogue'][:50]})")
         if c == "PSY 220" and t["year"] > 2 and not late_ok(c, 2): p.append("term: PSY 220 should be completed before junior year (catalogue)")
         for r_ in ORDER_RULES.get("major_deadlines", []):
-            if c in r_["courses"] and json.load(open(os.path.join(ROOT, plan["major_spec"]))).get("id") in r_["majors"] and t["year"] > r_["by_year"] and not late_ok(c, r_["by_year"]):
+            if c in r_["courses"] and ({plan["major_id"]} | ({plan["major2"]["id"]} if plan.get("major2") else set())) & set(r_["majors"]) and t["year"] > r_["by_year"] and not late_ok(c, r_["by_year"]):
                 p.append(f"term: {c} must be done by the end of Year {r_['by_year']} for this major ({r_['catalogue'][:60]})")
         if c in ("ECO 113", "ECO 114") and t["year"] > 2 and not late_ok(c, 2): p.append(f"term: {c} should be done by the end of Year 2 (catalogue: 'highly recommended by the end of sophomore year')")
         if c == "EDU 221" and t["year"] > 1 and not late_ok(c, 1): p.append("term: EDU 221 (Education gateway) should be in Year 1")

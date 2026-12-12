@@ -142,7 +142,7 @@ def evidence_notes(c, kind, cal, ay):
         notes.append(f"NOT ON RECENT SCHEDULES: {c} is on neither the 2025-26 nor the 2026-27 Registrar schedule; this plan places it in {lab}. Confirm with the department that it will run.")
     return notes
 
-def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None, major_id=None, programs=(), done=(), start=0, done_units=0.0, late_out=None, done_times=None, sections_out=None, relax_standing=False, load_out=None):
+def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None, major_id=None, programs=(), done=(), start=0, done_units=0.0, late_out=None, done_times=None, sections_out=None, relax_standing=False, load_out=None, strategy="balanced", language_year=1, moves=(), dual_core=(), major_ids=()):
     """taken: list of course codes; returns (rows, notes) or (None, notes) when no schedule exists.
     spread: {placeholder code: n} for unnamed items that are n terms of 0.25 unit (applied lessons, ensembles; catalogue p.142);
     each is split into n pieces "CODE (k/n)" placed in n different Fall/Winter terms, in order, from Year 1.
@@ -224,7 +224,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         if c in WL100 and not dl(2, "a 100-level language sequence belongs in Years 1-2 (owner rule)"): return False
         if c in LATEST and not dl(LATEST[c] + 1, "the catalogue recommends it by the end of Year 2"): return False
         for r in ORD.get("major_deadlines", []):
-            if c in r["courses"] and major_id in r["majors"] and not dl(r["by_year"], f"for this major it is due by the end of Year {r['by_year']} ({r['catalogue'][:70]})"): return False
+            if c in r["courses"] and set(major_ids or [major_id]) & set(r["majors"]) and not dl(r["by_year"], f"for this major it is due by the end of Year {r['by_year']} ({r['catalogue'][:70]})"): return False
         if c in FIRST_YEAR:
             if not passed(1) and fy_closed(c):  # Year 1 not over, but no Year 1 term left offers it (e.g. BIO 161 runs only in Fall and the student starts planning in Winter)
                 late[c] = "the catalogue opens it only to first-year students and no Year 1 term left offers it; ask the department whether it may be taken in Year 2"
@@ -241,6 +241,16 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         P += pulp.lpSum(z[c, t] for t in T) == 1
         for t in T:
             if not allowed(c, t): P += z[c, t] == 0
+    for move in moves:
+        moved, target = move.split("@", 1)
+        y, kind = target.split(":", 1)
+        t = (int(y) - 1) * 3 + {"Fall": 0, "Winter": 1, "Spring": 2}[kind]
+        if moved not in courses or t < start: return None, [f"{moved} cannot move to {target}."]
+        P += z[moved, t] == 1
+    if WL100 and language_year == 2 and start < 3:
+        for c in WL100:
+            for t in T:
+                if terms[t][1] != 1: P += z[c, t] == 0
     swapped = [(a_, b_) for a_, b_ in SWAP_PAIRS if a_ in courses and b_ in courses]
     for a_, b_ in swapped:
         for t in T:
@@ -392,7 +402,8 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     for t in T:
         if terms[t][0] != "Spring/May" and t >= start: P += pulp.lpSum(uni[c] * z[c, t] for c in courses) + f[t] <= Lmax
     # Major-course pacing (soft preferences, adapted from EconPlanner's owner-approved strategies, Nov 2026 advisor decision):
-    #   Year 1: at least one, ideally two, intro major courses (the major's lowest level, usually 100); no 300/400-level ones.
+    #   Balanced spreads major work. Explore leaves the first planned year lighter, then spreads the rest later.
+    #   Year 1: at least one intro major course (two for Balanced); no 300/400-level ones.
     #   Major courses spread evenly over the four years, with at least two in Year 4.
     #   Avoid major courses in May (a course offered only in May still goes there).
     #   Within a year, spread major courses between Fall and Winter.
@@ -406,21 +417,28 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         low = min((v for v in lvl.values() if v > 0), default=min(lvl.values()))
         # intro courses: the catalogue's "Recommended" major courses when it names some (History: 215-217), else the lowest level
         intro = [c for c in M if c in set(recommended)] or [c for c in M if lvl[c] == low]
-        want1 = min(2, len(intro))
+        first_year = start // 3
+        active_years = list(range(first_year, 4))
+        want1 = min(1 if strategy == "explore" else 2, len(intro))
         s1 = pulp.LpVariable("short_intro", lowBound=0)
-        P += s1 >= want1 - pulp.lpSum(z[c, t] for c in intro for t in T if terms[t][1] == 0)
+        P += s1 >= want1 - pulp.lpSum(z[c, t] for c in intro for t in T if terms[t][1] == first_year)
         pace.append(6.0 * s1)
         pace.append(4.0 * pulp.lpSum(z[c, t] for c in M if lvl[c] >= 3 and lvl[c] > low for t in T if terms[t][1] == 0))
         want4 = min(2, len(M))
         s4 = pulp.LpVariable("short_final", lowBound=0)
         P += s4 >= want4 - yr_count[3]
         pace.append(3.0 * s4)
-        avg = sum(uni[c] for c in M) / 4.0
-        for y in range(4):
+        total_major = sum(uni[c] for c in M)
+        avg = total_major / len(active_years)
+        first_target = max(1, int(avg) - 1) if strategy == "explore" else avg
+        targets = ([first_target] + [(total_major - first_target) / (len(active_years) - 1)] * (len(active_years) - 1)) if strategy == "explore" and len(active_years) > 1 else [avg] * len(active_years)
+        for y, target in zip(active_years, targets):
             d = pulp.LpVariable(f"dev_{y}", lowBound=0)
-            P += d >= yr_count[y] - avg
-            P += d >= avg - yr_count[y]
-            pace.append(1.0 * d)
+            P += d >= yr_count[y] - target
+            P += d >= target - yr_count[y]
+            pace.append((8.0 if strategy == "explore" else 1.0) * d)
+        if start == 0:  # a full four-year plan: put selected major + Core overlaps early when offerings and prerequisites permit
+            pace.append(5.0 * pulp.lpSum(z[c, t] for c in dual_core if c in courses for t in T if terms[t][1] >= 2))
         may_seen = {c for c in M if {NAMES[x] for x in set(S25.get(base_of.get(c, c), [])) | set(S26.get(base_of.get(c, c), []))} == {"Spring/May"}}  # ran only in May on the schedules
         pace.append(3.0 * pulp.lpSum(z[c, t] for c in M if c not in may_seen for t in T if terms[t][0] == "Spring/May"))
         for y in range(4):
@@ -439,7 +457,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         # first Fall/Winter terms left instead (bug found Dec 1 2026: with SPA 115 done, SPA 116 was aimed at the past Fall, so the
         # preference did nothing and SPA 116 slipped a year)
         fw_left = [t for t in T if t >= start and terms[t][0] != "Spring/May"]
-        slots = fw_left if start > 0 else [0, 1]
+        slots = fw_left if start > 0 else ([3, 4] if language_year == 2 else [0, 1])
         want = {c: slots[i] for i, c in enumerate(w1sorted[:2]) if i < len(slots)}  # none when no Fall/Winter term is left
         for c, tw in want.items():
             wlpen.append(25.0 * (1 - z[c, tw]))  # above the 20 per 100-level course in Years 3-4, so the language keeps Year 1 (Dec 3 2026)
@@ -529,6 +547,14 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     rhi, rlo = pulp.LpVariable("req_hi", lowBound=0), pulp.LpVariable("req_lo", lowBound=0)
     for t in rq: P += rhi >= rq[t]; P += rlo <= rq[t]
     pace.append(1.0 * (rhi - rlo))
+    # Keep whole-unit free choices available in each year rather than clustering them at the end.
+    free_years = [y for y in range(4) if any(terms[t][1] == y and t >= start for t in T)]
+    if len(free_years) > 1:
+        fh, fl = pulp.LpVariable("free_year_hi", lowBound=0), pulp.LpVariable("free_year_lo", lowBound=0)
+        for y in free_years:
+            fy = pulp.lpSum(f[t] for t in T if terms[t][1] == y)
+            P += fh >= fy; P += fl <= fy
+        pace.append(4.0 * (fh - fl))
     # free courses go to Fall/Winter first; the one-course Spring/May terms only take what does not fit (my preference)
     P += 40 * pulp.lpSum(z[k] for k in early) + 50 * beyond + pulp.lpSum(pen) + 0.3 * pulp.lpSum(gap) + 2.0 * Lmax + 0.3 * pulp.lpSum(f[t] for t in T if terms[t][0] == "Spring/May") + pulp.lpSum(pace)
     P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1))  # one thread, solved to the best: the same inputs give the same plan on every machine (Dec 1 2026: live and local differed)
