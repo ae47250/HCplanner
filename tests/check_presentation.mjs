@@ -12,6 +12,11 @@ for(const input of cases){
  const d=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-c',code],{encoding:'utf8',env:{...process.env,PYTHONHASHSEED:'0'}}));
  const a={entry_year:2026}, h=renderPlan(d,a), doc=planDocument(d,a), snapshot=JSON.stringify(d);
  assert.ok(doc.includes(h));
+ const editable=renderPlan(d,a,true);
+ if(d.terms?.some(t=>t.courses?.some(c=>c!=="FY 101"&&/^[A-Z]{2,5} \d{3}[A-Z]?$/.test(c)))) {
+   assert.ok(editable.includes('class="drop-target"') && editable.includes('aria-pressed="false"'));
+   assert.ok(!doc.includes('class="drop-target"') && !doc.includes('id="replaceBox"'));
+ }
  const count=(d.terms||[]).reduce((s,t)=>{assert.ok(Number.isInteger(t.free)&&t.free>=0);return s+t.free;},0);
  assert.equal((h.match(/class="course f choice/g)||[]).length,count);
  assert.ok(!h.includes('<b>S</b> First-Year Seminar'));

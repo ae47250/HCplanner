@@ -20,6 +20,21 @@ const css = `
   button.link { background: none; color: inherit; padding: 0; margin-top: 8px; font-weight: 600; text-decoration: underline; border-radius: 0; }
   .warn { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: rgba(230,160,0,.15); font-size: 14px; }
   .err { margin-top: 10px; color: #c0392b; }
+  .options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:16px 0; }
+  .option { text-align:left; border:2px solid #b7c2cb; border-radius:10px; background:#fff; color:#19232d; padding:12px; cursor:pointer; font:inherit; margin:0; }
+  .option.active { border-color:#176a44; background:#e4f1e9; }
+  .option strong,.option span { display:block; }
+  .option span { font-size:13px; margin-top:5px; }
+  .plan.editable .edit-controls { border:1px solid #b7c2cb; border-radius:8px; padding:8px 12px; margin:8px 0; }
+  .plan.editable .edit-controls label { margin:8px 0 4px; }
+  .plan.editable .course[data-course] { cursor:grab; }
+  .plan.editable .course[data-course]:hover,.plan.editable .course[data-course]:focus-visible { outline:2px solid #176a44; outline-offset:2px; }
+  .plan.editable .course.selected { outline:3px solid #176a44; outline-offset:2px; }
+  .plan.editable .schedule td.drop-hover { outline:2px dashed #176a44; background:#eef8f1; }
+  .plan.editable .drop-target { display:none; width:100%; margin:4px 0 8px; padding:4px 8px; background:#e4f1e9; color:#124d34; border:1px solid #176a44; border-radius:4px; font-size:13px; }
+  .plan.editable.moving .drop-target { display:block; }
+  @media(max-width:620px) { .options { grid-template-columns:1fr; } }
+  @media print { .plan .edit-controls,.plan .drop-target { display:none!important; } }
 `;
 
 const style = document.createElement("style");
@@ -70,6 +85,12 @@ root.innerHTML = `
     <label><input type="radio" name="lang" value="none" checked> None or 1 year</label>
     <label><input type="radio" name="lang" value="some"> 2 years</label>
     <label><input type="radio" name="lang" value="three_plus"> 3 or more years</label>
+  </div>
+  <div class="fields">
+    <label for="language">World Language</label>
+    <select id="language"><option value="SPA" selected>Spanish (suggested)</option><option value="FRE">French</option><option value="GER">German</option><option value="">Let the planner choose</option></select>
+    <label for="languageYear">When to take the beginning language sequence</label>
+    <select id="languageYear"><option value="1">Year 1</option><option value="2">Year 2</option></select>
   </div>
   <label for="next">Already started at Hanover? <span class="hint">(choose the next term you have not started)</span></label>
   <select id="next">
@@ -195,16 +216,81 @@ function showForm(show) {
   $("summary").hidden = show;
 }
 
-function render(result, args) {
-  const d=result.structuredContent||{};
-  if(result.isError||d.error) { $("out").innerHTML=`<p class="err">${esc(d.error||result.content?.[0]?.text||"The planner could not run.")}</p>`; return; }
+let options = [], optionEdits = [[],[]], optionBusy = [false,false], chosen = 0, baseArgs = null;
+function optionData(result) { return result?.isError ? {error:result.structuredContent?.error||result.content?.[0]?.text||"This option could not be generated."} : (result?.structuredContent||{error:"This option could not be generated."}); }
+function optionSummary(p) {
+  if (p.error) return esc(p.error);
+  const major=new Set((p.programs||[]).filter(pr=>pr.role==="M1"||pr.role==="M2").flatMap(pr=>pr.groups||[]).flatMap(g=>g.courses||[]));
+  const choices=(p.terms||[]).reduce((n,t)=>n+(t.free||0),0);
+  const years=[1,2,3,4].map(y=>{const ts=(p.terms||[]).filter(t=>t.year===y);return `Year ${y}: ${ts.flatMap(t=>t.courses||[]).filter(c=>major.has(c.replace(/ \(\d+\/\d+\)$/,""))).length} major · ${ts.reduce((n,t)=>n+(t.free||0),0)} choice courses`;});
+  const total=p.free_courses<0?`${-p.free_courses} units over 35`:`${choices} full-course choices · ${p.free_courses} units needed to reach 35`;
+  return `${esc(total)}<br>${years.map(esc).join("<br>")}`;
+}
+function exploreProblem() {
+  const [balanced,explore]=options;
+  if(!balanced||balanced.error||!explore||explore.error)return null;
+  const years=(balanced.terms||[]).filter(t=>t.year).map(t=>t.year);
+  const first=Math.min(...years);
+  if(!Number.isFinite(first)||first>=3)return "Explore the Major is available only when planning from Year 1 or 2.";
+  const count=p=>{const codes=new Set((p.programs||[]).filter(pr=>pr.role==="M1"||pr.role==="M2").flatMap(pr=>pr.groups||[]).flatMap(g=>g.courses||[]));return (p.terms||[]).filter(t=>t.year===first).flatMap(t=>t.courses||[]).filter(c=>codes.has(c.replace(/ \(\d+\/\d+\)$/,""))).length;};
+  if(count(explore)>=count(balanced))return "No valid option with fewer major courses in the first planned year was found.";
+  if(JSON.stringify(balanced.terms)===JSON.stringify(explore.terms))return "No distinct Explore plan was found.";
+  return null;
+}
+function render() {
+  const exploreError=exploreProblem();
+  if(chosen===1&&exploreError)chosen=0;
+  const d=options[chosen];
+  if (!d || d.error) { $("out").innerHTML=`<p class="err">${esc(d?.error||"The planner could not run.")}</p>`; return; }
   $("summary").innerHTML='<a href="#" id="edit">Change your choices</a>';
   showForm(false);
   $("edit").onclick=e=>{e.preventDefault();showForm(true);};
-  $("out").innerHTML=`<div class="toolbar"><button id="export-plan">Open print / PDF view</button><span id="export-status"></span></div>`+renderPlan(d,args);
+  const labels=["Balanced", "Explore the major"];
+  const cards=options.map((p,i)=>{const error=p.error||(i===1&&exploreError);return `<button class="option ${i===chosen?"active":""}" data-option="${i}" ${error?"disabled":""}><strong>${labels[i]}</strong><span>${error?esc(error):optionSummary(p)}</span></button>`;}).join("");
+  $("out").innerHTML=`<h2>Compare your plans</h2><div class="options">${cards}</div><p class="muted">Both options use the same academic requirements. Choose one to inspect, edit or print.</p><div class="toolbar"><button id="export-plan">Open print / PDF view</button><span id="export-status" role="status"></span></div>`+renderPlan(d,{...baseArgs,strategy:chosen?"explore":"balanced"},true);
+  root.querySelectorAll("[data-option]").forEach(b=>b.onclick=()=>{chosen=Number(b.dataset.option);render();});
+  const plan=root.querySelector(".plan.editable");
+  let selected="";
+  const pick=card=>{
+    selected=card.dataset.course;
+    plan.classList.add("moving");
+    plan.querySelectorAll("[data-course]").forEach(el=>{el.classList.toggle("selected",el===card);el.setAttribute("aria-pressed",String(el===card));});
+    $("selectedCourseText").textContent=selected;
+    $("replaceBox").hidden=false;
+    $("moveStatus").textContent=`${selected} selected. Choose a term below, drag it, or enter a replacement.`;
+  };
+  const checkEdit=async change=>{
+    const optionIndex=chosen;
+    if(optionBusy[optionIndex])return;
+    const code=change.move_course||change.replace_course;
+    if(change.with_course&&!/^[A-Z]{2,5} \d{3}[A-Z]?$/.test(change.with_course)) {$("moveStatus").textContent="Enter a Hanover course code such as FRE 115.";return;}
+    const prior=change.with_course?optionEdits[optionIndex].find(e=>e.with_course===code):null;
+    if(prior)change.replace_course=prior.replace_course;
+    const proposal=[...optionEdits[optionIndex].filter(e=>e!==prior&&e.move_course!==code&&e.replace_course!==change.replace_course),change];
+    optionBusy[optionIndex]=true; $("moveStatus").textContent="Checking requirements and terms…";
+    try { const result=await app.callServerTool({name:"plan_major",arguments:{...baseArgs,strategy:optionIndex?"explore":"balanced",edits:proposal}}); const next=optionData(result);
+      if(next.error) { const status=$("moveStatus"); if(status)status.textContent=next.error; return; }
+      options[optionIndex]=next; optionEdits[optionIndex]=proposal; render();
+      const status=$("moveStatus"); if(status)status.textContent=chosen===optionIndex?(change.move_term?`${code} moved to Year ${change.move_term.replace(":"," ")}. Requirements checked.`:`${code} replaced by ${change.with_course}. Requirements checked.`):`Change saved to ${optionIndex?"Explore the major":"Balanced"}.`;
+      await app.updateModelContext({content:[{type:"text",text:`The student changed the ${optionIndex?"Explore the major":"Balanced"} plan. The checked plan now reads:\n\n${(result.content||[]).filter(c=>c.type==="text").map(c=>c.text).join("\n")}` }]}).catch(()=>{});
+    } catch {const status=$("moveStatus"); if(status)status.textContent="The change could not be checked. Your plan is unchanged.";}
+    finally {optionBusy[optionIndex]=false;}
+  };
+  plan.querySelectorAll("[data-course]").forEach(card=>{
+    card.onclick=()=>pick(card);
+    card.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(card);}};
+    card.ondragstart=e=>{pick(card);e.dataTransfer.setData("text/plain",card.dataset.course);};
+  });
+  plan.querySelectorAll("td[data-target]").forEach(cell=>{
+    cell.ondragover=e=>{if(selected){e.preventDefault();cell.classList.add("drop-hover");}};
+    cell.ondragleave=()=>cell.classList.remove("drop-hover");
+    cell.ondrop=e=>{e.preventDefault();cell.classList.remove("drop-hover");if(selected&&e.dataTransfer.getData("text/plain")===selected)checkEdit({move_course:selected,move_term:cell.dataset.target});};
+  });
+  plan.querySelectorAll("button.drop-target").forEach(button=>button.onclick=()=>{if(selected)checkEdit({move_course:selected,move_term:button.dataset.target});});
+  if($("replaceCourse")) $("replaceCourse").onclick=()=>{if(selected)checkEdit({replace_course:selected,with_course:$("replaceWith").value.trim().toUpperCase()});};
   $("export-plan").onclick=async()=>{
     try {
-      const out=await app.openLink({url:d.print_url+"#"+encodeURIComponent(JSON.stringify({plan:d,args}))});
+      const out=await app.openLink({url:d.print_url+"#"+encodeURIComponent(JSON.stringify({plan:d,args:{...baseArgs,strategy:chosen?"explore":"balanced"}}))});
       if(out.isError) throw Error("Open denied");
     } catch { $("export-status").textContent="The print view could not open. Try again in your browser."; }
   };
@@ -239,6 +325,8 @@ app.ontoolresult = (result) => {
     if (d.prefill_transfer_courses) $("tcourses").value = d.prefill_transfer_courses;
     if (d.prefill_hanover_start || d.prefill_transfer_core || d.prefill_transfer_courses) $("xferbox").open = true;
     if (d.prefill_math) { const r = root.querySelector(`input[name="math"][value="${d.prefill_math}"]`); if (r) r.checked = true; }
+    if (d.prefill_language) $("language").value=d.prefill_language;
+    if (d.prefill_language_year) $("languageYear").value=String(d.prefill_language_year);
     candidates = Array.isArray(d.major_candidates) ? d.major_candidates : [];
     fillMajors();
   }
@@ -253,6 +341,8 @@ $("go").addEventListener("click", async () => {
     entry_year: Number($("term").value),
     math_placement: root.querySelector('input[name="math"]:checked').value,
     hs_language: root.querySelector('input[name="lang"]:checked').value,
+    ...( $("language").value ? {language:$("language").value} : {} ),
+    language_year:Number($("languageYear").value),
     minors: [...new Set([$("minor1").value, $("minor2").value].filter(Boolean))]
   };
   if ($("major2").value) {
@@ -277,11 +367,12 @@ $("go").addEventListener("click", async () => {
   }
   $("go").disabled = true;
   $("go").textContent = "Planning…";
-  $("out").innerHTML = "";
+  $("out").innerHTML = "<p>Checking two plans against the requirements…</p>";
   try {
-    const result = await app.callServerTool({ name: "plan_major", arguments: args });
-    render(result, args);
-    const text = (result.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n");
+    const settled = await Promise.allSettled(["balanced","explore"].map(strategy=>app.callServerTool({name:"plan_major",arguments:{...args,strategy}})));
+    const results = settled.map(r=>r.status==="fulfilled"?r.value:{isError:true,structuredContent:{error:"This option could not be generated. Try again."}});
+    options=results.map(optionData); optionEdits=[[],[]]; optionBusy=[false,false]; baseArgs=args; chosen=options[0].error&& !options[1].error?1:0; render();
+    const text = (results[chosen].content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n");
     await app.updateModelContext({
       content: [{ type: "text", text: `The student filled in the HCplanner form: start Fall ${args.entry_year}${args.next_year ? `, planning from Year ${args.next_year} ${args.next_term}` : ""}${args.completed ? `, completed ${args.completed}` : ""}${args.transfer_units ? `, ${args.transfer_units} other transfer units` : ""}, major ${major}${args.track ? " (" + args.track + ")" : ""}${args.major2 ? ", second major " + args.major2 + (args.track2 ? " (" + args.track2 + ")" : "") : ""}${args.minors.length ? ", minors " + args.minors.join(", ") : ""}${args.certificate ? ", certificate " + args.certificate : ""}, math placement ${args.math_placement}. The card is showing this result:\n\n${text}` }]
     }).catch(() => {});
