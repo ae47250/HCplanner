@@ -1,0 +1,58 @@
+{
+  "profile": "You focus on stocks, bonds, company research, comparing investments, and helping people protect savings. Your student-fund and wealth-management internship, financial-statement work, Excel, and data-analysis skills support a mix of research, teamwork, and client contact.",
+  "careers": [
+    {
+      "fit": "Best fit",
+      "title": "Financial and Investment Analysts",
+      "summary": "You could compare securities, value companies, and use spreadsheet charts—matching your company research, investment comparisons, financial statements, Excel, and fund experience. Hanover's linked jobs list includes this path. BLS projects employment to grow 7.2% from 2025 to 2035.",
+      "sources": [{"label":"O*NET: Financial and Investment Analysts","url":"https://www.onetonline.org/link/summary/13-2051.00"}]
+    },
+    {
+      "fit": "Worth a look",
+      "title": "Personal Financial Advisors",
+      "summary": "You could review client finances, explain plans, monitor markets, and recommend investments—matching your interest in advising people and protecting savings. Hanover lists this path. O*NET reports daily phone calls for 68% of advisors. BLS projects 1.4% employment growth from 2025 to 2035.",
+      "sources": [{"label":"O*NET: Personal Financial Advisors","url":"https://www.onetonline.org/link/summary/13-2052.00"}]
+    },
+    {
+      "fit": "Worth a look",
+      "title": "Financial Risk Specialists",
+      "summary": "You could analyze market and investment risk and use financial models to assess exposure—an adjacent match to tracking markets and comparing investments. This path is more quantitative and less client-facing. BLS projects employment to grow 7.4% from 2025 to 2035.",
+      "sources": [{"label":"O*NET: Financial Risk Specialists","url":"https://www.onetonline.org/link/summary/13-2054.00"}]
+    },
+    {
+      "fit": "Stretch",
+      "title": "Financial Examiners",
+      "summary": "You could examine financial records and compliance, linking to your interest in protecting savings and comfort with financial statements. Hanover lists Financial Examiners. The work focuses on institutions and rules, not investment selection. BLS projects 9.3% employment growth from 2025 to 2035.",
+      "sources": [{"label":"O*NET: Financial Examiners","url":"https://www.onetonline.org/link/summary/13-2061.00"}]
+    }
+  ],
+  "top_two": [
+    {
+      "fit":"Best fit","title":"Financial and Investment Analysts",
+      "work":"Compare securities, assess companies, use financial models, and present investment analyses.",
+      "why":"Your Excel, company research, financial statements, and fund experience match O*NET tasks.",
+      "watch":"O*NET places this in Job Zone Four; your fund and internship experience help but do not assure qualification.",
+      "titles":"Equity Research Analyst; Investment Analyst; Securities Analyst; Financial Analyst",
+      "skills":"Build valuation and financial-modeling skills. O*NET lists spreadsheet and financial-analysis software, including Excel.",
+      "sources":[{"label":"O*NET: Financial and Investment Analysts","url":"https://www.onetonline.org/link/summary/13-2051.00"}]
+    },
+    {
+      "fit":"Worth a look","title":"Personal Financial Advisors",
+      "work":"Review client finances, explain plans, monitor markets, and recommend investments.",
+      "why":"You want to advise clients, explain choices plainly, and help people protect savings.",
+      "watch":"Client contact is central; O*NET reports daily phone conversations for 68%. BLS lists long-term on-the-job training for this occupation.",
+      "titles":"Financial Planner; Financial Advisor; Wealth Manager; Investment Advisor",
+      "skills":"Build client communication and financial-planning knowledge; O*NET lists Excel and financial software.",
+      "sources":[{"label":"O*NET: Personal Financial Advisors","url":"https://www.onetonline.org/link/summary/13-2052.00"}]
+    }
+  ],
+  "marketable_skills":"Excel, financial statements, data analysis, investment research and comparison, student investment-fund experience, wealth-management internship, and client-meeting preparation.",
+  "skills_to_add":"Practice financial modeling and learn one financial-planning platform; O*NET lists Excel and financial-analysis/planning software for these occupations.",
+  "search_terms":["Equity Research Analyst","Investment Analyst","Securities Analyst","Financial Analyst","Financial Planner","Financial Advisor","Wealth Manager","Risk Analyst"],
+  "next_steps":[
+    "Read three entry-level investment-analyst postings. Mark how often they involve company research, valuation, presentations, or client work.",
+    "Build a one-page Excel comparison of two public companies using cited filings, then write a plain-language investment note.",
+    "Ask Hanover’s Career Center to connect you with an Economics alum in investment research and one in wealth management; ask about entry-level tasks and credentials."
+  ],
+  "source_notes":"O*NET OnLine (13-2051, 13-2052, 13-2054, 13-2061: tasks, software, Job Zone, work context), accessed Dec. 12, 2026; BLS Occupational Projections and Characteristics, Table 1.2, accessed Dec. 12, 2026; Hanover linked-jobs source dated Nov. 2, 2026."
+}

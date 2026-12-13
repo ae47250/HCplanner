@@ -1,16 +1,27 @@
 import { z } from "zod";
-const text = z.string().max(100), title = z.string().max(60), detail = z.string().max(60);
-const fit = z.enum(["Best fit", "Worth a look", "Stretch"]);
-const sources = z.array(z.object({ label: z.string().max(67), url: z.string().max(230).url().startsWith("https://") })).length(1);
-export const guideSchema = z.object({
-  profile: text, careers: z.array(z.object({ fit, title, summary: z.string().max(100), sources })).min(4).max(5),
-  top_two: z.array(z.object({ fit, title, work: detail, why: detail, watch: detail, titles: detail, skills: detail, sources })).length(2),
-  marketable_skills: text, skills_to_add: text, search_terms: z.array(z.string().max(25)).max(10), next_steps: z.array(z.string().max(80)).length(3), source_notes: text
+const string = z.string(), fit = z.enum(["Best fit", "Worth a look", "Stretch"]);
+const sources = z.array(z.object({ label: string, url: string }));
+export const toolSchema = z.object({
+  profile: string, careers: z.array(z.object({ fit, title: string, summary: string, sources })),
+  top_two: z.array(z.object({ fit, title: string, work: string, why: string, watch: string, titles: string, skills: string, sources })),
+  marketable_skills: string, skills_to_add: string, search_terms: z.array(string), next_steps: z.array(string), source_notes: string
 });
+export const PRINT_ERROR = "Guide too long for the print link. Shorten it and call again.";
+export const guideSchema = toolSchema.refine(g => {
+  const length = s => Array.from(s).length, within = (s, n) => length(s) <= n;
+  const validSources = ss => ss.length === 1 && ss.every(s => within(s.label, 80) && within(s.url, 300) && z.url().safeParse(s.url).success && /^https:\/\//.test(s.url));
+  return within(g.profile, 300) && g.careers.length >= 4 && g.careers.length <= 5
+    && g.careers.every(c => within(c.title, 80) && within(c.summary, 320) && validSources(c.sources))
+    && g.careers.reduce((n, c) => n + length(c.summary), 0) <= 1200
+    && g.top_two.length === 2 && g.top_two.every(o => within(o.title, 80) && [o.work, o.why, o.watch, o.titles, o.skills].every(s => within(s, 170)) && validSources(o.sources))
+    && within(g.marketable_skills, 200) && within(g.skills_to_add, 200)
+    && g.search_terms.length <= 10 && g.search_terms.every(s => within(s, 30))
+    && g.next_steps.length === 3 && g.next_steps.every(s => within(s, 170))
+    && within(g.source_notes, 280) && JSON.stringify(g).length <= 12000;
+}, { message: PRINT_ERROR });
 const escape = value => value.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 export function fillGuide(templateText, guide) {
   const g = guideSchema.parse(guide), slots = {};
-  if (JSON.stringify(g).length > 12000) throw Error("Guide too long");
   const put = (key, value) => { slots[key] = escape(value); };
   for (const [key, value] of Object.entries({ STUDENT_PROFILE: g.profile, MARKETABLE_SKILLS: g.marketable_skills, SKILLS_TO_ADD: g.skills_to_add, SOURCE_NOTES: g.source_notes })) put(key, value);
   for (const [prefix, items] of [["CAREER", g.careers], ["OPTION", g.top_two]]) items.forEach((item, i) => {
