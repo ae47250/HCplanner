@@ -179,6 +179,14 @@ if (choice?.checked_by_oracle && choice.language === "FRE" && choice.strategy ==
     choice.terms.some(t=>t.year===2&&t.courses.includes("FRE 115")) && choice.print_url && formHtml({structuredContent:choice},choiceArgs).includes("Compare your plans"))
   console.log("PASS  selected language, strategy, comparison form and print link through the real tool");
 else {console.log("FAIL  selected language/strategy did not reach the checked comparison form", JSON.stringify({keys:Object.keys(choice||{}),error:choice?.error,detail:choice?.detail,oracle:choice?.checked_by_oracle,language:choice?.language,strategy:choice?.strategy,french:choice?.terms?.some(t=>t.year===2&&t.courses.includes("FRE 115")),print:choice?.print_url,form:choice?formHtml({structuredContent:choice},choiceArgs).includes("Compare your plans"):false}));bad++;}
+const signature = p => p.terms.flatMap(t => t.courses.map(c => `${c}@${t.year}:${t.kind === "Spring/May" ? "Spring" : t.kind}`));
+if (choice?.terms?.length) {
+  const alternate = await tool({...choiceArgs, avoid_schedules:[signature(choice)]});
+  const next = alternate?.structuredContent;
+  if (!alternate?.isError && next?.checked_by_oracle && JSON.stringify(signature(next)) !== JSON.stringify(signature(choice)))
+    console.log("PASS  regenerated plan differs and passes the checker through the real tool and HTTP endpoint");
+  else {console.log("FAIL  regeneration returned the same plan or an unchecked plan through the real tool", next?.error);bad++;}
+}
 server.kill();
 if (!formVersionOk) { console.log("FAIL  form version is not planner-v42"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
