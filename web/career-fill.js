@@ -3,10 +3,10 @@ const string = z.string(), fit = z.enum(["Best fit", "Worth a look", "Stretch"])
 const sources = z.array(z.object({ label: string, url: string }));
 export const toolSchema = z.object({
   profile: string, careers: z.array(z.object({ fit, title: string, summary: string, sources })),
-  top_two: z.array(z.object({ fit, title: string, work: string, why: string, pay: z.string().describe('BLS median annual pay for all workers in this occupation, with year, e.g. "$99,890 a year (BLS, May 2024)". Not a starting salary.'), watch: string, skills: string, sources })),
+  top_two: z.array(z.object({ fit, title: string, work: string, why: string, pay: z.string().describe('BLS median annual pay for all workers in this occupation, with year, in the form "$NN,NNN a year (BLS, May YYYY)". Not a starting salary.'), watch: string, skills: string, sources })),
   marketable_skills: string, skills_to_add: string, search_terms: z.array(string), next_steps: z.array(string), source_notes: string
 });
-export const PRINT_ERROR = "Guide too long for the print link. ";
+export const PRINT_ERROR = "Guide can't be printed: ";
 export const guideSchema = toolSchema.superRefine((g, ctx) => {
   const length = s => Array.from(s).length;
   const issue = message => ctx.addIssue({ code: "custom", message });
