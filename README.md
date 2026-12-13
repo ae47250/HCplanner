@@ -362,3 +362,10 @@ Owner decisions are in `data/2026-27/rulings.md` (Dec 3 rows). What changed in t
 - **Low math placement**: below calculus, no Math, Computer Science, Physics, Chemistry, Data Science, calculus-based, statistics or logic course as a free Core pick; a HEAVY TERMS note when calculus shares a term with two other required math or science courses.
 - **Two majors** (`--major2`, `--track2`; form v24): a second Bachelor of Arts major is planned with the minors' machinery, with 7 courses of its own in place of 3. Rules that refuse a pair are in `data/2026-27/double-majors.json`. An extra course (when the two majors overlap too much, catalogue p.12) comes only from the program's own department(s): a slot's declared department, the department of a course in a required slot, or a department every option of a choice slot is in (a cross-listed course such as ENG/COM 251 is in both) (Education Studies must take PSY 244 or PSY 247, so Psychology counts). One option among several departments does not count (Dec 7 2026 fix: Economics' statistics slot offers ECO 257, MAT 217 or PSY 217, so PSY 111 is no longer picked as its extra course). The independent checker has its own second-major rules and seven planted faults for them. `python3 tests/sweep.py --only-double` runs 277 pairs.
 - **Nursing 1+2+1** (`data/2026-27/pathways.json`): Year 1 and Year 4 at Hanover are placed term by term inside the chooser (so Core choices follow the terms); Years 2-3 are one Ivy Tech block; courses that do not fit are listed, not hidden. The checker has its own pathway rules and eleven planted faults for them.
+
+## Career Advisor print door
+
+A separate card opens the finished career guide for browser Print / Save as PDF.
+Give ChatGPT `/api/career-mcp`; the print page is `/career-print`. Rebuild with `npm run build:career`.
+It shares no code or state with HCplanner’s server; the tool only validates and returns the guide without storing, logging or forwarding it. The print page receives it only after `#`.
+A firewall rule for `/api/mcp` does not cover `/api/career-mcp`; its rate limit uses `career-mcp`.
