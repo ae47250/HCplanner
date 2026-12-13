@@ -3,10 +3,10 @@ const string = z.string(), fit = z.enum(["Best fit", "Worth a look", "Stretch"])
 const sources = z.array(z.object({ label: string, url: string }));
 export const toolSchema = z.object({
   profile: string, careers: z.array(z.object({ fit, title: string, summary: string, sources })),
-  top_two: z.array(z.object({ fit, title: string, work: string, why: string, watch: string, skills: string, sources })),
+  top_two: z.array(z.object({ fit, title: string, work: string, why: string, pay: z.string().describe('BLS median annual pay for all workers in this occupation, with year, in the form "$NN,NNN a year (BLS, May YYYY)". Not a starting salary.'), watch: string, skills: string, sources })),
   marketable_skills: string, skills_to_add: string, search_terms: z.array(string), next_steps: z.array(string), source_notes: string
 });
-export const PRINT_ERROR = "Guide too long for the print link. ";
+export const PRINT_ERROR = "Guide can't be printed: ";
 export const guideSchema = toolSchema.superRefine((g, ctx) => {
   const length = s => Array.from(s).length;
   const issue = message => ctx.addIssue({ code: "custom", message });
@@ -17,7 +17,7 @@ export const guideSchema = toolSchema.superRefine((g, ctx) => {
     const field = `${group}[${i}]`;
     limit(card.title, 80, `${field}.title`);
     if (group === "careers") limit(card.summary, 320, `${field}.summary`);
-    else for (const key of ["work", "why", "watch", "skills"]) limit(card[key], key === "why" ? 260 : 170, `${field}.${key}`);
+    else for (const key of ["work", "why", "pay", "watch", "skills"]) limit(card[key], key === "why" ? 260 : key === "pay" ? 50 : 170, `${field}.${key}`);
     if (card.sources.length !== 1) issue(`${field}.sources must contain exactly 1 source`);
     card.sources.forEach((source, j) => {
       limit(source.label, 80, `${field}.sources[${j}].label`);

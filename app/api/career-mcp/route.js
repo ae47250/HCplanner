@@ -31,7 +31,7 @@ async function handle(request) {
     }, async guide => {
       const result = guideSchema.safeParse(guide);
       return !result.success
-        ? { isError: true, content: [{ type: "text", text: PRINT_ERROR + result.error.issues.map(issue => issue.message).join("; ") }] }
+        ? { isError: true, content: [{ type: "text", text: PRINT_ERROR + result.error.issues.map(issue => issue.code === "custom" ? issue.message : `${issue.path.join(".")}: ${issue.message}`).join("; ") }] }
         : { content: [{ type: "text", text: "Print view ready." }], structuredContent: { guide, print_url: `${origin}/career-print` } };
     });
   }, { serverInfo, instructions, telemetry: false, verboseLogs: false });
