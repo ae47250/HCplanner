@@ -17,6 +17,16 @@ first_year = lambda p: sum(c in major_codes for t in p["terms"] if t["year"] == 
 assert first_year(plans[1]) < first_year(plans[0]), (first_year(plans[0]), first_year(plans[1]))
 assert sum(t["free"] for t in plans[1]["terms"] if t["year"] <= 2) > sum(t["free"] for t in plans[0]["terms"] if t["year"] <= 2)
 
+def signature(plan):
+    return [f"{c}@{t['year']}:{'Spring' if t['kind'] == 'Spring/May' else t['kind']}" for t in plan["terms"] for c in t["courses"]]
+
+for strategy, first in zip(("balanced", "explore"), plans):
+    status, second = run_plan(**base, strategy=strategy, avoid_schedules=[signature(first)])
+    assert status == 200 and second["checked_by_oracle"] and signature(second) != signature(first), (strategy, status, second)
+    if strategy == "balanced":
+        status, third = run_plan(**base, strategy=strategy, avoid_schedules=[signature(first), signature(second)])
+        assert status == 200 and third["checked_by_oracle"] and signature(third) not in (signature(first), signature(second)), (status, third)
+
 for strategy in ("balanced", "explore"):
     status, history = run_plan("history-ba", math="basic", entry_year=2026, strategy=strategy)
     assert status == 200 and history["checked_by_oracle"], (strategy, status, history)
@@ -40,6 +50,9 @@ assert "FRE 115" in replaced["course_units"] and "SPA 115" not in replaced["cour
 
 status, conflict = run_plan(**base, move_course="FRE 115", move_term="1:Fall")
 assert status == 422 and "previous plan" in conflict["error"], (status, conflict)
+assert "Year 2 for beginning language" in conflict["reason"], conflict
+status, prereq = run_plan("economics-ba", math="basic", entry_year=2026, move_course="ECO 213", move_term="1:Fall")
+assert status == 422 and "needs ECO 113 in an earlier term" in prereq["reason"], (status, prereq)
 status, deadline = run_plan("economics-ba", major2="psychology-ba", math="basic", entry_year=2026, move_course="PSY 244", move_term="4:Fall")
-assert status == 422, (status, deadline)
+assert status == 422 and "end of Year 3" in deadline["reason"], (status, deadline)
 print("PASS compared plans, Year 2 French, checked move and replacement, and preserved-plan conflict")
