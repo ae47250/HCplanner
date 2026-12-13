@@ -142,7 +142,7 @@ def evidence_notes(c, kind, cal, ay):
         notes.append(f"NOT ON RECENT SCHEDULES: {c} is on neither the 2025-26 nor the 2026-27 Registrar schedule; this plan places it in {lab}. Confirm with the department that it will run.")
     return notes
 
-def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None, major_id=None, programs=(), done=(), start=0, done_units=0.0, late_out=None, done_times=None, sections_out=None, relax_standing=False, load_out=None, strategy="balanced", language_year=1, moves=(), dual_core=(), major_ids=()):
+def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None, major_id=None, programs=(), done=(), start=0, done_units=0.0, late_out=None, done_times=None, sections_out=None, relax_standing=False, load_out=None, strategy="balanced", language_year=1, moves=(), dual_core=(), major_ids=(), avoid_schedules=()):
     """taken: list of course codes; returns (rows, notes) or (None, notes) when no schedule exists.
     spread: {placeholder code: n} for unnamed items that are n terms of 0.25 unit (applied lessons, ensembles; catalogue p.142);
     each is split into n pieces "CODE (k/n)" placed in n different Fall/Winter terms, in order, from Year 1.
@@ -245,8 +245,30 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         moved, target = move.split("@", 1)
         y, kind = target.split(":", 1)
         t = (int(y) - 1) * 3 + {"Fall": 0, "Winter": 1, "Spring": 2}[kind]
-        if moved not in courses or t < start: return None, [f"{moved} cannot move to {target}."]
+        if moved not in courses: return None, [f"MOVE: {moved} is not in the remaining plan."]
+        if t < start: return None, [f"MOVE: Year {y} {kind} is before the next term you are planning."]
+        if moved in WL100 and language_year == 2 and terms[t][1] != 1:
+            return None, [f"MOVE: {moved} belongs in Year 2 because you chose Year 2 for beginning language."]
+        if not allowed(moved, t):
+            offered = acad_year(terms[t]) == KNOWN_AY and scheduled(moved) and terms[t][0] not in {NAMES[x] for x in S26.get(moved, [])}
+            deadline = next((r["by_year"] for r in ORD.get("major_deadlines", []) if moved in r["courses"] and set(major_ids or [major_id]) & set(r["majors"])), None)
+            why = ("is not offered then on the 2026-27 Registrar schedule" if offered else
+                   f"must be taken by the end of Year {deadline} for this major" if deadline and int(y) > deadline else
+                   "does not meet its term, year, or class-standing rule")
+            return None, [f"MOVE: {moved} {why}."]
+        for group in (prereq.get(moved) or {}).get("all_of", []):
+            if not any(p in done or (p in courses and any(allowed(p, earlier) for earlier in range(start, t))) for p in group):
+                need = group[0] if len(group) == 1 else "one of " + ", ".join(group)
+                return None, [f"MOVE: {moved} needs {need} in an earlier term; none can be taken before Year {y} {kind}."]
         P += z[moved, t] == 1
+    for row in avoid_schedules:
+        old = {}
+        for item in row:
+            c, target = item.rsplit("@", 1)
+            y, kind = target.split(":", 1)
+            old[c] = (int(y) - 1) * 3 + {"Fall": 0, "Winter": 1, "Spring": 2}[kind]
+        if len(row) == len(courses) and set(old) == set(courses):
+            P += pulp.lpSum(z[c, old[c]] for c in courses) <= len(courses) - 1
     if WL100 and language_year == 2 and start < 3:
         for c in WL100:
             for t in T:

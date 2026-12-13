@@ -222,6 +222,7 @@ async function handle(request) {
         replace_course: z.string().optional().describe("Course code to replace in an existing plan"),
         with_course: z.string().optional().describe("Replacement Hanover course code"),
         edits: z.array(z.object({move_course:z.string().optional(),move_term:z.string().optional(),replace_course:z.string().optional(),with_course:z.string().optional()})).max(20).optional().describe("Previously checked course edits to preserve when making another edit"),
+        avoid_schedules: z.array(z.array(z.string())).max(12).optional().describe("Previously shown course-to-term schedules to exclude when finding another valid plan for the same option"),
         minors: z.array(z.string()).max(2).optional().describe("Up to two minor ids from list_majors"),
         certificate: z.string().optional().describe("Certificate id from list_majors (optional)"),
         completed: z.string().max(600).optional().describe("Hanover course codes the student has completed or is taking now, comma separated, e.g. \"ECO 113, MAT 121, ENG 176\" (AP, dual or transfer credit only as the Hanover course it was accepted as)"),

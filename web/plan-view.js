@@ -83,11 +83,13 @@ body { margin:0; color:#19232d; background:#f4f6f8; font:16px/1.5 system-ui,-app
 .plan .group { break-inside:avoid; margin:0 0 12px; }
 .plan .cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }
 .plan .core-groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 18px; }
-.plan .cards .topline { flex-wrap:wrap; gap:2px 5px; }
+.plan .cards .topline { flex-wrap:nowrap; gap:3px; }
+.plan .cards .topline strong { white-space:nowrap; }
+.plan .cards .role { font-size:11px; }
 .plan .sections { order:3; } .plan .next { order:4; }
-.plan .cards .course { font-size:14px; margin:0; flex:0 1 auto; min-width:0; }
+.plan .cards .course { font-size:13px; margin:0; min-width:0; }
 .plan .cards .title { display:none; }
-.plan .cards .course,.plan .cards .course.dual { border:1px solid #b8c6d0; padding:4px 7px; }
+.plan .cards .course { border:1px solid #b8c6d0; padding:4px 7px; }
 .plan .warn { padding:9px 11px; margin:10px 0; font-size:14px; background:#fff5dc; border-left:3px solid #936309; border-radius:0; }
 .plan .notes { order:2; margin-top:24px; border-top:1px solid #cad2da; }
 .plan .notes ol { padding-left:23px; font-size:16px; }
@@ -101,6 +103,7 @@ body { margin:0; color:#19232d; background:#f4f6f8; font:16px/1.5 system-ui,-app
  .plan .schedule td { border:0; padding:5px 0; } .plan .schedule td::before { content:attr(data-term); display:block; font-weight:600; margin:4px 0; }
  .plan .schedule th:first-child { width:auto; margin-top:14px; } .plan .calendar { display:inline; margin-left:8px; }
 }
+@media screen and (max-width:400px) { .plan .cards { grid-template-columns:1fr; } }
 @page { size:Letter; margin:.3in; }
 @media print {
  body { background:white; font-size:11pt; } .toolbar,.screen-only { display:none!important; }
@@ -170,15 +173,15 @@ function noteGroups(planText) {
  function card(c,detail,compact=false) {
   const base=c.replace(/ \(\d+\/\d+\)$/,""), rr=[...(roles[base]||[])];
   if(!rr.length) rr.push(base==="FY 101"?"S":"F");
-  const main=rr.includes("C")?"C":rr[0], other=rr.find(r=>r!==main), sec=detail?.sections?.[c];
+  const main=rr.find(r=>["M","M1","M2"].includes(r))||(rr.includes("C")?"C":rr[0]), other=rr.includes("C")&&main!=="C"?"C":rr.find(r=>r!==main), sec=detail?.sections?.[c];
   const title=LABELS[base]?"":TITLES[base]||"";
   const piece=c.match(/ \(\d+\/(\d+)\)$/), unit=piece&&/ 9\d\d$/.test(base)?d.course_units?.[base]/Number(piece[1]):d.course_units?.[base];
   const canEdit=editable&&!compact&&c===base&&base!=="FY 101"&&/^[A-Z]{2,5} \d{3}[A-Z]?$/.test(base)&&!/ 9\d\d/.test(base);
-  return `<div class="course ${main.toLowerCase()}${other?" dual":""}"${other?` style="--other:${colors[other]||"#68717c"}"`:""}${canEdit?` data-course="${esc(base)}" tabindex="0" role="button" aria-pressed="false" draggable="true" aria-label="Move or replace ${esc(base)}"`:""} title="${esc(title)}"><span class="topline"><strong>${esc(shown(base))}${!compact&&unit!==undefined&&unit!==1?` <span class="unit">(${unit})</span>`:""}${c!==base?` ${esc(c.slice(base.length))}`:""}</strong><span class="role">${rr[0]==="S"?"":esc(rr.join("+"))}</span></span>${title?`<span class="title">${esc(title)}</span>`:""}${!compact&&detail?.labs?.has(c)?'<span class="unit">Includes a lab</span>':""}${sec&&!compact?`<span class="unit section-time">Section ${esc(sec)}</span>`:""}${done.has(base)?'<span class="unit">Already counted</span>':""}</div>`;
+  return `<div class="course ${main.toLowerCase()}${other&&!compact?" dual":""}"${other&&!compact?` style="--other:${colors[other]||"#68717c"}"`:""}${canEdit?` data-course="${esc(base)}" tabindex="0" role="button" aria-pressed="false" draggable="true" aria-label="Move or replace ${esc(base)}"`:""} title="${esc(title)}"><span class="topline"><strong>${esc(shown(base))}${!compact&&unit!==undefined&&unit!==1?` <span class="unit">(${unit})</span>`:""}${c!==base?` ${esc(c.slice(base.length))}`:""}</strong><span class="role">${rr[0]==="S"?"":esc(rr.join("+"))}</span></span>${title?`<span class="title">${esc(title)}</span>`:""}${!compact&&detail?.labs?.has(c)?'<span class="unit">Includes a lab</span>':""}${sec&&!compact?`<span class="unit section-time">Section ${esc(sec)}</span>`:""}${done.has(base)?'<span class="unit">Already counted</span>':""}</div>`;
  }
  const count=rows.reduce((s,t)=>s+t.free,0), gap=Math.max(0,Number(d.free_courses)||0), fraction=gap%1;
  let choiceIndex=0;
- const choice=()=>{const final=++choiceIndex===Math.ceil(gap)&&fraction>0;return `<div class="course f choice${final?" fraction":""}"><span class="topline"><strong>Your choice</strong><span class="role">1 unit</span></span><span class="title">${final?`Completes the remaining ${fraction} unit`:"Choose an elective course"}</span></div>`;};
+ const choice=()=>{const final=++choiceIndex===Math.ceil(gap)&&fraction>0;return `<div class="course f choice${final?" fraction":""}"><span class="topline"><strong>Your choice</strong><span class="role">1 unit</span></span>${final?`<span class="title">Completes the remaining ${fraction} unit</span>`:""}</div>`;};
  const years=[1,2,3,4].map(y=>{
   const yr=rows.filter(t=>t.year===y); if(!yr.length&&!away) return "";
   if(away&&y>=away.from&&y<=away.to) return y===away.from?`<tr><th scope="row">Years ${away.from}–${away.to}</th><td colspan="3">${esc(away.where)}: ${esc(away.text)}</td></tr>`:"";
@@ -189,7 +192,7 @@ function noteGroups(planText) {
  <div class="stats"><div class="stat"><strong>${rows.length?count:"—"}</strong>${upper?"Up to ":""}one-unit elective courses placed in this plan</div><div class="stat"><strong>${rows.length?Number((Number(d.units_used)+count).toFixed(2)):d.units_used} units</strong>${rows.length?"Planned total":"Required and credited units"} · 35-unit graduation minimum</div></div>
  <p class="muted">${esc(d.units_used)} units already allocated; ${esc(gap)} more units reach 35.${fraction?" The last elective is a full unit, not a fractional course.":""} Shared courses count once.</p>
  <div class="legend" aria-label="Course color and label key">${programs.map(p=>`<span class="key ${p.role.toLowerCase()}"><b>${p.role}</b> ${esc(p.name)}</span>`).join("")}<span class="key c"><b>C</b> Hanover Core</span><span class="key f"><b>F</b> Other course / preparation</span></div>
- <p class="muted">${d.major2?"M1+C":"M+C"} = major and Core: blue card, major-colored top and left. Dashed elective = full course filling a fractional gap.</p>
+ <p class="muted">${d.major2?"M1+C":"M+C"} = major and Core. In the term grid, the major-colored card has Core-colored top and left edges. Dashed elective = full course filling a fractional gap.</p>
     ${d.if_core_overlap_allowed ? `<div class="warn">Read the cautious way (a major or minor course does not also count for the Core), this plan ${Number(d.free_courses) < 0 ? "needs more than 35 units" : "does not fit in four years"}. If the Registrar allows a course to count for both, it leaves ${esc(d.if_core_overlap_allowed.free_courses)} classes of your choice${d.if_core_overlap_allowed.fits_four_years ? " and fits in four years" : ""}.${esc(noTerm(d.if_core_overlap_allowed.unplaced))} Ask your advisor which rule applies.</div>` : ""}
     ${(d.completed || []).length || d.transfer_units || (d.transfer_core || []).length ? `<div class="warn">Counted as done: ${esc([...new Set((d.completed || []).map(shown))].join(", ") || "none")}${d.transfer_units ? ` plus ${esc(d.transfer_units)} unit(s) of other credit` : ""}${(d.transfer_core || []).length ? `, and ${esc(d.transfer_core.length)} unit(s) of transfer credit filling Core areas (${esc(d.transfer_core.join(", "))})` : ""}. The plan below shows only what is still to take, and the number above counts only the choices you still have.</div>` : ""}
     ${ns.some((x) => /^Few courses entered: /.test(x)) ? `<div class="warn">${esc(ns.find((x) => /^Few courses entered: /.test(x)).replace(/^Few courses entered: /, ""))}</div>` : ""}
@@ -209,7 +212,7 @@ function noteGroups(planText) {
     ${d.certificate_name ? `<div class="warn">${esc(d.certificate_name.replace(" (certificate)", ""))} certificate: you must be accepted into the program, and it also needs co-curricular workshops and a paid internship, which are not in this plan.</div>` : ""}
     ${(() => { const nc = [...new Set(((d.plan_text || "").match(/No catalogue entry: [A-Z]{2,5} \d{3}/g) || []).map((x) => x.slice(20)))]; return nc.length ? `<div class="warn">${esc(nc.join(", "))} ${nc.length > 1 ? "have" : "has"} no course description in the 2026-27 catalogue. The plan counts ${nc.length > 1 ? "them" : "it"} as the program prints ${nc.length > 1 ? "them" : "it"}; ask the department what to take.</div>` : ""; })()}
 
- <h2>Courses by term</h2>${editable&&rows.length?`<div class="edit-controls"><p id="moveStatus" role="status">Select a course card, then choose a destination term. On a computer, you can also drag the card.</p><div id="replaceBox" hidden><label for="replaceWith">Replace <strong id="selectedCourseText"></strong> with another course</label><input id="replaceWith" type="text" maxlength="9" placeholder="FRE 115"><button id="replaceCourse" type="button">Check replacement</button></div></div>`:""}${rows.length?`<table class="schedule"><caption class="muted">Suggested order · units shown for part-unit courses</caption><thead><tr><th scope="col">Year</th><th scope="col">Fall</th><th scope="col">Winter</th><th scope="col">Spring / May</th></tr></thead><tbody>${years}</tbody></table>`:'<p class="warn">No four-year term schedule is available. See the advisor notes.</p>'}
+ <h2>Courses by term</h2>${editable&&rows.length?`<div class="edit-controls"><p id="moveStatus" role="status">Select a course card, then choose a destination term. On a computer, you can also drag the card.</p><button id="cancelSelection" type="button" hidden>Cancel selection</button><p id="moveError" class="edit-error" role="alert" hidden></p><div id="replaceBox" hidden><label for="replaceWith">Replace <strong id="selectedCourseText"></strong> with another course</label><input id="replaceWith" type="text" maxlength="9" placeholder="FRE 115"><button id="replaceCourse" type="button">Check replacement</button></div></div>`:""}${rows.length?`<table class="schedule"><caption class="muted">Suggested order · units shown for part-unit courses</caption><thead><tr><th scope="col">Year</th><th scope="col">Fall</th><th scope="col">Winter</th><th scope="col">Spring / May</th></tr></thead><tbody>${years}</tbody></table>`:'<p class="warn">No four-year term schedule is available. See the advisor notes.</p>'}
  ${left.length?`<h3>Not yet placed</h3><div class="cards">${left.map(c=>card(c)).join("")}</div>`:""}</section>
  <section class="notes"><h2>Notes for you and your advisor</h2>
       <p class="muted">The order of classes is a suggestion. Where the Core offers many choices, the class shown is one example.${/Core Knowledge area: no/.test(d.plan_text || "") ? " This number counts each class once; if the Registrar lets some classes count for both the major and the Core, you get a few more choices." : ""}</p>
