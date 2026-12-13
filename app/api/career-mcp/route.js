@@ -28,9 +28,12 @@ async function handle(request) {
       description: "Opens a card with a button that shows the student's finished career guide as a printable 2-page page.",
       inputSchema: toolSchema, annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
       _meta: { ui: { resourceUri: URI }, "openai/outputTemplate": URI }
-    }, async guide => !guideSchema.safeParse(guide).success
-      ? { isError: true, content: [{ type: "text", text: PRINT_ERROR }] }
-      : { content: [{ type: "text", text: "Print view ready." }], structuredContent: { guide, print_url: `${origin}/career-print` } });
+    }, async guide => {
+      const result = guideSchema.safeParse(guide);
+      return !result.success
+        ? { isError: true, content: [{ type: "text", text: PRINT_ERROR + result.error.issues.map(issue => issue.message).join("; ") }] }
+        : { content: [{ type: "text", text: "Print view ready." }], structuredContent: { guide, print_url: `${origin}/career-print` } };
+    });
   }, { serverInfo, instructions, telemetry: false, verboseLogs: false });
   return handler(request);
 }

@@ -6,19 +6,33 @@ export const toolSchema = z.object({
   top_two: z.array(z.object({ fit, title: string, work: string, why: string, watch: string, titles: string, skills: string, sources })),
   marketable_skills: string, skills_to_add: string, search_terms: z.array(string), next_steps: z.array(string), source_notes: string
 });
-export const PRINT_ERROR = "Guide too long for the print link. Shorten it and call again.";
-export const guideSchema = toolSchema.refine(g => {
-  const length = s => Array.from(s).length, within = (s, n) => length(s) <= n;
-  const validSources = ss => ss.length === 1 && ss.every(s => within(s.label, 80) && within(s.url, 300) && z.url().safeParse(s.url).success && /^https:\/\//.test(s.url));
-  return within(g.profile, 300) && g.careers.length >= 4 && g.careers.length <= 5
-    && g.careers.every(c => within(c.title, 80) && within(c.summary, 320) && validSources(c.sources))
-    && g.careers.reduce((n, c) => n + length(c.summary), 0) <= 1200
-    && g.top_two.length === 2 && g.top_two.every(o => within(o.title, 80) && [o.work, o.why, o.watch, o.titles, o.skills].every(s => within(s, 170)) && validSources(o.sources))
-    && within(g.marketable_skills, 200) && within(g.skills_to_add, 200)
-    && g.search_terms.length <= 10 && g.search_terms.every(s => within(s, 30))
-    && g.next_steps.length === 3 && g.next_steps.every(s => within(s, 170))
-    && within(g.source_notes, 280) && JSON.stringify(g).length <= 12000;
-}, { message: PRINT_ERROR });
+export const PRINT_ERROR = "Guide too long for the print link. ";
+export const guideSchema = toolSchema.superRefine((g, ctx) => {
+  const length = s => Array.from(s).length;
+  const issue = message => ctx.addIssue({ code: "custom", message });
+  const limit = (value, max, field) => { if (length(value) > max) issue(`${field} is over ${max} characters`); };
+  if (g.careers.length < 4 || g.careers.length > 5) issue("careers must contain 4 or 5 cards");
+  if (g.top_two.length !== 2) issue("top_two must contain 2 cards");
+  for (const [group, cards] of [["careers", g.careers], ["top_two", g.top_two]]) cards.forEach((card, i) => {
+    const field = `${group}[${i}]`;
+    limit(card.title, 80, `${field}.title`);
+    if (group === "careers") limit(card.summary, 320, `${field}.summary`);
+    else for (const key of ["work", "why", "watch", "titles", "skills"]) limit(card[key], 170, `${field}.${key}`);
+    if (card.sources.length !== 1) issue(`${field}.sources must contain exactly 1 source`);
+    card.sources.forEach((source, j) => {
+      limit(source.label, 80, `${field}.sources[${j}].label`);
+      limit(source.url, 300, `${field}.sources[${j}].url`);
+      if (!z.url().safeParse(source.url).success || !/^https:\/\//.test(source.url)) issue(`${field}.sources[${j}].url must be a valid HTTPS URL`);
+    });
+  });
+  if (g.careers.reduce((n, c) => n + length(c.summary), 0) > 1200) issue("career summaries together are over 1200 characters");
+  for (const [key, max] of [["profile", 300], ["marketable_skills", 200], ["skills_to_add", 200], ["source_notes", 280]]) limit(g[key], max, key);
+  if (g.search_terms.length > 10) issue("search_terms contains more than 10 terms");
+  g.search_terms.forEach((term, i) => limit(term, 30, `search_terms[${i}]`));
+  if (g.next_steps.length !== 3) issue("next_steps must contain 3 steps");
+  g.next_steps.forEach((step, i) => limit(step, 170, `next_steps[${i}]`));
+  if (JSON.stringify(g).length > 12000) issue("encoded guide JSON is over 12000 characters");
+});
 const escape = value => value.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 export function fillGuide(templateText, guide) {
   const g = guideSchema.parse(guide), slots = {};
