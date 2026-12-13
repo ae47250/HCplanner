@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Your Econ Career Launch Plan</title>
+<style>
+:root{
+  --urveska-navy:#0a2d5c;
+  --urveska-blue:#124b87;
+  --urveska-cyan:#43c6d8;
+  --urveska-gold:#e3c477;
+  --ink:#18283a;
+  --muted:#5a6878;
+  --paper:#f3f6fa;
+  --line:#d9e2ec;
+  --white:#ffffff;
+  --best-bg:#dff5e9;
+  --best-ink:#145338;
+  --look-bg:#fff0c7;
+  --look-ink:#684a00;
+  --stretch-bg:#fbe7e7;
+  --stretch-ink:#842d2d;
+  /* Print-safe footer geometry. Keep these values in sync. */
+  --page-side-padding:.44in;
+  --page-footer-bottom:.30in;
+  --page-footer-reserve:.66in;
+  /* 1px short of the paper box: kills rounding-induced blank pages. */
+  --page-height:calc(11in - 1px);
+}
+@page{size:8.5in 11in;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{background:#e8eef4}
+body{margin:0;font-family:Arial,"Helvetica Neue",Helvetica,"Liberation Sans",Arimo,"Nimbus Sans",sans-serif;color:var(--ink);background:#e8eef4;font-size:11pt;line-height:1.3}
+a{color:var(--urveska-navy)}
+a:focus-visible{outline:3px solid var(--urveska-gold);outline-offset:3px}
+.skip-link{position:fixed;left:12px;top:-60px;z-index:1000;background:var(--white);color:var(--urveska-navy);padding:8px 12px;border:2px solid var(--urveska-navy);border-radius:8px;font-weight:700}
+.skip-link:focus{top:12px}
+.page{position:relative;width:8.5in;height:var(--page-height);min-height:var(--page-height);margin:18px auto;padding:.34in var(--page-side-padding) var(--page-footer-reserve);background:var(--white);box-shadow:0 8px 28px #0a2d5c22;break-after:page;page-break-after:always}
+.page:last-of-type{break-after:auto;page-break-after:auto}
+.banner{position:relative;overflow:hidden;margin:0 0 .13in;padding:14px 20px 13px;border-radius:16px;background:linear-gradient(135deg,var(--urveska-navy),var(--urveska-blue));color:var(--white)}
+.banner:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--urveska-gold),var(--urveska-cyan))}
+.eyebrow{margin:0 0 3px;font-size:7.8pt;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#e8f1fb}
+.banner h1,.banner .banner-title{margin:0 0 3px;font-size:20pt;line-height:1.04;letter-spacing:.1px;font-weight:700;color:var(--white)}
+.banner p{margin:2px 0;font-size:9.5pt}
+h2{margin:8px 0 4px;padding-bottom:3px;border-bottom:2px solid var(--line);color:var(--urveska-navy);font-size:12.6pt;line-height:1.12}
+h3{margin:0 0 3px;color:var(--urveska-navy);font-size:11.5pt;line-height:1.17}
+p{margin:2px 0;orphans:2;widows:2}
+.small{font-size:9pt;color:var(--muted)}
+.note{margin:6px 0 2px;padding:6px 8px;border-left:4px solid var(--urveska-cyan);border-radius:8px;background:#edf7fa;font-size:9.5pt;font-weight:700;color:var(--urveska-navy)}
+.grid{display:flex;gap:7px}.grid>.card{flex:1 1 0;min-width:0}
+.card{break-inside:avoid;page-break-inside:avoid;margin:3px 0;padding:8px 9px;border:1px solid var(--line);border-radius:11px;background:var(--white)}
+.career-card p{font-size:10.5pt}.option-card p{font-size:10.5pt}
+.fit{display:inline-block;margin:0 0 4px;padding:2px 6px;border-radius:999px;font-size:8.5pt;font-weight:800;letter-spacing:.3px;text-transform:uppercase;background:var(--best-bg);color:var(--best-ink)}
+.fit.look{background:var(--look-bg);color:var(--look-ink)}
+.fit.stretch{background:var(--stretch-bg);color:var(--stretch-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{display:inline-block;padding:3px 7px;border-radius:999px;background:#edf1f6;font-size:9pt;font-weight:700;color:#27384a}
+.source-row{margin-top:3px}
+.src{display:inline-block;margin:3px 5px 0 0;border-radius:8px;text-decoration:none;font-weight:700}
+.src{padding:4px 7px;background:#edf1f6;color:var(--urveska-navy);font-size:9pt}
+
+.steps{display:flex;gap:6px}.steps>.step{flex:1 1 0;min-width:0}
+.step{break-inside:avoid;padding:7px 8px;border-top:3px solid var(--urveska-gold);border-radius:9px;background:#f2f6fa;font-size:9pt}
+.step h3{font-size:10pt}
+.brand-footer{position:absolute;left:var(--page-side-padding);right:var(--page-side-padding);bottom:var(--page-footer-bottom);min-height:.18in;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:3px;color:var(--muted);font-size:8.5pt;line-height:1}
+.disclaimer{display:block;margin:0;max-width:6.25in;color:#b00020;font-size:8.5pt;font-weight:700;line-height:1.15;overflow:visible}
+.urveska-mark{display:flex;flex-direction:column;justify-content:center;gap:2px;width:16px;height:13px}.urveska-mark span{display:block;height:2.6px;border-radius:1.3px;background:var(--urveska-gold)}.urveska-mark span:nth-child(1){width:16px}.urveska-mark span:nth-child(2){width:12px}.urveska-mark span:nth-child(3){width:16px}
+.career-stack{display:flex;flex-direction:column;gap:5px}
+.career-stack .career-card{display:flex;gap:10px;align-items:flex-start;margin:0;padding:7px 9px}
+.career-stack .career-card .fit{flex:0 0 88px;margin-top:1px}
+.career-stack .career-card .career-body{flex:1 1 0;min-width:0}
+.career-stack .career-card h3{font-size:11.5pt}
+.option-card{padding:8px 9px}
+@media screen and (max-width:760px){
+  html,body{background:var(--white)}
+  .page{width:auto;height:auto;min-height:auto;margin:0;padding:20px 18px 62px;box-shadow:none}
+  html,body{font-size:9.4pt}
+  .grid,.steps{flex-direction:column}
+  .career-stack .career-card{display:block}
+  .banner{border-radius:14px}
+  .banner h1,.banner .banner-title{font-size:21pt}
+  .brand-footer{left:18px;right:18px;bottom:10px}
+}
+@media print{
+  html,body{width:8.5in;background:var(--white)}
+  .skip-link{display:none!important}
+  .page{margin:0;box-shadow:none}
+  .src{color:var(--urveska-navy)}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to career guide</a>
+<main id="main-content">
+
+<!-- PAGE 1: ALWAYS KEEP. Replace placeholders only. Keep 4-5 career cards; remove the unused optional card. -->
+<section class="page" data-template-page="overview">
+  <header class="banner">
+    <p class="eyebrow">Economics | Senior Career Guide</p>
+    <h1>Your Econ Career Launch Plan</h1>
+    <p>Career paths based on your interests, strengths, and preferred workday</p>
+  </header>
+
+  <section aria-labelledby="told-heading">
+    <h2 id="told-heading">What You Told Me</h2>
+    <p>{{STUDENT_PROFILE}}</p>
+    <p class="note">This is not a forever-career decision. These are practical places to start based on what you told me.</p>
+  </section>
+
+  <section aria-labelledby="fit-heading">
+    <h2 id="fit-heading">Career Paths at a Glance</h2>
+    <div class="career-stack" data-repeat="career-card">
+      <article class="card career-card" data-career-index="1"><span class="fit {{CAREER_1_FIT_CLASS}}">{{CAREER_1_FIT}}</span><div class="career-body"><h3>{{CAREER_1_TITLE}}</h3><p>{{CAREER_1_SUMMARY}}</p><div class="source-row">{{CAREER_1_SOURCE_BUTTONS}}</div></div></article>
+      <article class="card career-card" data-career-index="2"><span class="fit {{CAREER_2_FIT_CLASS}}">{{CAREER_2_FIT}}</span><div class="career-body"><h3>{{CAREER_2_TITLE}}</h3><p>{{CAREER_2_SUMMARY}}</p><div class="source-row">{{CAREER_2_SOURCE_BUTTONS}}</div></div></article>
+      <article class="card career-card" data-career-index="3"><span class="fit {{CAREER_3_FIT_CLASS}}">{{CAREER_3_FIT}}</span><div class="career-body"><h3>{{CAREER_3_TITLE}}</h3><p>{{CAREER_3_SUMMARY}}</p><div class="source-row">{{CAREER_3_SOURCE_BUTTONS}}</div></div></article>
+      <article class="card career-card" data-career-index="4"><span class="fit {{CAREER_4_FIT_CLASS}}">{{CAREER_4_FIT}}</span><div class="career-body"><h3>{{CAREER_4_TITLE}}</h3><p>{{CAREER_4_SUMMARY}}</p><div class="source-row">{{CAREER_4_SOURCE_BUTTONS}}</div></div></article>
+      <!-- OPTIONAL CAREER CARD 5: remove entire article if unused. -->
+      <article class="card career-card" data-career-index="5"><span class="fit {{CAREER_5_FIT_CLASS}}">{{CAREER_5_FIT}}</span><div class="career-body"><h3>{{CAREER_5_TITLE}}</h3><p>{{CAREER_5_SUMMARY}}</p><div class="source-row">{{CAREER_5_SOURCE_BUTTONS}}</div></div></article>
+    </div>
+  </section>
+
+  <footer class="brand-footer" aria-label="Disclaimer and Urveska">
+    <p class="disclaimer">DISCLAIMER: AI-generated career guidance may contain errors. Verify important information before making career decisions.</p>
+    <span class="urveska-mark" role="img" aria-label="Urveska"><span></span><span></span><span></span></span>
+  </footer>
+</section>
+
+<!-- PAGE 2: ALWAYS KEEP. -->
+<section class="page" data-template-page="next-steps">
+  <header class="banner"><p class="eyebrow">Economics | Senior Career Guide</p><p class="banner-title">Your Econ Career Launch Plan</p><p>Your strongest options and practical next steps</p></header>
+
+  <section aria-labelledby="top-two-heading">
+    <h2 id="top-two-heading">A Closer Look at Your Top Two</h2>
+    <div class="grid">
+      <article class="card option-card"><span class="fit {{OPTION_1_FIT_CLASS}}">{{OPTION_1_FIT}}</span><h3>{{OPTION_1_TITLE}}</h3><p><strong>What you would actually do:</strong> {{OPTION_1_WORK}}</p><p><strong>Why it fits you:</strong> {{OPTION_1_WHY}}</p><p><strong>What might not fit:</strong> {{OPTION_1_WATCH}}</p><p><strong>Related titles to explore:</strong> {{OPTION_1_TITLES}}</p><p><strong>Useful skills:</strong> {{OPTION_1_SKILLS}}</p><div class="source-row">{{OPTION_1_SOURCE_BUTTONS}}</div></article>
+      <article class="card option-card"><span class="fit {{OPTION_2_FIT_CLASS}}">{{OPTION_2_FIT}}</span><h3>{{OPTION_2_TITLE}}</h3><p><strong>What you would actually do:</strong> {{OPTION_2_WORK}}</p><p><strong>Why it fits you:</strong> {{OPTION_2_WHY}}</p><p><strong>What might not fit:</strong> {{OPTION_2_WATCH}}</p><p><strong>Related titles to explore:</strong> {{OPTION_2_TITLES}}</p><p><strong>Useful skills:</strong> {{OPTION_2_SKILLS}}</p><div class="source-row">{{OPTION_2_SOURCE_BUTTONS}}</div></article>
+    </div>
+  </section>
+
+  <section aria-labelledby="bring-heading">
+    <h2 id="bring-heading">What You Already Bring</h2>
+    <div class="card"><p><strong>Marketable now:</strong> {{MARKETABLE_SKILLS}}</p><p><strong>Worth adding:</strong> {{SKILLS_TO_ADD}}</p></div>
+  </section>
+
+  <section aria-labelledby="search-heading">
+    <h2 id="search-heading">Titles to Explore</h2>
+    <div class="chips">{{SEARCH_TERM_CHIPS}}</div>
+  </section>
+
+  <section aria-labelledby="steps-heading">
+    <h2 id="steps-heading">What to Do Next</h2>
+    <div class="steps">
+      <article class="step"><h3>1. Explore a Path</h3><p>{{NEXT_STEP_1}}</p></article>
+      <article class="step"><h3>2. Build Evidence</h3><p>{{NEXT_STEP_2}}</p></article>
+      <article class="step"><h3>3. Make One Contact</h3><p>{{NEXT_STEP_3}}</p></article>
+    </div>
+  </section>
+
+  <section aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Source Notes</h2>
+    <p class="small">{{SOURCE_NOTES}}</p>
+  </section>
+
+  <footer class="brand-footer" aria-label="Disclaimer and Urveska">
+    <p class="disclaimer">DISCLAIMER: AI-generated career guidance may contain errors. Verify important information before making career decisions.</p>
+    <span class="urveska-mark" role="img" aria-label="Urveska"><span></span><span></span><span></span></span>
+  </footer>
+</section>
+
+</main>
+
+</body>
+</html>

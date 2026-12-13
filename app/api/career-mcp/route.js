@@ -1,0 +1,40 @@
+import { createMcpHandler } from "mcp-handler";
+import { checkRateLimit } from "@vercel/firewall";
+import { guideSchema, toolSchema, PRINT_ERROR } from "../../../web/career-fill.js";
+import { WIDGET_HTML } from "./widget-html.js";
+const URI = "ui://career-guide/print-v1.html", MIME = "text/html;profile=mcp-app";
+const instructions = "Use open_print_view to open a printable view of the student's finished career guide.";
+const serverInfo = { name: "career-guide", version: "0.1.0" };
+export const runtime = "nodejs";
+export const maxDuration = 30;
+async function handle(request) {
+  try {
+    const { rateLimited } = await checkRateLimit("career-mcp", { request, timeout: 2000 });
+    if (rateLimited) return Response.json({ error: "Too many requests. Try again shortly." }, { status: 429 });
+  } catch { /* No rule configured: allow, as in HCplanner. */ }
+  try {
+    if (request.method === "POST") {
+      const d = await request.clone().json();
+      if (d && !Array.isArray(d) && d.method === "server/discover") return Response.json({ jsonrpc: "2.0", id: d.id, result: {
+        supportedVersions: ["2026-07-28"], capabilities: { tools: { listChanged: true }, resources: {} }, instructions,
+        _meta: { "io.modelcontextprotocol/serverInfo": serverInfo }, ttlMs: 0, cacheScope: "private", resultType: "complete"
+      } });
+    }
+  } catch {}
+  const origin = new URL(request.url).origin;
+  const handler = createMcpHandler(server => {
+    server.registerResource("career-card", URI, { mimeType: MIME }, async () => ({ contents: [{ uri: URI, mimeType: MIME, text: WIDGET_HTML, _meta: { ui: { prefersBorder: true } } }] }));
+    server.registerTool("open_print_view", {
+      description: "Opens a card with a button that shows the student's finished career guide as a printable 2-page page.",
+      inputSchema: toolSchema, annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+      _meta: { ui: { resourceUri: URI }, "openai/outputTemplate": URI }
+    }, async guide => {
+      const result = guideSchema.safeParse(guide);
+      return !result.success
+        ? { isError: true, content: [{ type: "text", text: PRINT_ERROR + result.error.issues.map(issue => issue.message).join("; ") }] }
+        : { content: [{ type: "text", text: "Print view ready." }], structuredContent: { guide, print_url: `${origin}/career-print` } };
+    });
+  }, { serverInfo, instructions, telemetry: false, verboseLogs: false });
+  return handler(request);
+}
+export { handle as GET, handle as POST };
