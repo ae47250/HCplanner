@@ -28,7 +28,8 @@ class handler(BaseHTTPRequestHandler):
                                 hanover_start=p.get("hanover_start"), transfer_core=p.get("transfer_core"), transfer_courses=p.get("transfer_courses"),
                                 major2=p.get("major2"), track2=p.get("track2"), language=p.get("language"), language_year=p.get("language_year"),
                                 strategy=p.get("strategy") or "balanced", move_course=p.get("move_course"), move_term=p.get("move_term"),
-                                replace_course=p.get("replace_course"), with_course=p.get("with_course"), edits=p.get("edits"))
+                                replace_course=p.get("replace_course"), with_course=p.get("with_course"), edits=p.get("edits"),
+                                avoid_schedules=p.get("avoid_schedules"))
         self._send(status, body)
 
     def do_GET(self):
