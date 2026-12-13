@@ -10,7 +10,7 @@ const repeat=(n,label='')=>(label+' '+'wide words '.repeat(n)).slice(0,n);
 const source=i=>({label:repeat(80,`O*NET source ${i}`),url:'https://example.org/'+'a'.repeat(280)});
 function maximum(count) {
  const career=i=>({fit:'Best fit',title:repeat(80,`Career ${i+1}`),summary:repeat(1200/count,`Summary ${i+1}`),sources:[source(`career ${i+1}`)]});
- const top=i=>({fit:'Best fit',title:repeat(80,`Top ${i+1}`),work:repeat(170,`Work ${i+1}`),why:repeat(170,`Why ${i+1}`),watch:repeat(170,`Watch ${i+1}`),titles:repeat(170,`Titles ${i+1}`),skills:repeat(170,`Skills ${i+1}`),sources:[source(`top ${i+1}`)]});
+ const top=i=>({fit:'Best fit',title:repeat(80,`Top ${i+1}`),work:repeat(170,`Work ${i+1}`),why:repeat(260,`Why ${i+1}`),watch:repeat(170,`Watch ${i+1}`),skills:repeat(170,`Skills ${i+1}`),sources:[source(`top ${i+1}`)]});
  return {profile:repeat(300,'Profile'),careers:Array.from({length:count},(_,i)=>career(i)),top_two:[top(0),top(1)],marketable_skills:repeat(200,'Marketable skills'),skills_to_add:repeat(200,'Skills to add'),search_terms:Array.from({length:10},(_,i)=>repeat(30,`Search title ${i+1}`)),next_steps:Array.from({length:3},(_,i)=>repeat(170,`Next step ${i+1}`)),source_notes:repeat(280,'Source notes')};
 }
 const bothTall=maximum(4);
@@ -18,7 +18,7 @@ bothTall.marketable_skills=repeat(100,'Marketable skills');
 bothTall.next_steps=[115,115,110].map((n,i)=>repeat(n,`Next step ${i+1}`));
 bothTall.search_terms=Array.from('abcdefghij');bothTall.source_notes=repeat(50,'Source notes');
 const oneTall=maximum(4);
-for(const key of ['title','work','why','watch','titles','skills']) oneTall.top_two[1][key]='x';
+for(const key of ['title','work','why','watch','skills']) oneTall.top_two[1][key]='x';
 const cases=[['finance-original',original],['four-at-limits',maximum(4)],['five-at-limits',maximum(5)],['both-options-tall',bothTall],['one-option-tall',oneTall]];
 const squash=s=>s.replace(/\s+/g,'').replace(/\u00ad/g,'');
 for(const [name,g] of cases) {
@@ -32,7 +32,7 @@ for(const [name,g] of cases) {
 const invalid=[
  g=>g.profile+='x',g=>g.careers[0].summary+='x'.repeat(321-g.careers[0].summary.length),
  g=>g.careers[0].summary+='x',g=>g.careers[0].title+='x',g=>g.top_two[0].title+='x',g=>g.top_two[0].work+='x',
- g=>g.top_two[0].why+='x',g=>g.top_two[0].watch+='x',g=>g.top_two[0].titles+='x',g=>g.top_two[0].skills+='x',
+ g=>g.top_two[0].why+='x',g=>g.top_two[0].watch+='x',g=>g.top_two[0].skills+='x',
  g=>g.marketable_skills+='x',g=>g.skills_to_add+='x',g=>g.next_steps[0]+='x',g=>g.source_notes+='x',
  g=>g.search_terms[0]+='x',g=>g.search_terms.push('extra'),g=>g.careers[0].sources[0].label+='x',g=>g.careers[0].sources[0].url+='x',
  g=>g.careers[0].sources.push(source('extra')),g=>g.careers.push(g.careers[0],g.careers[0]),g=>g.top_two.push(g.top_two[0]),
@@ -44,7 +44,7 @@ const expected=[
  ['profile is over 300 characters'],
  ['careers[0].summary is over 320 characters','career summaries together are over 1200 characters'],
  ['career summaries together are over 1200 characters'],['careers[0].title is over 80 characters'],['top_two[0].title is over 80 characters'],
- ...['work','why','watch','titles','skills'].map(key=>[`top_two[0].${key} is over 170 characters`]),
+ ...['work','why','watch','skills'].map(key=>[`top_two[0].${key} is over ${key==='why'?260:170} characters`]),
  ['marketable_skills is over 200 characters'],['skills_to_add is over 200 characters'],['next_steps[0] is over 170 characters'],['source_notes is over 280 characters'],
  ['search_terms[0] is over 30 characters'],['search_terms contains more than 10 terms'],['careers[0].sources[0].label is over 80 characters'],['careers[0].sources[0].url is over 300 characters'],
  ['careers[0].sources must contain exactly 1 source'],['careers must contain 4 or 5 cards','career summaries together are over 1200 characters'],['top_two must contain 2 cards'],['encoded guide JSON is over 12000 characters'],
@@ -88,7 +88,7 @@ if(process.argv.includes('--print')) {
   assert.match(info,/Pages:\s+2\b/,name+': page count');assert.match(info,/Page size:\s+612 x 792 pts \(letter\)/);
   const page1=squash(pages[0]),page2=squash(pages[1]),all=page1+page2;
   for(const c of g.careers) for(const t of [c.title,c.summary,c.sources[0].label]) assert.ok(page1.includes(squash(t)),name+': page 1 lost '+t.slice(0,40));
-  for(const o of g.top_two) for(const t of [o.title,o.work,o.why,o.watch,o.titles,o.skills,o.sources[0].label]) assert.ok(page2.includes(squash(t)),name+': page 2 lost '+t.slice(0,40));
+  for(const o of g.top_two) for(const t of [o.title,o.work,o.why,o.watch,o.skills,o.sources[0].label]) assert.ok(page2.includes(squash(t)),name+': page 2 lost '+t.slice(0,40));
   for(const t of [g.profile,g.marketable_skills,g.skills_to_add,...g.search_terms,...g.next_steps,g.source_notes]) assert.ok(all.includes(squash(t)),name+': lost '+t.slice(0,40));
   const xml=execFileSync('pdftotext',['-bbox',file,'-'],{encoding:'utf8'});
   for(const page of xml.match(/<page\b[^>]*>[\s\S]*?<\/page>/g)||[]) {
