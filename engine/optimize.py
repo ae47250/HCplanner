@@ -939,6 +939,7 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
     _major_set = [c for c in taken if sum(v.value() for (cc, _), v in list(m.items()) + (list(MM[-1].items()) if MAJOR2 else []) if cc == c) > 0.5]  # both majors
     _dual_core = [c for c, u, ms, ks, sk, conf in rows if c in _major_set and (ks or sk)]  # actual selected major + Core roles, not merely catalogue eligibility
+    _core_only = [c for c, u, ms, ks, sk, conf in rows if c not in _major_set and (ks or sk)]
     _major_ids = [major.get("id")] + ([MAJOR2.get("id")] if MAJOR2 else [])
     _rec2 = json.load(open("data/2026-27/major-recommended.json")).get(MAJOR2.get("id"), {}).get("courses", []) if MAJOR2 else []
     _schedule_rec = [c for c in set(_REC + _rec2) if c in _major_set]
@@ -952,7 +953,7 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     _total = 35 - EXTRA + sum(units(c_) * (n_ - 1) for c_, n_ in REPEAT.items())
     from termsched import HAS_LAB as _HAS_LAB
     SECS = {}  # 2026-27 terms: the chosen section (and lab) of each course, no two at the same time
-    _edit = dict(strategy=next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--strategy=")), "balanced"), language_year=int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--language-year=")), 1)), moves=[a.split("=", 1)[1] for a in sys.argv if a.startswith("--move=")], dual_core=_dual_core, major_ids=_major_ids, avoid_schedules=[json.loads(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--avoid-schedule=")])
+    _edit = dict(strategy=next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--strategy=")), "balanced"), language_year=int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--language-year=")), 1)), moves=[a.split("=", 1)[1] for a in sys.argv if a.startswith("--move=")], dual_core=_dual_core, core=_core_only, major_ids=_major_ids, avoid_schedules=[json.loads(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--avoid-schedule=")])
     sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, _schedule_rec, _wl, _w1, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=SECS, load_out=LOAD_OUT, **_edit)
     if sched_rows is None:  # try again with heavier terms, which the catalogue allows with the advisor's approval (p.14)
         _s2 = {}

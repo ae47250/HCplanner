@@ -229,9 +229,10 @@ const scheduleSignature=p=>(p.terms||[]).flatMap(t=>(t.courses||[]).map(c=>`${c}
 function optionSummary(p) {
   if (p.error) return esc(p.error);
   const major=new Set((p.programs||[]).filter(pr=>pr.role==="M1"||pr.role==="M2").flatMap(pr=>pr.groups||[]).flatMap(g=>g.courses||[]));
+  const core=new Set((p.core_groups||[]).flatMap(g=>g.courses||[]).filter(c=>!major.has(c)));
   const choices=(p.terms||[]).reduce((n,t)=>n+(t.free||0),0);
-  const years=[1,2,3,4].map(y=>{const ts=(p.terms||[]).filter(t=>t.year===y);return `Year ${y}: ${ts.flatMap(t=>t.courses||[]).filter(c=>major.has(c.replace(/ \(\d+\/\d+\)$/,""))).length} major · ${ts.reduce((n,t)=>n+(t.free||0),0)} choice courses`;});
-  const total=p.free_courses<0?`${-p.free_courses} units over 35`:`${choices} full-course choices · ${p.free_courses} units needed to reach 35`;
+  const years=[1,2,3,4].map(y=>{const ts=(p.terms||[]).filter(t=>t.year===y), courses=ts.flatMap(t=>t.courses||[]).map(c=>c.replace(/ \(\d+\/\d+\)$/,"")), m=courses.filter(c=>major.has(c)).length, k=courses.filter(c=>core.has(c)).length, f=ts.reduce((n,t)=>n+(t.free||0),0);return `Year ${y}: ${m} major${k?` · ${k} Core`:""}${f?` · ${f} choice course${f===1?"":"s"}`:""}`;});
+  const total=p.free_courses<0?`${-p.free_courses} units over 35`:`${choices} courses of your choice (${p.free_courses} units to reach 35)`;
   return `${esc(total)}<br>${years.map(esc).join("<br>")}`;
 }
 function exploreProblem() {
@@ -254,7 +255,7 @@ function render() {
   showForm(false);
   $("edit").onclick=e=>{e.preventDefault();showForm(true);};
   const labels=["Balanced", "Explore the major"];
-  const cards=options.map((p,i)=>{const error=p.error||(i===1&&exploreError);return `<div class="option-panel"><button class="option ${i===chosen?"active":""}" data-option="${i}" ${error?"disabled":""}><strong>${labels[i]}</strong><span>${error?esc(error):optionSummary(p)}</span></button><button type="button" class="regenerate" data-regen="${i}" aria-label="Regenerate ${labels[i]} plan" ${error||!scheduleSignature(p).length||optionBusy[i]||optionHistory[i].length>=12?"disabled":""}>Regenerate plan</button><span class="regen-status" role="status">${esc(regenMessage[i])}</span></div>`;}).join("");
+  const cards=options.map((p,i)=>{const error=p.error||(i===1&&exploreError), description=i?"Plans fewer major classes this year than Balanced. Classes that need another class first are scheduled later.":(p.terms||[]).length>2?"Spreads the required classes you still need across the years before you graduate.":"";return `<div class="option-panel"><button class="option ${i===chosen?"active":""}" data-option="${i}" ${error?"disabled":""}><strong>${labels[i]}</strong><span>${error?esc(error):`${description?`${esc(description)}<br>`:""}${optionSummary(p)}`}</span></button><button type="button" class="regenerate" data-regen="${i}" aria-label="Regenerate ${labels[i]} plan" ${error||!scheduleSignature(p).length||optionBusy[i]||optionHistory[i].length>=12?"disabled":""}>Regenerate plan</button><span class="regen-status" role="status">${esc(regenMessage[i])}</span></div>`;}).join("");
   $("out").innerHTML=`<h2>Compare your plans</h2><div class="options">${cards}</div><p class="muted">Both options use the same academic requirements. Choose one to inspect, edit or print.</p><div class="toolbar"><button id="export-plan">Open print / PDF view</button><span id="export-status" role="status"></span></div>`+renderPlan(d,{...baseArgs,strategy:chosen?"explore":"balanced"},true);
   root.querySelectorAll("[data-option]").forEach(b=>b.onclick=()=>{chosen=Number(b.dataset.option);render();});
   root.querySelectorAll("[data-regen]").forEach(button=>button.onclick=async()=>{

@@ -142,7 +142,7 @@ def evidence_notes(c, kind, cal, ay):
         notes.append(f"NOT ON RECENT SCHEDULES: {c} is on neither the 2025-26 nor the 2026-27 Registrar schedule; this plan places it in {lab}. Confirm with the department that it will run.")
     return notes
 
-def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None, major_id=None, programs=(), done=(), start=0, done_units=0.0, late_out=None, done_times=None, sections_out=None, relax_standing=False, load_out=None, strategy="balanced", language_year=1, moves=(), dual_core=(), major_ids=(), avoid_schedules=()):
+def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None, major_id=None, programs=(), done=(), start=0, done_units=0.0, late_out=None, done_times=None, sections_out=None, relax_standing=False, load_out=None, strategy="balanced", language_year=1, moves=(), dual_core=(), core=(), major_ids=(), avoid_schedules=()):
     """taken: list of course codes; returns (rows, notes) or (None, notes) when no schedule exists.
     spread: {placeholder code: n} for unnamed items that are n terms of 0.25 unit (applied lessons, ensembles; catalogue p.142);
     each is split into n pieces "CODE (k/n)" placed in n different Fall/Winter terms, in order, from Year 1.
@@ -451,25 +451,52 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         P += s4 >= want4 - yr_count[3]
         pace.append(3.0 * s4)
         total_major = sum(uni[c] for c in M)
-        avg = total_major / len(active_years)
-        first_target = max(1, int(avg) - 1) if strategy == "explore" else avg
-        targets = ([first_target] + [(total_major - first_target) / (len(active_years) - 1)] * (len(active_years) - 1)) if strategy == "explore" and len(active_years) > 1 else [avg] * len(active_years)
+        def even_targets(total, years):
+            whole, rem = divmod(int(total), years)
+            return [whole + (i >= years - rem) + (total - int(total) if i == years - 1 else 0) for i in range(years)]
+        targets = even_targets(total_major, len(active_years))
+        if overload == "tuition":  # keep the established timing when the normal tuition limits cannot fit this course set
+            avg = total_major / len(active_years)
+            first_target = max(1, int(avg) - 1) if strategy == "explore" else avg
+            targets = ([first_target] + [(total_major - first_target) / (len(active_years) - 1)] * (len(active_years) - 1)) if strategy == "explore" and len(active_years) > 1 else [avg] * len(active_years)
+        elif strategy == "explore" and len(active_years) > 1:
+            first_target = min(targets[0] - 1, int(total_major / len(active_years)))
+            targets = [first_target] + even_targets(total_major - first_target, len(active_years) - 1)
         for y, target in zip(active_years, targets):
             d = pulp.LpVariable(f"dev_{y}", lowBound=0)
             P += d >= yr_count[y] - target
             P += d >= target - yr_count[y]
-            pace.append((8.0 if strategy == "explore" else 1.0) * d)
+            pace.append((8.0 if strategy == "explore" else 1.0) * d if overload == "tuition" else 6.0 * d)
+        if strategy == "explore" and overload != "tuition":
+            for y in active_years[1:]:
+                v = pulp.LpVariable(f"backload_{y}", lowBound=0); P += v >= yr_count[y - 1] - yr_count[y]; pace.append(0.5 * v)
         if start == 0:  # a full four-year plan: put selected major + Core overlaps early when offerings and prerequisites permit
             pace.append(5.0 * pulp.lpSum(z[c, t] for c in dual_core if c in courses for t in T if terms[t][1] >= 2))
-        may_seen = {c for c in M if {NAMES[x] for x in set(S25.get(base_of.get(c, c), [])) | set(S26.get(base_of.get(c, c), []))} == {"Spring/May"}}  # ran only in May on the schedules
-        pace.append(3.0 * pulp.lpSum(z[c, t] for c in M if c not in may_seen for t in T if terms[t][0] == "Spring/May"))
+        if overload == "tuition":
+            may_seen = {c for c in M if {NAMES[x] for x in set(S25.get(base_of.get(c, c), [])) | set(S26.get(base_of.get(c, c), []))} == {"Spring/May"}}
+            pace.append(3.0 * pulp.lpSum(z[c, t] for c in M if c not in may_seen for t in T if terms[t][0] == "Spring/May"))
         for y in range(4):
             tf = [t for t in T if terms[t][1] == y and terms[t][0] == "Fall"][0]
             tw = [t for t in T if terms[t][1] == y and terms[t][0] == "Winter"][0]
+            if overload != "tuition" and y in active_years:
+                tm = [t for t in T if terms[t][1] == y and terms[t][0] == "Spring/May"][0]
+                may = pulp.lpSum(z[c, tm] for c in M)
+                target = targets[y - first_year]
+                want_may = int(target >= 5 or (strategy == "explore" and y > first_year and target >= 3))
+                md = pulp.LpVariable(f"may_dev_{y}", lowBound=0)
+                P += md >= may - want_may; P += md >= want_may - may; pace.append(0.75 * md)
             e = pulp.LpVariable(f"fw_{y}", lowBound=0)
             P += e >= pulp.lpSum(z[c, tf] for c in M) - pulp.lpSum(z[c, tw] for c in M)
             P += e >= pulp.lpSum(z[c, tw] for c in M) - pulp.lpSum(z[c, tf] for c in M)
             pace.append(0.5 * e)
+            if overload != "tuition" and y in active_years:
+                extra = pulp.LpVariable(f"fw_excess_{y}", lowBound=0); P += extra >= e - 1; pace.append(0.5 * extra)
+    early_core = [c for c in courses if base_of.get(c, c) in set(core) and c not in M and not c.startswith("HFA ")]
+    if early_core and start < 6 and overload != "tuition":
+        cy = [pulp.lpSum(z[c, t] for c in early_core for t in T if terms[t][1] == y) for y in (0, 1)]
+        cd = pulp.LpVariable("core_early_diff", lowBound=0)
+        P += cd >= cy[0] - cy[1]; P += cd >= cy[1] - cy[0]
+        pace.append(0.05 * (cd + pulp.lpSum(z[c, t] for c in early_core for t in T if terms[t][1] >= 2)))
     # Owner rule (Nov 29, 2026): the 100-level World Language sequence goes in Year 1, first course in Fall, second in Winter.
     # Hard limit above keeps it in Years 1-2; here a strong preference for Year 1 Fall then Year 1 Winter.
     wlpen = []
@@ -579,7 +606,17 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         pace.append(4.0 * (fh - fl))
     # free courses go to Fall/Winter first; the one-course Spring/May terms only take what does not fit (my preference)
     P += 40 * pulp.lpSum(z[k] for k in early) + 50 * beyond + pulp.lpSum(pen) + 0.3 * pulp.lpSum(gap) + 2.0 * Lmax + 0.3 * pulp.lpSum(f[t] for t in T if terms[t][0] == "Spring/May") + pulp.lpSum(pace)
-    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1))  # one thread, solved to the best: the same inputs give the same plan on every machine (Dec 1 2026: live and local differed)
+    full_objective = P.objective
+    early100 = [z[c, t] for c in courses if c != "FY 101" and not lesson(c) and int(re.search(r"\d{3}", c).group()[0]) == 1 for t in T if terms[t][1] >= 2]
+    solver = pulp.HiGHS(msg=False, gapRel=0, threads=1)  # deterministic best solution (Dec 1 2026)
+    priorities = []
+    if early100: priorities.append(pulp.lpSum(early100))  # catalogue placement before annual pacing and term shapes
+    for objective in ([] if overload == "tuition" else priorities):
+        P.setObjective(objective); P.solve(solver)
+        if pulp.LpStatus[P.status] != "Optimal": break
+        P += objective <= pulp.value(objective) + 1e-6
+    if overload == "tuition" or not priorities or pulp.LpStatus[P.status] == "Optimal":
+        P.setObjective(full_objective); P.solve(solver)
     if pulp.LpStatus[P.status] != "Optimal":
         if overload == "tuition" and not relax_standing and any(standing_floor(u_)[0] is not None for c in courses for u_ in (prereq.get(base_of.get(c, c)) or {}).get("unparsed", [])):
             return schedule(**{**_args, "relax_standing": True})  # last resort: a course before its class standing, flagged BEFORE CLASS STANDING
