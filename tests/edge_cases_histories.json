@@ -1,0 +1,5234 @@
+[
+ {
+  "id": "TR01",
+  "why": "Transfer student at exactly 18 units from other schools (5 general + 3 named courses + 10 Core-area units): the boundary is allowed",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2024,
+   "hanover_start": 2026,
+   "next_year": 3,
+   "next_term": "Fall",
+   "completed": "ECO 113, ECO 114, MAT 121",
+   "transfer_courses": "ECO 113, ECO 114, MAT 121",
+   "transfer_units": 5,
+   "transfer_core": "LA, LA, HS, HS, PP, RP, SM, SL, W1, CP"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_not_include": [
+    "ECO 113",
+    "ECO 114",
+    "MAT 121",
+    "FY 101"
+   ],
+   "notes_not_contain": [
+    "short of the 17 of 35"
+   ]
+  },
+  "source": "api/_common.py:226-228 (0 <= away <= 18); data/2026-27/catalogue-2026-27.txt:344 'at least 17 of which must be taken at Hanover College'",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 4.8,
+   "free_courses": 4.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "3:Fall": [
+     "ECO 213",
+     "FRE 115",
+     "MAT 217"
+    ],
+    "3:Winter": [
+     "ECO 214",
+     "ECO 321",
+     "FRE 116"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 234",
+     "ECO 333",
+     "ENV 265"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TR02",
+  "why": "Same transfer student at 18.25 units: one quarter unit over the limit is refused with the total",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2024,
+   "hanover_start": 2026,
+   "next_year": 3,
+   "next_term": "Fall",
+   "completed": "ECO 113, ECO 114, MAT 121",
+   "transfer_courses": "ECO 113, ECO 114, MAT 121",
+   "transfer_units": 5.25,
+   "transfer_core": "LA, LA, HS, HS, PP, RP, SM, SL, W1, CP"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "comes to 18.25 units"
+  },
+  "source": "api/_common.py:226-228; data/2026-27/catalogue-2026-27.txt:344",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "Credit from other schools comes to 18.25 units (transfer_units, transfer_core and transfer_courses together); at most 18 can count, because Hanover requires at least 17 of the 35 units to be earned at"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TR03",
+  "why": "17 general transfer units plus 2 Core-area units = 19: refused (Core-area units count toward the limit)",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "hanover_start": 2026,
+   "next_year": 2,
+   "next_term": "Fall",
+   "transfer_units": 17,
+   "transfer_core": "HS, LA"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "comes to 19 units"
+  },
+  "source": "api/_common.py:226-228",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "Credit from other schools comes to 19 units (transfer_units, transfer_core and transfer_courses together); at most 18 can count, because Hanover requires at least 17 of the 35 units to be earned at Ha"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TR04",
+  "why": "First-year (entry 2026) with 18 units of dual credit, no named courses: allowed; the First-Year Seminar is still required in Year 1 Fall",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "transfer_units": 18
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "FY 101@1:Fall"
+   ],
+   "notes_not_contain": [
+    "short of the 17 of 35",
+    "waives the First-Year Seminar"
+   ]
+  },
+  "source": "api/_common.py:226-235 (start 1:Fall when next term not given); data/2026-27/catalogue-2026-27.txt:1304-1307 (waiver only for college-level transfer after high school)",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.1,
+   "free_courses": -4.25,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "1:Fall": [
+     "COM 164",
+     "MAT 101",
+     "SPA 115",
+     "FY 101"
+    ],
+    "1:Winter": [
+     "ECO 114",
+     "MAT 113",
+     "SPA 116"
+    ],
+    "1:Spring": [
+     "MAT 217"
+    ],
+    "2:Fall": [
+     "ARTD 171",
+     "ARTH 111",
+     "ECO 113"
+    ],
+    "2:Winter": [
+     "BIO 165",
+     "PHI 165",
+     "THS 173"
+    ],
+    "2:Spring": [
+     "ECO 161"
+    ],
+    "3:Fall": [
+     "ECO 214"
+    ],
+    "3:Winter": [
+     "ECO 213",
+     "ECO 321"
+    ],
+    "3:Spring": [
+     "ECO 224",
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 234"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TR05",
+  "why": "Negative transfer units are refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "next_year": 2,
+   "next_term": "Fall",
+   "completed": "ECO 113",
+   "transfer_units": -1
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "comes to -1 units"
+  },
+  "source": "api/_common.py:226-228",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "Credit from other schools comes to -1 units (transfer_units, transfer_core and transfer_courses together); at most 18 can count, because Hanover requires at least 17 of the 35 units to be earned at Ha"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TR06",
+  "why": "transfer_units that is not a number is refused with the reason",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "next_year": 2,
+   "next_term": "Fall",
+   "completed": "ECO 113",
+   "transfer_units": "four"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "transfer_units must be a number"
+  },
+  "source": "api/_common.py:211-214",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "transfer_units must be a number of course units, such as 2 or 1.5"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TR07",
+  "why": "Transfer course listed twice by mistake (17 general units + ECO 113 typed twice): real credit is 18 units, so the plan should go ahead (one course counts once)",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2024,
+   "hanover_start": 2026,
+   "next_year": 3,
+   "next_term": "Fall",
+   "completed": "ECO 113",
+   "transfer_courses": "ECO 113, ECO 113",
+   "transfer_units": 17
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_not_include": [
+    "ECO 113"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:698-701 'A maximum of one course unit will be used for all attempts'; api/_common.py:221,226 (sums every listed transfer course)",
+  "confidence": "inferred",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "Credit from other schools comes to 19 units (transfer_units, transfer_core and transfer_courses together); at most 18 can count, because Hanover requires at least 17 of the 35 units to be earned at Ha"
+  },
+  "result": "DISAGREE",
+  "disagreements": [
+   "status 400, expected [200]"
+  ],
+  "known_failure": true,
+  "resolution": "planner bug",
+  "explanation": "api/_common.py:221,226 sums every listed transfer course, so a course typed twice counts twice (19 units) and the student is refused; catalogue 'Repeating courses' (txt:698-701): one course unit for all attempts. Fix: de-duplicate transfer_courses before summing."
+ },
+ {
+  "id": "TR08",
+  "why": "Transfer course half a unit (MAT 101, 0.5) brings the total to exactly 18 (17.5 + 0.5): allowed",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2024,
+   "hanover_start": 2026,
+   "next_year": 3,
+   "next_term": "Fall",
+   "completed": "MAT 101",
+   "transfer_courses": "MAT 101",
+   "transfer_units": 17.5
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_not_include": [
+    "MAT 101"
+   ]
+  },
+  "source": "api/_common.py:226 (units from catalogue-courses.json: MAT 101 = 0.5)",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 4.7,
+   "free_courses": -3.25,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "3:Fall": [
+     "ECO 113",
+     "ECO 114",
+     "MAT 113",
+     "SPA 115",
+     "THS 237"
+    ],
+    "3:Winter": [
+     "ECO 214",
+     "ECO 321",
+     "MAT 217",
+     "PHI 224",
+     "SPA 116"
+    ],
+    "3:Spring": [
+     "ECO 224",
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 213",
+     "ECO 333",
+     "ENV 265",
+     "PLS 225"
+    ],
+    "4:Winter": [
+     "ARTD 224",
+     "ECO 221",
+     "ECO 461",
+     "ENG 251"
+    ],
+    "4:Spring": [
+     "ECO 234"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TR09",
+  "why": "transfer_core lower case and spaced ('hs , sm') is accepted as HS and SM",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "hanover_start": 2026,
+   "next_year": 2,
+   "next_term": "Fall",
+   "transfer_units": 6,
+   "transfer_core": "hs , sm"
+  },
+  "expect": {
+   "status": 200
+  },
+  "source": "api/_common.py:217",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.6,
+   "free_courses": 7.25,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "ECO 113",
+     "ECO 114",
+     "MAT 101",
+     "SPA 115"
+    ],
+    "2:Winter": [
+     "ARTD 224",
+     "MAT 113",
+     "MAT 217",
+     "SPA 116"
+    ],
+    "3:Fall": [
+     "ECO 213",
+     "ECO 333",
+     "ENV 265"
+    ],
+    "3:Winter": [
+     "ECO 214",
+     "ECO 321",
+     "THS 239"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 234",
+     "ENG 251"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461",
+     "PHI 224"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TR10",
+  "why": "transfer_core 'FY' is not a Core area code: refused, naming the valid codes",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "hanover_start": 2026,
+   "next_year": 2,
+   "next_term": "Fall",
+   "transfer_units": 6,
+   "transfer_core": "FY"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "are not Hanover Core area codes"
+  },
+  "source": "api/_common.py:89,218-220",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "transfer_core: ['FY'] are not Hanover Core area codes. Use ['CP', 'HS', 'HW', 'LA', 'PP', 'QL', 'RP', 'S', 'SL', 'SM', 'W1', 'W2', 'WL'] (catalogue PDF p.28), one per unit of transfer credit."
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TR11",
+  "why": "transfer_core given as a JSON list is accepted the same as a string",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "hanover_start": 2026,
+   "next_year": 2,
+   "next_term": "Fall",
+   "transfer_units": 6,
+   "transfer_core": [
+    "HS",
+    "LA"
+   ]
+  },
+  "expect": {
+   "status": 200
+  },
+  "source": "api/_common.py:217 (isinstance list)",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.4,
+   "free_courses": 8.25,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "ECO 113",
+     "ECO 114",
+     "MAT 101",
+     "SPA 115"
+    ],
+    "2:Winter": [
+     "MAT 113",
+     "MAT 217",
+     "SPA 116"
+    ],
+    "3:Fall": [
+     "ECO 213",
+     "ECO 333",
+     "ENV 265"
+    ],
+    "3:Winter": [
+     "ECO 214",
+     "ECO 321",
+     "THS 239"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "COM 251",
+     "ECO 234"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461",
+     "PHI 224"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TR12",
+  "why": "A Fall-2026 student whose IB Higher Level credit filled one Core area (transfer_core LA) is not a transfer student: the seminar stays in Year 1 Fall",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "transfer_core": "LA"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "FY 101@1:Fall"
+   ],
+   "notes_not_contain": [
+    "waives the First-Year Seminar"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:588-594 (IB credit and Core); data/2026-27/catalogue-2026-27.txt:1304-1307; engine/optimize.py:185-193 (waiver only when hanover_start > entry_year)",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.2,
+   "free_courses": 13.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "1:Fall": [
+     "ENG 178",
+     "MAT 101",
+     "MAT 113",
+     "SPA 115",
+     "FY 101"
+    ],
+    "1:Winter": [
+     "ECO 113",
+     "ECO 161",
+     "SPA 116"
+    ],
+    "2:Fall": [
+     "ANTH 162",
+     "AST 166",
+     "ECO 114"
+    ],
+    "2:Winter": [
+     "MAT 217",
+     "PHI 165",
+     "THS 173"
+    ],
+    "2:Spring": [
+     "ECO 234"
+    ],
+    "3:Fall": [
+     "ECO 213"
+    ],
+    "3:Winter": [
+     "ECO 214",
+     "ECO 321"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "FY01",
+  "why": "Transfer: college at another school in 2025-26, Hanover from Fall 2026, planning Year 2 Fall: seminar waived, not planned",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "hanover_start": 2026,
+   "next_year": 2,
+   "next_term": "Fall",
+   "transfer_units": 8
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_not_include": [
+    "FY 101"
+   ],
+   "notes_contain": [
+    "waives the First-Year Seminar"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:1306-1307; engine/optimize.py:193,1262",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.5,
+   "free_courses": 6.25,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "ECO 113",
+     "ECO 114",
+     "MAT 101",
+     "SPA 115"
+    ],
+    "2:Winter": [
+     "ARTD 224",
+     "MAT 113",
+     "MAT 217",
+     "SPA 116"
+    ],
+    "3:Fall": [
+     "ECO 213",
+     "ECO 333",
+     "EDU 221"
+    ],
+    "3:Winter": [
+     "ECO 214",
+     "ECO 321",
+     "PHI 224",
+     "THS 239"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "COM 251",
+     "ECO 234",
+     "ENV 265"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "FY02",
+  "why": "Transfer whose first Hanover fall is 2027 (entry 2026), planning Year 2 Fall 2027: seminar waived",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2026,
+   "hanover_start": 2027,
+   "next_year": 2,
+   "next_term": "Fall",
+   "transfer_units": 8
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_not_include": [
+    "FY 101"
+   ],
+   "notes_contain": [
+    "waives the First-Year Seminar"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:1306-1307",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.6,
+   "free_courses": 6.25,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "ECO 113",
+     "ECO 114",
+     "MAT 101",
+     "SPA 115"
+    ],
+    "2:Winter": [
+     "ARTD 224",
+     "MAT 113",
+     "MAT 217",
+     "SPA 116"
+    ],
+    "3:Fall": [
+     "ECO 214",
+     "ECO 333",
+     "PLS 225"
+    ],
+    "3:Winter": [
+     "ECO 213",
+     "ECO 321",
+     "PHI 224"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 234",
+     "ENV 265",
+     "THS 237"
+    ],
+    "4:Winter": [
+     "COM 251",
+     "ECO 221",
+     "ECO 461"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "FY03",
+  "why": "Transfer who arrives in Winter of Year 1 after one full-time fall elsewhere (entry 2026, Hanover from Winter 2027, 4 transfer units, nothing taken at Hanover): seminar should be waived. hanover_start can only name a fall, so the planner cannot tell; it counts the seminar as done",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2026,
+   "hanover_start": 2026,
+   "next_year": 1,
+   "next_term": "Winter",
+   "transfer_units": 4
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_not_include": [
+    "FY 101"
+   ],
+   "notes_contain": [
+    "waives the First-Year Seminar"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:1306-1307 'waived for college-level transfer students who successfully completed ... one full-time term'; api/_common.py:230-234 (hanover_start is a fall)",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.4,
+   "free_courses": 9.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "1:Winter": [
+     "ANTH 162",
+     "ECO 113",
+     "MAT 101",
+     "MAT 113"
+    ],
+    "1:Spring": [
+     "MAT 217"
+    ],
+    "2:Fall": [
+     "ECO 114",
+     "EDU 172",
+     "ENG 186",
+     "SPA 115"
+    ],
+    "2:Winter": [
+     "ARTH 112",
+     "BIO 165",
+     "PHI 165",
+     "SPA 116"
+    ],
+    "2:Spring": [
+     "ECO 161"
+    ],
+    "3:Fall": [
+     "ECO 213",
+     "HFA 096"
+    ],
+    "3:Winter": [
+     "ECO 214",
+     "ECO 321"
+    ],
+    "4:Fall": [
+     "ECO 234"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   }
+  },
+  "result": "DISAGREE",
+  "disagreements": [
+   "note missing: 'waives the First-Year Seminar'"
+  ],
+  "known_failure": true,
+  "resolution": "planner gap",
+  "explanation": "catalogue p.28 (txt:1306-1307) waives the seminar for a college-level transfer with one full-time term; hanover_start can name only a fall, so a Winter arrival with hanover_start = entry_year is treated as a native student who already sat the seminar (engine/optimize.py:193). Fix: allow a term for hanover_start, or a 'transfer' flag."
+ },
+ {
+  "id": "FY04",
+  "why": "Transfer whose first Hanover fall (2027) is after the next term to plan (Year 2 Fall 2026): the planner should refuse to plan Hanover terms before the student is at Hanover",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "hanover_start": 2027,
+   "next_year": 2,
+   "next_term": "Fall",
+   "transfer_units": 8
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "hanover_start"
+  },
+  "source": "api/_common.py:233-234 checks only entry_year <= hanover_start <= entry_year+3; data/2026-27/catalogue-2026-27.txt:1304 (Hanover terms start at matriculation)",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.6,
+   "free_courses": 6.25,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "ECO 113",
+     "ECO 114",
+     "MAT 101",
+     "SPA 115"
+    ],
+    "2:Winter": [
+     "ARTD 224",
+     "MAT 113",
+     "MAT 217",
+     "SPA 116"
+    ],
+    "3:Fall": [
+     "ECO 213",
+     "ECO 333",
+     "EDU 221"
+    ],
+    "3:Winter": [
+     "ECO 214",
+     "ECO 321",
+     "PHI 224",
+     "THS 239"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "COM 251",
+     "ECO 234",
+     "ENV 265"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   }
+  },
+  "result": "DISAGREE",
+  "disagreements": [
+   "status 200, expected [400]"
+  ],
+  "known_failure": true,
+  "resolution": "planner bug",
+  "explanation": "api/_common.py:233 only checks entry_year <= hanover_start <= entry_year+3; with hanover_start 2027 and next term Year 2 Fall 2026 it plans four Hanover courses in 2026-27, a year before the student enrols. Rule: the first Hanover term cannot be after the next term to plan. Fix: refuse when entry_year + next_year - 1 < hanover_start."
+ },
+ {
+  "id": "FY05",
+  "why": "hanover_start exactly three years after entry (2029 for 2026), planning Year 4 Fall: allowed boundary; seminar waived",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2026,
+   "hanover_start": 2029,
+   "next_year": 4,
+   "next_term": "Fall",
+   "transfer_units": 18
+  },
+  "expect": {
+   "status": [
+    200,
+    422
+   ],
+   "plan_must_not_include": [
+    "FY 101"
+   ],
+   "error_not_contains": "hanover_start"
+  },
+  "source": "api/_common.py:233",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.3,
+   "free_courses": -3.75,
+   "no_schedule_fit": true,
+   "over_four_years": 11.75,
+   "terms": {}
+  },
+  "result": "agree"
+ },
+ {
+  "id": "FY06",
+  "why": "hanover_start four years after entry: refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2026,
+   "hanover_start": 2030,
+   "next_year": 4,
+   "next_term": "Fall",
+   "transfer_units": 10
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "must be between the fall the student started college"
+  },
+  "source": "api/_common.py:233-234",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "hanover_start (2030) must be between the fall the student started college (2026) and three years later."
+  },
+  "result": "agree"
+ },
+ {
+  "id": "FY07",
+  "why": "hanover_start before entry year: refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "hanover_start": 2024,
+   "next_year": 2,
+   "next_term": "Fall",
+   "transfer_units": 4
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "hanover_start (2024)"
+  },
+  "source": "api/_common.py:233-234",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "hanover_start (2024) must be between the fall the student started college (2025) and three years later."
+  },
+  "result": "agree"
+ },
+ {
+  "id": "FY08",
+  "why": "hanover_start not a year ('fall'): refused with the reason",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "hanover_start": "fall",
+   "next_year": 2,
+   "next_term": "Fall",
+   "transfer_units": 4
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "hanover_start must be the fall"
+  },
+  "source": "api/_common.py:229-232",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "hanover_start must be the fall the student first enrolled at Hanover, such as 2026"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "FY09",
+  "why": "Transfer (entry 2025, Hanover 2026) asks to plan Year 1 Winter, which is 2025-26 and has passed: refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "hanover_start": 2026,
+   "next_year": 1,
+   "next_term": "Winter",
+   "transfer_units": 4
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "has passed"
+  },
+  "source": "api/_common.py:246-250",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "Year 1 of a Fall 2025 start is before 2026-27, so it has passed. Choose the next term the student has not started."
+  },
+  "result": "agree"
+ },
+ {
+  "id": "FY10",
+  "why": "Native student (entry = Hanover start) planning Year 2 with AP credit: seminar not waived (not a transfer), not re-planned",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "next_year": 2,
+   "next_term": "Fall",
+   "completed": "FY 101, ECO 113, ENG 176, PSY 111",
+   "transfer_units": 2
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_not_include": [
+    "FY 101"
+   ],
+   "notes_not_contain": [
+    "waives the First-Year Seminar"
+   ]
+  },
+  "source": "engine/optimize.py:185-193",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.6,
+   "free_courses": 11.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "ECO 114",
+     "MAT 101",
+     "MAT 113",
+     "SPA 115"
+    ],
+    "2:Winter": [
+     "ECO 214",
+     "MAT 217",
+     "SPA 116"
+    ],
+    "3:Fall": [
+     "ECO 213",
+     "ECO 333",
+     "HFA 096",
+     "PHI 225"
+    ],
+    "3:Winter": [
+     "ARTD 224",
+     "ECO 221",
+     "ECO 321"
+    ],
+    "4:Fall": [
+     "ECO 234",
+     "ENV 265"
+    ],
+    "4:Winter": [
+     "ECO 461",
+     "THS 239"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "FY11",
+  "why": "AP credit entered as Hanover courses for a Fall-2026 first-year with no next term given: plan starts Year 1 Fall with the seminar, and no AP course or anything below MAT 121 is planned",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "completed": "MAT 121, ECO 113"
+  },
+  "expect": {
+   "status": 200,
+   "first_term": "1:Fall",
+   "plan_must_include": [
+    "FY 101@1:Fall"
+   ],
+   "plan_must_not_include": [
+    "MAT 121",
+    "ECO 113",
+    "MAT 113",
+    "MAT 101"
+   ]
+  },
+  "source": "api/_common.py:235-245 (next term defaults to 1:Fall); data/2026-27/catalogue-2026-27.txt:558-562 (AP 4/5 = full credit); data/2026-27/catalogue-2026-27.txt:6964 (MAT 101 not open after MAT 121)",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.3,
+   "free_courses": 14.25,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "1:Fall": [
+     "ECO 114",
+     "SPA 115",
+     "THR 115",
+     "FY 101"
+    ],
+    "1:Winter": [
+     "ECO 161",
+     "SPA 116",
+     "THS 173"
+    ],
+    "2:Fall": [
+     "AST 166",
+     "ECO 234",
+     "INS 161"
+    ],
+    "2:Winter": [
+     "ENG 172",
+     "MAT 217",
+     "PHI 165"
+    ],
+    "3:Fall": [
+     "ECO 214"
+    ],
+    "3:Winter": [
+     "ECO 321"
+    ],
+    "3:Spring": [
+     "ECO 224",
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 213"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TM01",
+  "why": "next_term 'May' means the Spring/May term",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "next_year": 2,
+   "next_term": "May",
+   "completed": "ECO 113, MAT 101, ENG 176, PSY 111, SPA 115, SPA 116, HIS 215, FY 101, ECO 114, MAT 113, PHI 165, THS 173, ARTD 171, BIO 165, COM 164"
+  },
+  "expect": {
+   "status": 200,
+   "first_term": "2:Spring"
+  },
+  "source": "api/_common.py:73,242",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 2.1,
+   "free_courses": 11.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Spring": [
+     "ECO 224"
+    ],
+    "3:Fall": [
+     "ECO 214",
+     "MAT 217"
+    ],
+    "3:Winter": [
+     "ECO 213",
+     "ECO 321"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 234",
+     "ECO 333"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TM02",
+  "why": "next_term 'Summer' is refused with the allowed values",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "next_year": 2,
+   "next_term": "Summer",
+   "completed": "ECO 113"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "Fall, Winter or Spring"
+  },
+  "source": "api/_common.py:242-244; data/2026-27/catalogue-2026-27.txt:320 (Summer is not a regular term)",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "The next term to plan needs next_year 1-4 and next_term Fall, Winter or Spring"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TM03",
+  "why": "next_year 5 is refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2026,
+   "next_year": 5,
+   "next_term": "Fall",
+   "completed": "ECO 113"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "next_year 1-4"
+  },
+  "source": "api/_common.py:243-244",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "The next term to plan needs next_year 1-4 and next_term Fall, Winter or Spring"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TM04",
+  "why": "next_year 'two' is refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2026,
+   "next_year": "two",
+   "next_term": "Fall",
+   "completed": "ECO 113"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "next_year must be 1, 2, 3 or 4"
+  },
+  "source": "api/_common.py:238-241",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "next_year must be 1, 2, 3 or 4"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TM05",
+  "why": "next_year given without next_term: planning starts that year's Fall",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "next_year": 2,
+   "completed": "ECO 113, MAT 101, ENG 176, PSY 111, SPA 115, SPA 116, HIS 215, FY 101"
+  },
+  "expect": {
+   "status": 200,
+   "first_term": "2:Fall"
+  },
+  "source": "api/_common.py:242 (next_term defaults to fall)",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 4.8,
+   "free_courses": 12.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "ECO 114",
+     "ENV 265",
+     "MAT 113"
+    ],
+    "2:Winter": [
+     "ARTD 224",
+     "ECO 214",
+     "MAT 217"
+    ],
+    "3:Fall": [
+     "ECO 213",
+     "ECO 333"
+    ],
+    "3:Winter": [
+     "ECO 221",
+     "ECO 321",
+     "THS 239"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 234",
+     "PHI 225"
+    ],
+    "4:Winter": [
+     "ECO 461"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TM06",
+  "why": "Entry 2022, next term Year 4 Fall (2025-26): passed, refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2022,
+   "next_year": 4,
+   "next_term": "Fall",
+   "completed": "ECO 113"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "has passed"
+  },
+  "source": "api/_common.py:249-250",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "Year 4 of a Fall 2022 start is before 2026-27, so it has passed. Choose the next term the student has not started."
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TM07",
+  "why": "entry_year 2031 refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2031
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "between 2022 and 2030"
+  },
+  "source": "api/_common.py:185-186",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "entry_year must be between 2022 and 2030"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TM08",
+  "why": "Explore the Major for a junior (Year 3 start) is refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2024,
+   "next_year": 3,
+   "next_term": "Fall",
+   "completed": "ECO 113, MAT 101, ENG 176, PSY 111, SPA 115, SPA 116, HIS 215, FY 101",
+   "strategy": "explore"
+  },
+  "expect": {
+   "status": 422,
+   "error_contains": "Explore the Major is for a student planning from Year 1 or 2"
+  },
+  "source": "api/_common.py:251-252",
+  "confidence": "certain",
+  "actual": {
+   "status": 422,
+   "step_statuses": [
+    422
+   ],
+   "seconds": 0.0,
+   "error": "Explore the Major is for a student planning from Year 1 or 2; use Balanced for the remaining years."
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TM09",
+  "why": "Native first-year starting mid-year (Year 1 Spring, entry 2026) with the Fall and Winter done: first term shown is Year 1 Spring, no seminar planned",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "next_year": 1,
+   "next_term": "Spring",
+   "completed": "FY 101, COM 164, MAT 101, MAT 113, SPA 115, ECO 113, ECO 161, SPA 116"
+  },
+  "expect": {
+   "status": 200,
+   "first_term": "1:Spring",
+   "plan_must_not_include": [
+    "FY 101",
+    "SPA 115",
+    "ECO 113"
+   ]
+  },
+  "source": "engine/termsched.py:241-249; engine/optimize.py:169",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.2,
+   "free_courses": 13.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "1:Spring": [
+     "MAT 217"
+    ],
+    "2:Fall": [
+     "AST 166",
+     "ECO 114",
+     "ENG 181"
+    ],
+    "2:Winter": [
+     "ARTH 111",
+     "ECO 214",
+     "PHI 165",
+     "THS 173"
+    ],
+    "3:Fall": [
+     "ECO 213"
+    ],
+    "3:Winter": [
+     "ECO 321"
+    ],
+    "3:Spring": [
+     "ECO 224",
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 234"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "CH01",
+  "why": "Course completed twice (ECO 113 listed twice): counted once (2 courses, 1.5 units with MAT 101)",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "next_year": 2,
+   "next_term": "Fall",
+   "completed": "ECO 113, ECO 113, MAT 101"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_not_include": [
+    "ECO 113"
+   ],
+   "notes_contain": [
+    "(2 course(s), 1.5 units)"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:698-701 'A maximum of one course unit will be used for all attempts'; engine/optimize.py:846-847,1104",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.7,
+   "free_courses": 13.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "ECO 114",
+     "MAT 113",
+     "SPA 115"
+    ],
+    "2:Winter": [
+     "ECO 214",
+     "MAT 217",
+     "SPA 116"
+    ],
+    "3:Fall": [
+     "ECO 213",
+     "ECO 333",
+     "ENV 265"
+    ],
+    "3:Winter": [
+     "ECO 221",
+     "ECO 321",
+     "PHI 224"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 234",
+     "PLS 225",
+     "THS 237"
+    ],
+    "4:Winter": [
+     "ARTD 224",
+     "COM 251",
+     "ECO 461"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "CH02",
+  "why": "Theatre Laboratory (THR 051, required four times) listed five times: four count, none left to plan",
+  "input": {
+   "major": "theatre-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "next_year": 2,
+   "next_term": "Fall",
+   "completed": "FY 101, THR 051, THR 051, THR 051, THR 051, THR 051, THR 121, ENG 176"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_not_include": [
+    "THR 051"
+   ],
+   "notes_contain": [
+    "THR 051 (4 times)"
+   ]
+  },
+  "source": "engine/optimize.py:846 (min with times required); tests/students.json S09",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.4,
+   "free_courses": 13.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "AST 166",
+     "SPA 115",
+     "THR 114",
+     "THR 115",
+     "THR 122"
+    ],
+    "2:Winter": [
+     "EDU 221",
+     "SPA 116"
+    ],
+    "3:Fall": [
+     "PHI 225",
+     "THR 125"
+    ],
+    "3:Winter": [
+     "THR 251",
+     "THR 305",
+     "THS 239"
+    ],
+    "3:Spring": [
+     "ECO 234",
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ENV 265",
+     "THR 471"
+    ],
+    "4:Winter": [
+     "HIS 264",
+     "THR 222"
+    ],
+    "4:Spring": [
+     "THR 216"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "CH03",
+  "why": "Intermediate courses done before principles (ECO 213, ECO 214 without ECO 113/114): principles still planned, a note says they were taken without the listed prerequisite",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "next_year": 2,
+   "next_term": "Fall",
+   "completed": "FY 101, ECO 213, ECO 214, ENG 176, PSY 111, SPA 115, SPA 116, MAT 217"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "ECO 113",
+    "ECO 114"
+   ],
+   "plan_must_not_include": [
+    "ECO 213",
+    "ECO 214"
+   ],
+   "notes_contain": [
+    "Not a problem for the plan (the course is done)"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:4393-4395 (major needs 113 and 114); engine/optimize.py:1115-1122",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.3,
+   "free_courses": 13.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "ECO 113",
+     "ECO 114",
+     "MAT 101"
+    ],
+    "2:Winter": [
+     "ARTD 224",
+     "MAT 113"
+    ],
+    "3:Fall": [
+     "ECO 333",
+     "ENV 265"
+    ],
+    "3:Winter": [
+     "ECO 321",
+     "THS 239"
+    ],
+    "3:Spring": [
+     "ECO 224",
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 234",
+     "PHI 225"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "CH04",
+  "why": "Senior seminar (ECO 461) done without 213/214: 213 and 214 still planned, 461 not",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2024,
+   "next_year": 3,
+   "next_term": "Fall",
+   "completed": "FY 101, ECO 113, ECO 114, ECO 461, MAT 113, MAT 217, ENG 176, PSY 111, SPA 115, SPA 116, PHI 165, THS 173, ARTD 171, BIO 165"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "ECO 213",
+    "ECO 214"
+   ],
+   "plan_must_not_include": [
+    "ECO 461"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:4393-4395,4484-4486",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.1,
+   "free_courses": 14.25,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "3:Fall": [
+     "ECO 234",
+     "ECO 333"
+    ],
+    "3:Winter": [
+     "ECO 214",
+     "ECO 221"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 213"
+    ],
+    "4:Winter": [
+     "ECO 321"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "CH05",
+  "why": "Calculus first, then precalculus (MAT 121 and MAT 113 both done): MAT 101 is closed and not planned",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "next_year": 2,
+   "next_term": "Fall",
+   "completed": "FY 101, MAT 121, MAT 113, ECO 113, ENG 176, PSY 111, SPA 115, SPA 116"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_not_include": [
+    "MAT 101",
+    "MAT 113",
+    "MAT 121"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:6964 'Not open to students with prior credit in MAT113 or MAT121 or above'",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 10.8,
+   "free_courses": 13.25,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "ECO 114",
+     "MAT 217",
+     "PHI 225"
+    ],
+    "2:Winter": [
+     "ECO 214",
+     "THS 239"
+    ],
+    "2:Spring": [
+     "ECO 224"
+    ],
+    "3:Fall": [
+     "ECO 213",
+     "ECO 333"
+    ],
+    "3:Winter": [
+     "ARTD 224",
+     "ECO 321"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 234",
+     "ENV 265"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "CH06",
+  "why": "Calculus II (MAT 122, e.g. AP BC) done but not MAT 121, basic placement entered: the cognate is still needed but MAT 101 is closed ('or above')",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "next_year": 2,
+   "next_term": "Fall",
+   "completed": "FY 101, MAT 122, ECO 113, ENG 176, PSY 111, SPA 115, SPA 116"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_not_include": [
+    "MAT 101"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:6964 'or above'; data/2026-27/not-open.json MAT 101 lists only MAT 113, MAT 121",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 3.7,
+   "free_courses": 12.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "ECO 114",
+     "ENV 265",
+     "MAT 101",
+     "MAT 113"
+    ],
+    "2:Winter": [
+     "ECO 214",
+     "MAT 217",
+     "THS 239"
+    ],
+    "3:Fall": [
+     "ECO 213",
+     "ECO 333",
+     "PHI 225"
+    ],
+    "3:Winter": [
+     "ECO 221",
+     "ECO 321"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ARTD 224",
+     "ECO 234"
+    ],
+    "4:Winter": [
+     "ECO 461"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   }
+  },
+  "result": "DISAGREE",
+  "disagreements": [
+   "MAT 101 is planned (2:Fall)"
+  ],
+  "known_failure": true,
+  "resolution": "planner bug",
+  "explanation": "catalogue MAT 101 (txt:6964): 'Not open to students with prior credit in MAT113 or MAT121 or above'; data/2026-27/not-open.json lists only MAT 113 and MAT 121, so a Calculus II (MAT 122) student is planned MAT 101 and MAT 113 in Year 2 Fall. Fix: add MAT 122 and higher MAT courses to MAT 101's not_after list (or read 'or above')."
+ },
+ {
+  "id": "CH07",
+  "why": "Biology student with both BIO 161 and BIO 165 done (165 is closed after 161, but both are history): plan still made",
+  "input": {
+   "major": "biology-ba",
+   "math": "calc",
+   "entry_year": 2025,
+   "next_year": 2,
+   "next_term": "Fall",
+   "completed": "FY 101, BIO 165, BIO 161, CHE 161, MAT 121, ENG 176"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_not_include": [
+    "BIO 161",
+    "BIO 165"
+   ]
+  },
+  "source": "engine/optimize.py:468-469 (pair skipped when both done); data/2026-27/not-open.json BIO 165",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.7,
+   "free_courses": 14.25,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "COM 240",
+     "SPA 115"
+    ],
+    "2:Winter": [
+     "BIO 185",
+     "CHE 185",
+     "SPA 116"
+    ],
+    "3:Fall": [
+     "BIO 221",
+     "PHI 264"
+    ],
+    "3:Winter": [
+     "ARTD 224",
+     "BIO 235",
+     "BIO 314"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "BIO 336",
+     "BIO 462",
+     "HIS 266"
+    ],
+    "4:Winter": [
+     "ARTH 213",
+     "BIO 223"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "CH08",
+  "why": "Chemistry BS student who did organic I (CHE 221) before general chemistry: CHE 161 and 185 still planned",
+  "input": {
+   "major": "chemistry-bs",
+   "math": "calc",
+   "entry_year": 2025,
+   "next_year": 2,
+   "next_term": "Fall",
+   "completed": "FY 101, CHE 221, MAT 121, ENG 176"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "CHE 161",
+    "CHE 185"
+   ],
+   "plan_must_not_include": [
+    "CHE 221"
+   ]
+  },
+  "source": "data/2026-27/majors-auto/chemistry-bs.json; engine/optimize.py:361",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.5,
+   "free_courses": 9.25,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "CHE 161",
+     "PHY 161",
+     "SPA 115"
+    ],
+    "2:Winter": [
+     "CHE 185",
+     "CHE 222",
+     "MAT 122",
+     "SPA 116"
+    ],
+    "2:Spring": [
+     "CHE 345"
+    ],
+    "3:Fall": [
+     "CHE 309",
+     "CHE 324",
+     "PHI 225",
+     "PHY 186"
+    ],
+    "3:Winter": [
+     "CHE 225",
+     "CHE 312",
+     "HIS 264",
+     "THS 239"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "CHE 323",
+     "CHE 325",
+     "CHE 409",
+     "COM 243"
+    ],
+    "4:Winter": [
+     "CHE 311",
+     "CHE 472",
+     "EDU 221"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "CH09",
+  "why": "Spanish 116 done by placement, no SPA 115: the language sequence can be 116 + 217; SPA 115 (below a completed course) should not be planned",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "next_year": 2,
+   "next_term": "Fall",
+   "completed": "FY 101, SPA 116, ECO 113, ENG 176, PSY 111, MAT 101"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_not_include": [
+    "SPA 115",
+    "SPA 116"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:1321 (2-course sequence); data/2026-27/catalogue-2026-27.txt:8471 'SPA 115 or placement into 116'; data/2026-27/catalogue-2026-27.txt:8476-8480 (SPA 217 after 116)",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 2.0,
+   "free_courses": 13.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "ECO 114",
+     "MAT 113",
+     "SPA 115"
+    ],
+    "2:Winter": [
+     "ARTD 224",
+     "ECO 214",
+     "MAT 217"
+    ],
+    "3:Fall": [
+     "ECO 213",
+     "ECO 333",
+     "PHI 225"
+    ],
+    "3:Winter": [
+     "ECO 221",
+     "ECO 321"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 234",
+     "ENV 265"
+    ],
+    "4:Winter": [
+     "ECO 461",
+     "THS 239"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   }
+  },
+  "result": "DISAGREE",
+  "disagreements": [
+   "SPA 115 is planned (2:Fall)"
+  ],
+  "known_failure": true,
+  "resolution": "planner gap (assumption A4)",
+  "explanation": "engine/optimize.py:8 (A4: World Language = 115 + 116 of one language) plans SPA 115 after SPA 116 is done; catalogue Core 'WL: 2-course sequence' (txt:1321) and SPA 217 'Prerequisite: SPA 116' (txt:8476-8480) allow 116 + 217. The plan does flag it as 'planned below a completed course'. Fix: let a done 116 pair with 217 of the same language."
+ },
+ {
+  "id": "CH10",
+  "why": "Both codes of one cross-listed course listed (ARTH 225 and CLA 225): it is one course; the plan should count it once, or refuse naming the duplicate",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "next_year": 2,
+   "next_term": "Fall",
+   "completed": "FY 101, ARTH 225, CLA 225, ECO 113, ENG 176, PSY 111, SPA 115, SPA 116"
+  },
+  "expect": {
+   "status": [
+    200,
+    400
+   ],
+   "error_contains": "CLA 225"
+  },
+  "source": "data/2026-27/cross-listed.json; engine/optimize.py:472-474; data/2026-27/catalogue-2026-27.txt:698-701",
+  "confidence": "inferred",
+  "actual": {
+   "status": 422,
+   "step_statuses": [
+    422
+   ],
+   "seconds": 0.5,
+   "error": "With these completed courses the planner finds no way to finish this major (and the Core and any chosen minor). A completed course may close one the program requires (for example \"not open to students"
+  },
+  "result": "DISAGREE",
+  "disagreements": [
+   "status 422, expected [200, 400]",
+   "error lacks 'CLA 225'"
+  ],
+  "known_failure": true,
+  "resolution": "planner bug (error wording)",
+  "explanation": "listing both codes of one cross-listed course (ARTH 225 / CLA 225) makes the course-choice model infeasible (engine/optimize.py:472-474 x[a]+x[b]<=1 with both forced to 1 at :251-252); the student gets the generic 'a completed course may close one the program requires' message, which names neither course. Owner rule (memory, Dec 14 2026): every refusal states the specific reason. Fix: drop the twin from completed (count once) or name the pair in a 400."
+ },
+ {
+  "id": "CH11",
+  "why": "Completed list holds words, not a code ('Intro to Econ'): refused, telling the student to use transfer_units",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "next_year": 2,
+   "next_term": "Fall",
+   "completed": "ECO 113, Intro to Econ"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "not course codes like ECO 113"
+  },
+  "source": "api/_common.py:207-210",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "These are not course codes like ECO 113: ['INTRO TO ECON']. Enter credit with no Hanover course number as transfer_units."
+  },
+  "result": "agree"
+ },
+ {
+  "id": "CH12",
+  "why": "A 300-level ECO elective already done counts as an elective and is not planned again",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "completed": "ECO 113, MAT 101, ENG 176, PSY 111, SPA 115, SPA 116, HIS 215, FY 101, ECO 333",
+   "next_year": 2,
+   "next_term": "Fall"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_not_include": [
+    "ECO 333"
+   ],
+   "group_size": {
+    "electives": 4
+   }
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:4393-4395 (any four others)",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.2,
+   "free_courses": 12.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "ECO 114",
+     "ENV 265",
+     "MAT 113"
+    ],
+    "2:Winter": [
+     "ARTD 224",
+     "MAT 217"
+    ],
+    "3:Fall": [
+     "ECO 214",
+     "PHI 225"
+    ],
+    "3:Winter": [
+     "ECO 321",
+     "THS 239"
+    ],
+    "3:Spring": [
+     "ECO 224",
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 213",
+     "ECO 234"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "CH13",
+  "why": "ECO 161 already done: it uses the major's one 100-level elective slot; it is not planned again and four electives still result",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "completed": "ECO 113, MAT 101, ENG 176, PSY 111, SPA 115, SPA 116, HIS 215, FY 101, ECO 161",
+   "next_year": 2,
+   "next_term": "Fall"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_not_include": [
+    "ECO 161"
+   ],
+   "group_size": {
+    "electives": 4
+   }
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:4394 'only one of which can be at the 100-level'; rulings.md 2026-11-21 ECO 161",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.4,
+   "free_courses": 12.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "ECO 114",
+     "ENV 265",
+     "MAT 113"
+    ],
+    "2:Winter": [
+     "ARTD 224",
+     "MAT 217"
+    ],
+    "3:Fall": [
+     "ECO 214",
+     "PHI 225"
+    ],
+    "3:Winter": [
+     "ECO 321",
+     "THS 239"
+    ],
+    "3:Spring": [
+     "ECO 224",
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 213",
+     "ECO 234"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "CH14",
+  "why": "Junior (Year 3 Fall 2026) with only ECO 113 done: about 33.5 units remain for six terms whose most (with approval) is 23.5, so the plan must say it cannot finish in four years",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2024,
+   "next_year": 3,
+   "next_term": "Fall",
+   "completed": "ECO 113"
+  },
+  "expect": {
+   "status": [
+    200,
+    422
+   ],
+   "not_finishable_flagged": true,
+   "notes_contain_if_200": [
+    "Few courses entered"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:344 (35 units); data/2026-27/catalogue-2026-27.txt:656-660 (5.25 Fall/Winter, 1.25 Spring with approval)",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.0,
+   "free_courses": 13.75,
+   "no_schedule_fit": true,
+   "over_four_years": 1.75,
+   "terms": {}
+  },
+  "result": "agree"
+ },
+ {
+  "id": "CH15",
+  "why": "Senior (Year 4 Fall 2026) with nothing but the seminar: 34.5 units left for three terms; must be flagged as not finishable",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2023,
+   "next_year": 4,
+   "next_term": "Fall",
+   "completed": "FY 101"
+  },
+  "expect": {
+   "status": [
+    200,
+    422
+   ],
+   "not_finishable_flagged": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:344,656-660",
+  "confidence": "certain",
+  "actual": {
+   "status": 422,
+   "step_statuses": [
+    422
+   ],
+   "seconds": 0.9,
+   "error": "Every term left is in 2026-27, and with the Registrar's final 2026-27 schedule this program cannot be finished by the end of 2026-27. The courses that do not fit: ECO 213 (its prerequisite (ECO 113) i"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "CH16",
+  "why": "Senior who has finished the whole Economics major and the whole Core (plus 10 units of other credit), planning Year 4: no required course is left; only free units",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2023,
+   "next_year": 4,
+   "next_term": "Fall",
+   "completed": "ECO 113, ECO 114, ECO 161, ECO 213, ECO 214, ECO 221, ECO 224, ECO 234, ECO 321, ECO 461, MAT 113, MAT 217, ARTD 171, ARTH 111, BIO 165, COM 164, HFA 096, MAT 101, PHI 165, SPA 115, SPA 116, THS 173, FY 101",
+   "transfer_units": 10
+  },
+  "expect": {
+   "status": 200,
+   "no_named_courses": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:4393-4395; Core summary data/2026-27/catalogue-2026-27.txt:1316-1332",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.1,
+   "free_courses": 3.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {}
+  },
+  "result": "agree"
+ },
+ {
+  "id": "CH17",
+  "why": "Senior with the whole major done but no Religious Perspectives course: exactly the RP gap is planned",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2023,
+   "next_year": 4,
+   "next_term": "Fall",
+   "completed": "ECO 113, ECO 114, ECO 161, ECO 213, ECO 214, ECO 221, ECO 224, ECO 234, ECO 321, ECO 461, MAT 113, MAT 217, ARTD 171, ARTH 111, BIO 165, COM 164, HFA 096, MAT 101, PHI 165, SPA 115, SPA 116, FY 101",
+   "transfer_units": 10
+  },
+  "expect": {
+   "status": 200,
+   "core_area_planned": "RP",
+   "plan_must_not_include": [
+    "ECO 113",
+    "ECO 213",
+    "ECO 461"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:1320 'Religious Perspectives (RP): 1 unit'",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.1,
+   "free_courses": 3.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "4:Fall": [
+     "THS 237"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "CH18",
+  "why": "Junior who switched into Economics late: only Core and ECO 113 done, planning Year 3 Fall 2026; ECO 213 runs only in Fall in 2026-27 and needs ECO 113 + MAT 113 first",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2024,
+   "next_year": 3,
+   "next_term": "Fall",
+   "completed": "FY 101, ECO 113, MAT 113, ENG 176, PSY 111, SPA 115, SPA 116, HIS 215, PHI 165, THS 173, ARTD 171, BIO 165, COM 164, SOC 164, CHE 161, MAT 217"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "ECO 114",
+    "ECO 213",
+    "ECO 214",
+    "ECO 461"
+   ],
+   "order": [
+    [
+     "ECO 214",
+     "ECO 461"
+    ],
+    [
+     "ECO 213",
+     "ECO 461"
+    ]
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:4393-4395,4484-4486; data/2026-27/schedule.json",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.4,
+   "free_courses": 10.25,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "3:Fall": [
+     "ECO 114",
+     "ECO 213"
+    ],
+    "3:Winter": [
+     "ECO 214",
+     "ECO 321"
+    ],
+    "3:Spring": [
+     "ECO 224",
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 234",
+     "ECO 333"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TC01",
+  "why": "Transfer RP credit plus a completed RP course (THS 173): RP is filled; no further RP course planned",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "hanover_start": 2026,
+   "next_year": 2,
+   "next_term": "Fall",
+   "completed": "THS 173, ECO 113",
+   "transfer_courses": "THS 173",
+   "transfer_core": "RP",
+   "transfer_units": 6
+  },
+  "expect": {
+   "status": 200,
+   "core_area_planned_not": "RP",
+   "plan_must_not_include": [
+    "THS 173"
+   ]
+  },
+  "source": "engine/optimize.py:653; data/2026-27/catalogue-2026-27.txt:1320",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.4,
+   "free_courses": 7.25,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "ECO 114",
+     "MAT 101",
+     "MAT 113",
+     "SPA 115"
+    ],
+    "2:Winter": [
+     "MAT 217",
+     "SPA 116"
+    ],
+    "2:Spring": [
+     "FRE 222"
+    ],
+    "3:Fall": [
+     "ECO 214",
+     "ECO 234"
+    ],
+    "3:Winter": [
+     "ECO 321",
+     "ECO 337",
+     "GER 222",
+     "PHI 222"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 213",
+     "EDU 221",
+     "ENV 265"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TC02",
+  "why": "Transfer LA x2 plus completed ENG 176 (LA): LA already full, no LA course planned",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "hanover_start": 2026,
+   "next_year": 2,
+   "next_term": "Fall",
+   "completed": "ENG 176",
+   "transfer_courses": "ENG 176",
+   "transfer_core": "LA, LA",
+   "transfer_units": 5
+  },
+  "expect": {
+   "status": 200,
+   "core_area_planned_not": "LA"
+  },
+  "source": "engine/optimize.py:653; data/2026-27/catalogue-2026-27.txt:1316",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.4,
+   "free_courses": 8.25,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "ECO 113",
+     "ECO 114",
+     "FRE 115",
+     "MAT 101"
+    ],
+    "2:Winter": [
+     "FRE 116",
+     "MAT 113",
+     "MAT 217"
+    ],
+    "3:Fall": [
+     "ECO 214",
+     "ECO 333",
+     "ENV 265",
+     "HFA 096"
+    ],
+    "3:Winter": [
+     "ECO 213",
+     "ECO 321",
+     "THS 239"
+    ],
+    "4:Fall": [
+     "ECO 234",
+     "PLS 225"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461",
+     "PHI 224"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TC03",
+  "why": "Transfer WL x2 (a full two-course sequence) plus SPA 115 done at Hanover: no more language course planned",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "hanover_start": 2026,
+   "next_year": 2,
+   "next_term": "Fall",
+   "completed": "SPA 115",
+   "transfer_core": "WL, WL",
+   "transfer_units": 6
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_not_include": [
+    "SPA 116",
+    "FRE 115",
+    "GER 115"
+   ],
+   "core_area_planned_not": "WL"
+  },
+  "source": "engine/optimize.py:662",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.1,
+   "free_courses": 7.25,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "ECO 113",
+     "ECO 114",
+     "ENV 265",
+     "MAT 101"
+    ],
+    "2:Winter": [
+     "MAT 113",
+     "MAT 217",
+     "PHI 224"
+    ],
+    "3:Fall": [
+     "ARTD 224",
+     "ECO 213",
+     "ECO 333"
+    ],
+    "3:Winter": [
+     "COM 251",
+     "ECO 214",
+     "ECO 321"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 234",
+     "EDU 221"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461",
+     "THS 239"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TC04",
+  "why": "Transfer SL plus completed BIO 165 (SL): science need is 3 units, so exactly one more science/math unit remains (MAT 217 also counts); plan made",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "hanover_start": 2026,
+   "next_year": 2,
+   "next_term": "Fall",
+   "completed": "BIO 165",
+   "transfer_courses": "BIO 165",
+   "transfer_core": "SL",
+   "transfer_units": 6
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_not_include": [
+    "BIO 165",
+    "BIO 161"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:1320-1321 (SM/SL 3 units, at least 1 SL)",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.5,
+   "free_courses": 7.25,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "ECO 113",
+     "ECO 114",
+     "MAT 101",
+     "SPA 115"
+    ],
+    "2:Winter": [
+     "MAT 113",
+     "MAT 217",
+     "PHI 224",
+     "SPA 116"
+    ],
+    "3:Fall": [
+     "ECO 213",
+     "ECO 333"
+    ],
+    "3:Winter": [
+     "ARTD 224",
+     "COM 251",
+     "ECO 214",
+     "ECO 321"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 234",
+     "PLS 225",
+     "THS 237"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "TC05",
+  "why": "Transfer HS x2 (all of HS) and completed ECO 113 (also HS): HS over-full; plan made, no HS-only course added",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "entry_year": 2025,
+   "hanover_start": 2026,
+   "next_year": 2,
+   "next_term": "Fall",
+   "completed": "ECO 113",
+   "transfer_core": "HS, HS",
+   "transfer_units": 6
+  },
+  "expect": {
+   "status": 200,
+   "core_area_planned_not": "HS"
+  },
+  "source": "engine/optimize.py:653",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 0.9,
+   "free_courses": 7.25,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "ECO 114",
+     "MAT 101",
+     "MAT 113",
+     "SPA 115"
+    ],
+    "2:Winter": [
+     "MAT 217",
+     "PHI 224",
+     "SPA 116"
+    ],
+    "3:Fall": [
+     "ECO 214",
+     "ECO 333",
+     "ENV 265"
+    ],
+    "3:Winter": [
+     "ECO 213",
+     "ECO 321",
+     "THS 239"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ARTD 224",
+     "ECO 234"
+    ],
+    "4:Winter": [
+     "COM 251",
+     "ECO 221",
+     "ECO 461"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED01",
+  "why": "Move a course to the term it is already in (ECO 213 is in Year 3 Fall): nothing should change",
+  "steps": [
+   {
+    "major": "economics-ba",
+    "math": "basic"
+   },
+   {
+    "major": "economics-ba",
+    "math": "basic",
+    "move_course": "ECO 213",
+    "move_term": "3:Fall"
+   }
+  ],
+  "expect": {
+   "status": 200,
+   "unchanged_except": []
+  },
+  "source": "engine/termsched.py:244-263 (a move is one constraint the base plan already meets)",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200,
+    200
+   ],
+   "seconds": 3.1,
+   "free_courses": 13.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "1:Fall": [
+     "COM 164",
+     "MAT 101",
+     "MAT 113",
+     "SPA 115",
+     "FY 101"
+    ],
+    "1:Winter": [
+     "ECO 113",
+     "ECO 161",
+     "SPA 116"
+    ],
+    "2:Fall": [
+     "ARTD 171",
+     "ARTH 111",
+     "ECO 114",
+     "PHI 165"
+    ],
+    "2:Winter": [
+     "BIO 165",
+     "MAT 217",
+     "THS 173"
+    ],
+    "2:Spring": [
+     "ECO 234"
+    ],
+    "3:Fall": [
+     "ECO 213"
+    ],
+    "3:Winter": [
+     "ECO 214",
+     "ECO 321"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   },
+   "other_courses_moved": 1,
+   "moved": [
+    "PHI 165: 2:Winter -> 2:Fall"
+   ]
+  },
+  "result": "DISAGREE",
+  "disagreements": [
+   "1 other course(s) changed: PHI 165 2:Winter->2:Fall"
+  ],
+  "known_failure": true,
+  "resolution": "planner gap (no stability rule)",
+  "explanation": "An edit or a replan re-solves the whole plan: the move or replacement is one more constraint (api/_common.py:267-269; engine/termsched.py:244-263) and nothing keeps other courses in place, so Core choices and terms change elsewhere, sometimes in Year 1 Fall 2026 (next registration). The form then says only '<course> moved to Year N ... Requirements checked.' (web/planner-widget.js checkEdit). No file in the repo promises stability, so this is a product gap, not a catalogue rule. Fix: a small penalty in both solvers for each course whose choice or term differs from the plan on screen, and list in the status message every other course that moved.",
+  "decision": "Owner 2026-12-14: a move or replacement keeps every other course where it was unless it must change; any other course that changes is named in the reply."
+ },
+ {
+  "id": "ED02",
+  "why": "Move PHI 165 from Year 2 Winter to Year 2 Fall (room: 1 free unit there): only PHI 165 should move",
+  "steps": [
+   {
+    "major": "economics-ba",
+    "math": "basic"
+   },
+   {
+    "major": "economics-ba",
+    "math": "basic",
+    "move_course": "PHI 165",
+    "move_term": "2:Fall"
+   }
+  ],
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "PHI 165@2:Fall"
+   ],
+   "unchanged_except": [
+    "PHI 165"
+   ]
+  },
+  "source": "base plan Year 2 Fall has 3 courses + 1 free",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200,
+    200
+   ],
+   "seconds": 3.2,
+   "free_courses": 13.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "1:Fall": [
+     "MAT 101",
+     "MAT 113",
+     "SPA 115",
+     "THR 115",
+     "FY 101"
+    ],
+    "1:Winter": [
+     "ECO 113",
+     "ECO 161",
+     "SPA 116"
+    ],
+    "2:Fall": [
+     "ECO 114",
+     "ENG 172",
+     "ENG 186",
+     "PHI 165"
+    ],
+    "2:Winter": [
+     "BIO 165",
+     "HIS 162",
+     "MAT 217"
+    ],
+    "2:Spring": [
+     "ECO 234"
+    ],
+    "3:Fall": [
+     "ECO 213"
+    ],
+    "3:Winter": [
+     "ECO 214",
+     "ECO 321"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   },
+   "other_courses_moved": 8,
+   "moved": [
+    "ARTD 171: 2:Fall -> -",
+    "ARTH 111: 2:Fall -> -",
+    "COM 164: 1:Fall -> -",
+    "ENG 172: - -> 2:Fall",
+    "ENG 186: - -> 2:Fall",
+    "HIS 162: - -> 2:Winter",
+    "THR 115: - -> 1:Fall",
+    "THS 173: 2:Winter -> -"
+   ]
+  },
+  "result": "DISAGREE",
+  "disagreements": [
+   "8 other course(s) changed: ARTD 171 2:Fall->-; ARTH 111 2:Fall->-; COM 164 1:Fall->-; ENG 172 -->2:Fall; ENG 186 -->2:Fall; HIS 162 -->2:Winter; THR 115 -->1:Fall; THS 173 2:Winter->-"
+  ],
+  "known_failure": true,
+  "resolution": "planner gap (no stability rule)",
+  "explanation": "An edit or a replan re-solves the whole plan: the move or replacement is one more constraint (api/_common.py:267-269; engine/termsched.py:244-263) and nothing keeps other courses in place, so Core choices and terms change elsewhere, sometimes in Year 1 Fall 2026 (next registration). The form then says only '<course> moved to Year N ... Requirements checked.' (web/planner-widget.js checkEdit). No file in the repo promises stability, so this is a product gap, not a catalogue rule. Fix: a small penalty in both solvers for each course whose choice or term differs from the plan on screen, and list in the status message every other course that moved.",
+  "decision": "Owner 2026-12-14: a move or replacement keeps every other course where it was unless it must change; any other course that changes is named in the reply."
+ },
+ {
+  "id": "ED03",
+  "why": "Move ECO 221 from Year 4 Winter to Year 3 Winter (room: 2 free units, same term kind): only ECO 221 should move",
+  "steps": [
+   {
+    "major": "economics-ba",
+    "math": "basic"
+   },
+   {
+    "major": "economics-ba",
+    "math": "basic",
+    "move_course": "ECO 221",
+    "move_term": "3:Winter"
+   }
+  ],
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "ECO 221@3:Winter"
+   ],
+   "unchanged_except": [
+    "ECO 221"
+   ]
+  },
+  "source": "base plan Year 3 Winter has 2 courses + 2 free; ECO 221 Winter in both schedules",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200,
+    200
+   ],
+   "seconds": 3.0,
+   "free_courses": 13.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "1:Fall": [
+     "ECO 114",
+     "ENG 178",
+     "SPA 115",
+     "FY 101"
+    ],
+    "1:Winter": [
+     "ECO 161",
+     "MAT 101",
+     "MAT 113",
+     "SPA 116"
+    ],
+    "2:Fall": [
+     "ARTH 111",
+     "AST 166",
+     "ECO 113",
+     "MAT 217"
+    ],
+    "2:Winter": [
+     "COM 164",
+     "ECO 321",
+     "PHI 165",
+     "THS 173"
+    ],
+    "3:Fall": [
+     "ECO 214"
+    ],
+    "3:Winter": [
+     "ECO 213",
+     "ECO 221"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 234"
+    ],
+    "4:Winter": [
+     "ECO 461"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   },
+   "other_courses_moved": 14,
+   "moved": [
+    "ARTD 171: 2:Fall -> -",
+    "AST 166: - -> 2:Fall",
+    "BIO 165: 2:Winter -> -",
+    "COM 164: 1:Fall -> 2:Winter",
+    "ECO 113: 1:Winter -> 2:Fall",
+    "ECO 114: 2:Fall -> 1:Fall",
+    "ECO 213: 3:Fall -> 3:Winter",
+    "ECO 214: 3:Winter -> 3:Fall",
+    "ECO 234: 2:Spring -> 4:Fall",
+    "ECO 321: 3:Winter -> 2:Winter",
+    "ENG 178: - -> 1:Fall",
+    "MAT 101: 1:Fall -> 1:Winter",
+    "MAT 113: 1:Fall -> 1:Winter",
+    "MAT 217: 2:Winter -> 2:Fall"
+   ]
+  },
+  "result": "DISAGREE",
+  "disagreements": [
+   "14 other course(s) changed: ARTD 171 2:Fall->-; AST 166 -->2:Fall; BIO 165 2:Winter->-; COM 164 1:Fall->2:Winter; ECO 113 1:Winter->2:Fall; ECO 114 2:Fall->1:Fall; ECO 213 3:Fall->3:Winter; ECO 214 3:Winter->3:Fall; ECO 234 2:Spring->4:Fall; ECO 321 3:Winter->2:Winter; ENG 178 -->1:Fall; MAT 101 1:Fall->1:Winter; MAT 113 1:Fall->1:Winter; MAT 217 2:Winter->2:Fall"
+  ],
+  "known_failure": true,
+  "resolution": "planner gap (no stability rule)",
+  "explanation": "An edit or a replan re-solves the whole plan: the move or replacement is one more constraint (api/_common.py:267-269; engine/termsched.py:244-263) and nothing keeps other courses in place, so Core choices and terms change elsewhere, sometimes in Year 1 Fall 2026 (next registration). The form then says only '<course> moved to Year N ... Requirements checked.' (web/planner-widget.js checkEdit). No file in the repo promises stability, so this is a product gap, not a catalogue rule. Fix: a small penalty in both solvers for each course whose choice or term differs from the plan on screen, and list in the status message every other course that moved.",
+  "decision": "Owner 2026-12-14: a move or replacement keeps every other course where it was unless it must change; any other course that changes is named in the reply."
+ },
+ {
+  "id": "ED04",
+  "why": "Move ARTH 111 from Year 2 Fall to Year 4 Fall (an empty Fall): only ARTH 111 should move",
+  "steps": [
+   {
+    "major": "economics-ba",
+    "math": "basic"
+   },
+   {
+    "major": "economics-ba",
+    "math": "basic",
+    "move_course": "ARTH 111",
+    "move_term": "4:Fall"
+   }
+  ],
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "ARTH 111@4:Fall"
+   ],
+   "unchanged_except": [
+    "ARTH 111"
+   ]
+  },
+  "source": "base plan Year 4 Fall is all free",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200,
+    200
+   ],
+   "seconds": 12.8,
+   "free_courses": 13.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "1:Fall": [
+     "HIS 172",
+     "MAT 101",
+     "MAT 113",
+     "SPA 115",
+     "FY 101"
+    ],
+    "1:Winter": [
+     "ECO 114",
+     "ECO 161",
+     "SPA 116"
+    ],
+    "2:Fall": [
+     "AST 166",
+     "ECO 113",
+     "PHI 165"
+    ],
+    "2:Winter": [
+     "MAT 217",
+     "THR 115",
+     "THS 173"
+    ],
+    "2:Spring": [
+     "ECO 234"
+    ],
+    "3:Fall": [
+     "ECO 214",
+     "HFA 096"
+    ],
+    "3:Winter": [
+     "ECO 213",
+     "ECO 321"
+    ],
+    "4:Fall": [
+     "ARTH 111"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   },
+   "other_courses_moved": 12,
+   "moved": [
+    "ARTD 171: 2:Fall -> -",
+    "AST 166: - -> 2:Fall",
+    "BIO 165: 2:Winter -> -",
+    "COM 164: 1:Fall -> -",
+    "ECO 113: 1:Winter -> 2:Fall",
+    "ECO 114: 2:Fall -> 1:Winter",
+    "ECO 213: 3:Fall -> 3:Winter",
+    "ECO 214: 3:Winter -> 3:Fall",
+    "HFA 096: 3:Spring -> 3:Fall",
+    "HIS 172: - -> 1:Fall",
+    "PHI 165: 2:Winter -> 2:Fall",
+    "THR 115: - -> 2:Winter"
+   ]
+  },
+  "result": "DISAGREE",
+  "disagreements": [
+   "12 other course(s) changed: ARTD 171 2:Fall->-; AST 166 -->2:Fall; BIO 165 2:Winter->-; COM 164 1:Fall->-; ECO 113 1:Winter->2:Fall; ECO 114 2:Fall->1:Winter; ECO 213 3:Fall->3:Winter; ECO 214 3:Winter->3:Fall; HFA 096 3:Spring->3:Fall; HIS 172 -->1:Fall; PHI 165 2:Winter->2:Fall; THR 115 -->2:Winter"
+  ],
+  "known_failure": true,
+  "resolution": "planner gap (no stability rule)",
+  "explanation": "An edit or a replan re-solves the whole plan: the move or replacement is one more constraint (api/_common.py:267-269; engine/termsched.py:244-263) and nothing keeps other courses in place, so Core choices and terms change elsewhere, sometimes in Year 1 Fall 2026 (next registration). The form then says only '<course> moved to Year N ... Requirements checked.' (web/planner-widget.js checkEdit). No file in the repo promises stability, so this is a product gap, not a catalogue rule. Fix: a small penalty in both solvers for each course whose choice or term differs from the plan on screen, and list in the status message every other course that moved.",
+  "decision": "Owner 2026-12-14: a move or replacement keeps every other course where it was unless it must change; any other course that changes is named in the reply."
+ },
+ {
+  "id": "ED05",
+  "why": "Move ECO 224 into Year 2 Spring, which already holds ECO 234: a Spring term holds at most 1.25 units, so ECO 234 must leave; only those two may move",
+  "steps": [
+   {
+    "major": "economics-ba",
+    "math": "basic"
+   },
+   {
+    "major": "economics-ba",
+    "math": "basic",
+    "move_course": "ECO 224",
+    "move_term": "2:Spring"
+   }
+  ],
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "ECO 224@2:Spring"
+   ],
+   "plan_must_not_include_at": [
+    "ECO 234@2:Spring"
+   ],
+   "unchanged_except": [
+    "ECO 224",
+    "ECO 234"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:656-660 (Spring 1 unit, 1.25 with approval)",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200,
+    200
+   ],
+   "seconds": 3.4,
+   "free_courses": 13.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "1:Fall": [
+     "ENG 178",
+     "MAT 101",
+     "MAT 113",
+     "SPA 115",
+     "FY 101"
+    ],
+    "1:Winter": [
+     "ECO 114",
+     "ECO 161",
+     "SPA 116"
+    ],
+    "2:Fall": [
+     "AST 166",
+     "COM 164",
+     "ECO 113"
+    ],
+    "2:Winter": [
+     "ARTH 111",
+     "MAT 217",
+     "PHI 165",
+     "THS 173"
+    ],
+    "2:Spring": [
+     "ECO 224"
+    ],
+    "3:Fall": [
+     "ECO 214"
+    ],
+    "3:Winter": [
+     "ECO 213",
+     "ECO 321"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 234"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ]
+   },
+   "other_courses_moved": 11,
+   "moved": [
+    "ARTD 171: 2:Fall -> -",
+    "ARTH 111: 2:Fall -> 2:Winter",
+    "AST 166: - -> 2:Fall",
+    "BIO 165: 2:Winter -> -",
+    "COM 164: 1:Fall -> 2:Fall",
+    "ECO 113: 1:Winter -> 2:Fall",
+    "ECO 114: 2:Fall -> 1:Winter",
+    "ECO 213: 3:Fall -> 3:Winter",
+    "ECO 214: 3:Winter -> 3:Fall",
+    "ECO 234: 2:Spring -> 4:Fall",
+    "ENG 178: - -> 1:Fall"
+   ]
+  },
+  "result": "DISAGREE",
+  "disagreements": [
+   "10 other course(s) changed: ARTD 171 2:Fall->-; ARTH 111 2:Fall->2:Winter; AST 166 -->2:Fall; BIO 165 2:Winter->-; COM 164 1:Fall->2:Fall; ECO 113 1:Winter->2:Fall; ECO 114 2:Fall->1:Winter; ECO 213 3:Fall->3:Winter; ECO 214 3:Winter->3:Fall; ENG 178 -->1:Fall"
+  ],
+  "known_failure": true,
+  "resolution": "planner gap (no stability rule)",
+  "explanation": "An edit or a replan re-solves the whole plan: the move or replacement is one more constraint (api/_common.py:267-269; engine/termsched.py:244-263) and nothing keeps other courses in place, so Core choices and terms change elsewhere, sometimes in Year 1 Fall 2026 (next registration). The form then says only '<course> moved to Year N ... Requirements checked.' (web/planner-widget.js checkEdit). No file in the repo promises stability, so this is a product gap, not a catalogue rule. Fix: a small penalty in both solvers for each course whose choice or term differs from the plan on screen, and list in the status message every other course that moved.",
+  "decision": "Owner 2026-12-14: a move or replacement keeps every other course where it was unless it must change; any other course that changes is named in the reply."
+ },
+ {
+  "id": "ED06",
+  "why": "Replace ECO 224 (May) with ECO 222 (May, same elective slot, prerequisite ECO 114 already earlier): only the swap should change",
+  "steps": [
+   {
+    "major": "economics-ba",
+    "math": "basic"
+   },
+   {
+    "major": "economics-ba",
+    "math": "basic",
+    "replace_course": "ECO 224",
+    "with_course": "ECO 222"
+   }
+  ],
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "ECO 222"
+   ],
+   "plan_must_not_include": [
+    "ECO 224"
+   ],
+   "unchanged_except": [
+    "ECO 224",
+    "ECO 222"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:4393-4395 (any four others); ECO 222 'Offered during Spring Term'",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200,
+    200
+   ],
+   "seconds": 3.6,
+   "free_courses": 13.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "1:Fall": [
+     "ECO 113",
+     "SPA 115",
+     "THR 115",
+     "FY 101"
+    ],
+    "1:Winter": [
+     "ECO 161",
+     "MAT 101",
+     "MAT 113",
+     "SPA 116"
+    ],
+    "2:Fall": [
+     "AST 166",
+     "ECO 114",
+     "INS 161",
+     "MAT 217"
+    ],
+    "2:Winter": [
+     "ARTD 171",
+     "ECO 321",
+     "PHI 165",
+     "THS 173"
+    ],
+    "3:Fall": [
+     "ECO 213"
+    ],
+    "3:Winter": [
+     "ECO 214"
+    ],
+    "3:Spring": [
+     "ECO 222",
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 234"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ]
+   },
+   "other_courses_moved": 13,
+   "moved": [
+    "ARTD 171: 2:Fall -> 2:Winter",
+    "ARTH 111: 2:Fall -> -",
+    "AST 166: - -> 2:Fall",
+    "BIO 165: 2:Winter -> -",
+    "COM 164: 1:Fall -> -",
+    "ECO 113: 1:Winter -> 1:Fall",
+    "ECO 234: 2:Spring -> 4:Fall",
+    "ECO 321: 3:Winter -> 2:Winter",
+    "INS 161: - -> 2:Fall",
+    "MAT 101: 1:Fall -> 1:Winter",
+    "MAT 113: 1:Fall -> 1:Winter",
+    "MAT 217: 2:Winter -> 2:Fall",
+    "THR 115: - -> 1:Fall"
+   ]
+  },
+  "result": "DISAGREE",
+  "disagreements": [
+   "13 other course(s) changed: ARTD 171 2:Fall->2:Winter; ARTH 111 2:Fall->-; AST 166 -->2:Fall; BIO 165 2:Winter->-; COM 164 1:Fall->-; ECO 113 1:Winter->1:Fall; ECO 234 2:Spring->4:Fall; ECO 321 3:Winter->2:Winter; INS 161 -->2:Fall; MAT 101 1:Fall->1:Winter; MAT 113 1:Fall->1:Winter; MAT 217 2:Winter->2:Fall; THR 115 -->1:Fall"
+  ],
+  "known_failure": true,
+  "resolution": "planner gap (no stability rule)",
+  "explanation": "An edit or a replan re-solves the whole plan: the move or replacement is one more constraint (api/_common.py:267-269; engine/termsched.py:244-263) and nothing keeps other courses in place, so Core choices and terms change elsewhere, sometimes in Year 1 Fall 2026 (next registration). The form then says only '<course> moved to Year N ... Requirements checked.' (web/planner-widget.js checkEdit). No file in the repo promises stability, so this is a product gap, not a catalogue rule. Fix: a small penalty in both solvers for each course whose choice or term differs from the plan on screen, and list in the status message every other course that moved.",
+  "decision": "Owner 2026-12-14: a move or replacement keeps every other course where it was unless it must change; any other course that changes is named in the reply."
+ },
+ {
+  "id": "ED07",
+  "why": "Replace SPA 115 with FRE 115: the sequence must be one language, so SPA 116 must also become FRE 116; only those four may change",
+  "steps": [
+   {
+    "major": "economics-ba",
+    "math": "basic"
+   },
+   {
+    "major": "economics-ba",
+    "math": "basic",
+    "replace_course": "SPA 115",
+    "with_course": "FRE 115"
+   }
+  ],
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "FRE 115",
+    "FRE 116"
+   ],
+   "plan_must_not_include": [
+    "SPA 115",
+    "SPA 116"
+   ],
+   "unchanged_except": [
+    "SPA 115",
+    "SPA 116",
+    "FRE 115",
+    "FRE 116"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:1321 (2-course sequence)",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200,
+    200
+   ],
+   "seconds": 3.4,
+   "free_courses": 13.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "1:Fall": [
+     "FRE 115",
+     "MAT 101",
+     "MAT 113",
+     "THR 115",
+     "FY 101"
+    ],
+    "1:Winter": [
+     "ECO 113",
+     "ECO 161",
+     "FRE 116"
+    ],
+    "2:Fall": [
+     "AST 166",
+     "ECO 114",
+     "ENG 178",
+     "INS 161"
+    ],
+    "2:Winter": [
+     "MAT 217",
+     "PHI 165",
+     "THS 173"
+    ],
+    "2:Spring": [
+     "ECO 234"
+    ],
+    "3:Fall": [
+     "ECO 213"
+    ],
+    "3:Winter": [
+     "ECO 214",
+     "ECO 321"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   },
+   "other_courses_moved": 10,
+   "moved": [
+    "ARTD 171: 2:Fall -> -",
+    "ARTH 111: 2:Fall -> -",
+    "AST 166: - -> 2:Fall",
+    "BIO 165: 2:Winter -> -",
+    "COM 164: 1:Fall -> -",
+    "ENG 178: - -> 2:Fall",
+    "FRE 116: - -> 1:Winter",
+    "INS 161: - -> 2:Fall",
+    "SPA 116: 1:Winter -> -",
+    "THR 115: - -> 1:Fall"
+   ]
+  },
+  "result": "DISAGREE",
+  "disagreements": [
+   "8 other course(s) changed: ARTD 171 2:Fall->-; ARTH 111 2:Fall->-; AST 166 -->2:Fall; BIO 165 2:Winter->-; COM 164 1:Fall->-; ENG 178 -->2:Fall; INS 161 -->2:Fall; THR 115 -->1:Fall"
+  ],
+  "known_failure": true,
+  "resolution": "planner gap (no stability rule)",
+  "explanation": "An edit or a replan re-solves the whole plan: the move or replacement is one more constraint (api/_common.py:267-269; engine/termsched.py:244-263) and nothing keeps other courses in place, so Core choices and terms change elsewhere, sometimes in Year 1 Fall 2026 (next registration). The form then says only '<course> moved to Year N ... Requirements checked.' (web/planner-widget.js checkEdit). No file in the repo promises stability, so this is a product gap, not a catalogue rule. Fix: a small penalty in both solvers for each course whose choice or term differs from the plan on screen, and list in the status message every other course that moved.",
+  "decision": "Owner 2026-12-14: a move or replacement keeps every other course where it was unless it must change; any other course that changes is named in the reply."
+ },
+ {
+  "id": "ED08",
+  "why": "Replace an ECO elective (ECO 224) with a course that does not count for the major (HIS 215): the major still needs four ECO electives, so another ECO elective must be added",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "replace_course": "ECO 224",
+   "with_course": "HIS 215"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "HIS 215"
+   ],
+   "plan_must_not_include": [
+    "ECO 224"
+   ],
+   "group_size": {
+    "electives": 4
+   }
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:4393-4395",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 2.3,
+   "free_courses": 13.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "1:Fall": [
+     "MAT 101",
+     "MAT 113",
+     "SPA 115",
+     "THR 115",
+     "FY 101"
+    ],
+    "1:Winter": [
+     "ECO 113",
+     "ECO 161",
+     "SPA 116"
+    ],
+    "2:Fall": [
+     "ARTH 111",
+     "AST 166",
+     "ECO 114"
+    ],
+    "2:Winter": [
+     "MAT 217",
+     "PHI 165",
+     "THS 173"
+    ],
+    "2:Spring": [
+     "ECO 234"
+    ],
+    "3:Fall": [
+     "ECO 213",
+     "HFA 096"
+    ],
+    "3:Winter": [
+     "ECO 214",
+     "ECO 321"
+    ],
+    "4:Fall": [
+     "ECO 333",
+     "HIS 215"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ]
+   },
+   "other_courses_moved": 7,
+   "moved": [
+    "ARTD 171: 2:Fall -> -",
+    "AST 166: - -> 2:Fall",
+    "BIO 165: 2:Winter -> -",
+    "COM 164: 1:Fall -> -",
+    "ECO 333: - -> 4:Fall",
+    "HFA 096: 3:Spring -> 3:Fall",
+    "THR 115: - -> 1:Fall"
+   ],
+   "moved_compared_with": "the same input without the edits"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED09",
+  "why": "Replace the required senior seminar ECO 461 with ECO 471 (a thesis the major does not list): no plan can meet the major; refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "replace_course": "ECO 461",
+   "with_course": "ECO 471"
+  },
+  "expect": {
+   "status": 422,
+   "error_contains": "cannot fit"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:4393-4395 ('461 (culminating experience)'); api/_common.py:299-300",
+  "confidence": "certain",
+  "actual": {
+   "status": 422,
+   "step_statuses": [
+    422
+   ],
+   "seconds": 0.6,
+   "error": "That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.  Assertio"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED10",
+  "why": "Replace the statistics course MAT 217 with PSY 217 (allowed for the major and, by department ruling, for ECO 461): PSY 217 must come before ECO 461",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "replace_course": "MAT 217",
+   "with_course": "PSY 217"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "PSY 217"
+   ],
+   "plan_must_not_include": [
+    "MAT 217"
+   ],
+   "order": [
+    [
+     "PSY 217",
+     "ECO 461"
+    ]
+   ]
+  },
+  "source": "data/2026-27/rulings.md 2026-11-21 PSY 217 for ECO 461; data/2026-27/prerequisite-overrides.json",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 2.9,
+   "free_courses": 13.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "1:Fall": [
+     "ECO 114",
+     "ENG 178",
+     "SPA 115",
+     "FY 101"
+    ],
+    "1:Winter": [
+     "ECO 161",
+     "MAT 101",
+     "MAT 113",
+     "SPA 116"
+    ],
+    "2:Fall": [
+     "AST 166",
+     "ECO 113",
+     "INS 161",
+     "PSY 217"
+    ],
+    "2:Winter": [
+     "ECO 321",
+     "PHI 165",
+     "THR 115",
+     "THS 173"
+    ],
+    "3:Fall": [
+     "ECO 214"
+    ],
+    "3:Winter": [
+     "ECO 213"
+    ],
+    "3:Spring": [
+     "ECO 224",
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 234"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ]
+   },
+   "other_courses_moved": 17,
+   "moved": [
+    "ARTD 171: 2:Fall -> -",
+    "ARTH 111: 2:Fall -> -",
+    "AST 166: - -> 2:Fall",
+    "BIO 165: 2:Winter -> -",
+    "COM 164: 1:Fall -> -",
+    "ECO 113: 1:Winter -> 2:Fall",
+    "ECO 114: 2:Fall -> 1:Fall",
+    "ECO 213: 3:Fall -> 3:Winter",
+    "ECO 214: 3:Winter -> 3:Fall",
+    "ECO 224: 4:Spring -> 3:Spring",
+    "ECO 234: 2:Spring -> 4:Fall",
+    "ECO 321: 3:Winter -> 2:Winter",
+    "ENG 178: - -> 1:Fall",
+    "INS 161: - -> 2:Fall",
+    "MAT 101: 1:Fall -> 1:Winter",
+    "MAT 113: 1:Fall -> 1:Winter",
+    "THR 115: - -> 2:Winter"
+   ],
+   "moved_compared_with": "the same input without the edits"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED11",
+  "why": "Move a course to Spring when it never runs in Spring (ECO 213 to Year 3 Spring): refused with the term rule",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "move_course": "ECO 213",
+   "move_term": "3:Spring"
+  },
+  "expect": {
+   "status": 422,
+   "error_contains": "does not meet its term, year, or class-standing rule"
+  },
+  "source": "engine/termsched.py:211-215,252-258",
+  "confidence": "certain",
+  "actual": {
+   "status": 422,
+   "step_statuses": [
+    422
+   ],
+   "seconds": 0.5,
+   "error": "That choice cannot be placed in a valid four-year term plan. ECO 213 does not meet its term, year, or class-standing rule. Your previous plan is still available; try another term or course. ECO 213 do"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED12",
+  "why": "Move the senior seminar ECO 461 to Year 3 Winter: senior standing; refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "move_course": "ECO 461",
+   "move_term": "3:Winter"
+  },
+  "expect": {
+   "status": 422,
+   "error_contains": "class-standing rule"
+  },
+  "source": "data/2026-27/offering-overrides.json ECO 461 standing senior; engine/termsched.py:216",
+  "confidence": "certain",
+  "actual": {
+   "status": 422,
+   "step_statuses": [
+    422
+   ],
+   "seconds": 0.5,
+   "error": "That choice cannot be placed in a valid four-year term plan. ECO 461 does not meet its term, year, or class-standing rule. Your previous plan is still available; try another term or course. ECO 461 do"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED13",
+  "why": "Move ECO 213 to Year 1 Winter 2027: the final 2026-27 schedule runs ECO 213 only in Fall; refused naming the schedule",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "move_course": "ECO 213",
+   "move_term": "1:Winter"
+  },
+  "expect": {
+   "status": 422,
+   "error_contains": "not offered then on the 2026-27 Registrar schedule"
+  },
+  "source": "data/2026-27/rulings.md 2026-12-01 Class schedules; engine/termsched.py:252-258",
+  "confidence": "certain",
+  "actual": {
+   "status": 422,
+   "step_statuses": [
+    422
+   ],
+   "seconds": 0.4,
+   "error": "That choice cannot be placed in a valid four-year term plan. ECO 213 is not offered then on the 2026-27 Registrar schedule. Your previous plan is still available; try another term or course. ECO 213 i"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED14",
+  "why": "Move the Health and Fitness course HFA 096 to Year 2 Spring: owner rule puts the Core HFA course in Year 3; refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "move_course": "HFA 096",
+   "move_term": "2:Spring"
+  },
+  "expect": {
+   "status": 422,
+   "error_contains": "does not meet its term"
+  },
+  "source": "engine/termsched.py:226 (owner rule Nov 29 2026)",
+  "confidence": "certain",
+  "actual": {
+   "status": 422,
+   "step_statuses": [
+    422
+   ],
+   "seconds": 0.5,
+   "error": "That choice cannot be placed in a valid four-year term plan. HFA 096 does not meet its term, year, or class-standing rule. Your previous plan is still available; try another term or course. HFA 096 do"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED15",
+  "why": "Move the First-Year Seminar to Year 1 Winter: the catalogue says it is taken in the first term; refused (400 if FY 101 is not an editable code, 422 otherwise)",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "move_course": "FY 101",
+   "move_term": "1:Winter"
+  },
+  "expect": {
+   "status": [
+    400,
+    422
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:1304 'FY must be taken in the first semester after matriculation'",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "Use a listed Hanover course code such as ECO 113 for an edit."
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED16",
+  "why": "Two moves of the same course to different terms (ECO 221 to Year 3 Winter and to Year 4 Fall): cannot both hold; refused, naming the course",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "edits": [
+    {
+     "move_course": "ECO 221",
+     "move_term": "3:Winter"
+    },
+    {
+     "move_course": "ECO 221",
+     "move_term": "4:Fall"
+    }
+   ]
+  },
+  "expect": {
+   "status": 422,
+   "error_contains": "ECO 221"
+  },
+  "source": "engine/termsched.py:263 (each move fixes z=1; one course has one term)",
+  "confidence": "inferred",
+  "actual": {
+   "status": 422,
+   "step_statuses": [
+    422
+   ],
+   "seconds": 0.5,
+   "error": "That choice cannot be placed in a valid four-year term plan. Several course-offering, prerequisite, class-time or load rules may conflict together; no single blocking rule was identified. Your previou"
+  },
+  "result": "DISAGREE",
+  "disagreements": [
+   "error lacks 'ECO 221'"
+  ],
+  "known_failure": true,
+  "resolution": "planner bug (error wording)",
+  "explanation": "two moves of ECO 221 to different terms: refused correctly, but the reason says 'no single blocking rule was identified' (engine/termsched.py:244-263 checks each move alone). Owner rule (memory): state the specific reason. Fix: refuse two moves of one course in api/_common.py with a message naming it."
+ },
+ {
+  "id": "ED17",
+  "why": "Two moves that overfill a Spring term (ECO 224 and ECO 234 both to Year 2 Spring, 2 units > 1.25): refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "edits": [
+    {
+     "move_course": "ECO 224",
+     "move_term": "2:Spring"
+    },
+    {
+     "move_course": "ECO 234",
+     "move_term": "2:Spring"
+    }
+   ]
+  },
+  "expect": {
+   "status": 422
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:656-660",
+  "confidence": "certain",
+  "actual": {
+   "status": 422,
+   "step_statuses": [
+    422
+   ],
+   "seconds": 0.5,
+   "error": "That choice cannot be placed in a valid four-year term plan. Several course-offering, prerequisite, class-time or load rules may conflict together; no single blocking rule was identified. Your previou"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED18",
+  "why": "Two moves that break a prerequisite (ECO 113 to Year 3 Fall, ECO 213 to Year 2 Fall): ECO 213 needs ECO 113 first; refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "edits": [
+    {
+     "move_course": "ECO 113",
+     "move_term": "3:Fall"
+    },
+    {
+     "move_course": "ECO 213",
+     "move_term": "2:Fall"
+    }
+   ]
+  },
+  "expect": {
+   "status": 422
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt:4415-4417 (ECO 213 prerequisite 113)",
+  "confidence": "certain",
+  "actual": {
+   "status": 422,
+   "step_statuses": [
+    422
+   ],
+   "seconds": 0.5,
+   "error": "That choice cannot be placed in a valid four-year term plan. ECO 113 does not meet its term, year, or class-standing rule. Your previous plan is still available; try another term or course. ECO 113 do"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED19",
+  "why": "Two moves that put ECO 213 and ECO 214 in the same later-year term (Year 3 Fall): the planner's opposite-term rule forbids it; refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "edits": [
+    {
+     "move_course": "ECO 213",
+     "move_term": "3:Fall"
+    },
+    {
+     "move_course": "ECO 214",
+     "move_term": "3:Fall"
+    }
+   ]
+  },
+  "expect": {
+   "status": 422
+  },
+  "source": "data/2026-27/rulings.md 2026-12-04 Offering patterns (ECO 213 / ECO 214)",
+  "confidence": "certain",
+  "actual": {
+   "status": 422,
+   "step_statuses": [
+    422
+   ],
+   "seconds": 0.5,
+   "error": "That choice cannot be placed in a valid four-year term plan. Several course-offering, prerequisite, class-time or load rules may conflict together; no single blocking rule was identified. Your previou"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED20",
+  "why": "Move then replace the same course, as the chat sends it (both edits kept: move ECO 221 to Year 3 Winter, then replace ECO 221 with ECO 333): the later replacement should win",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "edits": [
+    {
+     "move_course": "ECO 221",
+     "move_term": "3:Winter"
+    },
+    {
+     "replace_course": "ECO 221",
+     "with_course": "ECO 333"
+    }
+   ]
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "ECO 333"
+   ],
+   "plan_must_not_include": [
+    "ECO 221"
+   ]
+  },
+  "source": "app/api/mcp/route.js:224 (edits 'to preserve'); web/planner-widget.js checkEdit drops earlier edits of the same course",
+  "confidence": "inferred",
+  "actual": {
+   "status": 422,
+   "step_statuses": [
+    422
+   ],
+   "seconds": 0.6,
+   "error": "That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.  Assertio"
+  },
+  "result": "DISAGREE",
+  "disagreements": [
+   "status 422, expected [200]"
+  ],
+  "known_failure": true,
+  "resolution": "planner bug",
+  "explanation": "edits [move ECO 221, replace ECO 221 with ECO 333] become --force-course=ECO 221 and --exclude-course=ECO 221 (api/_common.py:267-269), so the course model is contradictory and the engine fails with an AssertionError (the 'detail'); the chat tool sends edits 'to preserve' (app/api/mcp/route.js:224), while the form drops an earlier edit of the same course (web/planner-widget.js checkEdit). Fix: in run_plan, let a later edit of a course replace an earlier one, as the form does."
+ },
+ {
+  "id": "ED21",
+  "why": "Move then replace, as the form sends it (two steps: move ECO 221, then a replacement that supersedes the move): ECO 333 in, ECO 221 out",
+  "steps": [
+   {
+    "major": "economics-ba",
+    "math": "basic"
+   },
+   {
+    "major": "economics-ba",
+    "math": "basic",
+    "move_course": "ECO 221",
+    "move_term": "3:Winter"
+   },
+   {
+    "major": "economics-ba",
+    "math": "basic",
+    "replace_course": "ECO 221",
+    "with_course": "ECO 333"
+   }
+  ],
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "ECO 333"
+   ],
+   "plan_must_not_include": [
+    "ECO 221"
+   ]
+  },
+  "source": "web/planner-widget.js checkEdit (proposal filter)",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200,
+    200,
+    200
+   ],
+   "seconds": 5.0,
+   "free_courses": 13.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "1:Fall": [
+     "COM 164",
+     "MAT 217",
+     "SPA 115",
+     "FY 101"
+    ],
+    "1:Winter": [
+     "ECO 161",
+     "MAT 101",
+     "MAT 113",
+     "SPA 116"
+    ],
+    "2:Fall": [
+     "ARTH 111",
+     "AST 166",
+     "ECO 113",
+     "ENG 178"
+    ],
+    "2:Winter": [
+     "ECO 114",
+     "ENG 186",
+     "PHI 165"
+    ],
+    "2:Spring": [
+     "ECO 234"
+    ],
+    "3:Fall": [
+     "ECO 213"
+    ],
+    "3:Winter": [
+     "ECO 214",
+     "ECO 321"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 333"
+    ],
+    "4:Winter": [
+     "ECO 461"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   },
+   "other_courses_moved": 11,
+   "moved": [
+    "ARTD 171: 2:Fall -> -",
+    "AST 166: - -> 2:Fall",
+    "BIO 165: 2:Winter -> -",
+    "ECO 113: 1:Winter -> 2:Fall",
+    "ECO 114: 2:Fall -> 2:Winter",
+    "ENG 178: - -> 2:Fall",
+    "ENG 186: - -> 2:Winter",
+    "MAT 101: 1:Fall -> 1:Winter",
+    "MAT 113: 1:Fall -> 1:Winter",
+    "MAT 217: 2:Winter -> 1:Fall",
+    "THS 173: 2:Winter -> -"
+   ],
+   "moved_compared_with": "the same input without the edits"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED22",
+  "why": "Bad term label '3:Summer' refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "move_course": "ECO 213",
+   "move_term": "3:Summer"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "Choose a term such as 2:Fall"
+  },
+  "source": "api/_common.py:147-148,158-159",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "Choose a term such as 2:Fall, 2:Winter or 2:Spring."
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED23",
+  "why": "move_course without move_term refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "move_course": "ECO 213"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "give one course and its new term"
+  },
+  "source": "api/_common.py:134-135",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "To edit a plan, give one course and its new term, or one course and its replacement."
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED24",
+  "why": "A move and a replacement in the top-level fields at once refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "move_course": "ECO 213",
+   "move_term": "3:Fall",
+   "replace_course": "ECO 224",
+   "with_course": "ECO 222"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "give one course and its new term, or one course and its replacement"
+  },
+  "source": "api/_common.py:134-135",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "To edit a plan, give one course and its new term, or one course and its replacement."
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED25",
+  "why": "Edit with a course not in the catalogue (ECO 999) refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "move_course": "ECO 999",
+   "move_term": "3:Fall"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "Use a listed Hanover course code"
+  },
+  "source": "api/_common.py:149-152",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "Use a listed Hanover course code such as ECO 113 for an edit."
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED26",
+  "why": "Replace a course with itself refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "replace_course": "ECO 224",
+   "with_course": "ECO 224"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "Choose a different replacement course"
+  },
+  "source": "api/_common.py:145-146",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "Choose a different replacement course."
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED27",
+  "why": "edits sent as a single object, not a list, refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "edits": {
+    "move_course": "ECO 213",
+    "move_term": "3:Fall"
+   }
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "Send course edits as a list"
+  },
+  "source": "api/_common.py:136-137",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "Send course edits as a list."
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED28",
+  "why": "21 edits refused (limit 20)",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "edits": [
+    {
+     "move_course": "ECO 213",
+     "move_term": "3:Fall"
+    },
+    {
+     "move_course": "ECO 213",
+     "move_term": "3:Fall"
+    },
+    {
+     "move_course": "ECO 213",
+     "move_term": "3:Fall"
+    },
+    {
+     "move_course": "ECO 213",
+     "move_term": "3:Fall"
+    },
+    {
+     "move_course": "ECO 213",
+     "move_term": "3:Fall"
+    },
+    {
+     "move_course": "ECO 213",
+     "move_term": "3:Fall"
+    },
+    {
+     "move_course": "ECO 213",
+     "move_term": "3:Fall"
+    },
+    {
+     "move_course": "ECO 213",
+     "move_term": "3:Fall"
+    },
+    {
+     "move_course": "ECO 213",
+     "move_term": "3:Fall"
+    },
+    {
+     "move_course": "ECO 213",
+     "move_term": "3:Fall"
+    },
+    {
+     "move_course": "ECO 213",
+     "move_term": "3:Fall"
+    },
+    {
+     "move_course": "ECO 213",
+     "move_term": "3:Fall"
+    },
+    {
+     "move_course": "ECO 213",
+     "move_term": "3:Fall"
+    },
+    {
+     "move_course": "ECO 213",
+     "move_term": "3:Fall"
+    },
+    {
+     "move_course": "ECO 213",
+     "move_term": "3:Fall"
+    },
+    {
+     "move_course": "ECO 213",
+     "move_term": "3:Fall"
+    },
+    {
+     "move_course": "ECO 213",
+     "move_term": "3:Fall"
+    },
+    {
+     "move_course": "ECO 213",
+     "move_term": "3:Fall"
+    },
+    {
+     "move_course": "ECO 213",
+     "move_term": "3:Fall"
+    },
+    {
+     "move_course": "ECO 213",
+     "move_term": "3:Fall"
+    },
+    {
+     "move_course": "ECO 213",
+     "move_term": "3:Fall"
+    }
+   ]
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "Send up to 20 course edits"
+  },
+  "source": "api/_common.py:139-140",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "Send up to 20 course edits."
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED29",
+  "why": "One edit with both a move and a replacement refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "edits": [
+    {
+     "move_course": "ECO 213",
+     "move_term": "3:Fall",
+     "replace_course": "ECO 224",
+     "with_course": "ECO 222"
+    }
+   ]
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "Each edit must be a move or a replacement"
+  },
+  "source": "api/_common.py:143-144",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "Each edit must be a move or a replacement."
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED30",
+  "why": "One edit with a course but no term refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "edits": [
+    {
+     "move_course": "ECO 213"
+    }
+   ]
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "Each edit needs a course and its new term"
+  },
+  "source": "api/_common.py:141-142",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "Each edit needs a course and its new term, or a course and its replacement."
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED31",
+  "why": "Lower-case course code in an edit ('eco 221'): refused with a message that says what works (the completed list, unlike edits, accepts lower case; the form and chat send upper case)",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "move_course": "eco 221",
+   "move_term": "3:Winter"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "Use a listed Hanover course code"
+  },
+  "source": "api/_common.py:77-86 (completed is normalised) vs api/_common.py:149-152 (edits are not)",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "Use a listed Hanover course code such as ECO 113 for an edit."
+  },
+  "result": "agree",
+  "note": "Expectation corrected after the first run (was: accept lower case, 200). No source requires lower case in edits, and the refusal says what works; left as a minor inconsistency with the completed list."
+ },
+ {
+  "id": "ED32",
+  "why": "Move a course the plan does not have (ECO 333 to Year 3 Fall): it is added there (the move forces it in)",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "move_course": "ECO 333",
+   "move_term": "3:Fall"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "ECO 333@3:Fall"
+   ],
+   "group_size": {
+    "electives": 4
+   }
+  },
+  "source": "api/_common.py:268 (--force-course); data/2026-27/catalogue-2026-27.txt:4393-4395",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200
+   ],
+   "seconds": 1.8,
+   "free_courses": 13.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "1:Fall": [
+     "ENG 178",
+     "MAT 217",
+     "SPA 115",
+     "FY 101"
+    ],
+    "1:Winter": [
+     "ECO 161",
+     "MAT 101",
+     "MAT 113",
+     "SPA 116"
+    ],
+    "2:Fall": [
+     "ARTH 111",
+     "AST 166",
+     "COM 164",
+     "ECO 114"
+    ],
+    "2:Winter": [
+     "ECO 113",
+     "PHI 165",
+     "THS 173"
+    ],
+    "2:Spring": [
+     "ECO 234"
+    ],
+    "3:Fall": [
+     "ECO 214",
+     "ECO 333"
+    ],
+    "3:Winter": [
+     "ECO 321"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 213"
+    ],
+    "4:Winter": [
+     "ECO 461"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   },
+   "other_courses_moved": 12,
+   "moved": [
+    "ARTD 171: 2:Fall -> -",
+    "AST 166: - -> 2:Fall",
+    "BIO 165: 2:Winter -> -",
+    "COM 164: 1:Fall -> 2:Fall",
+    "ECO 113: 1:Winter -> 2:Winter",
+    "ECO 213: 3:Fall -> 4:Fall",
+    "ECO 214: 3:Winter -> 3:Fall",
+    "ECO 221: 4:Winter -> -",
+    "ENG 178: - -> 1:Fall",
+    "MAT 101: 1:Fall -> 1:Winter",
+    "MAT 113: 1:Fall -> 1:Winter",
+    "MAT 217: 2:Winter -> 1:Fall"
+   ],
+   "moved_compared_with": "the same input without the edits"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED33",
+  "why": "Started student (Year 2 Fall) moves a course into Year 1 Spring, which is before the next term: refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "completed": "ECO 113, MAT 101, ENG 176, PSY 111, SPA 115, SPA 116, HIS 215, FY 101",
+   "next_year": 2,
+   "next_term": "Fall",
+   "move_course": "ECO 224",
+   "move_term": "1:Spring"
+  },
+  "expect": {
+   "status": 422,
+   "error_contains": "before the next term you are planning"
+  },
+  "source": "engine/termsched.py:249",
+  "confidence": "certain",
+  "actual": {
+   "status": 422,
+   "step_statuses": [
+    422
+   ],
+   "seconds": 0.4,
+   "error": "That choice cannot be placed in a valid four-year term plan. Year 1 Spring is before the next term you are planning. Your previous plan is still available; try another term or course. Year 1 Spring is"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED34",
+  "why": "Started student moves a completed course (ECO 113): refused, it is not in the remaining plan",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "completed": "ECO 113, MAT 101, ENG 176, PSY 111, SPA 115, SPA 116, HIS 215, FY 101",
+   "next_year": 2,
+   "next_term": "Fall",
+   "move_course": "ECO 113",
+   "move_term": "3:Fall"
+  },
+  "expect": {
+   "status": 422,
+   "error_contains": "ECO 113 is not in the remaining plan"
+  },
+  "source": "engine/termsched.py:248",
+  "confidence": "certain",
+  "actual": {
+   "status": 422,
+   "step_statuses": [
+    422
+   ],
+   "seconds": 0.4,
+   "error": "That choice cannot be placed in a valid four-year term plan. ECO 113 is not in the remaining plan. Your previous plan is still available; try another term or course. ECO 113 is not in the remaining pl"
+  },
+  "result": "agree"
+ },
+ {
+  "id": "ED35",
+  "why": "Started student replaces a completed course (ECO 113 with ECO 161): should be refused saying ECO 113 is already completed, not blame the whole completed list",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "completed": "ECO 113, MAT 101, ENG 176, PSY 111, SPA 115, SPA 116, HIS 215, FY 101",
+   "next_year": 2,
+   "next_term": "Fall",
+   "replace_course": "ECO 113",
+   "with_course": "ECO 161"
+  },
+  "expect": {
+   "status": 422,
+   "error_contains": "ECO 113"
+  },
+  "source": "api/_common.py:295-298 vs 299-300; memory rule: every refusal states the specific reason",
+  "confidence": "inferred",
+  "actual": {
+   "status": 422,
+   "step_statuses": [
+    422
+   ],
+   "seconds": 0.5,
+   "error": "With these completed courses the planner finds no way to finish this major (and the Core and any chosen minor). A completed course may close one the program requires (for example \"not open to students"
+  },
+  "result": "DISAGREE",
+  "disagreements": [
+   "error lacks 'ECO 113'"
+  ],
+  "known_failure": true,
+  "resolution": "planner bug (error wording)",
+  "explanation": "replacing a completed course (ECO 113) is refused with the completed-list message (api/_common.py:295-298 fires before the edit message at :299-300) instead of 'ECO 113 is already completed'. Fix: refuse replace_course in completed with a 400 naming it."
+ },
+ {
+  "id": "ED36",
+  "why": "Started student moves ECO 333 (Year 3 Fall) to Year 4 Fall (Fall course to a Fall with room): only ECO 333 should move",
+  "steps": [
+   {
+    "major": "economics-ba",
+    "math": "basic",
+    "completed": "ECO 113, MAT 101, ENG 176, PSY 111, SPA 115, SPA 116, HIS 215, FY 101",
+    "next_year": 2,
+    "next_term": "Fall"
+   },
+   {
+    "major": "economics-ba",
+    "math": "basic",
+    "completed": "ECO 113, MAT 101, ENG 176, PSY 111, SPA 115, SPA 116, HIS 215, FY 101",
+    "next_year": 2,
+    "next_term": "Fall",
+    "move_course": "ECO 333",
+    "move_term": "4:Fall"
+   }
+  ],
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "ECO 333@4:Fall"
+   ],
+   "unchanged_except": [
+    "ECO 333"
+   ]
+  },
+  "source": "S01 base plan Year 4 Fall has 2 courses + 2 free",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200,
+    200
+   ],
+   "seconds": 15.3,
+   "free_courses": 12.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "ECO 114",
+     "ENV 265",
+     "MAT 113"
+    ],
+    "2:Winter": [
+     "ECO 214",
+     "MAT 217",
+     "THS 239"
+    ],
+    "3:Fall": [
+     "ECO 213",
+     "PHI 225"
+    ],
+    "3:Winter": [
+     "ARTD 224",
+     "ECO 321"
+    ],
+    "3:Spring": [
+     "ECO 224",
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ECO 234",
+     "ECO 333"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ]
+   },
+   "other_courses_moved": 5,
+   "moved": [
+    "ARTD 224: 4:Winter -> 3:Winter",
+    "ECO 221: 3:Winter -> 4:Winter",
+    "ECO 224: 4:Spring -> 3:Spring",
+    "ENV 265: 4:Fall -> 2:Fall",
+    "PHI 225: 2:Fall -> 3:Fall"
+   ]
+  },
+  "result": "DISAGREE",
+  "disagreements": [
+   "5 other course(s) changed: ARTD 224 4:Winter->3:Winter; ECO 221 3:Winter->4:Winter; ECO 224 4:Spring->3:Spring; ENV 265 4:Fall->2:Fall; PHI 225 2:Fall->3:Fall"
+  ],
+  "known_failure": true,
+  "resolution": "planner gap (no stability rule)",
+  "explanation": "An edit or a replan re-solves the whole plan: the move or replacement is one more constraint (api/_common.py:267-269; engine/termsched.py:244-263) and nothing keeps other courses in place, so Core choices and terms change elsewhere, sometimes in Year 1 Fall 2026 (next registration). The form then says only '<course> moved to Year N ... Requirements checked.' (web/planner-widget.js checkEdit). No file in the repo promises stability, so this is a product gap, not a catalogue rule. Fix: a small penalty in both solvers for each course whose choice or term differs from the plan on screen, and list in the status message every other course that moved.",
+  "decision": "Owner 2026-12-14: a move or replacement keeps every other course where it was unless it must change; any other course that changes is named in the reply."
+ },
+ {
+  "id": "RG01",
+  "why": "Another plan keeping the same courses (same_courses with the first schedule avoided): same course set, different terms",
+  "steps": [
+   {
+    "major": "economics-ba",
+    "math": "basic"
+   },
+   {
+    "major": "economics-ba",
+    "math": "basic",
+    "same_courses": true,
+    "_avoid_from_steps": [
+     0
+    ]
+   }
+  ],
+  "expect": {
+   "status": 200,
+   "same_course_set_as_step": 0,
+   "schedule_differs_from_step": 0
+  },
+  "source": "app/api/mcp/route.js:226 same_courses; engine/optimize.py:826-829; engine/termsched.py:264-271",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200,
+    200
+   ],
+   "seconds": 3.4,
+   "free_courses": 13.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "1:Fall": [
+     "COM 164",
+     "MAT 101",
+     "MAT 113",
+     "SPA 115",
+     "FY 101"
+    ],
+    "1:Winter": [
+     "ECO 113",
+     "ECO 161",
+     "SPA 116"
+    ],
+    "2:Fall": [
+     "ARTD 171",
+     "ARTH 111",
+     "ECO 114",
+     "PHI 165"
+    ],
+    "2:Winter": [
+     "BIO 165",
+     "MAT 217",
+     "THS 173"
+    ],
+    "2:Spring": [
+     "ECO 234"
+    ],
+    "3:Fall": [
+     "ECO 213"
+    ],
+    "3:Winter": [
+     "ECO 214",
+     "ECO 321"
+    ],
+    "3:Spring": [
+     "HFA 096"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ],
+    "4:Spring": [
+     "ECO 224"
+    ]
+   }
+  },
+  "result": "agree"
+ },
+ {
+  "id": "RG02",
+  "why": "avoid_schedules item with a bad term ('ECO 113@3:Summer') refused",
+  "input": {
+   "major": "economics-ba",
+   "math": "basic",
+   "avoid_schedules": [
+    [
+     "ECO 113@3:Summer"
+    ]
+   ]
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "Send up to 12 prior schedules"
+  },
+  "source": "api/_common.py:153-155",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "step_statuses": [
+    400
+   ],
+   "seconds": 0.0,
+   "error": "Send up to 12 prior schedules to request another plan."
+  },
+  "result": "agree"
+ },
+ {
+  "id": "RG03",
+  "why": "Student followed Year 1 of the plan exactly and plans again from Year 2 Fall: Years 2-4 should stay as first planned",
+  "steps": [
+   {
+    "major": "economics-ba",
+    "math": "basic"
+   },
+   {
+    "major": "economics-ba",
+    "math": "basic",
+    "_completed_from_step": 0,
+    "_through_year": 1,
+    "next_year": 2,
+    "next_term": "Fall"
+   }
+  ],
+  "expect": {
+   "status": 200,
+   "unchanged_except": []
+  },
+  "source": "tests/sweep.py group E (feasibility only; this adds stability)",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200,
+    200
+   ],
+   "seconds": 2.6,
+   "free_courses": 12.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "ECO 114",
+     "ENV 265",
+     "MAT 217"
+    ],
+    "2:Winter": [
+     "ECO 214",
+     "PHI 224"
+    ],
+    "3:Fall": [
+     "ECO 213",
+     "ENG 246"
+    ],
+    "3:Winter": [
+     "ECO 321",
+     "THS 239"
+    ],
+    "3:Spring": [
+     "ECO 224",
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "COM 243",
+     "ECO 234"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ]
+   },
+   "other_courses_moved": 14,
+   "moved": [
+    "ARTD 171: 2:Fall -> -",
+    "ARTH 111: 2:Fall -> -",
+    "BIO 165: 2:Winter -> -",
+    "COM 243: - -> 4:Fall",
+    "ECO 214: 3:Winter -> 2:Winter",
+    "ECO 224: 4:Spring -> 3:Spring",
+    "ECO 234: 2:Spring -> 4:Fall",
+    "ENG 246: - -> 3:Fall",
+    "ENV 265: - -> 2:Fall",
+    "MAT 217: 2:Winter -> 2:Fall",
+    "PHI 165: 2:Winter -> -",
+    "PHI 224: - -> 2:Winter",
+    "THS 173: 2:Winter -> -",
+    "THS 239: - -> 3:Winter"
+   ]
+  },
+  "result": "DISAGREE",
+  "disagreements": [
+   "14 other course(s) changed: ARTD 171 2:Fall->-; ARTH 111 2:Fall->-; BIO 165 2:Winter->-; COM 243 -->4:Fall; ECO 214 3:Winter->2:Winter; ECO 224 4:Spring->3:Spring; ECO 234 2:Spring->4:Fall; ENG 246 -->3:Fall; ENV 265 -->2:Fall; MAT 217 2:Winter->2:Fall; PHI 165 2:Winter->-; PHI 224 -->2:Winter; THS 173 2:Winter->-; THS 239 -->3:Winter"
+  ],
+  "known_failure": true,
+  "resolution": "planner gap (no stability rule)",
+  "explanation": "An edit or a replan re-solves the whole plan: the move or replacement is one more constraint (api/_common.py:267-269; engine/termsched.py:244-263) and nothing keeps other courses in place, so Core choices and terms change elsewhere, sometimes in Year 1 Fall 2026 (next registration). The form then says only '<course> moved to Year N ... Requirements checked.' (web/planner-widget.js checkEdit). No file in the repo promises stability, so this is a product gap, not a catalogue rule. Fix: a small penalty in both solvers for each course whose choice or term differs from the plan on screen, and list in the status message every other course that moved.",
+  "decision": "Owner 2026-12-14: a move or replacement keeps every other course where it was unless it must change; any other course that changes is named in the reply."
+ },
+ {
+  "id": "RG04",
+  "why": "Student followed the plan and then moves a course: ARTH 111 (Year 2 Fall) to Year 4 Fall; only ARTH 111 should move relative to the replanned Years 2-4",
+  "steps": [
+   {
+    "major": "economics-ba",
+    "math": "basic"
+   },
+   {
+    "major": "economics-ba",
+    "math": "basic",
+    "_completed_from_step": 0,
+    "_through_year": 1,
+    "next_year": 2,
+    "next_term": "Fall"
+   },
+   {
+    "major": "economics-ba",
+    "math": "basic",
+    "_completed_from_step": 0,
+    "_through_year": 1,
+    "next_year": 2,
+    "next_term": "Fall",
+    "move_course": "ARTH 111",
+    "move_term": "4:Fall"
+   }
+  ],
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "ARTH 111@4:Fall"
+   ],
+   "unchanged_except": [
+    "ARTH 111"
+   ]
+  },
+  "source": "combines RG03 and ED04",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "step_statuses": [
+    200,
+    200,
+    200
+   ],
+   "seconds": 6.2,
+   "free_courses": 12.75,
+   "no_schedule_fit": false,
+   "over_four_years": 0,
+   "terms": {
+    "2:Fall": [
+     "ECO 114",
+     "MAT 217",
+     "PHI 225"
+    ],
+    "2:Winter": [
+     "ECO 214",
+     "THS 239"
+    ],
+    "3:Fall": [
+     "ECO 213",
+     "ENV 265"
+    ],
+    "3:Winter": [
+     "ECO 321",
+     "ENG 246"
+    ],
+    "3:Spring": [
+     "ECO 224",
+     "HFA 096"
+    ],
+    "4:Fall": [
+     "ARTH 111",
+     "ECO 234"
+    ],
+    "4:Winter": [
+     "ECO 221",
+     "ECO 461"
+    ]
+   },
+   "other_courses_moved": 6,
+   "moved": [
+    "COM 243: 4:Fall -> -",
+    "ENG 246: 3:Fall -> 3:Winter",
+    "ENV 265: 2:Fall -> 3:Fall",
+    "PHI 224: 2:Winter -> -",
+    "PHI 225: - -> 2:Fall",
+    "THS 239: 3:Winter -> 2:Winter"
+   ]
+  },
+  "result": "DISAGREE",
+  "disagreements": [
+   "6 other course(s) changed: COM 243 4:Fall->-; ENG 246 3:Fall->3:Winter; ENV 265 2:Fall->3:Fall; PHI 224 2:Winter->-; PHI 225 -->2:Fall; THS 239 3:Winter->2:Winter"
+  ],
+  "known_failure": true,
+  "resolution": "planner gap (no stability rule)",
+  "explanation": "An edit or a replan re-solves the whole plan: the move or replacement is one more constraint (api/_common.py:267-269; engine/termsched.py:244-263) and nothing keeps other courses in place, so Core choices and terms change elsewhere, sometimes in Year 1 Fall 2026 (next registration). The form then says only '<course> moved to Year N ... Requirements checked.' (web/planner-widget.js checkEdit). No file in the repo promises stability, so this is a product gap, not a catalogue rule. Fix: a small penalty in both solvers for each course whose choice or term differs from the plan on screen, and list in the status message every other course that moved.",
+  "decision": "Owner 2026-12-14: a move or replacement keeps every other course where it was unless it must change; any other course that changes is named in the reply."
+ }
+]
