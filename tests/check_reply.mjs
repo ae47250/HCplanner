@@ -187,6 +187,105 @@ if (choice?.terms?.length) {
     console.log("PASS  regenerated plan differs and passes the checker through the real tool and HTTP endpoint");
   else {console.log("FAIL  regeneration returned the same plan or an unchecked plan through the real tool", next?.error);bad++;}
 }
+const econArgs = {major:"economics-ba", math_placement:"basic", entry_year:2026, language:"SPA", language_year:1, strategy:"balanced"};
+const econFirst = (await tool(econArgs))?.structuredContent;
+const courseSet = p => [...new Set((p?.terms||[]).flatMap(t=>t.courses))].sort().join("|");
+let econOk = false, econDetail = "first plan missing";
+if (econFirst?.checked_by_oracle && econFirst.terms?.length) {
+  const majorCodes = new Set((econFirst.programs||[]).filter(p=>["M1","M2"].includes(p.role)).flatMap(p=>p.groups||[]).flatMap(g=>g.courses||[]));
+  const coreCodes = new Set((econFirst.core_groups||[]).flatMap(g=>g.courses||[]).filter(c=>!majorCodes.has(c)));
+  const other = econFirst.terms.filter(t=>t.year===1).flatMap(t=>t.courses).filter(c=>!majorCodes.has(c)&&!coreCodes.has(c)).length;
+  if (!other || !formHtml({structuredContent:econFirst},econArgs).includes(`${other} other course${other===1?"":"s"}`)) {console.log("FAIL  Year 1 card omits other courses");bad++;}
+  else console.log(`PASS  Year 1 card names ${other} other course${other===1?"":"s"}`);
+  const secondResult = await tool({...econArgs,avoid_schedules:[signature(econFirst)]}), second = secondResult?.structuredContent;
+  econDetail = `second: ${second?.error||courseSet(second)}`;
+  if (!secondResult?.isError && second?.checked_by_oracle && courseSet(second)!==courseSet(econFirst)) {
+    const thirdResult = await tool({...econArgs,avoid_schedules:[signature(econFirst),signature(second)]}), third = thirdResult?.structuredContent;
+    econOk = !thirdResult?.isError && third?.checked_by_oracle && [courseSet(econFirst),courseSet(second)].every(s=>courseSet(third)!==s) && second.free_courses===econFirst.free_courses && third.free_courses===econFirst.free_courses;
+    econDetail = `free ${econFirst.free_courses}/${second.free_courses}/${third?.free_courses}; third: ${third?.error||courseSet(third)}`;
+  }
+}
+console.log(`${econOk?"PASS":"FAIL"}  repeated Economics regeneration changes courses at the same free total${econOk?"":`: ${econDetail}`}`); if(!econOk)bad++;
+// One moved-course workflow: the real widget renders the choice and sends the chosen edits through the real tool.
+try {
+  const args={...econArgs,language:"FRE",language_year:2}, edit={move_course:"ECO 213",move_term:"2:Fall"};
+  const movedResult=await tool({...args,edits:[edit]}), moved=movedResult?.structuredContent;
+  const check=(ok,message)=>{if(!ok)throw Error(message);};
+  check(!movedResult.isError&&moved?.checked_by_oracle,"initial moved plan was not checked");
+  const els={}, el=id=>(els[id]??={innerHTML:"",hidden:false,value:"",addEventListener(){},querySelectorAll:()=>[]});
+  const button={dataset:{regen:"0"}}, box={dataset:{keepEdits:"0"},checked:true}, calls=[];
+  let failNext=false;
+  const ctx={majors:[],document:{},renderPlan,__moved:moved,__args:args,__edit:edit,
+    root:{querySelector:q=>el(q.slice(1)),querySelectorAll:q=>q==='[data-regen]'?[button]:q==='[data-keep-edits]'&&els.out?.innerHTML.includes('data-keep-edits="0"')?[box]:[]},
+    app:{callServerTool:async r=>{calls.push(structuredClone(r.arguments));return failNext?{isError:true,structuredContent:{error:"Synthetic unavailable alternative"}}:tool(r.arguments);},updateModelContext:async()=>{}}};
+  ctx.$=el;vm.createContext(ctx);
+  vm.runInContext(src.slice(from,to).join("\n")+'\noptions=[__moved,{error:"Unavailable option"}];baseArgs=__args;optionHistory=[[__moved],[]];render();',ctx);
+  check(!els.out.innerHTML.includes('Keep my changed courses'),"checkbox shown without edits");
+  vm.runInContext('optionEdits=[[__edit],[]];render();',ctx);
+  check(/data-keep-edits="0" checked/.test(els.out.innerHTML),"moved-course checkbox missing or not checked by default");
+  await button.onclick();
+  let shown=vm.runInContext('options[0]',ctx);
+  check(calls.length&&calls.every(a=>a.edits.length===1&&a.edits[0].move_course==='ECO 213'),"checked box did not send the move");
+  check(shown.checked_by_oracle&&shown.terms.some(t=>t.year===2&&t.kind==='Fall'&&t.courses.includes('ECO 213')),"regeneration lost the moved term");
+  check(vm.runInContext('optionHistory[0].length',ctx)===2,"checked regeneration did not show a new plan");
+  calls.length=0;box.checked=false;box.onchange();vm.runInContext('render();',ctx);
+  check(!/data-keep-edits="0" checked/.test(els.out.innerHTML),"render reset the unchecked choice");
+  await button.onclick();shown=vm.runInContext('options[0]',ctx);
+  check(calls.length&&calls.every(a=>a.edits.length===0),"unchecked box sent edits");
+  check(shown.checked_by_oracle&&vm.runInContext('optionHistory[0].length',ctx)===3,"unchecked regeneration did not show a new checked plan");
+  check(vm.runInContext('optionEdits[0].length',ctx)===0&&!els.out.innerHTML.includes('Keep my changed courses'),"accepted unedited plan retained the checkbox or edits");
+  failNext=true;vm.runInContext('options[0]=__moved;optionEdits=[[__edit],[]];keepEdits=[false,true];render();',ctx);
+  await button.onclick();
+  check(vm.runInContext('options[0]===__moved&&optionEdits[0].length===1&&!keepEdits[0]',ctx),"failed unchecked regeneration discarded the plan, edits or checkbox state");
+  console.log('PASS  Keep my changed courses: visibility, persistent choice, kept move, checked unedited alternative and failure preservation');
+} catch(e) {console.log('FAIL  Keep my changed courses:',e.message);bad++;}
+// A model-originated plan and a subsequent chat edit use the actual widget event handlers and real tools.
+try {
+  const check=(ok,message)=>{if(!ok)throw Error(message);};
+  async function rpc(method,params){
+    const req=new Request(`http://127.0.0.1:${PORT}/api/mcp`,{method:"POST",headers:{"content-type":"application/json",accept:"application/json, text/event-stream"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});
+    const raw=await(await POST(req)).text();
+    return (raw.split("\n").filter(l=>l.startsWith("data: ")).map(l=>JSON.parse(l.slice(6))).find(x=>x.result||x.error)||JSON.parse(raw)).result;
+  }
+  const definitions=(await rpc('tools/list',{})).tools, definition=definitions.find(t=>t.name==='plan_major'), form=definitions.find(t=>t.name==='open_planner');
+  check(definition._meta.ui.visibility.includes('model')&&definition._meta.ui.visibility.includes('app')&&!definition._meta['openai/visibility'],"plan_major is not open to both model and app");
+  check(definition._meta.ui.resourceUri===form._meta.ui.resourceUri&&definition._meta['openai/outputTemplate']===form._meta['openai/outputTemplate'],"chat plan does not have the form as its output screen");
+  const args={major:'economics-ba',entry_year:2026,math_placement:'calc',minors:['business-minor'],strategy:'balanced'};
+  const first=await tool(args);check(!first.isError&&first.structuredContent.checked_by_oracle,"chat's first plan failed its checks");
+  const els={},el=id=>(els[id]??={innerHTML:'',hidden:false,value:'',checked:false,addEventListener(){},querySelectorAll:()=>[]});
+  const messages=[],calls=[],buttons=[{dataset:{option:'0'}},{dataset:{option:'1'}}];
+  const application={callServerTool:async r=>{calls.push(structuredClone(r));return rpc('tools/call',r);},updateModelContext:async m=>{messages.push(m.content.map(c=>c.text).join('\n'));},connect:async()=>{}};
+  const ctx={document:{},renderPlan,App:class{constructor(){return application;}},root:{querySelector:q=>el(q.startsWith('#')?q.slice(1):q),querySelectorAll:q=>q==='[data-option]'?buttons:[]}};
+  ctx.$=el;vm.createContext(ctx);
+  vm.runInContext(src.slice(src.findIndex(l=>l.startsWith('let majors ='))).join('\n'),ctx);
+  application.ontoolinput({arguments:args});await application.ontoolresult(first);
+  const state=()=>vm.runInContext('({options,chosen,baseArgs,optionEdits,optionRequests,exploreError:exploreProblem()})',ctx);
+  const latest=()=>JSON.parse(messages.at(-1).split('\n').find(l=>l.startsWith('plan_major arguments: ')).slice('plan_major arguments: '.length));
+  check(state().chosen===0&&state().options[0]===first.structuredContent,"incoming checked plan was not retained as Balanced");
+  check(els.out.innerHTML.includes('Compare your plans')&&state().options[1].checked_by_oracle&&!state().exploreError,"chat result did not produce both comparison options");
+  check(calls.filter(c=>c.name==='plan_major').length===1&&calls.find(c=>c.name==='plan_major').arguments.strategy==='explore'&&calls.filter(c=>c.name==='list_majors').length===1,"widget repeated Balanced or did not load the catalogue and companion option exactly once");
+  check(JSON.stringify(latest())===JSON.stringify({...args,edits:[]}),"first context message does not contain the exact plan arguments");
+  check(els.major.value==='economics-ba'&&els.term.value==='2026'&&els.minor1.value==='business-minor'&&els['input[name="math"][value="calc"]'].checked&&els.language.value==='',"Change your choices did not retain the student's supplied answers");
+  const termKey=t=>`${t.year}:${t.kind==='Spring/May'?'Spring':t.kind}`, initial=first.structuredContent.terms.find(t=>t.courses.includes('ECO 213'));
+  check(initial,"initial plan does not contain ECO 213");
+  const candidates=first.structuredContent.terms.filter(t=>termKey(t)!==termKey(initial)).sort((a,b)=>Number(a.kind!==initial.kind)-Number(b.kind!==initial.kind)||Math.abs(a.year-initial.year)-Math.abs(b.year-initial.year));
+  let changed,moved;
+  for(const destination of candidates){
+    const request={...latest(),edits:[{move_course:'ECO 213',move_term:termKey(destination)}]}, result=await tool(request);
+    if(!result.isError&&result.structuredContent?.checked_by_oracle){changed=request;moved=result;break;}
+  }
+  check(moved,"no different term accepts a checked ECO 213 move");
+  const target=changed.edits[0].move_term;
+  calls.length=0;application.ontoolinput({arguments:changed});await application.ontoolresult(moved);
+  check(state().options[0].terms.some(t=>termKey(t)===target&&t.courses.includes('ECO 213')),`chat move not shown in ${target}`);
+  check(state().optionEdits[0].length===1&&state().optionEdits[1].length===0&&!('edits' in state().baseArgs)&&!('strategy' in state().baseArgs),"chat edit leaked into the other option or base form inputs");
+  check(JSON.stringify(latest())===JSON.stringify(changed),"moved plan's context lost its exact arguments and edit");
+  check(calls.filter(c=>c.name==='plan_major').length===1&&calls.find(c=>c.name==='plan_major').arguments.edits.length===0,"companion option inherited the chat move");
+  await buttons[1].onclick();check(latest().strategy==='explore'&&latest().edits.length===0,"selecting Explore left stale chat context");
+  await application.ontoolresult({isError:true,structuredContent:{error:'Synthetic course-move conflict'}});
+  check(els.out.innerHTML.includes('Synthetic course-move conflict')&&!els.out.innerHTML.includes('Could not load majors'),"chat planning failure was mislabeled as a majors-loading failure");
+  console.log(`PASS  chat planning: model-visible tool, Balanced plus Explore, populated form, exact JSON context, and ECO 213 moved from ${termKey(initial)} to ${target}`);
+}catch(e){console.log('FAIL  chat planning:',e.message);bad++;}
 server.kill();
 if (!formVersionOk) { console.log("FAIL  form version is not planner-v42"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);

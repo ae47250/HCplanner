@@ -112,7 +112,7 @@ def add_note(plan_text, heading, text):
 def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, multi_knowledge=False, entry_year=2026, schedule=True, hs_language=None, minors=None, certificate=None,
              completed=None, transfer_units=0, next_year=None, next_term=None, hanover_start=None, transfer_core=None, transfer_courses=None,
              major2=None, track2=None, _inner=False, _t0=None, language=None, language_year=None, strategy="balanced",
-             move_course=None, move_term=None, replace_course=None, with_course=None, edits=None, avoid_schedules=None):
+             move_course=None, move_term=None, replace_course=None, with_course=None, edits=None, avoid_schedules=None, same_courses=False):
     """Run the engine for one major (and an optional second major). Returns (http_status, dict). Every input is checked against a fixed list before it reaches the engine."""
     _t0 = _t0 or time.time()  # the second (inner) run gets only what is left of the function's 60 seconds (Dec 7 2026, ChatGPT review of PR #2)
     if major not in AUTO:
@@ -268,6 +268,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         if edit.get("move_course"): cmd += [f"--force-course={edit['move_course']}", f"--move={edit['move_course']}@{edit['move_term']}"]
         if edit.get("replace_course"): cmd += [f"--exclude-course={edit['replace_course']}", f"--force-course={edit['with_course']}"]
     for row in avoid_schedules: cmd.append("--avoid-schedule=" + json.dumps(row, separators=(",", ":")))
+    if same_courses: cmd.append("--same-courses")
     if not major_knowledge_overlap: cmd.append("--no-major-knowledge-overlap")
     if multi_knowledge: cmd.append("--multi-knowledge")
     if _inner and not major_knowledge_overlap: cmd.append("--no-second-look")  # the "if the answer is no" run gives only numbers (free classes, fit, units without a term; never the course names); the search for a better order would take the same time again
