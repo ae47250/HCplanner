@@ -823,9 +823,10 @@ if _FEWER:  # see "Second look at late 100-level Core courses" at the top
     P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, timeLimit=5))
     if pulp.LpStatus[P.status] != "Optimal" or P.sol_status != pulp.LpSolutionOptimal: sys.exit(3)  # the outer pass keeps the plan it has
 _AVOID = []
-for arg in (a.split("=", 1)[1] for a in sys.argv if a.startswith("--avoid-schedule=")):
-    cs = {c for item in json.loads(arg) for c in [re.sub(r" \(\d+/\d+\)$", "", item.split("@", 1)[0])] if c in x and c not in DONE_SET and c not in PH}
-    if cs: _AVOID.append(cs)
+if "--same-courses" not in sys.argv:
+    for arg in (a.split("=", 1)[1] for a in sys.argv if a.startswith("--avoid-schedule=")):
+        cs = {c for item in json.loads(arg) for c in [re.sub(r" \(\d+/\d+\)$", "", item.split("@", 1)[0])] if c in x and c not in DONE_SET and c not in PH and not c.startswith("HFA ")}
+        if cs: _AVOID.append(cs)
 if _AVOID and any(all(x[c].value() > 0.5 for c in cs) for cs in _AVOID):
     P += P.objective <= pulp.value(P.objective) + 0.05, "regen_cost"
     for j, cs in enumerate(_AVOID): P += pulp.lpSum(x[c] for c in cs) <= len(cs) - 1, f"regen_{j}"

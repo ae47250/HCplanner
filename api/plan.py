@@ -29,7 +29,7 @@ class handler(BaseHTTPRequestHandler):
                                 major2=p.get("major2"), track2=p.get("track2"), language=p.get("language"), language_year=p.get("language_year"),
                                 strategy=p.get("strategy") or "balanced", move_course=p.get("move_course"), move_term=p.get("move_term"),
                                 replace_course=p.get("replace_course"), with_course=p.get("with_course"), edits=p.get("edits"),
-                                avoid_schedules=p.get("avoid_schedules"))
+                                avoid_schedules=p.get("avoid_schedules"), same_courses=_bool(p.get("same_courses"), False))
         self._send(status, body)
 
     def do_GET(self):
