@@ -231,8 +231,8 @@ function optionSummary(p) {
   const major=new Set((p.programs||[]).filter(pr=>pr.role==="M1"||pr.role==="M2").flatMap(pr=>pr.groups||[]).flatMap(g=>g.courses||[]));
   const core=new Set((p.core_groups||[]).flatMap(g=>g.courses||[]).filter(c=>!major.has(c)));
   const choices=(p.terms||[]).reduce((n,t)=>n+(t.free||0),0);
-  const years=[1,2,3,4].map(y=>{const ts=(p.terms||[]).filter(t=>t.year===y), courses=ts.flatMap(t=>t.courses||[]).map(c=>c.replace(/ \(\d+\/\d+\)$/,"")), m=courses.filter(c=>major.has(c)).length, k=courses.filter(c=>core.has(c)).length, f=ts.reduce((n,t)=>n+(t.free||0),0);return `Year ${y}: ${m} major${k?` · ${k} Core`:""}${f?` · ${f} choice course${f===1?"":"s"}`:""}`;});
-  const total=p.free_courses<0?`${-p.free_courses} units over 35`:`${choices} courses of your choice (${p.free_courses} units to reach 35)`;
+  const years=[1,2,3,4].map(y=>{const ts=(p.terms||[]).filter(t=>t.year===y), courses=ts.flatMap(t=>t.courses||[]).map(c=>c.replace(/ \(\d+\/\d+\)$/,"")), m=courses.filter(c=>major.has(c)).length, k=courses.filter(c=>core.has(c)).length, f=ts.reduce((n,t)=>n+(t.free||0),0);return `Year ${y}: ${m} major course${m===1?"":"s"}${k?` · ${k} Core course${k===1?"":"s"}`:""}${f?` · ${f} choice course${f===1?"":"s"}`:""}`;});
+  const total=p.free_courses<0?`${-p.free_courses} unit${p.free_courses===-1?"":"s"} over 35`:`${choices} course${choices===1?"":"s"} of your choice (${p.free_courses} unit${p.free_courses===1?"":"s"} to reach 35)`;
   return `${esc(total)}<br>${years.map(esc).join("<br>")}`;
 }
 function exploreProblem() {

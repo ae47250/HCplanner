@@ -460,7 +460,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
             first_target = max(1, int(avg) - 1) if strategy == "explore" else avg
             targets = ([first_target] + [(total_major - first_target) / (len(active_years) - 1)] * (len(active_years) - 1)) if strategy == "explore" and len(active_years) > 1 else [avg] * len(active_years)
         elif strategy == "explore" and len(active_years) > 1:
-            first_target = min(targets[0] - 1, int(total_major / len(active_years)))
+            first_target = max(0, min(targets[0] - 1, int(total_major / len(active_years))))
             targets = [first_target] + even_targets(total_major - first_target, len(active_years) - 1)
         for y, target in zip(active_years, targets):
             d = pulp.LpVariable(f"dev_{y}", lowBound=0)
@@ -482,7 +482,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
                 tm = [t for t in T if terms[t][1] == y and terms[t][0] == "Spring/May"][0]
                 may = pulp.lpSum(z[c, tm] for c in M)
                 target = targets[y - first_year]
-                want_may = int(target >= 5 or (strategy == "explore" and y > first_year and target >= 3))
+                want_may = int(target >= 5 or (strategy == "explore" and target >= 3))
                 md = pulp.LpVariable(f"may_dev_{y}", lowBound=0)
                 P += md >= may - want_may; P += md >= want_may - may; pace.append(0.75 * md)
             e = pulp.LpVariable(f"fw_{y}", lowBound=0)
