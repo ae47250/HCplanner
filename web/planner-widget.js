@@ -228,6 +228,12 @@ let options = [], optionEdits = [[],[]], optionRequests=[null,null], keepEdits=[
 const planContext=()=>`\nplan_major arguments: ${JSON.stringify(optionRequests[chosen]||{...baseArgs,strategy:chosen?"explore":"balanced",edits:optionEdits[chosen]})}`;
 function optionData(result) { return result?.isError ? {...result.structuredContent,error:result.structuredContent?.error||result.content?.[0]?.text||"This option could not be generated."} : (result?.structuredContent||{error:"This option could not be generated."}); }
 const scheduleSignature=p=>(p.terms||[]).flatMap(t=>(t.courses||[]).map(c=>`${c}@${t.year}:${t.kind==="Spring/May"?"Spring":t.kind}`));
+const optionLanguage=i=>baseArgs.language||(options[i]?.core_groups||[]).filter(g=>g.area==="WL").flatMap(g=>g.courses||[]).map(c=>c.split(" ")[0]).find(c=>["FRE","GER","SPA"].includes(c));
+function screenContext(requested) {
+  const p=options[chosen], courses=[...new Set(optionEdits[chosen].map(e=>e.with_course||e.move_course).filter(Boolean))];
+  const positions=courses.map(c=>{const t=(p.terms||[]).find(t=>(t.courses||[]).includes(c));return t?` ${c} is in ${t.kind} Year ${t.year}.`:` ${c} is not in a term.`;}).join("");
+  return `${chosen!==requested?`Not shown: ${(exploreProblem(optionEdits[1])||"The requested option is not selected").replace(/\.$/,"")}. `:""}On screen: ${chosen?"Explore":"Balanced"}.${positions}\n${p.plan_text||""}${planContext()}`;
+}
 function optionSummary(p) {
   if (p.error) return esc(p.error);
   const major=new Set((p.programs||[]).filter(pr=>pr.role==="M1"||pr.role==="M2").flatMap(pr=>pr.groups||[]).flatMap(g=>g.courses||[]));
@@ -237,19 +243,19 @@ function optionSummary(p) {
   const total=p.free_courses<0?`${-p.free_courses} unit${p.free_courses===-1?"":"s"} over 35`:`${choices} course${choices===1?"":"s"} of your choice (${p.free_courses} unit${p.free_courses===1?"":"s"} to reach 35)`;
   return `${esc(total)}<br>${years.map(esc).join("<br>")}`;
 }
-function exploreProblem() {
+function exploreProblem(edits=[]) {
   const [balanced,explore]=options;
   if(!balanced||balanced.error||!explore||explore.error)return null;
   const years=(balanced.terms||[]).filter(t=>t.year).map(t=>t.year);
   const first=Math.min(...years);
   if(!Number.isFinite(first)||first>=3)return "Explore the Major is available only when planning from Year 1 or 2.";
   const count=p=>{const codes=new Set((p.programs||[]).filter(pr=>pr.role==="M1"||pr.role==="M2").flatMap(pr=>pr.groups||[]).flatMap(g=>g.courses||[]));return (p.terms||[]).filter(t=>t.year===first).flatMap(t=>t.courses||[]).filter(c=>codes.has(c.replace(/ \(\d+\/\d+\)$/,""))).length;};
-  if(count(explore)>=count(balanced))return "No valid option with fewer major courses in the first planned year was found.";
-  if(JSON.stringify(balanced.terms)===JSON.stringify(explore.terms))return "No distinct Explore plan was found.";
+  if(!edits.length&&count(explore)>=count(balanced))return "No valid option with fewer major courses in the first planned year was found.";
+  if(!edits.length&&JSON.stringify(balanced.terms)===JSON.stringify(explore.terms))return "No distinct Explore plan was found.";
   return null;
 }
 function render() {
-  const exploreError=exploreProblem();
+  const exploreError=exploreProblem(optionEdits[1]);
   if(chosen===1&&exploreError)chosen=0;
   const d=options[chosen];
   if (!d || d.error) { $("out").innerHTML=`<p class="err">${esc(d?.error||"The planner could not run.")}</p>`; return; }
@@ -257,7 +263,7 @@ function render() {
   showForm(false);
   $("edit").onclick=e=>{e.preventDefault();showForm(true);};
   const labels=["Balanced", "Explore the major"];
-  const cards=options.map((p,i)=>{const error=p.error||(i===1&&exploreError), description=i?"Plans fewer major classes this year than Balanced. Classes that need another class first are scheduled later.":(p.terms||[]).length>2?"Spreads the required classes you still need across the years before you graduate.":"";return `<div class="option-panel"><button class="option ${i===chosen?"active":""}" data-option="${i}" ${error?"disabled":""}><strong>${labels[i]}</strong><span>${error?esc(error):`${description?`${esc(description)}<br>`:""}${optionSummary(p)}`}</span></button><button type="button" class="regenerate" data-regen="${i}" aria-label="Regenerate ${labels[i]} plan" ${error||!scheduleSignature(p).length||optionBusy[i]||optionHistory[i].length+regenRejected[i].length>=12?"disabled":""}>Regenerate plan</button>${optionEdits[i].length?`<label class="keep-edits"><input type="checkbox" data-keep-edits="${i}" ${keepEdits[i]?"checked":""} ${optionBusy[i]?"disabled":""}>Keep my changed courses</label>`:""}<span class="regen-status" role="status">${esc(regenMessage[i])}</span></div>`;}).join("");
+  const cards=options.map((p,i)=>{const error=p.error||(i===1&&exploreError), description=i?"Plans fewer major classes this year than Balanced. Classes that need another class first are scheduled later.":(p.terms||[]).length>2?"Spreads the required classes you still need across the years before you graduate.":"";return `<div class="option-panel"><button class="option ${i===chosen?"active":""}" data-option="${i}" ${error?"disabled":""}><strong>${labels[i]}</strong><span>${error?esc(error):`${description?`${esc(description)}<br>`:""}${optionSummary(p)}`}</span></button><button type="button" class="regenerate" data-regen="${i}" aria-label="Regenerate ${labels[i]} plan" ${error||!scheduleSignature(p).length||optionBusy[i]||optionHistory[i].length+regenRejected[i].length>=12?"disabled":""}>Regenerate plan</button>${i===1&&optionEdits[1].length&&(options[0].terms||[]).some(t=>t.year===1)&&exploreProblem([])?.startsWith("No valid option with fewer")?`<p class="muted">Your changes put as many major courses in Year 1 as Balanced.</p>`:""}${optionEdits[i].length?`<label class="keep-edits"><input type="checkbox" data-keep-edits="${i}" ${keepEdits[i]?"checked":""} ${optionBusy[i]?"disabled":""}>Keep my changed courses</label>`:""}<span class="regen-status" role="status">${esc(regenMessage[i])}</span></div>`;}).join("");
   $("out").innerHTML=`<h2>Compare your plans</h2><div class="options">${cards}</div><p class="muted">Both options use the same academic requirements. Choose one to inspect, edit or print.</p><div class="toolbar"><button id="export-plan">Open print / PDF view</button><span id="export-status" role="status"></span></div>`+renderPlan(d,{...baseArgs,strategy:chosen?"explore":"balanced"},true);
   root.querySelectorAll("[data-option]").forEach(b=>b.onclick=async()=>{chosen=Number(b.dataset.option);render();await app.updateModelContext({content:[{type:"text",text:`The student selected ${chosen?"Explore":"Balanced"}. The plan on screen reads:\n${options[chosen].plan_text||""}${planContext()}`}]}).catch(()=>{});});
   root.querySelectorAll("[data-keep-edits]").forEach(box=>box.onchange=()=>{keepEdits[Number(box.dataset.keepEdits)]=box.checked;});
@@ -265,24 +271,24 @@ function render() {
     const i=Number(button.dataset.regen); if(optionBusy[i])return;
     optionBusy[i]=true;button.disabled=true;button.textContent="Finding another plan…";
     try{
-      const args={...baseArgs,strategy:i?"explore":"balanced",edits:keepEdits[i]?optionEdits[i]:[],avoid_schedules:[...optionHistory[i],...regenRejected[i]].map(scheduleSignature)};
+      const args={...baseArgs,language:optionLanguage(i),strategy:i?"explore":"balanced",edits:keepEdits[i]?optionEdits[i]:[],avoid_schedules:[...optionHistory[i],...regenRejected[i]].map(scheduleSignature)};
       let result=await app.callServerTool({name:"plan_major",arguments:args}), next=optionData(result);
       const reject=p=>{if(!p.error&&scheduleSignature(p).length&&!regenRejected[i].some(q=>JSON.stringify(scheduleSignature(q))===JSON.stringify(scheduleSignature(p))))regenRejected[i].push(p);};
       const costlier=p=>["tuition_terms","approval_terms"].some(k=>(p[k]||[]).length>(optionHistory[i][0]?.[k]||[]).length);
       if(!next.error&&costlier(next)){reject(next);args.same_courses=true;result=await app.callServerTool({name:"plan_major",arguments:args});next=optionData(result);}
-      const signature=JSON.stringify(scheduleSignature(next)), beforePlan=options[i], wasExploreValid=!exploreProblem();
+      const signature=JSON.stringify(scheduleSignature(next)), beforePlan=options[i], wasExploreValid=!exploreProblem(i===1?args.edits:optionEdits[1]);
       const codes=p=>new Set((p.terms||[]).flatMap(t=>t.courses||[]).map(c=>c.replace(/ \(\d+\/\d+\)$/,""))), before=codes(beforePlan), after=codes(next);
       const removed=[...before].filter(c=>!after.has(c)).sort(), added=[...after].filter(c=>!before.has(c)).sort();
       const hfaOnly=(added.length||removed.length)&&[...added,...removed].every(c=>c.startsWith("HFA "));
       if(!next.error)options[i]=next;
-      const invalid=next.error||costlier(next)||hfaOnly||optionHistory[i].some(p=>JSON.stringify(scheduleSignature(p))===signature)||(wasExploreValid&&exploreProblem());
+      const invalid=next.error||costlier(next)||hfaOnly||optionHistory[i].some(p=>JSON.stringify(scheduleSignature(p))===signature)||(wasExploreValid&&exploreProblem(i===1?args.edits:optionEdits[1]));
       if(invalid){options[i]=beforePlan;reject(next);regenMessage[i]="No other plan at the same cost was found. The current plan is unchanged.";}
       else {const list=a=>`${a.slice(0,3).join(", ")}${a.length>3?` and ${a.length-3} more`:""}`;
         if(!args.edits.length)optionEdits[i]=[];optionRequests[i]=args;
         optionHistory[i].push(next);regenMessage[i]=`Another checked ${i?"Explore":"Balanced"} plan is ready.${added.length||removed.length?` ${added.length?`Added: ${list(added)}. `:""}${removed.length?`Removed: ${list(removed)}.`:""}`:""}`;
-        await app.updateModelContext({content:[{type:"text",text:`The student regenerated the ${i?"Explore the major":"Balanced"} option. Its checked plan now reads:\n\n${(result.content||[]).filter(c=>c.type==="text").map(c=>c.text).join("\n")}${planContext()}` }]}).catch(()=>{});}
+      }
     }catch{regenMessage[i]="Another plan could not be checked. The current plan is unchanged.";}
-    finally{optionBusy[i]=false;render();}
+    finally{optionBusy[i]=false;render();await app.updateModelContext({content:[{type:"text",text:screenContext(i)}]}).catch(()=>{});}
   });
   const plan=root.querySelector(".plan.editable");
   let selected="";
@@ -328,13 +334,13 @@ function render() {
     if(change.with_course&&!/^[A-Z]{2,5} \d{3}[A-Z]?$/.test(change.with_course)) {fail("Enter a Hanover course code such as FRE 115.");return;}
     const prior=change.with_course?optionEdits[optionIndex].find(e=>e.with_course===code):null;
     if(prior)change.replace_course=prior.replace_course;
-    const proposal=[...optionEdits[optionIndex].filter(e=>e!==prior&&e.move_course!==code&&e.replace_course!==change.replace_course),change];
+    const proposal=[...optionEdits[optionIndex].filter(e=>e!==prior&&e.move_course!==code&&e.replace_course!==code),change];
     optionBusy[optionIndex]=true; clearErrors(); $("moveError").hidden=true; $("cancelSelection").disabled=true; $("moveStatus").textContent="Checking requirements and terms…";
-    try { const result=await app.callServerTool({name:"plan_major",arguments:{...baseArgs,strategy:optionIndex?"explore":"balanced",edits:proposal}}); const next=optionData(result);
+    try { const result=await app.callServerTool({name:"plan_major",arguments:{...baseArgs,language:optionLanguage(optionIndex),strategy:optionIndex?"explore":"balanced",edits:proposal}}); const next=optionData(result);
       if(next.error) { if(chosen===optionIndex)fail(next.error,change.move_term,next.reason); return; }
-      options[optionIndex]=next; optionEdits[optionIndex]=proposal; optionRequests[optionIndex]={...baseArgs,strategy:optionIndex?"explore":"balanced",edits:proposal}; keepEdits[optionIndex]=true; optionHistory[optionIndex]=[next]; regenRejected[optionIndex]=[]; regenMessage[optionIndex]=""; render();
+      options[optionIndex]=next; optionEdits[optionIndex]=proposal; optionRequests[optionIndex]={...baseArgs,language:optionLanguage(optionIndex),strategy:optionIndex?"explore":"balanced",edits:proposal}; keepEdits[optionIndex]=true; optionHistory[optionIndex]=[next]; regenRejected[optionIndex]=[]; regenMessage[optionIndex]=""; render();
       const status=$("moveStatus"); if(status)status.textContent=chosen===optionIndex?(change.move_term?`${code} moved to Year ${change.move_term.replace(":"," ")}. Requirements checked.`:`${code} replaced by ${change.with_course}. Requirements checked.`):`Change saved to ${optionIndex?"Explore the major":"Balanced"}.`;
-      await app.updateModelContext({content:[{type:"text",text:`The student changed the ${optionIndex?"Explore the major":"Balanced"} plan. The checked plan now reads:\n\n${(result.content||[]).filter(c=>c.type==="text").map(c=>c.text).join("\n")}${planContext()}` }]}).catch(()=>{});
+      await app.updateModelContext({content:[{type:"text",text:screenContext(optionIndex)}]}).catch(()=>{});
     } catch {if(chosen===optionIndex)fail("The change could not be checked. Your plan is unchanged.",change.move_term);}
     finally {optionBusy[optionIndex]=false; const cancel=$("cancelSelection"); if(cancel)cancel.disabled=false;}
   };
@@ -388,7 +394,7 @@ app.ontoolresult = async (result) => {
     }
     options=[];options[i]=d;options[1-i]=other.status==="fulfilled"?optionData(other.value):{error:"This option could not be generated. Try again."};
     optionEdits=[[],[]];optionEdits[i]=edits;keepEdits=[true,true];optionBusy=[false,false];optionHistory=options.map(p=>p.error?[]:[p]);regenRejected=[[],[]];regenMessage=["",""];chosen=i;render();
-    await app.updateModelContext({content:[{type:"text",text:`The plan requested in chat is on screen:\n${d.plan_text||""}${planContext()}`}]}).catch(()=>{});
+    await app.updateModelContext({content:[{type:"text",text:screenContext(i)}]}).catch(()=>{});
     return;
   }
   if (Array.isArray(d.majors)) {
