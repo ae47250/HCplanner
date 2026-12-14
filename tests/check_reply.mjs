@@ -71,7 +71,7 @@ async function tool(args) {
   return data.result;
 }
 const src = readFileSync(new URL("../web/planner-widget.js", import.meta.url), "utf8").split("\n");
-const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v42.html");
+const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v43.html");
 const from = src.findIndex(l => l.startsWith("function esc(")), to = src.findIndex(l => l.startsWith("const app = new App("));
 function formHtml(result, args) {
   const els = {}; const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, addEventListener() {}, querySelectorAll: () => [] });
@@ -253,9 +253,9 @@ try {
   const args={major:'economics-ba',entry_year:2026,math_placement:'calc',minors:['business-minor'],strategy:'balanced'};
   const first=await tool(args);check(!first.isError&&first.structuredContent.checked_by_oracle,"chat's first plan failed its checks");
   const els={},el=id=>(els[id]??={innerHTML:'',hidden:false,value:'',checked:false,addEventListener(){},querySelectorAll:()=>[]});
-  const messages=[],calls=[],buttons=[{dataset:{option:'0'}},{dataset:{option:'1'}}];
+  const messages=[],calls=[],buttons=[{dataset:{option:'0'}},{dataset:{option:'1'}}], regens=[{dataset:{regen:'0'}},{dataset:{regen:'1'}}];
   const application={callServerTool:async r=>{calls.push(structuredClone(r));return rpc('tools/call',r);},updateModelContext:async m=>{messages.push(m.content.map(c=>c.text).join('\n'));},connect:async()=>{}};
-  const ctx={document:{},renderPlan,App:class{constructor(){return application;}},root:{querySelector:q=>el(q.startsWith('#')?q.slice(1):q),querySelectorAll:q=>q==='[data-option]'?buttons:[]}};
+  const ctx={document:{},renderPlan,App:class{constructor(){return application;}},root:{querySelector:q=>el(q.startsWith('#')?q.slice(1):q),querySelectorAll:q=>q==='[data-option]'?buttons:q==='[data-regen]'?regens:[]}};
   ctx.$=el;vm.createContext(ctx);
   vm.runInContext(src.slice(src.findIndex(l=>l.startsWith('let majors ='))).join('\n'),ctx);
   application.ontoolinput({arguments:args});await application.ontoolresult(first);
@@ -282,11 +282,53 @@ try {
   check(JSON.stringify(latest())===JSON.stringify(changed),"moved plan's context lost its exact arguments and edit");
   check(calls.filter(c=>c.name==='plan_major').length===1&&calls.find(c=>c.name==='plan_major').arguments.edits.length===0,"companion option inherited the chat move");
   await buttons[1].onclick();check(latest().strategy==='explore'&&latest().edits.length===0,"selecting Explore left stale chat context");
+  // Fixed regression: the course and destination exist in the catalogue and returned term data.
+  check(UNITS['ECO 213']&&first.structuredContent.terms.some(t=>t.year===2&&t.kind==='Winter'),"regression expectation is absent from the source data");
+  const exploreArgs={...args,strategy:'explore',edits:[{move_course:'ECO 213',move_term:'2:Winter'}]};
+  const exploreMove=await tool(exploreArgs);
+  check(!exploreMove.isError&&exploreMove.structuredContent.checked_by_oracle,'ECO 213 move to Winter Year 2 was rejected');
+  application.ontoolinput({arguments:exploreArgs});await application.ontoolresult(exploreMove);
+  const checkScreen=()=>{
+    check(state().chosen===1&&/class="option active" data-option="1"/.test(els.out.innerHTML),'edited Explore did not stay selected');
+    check(state().options[1].terms.some(t=>t.year===2&&t.kind==='Winter'&&t.courses.includes('ECO 213')),'ECO 213 is not in Winter Year 2');
+    check((els.out.innerHTML.match(/<td[^>]*data-target="2:Winter"[^>]*>([\s\S]*?)<\/td>/)?.[1]||'').includes('data-course="ECO 213"'),'rendered form does not show ECO 213 in Winter Year 2');
+    check(messages.at(-1).startsWith('On screen: Explore. ECO 213 is in Winter Year 2'),'context does not start with the displayed option and course term');
+  };
+  checkScreen();
+  // Equal-count boundary: use identical checked plans so the display rule must not hide the edited option.
+  vm.runInContext('globalThis.originalBalanced=options[0];options[0]=options[1];render();',ctx);
+  check(state().chosen===1&&els.out.innerHTML.includes('Your changes put as many major courses in Year 1 as Balanced.'),'equal-count edited Explore was hidden or its explanation is missing');
+  vm.runInContext('options[0]=originalBalanced;render();',ctx);
+  const language=p=>(p.core_groups||[]).filter(g=>g.area==='WL').flatMap(g=>g.courses).map(c=>c.split(' ')[0]).find(c=>['FRE','GER','SPA'].includes(c));
+  const originalLanguage=language(state().options[1]);
+  check(!state().baseArgs.language&&['FRE','GER','SPA'].includes(originalLanguage),'regression must begin with no chosen language and actual WL courses');
+  for(let n=0;n<2;n++){
+    const before=signature(state().options[1]).join('|');calls.length=0;
+    await regens[1].onclick();checkScreen();
+    check(calls.filter(c=>c.name==='plan_major').every(c=>c.arguments.language===originalLanguage),'regeneration did not send its own option language');
+    check(language(state().options[1])===originalLanguage,'regeneration changed the World Language');
+    check(signature(state().options[1]).join('|')!==before,'regeneration did not produce a different displayed plan');
+  }
+  // Exercise the same move through the form's course and destination buttons.
+  const card={dataset:{course:'ECO 213'},classList:{toggle(){}},setAttribute(){}}, destination={dataset:{target:'2:Winter'}};
+  const plan=el('.plan.editable');plan.classList={add(){},remove(){}};plan.querySelector=()=>null;
+  plan.querySelectorAll=q=>q==='[data-course]'?[card]:q==='button.drop-target'?[destination]:[];
+  vm.runInContext('render();',ctx);calls.length=0;
+  let notify;const updated=new Promise(resolve=>{notify=resolve;});
+  const update=application.updateModelContext;application.updateModelContext=async m=>{await update(m);notify();};
+  card.onclick();destination.onclick();
+  let timer;try{await Promise.race([updated,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('form move did not finish')),60000);})]);}finally{clearTimeout(timer);application.updateModelContext=update;}
+  checkScreen();check(calls.some(c=>c.name==='plan_major'&&c.arguments.language===originalLanguage),'form edit did not preserve its own language');
+  // An unedited duplicate is still rejected, and context describes Balanced after render switches.
+  vm.runInContext('options[0]=options[1];optionEdits=[[],[]];chosen=1;render();',ctx);
+  check(state().chosen===0,'unedited duplicate Explore was accepted');
+  check(vm.runInContext('screenContext(1)',ctx).startsWith('Not shown: No valid option with fewer major courses in the first planned year was found. On screen: Balanced.'),'fallback context does not identify the displayed Balanced plan');
+  console.log(`PASS  Explore chat move: ECO 213 shown in Winter Year 2, exact screen context, explanation, and ${originalLanguage} retained through two regenerations`);
   await application.ontoolresult({isError:true,structuredContent:{error:'Synthetic course-move conflict'}});
   check(els.out.innerHTML.includes('Synthetic course-move conflict')&&!els.out.innerHTML.includes('Could not load majors'),"chat planning failure was mislabeled as a majors-loading failure");
   console.log(`PASS  chat planning: model-visible tool, Balanced plus Explore, populated form, exact JSON context, and ECO 213 moved from ${termKey(initial)} to ${target}`);
 }catch(e){console.log('FAIL  chat planning:',e.message);bad++;}
 server.kill();
-if (!formVersionOk) { console.log("FAIL  form version is not planner-v42"); bad++; }
+if (!formVersionOk) { console.log("FAIL  form version is not planner-v43"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
 process.exit(bad ? 1 : 0);

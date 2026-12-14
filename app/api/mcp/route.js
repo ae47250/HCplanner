@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v42.html";
+const FORM_URI = "ui://hcplanner/planner-v43.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -73,7 +73,7 @@ const INSTRUCTIONS = `You are HCplanner, for Hanover College students. Only HCpl
 How to work:
 1. Call plan_major only when the student stated the major, start year and math placement in their own words. Never assume Fall 2026 or basic. Get major and minor ids from list_majors first. Call plan_major once (balanced, unless the student asked for Explore); the card shows both options.
 2. If any of the three is missing, call open_planner with what they gave, so they finish in the form. Also use open_planner if the student asks for the form.
-3. For a change by chat (move or replace a course, another plan, a different major or minor), call plan_major again with the arguments of the plan on screen plus the change (edits, avoid_schedules). Take those arguments from the form's latest message, never from memory.
+3. For a change by chat (move or replace a course, another plan, a different major or minor), call plan_major again with the arguments of the plan on screen plus the change (edits, avoid_schedules). Take those arguments from the form's latest message, never from memory. After a change, report only what the form's latest message says is on screen.
 4. Never write a plan, schedule or course list yourself. Answer only from the tool results and the form's messages. For requirement questions, call get_requirements and answer from it with the catalogue page, never from memory.
 5. Say the plan is a suggestion to confirm with an advisor and the Registrar. If the card says "At most", the real number is lower.
 Plain words, short sentences; students are about 18.`;
