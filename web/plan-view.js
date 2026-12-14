@@ -38,8 +38,8 @@ function notPlaced(planText) {
 }
 
 
-const AREA = {LA:"Literary and artistic",HS:"Historical and social",PP:"Philosophical",RP:"Religious",SMSL:"Science and mathematics",SM:"Science and mathematics",SL:"Science with a lab",WL:"World languages",W1:"Writing 1",W2:"Writing 2",S:"Speaking",CP:"Cultural perspectives",QL:"Quantitative literacy",HW:"Health and wellness"};
-const CATEGORY = {"eco principles":"Economics principles","management law":"Management and law","accounting finance":"Accounting and finance","internship or alternative":"Internship or approved alternative",marketing:"Marketing",core:"Required courses",math:"Mathematics","track three":"Concentration electives","track all":"Concentration requirements",principles:"Principles",intermediate:"Intermediate economics",statistics:"Statistics","money finance":"Finance",culminating:"Senior seminar",electives:"Electives","math cognate":"Mathematics"};
+export const AREA = {LA:"Literary and artistic",HS:"Historical and social",PP:"Philosophical",RP:"Religious",SMSL:"Science and mathematics",SM:"Science and mathematics",SL:"Science with a lab",WL:"World languages",W1:"Writing 1",W2:"Writing 2",S:"Speaking",CP:"Cultural perspectives",QL:"Quantitative literacy",HW:"Health and wellness"};
+export const CATEGORY = {"eco principles":"Economics principles","management law":"Management and law","accounting finance":"Accounting and finance","internship or alternative":"Internship or approved alternative",marketing:"Marketing",core:"Required courses",math:"Mathematics","track three":"Concentration electives","track all":"Concentration requirements",principles:"Principles",intermediate:"Intermediate economics",statistics:"Statistics","money finance":"Finance",culminating:"Senior seminar",electives:"Electives","math cognate":"Mathematics"};
 export const PLAN_CSS = `
 :root { color-scheme: light; }
 * { box-sizing:border-box; }

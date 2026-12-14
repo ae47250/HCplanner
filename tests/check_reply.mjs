@@ -71,7 +71,7 @@ async function tool(args) {
   return data.result;
 }
 const src = readFileSync(new URL("../web/planner-widget.js", import.meta.url), "utf8").split("\n");
-const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v42.html");
+const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v43.html");
 const from = src.findIndex(l => l.startsWith("function esc(")), to = src.findIndex(l => l.startsWith("const app = new App("));
 function formHtml(result, args) {
   const els = {}; const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, addEventListener() {}, querySelectorAll: () => [] });
@@ -188,6 +188,6 @@ if (choice?.terms?.length) {
   else {console.log("FAIL  regeneration returned the same plan or an unchecked plan through the real tool", next?.error);bad++;}
 }
 server.kill();
-if (!formVersionOk) { console.log("FAIL  form version is not planner-v42"); bad++; }
+if (!formVersionOk) { console.log("FAIL  form version is not planner-v43"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
 process.exit(bad ? 1 : 0);

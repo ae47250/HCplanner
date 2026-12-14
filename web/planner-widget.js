@@ -1,3 +1,4 @@
+import {snapshot} from "./plan-context.js";
 import { renderPlan, PLAN_CSS } from "./plan-view.js";
 import { App } from "@modelcontextprotocol/ext-apps";
 
@@ -218,7 +219,22 @@ $("track").addEventListener("change", checkReady);
 $("major2").addEventListener("change", onMajor2);
 $("track2").addEventListener("change", checkReady);
 
+let revision=0;
+function publish(clear=false) {
+  // Context failures must never stop a plan or its print view.
+  try {
+    const state=clear ? {revision:++revision,active:null} :
+      snapshot(options,baseArgs,optionEdits,chosen,exploreProblem(),++revision);
+    const title=state.active ? "Current checked HCplanner selection: "+state.active :
+      "No current plan. Ignore previous results.";
+    const {answers,...facts}=state;
+    app.updateModelContext({content:[{type:"text",text:title+"\n"+JSON.stringify(facts)}],
+      ...(app.getHostVersion()?.name==="Hanover advising" ? {structuredContent:{hc:state}} : {})})
+      .catch(()=>{});
+  } catch { if(!clear)publish(true); }
+}
 function showForm(show) {
+  if(show) publish(true);
   root.querySelectorAll(".formpart").forEach((el) => { el.hidden = !show; });
   $("summary").hidden = show;
 }
@@ -253,23 +269,24 @@ function render() {
   if (!d || d.error) { $("out").innerHTML=`<p class="err">${esc(d?.error||"The planner could not run.")}</p>`; return; }
   $("summary").innerHTML='<a href="#" id="edit">Change your choices</a>';
   showForm(false);
-  $("edit").onclick=e=>{e.preventDefault();showForm(true);};
+  $("edit").onclick=e=>{e.preventDefault();baseArgs=null;showForm(true);};
   const labels=["Balanced", "Explore the major"];
   const cards=options.map((p,i)=>{const error=p.error||(i===1&&exploreError), description=i?"Plans fewer major classes this year than Balanced. Classes that need another class first are scheduled later.":(p.terms||[]).length>2?"Spreads the required classes you still need across the years before you graduate.":"";return `<div class="option-panel"><button class="option ${i===chosen?"active":""}" data-option="${i}" ${error?"disabled":""}><strong>${labels[i]}</strong><span>${error?esc(error):`${description?`${esc(description)}<br>`:""}${optionSummary(p)}`}</span></button><button type="button" class="regenerate" data-regen="${i}" aria-label="Regenerate ${labels[i]} plan" ${error||!scheduleSignature(p).length||optionBusy[i]||optionHistory[i].length>=12?"disabled":""}>Regenerate plan</button><span class="regen-status" role="status">${esc(regenMessage[i])}</span></div>`;}).join("");
   $("out").innerHTML=`<h2>Compare your plans</h2><div class="options">${cards}</div><p class="muted">Both options use the same academic requirements. Choose one to inspect, edit or print.</p><div class="toolbar"><button id="export-plan">Open print / PDF view</button><span id="export-status" role="status"></span></div>`+renderPlan(d,{...baseArgs,strategy:chosen?"explore":"balanced"},true);
-  root.querySelectorAll("[data-option]").forEach(b=>b.onclick=()=>{chosen=Number(b.dataset.option);render();});
+  root.querySelectorAll("[data-option]").forEach(b=>b.onclick=()=>{chosen=Number(b.dataset.option);render();publish();});
   root.querySelectorAll("[data-regen]").forEach(button=>button.onclick=async()=>{
-    const i=Number(button.dataset.regen); if(optionBusy[i])return;
+    const current=baseArgs; const i=Number(button.dataset.regen); if(optionBusy[i])return;
     optionBusy[i]=true;button.disabled=true;button.textContent="Finding another plan…";
     try{
       const result=await app.callServerTool({name:"plan_major",arguments:{...baseArgs,strategy:i?"explore":"balanced",edits:optionEdits[i],avoid_schedules:optionHistory[i].map(scheduleSignature)}});
+      if(current!==baseArgs)return;
       const next=optionData(result), signature=JSON.stringify(scheduleSignature(next));
       if(next.error)regenMessage[i]=next.error;
       else if(optionHistory[i].some(p=>JSON.stringify(scheduleSignature(p))===signature))regenMessage[i]="No different checked plan was found. The current plan is unchanged.";
       else {options[i]=next;optionHistory[i].push(next);regenMessage[i]=`Another checked ${i?"Explore":"Balanced"} plan is ready.`;
-        await app.updateModelContext({content:[{type:"text",text:`The student regenerated the ${i?"Explore the major":"Balanced"} option. Its checked plan now reads:\n\n${(result.content||[]).filter(c=>c.type==="text").map(c=>c.text).join("\n")}` }]}).catch(()=>{});}
-    }catch{regenMessage[i]="Another plan could not be checked. The current plan is unchanged.";}
-    finally{optionBusy[i]=false;render();}
+        }
+    }catch{if(current===baseArgs)regenMessage[i]="Another plan could not be checked. The current plan is unchanged.";}
+    finally{if(current===baseArgs){optionBusy[i]=false;render();publish();}}
   });
   const plan=root.querySelector(".plan.editable");
   let selected="";
@@ -309,7 +326,7 @@ function render() {
     $("moveStatus").textContent=`${selected} selected. Choose a term below, drag it, or enter a replacement.`;
   };
   const checkEdit=async change=>{
-    const optionIndex=chosen;
+    const current=baseArgs, optionIndex=chosen;
     if(optionBusy[optionIndex])return;
     const code=change.move_course||change.replace_course;
     if(change.with_course&&!/^[A-Z]{2,5} \d{3}[A-Z]?$/.test(change.with_course)) {fail("Enter a Hanover course code such as FRE 115.");return;}
@@ -318,12 +335,13 @@ function render() {
     const proposal=[...optionEdits[optionIndex].filter(e=>e!==prior&&e.move_course!==code&&e.replace_course!==change.replace_course),change];
     optionBusy[optionIndex]=true; clearErrors(); $("moveError").hidden=true; $("cancelSelection").disabled=true; $("moveStatus").textContent="Checking requirements and terms…";
     try { const result=await app.callServerTool({name:"plan_major",arguments:{...baseArgs,strategy:optionIndex?"explore":"balanced",edits:proposal}}); const next=optionData(result);
+      if(current!==baseArgs)return;
       if(next.error) { if(chosen===optionIndex)fail(next.error,change.move_term,next.reason); return; }
       options[optionIndex]=next; optionEdits[optionIndex]=proposal; optionHistory[optionIndex]=[next]; regenMessage[optionIndex]=""; render();
       const status=$("moveStatus"); if(status)status.textContent=chosen===optionIndex?(change.move_term?`${code} moved to Year ${change.move_term.replace(":"," ")}. Requirements checked.`:`${code} replaced by ${change.with_course}. Requirements checked.`):`Change saved to ${optionIndex?"Explore the major":"Balanced"}.`;
-      await app.updateModelContext({content:[{type:"text",text:`The student changed the ${optionIndex?"Explore the major":"Balanced"} plan. The checked plan now reads:\n\n${(result.content||[]).filter(c=>c.type==="text").map(c=>c.text).join("\n")}` }]}).catch(()=>{});
-    } catch {if(chosen===optionIndex)fail("The change could not be checked. Your plan is unchanged.",change.move_term);}
-    finally {optionBusy[optionIndex]=false; const cancel=$("cancelSelection"); if(cancel)cancel.disabled=false;}
+      publish();
+    } catch {if(current===baseArgs&&chosen===optionIndex)fail("The change could not be checked. Your plan is unchanged.",change.move_term);}
+    finally {if(current===baseArgs)optionBusy[optionIndex]=false; const cancel=$("cancelSelection"); if(cancel)cancel.disabled=false;}
   };
   $("cancelSelection").onclick=()=>clear(true);
   plan.addEventListener("keydown",e=>{if(e.key==="Escape"&&selected){e.preventDefault();clear(true);}});
@@ -417,16 +435,14 @@ $("go").addEventListener("click", async () => {
     args.track = $("track").value;
   }
   $("go").disabled = true;
+  publish(true);
   $("go").textContent = "Planning…";
   $("out").innerHTML = "<p>Checking two plans against the requirements…</p>";
   try {
     const settled = await Promise.allSettled(["balanced","explore"].map(strategy=>app.callServerTool({name:"plan_major",arguments:{...args,strategy}})));
     const results = settled.map(r=>r.status==="fulfilled"?r.value:{isError:true,structuredContent:{error:"This option could not be generated. Try again."}});
     options=results.map(optionData); optionEdits=[[],[]]; optionBusy=[false,false]; optionHistory=options.map(p=>p.error?[]:[p]); regenMessage=["",""]; baseArgs=args; chosen=options[0].error&& !options[1].error?1:0; render();
-    const text = (results[chosen].content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n");
-    await app.updateModelContext({
-      content: [{ type: "text", text: `The student filled in the HCplanner form: start Fall ${args.entry_year}${args.next_year ? `, planning from Year ${args.next_year} ${args.next_term}` : ""}${args.completed ? `, completed ${args.completed}` : ""}${args.transfer_units ? `, ${args.transfer_units} other transfer units` : ""}, major ${major}${args.track ? " (" + args.track + ")" : ""}${args.major2 ? ", second major " + args.major2 + (args.track2 ? " (" + args.track2 + ")" : "") : ""}${args.minors.length ? ", minors " + args.minors.join(", ") : ""}${args.certificate ? ", certificate " + args.certificate : ""}, math placement ${args.math_placement}. The card is showing this result:\n\n${text}` }]
-    }).catch(() => {});
+    publish();
   } catch (e) {
     $("out").innerHTML = `<p class="err">Something went wrong. Try again in a moment.</p>`;
   } finally {
