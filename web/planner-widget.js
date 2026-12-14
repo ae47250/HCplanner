@@ -231,7 +231,7 @@ function optionSummary(p) {
   const major=new Set((p.programs||[]).filter(pr=>pr.role==="M1"||pr.role==="M2").flatMap(pr=>pr.groups||[]).flatMap(g=>g.courses||[]));
   const core=new Set((p.core_groups||[]).flatMap(g=>g.courses||[]).filter(c=>!major.has(c)));
   const choices=(p.terms||[]).reduce((n,t)=>n+(t.free||0),0);
-  const years=[1,2,3,4].map(y=>{const ts=(p.terms||[]).filter(t=>t.year===y), courses=ts.flatMap(t=>t.courses||[]).map(c=>c.replace(/ \(\d+\/\d+\)$/,"")), m=courses.filter(c=>major.has(c)).length, k=courses.filter(c=>core.has(c)).length, f=ts.reduce((n,t)=>n+(t.free||0),0);return `Year ${y}: ${m} major course${m===1?"":"s"}${k?` · ${k} Core course${k===1?"":"s"}`:""}${f?` · ${f} choice course${f===1?"":"s"}`:""}`;});
+  const years=[1,2,3,4].map(y=>{const ts=(p.terms||[]).filter(t=>t.year===y), courses=ts.flatMap(t=>t.courses||[]).map(c=>c.replace(/ \(\d+\/\d+\)$/,"")), m=courses.filter(c=>major.has(c)).length, k=courses.filter(c=>core.has(c)).length, o=courses.length-m-k, f=ts.reduce((n,t)=>n+(t.free||0),0);return `Year ${y}: ${m} major course${m===1?"":"s"}${k?` · ${k} Core course${k===1?"":"s"}`:""}${o?` · ${o} other course${o===1?"":"s"}`:""}${f?` · ${f} choice course${f===1?"":"s"}`:""}`;});
   const total=p.free_courses<0?`${-p.free_courses} unit${p.free_courses===-1?"":"s"} over 35`:`${choices} course${choices===1?"":"s"} of your choice (${p.free_courses} unit${p.free_courses===1?"":"s"} to reach 35)`;
   return `${esc(total)}<br>${years.map(esc).join("<br>")}`;
 }
@@ -266,7 +266,10 @@ function render() {
       const next=optionData(result), signature=JSON.stringify(scheduleSignature(next));
       if(next.error)regenMessage[i]=next.error;
       else if(optionHistory[i].some(p=>JSON.stringify(scheduleSignature(p))===signature))regenMessage[i]="No different checked plan was found. The current plan is unchanged.";
-      else {options[i]=next;optionHistory[i].push(next);regenMessage[i]=`Another checked ${i?"Explore":"Balanced"} plan is ready.`;
+      else {const codes=p=>new Set((p.terms||[]).flatMap(t=>t.courses||[]).map(c=>c.replace(/ \(\d+\/\d+\)$/,""))), before=codes(options[i]), after=codes(next);
+        const removed=[...before].filter(c=>!after.has(c)).sort(), added=[...after].filter(c=>!before.has(c)).sort();
+        const swaps=Array.from({length:Math.max(added.length,removed.length)},(_,j)=>added[j]&&removed[j]?`${added[j]} instead of ${removed[j]}`:added[j]?`added ${added[j]}`:`removed ${removed[j]}`);
+        options[i]=next;optionHistory[i].push(next);regenMessage[i]=`Another checked ${i?"Explore":"Balanced"} plan is ready${swaps.length?`: ${swaps.slice(0,3).join("; ")}${swaps.length>3?`; and ${swaps.length-3} more`:""}`:""}.`;
         await app.updateModelContext({content:[{type:"text",text:`The student regenerated the ${i?"Explore the major":"Balanced"} option. Its checked plan now reads:\n\n${(result.content||[]).filter(c=>c.type==="text").map(c=>c.text).join("\n")}` }]}).catch(()=>{});}
     }catch{regenMessage[i]="Another plan could not be checked. The current plan is unchanged.";}
     finally{optionBusy[i]=false;render();}

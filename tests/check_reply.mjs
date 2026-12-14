@@ -187,6 +187,25 @@ if (choice?.terms?.length) {
     console.log("PASS  regenerated plan differs and passes the checker through the real tool and HTTP endpoint");
   else {console.log("FAIL  regeneration returned the same plan or an unchecked plan through the real tool", next?.error);bad++;}
 }
+const econArgs = {major:"economics-ba", math_placement:"basic", entry_year:2026, language:"SPA", language_year:1, strategy:"balanced"};
+const econFirst = (await tool(econArgs))?.structuredContent;
+const courseSet = p => [...new Set((p?.terms||[]).flatMap(t=>t.courses))].sort().join("|");
+let econOk = false, econDetail = "first plan missing";
+if (econFirst?.checked_by_oracle && econFirst.terms?.length) {
+  const majorCodes = new Set((econFirst.programs||[]).filter(p=>["M1","M2"].includes(p.role)).flatMap(p=>p.groups||[]).flatMap(g=>g.courses||[]));
+  const coreCodes = new Set((econFirst.core_groups||[]).flatMap(g=>g.courses||[]).filter(c=>!majorCodes.has(c)));
+  const other = econFirst.terms.filter(t=>t.year===1).flatMap(t=>t.courses).filter(c=>!majorCodes.has(c)&&!coreCodes.has(c)).length;
+  if (!other || !formHtml({structuredContent:econFirst},econArgs).includes(`${other} other course${other===1?"":"s"}`)) {console.log("FAIL  Year 1 card omits other courses");bad++;}
+  else console.log(`PASS  Year 1 card names ${other} other course${other===1?"":"s"}`);
+  const secondResult = await tool({...econArgs,avoid_schedules:[signature(econFirst)]}), second = secondResult?.structuredContent;
+  econDetail = `second: ${second?.error||courseSet(second)}`;
+  if (!secondResult?.isError && second?.checked_by_oracle && courseSet(second)!==courseSet(econFirst)) {
+    const thirdResult = await tool({...econArgs,avoid_schedules:[signature(econFirst),signature(second)]}), third = thirdResult?.structuredContent;
+    econOk = !thirdResult?.isError && third?.checked_by_oracle && [courseSet(econFirst),courseSet(second)].every(s=>courseSet(third)!==s) && second.free_courses===econFirst.free_courses && third.free_courses===econFirst.free_courses;
+    econDetail = `free ${econFirst.free_courses}/${second.free_courses}/${third?.free_courses}; third: ${third?.error||courseSet(third)}`;
+  }
+}
+console.log(`${econOk?"PASS":"FAIL"}  repeated Economics regeneration changes courses at the same free total${econOk?"":`: ${econDetail}`}`); if(!econOk)bad++;
 server.kill();
 if (!formVersionOk) { console.log("FAIL  form version is not planner-v42"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
