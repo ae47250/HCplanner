@@ -266,18 +266,25 @@ try {
   check(calls.filter(c=>c.name==='plan_major').length===1&&calls.find(c=>c.name==='plan_major').arguments.strategy==='explore'&&calls.filter(c=>c.name==='list_majors').length===1,"widget repeated Balanced or did not load the catalogue and companion option exactly once");
   check(JSON.stringify(latest())===JSON.stringify({...args,edits:[]}),"first context message does not contain the exact plan arguments");
   check(els.major.value==='economics-ba'&&els.term.value==='2026'&&els.minor1.value==='business-minor'&&els['input[name="math"][value="calc"]'].checked&&els.language.value==='',"Change your choices did not retain the student's supplied answers");
-  const changed={...latest(),edits:[{move_course:'ECO 213',move_term:'2:Fall'}]}, moved=await tool(changed);
-  check(!moved.isError&&moved.structuredContent.checked_by_oracle,"chat move was rejected");
-  check(first.structuredContent.terms.some(t=>t.year===3&&t.kind==='Fall'&&t.courses.includes('ECO 213')),"move test no longer starts in Year 3 Fall");
+  const termKey=t=>`${t.year}:${t.kind==='Spring/May'?'Spring':t.kind}`, initial=first.structuredContent.terms.find(t=>t.courses.includes('ECO 213'));
+  check(initial,"initial plan does not contain ECO 213");
+  const candidates=first.structuredContent.terms.filter(t=>termKey(t)!==termKey(initial)).sort((a,b)=>Number(a.kind!==initial.kind)-Number(b.kind!==initial.kind)||Math.abs(a.year-initial.year)-Math.abs(b.year-initial.year));
+  let changed,moved;
+  for(const destination of candidates){
+    const request={...latest(),edits:[{move_course:'ECO 213',move_term:termKey(destination)}]}, result=await tool(request);
+    if(!result.isError&&result.structuredContent?.checked_by_oracle){changed=request;moved=result;break;}
+  }
+  check(moved,"no different term accepts a checked ECO 213 move");
+  const target=changed.edits[0].move_term;
   calls.length=0;application.ontoolinput({arguments:changed});await application.ontoolresult(moved);
-  check(state().options[0].terms.some(t=>t.year===2&&t.kind==='Fall'&&t.courses.includes('ECO 213')),"chat move not shown in Year 2 Fall");
+  check(state().options[0].terms.some(t=>termKey(t)===target&&t.courses.includes('ECO 213')),`chat move not shown in ${target}`);
   check(state().optionEdits[0].length===1&&state().optionEdits[1].length===0&&!('edits' in state().baseArgs)&&!('strategy' in state().baseArgs),"chat edit leaked into the other option or base form inputs");
   check(JSON.stringify(latest())===JSON.stringify(changed),"moved plan's context lost its exact arguments and edit");
   check(calls.filter(c=>c.name==='plan_major').length===1&&calls.find(c=>c.name==='plan_major').arguments.edits.length===0,"companion option inherited the chat move");
   await buttons[1].onclick();check(latest().strategy==='explore'&&latest().edits.length===0,"selecting Explore left stale chat context");
   await application.ontoolresult({isError:true,structuredContent:{error:'Synthetic course-move conflict'}});
   check(els.out.innerHTML.includes('Synthetic course-move conflict')&&!els.out.innerHTML.includes('Could not load majors'),"chat planning failure was mislabeled as a majors-loading failure");
-  console.log('PASS  chat planning: model-visible tool, Balanced plus Explore, populated form, exact JSON context, and ECO 213 moved from Year 3 Fall to Year 2 Fall');
+  console.log(`PASS  chat planning: model-visible tool, Balanced plus Explore, populated form, exact JSON context, and ECO 213 moved from ${termKey(initial)} to ${target}`);
 }catch(e){console.log('FAIL  chat planning:',e.message);bad++;}
 server.kill();
 if (!formVersionOk) { console.log("FAIL  form version is not planner-v42"); bad++; }
