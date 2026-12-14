@@ -206,6 +206,39 @@ if (econFirst?.checked_by_oracle && econFirst.terms?.length) {
   }
 }
 console.log(`${econOk?"PASS":"FAIL"}  repeated Economics regeneration changes courses at the same free total${econOk?"":`: ${econDetail}`}`); if(!econOk)bad++;
+// One moved-course workflow: the real widget renders the choice and sends the chosen edits through the real tool.
+try {
+  const args={...econArgs,language:"FRE",language_year:2}, edit={move_course:"ECO 213",move_term:"2:Fall"};
+  const movedResult=await tool({...args,edits:[edit]}), moved=movedResult?.structuredContent;
+  const check=(ok,message)=>{if(!ok)throw Error(message);};
+  check(!movedResult.isError&&moved?.checked_by_oracle,"initial moved plan was not checked");
+  const els={}, el=id=>(els[id]??={innerHTML:"",hidden:false,value:"",addEventListener(){},querySelectorAll:()=>[]});
+  const button={dataset:{regen:"0"}}, box={dataset:{keepEdits:"0"},checked:true}, calls=[];
+  let failNext=false;
+  const ctx={majors:[],document:{},renderPlan,__moved:moved,__args:args,__edit:edit,
+    root:{querySelector:q=>el(q.slice(1)),querySelectorAll:q=>q==='[data-regen]'?[button]:q==='[data-keep-edits]'&&els.out?.innerHTML.includes('data-keep-edits="0"')?[box]:[]},
+    app:{callServerTool:async r=>{calls.push(structuredClone(r.arguments));return failNext?{isError:true,structuredContent:{error:"Synthetic unavailable alternative"}}:tool(r.arguments);},updateModelContext:async()=>{}}};
+  ctx.$=el;vm.createContext(ctx);
+  vm.runInContext(src.slice(from,to).join("\n")+'\noptions=[__moved,{error:"Unavailable option"}];baseArgs=__args;optionHistory=[[__moved],[]];render();',ctx);
+  check(!els.out.innerHTML.includes('Keep my changed courses'),"checkbox shown without edits");
+  vm.runInContext('optionEdits=[[__edit],[]];render();',ctx);
+  check(/data-keep-edits="0" checked/.test(els.out.innerHTML),"moved-course checkbox missing or not checked by default");
+  await button.onclick();
+  let shown=vm.runInContext('options[0]',ctx);
+  check(calls.length&&calls.every(a=>a.edits.length===1&&a.edits[0].move_course==='ECO 213'),"checked box did not send the move");
+  check(shown.checked_by_oracle&&shown.terms.some(t=>t.year===2&&t.kind==='Fall'&&t.courses.includes('ECO 213')),"regeneration lost the moved term");
+  check(vm.runInContext('optionHistory[0].length',ctx)===2,"checked regeneration did not show a new plan");
+  calls.length=0;box.checked=false;box.onchange();vm.runInContext('render();',ctx);
+  check(!/data-keep-edits="0" checked/.test(els.out.innerHTML),"render reset the unchecked choice");
+  await button.onclick();shown=vm.runInContext('options[0]',ctx);
+  check(calls.length&&calls.every(a=>a.edits.length===0),"unchecked box sent edits");
+  check(shown.checked_by_oracle&&vm.runInContext('optionHistory[0].length',ctx)===3,"unchecked regeneration did not show a new checked plan");
+  check(vm.runInContext('optionEdits[0].length',ctx)===0&&!els.out.innerHTML.includes('Keep my changed courses'),"accepted unedited plan retained the checkbox or edits");
+  failNext=true;vm.runInContext('options[0]=__moved;optionEdits=[[__edit],[]];keepEdits=[false,true];render();',ctx);
+  await button.onclick();
+  check(vm.runInContext('options[0]===__moved&&optionEdits[0].length===1&&!keepEdits[0]',ctx),"failed unchecked regeneration discarded the plan, edits or checkbox state");
+  console.log('PASS  Keep my changed courses: visibility, persistent choice, kept move, checked unedited alternative and failure preservation');
+} catch(e) {console.log('FAIL  Keep my changed courses:',e.message);bad++;}
 server.kill();
 if (!formVersionOk) { console.log("FAIL  form version is not planner-v42"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
