@@ -239,6 +239,46 @@ try {
   check(vm.runInContext('options[0]===__moved&&optionEdits[0].length===1&&!keepEdits[0]',ctx),"failed unchecked regeneration discarded the plan, edits or checkbox state");
   console.log('PASS  Keep my changed courses: visibility, persistent choice, kept move, checked unedited alternative and failure preservation');
 } catch(e) {console.log('FAIL  Keep my changed courses:',e.message);bad++;}
+// A model-originated plan and a subsequent chat edit use the actual widget event handlers and real tools.
+try {
+  const check=(ok,message)=>{if(!ok)throw Error(message);};
+  async function rpc(method,params){
+    const req=new Request(`http://127.0.0.1:${PORT}/api/mcp`,{method:"POST",headers:{"content-type":"application/json",accept:"application/json, text/event-stream"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});
+    const raw=await(await POST(req)).text();
+    return (raw.split("\n").filter(l=>l.startsWith("data: ")).map(l=>JSON.parse(l.slice(6))).find(x=>x.result||x.error)||JSON.parse(raw)).result;
+  }
+  const definitions=(await rpc('tools/list',{})).tools, definition=definitions.find(t=>t.name==='plan_major'), form=definitions.find(t=>t.name==='open_planner');
+  check(definition._meta.ui.visibility.includes('model')&&definition._meta.ui.visibility.includes('app')&&!definition._meta['openai/visibility'],"plan_major is not open to both model and app");
+  check(definition._meta.ui.resourceUri===form._meta.ui.resourceUri&&definition._meta['openai/outputTemplate']===form._meta['openai/outputTemplate'],"chat plan does not have the form as its output screen");
+  const args={major:'economics-ba',entry_year:2026,math_placement:'calc',minors:['business-minor'],strategy:'balanced'};
+  const first=await tool(args);check(!first.isError&&first.structuredContent.checked_by_oracle,"chat's first plan failed its checks");
+  const els={},el=id=>(els[id]??={innerHTML:'',hidden:false,value:'',checked:false,addEventListener(){},querySelectorAll:()=>[]});
+  const messages=[],calls=[],buttons=[{dataset:{option:'0'}},{dataset:{option:'1'}}];
+  const application={callServerTool:async r=>{calls.push(structuredClone(r));return rpc('tools/call',r);},updateModelContext:async m=>{messages.push(m.content.map(c=>c.text).join('\n'));},connect:async()=>{}};
+  const ctx={document:{},renderPlan,App:class{constructor(){return application;}},root:{querySelector:q=>el(q.startsWith('#')?q.slice(1):q),querySelectorAll:q=>q==='[data-option]'?buttons:[]}};
+  ctx.$=el;vm.createContext(ctx);
+  vm.runInContext(src.slice(src.findIndex(l=>l.startsWith('let majors ='))).join('\n'),ctx);
+  application.ontoolinput({arguments:args});await application.ontoolresult(first);
+  const state=()=>vm.runInContext('({options,chosen,baseArgs,optionEdits,optionRequests,exploreError:exploreProblem()})',ctx);
+  const latest=()=>JSON.parse(messages.at(-1).split('\n').find(l=>l.startsWith('plan_major arguments: ')).slice('plan_major arguments: '.length));
+  check(state().chosen===0&&state().options[0]===first.structuredContent,"incoming checked plan was not retained as Balanced");
+  check(els.out.innerHTML.includes('Compare your plans')&&state().options[1].checked_by_oracle&&!state().exploreError,"chat result did not produce both comparison options");
+  check(calls.filter(c=>c.name==='plan_major').length===1&&calls.find(c=>c.name==='plan_major').arguments.strategy==='explore'&&calls.filter(c=>c.name==='list_majors').length===1,"widget repeated Balanced or did not load the catalogue and companion option exactly once");
+  check(JSON.stringify(latest())===JSON.stringify({...args,edits:[]}),"first context message does not contain the exact plan arguments");
+  check(els.major.value==='economics-ba'&&els.term.value==='2026'&&els.minor1.value==='business-minor'&&els['input[name="math"][value="calc"]'].checked&&els.language.value==='',"Change your choices did not retain the student's supplied answers");
+  const changed={...latest(),edits:[{move_course:'ECO 213',move_term:'2:Fall'}]}, moved=await tool(changed);
+  check(!moved.isError&&moved.structuredContent.checked_by_oracle,"chat move was rejected");
+  check(first.structuredContent.terms.some(t=>t.year===3&&t.kind==='Fall'&&t.courses.includes('ECO 213')),"move test no longer starts in Year 3 Fall");
+  calls.length=0;application.ontoolinput({arguments:changed});await application.ontoolresult(moved);
+  check(state().options[0].terms.some(t=>t.year===2&&t.kind==='Fall'&&t.courses.includes('ECO 213')),"chat move not shown in Year 2 Fall");
+  check(state().optionEdits[0].length===1&&state().optionEdits[1].length===0&&!('edits' in state().baseArgs)&&!('strategy' in state().baseArgs),"chat edit leaked into the other option or base form inputs");
+  check(JSON.stringify(latest())===JSON.stringify(changed),"moved plan's context lost its exact arguments and edit");
+  check(calls.filter(c=>c.name==='plan_major').length===1&&calls.find(c=>c.name==='plan_major').arguments.edits.length===0,"companion option inherited the chat move");
+  await buttons[1].onclick();check(latest().strategy==='explore'&&latest().edits.length===0,"selecting Explore left stale chat context");
+  await application.ontoolresult({isError:true,structuredContent:{error:'Synthetic course-move conflict'}});
+  check(els.out.innerHTML.includes('Synthetic course-move conflict')&&!els.out.innerHTML.includes('Could not load majors'),"chat planning failure was mislabeled as a majors-loading failure");
+  console.log('PASS  chat planning: model-visible tool, Balanced plus Explore, populated form, exact JSON context, and ECO 213 moved from Year 3 Fall to Year 2 Fall');
+}catch(e){console.log('FAIL  chat planning:',e.message);bad++;}
 server.kill();
 if (!formVersionOk) { console.log("FAIL  form version is not planner-v42"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
