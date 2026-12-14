@@ -334,7 +334,7 @@ function render() {
     if(change.with_course&&!/^[A-Z]{2,5} \d{3}[A-Z]?$/.test(change.with_course)) {fail("Enter a Hanover course code such as FRE 115.");return;}
     const prior=change.with_course?optionEdits[optionIndex].find(e=>e.with_course===code):null;
     if(prior)change.replace_course=prior.replace_course;
-    const proposal=[...optionEdits[optionIndex].filter(e=>e!==prior&&e.move_course!==code&&e.replace_course!==change.replace_course),change];
+    const proposal=[...optionEdits[optionIndex].filter(e=>e!==prior&&e.move_course!==code&&e.replace_course!==code),change];
     optionBusy[optionIndex]=true; clearErrors(); $("moveError").hidden=true; $("cancelSelection").disabled=true; $("moveStatus").textContent="Checking requirements and terms…";
     try { const result=await app.callServerTool({name:"plan_major",arguments:{...baseArgs,language:optionLanguage(optionIndex),strategy:optionIndex?"explore":"balanced",edits:proposal}}); const next=optionData(result);
       if(next.error) { if(chosen===optionIndex)fail(next.error,change.move_term,next.reason); return; }

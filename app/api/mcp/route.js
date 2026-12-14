@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v43.html";
+const FORM_URI = "ui://hcplanner/planner-v44.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -71,10 +71,10 @@ async function getJson(origin, path, init) {
 
 const INSTRUCTIONS = `You are HCplanner, for Hanover College students. Only HCplanner's tools make a plan. Never write a plan, schedule, course list, term-by-term layout or PDF yourself, and never call your own work an HCplanner result. The available outputs are the on-screen plan and its Open print / PDF view: the student uses the browser to print or save that view as PDF. There is no PDF attachment, direct PDF download or Excel export. Never offer to prepare a separate PDF or spreadsheet. HCplanner plans one major (with its concentration), an optional second major when both are Bachelor of Arts majors, up to two minors, the optional Social Justice Leadership certificate, and the Hanover Core. It can also plan for a student who has already started: the courses they have completed or are taking (AP, dual or transfer credit counts only when it is entered as the Hanover course it was accepted as), other accepted credit as a number of units, and the next term to plan. For a transfer student it also takes the fall they first enrolled at Hanover, the Core areas their transfer credit was accepted for, and which completed courses were taken elsewhere (it then checks that half of the major is taken at Hanover). It does not plan a second major with a Bachelor of Science major (the catalogue bars it on one page; the Registrar has not confirmed), decide which AP or transfer credit Hanover accepts, or registration. For 2026-27 it uses the Registrar's final schedule: courses only in the terms they run, one section each with no two classes at the same time, and the lab that goes with a lab course; for later years no schedule is published, so terms are estimates from the last two years and times are not checked. If asked, say plainly "HCplanner can't do that yet" and suggest the advisor.
 How to work:
-1. Call plan_major only when the student stated the major, start year and math placement in their own words. Never assume Fall 2026 or basic. Get major and minor ids from list_majors first. Call plan_major once (balanced, unless the student asked for Explore); the card shows both options.
+1. Call plan_major only when the student stated the major, start year and math placement in their own words. Never assume Fall 2026 or basic. A student who says they have not taken the math placement test, or are not sure, has stated basic. Get major and minor ids from list_majors first. Call plan_major once (balanced, unless the student asked for Explore); the card shows both options.
 2. If any of the three is missing, call open_planner with what they gave, so they finish in the form. Also use open_planner if the student asks for the form.
 3. For a change by chat (move or replace a course, another plan, a different major or minor), call plan_major again with the arguments of the plan on screen plus the change (edits, avoid_schedules). Take those arguments from the form's latest message, never from memory. After a change, report only what the form's latest message says is on screen.
-4. Never write a plan, schedule or course list yourself. Answer only from the tool results and the form's messages. For requirement questions, call get_requirements and answer from it with the catalogue page, never from memory.
+4. Never write a plan, schedule or course list yourself. Answer only from the tool results and the form's messages. For requirement questions, call get_requirements and answer from it with the catalogue page, never from memory. When listing minors for a student, leave out any marked not with their major.
 5. Say the plan is a suggestion to confirm with an advisor and the Registrar. If the card says "At most", the real number is lower.
 Plain words, short sentences; students are about 18.`;
 
@@ -175,7 +175,7 @@ async function handle(request) {
       const { ok, body } = await getJson(origin, "/api/majors");
       if (!ok) return text(body.error || "Could not list majors.", body, true);
       const lines = body.majors.map(m => `${m.id}: ${m.name}${m.tracks.length ? " | versions: " + m.tracks.join("; ") : ""}${m.fully_modelled ? "" : " | " + m.requirement_lines_not_modelled + " requirement(s) not counted yet"}`);
-      const mlines = (body.minors || []).map(m => `${m.id}: ${m.name}`);
+      const mlines = (body.minors || []).map(m => `${m.id}: ${m.name}${m.not_with_majors?.length ? " | not with: " + m.not_with_majors.join(", ") : ""}`);
       const clines = (body.certificates || []).map(c => `${c.id}: ${c.name}`);
       return text("MAJORS\n" + lines.join("\n") + "\n\nMINORS\n" + mlines.join("\n") + "\n\nCERTIFICATES\n" + clines.join("\n"), body);
     });
@@ -270,9 +270,10 @@ async function handle(request) {
       const up = body.unplaced;  // Nursing 1+2+1: work with no term yet, said in the reply itself (Dec 5 2026, ChatGPT review)
       const unplacedTxt = up && (up.required_units || up.free_units) ? ` Not yet in a term: ${[up.required_units ? `${up.required_units} required unit(s) (${up.required.join(", ")})` : "", up.free_units ? `${up.free_units} unit(s) of the student's own choice` : ""].filter(Boolean).join(" and ")}; Core and language courses there are examples (another course meeting the same requirement works); the student should ask the Nursing director how to fit them (a summer course, transferable Ivy Tech credit, or a heavier term with the advisor's approval).` : "";
       const lateTxt = /^\s*\d+\. Planned late: /m.test(body.plan_text || "") ? " Some courses are planned later than the catalogue expects (see the 'Planned late' notes); the student should ask the advisor." : "";
+      const choiceCountText = body.free_courses >= 0 && body.terms?.length ? ` ${body.terms.reduce((n,t)=>n+(t.free||0),0)} courses of the student's own choice are placed in the plan (the card's count).` : "";
       const headline = (over ? over : upper
-        ? `${body.name}${body.track ? " - " + body.track : ""}: AT MOST ${body.free_courses} elective units remaining to reach the 35-unit minimum. This is an upper limit, not an estimate: ${why}, so the real number is lower (see the notes below).${second}`
-        : `${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} elective units remaining to reach the 35-unit minimum.`).replace(`${body.name}${body.track ? " - " + body.track : ""}:`, `${body.name}${body.track ? " - " + body.track : ""}${mins}:`) + started + thesisTxt + loadTxt + fewTxt + unplacedTxt + lateTxt + tooMuch + altTxt + certTxt;
+        ? `${body.name}${body.track ? " - " + body.track : ""}: AT MOST ${body.free_courses} elective units remaining to reach the 35-unit minimum.${choiceCountText} This is an upper limit, not an estimate: ${why}, so the real number is lower (see the notes below).${second}`
+        : `${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} elective units remaining to reach the 35-unit minimum.${choiceCountText}`).replace(`${body.name}${body.track ? " - " + body.track : ""}:`, `${body.name}${body.track ? " - " + body.track : ""}${mins}:`) + started + thesisTxt + loadTxt + fewTxt + unplacedTxt + lateTxt + tooMuch + altTxt + certTxt;
       const ovNote = ((body.plan_text || "").match(/^\s*\d+\. (Ask the Registrar: may one course count for both[^\n]*)/m) || [])[1];  // said only when this plan really counts a course twice (Dec 6 2026)
       const overlap = ovNote ? `\n\nThis number may be higher than you will get. ${ovNote}` : "";
       // unnamed courses are shown by name, never by a made-up number such as INS 901 (Dec 4 2026)

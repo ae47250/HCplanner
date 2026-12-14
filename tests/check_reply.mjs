@@ -71,7 +71,7 @@ async function tool(args) {
   return data.result;
 }
 const src = readFileSync(new URL("../web/planner-widget.js", import.meta.url), "utf8").split("\n");
-const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v43.html");
+const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v44.html");
 const from = src.findIndex(l => l.startsWith("function esc(")), to = src.findIndex(l => l.startsWith("const app = new App("));
 function formHtml(result, args) {
   const els = {}; const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, addEventListener() {}, querySelectorAll: () => [] });
@@ -247,6 +247,12 @@ try {
     const raw=await(await POST(req)).text();
     return (raw.split("\n").filter(l=>l.startsWith("data: ")).map(l=>JSON.parse(l.slice(6))).find(x=>x.result||x.error)||JSON.parse(raw)).result;
   }
+  const init=await rpc('initialize',{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'synthetic regression',version:'1'}});
+  check(init.instructions.includes('A student who says they have not taken the math placement test, or are not sure, has stated basic.'),'server instructions omit the stated-basic rule');
+  check(init.instructions.includes('When listing minors for a student, leave out any marked not with their major.'),'server instructions omit the minor restriction rule');
+  const catalogue=await rpc('tools/call',{name:'list_majors',arguments:{}});
+  check(catalogue.structuredContent.minors.find(m=>m.id==='business-minor')?.not_with_majors.includes('business-ba'),'Business minor restriction is missing from source data');
+  check(catalogue.content.some(c=>/^business-minor: Business \| not with: business-ba$/m.test(c.text||'')),"list_majors text does not mark Business minor as not with business-ba");
   const definitions=(await rpc('tools/list',{})).tools, definition=definitions.find(t=>t.name==='plan_major'), form=definitions.find(t=>t.name==='open_planner');
   check(definition._meta.ui.visibility.includes('model')&&definition._meta.ui.visibility.includes('app')&&!definition._meta['openai/visibility'],"plan_major is not open to both model and app");
   check(definition._meta.ui.resourceUri===form._meta.ui.resourceUri&&definition._meta['openai/outputTemplate']===form._meta['openai/outputTemplate'],"chat plan does not have the form as its output screen");
@@ -262,6 +268,10 @@ try {
   const state=()=>vm.runInContext('({options,chosen,baseArgs,optionEdits,optionRequests,exploreError:exploreProblem()})',ctx);
   const latest=()=>JSON.parse(messages.at(-1).split('\n').find(l=>l.startsWith('plan_major arguments: ')).slice('plan_major arguments: '.length));
   check(state().chosen===0&&state().options[0]===first.structuredContent,"incoming checked plan was not retained as Balanced");
+  const cardCount=plain(els.out.innerHTML).match(/(\d+) courses of your choice/), placed=first.structuredContent.terms.reduce((n,t)=>n+(t.free||0),0);
+  check(cardCount&&Number(cardCount[1])===placed,'card choice count is missing or differs from placed courses');
+  check(first.content.some(c=>(c.text||'').includes(`elective units remaining to reach the 35-unit minimum. ${cardCount[1]} courses of the student's own choice are placed in the plan (the card's count).`)),"tool reply does not give the card's whole-course count after elective units");
+  console.log(`PASS  stated-basic instructions, Business minor exclusion, and reply/card parity: ${cardCount[1]} courses`);
   check(els.out.innerHTML.includes('Compare your plans')&&state().options[1].checked_by_oracle&&!state().exploreError,"chat result did not produce both comparison options");
   check(calls.filter(c=>c.name==='plan_major').length===1&&calls.find(c=>c.name==='plan_major').arguments.strategy==='explore'&&calls.filter(c=>c.name==='list_majors').length===1,"widget repeated Balanced or did not load the catalogue and companion option exactly once");
   check(JSON.stringify(latest())===JSON.stringify({...args,edits:[]}),"first context message does not contain the exact plan arguments");
@@ -314,11 +324,24 @@ try {
   const plan=el('.plan.editable');plan.classList={add(){},remove(){}};plan.querySelector=()=>null;
   plan.querySelectorAll=q=>q==='[data-course]'?[card]:q==='button.drop-target'?[destination]:[];
   vm.runInContext('render();',ctx);calls.length=0;
-  let notify;const updated=new Promise(resolve=>{notify=resolve;});
-  const update=application.updateModelContext;application.updateModelContext=async m=>{await update(m);notify();};
-  card.onclick();destination.onclick();
-  let timer;try{await Promise.race([updated,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('form move did not finish')),60000);})]);}finally{clearTimeout(timer);application.updateModelContext=update;}
+  async function moveInForm(code,term){
+    card.dataset.course=code;destination.dataset.target=term;vm.runInContext('render();',ctx);calls.length=0;
+    let notify;const updated=new Promise(resolve=>{notify=resolve;});
+    const update=application.updateModelContext;application.updateModelContext=async m=>{await update(m);notify();};
+    card.onclick();destination.onclick();
+    let timer;try{await Promise.race([updated,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('form move did not finish')),60000);})]);}finally{clearTimeout(timer);application.updateModelContext=update;}
+    await new Promise(resolve=>setImmediate(resolve)); // Let the handler clear optionBusy before the next click.
+  }
+  await moveInForm('ECO 213','2:Winter');
   checkScreen();check(calls.some(c=>c.name==='plan_major'&&c.arguments.language===originalLanguage),'form edit did not preserve its own language');
+  check(UNITS['ECO 161']&&state().options[1].terms.some(t=>t.year===1&&t.kind==='Winter'),'second move expectation is absent from the source data');
+  await moveInForm('ECO 161','1:Winter');
+  const sent=calls.find(c=>c.name==='plan_major')?.arguments.edits;
+  check(sent?.length===2&&sent.some(e=>e.move_course==='ECO 213'&&e.move_term==='2:Winter')&&sent.some(e=>e.move_course==='ECO 161'&&e.move_term==='1:Winter'),'second form move discarded the first move in the tool call');
+  checkScreen();
+  check(state().options[1].terms.some(t=>t.year===1&&t.kind==='Winter'&&t.courses.includes('ECO 161')),'second moved course is missing from its checked term');
+  check((els.out.innerHTML.match(/<td[^>]*data-target="1:Winter"[^>]*>([\s\S]*?)<\/td>/)?.[1]||'').includes('data-course="ECO 161"'),'rendered form does not show ECO 161 in Winter Year 1');
+  console.log('PASS  two form moves retained in the next tool call and on screen: ECO 213 Winter Year 2; ECO 161 Winter Year 1');
   // An unedited duplicate is still rejected, and context describes Balanced after render switches.
   vm.runInContext('options[0]=options[1];optionEdits=[[],[]];chosen=1;render();',ctx);
   check(state().chosen===0,'unedited duplicate Explore was accepted');
@@ -329,6 +352,6 @@ try {
   console.log(`PASS  chat planning: model-visible tool, Balanced plus Explore, populated form, exact JSON context, and ECO 213 moved from ${termKey(initial)} to ${target}`);
 }catch(e){console.log('FAIL  chat planning:',e.message);bad++;}
 server.kill();
-if (!formVersionOk) { console.log("FAIL  form version is not planner-v43"); bad++; }
+if (!formVersionOk) { console.log("FAIL  form version is not planner-v44"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
 process.exit(bad ? 1 : 0);
