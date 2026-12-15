@@ -3917,7 +3917,7 @@
   },
   "expect": {
    "status": 422,
-   "error_contains": "does not meet its term, year, or class-standing rule"
+   "error_contains": "is planned in Fall or Winter because neither recent schedule offers it in Spring"
   },
   "source": "engine/termsched.py:211-215,252-258",
   "confidence": "certain",
@@ -3942,7 +3942,7 @@
   },
   "expect": {
    "status": 422,
-   "error_contains": "class-standing rule"
+   "error_contains": "is for seniors"
   },
   "source": "data/2026-27/offering-overrides.json ECO 461 standing senior; engine/termsched.py:216",
   "confidence": "certain",
@@ -3992,7 +3992,7 @@
   },
   "expect": {
    "status": 422,
-   "error_contains": "does not meet its term"
+   "error_contains": "is planned in Year 3 for Core Health and Wellness"
   },
   "source": "engine/termsched.py:226 (owner rule Nov 29 2026)",
   "confidence": "certain",

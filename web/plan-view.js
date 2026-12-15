@@ -83,7 +83,7 @@ body { margin:0; color:#19232d; background:#f4f6f8; font:16px/1.5 system-ui,-app
 .plan .cards .topline { flex-wrap:nowrap; gap:3px; }
 .plan .cards .topline strong { white-space:nowrap; }
 .plan .cards .role { font-size:11px; }
-.plan .sections { order:3; } .plan .next { order:4; }
+.plan .sections { order:3; }
 .plan .cards .course { font-size:13px; margin:0; min-width:0; }
 .plan .cards .title { display:block; }
 .plan .cards .course { border:1px solid var(--role); padding:4px 7px; }
@@ -249,7 +249,7 @@ function noteGroups(planText) {
  <section class="sections"><h2>Published section options · 2026–27 schedule</h2><p class="muted">Suggested sections, not registrations. Check availability before registering.</p>
  ${rows.filter(t=>Object.keys(t.detail.sections).length).map(t=>`<h3>${t.term} ${t.calendar}</h3><ul>${Object.entries(t.detail.sections).map(([c,sec])=>`<li><b>${esc(shown(c))}</b> · section ${esc(sec)}</li>`).join("")}</ul>`).join("")}
  ${rows.flatMap(t=>[...t.detail.labs].filter(c=>!t.detail.sections[c]).map(c=>`<p class="muted">${esc(shown(c))} · ${t.term} ${t.calendar}: a lab is required; its section and time are not yet published in the available schedule.</p>`)).join("")}
- </section><p class="next"><b>Next step:</b> take this plan to your advisor before you register.</p></article>`;
+ </section></article>`;
 }
 const PRINT_SCRIPT=`function fitPrint() {
  const main=document.querySelector(".plan-main"), grid=main?.querySelector(".schedule");
