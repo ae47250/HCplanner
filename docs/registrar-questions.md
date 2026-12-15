@@ -177,5 +177,11 @@ From the requirement review of Dec 2, 2026 (`docs/slot-review-2026-12-02.md`). E
     those two times be offered, or does another language fit better? HCplanner: keeps physics in Year 1, plans SPA 116 in Year 2 Fall and
     prints "Language courses apart". Later entry years show no clash only because class times after 2026-27 are unknown.
 
+53. **Mathematics major with Statistics minor** (catalogue p.12): the catalogue bars a minor in the same discipline as a major. Do these two programs count as the same discipline? The planner allows the pair with a note asking students to confirm before declaring it.
+
+54. **German Studies major with German minor** (catalogue p.12): do these count as the same discipline for the major/minor prohibition? The planner allows the pair with the same confirmation note.
+
+55. **Nursing with Kinesiology and Integrative Physiology minor**: the KIP 162 and KIP 186 entries say they are not open to students with prior credit in KIP 215 or KIP 230 (exclusions.json). Is this only an order rule, or can both courses never count? Pending clarification, the planner refuses a combination that requires the conflicting pair and names the rule.
+
 Already listed above and still open: Medieval-Renaissance list (19), Latin repeats and LAT 320 (34), Environmental
 Studies divisions (40), Social Justice SJ 402/403 (16).

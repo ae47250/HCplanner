@@ -129,8 +129,8 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         return 400, {"error": f"math must be one of {list(MATH)}"}
     if strategy not in ("balanced", "explore"):
         return 400, {"error": "strategy must be balanced or explore"}
-    if language not in (None, "", "FRE", "GER", "SPA"):
-        return 400, {"error": "Choose French, German, Spanish, or let the planner choose a language."}
+    if language not in (None, "", "FRE", "GER", "SPA", "LAT", "GRE"):
+        return 400, {"error": "Choose French, German, Spanish, Latin, Greek, or let the planner choose a language."}
     if language_year not in (None, "", 1, 2, "1", "2"):
         return 400, {"error": "Language timing must be Year 1 or Year 2."}
     if bool(move_course) != bool(move_term) or bool(replace_course) != bool(with_course) or (move_course and replace_course):
@@ -152,6 +152,12 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     catalogue = json.load(open(os.path.join(ROOT, "data/2026-27/catalogue-courses.json")))
     if any(not isinstance(c, str) or not CODE.match(c) or c not in catalogue for c in edited_courses):
         return 400, {"error": "Use a listed Hanover course code such as ECO 113 for an edit."}
+    moved = [e["move_course"] for e in edits if e.get("move_course")]
+    duplicate = next((c for c in moved if moved.count(c) > 1), None)
+    if duplicate:
+        reason = f"{duplicate} is moved twice in one request; keep one move."
+        return 422, {"error": reason, "reason": reason}
+    edits = [e for i, e in enumerate(edits) if not any((e.get("move_course") or e.get("replace_course")) == (later.get("move_course") or later.get("replace_course")) for later in edits[i + 1:])]
     if spec.get("no_term_plan") and any(e.get("move_course") for e in edits):
         reason = f"{spec['name']} follows a fixed course sequence set by the program, so its courses can't be moved here."
         return 422, {"error": reason, "reason": reason}
@@ -185,6 +191,8 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         if tracks2 and track2 not in tracks2:
             return 400, {"error": f"The second major '{major2}' has several versions; choose one of: {tracks2}", "tracks2": tracks2}
         if not tracks2: track2 = None
+        if any(set(b["majors"]) == {major, major2} for b in DOUBLE["barred_pairs"]):
+            return 400, {"error": "The catalogue does not allow a Biochemistry major together with a Chemistry or Biology major (catalogue p.65). Choose a different second major for Biochemistry, or take Chemistry or Biology without Biochemistry."}
         if any({b["major"], b["with"]} == {major, major2} and b["track"] in (track, track2) for b in DOUBLE["barred_tracks"]):
             return 400, {"error": "The catalogue does not allow this pair of majors: students cannot double major in Biology, Biochemistry, Geology, Chemistry or Physics "
                                   "and a correlated Environmental Science track (p.108). Choose a different Environmental Science track or a different major."}
@@ -196,8 +204,8 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         return 400, {"error": "entry_year must be a year such as 2026"}
     if not 2022 <= entry_year <= 2030:
         return 400, {"error": "entry_year must be between 2022 and 2030"}
-    minors = [m for m in (minors or []) if m]
     if isinstance(minors, str): minors = [minors]
+    minors = [m for m in (minors or []) if m]
     if len(minors) > 2:
         return 400, {"error": "The catalogue allows up to two minors."}
     if len(set(minors)) != len(minors):
@@ -217,6 +225,10 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         return 400, {"error": f"Unknown certificate '{certificate}'. Valid certificates: {sorted(CERTS)}"}
     # a student who has already started: completed (or in-progress) courses, other accepted credit, and the next term to plan
     done = parse_courses(completed)
+    for e in edits:
+        if e.get("replace_course") in done: return 422, {"error": f"{e['replace_course']} is already completed, so it cannot be replaced."}
+    for pair in json.load(open(os.path.join(ROOT, "data/2026-27/cross-listed.json"))):
+        if set(pair["courses"]) <= set(done): return 400, {"error": f"{' and '.join(pair['courses'])} are the same course; list it once."}
     bad = [c for c in done if not CODE.match(c)]
     if bad:
         return 400, {"error": f"These are not course codes like ECO 113: {bad}. Enter credit with no Hanover course number as transfer_units."}
@@ -230,7 +242,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     badc = [a for a in tcore if a not in CORE_CODES]
     if badc:
         return 400, {"error": f"transfer_core: {badc} are not Hanover Core area codes. Use {sorted(CORE_CODES)} (catalogue PDF p.28), one per unit of transfer credit."}
-    tcourses = parse_courses(transfer_courses)
+    tcourses = list(dict.fromkeys(parse_courses(transfer_courses)))
     if [c for c in tcourses if c not in done]:
         return 400, {"error": f"transfer_courses: {[c for c in tcourses if c not in done]} must also be in the completed list (enter each as the Hanover course it was accepted as)."}
     # named courses taken elsewhere count too (Dec 5 2026, ChatGPT review: 12 units plus 8 named courses left 15.25 at Hanover)
@@ -260,6 +272,8 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
             return 400, {"error": f"A student who started in Fall {entry_year} has already begun: give the next term to plan (next_year and next_term) and the courses completed."}
         if entry_year + int(start.split(":")[0]) - 1 < 2026:
             return 400, {"error": f"Year {start.split(':')[0]} of a Fall {entry_year} start is before 2026-27, so it has passed. Choose the next term the student has not started."}
+    if entry_year + int(start.split(":")[0]) - 1 < hanover_start:
+        return 400, {"error": "hanover_start cannot be later than the next term to plan."}
     if strategy == "explore" and int(start.split(":")[0]) >= 3:
         return 422, {"error": "Explore the Major is for a student planning from Year 1 or 2; use Balanced for the remaining years."}
     cmd = [sys.executable, "engine/optimize.py", spec_path(major), f"--math={math}", f"--entry-year={entry_year}"] + [f"--minor={MINORS[m]}" for m in minors]
@@ -296,6 +310,9 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if m and r.returncode != 0:  # the engine stopped part-way: the plan text would be cut off (no notes), so it is not shown
         return 500, {"error": "The planner stopped before finishing this plan. Please tell your advisor or try another choice.", "detail": r.stderr.strip().split("\n")[-1][:200]}
     if not m:
+        required = set(done) | {c for sp, tr in [(spec, track), *([(spec2, track2)] if spec2 else []), *[(json.load(open(MINORS[mn])), None) for mn in minors]] for sl in (sp.get("common") or sp.get("slots") or []) + (sp.get("tracks") or {}).get(tr, []) if sl.get("type") == "all" for c in sl.get("courses", [])}
+        conflict = next((r for r in json.load(open(os.path.join(ROOT, "data/2026-27/exclusions.json")))["pairs"] if set(r["courses"]) <= required and not set(r["courses"]) <= set(done) and not ("not open" in r["catalogue"].lower() and r["entry"] in done)), None)
+        if conflict: return 422, {"error": f"The required courses {' and '.join(conflict['courses'])} conflict: {conflict['entry']} — {conflict['catalogue']} Ask the Registrar whether this is an order rule or whether both courses can never count."}
         sb = re.search(r"SCHEDULE-BLOCKED: these programs need (.*?), which", r.stderr)
         if sb:  # owner rule (Dec 1 2026): the final 2026-27 schedule is a hard limit
             return 422, {"error": f"Every term left is in 2026-27, and with the Registrar's final 2026-27 schedule this program cannot be finished by the end "
@@ -361,6 +378,10 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     beyond35 = re.search(r"this plan totals about ([\d.]+) units", r.stdout)
     minor_names = [json.load(open(MINORS[m]))["name"] for m in minors]
     plan_text = "\n".join(l for l in r.stdout.split("\n") if not l.startswith(("Running HiGHS", "Includes third-party", "PLACEHOLDER ", "SHOWN AS ", "PATHWAY UNPLACED: ")))
+    for mn in minors:
+        md = json.load(open(MINORS[mn]))
+        for mid, sp in ((major, spec), (major2, spec2)):
+            if mid in md.get("same_discipline_question_majors", []): plan_text = add_note(plan_text, "Do before you register", f"The catalogue does not allow a minor in the same discipline as the major. Whether the {md['name']} minor and the {sp['name']} major count as the same discipline needs the Registrar's confirmation. Ask before you declare the minor.")
     if hs_language in LANG_NOTES and re.search(r"^ADVISOR NOTES\s*$", plan_text, re.M):
         plan_text = add_note(plan_text, "Do before you register", LANG_NOTES[hs_language])
     plan_text = plan_text.replace("--multi-knowledge", "multi_knowledge = true")
@@ -397,6 +418,6 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
                  "titles": titles, "labels": labels, "checked_by_oracle": True, "minors": minors, "minor_names": minor_names,
                  "certificate": certificate, "certificate_name": json.load(open(CERTS[certificate]))["name"] if certificate else None,
                  "over_four_years": float(over.group(1)) if over else 0, "unplaced": unplaced, "no_schedule_fit": "no four-year placement satisfies" in r.stdout, "approval_terms": approval_terms, "tuition_terms": tuition_terms, "two_theses": thesis_records, "winter_load_note": WINTER_LOAD_NOTE if plan_rec["winter_load_unknown"] else None,
-                 "needs_minor": (not minors) and major in AUTO and major not in HAND and any(u.get("text", "").lower().startswith("minor") and u.get("groupId") not in {sl.get("source") for sl in ((json.load(open(AUTO[major])).get("tracks") or {}).get(track) or [])} for u in json.load(open(AUTO[major])).get("unparsed", [])), "total_units_beyond_35": float(beyond35.group(1)) if beyond35 else None, "hs_language": hs_language if hs_language in LANG_NOTES else None,
+                 "needs_minor": (not minors) and (not major2) and major in AUTO and major not in HAND and any(u.get("text", "").lower().startswith("minor") and u.get("groupId") not in {sl.get("source") for sl in ((json.load(open(AUTO[major])).get("tracks") or {}).get(track) or [])} for u in json.load(open(AUTO[major])).get("unparsed", [])), "total_units_beyond_35": float(beyond35.group(1)) if beyond35 else None, "hs_language": hs_language if hs_language in LANG_NOTES else None,
                  "completed": done, "transfer_units": transfer_units, "transfer_core": tcore, "transfer_courses": tcourses, "hanover_start": hanover_start, "next_term": start, "plan_text": plan_text,
                  "strategy": strategy, "language": language or next((c.split()[0] for c, a in plan_rec.get("knowledge", []) if a == "WL"), None), "language_year": int(language_year or 1)}

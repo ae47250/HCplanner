@@ -50,6 +50,8 @@ Rules checked (source in brackets):
 Usage: python3 tests/oracle/check_plan.py plan.json   (exit 0 = no problems)
 """
 import json, os, re, sys
+from threading import RLock
+_CHECK_LOCK = RLock()
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 D = os.path.join(ROOT, "data", "2026-27")
@@ -86,6 +88,8 @@ EXCL = load("exclusions.json")
 TOPIC = re.compile(r"directed study|internship|special topics|senior thesis|independent study|practicum|student teaching|tutorial", re.I)
 GENERIC = re.compile(r"directed study|internship|special topics|senior thesis|independent study|research|practicum|student teaching|tutorial", re.I)  # "topics in" removed Dec 2 2026 (regular courses CLA 224, 345, 353, CS 320, HIS 353)
 
+CREDIT_RULES = load("credit-implications.json")
+CREDIT_USED = {}
 PLACEHOLDERS = {}  # set per plan: unnamed required courses ("INS 901"), with their units
 ORDER_RULES = load("order-rules.json")
 UNIT_FIX = {k: v["units"] for k, v in load("unit-overrides.json").items() if not k.startswith("_")}
@@ -112,7 +116,7 @@ ADDITIONS = load("major-additions.json")
 # catalogue names or that share the track's own science are listed; other pairs are left to the 7-unique rule.
 BARRED_TRACKS = {("biology-ba", "Environmental Biology"), ("geology-ba", "Environmental Geology"), ("geology-ba", "Geochemistry"),
                  ("chemistry-ba", "Geochemistry"), ("physics-ba", "Geophysics")}
-BARRED_PAIRS = set()
+BARRED_PAIRS = {("biochemistry-ba", "chemistry-ba"), ("biochemistry-ba", "biology-ba")}  # catalogue p.65
 # Secondary Education's 33X methods course by teaching major (course titles, catalogue p.97; Theatre has none)
 METHODS_FOR = {"EDU 332": {"art-and-design-ba"}, "EDU 333": {"english-ba"}, "EDU 334": {"french-ba", "german-ba", "latin-ba", "spanish-ba"}, "EDU 335": {"mathematics-ba"},
                "EDU 336": {"health-and-movement-studies-ba"}, "EDU 337": {"biology-ba", "chemistry-ba", "physics-ba"},
@@ -123,12 +127,13 @@ def program_slots(spec, track):
         slots = base + spec["tracks"][track]
     else:
         slots = list(spec.get("slots", []))
+    if spec.get("id") == "mathematics-ba" and "education-secondary-ba" in PROGS_IN_PLAN: slots = slots + [{"id": "teaching-required", "type": "all", "courses": ["MAT 339"], "source": "Mathematics teaching certification, catalogue p.138"}]
     add = ADDITIONS.get(spec.get("id"), {}) if not spec.get("id", "").endswith("-minor") else {}
     if add and (not add.get("tracks") or track in add["tracks"]):
         new = [s for s in add.get("slots", []) if not s.get("tracks") or track in s["tracks"]]
         gone = {s["replaces"] for s in new if s.get("replaces")}  # an added line taking the place of a card line for its tracks
         slots = [s for s in slots if s["id"] not in gone] + new
-    return slots
+    return [{**s, **({"courses": list(dict.fromkeys(CREDIT_USED.get(c, c) for c in s["courses"]))} if s.get("courses") else {}), **({"groups": [[[CREDIT_USED.get(c, c) for c in term] for term in g] for g in s["groups"]]} if s.get("groups") else {})} for s in slots]
 
 def named_courses(slots):
     out = set()
@@ -227,12 +232,18 @@ def load_mismatch(terms, plan, with_st=()):
     return out
 
 def check(plan, rendered=None):
+    with _CHECK_LOCK: return _check(plan, rendered)
+
+def _check(plan, rendered=None):
     p = []
     PLACEHOLDERS.clear(); PLACEHOLDERS.update(plan.get("placeholders") or {})
     taken = list(plan["taken"])
     tset = set(taken)
     # a student who has already started: these courses are history (completed or in progress before the first planned term)
     DONE = set(plan.get("done") or [])
+    global CREDIT_USED
+    CREDIT_USED = {r["implies"]: r["course"] for r in CREDIT_RULES if r["course"] in DONE and r["implies"] not in DONE}
+    if any(c in tset - DONE for r in CREDIT_RULES if r["implies"] in CREDIT_USED for c in r["skip_courses"]): p.append("credit: a course waived by completed higher credit is planned again")
     DT = plan.get("done_times") or {}
     def dn(c): return (DT.get(c, 1) if c in DONE else 0)  # times a completed course was done (more than once only for a repeated course)
     def quarter_item(c): ph = PLACEHOLDERS.get(c); return bool(ph) and c.startswith("MUS ") and "0.25" in ph.get("label", "") and ph["units"] > 0.25
@@ -415,8 +426,8 @@ def check(plan, rendered=None):
                     seen[d] = c
     if not TC["SL"] and not any("SL" in areas(c) for c, ars in kn.items() if "SMSL" in ars): p.append("Core: no lab science (SL) among the Scientific courses")
     wl = [c for c, ars in kn.items() if "WL" in ars]
-    if wl and (len({dept(c) for c in wl}) != 1 or sorted(c.split()[1] for c in wl) != ["115", "116"]):
-        p.append(f"Core: World Language should be 115 and 116 in one language, got {wl} (planner assumption A4; catalogue: two-course sequence)")
+    if wl and (len({dept(c) for c in wl}) != 1 or sorted(c.split()[1] for c in wl) != (["116", "217"] if f"{dept(wl[0])} 116" in DONE and f"{dept(wl[0])} 115" not in DONE else ["115", "116"])):
+        p.append(f"Core: World Language should be a two-course sequence in one language, got {wl} (planner assumption A4; catalogue: two-course sequence)")
     for sk in ["W1", "W2", "S", "CP", "QL", "HW"]:
         if not TC[sk] and not any(sk in areas(c) for c in taken): p.append(f"Core: no course meets {sk}")
 
@@ -434,6 +445,7 @@ def check(plan, rendered=None):
 
     # --- prerequisites (whole plan) ---
     plc = {"placement:precalc": plan["math"] in ("precalc", "calc"), "placement:calc": plan["math"] == "calc"}
+    plc.update({c: True for c in CREDIT_USED})
     for c in taken:
         if c in DONE: continue  # taken already: a missing prerequisite is history (the plan's notes flag it)
         for g in (PRE.get(c) or {}).get("all_of", []):

@@ -81,5 +81,27 @@
    "psychology-ba"
   ]
  },
- "secondary_methods_source": "Course titles (EDU 332 Art, 333 Language Arts, 334 World Languages, 335 Mathematics, 336 Physical Education and Health, 337 Science, 338 Social Studies) matched to the approved teaching majors (planner judgement). Theatre has no methods course in the catalogue, so it is left to the student and the Education Department."
+ "secondary_methods_source": "Course titles (EDU 332 Art, 333 Language Arts, 334 World Languages, 335 Mathematics, 336 Physical Education and Health, 337 Science, 338 Social Studies) matched to the approved teaching majors (planner judgement). Theatre has no methods course in the catalogue, so it is left to the student and the Education Department.",
+ "secondary_required": {
+  "mathematics-ba": [
+   "MAT 339"
+  ]
+ },
+ "secondary_required_source": "Catalogue p.138, lines 6935-6936: Candidates for secondary teaching certification in Mathematics must include MAT 339.",
+ "barred_pairs": [
+  {
+   "majors": [
+    "biochemistry-ba",
+    "chemistry-ba"
+   ],
+   "source": "Catalogue p.65, lines 3151-3152: Students majoring or minoring in Chemistry or Biology may not also major in Biochemistry."
+  },
+  {
+   "majors": [
+    "biochemistry-ba",
+    "biology-ba"
+   ],
+   "source": "Catalogue p.65, lines 3151-3152: Students majoring or minoring in Chemistry or Biology may not also major in Biochemistry."
+  }
+ ]
 }

@@ -82,5 +82,9 @@
  "courses_not_in_catalogue": [
   "HIS 327"
  ],
- "slot_review": "Dec 2 2026: GER 322 ('Students will write papers in German') and GER 343 ('Interdisciplinary Works in German') added to the courses taught in German (catalogue p.120-121); GER 243's entry says 'Students wishing for credit in German should register for 343'."
+ "slot_review": "Dec 2 2026: GER 322 ('Students will write papers in German') and GER 343 ('Interdisciplinary Works in German') added to the courses taught in German (catalogue p.120-121); GER 243's entry says 'Students wishing for credit in German should register for 343'.",
+ "same_discipline_question_majors": [
+  "german-studies-ba"
+ ],
+ "same_discipline_question_source": "Catalogue p.12: A student may not elect a minor in the discipline in which he or she is majoring; whether these programs are the same discipline needs confirmation."
 }

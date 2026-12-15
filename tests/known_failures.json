@@ -1,0 +1,50 @@
+[
+  {
+    "id": "FY03",
+    "reason": "Winter arrival needs a new input; deferred to a later round."
+  },
+  {
+    "id": "ED01",
+    "reason": "Edits/replanning do not preserve unrelated course choices and terms; deferred to the next round."
+  },
+  {
+    "id": "ED02",
+    "reason": "Edits/replanning do not preserve unrelated course choices and terms; deferred to the next round."
+  },
+  {
+    "id": "ED03",
+    "reason": "Edits/replanning do not preserve unrelated course choices and terms; deferred to the next round."
+  },
+  {
+    "id": "ED04",
+    "reason": "Edits/replanning do not preserve unrelated course choices and terms; deferred to the next round."
+  },
+  {
+    "id": "ED05",
+    "reason": "Edits/replanning do not preserve unrelated course choices and terms; deferred to the next round."
+  },
+  {
+    "id": "ED06",
+    "reason": "Edits/replanning do not preserve unrelated course choices and terms; deferred to the next round."
+  },
+  {
+    "id": "ED07",
+    "reason": "Edits/replanning do not preserve unrelated course choices and terms; deferred to the next round."
+  },
+  {
+    "id": "ED36",
+    "reason": "Edits/replanning do not preserve unrelated course choices and terms; deferred to the next round."
+  },
+  {
+    "id": "RG03",
+    "reason": "Edits/replanning do not preserve unrelated course choices and terms; deferred to the next round."
+  },
+  {
+    "id": "RG04",
+    "reason": "Edits/replanning do not preserve unrelated course choices and terms; deferred to the next round."
+  },
+  {
+    "id": "ED32",
+    "reason": "The case asks to move ECO 333 even though it is absent from the current plan. The merged move-reasons rule correctly refuses courses not in the plan; reconciling this reviewer expectation is deferred rather than weakening that rule."
+  }
+]

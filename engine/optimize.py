@@ -125,11 +125,14 @@ if _M2P:
     assert MAJOR2.get("id") != major.get("id"), "the same major twice"
     _DM = json.load(open("data/2026-27/double-majors.json"))
     assert str(major.get("id")).endswith("-ba") and str(MAJOR2.get("id")).endswith("-ba"), "two majors: both must be Bachelor of Arts majors"
+    assert not any(set(b["majors"]) == {major["id"], MAJOR2["id"]} for b in _DM["barred_pairs"]), "two majors: Biochemistry cannot be combined with Chemistry or Biology (p.65)"
     assert not any({b_["major"], b_["with"]} == {major.get("id"), MAJOR2.get("id")} and b_["track"] in (track, _track2) for b_ in _DM["barred_tracks"]), "two majors: the catalogue does not allow this pair"
 METHODS = None  # Secondary Education: the 33X methods course that goes with the second (teaching content) major
 if MAJOR2 and "education-secondary-ba" in (major.get("id"), MAJOR2.get("id")):
     _other = MAJOR2.get("id") if major.get("id") == "education-secondary-ba" else major.get("id")
     METHODS = next((c for c, ms_ in _DM["secondary_methods"].items() if _other in ms_), None)
+    for prog in (major, MAJOR2):
+        if prog["id"] == _other and _DM["secondary_required"].get(_other): prog["slots"].append({"id": "teaching-required", "type": "all", "courses": _DM["secondary_required"][_other], "label": "Teaching certification", "source": _DM["secondary_required_source"]})
     if METHODS:
         _fix = lambda sl: [{**s_, "courses": [METHODS]} if set(_DM["secondary_methods"]) <= set(s_.get("courses") or []) else s_ for s_ in sl]
         major = {**major, "slots": _fix(major["slots"])}; MAJOR2 = {**MAJOR2, "slots": _fix(MAJOR2["slots"])}
@@ -170,6 +173,9 @@ _DONE_RAW = [c.strip().upper() for a in sys.argv if a.startswith("--done=") for 
 DONE = sorted(set(_DONE_RAW))  # the First-Year Seminar is handled by the start term
 DONE_TIMES = {c: _DONE_RAW.count(c) for c in DONE}  # a course the program requires several times (Theatre Laboratory) may be listed once per time done
 DONE_SET = set(DONE)
+CREDIT = [r for r in json.load(open("data/2026-27/credit-implications.json")) if r["course"] in DONE_SET and r["implies"] not in DONE_SET]
+IMPLIED = {r["implies"]: r["course"] for r in CREDIT}
+PLACEMENT_OK.update({c: True for c in IMPLIED})
 TRANSFER = float(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--transfer-units=")), 0) or 0)
 # transfer credit accepted for a Core area: one code per unit (e.g. HS,HS,SM,W1); it fills that area and counts toward the 35
 TCORE = [a for a_ in sys.argv if a_.startswith("--transfer-core=") for a in a_.split("=", 1)[1].split(",") if a]
@@ -228,6 +234,8 @@ def level(c): return int(re.match(r"\d", c.split()[1]).group()) * 100
 universe = set(CORE) | set(CATALOGUE_COURSES) | set(PH)  # any course may be needed as a prerequisite
 ALL_SLOTS = major["slots"] + [s_ for mn in MINORS for s_ in mn["slots"]] + (CERT["slots"] if CERT else [])
 for s in ALL_SLOTS:
+    if s.get("courses"): s["courses"] = list(dict.fromkeys(IMPLIED.get(c, c) for c in s["courses"]))
+    if s.get("groups"): s["groups"] = [[[IMPLIED.get(c, c) for c in term] for term in g] for g in s["groups"]]
     universe |= set(s.get("courses", []))
     for g in s.get("groups", []):
         universe |= {c for term in g for c in term}
@@ -243,6 +251,7 @@ areas = lambda c: (CORE.get(c) or {}).get("areas", [])
 
 P = pulp.LpProblem("hcplanner", pulp.LpMinimize)
 x = {c: pulp.LpVariable(f"x_{i}", cat="Binary") for i, c in enumerate(universe)}
+for c in {c for r in CREDIT for c in r["skip_courses"]} - DONE_SET: P += x[c] == 0
 for _force in (a.split("=", 1)[1] for a in sys.argv if a.startswith("--force-course=")): P += x[_force] == 1
 for _exclude in (a.split("=", 1)[1] for a in sys.argv if a.startswith("--exclude-course=")): P += x[_exclude] == 0
 def conflicted(c): return bool((CORE.get(c) or {}).get("catalogue_conflict"))
@@ -494,10 +503,11 @@ for i, mn in enumerate(MINORS):
     mdepts |= {d_ for s_ in mn["slots"] if s_.get("courses") for d_ in (set().union(*map(_twin_depts, s_["courses"])) if s_.get("type") == "all" else set.intersection(*map(_twin_depts, s_["courses"])))}  # a department is the program's own when a required slot names it or every option of a choice slot is in it (a cross-listed course, ENG/COM 251, is in both); one option among several departments (Economics' statistics slot: ECO 257, MAT 217 or PSY 217) is not (Dec 7 2026, PSY 111 fix)
     ex = {}
     for c in universe:
-        if dept(c) in mdepts and c not in mine and c not in PH and units(c) >= 1 and c not in NOMAJOR and c not in RESTRICTED \
+        if dept(c) in mdepts and c not in PH and units(c) >= 1 and c not in NOMAJOR and c not in RESTRICTED \
                 and (CATALOGUE_COURSES.get(c) or {}).get("title") and not GENERIC_CHOICE.search(CATALOGUE_COURSES[c]["title"]):
             ex[c] = pulp.LpVariable(f"ex_{i}_{universe.index(c)}", cat="Binary")
             P += ex[c] <= x[c]
+            P += ex[c] <= 1 - in_minor[i][c]
             P += ex[c] <= 1 - in_major[c]
             for j in range(len(MINORS)):
                 if j != i: P += ex[c] <= 1 - in_minor[j][c]
@@ -657,7 +667,7 @@ for a in ["LA", "HS", "SMSL"]:  # different disciplines
         P += pulp.lpSum(v for c, v in kk(a) if d in depts(c)) <= 1
 if not TC["SL"]: P += pulp.lpSum(v for c, v in kk("SMSL") if "SL" in areas(c)) >= 1
 langs = sorted({dept(c) for c, _ in kk("WL")})
-seq = {d: [f"{d} 115", f"{d} 116"] for d in langs if all(f"{d} {n}" in x for n in ("115", "116"))}
+seq = {d: [f"{d} {n}" for n in ((116, 217) if f"{d} 116" in DONE_SET and f"{d} 115" not in DONE_SET else (115, 116))] for d in langs if all(f"{d} {n}" in x for n in ("115", "116"))}
 z = {d: pulp.LpVariable(f"z_{d}", cat="Binary") for d in seq}
 P += pulp.lpSum(z.values()) == (0 if TC["WL"] >= 2 else 1)  # A4 (a two-course sequence accepted in transfer fills World Languages)
 _lang = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--language=")), None)
@@ -1171,11 +1181,13 @@ for c, u, ms, ks, sk, conf in rows:
 for c, u, ms, ks, sk, conf in rows:
     for a in (PREREQ.get(c) or {}).get("assumed", []):
         notes.append(f"PREREQUISITE ASSUMED: {c} - {a}")
-if major.get("id") == "education-secondary-ba" and MAJOR2:
-    notes.append(f"TEACHING CONTENT MAJOR: this plan pairs Secondary Education with {MAJOR2['name']} as the required liberal arts teaching content major (pp.92-93). "
+if MAJOR2 and "education-secondary-ba" in (major.get("id"), MAJOR2.get("id")):
+    teaching = MAJOR2 if major.get("id") == "education-secondary-ba" else major
+    notes.append(f"TEACHING CONTENT MAJOR: this plan pairs Secondary Education with {teaching['name']} as the required liberal arts teaching content major (pp.92-93). "
                  + (f"The methods course for that subject, {METHODS}, is in the plan. " if METHODS else "The plan does not know which 33X methods course goes with that subject; the one shown is an example. ")
-                 + ("" if MAJOR2.get("id") in _DM["approved_teaching_majors"] else f"{MAJOR2['name']} is not in the catalogue's list of approved teaching majors (Teacher Licensure Certification section). ")
-                 + "Some content majors have their own teaching requirements (for example, Mathematics candidates must include MAT 339, p.138), which this plan does not check. Confirm with the Education Department.")
+                 + ("" if teaching.get("id") in _DM["approved_teaching_majors"] else f"{teaching['name']} is not in the catalogue's list of approved teaching majors (Teacher Licensure Certification section). ")
+                 + "Confirm the teaching requirements with the Education Department.")
+notes.extend(r["note"] for r in CREDIT)
 if major.get("id") == "education-secondary-ba" and not MAJOR2:
     notes.append("SECOND MAJOR REQUIRED: the catalogue says 'A dual major in a liberal arts teaching content is required' for Secondary Education (p.93) and for certification (p.92). Choose it as the second major on the form: it is not in this plan, and its own teaching requirements are not either (for example, Mathematics candidates must include MAT 339, p.138). HCplanner plans the licensure versions of this major only.")
 if MINOR_TO_CHOOSE:

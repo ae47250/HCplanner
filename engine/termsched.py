@@ -396,6 +396,9 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
             P += pulp.lpSum(uni[c] * (z[c, t] + z[c, t + 1]) for c in courses) + f[t] + f[t + 1] <= 5.5
     tt = {c: pulp.lpSum(t * z[c, t] for t in T) for c in courses}
     inplan = set(courses)
+    for c, rule in json.load(open("data/2026-27/not-open.json"))["rules"].items():
+        for later in rule["not_after"]:
+            if firstp(c) in inplan and firstp(later) in inplan: P += tt[firstp(c)] <= tt[firstp(later)]
     for ci, c in enumerate(taken):  # prerequisites: some option completed in an earlier term
         for gi, group in enumerate(pre_of(c)):
             if any(placement_ok.get(o) for o in group) or any(o in done for o in group): continue
