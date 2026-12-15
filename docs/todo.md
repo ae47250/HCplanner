@@ -24,7 +24,7 @@ Replace a line's status when it changes; do not add a second line below it.
 
 Done, kept in the table below: A, C, D, F, I, J, K, L, Q, R, S, T, U, W, X, Y, Z and the numbered items 2-6, 9, 10, 12, 15.
 
-## Open (16)
+## Open (18)
 
 | # | Item | Why it matters | Who | Status |
 |---|---|---|---|---|
@@ -44,6 +44,8 @@ Done, kept in the table below: A, C, D, F, I, J, K, L, Q, R, S, T, U, W, X, Y, Z
 | 18 | Registrar note names the certificate (follow-up to item Q, Dec 7 2026) | With the certificate, the note "may one course count for both your major or minor and a Hanover Core area?" also lists certificate courses (Economics + certificate: ENG 182, FRE 161, PHI 264), so it now says "major, minor or certificate" | Claude builds; Agust merges | Built on branch `certificate-note-wording`; pull request open |
 | 19 | Delete the `certificate-note-wording` branch (created Dec 7 2026 for item 18) | It exists only so the user can merge the change in GitHub | Claude | Open: delete after item 18 is merged |
 | M | Card: an "extra" filler course shows as "Major" rather than "extra course" (found during the PSY 111 investigation, Dec 7 2026) | The plan text already labels it "extra course" (e.g. "PSY 111 ... major Economics (BA): extra course"), but the student-facing card chip shows the ordinary "Major" chip, which overstates how firmly the course belongs to that major | Claude | Open; explicitly not part of item T's pull request |
+| AA | Combinatorial tests with NIST's free ACTS tool (owner, Dec 15 2026) | The 12,000-move sweep varies only course x term, from one starting plan per major (Balanced, basic math, no minor, no second major, no earlier move). NIST finds nearly all failures involve 1 to 6 factors and that pairs alone are not enough (csrc.nist.gov, ACTS project). Plan: generate a 3-way covering array with ACTS over major, second major, minor, math placement, entry year, earlier moves, course and term; run it through run_plan with the same pass rules as the move sweep (every plan passes the checker; every refusal names its reason; every suggested term works). Start with ACTS Basic (direct .jar download, no licence, needs Java); invalid combinations it generates must get a specific refusal. Advanced ACTS (supports constraints such as barred pairs) needs an email to acts@nist.gov with name and organization: Agust sends it if Basic generates too many invalid cases. Keep the full move sweep as a release check only, never while fixing. | Codex (Round 2), Agust (Advanced ACTS request) | Open |
+| AB | Delete the `claude/edge-cases` branch once Round 1 is merged, and `claude/todo-combinatorial` once this to-do update is merged (created Dec 14-15 2026) | They exist only to hand the 189 edge cases to Codex and to add item AA | Agust | Open |
 
 ## Done (26), kept as the record
 
