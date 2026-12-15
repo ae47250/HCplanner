@@ -388,9 +388,9 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     for mn in minors:
         md = json.load(open(MINORS[mn]))
         for mid, sp in ((major, spec), (major2, spec2)):
-            if mid in md.get("same_discipline_question_majors", []): plan_text = add_note(plan_text, "Do before you register", f"The catalogue does not allow a minor in the same discipline as the major. Whether the {md['name']} minor and the {sp['name']} major count as the same discipline needs the Registrar's confirmation. Ask before you declare the minor.")
+            if mid in md.get("same_discipline_question_majors", []): plan_text = add_note(plan_text, "What to do, and by when", f"The catalogue does not allow a minor in the same discipline as the major. Whether the {md['name']} minor and the {sp['name']} major count as the same discipline needs the Registrar's confirmation. Ask before you declare the minor.")
     if hs_language in LANG_NOTES and re.search(r"^ADVISOR NOTES\s*$", plan_text, re.M):
-        plan_text = add_note(plan_text, "Do before you register", LANG_NOTES[hs_language])
+        plan_text = add_note(plan_text, "What to do, and by when", LANG_NOTES[hs_language])
     plan_text = plan_text.replace("--multi-knowledge", "multi_knowledge = true")
     alt = None
     free_now = float(m.group(2)); over_now = float(over.group(1)) if over else 0

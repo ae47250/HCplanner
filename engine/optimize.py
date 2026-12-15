@@ -1016,13 +1016,22 @@ TWO_THESES = [{"kind": k_, "calendar": cal_, "courses": th_} for (k_, yr_, cal_)
               for th_ in [[c_ for c_ in here_ if "senior thesis" in ((CATALOGUE_COURSES.get(re.sub(r" \(\d+/\d+\)$", "", c_)) or {}).get("title") or "").lower()]] if len(th_) > 1]
 _PJ = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--plan-json=")), None)
 if _PJ:
+    def requirement_need(sl):
+        n = len(sl.get("courses", [])) if sl["type"] == "all" else sl.get("n")
+        if sl["type"] == "choose_group" and n is None:
+            sizes = {len(g) for g in sl.get("groups", [])}
+            n = sizes.pop() if len(sizes) == 1 else None
+        if n is None: return None
+        pool = sl.get("departments") or ([sl["department"]] if sl.get("department") else [])
+        level = sl.get("only_level") or sl.get("min_each_level")
+        return f"{n} course{'s' if n != 1 else ''}" + (" from " + ", ".join(pool) if pool else "") + (f" at the {level}-level" + (" or above" if not sl.get("only_level") else "") if level else "")
     def display_program(prog, allocations, role, extra=()):
-        groups = [{"label": sl.get("label", sl["id"]).replace("-", " "),
-                   "courses": [c for (c, slot), value in allocations.items() if slot == sl["id"] and value.value() > .5]}
+        groups = [{"label": sl.get("label") or sl["id"].replace("-", " "),
+                   "need": requirement_need(sl), "courses": [c for (c, slot), value in allocations.items() if slot == sl["id"] and value.value() > .5]}
                   for sl in prog["slots"]]
-        if extra: groups.append({"label": "Additional courses required for this program", "courses": list(extra)})
+        if extra: groups.append({"label": "Additional courses required for this program", "need": f"{len(extra)} course{'s' if len(extra) != 1 else ''}", "courses": list(extra)})
         placeholders = [c for c, ph in PH.items() if ph["program"] == prog["id"] and c in taken]
-        if placeholders: groups.append({"label": "Required choices", "courses": placeholders})
+        if placeholders: groups.append({"label": "Required choices", "need": f"{len(placeholders)} course{'s' if len(placeholders) != 1 else ''}", "courses": placeholders})
         return {"role": role, "name": prog["name"], "groups": [g for g in groups if g["courses"]]}
     programs = [display_program(major, m, "M1")]
     for i_, mn in enumerate(MINORS):
@@ -1304,8 +1313,8 @@ if _win:
              if re.search(r"(?i)permission|consent|admission", pu_) and not _met_by_plan(pu_, c_ in _named_all)]
     _decl = _CAL["declare_by"] if ENTRY == 2025 and _today <= _dt.date.fromisoformat(_CAL["declare_by"]["date"]) else None
     if _then:
-        notes.append(f"NEXT REGISTRATION: for {_win['for']}, online registration is {_win['online']}; see your advisor in the advising period, {_win['advising']} (catalogue calendar, p.{_win['page']}). "
-                     f"This plan has you take {', '.join(_then)} then."
+        notes.append(f"NEXT REGISTRATION: register for {_win['for']}. Online registration is {_win['online']}; see your advisor in the advising period, {_win['advising']} (catalogue calendar, p.{_win['page']}). "
+                     f"Take {', '.join(_then[:-1]) + ' and ' + _then[-1] if len(_then) > 1 else _then[0]}."
                      + (f" Before you register, arrange: {'; '.join(_todo)}." if _todo else "")
                      + (f" Sophomores must declare a major by {_decl['text']} (calendar, p.{_decl['page']})." if _decl else ""))
 _hfa = [c for c, *_ in rows if dept(c) == "HFA" and c not in DONE_SET]
@@ -1326,32 +1335,92 @@ def _label(n):  # the note's leading capitalised words, e.g. "ALTERNATE YEARS (E
     m_ = re.match(w_ + r"(?: " + w_ + r")*", n)
     return m_.group(0) if m_ else ""
 # Headings and labels the reader sees (Dec 4 2026, after a student, an advisor and a plain-language editor each read the notes
-# against the federal plain language guides and the CDC Clear Communication Index): six headings in the order a reader acts,
+# against the federal plain language guides and the CDC Clear Communication Index): four headings in the order a reader acts,
 # labels in plain words, "you" for the student, every question with a named office, nothing written for the planner's builders.
-_H = ["Do before you register", "Tight spots in this plan", "Questions to ask, and whom", "Courses whose term may change", "Rules for your program", "How this plan was built"]
-_KIND = {  # the engine's label: (heading, the label the reader sees)
+_H = ['What to do, and by when', 'Risks to your degree, time and money', 'When courses are offered', 'How this plan reads the rules']
+_KIND = {  # In reader order: (group, existing reader label).
     "NEXT REGISTRATION": (0, "Next registration"),
     "PATHWAY": (0, "Nursing pathway"),
-    "BEFORE DECLARING": (0, "Before you declare"), "MINOR TO CHOOSE": (0, "Minor to choose"), "EDU GATEWAY": (0, "Start Education in Year 1"), "EDUCATION STEP": (0, "Education step"),
-    "SECOND MAJOR REQUIRED": (0, "Second major required"), "PLACEMENT ASSUMED": (0, "Language placement"), "NEEDS PERMISSION": (0, "Needs permission"),
-    "OTHER CONDITIONS": (0, "Other conditions"), "COURSE TO CHOOSE": (0, "Courses to choose"), "TWO MAJORS": (0, "Two majors"), "THESIS DEADLINE": (0, "Thesis deadline"),
-    "FEW COURSES ENTERED": (0, "Few courses entered"), "ALREADY STARTED": (0, "Already started"), "TAKEN WITHOUT THE LISTED PREREQUISITE": (0, "Taken without the listed prerequisite"),
-    "PLANNED BELOW A COMPLETED COURSE": (0, "Planned below a completed course"), "TEACHING CONTENT MAJOR": (0, "Teaching content major"), "APPROVED MINOR": (0, "Approved minor"),
-    "EXTRA TUITION": (1, "Extra tuition"), "OVERLOAD": (1, "More than 4 units in a term"), "MORE THAN 35 UNITS": (1, "More than 35 units"), "NO ROOM TO SLIP": (1, "No spare term"),
-    "WINTER LOAD UNKNOWN": (1, "Winter and May tuition"), "THREE THESES": (1, "Three theses in one term"),
-    "HEAVY TERMS": (1, "Heavy terms"), "LANGUAGE GAP": (1, "Language courses apart"), "PATHWAY ROOM": (1, "Courses that do not fit yet"), "PATHWAY FREE UNITS": (1, "Units with no term yet"), "LATE": (1, "Planned late"),
-    "BEFORE CLASS STANDING": (1, "Before class standing"), "SEMINAR WAIVED": (2, "First-Year Seminar"), "AT LEAST 17 AT HANOVER": (1, "At least 17 units at Hanover"), "TWO THESES": (1, "Two theses in one term"), "TIME NOT PUBLISHED": (1, "Class time not published yet"), "100-LEVEL IN YEAR 3-4": (1, "100-level course in Year 3 or 4"), "AT LEAST HALF AT HANOVER": (1, "At least half at Hanover"),
-    "MAJOR REQUIREMENT NOT MODELLED": (1, "Not in this plan yet (major)"), "MINOR REQUIREMENT NOT MODELLED": (1, "Not in this plan yet (minor)"), "CERTIFICATE REQUIREMENT NOT MODELLED": (1, "Not in this plan yet (certificate)"),
-    "OPEN RULE (Registrar)": (2, "Ask the Registrar"), "OPEN RULE": (2, "Ask the Registrar"), "CATALOGUE CONFLICT": (2, "The catalogue disagrees with itself"), "NO CATALOGUE ENTRY": (2, "No catalogue entry"),
-    "NOT IN THE 2026-27 CATALOGUE": (2, "Not in the 2026-27 catalogue"), "CATALOGUE YEAR": (2, "Catalogue year"), "OPEN QUESTION": (2, "Open question"), "ASK EDUCATION": (2, "Ask the Education Department"),
-    "SAME TERM": (2, "With student teaching"), "VARSITY SPORT": (2, "If you play a varsity sport"),
-    "YEAR ESTIMATE": (3, "Ran in only one of the last two years"), "ALTERNATE YEARS (ESTIMATE)": (3, "Runs every other year"), "CONFIRM YEAR": (3, "Runs every other year, year unknown"),
-    "NOT ON RECENT SCHEDULES": (3, "Not on the last two schedules"), "TERM ESTIMATE": (3, "Term is an estimate"), "RARELY OFFERED": (3, "Rarely offered"), "TERM-LIMITED": (3, "Offered in one term only"), "OPPOSITE TERMS": (3, "Offered in opposite terms"),
-    "COURSE AT IVY TECH": (4, "Courses at Ivy Tech"), "EXAM": (4, "Senior exam"), "OFF-CAMPUS / TRAVEL": (4, "Off campus"), "REPEATED COURSE": (4, "Repeated course"),
-    "EVERY TERM": (4, "Every term"), "COUNTS ONLY TOWARD THE 35 UNITS": (4, "Counts only toward the 35 units"), "TRANSFER CREDIT FOR THE CORE": (4, "Transfer credit for the Core"), "LAB NOT LISTED": (4, "Lab not listed"),
-    "HOW A REQUIREMENT WAS READ": (4, "How we read the catalogue"), "PREREQUISITE ASSUMED": (4, "Courses to take first"), "TERM PLAN assumptions": (5, "How we chose terms"),
-    "CLASS TIMES (2026-27)": (5, "Class times for 2026-27"), "TERM TOTALS": (4, "Term totals"), "LAB": (4, "Labs"), "MATH PLACEMENT": (4, "Math placement"),
+    "TWO MAJORS": (0, "Two majors"),
+    "BEFORE DECLARING": (0, "Before you declare"),
+    "SECOND MAJOR REQUIRED": (0, "Second major required"),
+    "EDU GATEWAY": (0, "Start Education in Year 1"),
+    "THESIS DEADLINE": (0, "Thesis deadline"),
+    "NEEDS PERMISSION": (0, "Needs permission"),
+    "EDUCATION STEP": (0, "Education step"),
+    "OTHER CONDITIONS": (0, "Other conditions"),
+    "COURSE TO CHOOSE": (0, "Courses to choose"),
+    "MINOR TO CHOOSE": (0, "Minor to choose"),
+    "PLACEMENT ASSUMED": (0, "Language placement"),
+    "APPROVED MINOR": (0, "Approved minor"),
+    "TEACHING CONTENT MAJOR": (0, "Teaching content major"),
+    "ALREADY STARTED": (0, "Already started"),
+    "FEW COURSES ENTERED": (0, "Few courses entered"),
+    "TAKEN WITHOUT THE LISTED PREREQUISITE": (0, "Taken without the listed prerequisite"),
+    "PLANNED BELOW A COMPLETED COURSE": (0, "Planned below a completed course"),
+    "MAJOR REQUIREMENT NOT MODELLED": (1, "Not in this plan yet (major)"),
+    "MINOR REQUIREMENT NOT MODELLED": (1, "Not in this plan yet (minor)"),
+    "CERTIFICATE REQUIREMENT NOT MODELLED": (1, "Not in this plan yet (certificate)"),
+    "OPEN RULE (Registrar)": (1, "Ask the Registrar"),
+    "OPEN RULE": (1, "Ask the Registrar"),
+    "CATALOGUE CONFLICT": (1, "The catalogue disagrees with itself"),
+    "NO CATALOGUE ENTRY": (1, "No catalogue entry"),
+    "NOT IN THE 2026-27 CATALOGUE": (1, "Not in the 2026-27 catalogue"),
+    "OPEN QUESTION": (1, "Open question"),
+    "ASK EDUCATION": (1, "Ask the Education Department"),
+    "CATALOGUE YEAR": (1, "Catalogue year"),
+    "EXTRA TUITION": (1, "Extra tuition"),
+    "WINTER LOAD UNKNOWN": (1, "Winter and May tuition"),
+    "NO ROOM TO SLIP": (1, "No spare term"),
+    "LATE": (1, "Planned late"),
+    "PATHWAY ROOM": (1, "Courses that do not fit yet"),
+    "PATHWAY FREE UNITS": (1, "Units with no term yet"),
+    "OVERLOAD": (1, "More than 4 units in a term"),
+    "HEAVY TERMS": (1, "Heavy terms"),
+    "THREE THESES": (1, "Three theses in one term"),
+    "TWO THESES": (1, "Two theses in one term"),
+    "MORE THAN 35 UNITS": (1, "More than 35 units"),
+    "SAME TERM": (1, "With student teaching"),
+    "BEFORE CLASS STANDING": (1, "Before class standing"),
+    "100-LEVEL IN YEAR 3-4": (1, "100-level course in Year 3 or 4"),
+    "TIME NOT PUBLISHED": (1, "Class time not published yet"),
+    "LANGUAGE GAP": (1, "Language courses apart"),
+    "AT LEAST HALF AT HANOVER": (1, "At least half at Hanover"),
+    "AT LEAST 17 AT HANOVER": (1, "At least 17 units at Hanover"),
+    "SEMINAR WAIVED": (1, "First-Year Seminar"),
+    "VARSITY SPORT": (1, "If you play a varsity sport"),
+    "RARELY OFFERED": (2, "Rarely offered"),
+    "NOT ON RECENT SCHEDULES": (2, "Not on the last two schedules"),
+    "CONFIRM YEAR": (2, "Runs every other year, year unknown"),
+    "YEAR ESTIMATE": (2, "Ran in only one of the last two years"),
+    "ALTERNATE YEARS (ESTIMATE)": (2, "Runs every other year"),
+    "TERM ESTIMATE": (2, "Term is an estimate"),
+    "OPPOSITE TERMS": (2, "Offered in opposite terms"),
+    "TERM-LIMITED": (2, "Offered in one term only"),
+    "EVERY TERM": (2, "Every term"),
+    "HOW A REQUIREMENT WAS READ": (3, "How we read the catalogue"),
+    "PREREQUISITE ASSUMED": (3, "Courses to take first"),
+    "MATH PLACEMENT": (3, "Math placement"),
+    "EXAM": (3, "Senior exam"),
+    "REPEATED COURSE": (3, "Repeated course"),
+    "OFF-CAMPUS / TRAVEL": (3, "Off campus"),
+    "COURSE AT IVY TECH": (3, "Courses at Ivy Tech"),
+    "COUNTS ONLY TOWARD THE 35 UNITS": (3, "Counts only toward the 35 units"),
+    "TRANSFER CREDIT FOR THE CORE": (3, "Transfer credit for the Core"),
+    "LAB": (3, "Labs"),
+    "LAB NOT LISTED": (3, "Lab not listed"),
+    "TERM TOTALS": (3, "Term totals"),
+    "TOTAL PLANNED UNITS": (3, "Total planned units"),
+    "TERM PLAN assumptions": (3, "How we chose terms"),
+    "CLASS TIMES (2026-27)": (3, "Class times for 2026-27"),
+    "CERTIFICATE ACCEPTANCE": (3, "Certificate acceptance"),
+    "CERTIFICATE NOT IN THE PLAN": (3, "Certificate not in the plan"),
+    "CERTIFICATE SJ 402 AND SJ 403": (3, "Certificate sj 402 and sj 403"),
+    "CERTIFICATE SHARED COURSES": (3, "Certificate shared courses"),
+    "CERTIFICATE ELECTIVES": (3, "Certificate electives"),
+    "SCHEDULE": (3, "SCHEDULE"),
 }
+_OFFER_SUBGROUPS = ["May not run when planned: check each year's schedule", "Runs only in set terms: already built into this plan"]
 _DROP = {"APPROXIMATION", "ALTERNATE YEARS"}  # for the planner's builders only, or a report that nothing is wrong
 _REWRITE = [  # (pattern, replacement): the reader's wording
     (r"this plan counts (.+?) AND a Core Knowledge area\. The catalogue does not say whether that is allowed\. If it is not, those courses cannot fill the Core areas, other Core courses are needed, and fewer classes are left for your own choice\.",
@@ -1392,6 +1461,7 @@ _REWRITE = [  # (pattern, replacement): the reader's wording
 ]
 def _reader(n, lab_):
     """One merged note in the reader's words: plain label, 'you', no builders' wording."""
+    if lab_.startswith("CERTIFICATE "): lab_ = ""  # preserve the existing certificate wording
     body = n[len(lab_):].lstrip(":").strip() if lab_ in _KIND and n.startswith(lab_) else n
     for pat, rep in _REWRITE: body = re.sub(pat, rep, body)
     body = re.sub(r"\s+", " ", body).strip()
@@ -1467,15 +1537,16 @@ for n in _merged:
     if lab_ in _DROP or _builder(n): continue
     if lab_ == "HOW A REQUIREMENT WAS READ" and re.search(r"\bAsk (the|your)\b", n):
         n = n.replace("HOW A REQUIREMENT WAS READ: ", "OPEN QUESTION: ", 1); lab_ = "OPEN QUESTION"
-    _sections[_H[_KIND[lab_][0]] if lab_ in _KIND else _H[4]].append((list(_KIND).index(lab_) if lab_ in _KIND else 999, _reader(n, lab_)))
-for h_ in _H: _sections[h_] = [n for _, n in sorted(_sections[h_], key=lambda x_: x_[0])]  # within a heading, the order of the table above
+    _sections[_H[_KIND[lab_][0]] if lab_ in _KIND else _H[3]].append((list(_KIND).index(lab_) if lab_ in _KIND else 999, lab_, _reader(n, lab_)))
+    if lab_ not in _KIND: print("UNMAPPED NOTE: " + n, file=sys.stderr)
+for h_ in _H: _sections[h_] = sorted(_sections[h_], key=lambda x_: x_[0])  # within a heading, the order of the table above
 _RISK = {"EXTRA TUITION": "extra tuition", "AT LEAST 17 AT HANOVER": "fewer than 17 units at Hanover", "TWO THESES": "two theses in one term (needs committee permission)", "THREE THESES": "three or more theses in one term (ask the Registrar)", "BEFORE CLASS STANDING": "a course before its class standing", "OVERLOAD": "terms above the normal load", "MORE THAN 35 UNITS": "more than 35 units", "PATHWAY ROOM": "courses that do not fit", "PATHWAY FREE UNITS": "units of your own choice with no term",
          "NO ROOM TO SLIP": "no term to spare", "100-LEVEL IN YEAR 3-4": "100-level courses in Years 3-4", "HEAVY TERMS": "heavy math and science terms", "LATE": "courses planned late", "SECOND MAJOR REQUIRED": "a second major is missing", "NOT ON RECENT SCHEDULES": "a required course on neither recent schedule",
          "MAJOR REQUIREMENT NOT MODELLED": "a requirement this plan leaves out", "MINOR REQUIREMENT NOT MODELLED": "a requirement this plan leaves out", "CERTIFICATE REQUIREMENT NOT MODELLED": "a requirement this plan leaves out"}
 _why = [w_ for k_, w_ in _RISK.items() if k_ in _kinds]
 if sched_rows is None and not PATHWAY: _why.insert(0, "no four-year schedule fits")
 if 35 - used < 0: _why = [f"{used - 35:g} units over the 35"] + [w_ for w_ in _why if w_ != "more than 35 units"]
-if any("not the expected year" in n for n in _merged): _why.append("a course planned in a year it may not run (see 'Courses whose term may change')")
+if any("not the expected year" in n for n in _merged): _why.append("a course planned in a year it may not run (see 'When courses are offered')")
 _todo = [f"'{h_}'" for h_ in _H[:2] if _sections[h_]]
 # The name each unnamed course is shown under (Dec 4 2026, owner: Hanover has no INS 901): its short name, numbered in the
 # order the plan takes them when a program has several ("Focus course 1 of 4"). The code stays inside the planner.
@@ -1494,6 +1565,10 @@ _i = 0
 for h_ in _H:
     if not _sections[h_]: continue
     print(h_)
-    for n in _sections[h_]:
+    subgroup = None
+    for _, key, n in _sections[h_]:
+        if h_ == _H[2]:
+            sub = int(key in {"TERM-LIMITED", "EVERY TERM"})
+            if sub != subgroup: print("  " + _OFFER_SUBGROUPS[sub]); subgroup = sub
         _i += 1
         print(f" {_i}. {n}")

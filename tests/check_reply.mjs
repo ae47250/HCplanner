@@ -72,7 +72,7 @@ async function tool(args) {
   return data.result;
 }
 const src = readFileSync(new URL("../web/planner-widget.js", import.meta.url), "utf8").split("\n");
-const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v47.html");
+const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v48.html");
 const from = src.findIndex(l => l.startsWith("function esc(")), to = src.findIndex(l => l.startsWith("const app = new App("));
 function formHtml(result, args) {
   const els = {}; const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, classList:{add(){},remove(){}}, addEventListener() {}, querySelectorAll: () => [] });
@@ -83,8 +83,8 @@ function formHtml(result, args) {
 }
 const plain = h => h.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
 const formAboveNotes = (r, a) => plain(formHtml(r, a).replace(/<section class="notes">[\s\S]*?<\/section>/, ""));  // the card as the student first sees it
-// the advisor notes block: its first thing is the Registrar sentence (Dec 7 2026, owner: not on top of the card)
-const formFirstAdvisorNote = (r,a) => { const m=formHtml(r,a).match(/<section class="notes">[\s\S]*?<p class="muted">[\s\S]*?<\/p>\s*([\s\S]*?)<\/section>/);return m?plain(m[1]):""; };
+// Round 3b: the Registrar sentence belongs to the risks group, with its page-one number.
+const formRegistrarNote = (r,a) => { const m=formHtml(r,a).match(/<h3>Risks to your degree, time and money<\/h3>[\s\S]*?<li[^>]*>(Ask the Registrar:[\s\S]*?)<\/li>/);return m?plain(m[1]):""; };
 const UNITS = JSON.parse(readFileSync(new URL("../data/2026-27/catalogue-courses.json", import.meta.url), "utf8"));
 
 let bad = 0;
@@ -133,12 +133,12 @@ for (const c of CASES) {
     if (c.assumes !== undefined) {  // the advisor notes must not say "counts each class once" when the plan counts a course twice (stale since PR #2)
       if ((formHtml(R, c.args).includes("counts each class once")) !== (c.assumes === false)) p.push(`i: the advisor notes sentence "counts each class once" is ${c.assumes === false ? "missing from" : "shown in"} the ${c.assumes === false ? "cautious" : "default"} reading`);
     }
-    if (c.assumes !== undefined) {  // the form: short grey line on top, the full sentence first in the advisor notes
-      const note = flat(formFirstAdvisorNote(R, c.args)).trim();
+    if (c.assumes !== undefined) {  // the form: a reference on top, the full sentence in the risks group
+      const note = flat(formRegistrarNote(R, c.args)).trim();
       if (c.assumes === false) { if (note.includes("Ask the Registrar")) p.push("i: form shows the Registrar question although the cautious reading was asked for"); }
       else {
         if (fform.includes("Ask the Registrar") || fform.includes("This plan assumes yes for") || fform.includes("assumes a course can count")) p.push("i: form shows the Registrar question on the card above the advisor notes");
-        if (!note.startsWith("Ask the Registrar: may one course count for both") || !note.includes("This plan assumes yes for")) p.push("i: the first advisor note is not the Registrar question");
+        if (!note.startsWith("Ask the Registrar: may one course count for both") || !note.includes("This plan assumes yes for")) p.push("i: the risks group does not contain the Registrar question");
         for (const x of c.assumes) if (!note.includes(x)) p.push(`i: advisor note does not name ${x} as counted twice`);
         if (!note.includes(c.noText || `would leave ${c.noAnswer} elective units`)) p.push(`i: advisor note does not give ${c.noText || c.noAnswer} as the number if the answer is no`);
       }
@@ -268,7 +268,7 @@ try {
   check(definition._meta.ui.resourceUri===form._meta.ui.resourceUri&&definition._meta['openai/outputTemplate']===form._meta['openai/outputTemplate'],"chat plan does not have the form as its output screen");
   const resource=await rpc('resources/read',{uri:form._meta.ui.resourceUri});
   const formHash=createHash('sha256').update(resource.contents[0].text).digest('hex');
-  check(formHash==='376786f5134600819bd3bbba7b31085b701318c54c1151fc25b200395563dc31','resources/read form bytes changed');
+  check(formHash==='8eaae2880594df759334d928968ae4e9a09de6e73967c1eb440123c1c8642d72','resources/read form bytes changed');
   console.log('PASS unchanged resources/read form SHA-256:',formHash);
   const args={major:'economics-ba',entry_year:2026,math_placement:'calc',minors:['business-minor'],strategy:'balanced'};
   const first=await tool(args);check(!first.isError&&first.structuredContent.checked_by_oracle,"chat's first plan failed its checks");
@@ -379,6 +379,6 @@ try {
   console.log(`PASS  chat planning: model-visible tool, Balanced plus Explore, populated form, exact JSON context, and ECO 213 moved from ${termKey(initial)} to ${target}`);
 }catch(e){console.log('FAIL  chat planning:',e.message);bad++;}
 server.kill();
-if (!formVersionOk) { console.log("FAIL  form version is not planner-v47"); bad++; }
+if (!formVersionOk) { console.log("FAIL  form version is not planner-v48"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
 process.exit(bad ? 1 : 0);

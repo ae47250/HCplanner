@@ -79,6 +79,7 @@ with tempfile.TemporaryDirectory() as tmp:
         if track:cmd += ['--track='+track]
         if not major:cmd += [('--certificate=' if 'certificate' in pid else '--minor=')+str(path)]
         result=subprocess.run(cmd,capture_output=True,text=True,env={**os.environ,'PYTHONHASHSEED':'0'},timeout=120)
+        assert 'UNMAPPED NOTE:' not in result.stderr, result.stderr
         assert result.returncode==0 and out.exists(), f'{pid}/{track}: planner failed: {result.stderr[-400:]}'
         plan=json.loads(out.read_text());out.unlink()
         program=plan['programs'][0 if major else -1]

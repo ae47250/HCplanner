@@ -113,32 +113,44 @@ body { margin:0; color:#19232d; background:#f4f6f8; font:16px/1.5 system-ui,-app
 .plan .program-list th { text-align:left; }
 .plan .program-list td { vertical-align:top; }
 .plan .summary { margin:10px 0; }
+.document { width:7.9in; color:#19232d; font:10pt/1.3 system-ui; background:white; }
+.document .plan { display:block; width:100%; max-width:none; margin:0; padding:0; }
+.document .plan-main { font-size:9pt; line-height:1.2; }
+.document .next-step { padding:4pt 6pt; }
+.document h1 { font-size:17pt; } .document h2 { font-size:14pt; font-weight:800; margin:8pt 0 4pt; }
+.document h3 { font-size:11pt; font-weight:700; margin:7pt 0 4pt; } .plan h4 { font-size:10pt; font-weight:600; margin:5pt 0 3pt; }
+.document p,.document .summary { margin:2pt 0; } .document .meta,.document .muted,.document .eyebrow,.document .key { font-size:8pt; }
+.document .legend { margin:4pt 0; gap:3pt; } .document .key { padding:1pt 3pt; }
+.document .schedule { --pitch:20pt; font-size:8pt; border-spacing:4pt 0; }
+.document .schedule th { font-size:8pt; padding:0; } .document .schedule th:first-child { width:40pt; }
+.document .schedule td { padding:0; } .document .calendar { font-size:8pt; }
+.document .schedule .term-units { height:12pt; font-size:8pt; }
+.document .schedule .course { display:flex; gap:3px; align-items:center; height:calc(var(--pitch) - 3pt); margin:0 0 3pt; padding:.25pt 3pt; font-size:8pt; line-height:1; overflow-wrap:normal; }
+.document .schedule .topline { display:contents; } .document .schedule strong { white-space:nowrap; }
+.document .schedule .role { order:3; margin-left:auto; font-size:8pt; }
+.document .schedule .title { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:0; }
+.document .schedule .choice { min-height:0; } .document .schedule .choice .title { white-space:normal; overflow:visible; }
+.document .schedule .unit { font-size:8pt; } .document .schedule .section-time,.document .schedule .lab-note { display:none; }
+.document .requirements { columns:1; } .document .requirements,.document .requirements * { color:black; background:transparent; border-color:#999; }
+.document .requirements .first-heading { background:white; }
+.document .requirements .cards,.document .core-groups { display:block; }
+.document .requirements .course { display:flex; gap:4pt; border:0; border-radius:0; padding:0; margin:2pt 0; font-size:9pt; }
+.document .requirements .topline { display:contents; } .document .requirements .title { display:inline; margin:0; }
+.document .requirements .role { order:3; margin-left:auto; float:none; font-size:8pt; }
+.document .requirements .unit { font-size:9pt; color:black; }
+.document .group { margin:0; padding:4pt 0; border-bottom:1px solid #bbb; }
+.document .program-list { margin-bottom:9pt; } .document .program-list thead { display:table-header-group; }
+.document .catalogue { font-size:9pt; line-height:1.35; }
+.document .notes { margin-top:18pt; border:0; } .document .notes ol { font-size:10pt; margin:4pt 0; padding-left:20pt; } .document .notes li { margin-bottom:5pt; }
+.document .warn { font-size:9pt; margin:5pt 0; padding:5pt 7pt; }
+.document .sections ul { font-size:9pt; columns:2; padding-left:18pt; }
+.document h2,.document h3,.document h4,.document .sections .muted { break-after:avoid; }
+.document .program-list tr,.document .group,.document .warn { break-inside:avoid; }
+@media screen { .document-page { width:8.5in; padding:.3in .3in .55in; } }
 @media print {
- body { background:white; font-size:9pt; line-height:1.3; } .toolbar,.screen-only,.edit-controls,.drop-target { display:none!important; }
- .plan { display:block; max-width:none; margin:0; padding:0; }
- .plan h1 { font-size:17pt; } .plan h2 { font-size:12pt; margin:7pt 0 4pt; } .plan h3 { font-size:10pt; margin:5pt 0 3pt; }
- .plan p { margin:4pt 0; } .plan .meta,.plan .muted,.plan .eyebrow,.plan .key { font-size:8pt; }
- .plan .legend { margin:5pt 0; gap:4pt; } .plan .key { padding:2pt 4pt; }
- .plan .schedule { --grid-size:9pt; font-size:var(--grid-size); border-spacing:4pt 0; }
- .plan .schedule th { font-size:var(--grid-size); padding:3pt 0; } .plan .schedule th:first-child { width:42pt; }
- .plan .schedule td { padding:2pt 0; } .plan .calendar { font-size:var(--grid-size); }
- .plan .schedule .course { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:3px; align-items:baseline; font-size:var(--grid-size); line-height:1.1; padding:0 3px; margin:0 0 1px; overflow-wrap:normal; }
- .plan .schedule .topline { display:contents; } .plan .schedule .course strong { white-space:nowrap; }
- .plan .schedule .role { grid-column:3; grid-row:1; font-size:var(--grid-size); }
- .plan .schedule .title { grid-column:2; grid-row:1; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
- .plan .schedule .choice { min-height:0; } .plan .schedule .choice .title { white-space:normal; overflow:visible; grid-column:1 / -1; grid-row:2; }
- .plan .schedule .unit { font-size:var(--grid-size); } .plan .schedule .section-time,.plan .schedule .lab-note { display:none; }
- .plan .requirements { display:block; break-before:page; columns:2; column-gap:16pt; } .plan .requirements .cards { display:block; }
- .plan .cards .course { font-size:9pt; margin:2pt 0; padding:2pt 4pt; }
- .plan .cards .topline { display:inline; } .plan .cards .title { display:inline; margin-left:4pt; } .plan .cards .role { float:right; margin-left:4pt; }
- .plan .core-groups { display:block; } .plan .group { break-inside:avoid; }
- .plan .program-list thead { display:table-header-group; } .plan .program-list tr { break-inside:avoid; }
- .plan .program-list { margin-bottom:9pt; } .plan .program-list .group { margin:0; }
- .plan .catalogue { font-size:8pt; line-height:1.35; }
- .plan .notes { margin:8pt 0 0; border:0; } .plan .notes ol { font-size:9pt; margin:4pt 0; padding-left:20px; } .plan .notes li { margin-bottom:4pt; }
- .plan .warn { font-size:9pt; margin:5pt 0; padding:5pt 7pt; break-inside:avoid; }
- .plan .sections ul { font-size:9pt; columns:2; padding-left:18px; }
- .plan h2,.plan h3,.plan .nh { break-after:avoid; } .plan * { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+ .toolbar,.screen-only,.edit-controls,.drop-target { display:none!important; }
+ .document .requirements,.document .notes { break-before:page; }
+ .document * { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
 }
 
 `;
@@ -155,7 +167,7 @@ function noteLines(planText) {
 function notes(planText) {
   return noteLines(planText).filter((l) => /^\s*\d+\.\s/.test(l)).map((l) => shownText(l.replace(/^\s*\d+\.\s*/, "").trim()));
 }
-const REG_NOTE = /^Ask the Registrar: may one course count for both/;  // the planner's own sentence when a course counts twice; shown first in the advisor notes, not on top of the card
+const REG_NOTE = /^Ask the Registrar:/;
 function noteGroups(planText) {
   const out = { status: "", groups: [] };
   for (const l of noteLines(planText)) {
@@ -163,10 +175,10 @@ function noteGroups(planText) {
     else if (/^\s*\d+\.\s/.test(l)) {
       if (!out.groups.length) out.groups.push({ head: "", items: [] });
       const t = shownText(l.replace(/^\s*\d+\.\s*/, "").trim());
-      if (!REG_NOTE.test(t)) out.groups[out.groups.length - 1].items.push(t);
-    } else out.groups.push({ head: l.trim(), items: [] });
+      out.groups[out.groups.length - 1].items.push(t);
+    } else out.groups.push({ head: l.trim(), sub:/^  /.test(l), items: [] });
   }
-  out.groups = out.groups.filter((g) => g.items.length);
+
   return out;
 }
 
@@ -186,7 +198,7 @@ function noteGroups(planText) {
   const title=LABELS[base]?"":TITLES[base]||"";
   const piece=c.match(/ \(\d+\/(\d+)\)$/), unit=piece&&/ 9\d\d$/.test(base)?d.course_units?.[base]/Number(piece[1]):d.course_units?.[base];
   const canEdit=editable&&!compact&&c===base&&base!=="FY 101"&&/^[A-Z]{2,5} \d{3}[A-Z]?$/.test(base)&&!/ 9\d\d/.test(base);
-  return `<div class="course ${main.toLowerCase()}${rr.includes("M1")&&rr.includes("M2")?" combo":""}"${canEdit?` data-course="${esc(base)}" tabindex="0" role="button" aria-pressed="false" draggable="true" aria-label="Move or replace ${esc(base)}"`:""} title="${esc(title)}"><span class="topline"><strong>${esc(shown(base))}${!compact&&unit!==undefined&&unit!==1?` <span class="unit">(${unit})</span>`:""}${c!==base?` ${esc(c.slice(base.length))}`:""}</strong><span class="role">${esc(rr.join("+"))}</span></span>${title?`<span class="title">${esc(title)}</span>`:""}${!compact&&detail?.labs?.has(c)?'<span class="unit lab-note">Includes a lab</span>':""}${sec&&!compact?`<span class="unit section-time">Section ${esc(sec)}</span>`:""}${done.has(base)?'<span class="unit">Already counted</span>':""}</div>`;
+  return `<div class="course ${main.toLowerCase()}${rr.includes("M1")&&rr.includes("M2")?" combo":""}" data-code="${esc(shown(base))}"${canEdit?` data-course="${esc(base)}" tabindex="0" role="button" aria-pressed="false" draggable="true" aria-label="Move or replace ${esc(base)}"`:""} title="${esc(title)}"><span class="topline"><strong>${esc(shown(base))}${unit!==undefined&&unit!==1?` <span class="unit">(${unit})</span>`:""}${c!==base?` ${esc(c.slice(base.length))}`:""}</strong><span class="role">${esc(rr.join("+"))}</span></span>${title?`<span class="title">${esc(title)}</span>`:""}${!compact&&detail?.labs?.has(c)?'<span class="unit lab-note">Includes a lab</span>':""}${sec&&!compact?`<span class="unit section-time">Section ${esc(sec)}</span>`:""}${done.has(base)?'<span class="unit">Already counted</span>':""}</div>`;
  }
  const count=rows.reduce((s,t)=>s+t.free,0), gap=Math.max(0,Number(d.free_courses)||0), fraction=gap%1;
  let choiceIndex=0;
@@ -194,9 +206,9 @@ function noteGroups(planText) {
  const years=[1,2,3,4].map(y=>{
   const yr=rows.filter(t=>t.year===y); if(!yr.length&&!away) return "";
   if(away&&y>=away.from&&y<=away.to) return y===away.from?`<tr><th scope="row">Years ${away.from}–${away.to}</th><td colspan="3">${esc(away.where)}: ${esc(away.text)}</td></tr>`:"";
-  return `<tr><th scope="row">Year ${y}<span class="calendar">${Number(args.entry_year||2026)+y-1}–${String(Number(args.entry_year||2026)+y).slice(2)}</span></th>${["Fall","Winter","May"].map(term=>{const t=yr.find(t=>t.term===term), target=`${y}:${term==="May"?"Spring":term}`;return `<td data-term="${term}"${editable?` data-target="${target}"`:""}>${t?`<div class="term-units">${t.units}${term==="May"?` unit${t.units===1?"":"s"}`:" of 4 units"}</div>`+t.courses.map(c=>card(c,t.detail)).join("")+Array.from({length:Math.floor(t.free)},choice).join(""):"<span class=muted>—</span>"}${editable?`<button type="button" class="drop-target" data-target="${target}" aria-label="Move selected course to Year ${y} ${term}">Move here</button>`:""}</td>`;}).join("")}</tr>`;
+  return `<tr><th scope="row">Year ${y}<span class="calendar">${Number(args.entry_year||2026)+y-1}–${String(Number(args.entry_year||2026)+y).slice(2)}</span></th>${["Fall","Winter","May"].map(term=>{const t=yr.find(t=>t.term===term), target=`${y}:${term==="May"?"Spring":term}`;return `<td data-term="${term}"${editable?` data-target="${target}"`:""}>${t?`<div class="term-units">${t.units}${[...(d.approval_terms||[]),...(d.tuition_terms||[])].some(x=>x===`${term==="May"?"Spring/May":term} ${t.calendar}`||(term==="Winter"&&x===`Winter+Spring ${t.calendar}`))?` unit${t.units===1?"":"s"} (overload)`:term==="May"?` unit${t.units===1?"":"s"}`:" of 4 units"}</div>`+t.courses.map(c=>card(c,t.detail)).join("")+Array.from({length:Math.floor(t.free)},choice).join(""):"<span class=muted>—</span>"}${editable?`<button type="button" class="drop-target" data-target="${target}" aria-label="Move selected course to Year ${y} ${term}">Move here</button>`:""}</td>`;}).join("")}</tr>`;
  }).join("");
- const groups=gs=>gs.filter(g=>g.courses.length).map(g=>`<section class="group"><h3>${esc(CATEGORY[g.label]||(g.label?g.label.charAt(0).toUpperCase()+g.label.slice(1):AREA[g.area]))}${g.area?` (${g.area==="SMSL"?"SM/SL":g.area})`:""}</h3><p class="muted">planned ${g.courses.length} of ${g.courses.length}</p><div class="cards">${g.courses.map(c=>card(c,null,true)).join("")}</div></section>`).join("");
+ const groups=gs=>gs.filter(g=>g.courses.length).map(g=>`<section class="group"><h4>${esc(CATEGORY[g.label]||(g.label?g.label.charAt(0).toUpperCase()+g.label.slice(1):AREA[g.area]))}${g.area?` (${g.area==="SMSL"?"SM/SL":g.area})`:g.need&&!/\(choose \d/i.test(g.label||"")?` · ${esc(g.need)}`:""}</h4><div class="cards">${g.courses.map(c=>card(c,null,true)).join("")}</div></section>`).join("");
  const warnings=`    ${d.if_core_overlap_allowed ? `<div class="warn">Read the cautious way (a major or minor course does not also count for the Core), this plan ${Number(d.free_courses) < 0 ? "needs more than 35 units" : "does not fit in four years"}. If the Registrar allows a course to count for both, it leaves ${esc(d.if_core_overlap_allowed.free_courses)} classes of your choice${d.if_core_overlap_allowed.fits_four_years ? " and fits in four years" : ""}.${esc(noTerm(d.if_core_overlap_allowed.unplaced))} Ask your advisor which rule applies.</div>` : ""}
     ${(d.completed || []).length || d.transfer_units || (d.transfer_core || []).length ? `<div class="warn">Counted as done: ${esc([...new Set((d.completed || []).map(shown))].join(", ") || "none")}${d.transfer_units ? ` plus ${esc(d.transfer_units)} unit(s) of other credit` : ""}${(d.transfer_core || []).length ? `, and ${esc(d.transfer_core.length)} unit(s) of transfer credit filling Core areas (${esc(d.transfer_core.join(", "))})` : ""}. The plan below shows only what is still to take, and the number above counts only the choices you still have.</div>` : ""}
     ${ns.some((x) => /^Few courses entered: /.test(x)) ? `<div class="warn">${esc(ns.find((x) => /^Few courses entered: /.test(x)).replace(/^Few courses entered: /, ""))}</div>` : ""}
@@ -218,13 +230,12 @@ function noteGroups(planText) {
 `;
  const programName=p=>p.name.split(" - ")[0].replace(/ \([^)]*\)/g,"").replace(/ (major|minor|certificate)$/i,"")+(p.role.startsWith("Mi")?" minor":p.role==="CT"?" certificate":" major");
  const nextNote=ns.find(n=>/^Next registration:/i.test(n));
- const orderedNotes=[...ns.filter(n=>REG_NOTE.test(n)),...ns.filter(n=>!REG_NOTE.test(n))];
- const registrar=orderedNotes.findIndex(n=>/^Ask the Registrar:/.test(n))+1;
+ const registrar=ns.findIndex(n=>/^Ask the Registrar:/.test(n))+1;
  const yearly=[1,2,3,4].map(y=>rows.filter(t=>t.year===y).flatMap(t=>t.courses).reduce((sum,c)=>{const base=c.replace(/ \(\d+\/\d+\)$/,""), part=c.match(/ \(\d+\/(\d+)\)$/);return sum+([...(roles[base]||[])].some(r=>/^M/.test(r))?(d.course_units?.[base]??1)/(part&&/ 9\d\d$/.test(base)?Number(part[1]):1):0);},0));
  return `<article class="plan${editable?" editable":""}"><section class="plan-main"><header><div class="eyebrow">HANOVER COLLEGE · YOUR COURSE PLAN${d.strategy?` · ${d.strategy==="explore"?"EXPLORE THE MAJOR":"BALANCED"}`:""}</div><h1>${esc(d.name)}${d.major2_name?` + ${esc(d.major2_name)}`:""}</h1>${[d.track,d.track2,...(d.minor_names||[]).map(n=>n+" minor"),d.certificate_name].filter(Boolean).length?`<p class="meta">${[d.track,d.track2,...(d.minor_names||[]).map(n=>n+" minor"),d.certificate_name].filter(Boolean).map(esc).join(" · ")}</p>`:""}<p class="meta">Starts Fall ${esc(args.entry_year||2026)} · 2026–27 catalogue · ${rows.length} terms shown</p></header>
  <p>Student: ____________ &nbsp; Advisor: ____________ &nbsp; Date: ____________</p>
  <p><b>Planning guide, not an official degree audit</b></p>
- <div class="next-step"><b>Your next step</b><p>${esc(nextNote?nextNote.replace(/^Next registration:\s*/i,""):"Take this plan to your advisor before you register.")}</p></div>
+ <div class="next-step"><b>Your next step</b><p>${esc(nextNote?nextNote:"Take this plan to your advisor before you register.")}</p></div>
  ${registrar?`<p>Open question for the Registrar: see note ${registrar}</p>`:""}
  <p class="summary"><b>Planned: ${rows.length?Number((Number(d.units_used)+count).toFixed(2)):d.units_used} units</b> (35 needed) · ${upper?"Up to ":""}${count} class${count===1?"":"es"} of your choice${fraction?"; final full-unit choice fills the fractional gap":""}. Shared courses count once.</p>
  <p>Major and minor units by year: ${yearly.join(" / ")}</p>
@@ -233,16 +244,14 @@ function noteGroups(planText) {
 
  <h2>Courses by term</h2>${editable&&rows.length?`<div class="edit-controls"><p id="moveStatus" role="status">Select a course card, then choose a destination term. On a computer, you can also drag the card.</p><button id="cancelSelection" type="button" hidden>Cancel move</button><button id="moveInstead" type="button" hidden></button><p id="moveError" class="edit-error" role="alert" hidden></p><div id="replaceBox" hidden><label for="replaceWith">Replace <strong id="selectedCourseText"></strong> with another course</label><input id="replaceWith" type="text" maxlength="9" placeholder="FRE 115"><button id="replaceCourse" type="button">Check replacement</button></div></div>`:""}${rows.length?`<table class="schedule"><caption class="muted">Suggested order · units shown for part-unit courses</caption><thead><tr><th scope="col">Year</th><th scope="col">Fall</th><th scope="col">Winter</th><th scope="col">Spring / May</th></tr></thead><tbody>${years}</tbody></table>`:'<p class="warn">No four-year term schedule is available. See the advisor notes.</p>'}
  ${left.length?`<h3>Not yet placed</h3><div class="cards">${left.map(c=>card(c)).join("")}</div>`:""}</section>
- <section class="requirements"><h2>Courses for your programs</h2>${programs.map(p=>`<div class="program-block"><h3 class="first-heading">${esc(p.role)} · ${esc(programName(p))}</h3><table class="program-list"><thead><tr><th><h3>${esc(p.role)} · ${esc(programName(p))} <span class="muted">(continued)</span></h3></th></tr></thead><tbody>${p.groups.filter(g=>g.courses.length).map(g=>`<tr><td>${groups([g])}</td></tr>`).join("")}</tbody></table></div>`).join("")}<h2>Hanover Core covered</h2><div class="core-groups">${groups(core)}</div><p class="muted requirement-note">A course may appear under more than one requirement. It is still one course.</p></section>
- <section class="catalogue">${programs.map(p=>`<h3>${esc(programName(p))}</h3><h3>Catalogue text (2026-27, p. ${esc(p.page)}), for checking</h3><p class="catalogue-quote">${esc(p.quote||"").replace(/\b(only one|one of|at least|at the 100-level|Total of|or|any|(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve) courses?)\b/gi,"<b>$1</b>")}</p>`).join("")}</section>
+ <section class="requirements"><h2>Courses for your programs</h2>${programs.map(p=>`<div class="program-block"><h3 class="first-heading">${esc(p.role)} · ${esc(programName(p))}</h3><table class="program-list"><thead><tr><th><h3>${esc(p.role)} · ${esc(programName(p))} <span class="muted">(continued)</span></h3></th></tr></thead><tbody>${p.groups.filter(g=>g.courses.length).map(g=>`<tr><td>${groups([g])}</td></tr>`).join("")}</tbody></table></div>`).join("")}<h3>Hanover Core covered</h3><div class="core-groups">${groups(core)}</div><p class="muted requirement-note">A course may appear under more than one requirement. It is still one course.</p></section>
+ <section class="catalogue">${programs.map(p=>`<h3>${esc(programName(p))}</h3><h3>Catalogue text (2026-27, p. ${esc(p.page)}), for checking</h3><p class="catalogue-quote">${esc(catalogueQuote(p,p.role==="M2"?d.track2:d.track)).replace(/\b(only one|one of|at least|at the 100-level|Total of|or|any|(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve) courses?)\b/gi,"<b>$1</b>")}</p>`).join("")}</section>
  ${warnings}
  <section class="notes"><h2>Notes for you and your advisor</h2>
       <p class="muted">The order of classes is a suggestion. Where the Core offers many choices, the class shown is one example.${/Core Knowledge area: no/.test(d.plan_text || "") ? " This number counts each class once; if the Registrar lets some classes count for both the major and the Core, you get a few more choices." : ""}</p>
 
-      ${ns.filter(t=>REG_NOTE.test(t)).map((t,i)=>`<ol start="${i+1}"><li class="warn">${esc(t)}</li></ol>`).join("")}
-      ${(() => { const g = noteGroups(d.plan_text || ""); let n = ns.filter(t=>REG_NOTE.test(t)).length;
-        return (g.status ? `<p><b>Status:</b> ${esc(g.status)}</p>` : "")
-          + g.groups.map((x) => `${x.head ? `<p class="nh"><b>${esc(x.head)}</b></p>` : ""}<ol start="${n + 1}">${x.items.map((t) => (n++, `<li${REG_NOTE.test(t)?' class="warn"':""}>${esc(t)}</li>`)).join("")}</ol>`).join(""); })()}
+      ${(() => { const g=noteGroups(d.plan_text||""); let n=0;
+        return (g.status?`<p><b>Status:</b> ${esc(g.status)}</p>`:"") + g.groups.map(x=>`${x.head?`<h${x.sub?4:3}>${esc(x.head)}</h${x.sub?4:3}>`:""}${x.items.length?`<ol start="${n+1}">${x.items.map(t=>(n++,`<li${REG_NOTE.test(t)?' class="warn"':""}>${esc(t)}</li>`)).join("")}</ol>`:""}`).join(""); })()}
 
 
  </section>
@@ -251,17 +260,25 @@ function noteGroups(planText) {
  ${rows.flatMap(t=>[...t.detail.labs].filter(c=>!t.detail.sections[c]).map(c=>`<p class="muted">${esc(shown(c))} · ${t.term} ${t.calendar}: a lab is required; its section and time are not yet published in the available schedule.</p>`)).join("")}
  </section></article>`;
 }
-const PRINT_SCRIPT=`function fitPrint() {
- const main=document.querySelector(".plan-main"), grid=main?.querySelector(".schedule");
- if(!grid)return;
- const measure=document.createElement("style");
- measure.textContent=Array.from(document.styleSheets).flatMap(s=>Array.from(s.cssRules)).filter(r=>r.conditionText==="print").map(r=>Array.from(r.cssRules).map(x=>x.cssText).join("\\n")).join("\\n")+"body{width:7.9in}";
- document.head.append(measure);
- for(let size=9;size>=7;size-=.25){grid.style.setProperty("--grid-size",size+"pt");if(main.getBoundingClientRect().height<=10.15*96)break;}
- main.dataset.printFits=String(main.getBoundingClientRect().height<=10.15*96);
- measure.remove();
+// One sizing rule, run when the document opens, never when printing.
+export function catalogueQuote(p,track) {
+ const openers=["Major Tracks: Business.","Business: Analytics Track.","Business: Finance.","International Business.","Business: Management.","Business: Marketing.","Business: Technology & Design Management Track."];
+ const tracks=["Business (no track)","Analytics","Finance","International Business","Management","Marketing","Technology & Design Management"];
+ const q=p.quote||""; if(!q.startsWith(openers[0]))return q;
+ const i=tracks.indexOf(track||tracks[0]); if(i<0)return q;
+ return q.slice(q.indexOf(openers[i]),i+1<openers.length?q.indexOf(openers[i+1]):undefined).trim();
 }
-addEventListener("beforeprint",fitPrint);`;
+const DOCUMENT_SCRIPT=`function gridPitch(R, available) { return Math.max(13,Math.min(20,available/R)); }
+function sizeDocument() {
+ const main=document.querySelector(".plan-main"), grid=main?.querySelector(".schedule"); if(!grid)return;
+ const years=Array.from(grid.tBodies[0].rows), R=years.reduce((n,r)=>n+Math.max(0,...Array.from(r.cells).map(c=>c.querySelectorAll(".course").length)),0);
+ const pt=px=>px*.75, head=pt(grid.tBodies[0].getBoundingClientRect().top-main.getBoundingClientRect().top);
+ const labels=years.reduce((n,r)=>n+Math.max(12,pt(r.cells[0].getBoundingClientRect().height)*(r.querySelector(".course")?0:1))+1,0);
+ const tail=pt(main.getBoundingClientRect().bottom-grid.getBoundingClientRect().bottom), available=730-head-labels-tail;
+ const pitch=gridPitch(R,available); grid.style.setProperty("--pitch",pitch+"pt");
+ main.dataset.rows=R; main.dataset.pitch=pitch; main.dataset.available=available; main.dataset.fits=String(pt(main.getBoundingClientRect().height)<=730);
+}
+document.fonts.ready.then(sizeDocument);`;
 export function planDocument(d,args) {
- return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(d.name)} — Hanover course plan</title><style>${PLAN_CSS}</style></head><body><div class="toolbar"><button onclick="window.print()">Print / save PDF</button><span>Same plan as on screen. Advisor notes follow on a new page.</span></div>${renderPlan(d,args)}<script>${PRINT_SCRIPT}</script></body></html>`;
+ return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(d.name)} — Hanover course plan</title><style>${PLAN_CSS}</style></head><body class="document-page"><div class="toolbar"><button onclick="window.print()">Print / save PDF</button><span>Same document as on screen.</span></div><div class="document">${renderPlan(d,args)}</div><script>${DOCUMENT_SCRIPT}</script></body></html>`;
 }
