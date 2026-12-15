@@ -1,0 +1,4371 @@
+[
+ {
+  "id": "bar-chem-geochem",
+  "why": "Chemistry with the Env Science Geochemistry track, the catalogue's own example of a barred pair",
+  "input": {
+   "major": "chemistry-ba",
+   "major2": "environmental-science-ba",
+   "track2": "Geochemistry"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "does not allow this pair"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 5407-5409: 'a student cannot double major in Chemistry and the Env Geochemistry track'",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "The catalogue does not allow this pair of majors: students cannot double major in Biology, Biochemistry, Geology, Chemistry or Physics and a correlated Environmental Science track (p.108). Choose a di"
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false,
+  "decision": "Owner 2026-12-14: refuse with the catalogue reason (line 3152)."
+ },
+ {
+  "id": "bar-geochem-geology-reversed",
+  "why": "Barred pair entered with Environmental Science as the FIRST major (order must not matter)",
+  "input": {
+   "major": "environmental-science-ba",
+   "track": "Geochemistry",
+   "major2": "geology-ba"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "does not allow this pair"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 5408-5409: '...or in Geology and the Env Geochemistry track'",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "The catalogue does not allow this pair of majors: students cannot double major in Biology, Biochemistry, Geology, Chemistry or Physics and a correlated Environmental Science track (p.108). Choose a di"
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false,
+  "decision": "Owner 2026-12-14: refuse with the catalogue reason (line 3152)."
+ },
+ {
+  "id": "bar-bio-envbio",
+  "why": "Biology with the Environmental Biology track (correlated track built on the same science)",
+  "input": {
+   "major": "biology-ba",
+   "major2": "environmental-science-ba",
+   "track2": "Environmental Biology"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "does not allow this pair"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 5407-5408 ('cannot double major in Biology ... and a correlated Environmental Science track'); pairing in data/2026-27/double-majors.json barred_tracks",
+  "confidence": "inferred",
+  "actual": {
+   "status": 400,
+   "error": "The catalogue does not allow this pair of majors: students cannot double major in Biology, Biochemistry, Geology, Chemistry or Physics and a correlated Environmental Science track (p.108). Choose a di"
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false,
+  "decision": "Owner 2026-12-14: refuse with the catalogue reason (line 3152)."
+ },
+ {
+  "id": "bar-phys-geophys",
+  "why": "Physics with the Geophysics track",
+  "input": {
+   "major": "physics-ba",
+   "major2": "environmental-science-ba",
+   "track2": "Geophysics"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "does not allow this pair"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 5407-5408; data/2026-27/double-majors.json barred_tracks (physics/Geophysics)",
+  "confidence": "inferred",
+  "actual": {
+   "status": 400,
+   "error": "The catalogue does not allow this pair of majors: students cannot double major in Biology, Biochemistry, Geology, Chemistry or Physics and a correlated Environmental Science track (p.108). Choose a di"
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false,
+  "decision": "Owner 2026-12-14: refuse with the catalogue reason (line 3152)."
+ },
+ {
+  "id": "bar-geo-envgeo",
+  "why": "Geology with the Environmental Geology track",
+  "input": {
+   "major": "geology-ba",
+   "major2": "environmental-science-ba",
+   "track2": "Environmental Geology"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "does not allow this pair"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 5407-5408; data/2026-27/double-majors.json barred_tracks (geology/Environmental Geology)",
+  "confidence": "inferred",
+  "actual": {
+   "status": 400,
+   "error": "The catalogue does not allow this pair of majors: students cannot double major in Biology, Biochemistry, Geology, Chemistry or Physics and a correlated Environmental Science track (p.108). Choose a di"
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false,
+  "decision": "Owner 2026-12-14: refuse with the catalogue reason (line 3152)."
+ },
+ {
+  "id": "allow-chem-envbio",
+  "why": "Chemistry with Environmental Biology: the catalogue's own example of an ALLOWED pair; 7 unique each",
+  "input": {
+   "major": "chemistry-ba",
+   "major2": "environmental-science-ba",
+   "track2": "Environmental Biology"
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 5410-5412: 'a student could double major in Chemistry and the Env Environmental Biology track'; lines 549-551 (7 unique)",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "BIO 161",
+    "BIO 185",
+    "BIO 221",
+    "BIO 231",
+    "BIO 314",
+    "BIO 316",
+    "BIO 317",
+    "BIO 335",
+    "CHE 161",
+    "CHE 185",
+    "CHE 221",
+    "CHE 222",
+    "CHE 225",
+    "CHE 312",
+    "CHE 323",
+    "CHE 324",
+    "CHE 325",
+    "CHE 471",
+    "CLA 172",
+    "COM 164",
+    "ENG 251",
+    "ENV 201",
+    "ENV 265",
+    "ENV 401",
+    "ENV 471",
+    "FY 101",
+    "GEO 235",
+    "HFA 096",
+    "HIS 172",
+    "MAT 101",
+    "MAT 113",
+    "MAT 121",
+    "PHI 167",
+    "PHY 161",
+    "PHY 185",
+    "SPA 115",
+    "SPA 116",
+    "THS 239"
+   ],
+   "free_courses": 0.25
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "allow-bio-geochem",
+  "why": "Biology with Geochemistry: different science, not a correlated track",
+  "input": {
+   "major": "biology-ba",
+   "major2": "environmental-science-ba",
+   "track2": "Geochemistry"
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 5410-5411 (non-correlated tracks allowed)",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "BIO 161",
+    "BIO 185",
+    "BIO 221",
+    "BIO 223",
+    "BIO 234",
+    "BIO 235",
+    "BIO 314",
+    "BIO 336",
+    "BIO 462",
+    "CHE 161",
+    "CHE 185",
+    "CHE 221",
+    "CHE 222",
+    "CHE 225",
+    "CHE 324",
+    "COM 164",
+    "ENG 178",
+    "ENV 201",
+    "ENV 265",
+    "ENV 401",
+    "ENV 471",
+    "FY 101",
+    "GEO 167",
+    "GEO 225",
+    "GEO 235",
+    "GEO 337",
+    "HFA 096",
+    "INS 161",
+    "PHI 167",
+    "SPA 115",
+    "SPA 116",
+    "THR 115",
+    "THS 173"
+   ],
+   "free_courses": 4.75
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "bar-biochem-chem",
+  "why": "Biochemistry with a Chemistry major: barred by the Biochemistry entry",
+  "input": {
+   "major": "biochemistry-ba",
+   "major2": "chemistry-ba"
+  },
+  "expect": {
+   "status": 400
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 3151-3152: 'Students majoring or minoring in Chemistry or Biology may not also major in Biochemistry.'",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "BCH 412",
+    "BIO 161",
+    "BIO 185",
+    "BIO 221",
+    "BIO 314",
+    "BIO 336",
+    "CHE 161",
+    "CHE 185",
+    "CHE 221",
+    "CHE 222",
+    "CHE 225",
+    "CHE 311",
+    "CHE 312",
+    "CHE 323",
+    "CHE 324",
+    "CHE 325",
+    "CHE 341",
+    "CHE 342",
+    "CHE 345",
+    "CHE 471",
+    "CLA 225",
+    "COM 251",
+    "FY 101",
+    "HFA 096",
+    "HIS 171",
+    "MAT 101",
+    "MAT 113",
+    "MAT 121",
+    "MAT 122",
+    "PHI 225",
+    "PHY 161",
+    "PHY 185",
+    "SPA 115",
+    "SPA 116",
+    "THR 115",
+    "THS 239"
+   ],
+   "free_courses": 0.75
+  },
+  "verdict": "DISAGREE",
+  "mismatch": [
+   "status 200 not in [400]"
+  ],
+  "known_failure": true,
+  "explanation": "Planner bug: no rule for the Biochemistry entry (catalogue line 3151-3152, 'Students majoring ... in Chemistry or Biology may not also major in Biochemistry'). double-majors.json barred_tracks holds only Environmental Science pairs, so run_plan (api/_common.py line 176) and the engine accept Biochemistry + Chemistry and return a plan.",
+  "decision": "Owner 2026-12-14: refuse with the catalogue reason (line 3152)."
+ },
+ {
+  "id": "bar-bio-biochem-reversed",
+  "why": "Biology first, Biochemistry second: same bar, other order",
+  "input": {
+   "major": "biology-ba",
+   "major2": "biochemistry-ba"
+  },
+  "expect": {
+   "status": 400
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 3151-3152",
+  "confidence": "certain",
+  "actual": {
+   "status": 422,
+   "error": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that"
+  },
+  "verdict": "DISAGREE",
+  "mismatch": [
+   "status 422 not in [400]"
+  ],
+  "known_failure": true,
+  "explanation": "Planner bug (same missing rule): the pair is refused only because the solver cannot fit 7 unique courses each, so the student gets a 422 'share too much' message citing p.12 instead of a 400 citing the Biochemistry bar (catalogue line 3151-3152). The refusal is right by accident; with a different course mix it would pass, as Biochemistry + Chemistry does.",
+  "decision": "Owner 2026-12-14: refuse with the catalogue reason (line 3152)."
+ },
+ {
+  "id": "bar-env-two-tracks",
+  "why": "Two Environmental Science tracks as two majors",
+  "input": {
+   "major": "environmental-science-ba",
+   "track": "Environmental Biology",
+   "major2": "environmental-science-ba",
+   "track2": "Geochemistry"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "same as the first"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt line 5413: 'Students cannot major in more than one track in the Environmental Science major.'",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "The second major is the same as the first. Choose a different one, or leave it empty."
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false,
+  "decision": "Owner 2026-12-14: refuse with the catalogue reason (line 3152)."
+ },
+ {
+  "id": "allow-env-sust",
+  "why": "Environmental Science with Sustainability Studies: allowed with seven unique full courses each",
+  "input": {
+   "major": "environmental-science-ba",
+   "track": "Environmental Geology",
+   "major2": "sustainability-studies-ba"
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 5414-5418 and 8656-8660: allowed 'as long as they complete at least seven uniquely different, full credit courses'",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTD 224",
+    "BIO 161",
+    "CHE 161",
+    "ECO 224",
+    "EDU 221",
+    "ENG 181",
+    "ENV 201",
+    "ENV 265",
+    "ENV 401",
+    "ENV 471",
+    "ENV 496",
+    "FY 101",
+    "GEO 167",
+    "GEO 222",
+    "GEO 225",
+    "GEO 235",
+    "GEO 240",
+    "GEO 321",
+    "GEO 335",
+    "HFA 096",
+    "INS 161",
+    "PHI 167",
+    "PLS 239",
+    "SJ 161",
+    "SPA 115",
+    "SPA 116",
+    "SUST 457",
+    "THS 237"
+   ],
+   "free_courses": 10.5
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "same-major-twice",
+  "why": "The same major entered twice",
+  "input": {
+   "major": "history-ba",
+   "major2": "history-ba"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "same as the first"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt line 379 ('A limit of two majors'); a major cannot be its own second major",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "The second major is the same as the first. Choose a different one, or leave it empty."
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "bs-first",
+  "why": "A BS major with a second (BA) major",
+  "input": {
+   "major": "biology-bs",
+   "major2": "chemistry-ba"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "Bachelor of Arts"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 393-394: 'students pursuing a BS major will not be allowed to complete two majors' (p.12 line 549 disagrees; Registrar question 22)",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "Two majors are planned only when both are Bachelor of Arts majors. The catalogue says students pursuing a BS major will not be allowed to complete two majors (p.8), while another page mentions dual BA"
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "bs-second",
+  "why": "A BA first major with a BS second major",
+  "input": {
+   "major": "economics-ba",
+   "major2": "computer-science-bs"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "Bachelor of Arts"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 393-394",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "Two majors are planned only when both are Bachelor of Arts majors. The catalogue says students pursuing a BS major will not be allowed to complete two majors (p.8), while another page mentions dual BA"
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "bs-engineering-physics",
+  "why": "Engineering BS with Physics BA",
+  "input": {
+   "major": "engineering-bs",
+   "major2": "physics-ba"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "Bachelor of Arts"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 393-394",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "Two majors are planned only when both are Bachelor of Arts majors. The catalogue says students pursuing a BS major will not be allowed to complete two majors (p.8), while another page mentions dual BA"
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "bs-nursing-psych",
+  "why": "Nursing BS (pathway) with a second major",
+  "input": {
+   "major": "nursing-bs",
+   "major2": "psychology-ba"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "Bachelor of Arts"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 393-394",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "Two majors are planned only when both are Bachelor of Arts majors. The catalogue says students pursuing a BS major will not be allowed to complete two majors (p.8), while another page mentions dual BA"
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "bs-with-minor",
+  "why": "A BS major may still take a minor (only two majors are barred); minor keeps 3 unique",
+  "input": {
+   "major": "psychology-bs",
+   "minors": [
+    "statistics-minor"
+   ]
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true,
+   "plan_must_include": [
+    "MAT 327",
+    "MAT 337"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 393-394 bar only two majors; line 549-551 allow up to two minors with 3 unique courses",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTD 171",
+    "BIO 161",
+    "BIO 185",
+    "CHE 161",
+    "CHE 185",
+    "COM 164",
+    "ENG 172",
+    "FY 101",
+    "HFA 096",
+    "MAT 101",
+    "MAT 113",
+    "MAT 121",
+    "MAT 122",
+    "MAT 217",
+    "MAT 327",
+    "MAT 337",
+    "PHI 165",
+    "PSY 111",
+    "PSY 162",
+    "PSY 220",
+    "PSY 234",
+    "PSY 247",
+    "PSY 333",
+    "PSY 334",
+    "PSY 347",
+    "PSY 401",
+    "PSY 462",
+    "SPA 115",
+    "SPA 116",
+    "THS 239"
+   ],
+   "free_courses": 7.25
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "bs-with-two-minors",
+  "why": "BS major with two minors",
+  "input": {
+   "major": "chemistry-bs",
+   "minors": [
+    "mathematics-minor",
+    "physics-minor"
+   ],
+   "math": "calc"
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 549-551",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTD 171",
+    "CHE 161",
+    "CHE 185",
+    "CHE 221",
+    "CHE 222",
+    "CHE 225",
+    "CHE 309",
+    "CHE 311",
+    "CHE 312",
+    "CHE 323",
+    "CHE 324",
+    "CHE 325",
+    "CHE 345",
+    "CHE 409",
+    "CHE 472",
+    "COM 164",
+    "ENG 181",
+    "FY 101",
+    "HFA 096",
+    "INS 161",
+    "MAT 121",
+    "MAT 122",
+    "MAT 221",
+    "MAT 224",
+    "MAT 243",
+    "PHI 165",
+    "PHY 162",
+    "PHY 186",
+    "PHY 225",
+    "PHY 245",
+    "PHY 340",
+    "SPA 115",
+    "SPA 116",
+    "THS 173"
+   ],
+   "free_courses": 3.25
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "disc-eco",
+  "why": "Economics minor with the Economics major",
+  "input": {
+   "major": "economics-ba",
+   "minors": [
+    "economics-minor"
+   ]
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "same discipline"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt line 542: 'A student may not elect a minor in the discipline in which he or she is majoring.'",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "The Economics minor is in the same discipline as this major. The catalogue says: \"A student may not elect a minor in the discipline in which he or she is majoring.\" (p.12)"
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "disc-second-major",
+  "why": "English minor with English as the SECOND major",
+  "input": {
+   "major": "history-ba",
+   "major2": "english-ba",
+   "track2": "Literary Studies",
+   "minors": [
+    "english-minor"
+   ]
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "second major"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt line 542",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "The English minor cannot go with the second major (same discipline, or a rule in the catalogue). Choose a different minor."
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "disc-second-slot",
+  "why": "Same-discipline minor listed second, behind a valid one",
+  "input": {
+   "major": "economics-ba",
+   "minors": [
+    "history-minor",
+    "economics-minor"
+   ]
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "same discipline"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt line 542",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "The Economics minor is in the same discipline as this major. The catalogue says: \"A student may not elect a minor in the discipline in which he or she is majoring.\" (p.12)"
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "disc-biochem-bio-minor",
+  "why": "Biology minor with the Biochemistry major (stated Biochemistry rule)",
+  "input": {
+   "major": "biochemistry-ba",
+   "minors": [
+    "biology-minor"
+   ]
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "Biochemistry"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 3151-3152: 'Students ... minoring in Chemistry or Biology may not also major in Biochemistry.'",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "The Biology minor cannot go with the Biochemistry major. Biochemistry, catalogue p.65: \"Students majoring or minoring in Chemistry or Biology may not also major in Biochemistry.\""
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "disc-chem-bs",
+  "why": "Chemistry minor with the Chemistry BS",
+  "input": {
+   "major": "chemistry-bs",
+   "minors": [
+    "chemistry-minor"
+   ]
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "same discipline"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt line 542",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "The Chemistry minor is in the same discipline as this major. The catalogue says: \"A student may not elect a minor in the discipline in which he or she is majoring.\" (p.12)"
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "disc-artd-design",
+  "why": "Design minor (ARTD courses) with the Art and Design major",
+  "input": {
+   "major": "art-and-design-ba",
+   "minors": [
+    "design-minor"
+   ]
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "same discipline"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt line 542; Design minor is Art and Design courses ('Design minor: 171, 210; ...', minors/design-minor.json quote p.58)",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "The Design minor is in the same discipline as this major. The catalogue says: \"A student may not elect a minor in the discipline in which he or she is majoring.\" (p.12)"
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "disc-elem-edu-minor",
+  "why": "Education minor with the Elementary Education major",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "minors": [
+    "education-minor"
+   ]
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "same discipline"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt line 542",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "The Education minor is in the same discipline as this major. The catalogue says: \"A student may not elect a minor in the discipline in which he or she is majoring.\" (p.12)"
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "disc-theo-worldrel",
+  "why": "World Religions minor with Theological Studies major (one department: 'theological studies and world religions')",
+  "input": {
+   "major": "theological-studies-ba",
+   "minors": [
+    "world-religions-minor"
+   ]
+  },
+  "expect": {
+   "status": 400
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt line 541 lists the minor area as 'theological studies and world religions'; line 542",
+  "confidence": "inferred",
+  "actual": {
+   "status": 400,
+   "error": "The World Religions minor is in the same discipline as this major. The catalogue says: \"A student may not elect a minor in the discipline in which he or she is majoring.\" (p.12)"
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "disc-math-stats",
+  "why": "Statistics minor (all Mathematics courses) with the Mathematics major",
+  "input": {
+   "major": "mathematics-ba",
+   "minors": [
+    "statistics-minor"
+   ],
+   "math": "calc"
+  },
+  "expect": {
+   "status": 200,
+   "note_contains": "Registrar"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt line 6942: 'Statistics minor: Mathematics courses - 121 or equivalent; 122; 217; 327; 337' (a Mathematics-department minor); line 542",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "CS 220",
+    "EDU 221",
+    "ENG 172",
+    "FY 101",
+    "HFA 096",
+    "INS 161",
+    "MAT 121",
+    "MAT 122",
+    "MAT 217",
+    "MAT 220",
+    "MAT 221",
+    "MAT 224",
+    "MAT 243",
+    "MAT 311",
+    "MAT 324",
+    "MAT 327",
+    "MAT 337",
+    "MAT 343",
+    "MAT 461",
+    "MAT 471",
+    "MAT 496",
+    "PHI 165",
+    "PHY 162",
+    "SPA 115",
+    "SPA 116",
+    "THR 115",
+    "THS 173"
+   ],
+   "free_courses": 10.0
+  },
+  "verdict": "DISAGREE",
+  "mismatch": [
+   "status 200 not in [400]"
+  ],
+  "known_failure": true,
+  "explanation": "Planner reading, needs a Registrar ruling: minors/statistics-minor.json has empty not_with_majors, so the Statistics minor (all MAT courses, catalogue line 6942) is allowed with the Mathematics major. Catalogue line 542 bars a minor 'in the discipline' of the major; the minor list (lines 500-541) names statistics separately, so if the Registrar reads 'discipline' as 'program' this expectation flips to 200.",
+  "decision": "Owner 2026-12-14: allow for now, with a note on the plan that the Registrar must confirm; question added to docs/registrar-questions.md."
+ },
+ {
+  "id": "disc-gerstudies-german",
+  "why": "German minor with the German Studies major (both German-department programs)",
+  "input": {
+   "major": "german-studies-ba",
+   "minors": [
+    "german-minor"
+   ]
+  },
+  "expect": {
+   "status": 200,
+   "note_contains": "Registrar"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 5925-5935 (German Studies major: 'a minimum of 5 in German'; German minor 'a minimum of 4 in German'); line 542",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "AST 166",
+    "BIO 165",
+    "ENG 178",
+    "FY 101",
+    "GER 115",
+    "GER 116",
+    "GER 217",
+    "GER 218",
+    "GER 245",
+    "GER 248",
+    "GER 322",
+    "GER 345",
+    "GER 348",
+    "GER 471",
+    "HFA 096",
+    "HIS 354",
+    "INS 161",
+    "PHI 163",
+    "PHI 224",
+    "PHI 325",
+    "PSY 162",
+    "THS 173"
+   ],
+   "free_courses": 14.25
+  },
+  "verdict": "DISAGREE",
+  "mismatch": [
+   "status 200 not in [400]"
+  ],
+  "known_failure": true,
+  "explanation": "Planner reading, needs a Registrar ruling: minors/german-minor.json not_with_majors lists only german-ba, so the German minor (min. 4 GER courses) is allowed with German Studies (min. 5 GER courses), catalogue lines 5925-5935 and line 542. Same caveat as disc-math-stats.",
+  "decision": "Owner 2026-12-14: allow for now, with a note on the plan that the Registrar must confirm; question added to docs/registrar-questions.md."
+ },
+ {
+  "id": "allow-latin-minor-classics",
+  "why": "Latin minor with Classical Studies (Language and Literature): allowed, but no Latin course beyond the major's required ones may be shared",
+  "input": {
+   "major": "classical-studies-ba",
+   "track": "Classics: Language and Literature",
+   "minors": [
+    "latin-minor"
+   ]
+  },
+  "expect": {
+   "status": 200,
+   "max_shared": {
+    "minor": "latin-minor",
+    "n": 0,
+    "with": "major",
+    "exempt_major_required": true
+   }
+  },
+  "source": "data/2026-27/minors/latin-minor.json quote (catalogue p.137): 'With the exception of courses specifically required for a student's major, no other Latin course may be counted both toward this minor and toward the student's major itself.'",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTD 171",
+    "AST 166",
+    "BIO 165",
+    "CLA 252",
+    "CLA 401",
+    "CLA 471",
+    "CLA 499",
+    "CLA 901",
+    "CLA 902",
+    "CLA 903",
+    "CLA 904",
+    "ENG 175",
+    "FY 101",
+    "GRE 115",
+    "GRE 116",
+    "GRE 217",
+    "GRE 218",
+    "GRE 323",
+    "GRE 324",
+    "HFA 096",
+    "INS 161",
+    "LAT 115",
+    "LAT 116",
+    "LAT 217",
+    "LAT 218",
+    "LAT 321",
+    "PHI 165",
+    "PSY 164",
+    "THS 173"
+   ],
+   "free_courses": 7.75
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "allow-busn-eco-minor",
+  "why": "Economics minor with Business (Finance): different discipline; minor shares ECO 113/114 with the major so needs 3 unique",
+  "input": {
+   "major": "business-ba",
+   "track": "Finance",
+   "minors": [
+    "economics-minor"
+   ]
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 549-551 ('3 courses for a minor must be unique')",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "AST 166",
+    "BUSN 211",
+    "BUSN 215",
+    "BUSN 323",
+    "BUSN 325",
+    "BUSN 327",
+    "BUSN 329",
+    "BUSN 335",
+    "BUSN 351",
+    "BUSN 411",
+    "ECO 113",
+    "ECO 114",
+    "ECO 161",
+    "ECO 213",
+    "ECO 234",
+    "ECO 321",
+    "ENG 246",
+    "FY 101",
+    "HFA 096",
+    "INS 161",
+    "MAT 101",
+    "MAT 113",
+    "MAT 217",
+    "PHI 165",
+    "SPA 115",
+    "SPA 116",
+    "THR 115",
+    "THS 173"
+   ],
+   "free_courses": 8.75
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "minor-twice",
+  "why": "The same minor chosen twice",
+  "input": {
+   "major": "economics-ba",
+   "minors": [
+    "history-minor",
+    "history-minor"
+   ]
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "twice"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt line 549-550: 'up to two minors' (two different programs)",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "The same minor was chosen twice."
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "three-minors",
+  "why": "Three minors",
+  "input": {
+   "major": "economics-ba",
+   "minors": [
+    "history-minor",
+    "english-minor",
+    "philosophy-minor"
+   ]
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "up to two minors"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 549-550: 'as well as up to two minors'",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "The catalogue allows up to two minors."
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "minor-as-string",
+  "why": "One minor sent as a plain string (the POST API passes JSON through unchanged)",
+  "input": {
+   "major": "economics-ba",
+   "minors": "history-minor"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_include": []
+  },
+  "source": "api/_common.py line 188 ('if isinstance(minors, str): minors = [minors]') shows the intent to accept a string; api/plan.py passes p.get('minors') as sent",
+  "confidence": "inferred",
+  "actual": {
+   "status": 400,
+   "error": "The catalogue allows up to two minors."
+  },
+  "verdict": "DISAGREE",
+  "mismatch": [
+   "status 400 not in [200]"
+  ],
+  "known_failure": true,
+  "explanation": "Planner bug in api/_common.py lines 187-188: the list comprehension on line 187 runs before the string check on line 188, so minors='history-minor' becomes 13 single letters and is refused with 'The catalogue allows up to two minors.' (api/plan.py passes p.get('minors') unchanged from a JSON POST). Swapping the two lines fixes it."
+ },
+ {
+  "id": "five-programs",
+  "why": "Two majors + two minors + certificate (the most programs the catalogue allows)",
+  "input": {
+   "major": "sociology-ba",
+   "major2": "political-science-ba",
+   "minors": [
+    "creative-writing-minor",
+    "journalism-minor"
+   ],
+   "certificate": "social-justice-leadership-certificate"
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true,
+   "plan_must_include": [
+    "SJ 161",
+    "SJ 257",
+    "SJ 402",
+    "SJ 403"
+   ],
+   "max_shared": {
+    "minor": "creative-writing-minor",
+    "n": 1,
+    "with": "any",
+    "exempt_major_required": false
+   }
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 549-551; data/2026-27/catalogue-2026-27.txt lines 4313-4318 (Creative Writing: 'No more than one course may be counted toward both a major and a minor or towards any two minors'); certificate lines 8237-8238",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "AST 166",
+    "BIO 165",
+    "COM 246",
+    "COM 251",
+    "COM 342",
+    "COM 350",
+    "COM 357",
+    "ECO 234",
+    "ENG 252",
+    "ENG 336",
+    "ENG 343",
+    "FRE 115",
+    "FRE 116",
+    "FY 101",
+    "HFA 096",
+    "PHI 264",
+    "PLS 161",
+    "PLS 225",
+    "PLS 231",
+    "PLS 232",
+    "PLS 235",
+    "PLS 239",
+    "PLS 322",
+    "PLS 325",
+    "PLS 326",
+    "PLS 461",
+    "SJ 161",
+    "SJ 257",
+    "SJ 402",
+    "SJ 403",
+    "SOC 164",
+    "SOC 216",
+    "SOC 228",
+    "SOC 235",
+    "SOC 318",
+    "SOC 320",
+    "SOC 330",
+    "SOC 336",
+    "SOC 338",
+    "SOC 461",
+    "THR 345",
+    "THS 111"
+   ],
+   "free_courses": -5.75
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "four-programs-humanities",
+  "why": "Two majors + two minors, no certificate",
+  "input": {
+   "major": "history-ba",
+   "major2": "english-ba",
+   "track2": "Literary Studies",
+   "minors": [
+    "film-studies-minor",
+    "philosophy-minor"
+   ]
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 549-551",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "BIO 165",
+    "COM 164",
+    "COM 243",
+    "ENG 186",
+    "ENG 240",
+    "ENG 243",
+    "ENG 244",
+    "ENG 245",
+    "ENG 246",
+    "ENG 251",
+    "ENG 354",
+    "ENG 461",
+    "ENG 471",
+    "FRE 115",
+    "FRE 116",
+    "FRE 222",
+    "FY 101",
+    "GER 222",
+    "HFA 096",
+    "HIS 217",
+    "HIS 229",
+    "HIS 230",
+    "HIS 234",
+    "HIS 242",
+    "HIS 264",
+    "HIS 266",
+    "HIS 372",
+    "HIS 471",
+    "PHI 222",
+    "PHI 224",
+    "PHI 225",
+    "PHI 234",
+    "PHI 264",
+    "PSY 162",
+    "THR 115"
+   ],
+   "free_courses": 1.25
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "overlap-ds-stats",
+  "why": "Statistics minor whose five named courses are ALL required by Data Science: 3 extra unique courses needed",
+  "input": {
+   "major": "data-science-ba",
+   "minors": [
+    "statistics-minor"
+   ],
+   "math": "calc"
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 549-553 ('...will be expected to complete sufficient extra coursework'); Data Science requires MAT 121,122,217,327,337 (line 4349ff; majors-auto/data-science-ba.json)",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTD 171",
+    "BIO 165",
+    "CS 220",
+    "CS 223",
+    "CS 229",
+    "CS 315",
+    "CS 362",
+    "DSCI 110",
+    "DSCI 471",
+    "EDU 221",
+    "ENG 181",
+    "FY 101",
+    "HFA 096",
+    "INS 161",
+    "MAT 121",
+    "MAT 122",
+    "MAT 217",
+    "MAT 221",
+    "MAT 224",
+    "MAT 243",
+    "MAT 324",
+    "MAT 327",
+    "MAT 337",
+    "PHI 165",
+    "SPA 115",
+    "SPA 116",
+    "THS 173"
+   ],
+   "free_courses": 9.25
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "overlap-ds-mathminor",
+  "why": "Mathematics minor with Data Science (121, 122, 224, 327 shared)",
+  "input": {
+   "major": "data-science-ba",
+   "minors": [
+    "mathematics-minor"
+   ],
+   "math": "calc"
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 549-553, 6938-6940",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ANTH 162",
+    "CS 220",
+    "CS 223",
+    "CS 229",
+    "CS 315",
+    "CS 362",
+    "DSCI 110",
+    "DSCI 471",
+    "EDU 221",
+    "ENG 178",
+    "FY 101",
+    "HFA 096",
+    "MAT 121",
+    "MAT 122",
+    "MAT 217",
+    "MAT 221",
+    "MAT 224",
+    "MAT 243",
+    "MAT 324",
+    "MAT 327",
+    "MAT 337",
+    "PHI 165",
+    "PHY 161",
+    "SPA 115",
+    "SPA 116",
+    "THR 115",
+    "THS 173"
+   ],
+   "free_courses": 9.25
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "overlap-phys-mathminor",
+  "why": "Mathematics minor with Physics (MAT 121, 122 are physics cognates)",
+  "input": {
+   "major": "physics-ba",
+   "minors": [
+    "mathematics-minor"
+   ],
+   "math": "calc"
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 549-551, 7592-7595",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTD 171",
+    "BIO 165",
+    "EDU 221",
+    "ENG 178",
+    "FY 101",
+    "HFA 096",
+    "INS 161",
+    "MAT 121",
+    "MAT 122",
+    "MAT 221",
+    "MAT 224",
+    "MAT 243",
+    "PHI 165",
+    "PHY 162",
+    "PHY 186",
+    "PHY 225",
+    "PHY 245",
+    "PHY 301",
+    "PHY 320",
+    "PHY 331",
+    "PHY 332",
+    "PHY 340",
+    "PHY 432",
+    "PHY 471",
+    "PHY 499",
+    "SPA 115",
+    "SPA 116",
+    "THS 173"
+   ],
+   "free_courses": 8.75
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "overlap-eco-stats",
+  "why": "Statistics minor with Economics: MAT 217 can serve both",
+  "input": {
+   "major": "economics-ba",
+   "minors": [
+    "statistics-minor"
+   ]
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true,
+   "plan_must_include": [
+    "MAT 121",
+    "MAT 122",
+    "MAT 217",
+    "MAT 327",
+    "MAT 337"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt line 6942 (all five named courses required for the minor)",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTD 171",
+    "AST 166",
+    "ECO 113",
+    "ECO 114",
+    "ECO 161",
+    "ECO 213",
+    "ECO 214",
+    "ECO 221",
+    "ECO 224",
+    "ECO 234",
+    "ECO 321",
+    "ECO 461",
+    "ENG 172",
+    "FY 101",
+    "HFA 096",
+    "INS 161",
+    "MAT 101",
+    "MAT 113",
+    "MAT 121",
+    "MAT 122",
+    "MAT 217",
+    "MAT 327",
+    "MAT 337",
+    "PHI 165",
+    "SPA 115",
+    "SPA 116",
+    "THS 173"
+   ],
+   "free_courses": 9.75
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "overlap-geochem-chemminor",
+  "why": "Chemistry minor with the Geochemistry track, which requires five CHE courses",
+  "input": {
+   "major": "environmental-science-ba",
+   "track": "Geochemistry",
+   "minors": [
+    "chemistry-minor"
+   ]
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 549-553",
+  "confidence": "certain",
+  "actual": {
+   "status": 500,
+   "error": "The planner could not solve this major.",
+   "detail": "AssertionError: Infeasible"
+  },
+  "verdict": "DISAGREE",
+  "mismatch": [
+   "status 500 not in [200]"
+  ],
+  "known_failure": true,
+  "explanation": "Planner bug in engine/optimize.py lines 480-503: 'extra coursework' courses are drawn only from courses NOT in the minor's own option list, but the Chemistry minor's 'any one other 300-level' slot names the whole CHE department, so no CHE course can be an extra. Geochemistry requires all five named minor courses plus a 300-level CHE, leaving at most 1 unique minor course; the solver proves infeasible and the API returns a generic 500 'could not solve'. Catalogue lines 551-553 say the student completes extra coursework, so a plan with two more CHE courses should be shown."
+ },
+ {
+  "id": "overlap-cw-track-cwminor",
+  "why": "Creative Writing minor with the English Creative Writing track: at most ONE shared course, even a major-required one",
+  "input": {
+   "major": "english-ba",
+   "track": "Creative Writing",
+   "minors": [
+    "creative-writing-minor"
+   ]
+  },
+  "expect": {
+   "status": 200,
+   "max_shared": {
+    "minor": "creative-writing-minor",
+    "n": 1,
+    "with": "any",
+    "exempt_major_required": false
+   }
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 4313-4318: 'No more than one course may be counted toward both a major and a minor or towards any two minors.'",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "AST 166",
+    "BIO 165",
+    "COM 246",
+    "COM 251",
+    "ENG 186",
+    "ENG 243",
+    "ENG 246",
+    "ENG 247",
+    "ENG 252",
+    "ENG 253",
+    "ENG 322",
+    "ENG 336",
+    "ENG 343",
+    "ENG 355",
+    "ENG 471",
+    "FY 101",
+    "HFA 096",
+    "HIS 172",
+    "INS 161",
+    "PHI 165",
+    "PSY 162",
+    "SPA 115",
+    "SPA 116",
+    "THR 345"
+   ],
+   "free_courses": 12.25
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "overlap-sportsmedia-journalism",
+  "why": "Journalism minor with Communication Sports and Media (COM 251, 351, 357 shared)",
+  "input": {
+   "major": "communication-ba",
+   "track": "Sports and Media",
+   "minors": [
+    "journalism-minor"
+   ]
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 549-551; Journalism minor line 6696ff",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "AST 166",
+    "BIO 165",
+    "COM 212",
+    "COM 240",
+    "COM 243",
+    "COM 251",
+    "COM 319",
+    "COM 330",
+    "COM 342",
+    "COM 346",
+    "COM 350",
+    "COM 351",
+    "COM 352",
+    "COM 357",
+    "COM 463",
+    "ENG 175",
+    "ENG 186",
+    "FY 101",
+    "HFA 096",
+    "HIS 172",
+    "PHI 165",
+    "PSY 162",
+    "SPA 115",
+    "SPA 116"
+   ],
+   "free_courses": 12.25
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "overlap-two-minors-cw-journalism",
+  "why": "Creative Writing and Journalism minors together (COM 251, COM 246, ENG 252/253 on both lists)",
+  "input": {
+   "major": "economics-ba",
+   "minors": [
+    "creative-writing-minor",
+    "journalism-minor"
+   ]
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true,
+   "max_shared": {
+    "minor": "creative-writing-minor",
+    "n": 1,
+    "with": "any",
+    "exempt_major_required": false
+   }
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 4313-4318 ('...or towards any two minors'); lines 549-551",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "BIO 165",
+    "BUSN 323",
+    "COM 251",
+    "COM 342",
+    "COM 350",
+    "COM 357",
+    "ECO 113",
+    "ECO 114",
+    "ECO 161",
+    "ECO 213",
+    "ECO 214",
+    "ECO 221",
+    "ECO 224",
+    "ECO 234",
+    "ECO 461",
+    "ENG 252",
+    "ENG 253",
+    "ENG 322",
+    "ENG 343",
+    "FY 101",
+    "HFA 096",
+    "MAT 101",
+    "MAT 113",
+    "MAT 217",
+    "PHI 165",
+    "SPA 115",
+    "SPA 116",
+    "THR 345",
+    "THS 239"
+   ],
+   "free_courses": 7.75
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "overlap-two-art-minors",
+  "why": "Art and Design minors together (both list ARTD 171)",
+  "input": {
+   "major": "history-ba",
+   "minors": [
+    "art-minor",
+    "design-minor"
+   ]
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 549-551; minors/art-minor.json and design-minor.json (p.58)",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTD 126",
+    "ARTD 171",
+    "ARTD 172",
+    "ARTD 210",
+    "ARTD 224",
+    "ARTD 310",
+    "ARTD 410",
+    "AST 166",
+    "BIO 165",
+    "COM 164",
+    "COM 242",
+    "FY 101",
+    "HFA 096",
+    "HIS 217",
+    "HIS 231",
+    "HIS 232",
+    "HIS 242",
+    "HIS 264",
+    "HIS 266",
+    "HIS 334",
+    "HIS 372",
+    "HIS 471",
+    "PHI 167",
+    "PSY 162",
+    "SPA 115",
+    "SPA 116",
+    "THR 115",
+    "THS 173"
+   ],
+   "free_courses": 8.25
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "overlap-archaeology-classics",
+  "why": "Archaeology minor with Classics: Archaeology and History (CLA 228 may be major-required)",
+  "input": {
+   "major": "classical-studies-ba",
+   "track": "Classics: Archaeology and History",
+   "minors": [
+    "archaeology-minor"
+   ]
+  },
+  "expect": {
+   "status": 200,
+   "max_shared": {
+    "minor": "archaeology-minor",
+    "n": 1,
+    "with": "any",
+    "exempt_major_required": true
+   }
+  },
+  "source": "data/2026-27/minors/archaeology-minor.json quote (catalogue p.57): 'Except for courses specifically required for the student's major, no more than one of these courses may be counted toward this minor and either a major or another minor.'",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ANTH 162",
+    "ARTH 210",
+    "ARTH 335",
+    "AST 166",
+    "BIO 165",
+    "CLA 228",
+    "CLA 251",
+    "CLA 401",
+    "CLA 471",
+    "CLA 499",
+    "CLA 901",
+    "CLA 902",
+    "CLA 903",
+    "CLA 904",
+    "CLA 905",
+    "FY 101",
+    "GEO 167",
+    "GRE 115",
+    "GRE 116",
+    "GRE 217",
+    "GRE 218",
+    "HFA 096",
+    "PHI 165",
+    "THR 115",
+    "THS 173"
+   ],
+   "free_courses": 11.75
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "overlap-asian-history",
+  "why": "Asian Studies minor with History",
+  "input": {
+   "major": "history-ba",
+   "minors": [
+    "asian-studies-minor"
+   ]
+  },
+  "expect": {
+   "status": 200,
+   "max_shared": {
+    "minor": "asian-studies-minor",
+    "n": 1,
+    "with": "any",
+    "exempt_major_required": true
+   }
+  },
+  "source": "data/2026-27/minors/asian-studies-minor.json quote: 'no more than one course may be counted toward both a major and a minor or to any two minors'",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTH 111",
+    "ARTH 210",
+    "AST 166",
+    "BIO 165",
+    "COM 161",
+    "COM 164",
+    "FY 101",
+    "HFA 096",
+    "HIS 217",
+    "HIS 232",
+    "HIS 242",
+    "HIS 252",
+    "HIS 264",
+    "HIS 266",
+    "HIS 334",
+    "HIS 362",
+    "HIS 372",
+    "HIS 471",
+    "PHI 222",
+    "PSY 162",
+    "SPA 115",
+    "SPA 116",
+    "THS 173"
+   ],
+   "free_courses": 13.25
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "overlap-greek-classics",
+  "why": "Greek minor with Classical Studies (Language and Literature): no Greek course shared beyond major-required ones",
+  "input": {
+   "major": "classical-studies-ba",
+   "track": "Classics: Language and Literature",
+   "minors": [
+    "greek-minor"
+   ]
+  },
+  "expect": {
+   "status": 200,
+   "max_shared": {
+    "minor": "greek-minor",
+    "n": 0,
+    "with": "major",
+    "exempt_major_required": true
+   }
+  },
+  "source": "data/2026-27/minors/greek-minor.json quote (catalogue p.122)",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ANTH 162",
+    "AST 166",
+    "BIO 165",
+    "CLA 252",
+    "CLA 401",
+    "CLA 471",
+    "CLA 499",
+    "CLA 901",
+    "CLA 902",
+    "CLA 903",
+    "CLA 904",
+    "ENG 181",
+    "FY 101",
+    "GRE 115",
+    "GRE 116",
+    "GRE 217",
+    "GRE 218",
+    "GRE 323",
+    "GRE 324",
+    "HFA 096",
+    "LAT 115",
+    "LAT 116",
+    "LAT 217",
+    "LAT 218",
+    "LAT 321",
+    "PHI 165",
+    "PSY 162",
+    "THR 115",
+    "THS 173"
+   ],
+   "free_courses": 7.75
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "overlap-gender-sociology",
+  "why": "Gender Studies minor with Sociology: one shared course at most",
+  "input": {
+   "major": "sociology-ba",
+   "minors": [
+    "gender-studies-minor"
+   ]
+  },
+  "expect": {
+   "status": 200,
+   "max_shared": {
+    "minor": "gender-studies-minor",
+    "n": 1,
+    "with": "any",
+    "exempt_major_required": false
+   }
+  },
+  "source": "data/2026-27/minors/gender-studies-minor.json quote: 'No more than one course may be counted toward both a major and a minor or toward any two minors.'",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTD 171",
+    "AST 166",
+    "BIO 165",
+    "COM 323",
+    "EDU 221",
+    "ENG 186",
+    "ENG 326",
+    "FY 101",
+    "GNDS 111",
+    "HFA 096",
+    "HIS 229",
+    "PHI 167",
+    "PSY 164",
+    "SOC 164",
+    "SOC 228",
+    "SOC 241",
+    "SOC 318",
+    "SOC 320",
+    "SOC 328",
+    "SOC 330",
+    "SOC 336",
+    "SOC 338",
+    "SOC 461",
+    "SPA 115",
+    "SPA 116",
+    "THS 227"
+   ],
+   "free_courses": 10.25
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "overlap-theo-worldrel-minors",
+  "why": "Theological Studies and World Religions minors together with Philosophy",
+  "input": {
+   "major": "philosophy-ba",
+   "minors": [
+    "theological-studies-minor",
+    "world-religions-minor"
+   ]
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 549-551",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ANTH 162",
+    "ANTH 316",
+    "ANTH 333",
+    "BIO 165",
+    "ENG 175",
+    "FY 101",
+    "HFA 096",
+    "PHI 163",
+    "PHI 222",
+    "PHI 224",
+    "PHI 225",
+    "PHI 226",
+    "PHI 234",
+    "PHI 264",
+    "PHI 351",
+    "PHI 457",
+    "PSY 164",
+    "SPA 115",
+    "SPA 116",
+    "THR 115",
+    "THS 112",
+    "THS 173",
+    "THS 226",
+    "THS 237",
+    "THS 239",
+    "THS 331"
+   ],
+   "free_courses": 10.25
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "cert-eco-busn",
+  "why": "Certificate with an Economics + Business double major",
+  "input": {
+   "major": "economics-ba",
+   "major2": "business-ba",
+   "track2": "Management",
+   "certificate": "social-justice-leadership-certificate"
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true,
+   "plan_must_include": [
+    "SJ 161",
+    "SJ 257",
+    "SJ 402",
+    "SJ 403"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 8237-8238: 'SJ 161, 257, 402 and 403' required; lines 549-551",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "BIO 165",
+    "BUSN 211",
+    "BUSN 215",
+    "BUSN 323",
+    "BUSN 325",
+    "BUSN 327",
+    "BUSN 328",
+    "BUSN 335",
+    "BUSN 351",
+    "BUSN 411",
+    "COM 319",
+    "ECO 113",
+    "ECO 114",
+    "ECO 161",
+    "ECO 213",
+    "ECO 214",
+    "ECO 221",
+    "ECO 224",
+    "ECO 234",
+    "ECO 461",
+    "ENG 182",
+    "FRE 115",
+    "FRE 116",
+    "FY 101",
+    "HFA 096",
+    "HIS 172",
+    "MAT 101",
+    "MAT 113",
+    "MAT 217",
+    "PHI 264",
+    "SJ 161",
+    "SJ 257",
+    "SJ 402",
+    "SJ 403",
+    "THR 115",
+    "THS 111"
+   ],
+   "free_courses": 0.75
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "cert-secondary-history",
+  "why": "Certificate with Secondary Education + History",
+  "input": {
+   "major": "education-secondary-ba",
+   "track": "5-12 licensure",
+   "major2": "history-ba",
+   "certificate": "social-justice-leadership-certificate"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "SJ 161",
+    "SJ 257",
+    "SJ 402",
+    "SJ 403",
+    "EDU 338"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 8237-8238; data/2026-27/double-majors.json secondary_methods (EDU 338 Social Studies for history)",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTD 171",
+    "AST 166",
+    "BIO 165",
+    "EDU 203",
+    "EDU 221",
+    "EDU 226",
+    "EDU 231",
+    "EDU 241",
+    "EDU 252",
+    "EDU 255",
+    "EDU 312",
+    "EDU 314",
+    "EDU 315",
+    "EDU 338",
+    "EDU 403",
+    "EDU 455",
+    "EDU 461",
+    "EDU 499",
+    "ENG 178",
+    "FRE 115",
+    "FRE 116",
+    "FY 101",
+    "HFA 096",
+    "HIS 223",
+    "HIS 224",
+    "HIS 226",
+    "HIS 229",
+    "HIS 232",
+    "HIS 264",
+    "HIS 334",
+    "HIS 372",
+    "HIS 471",
+    "PHI 264",
+    "PSY 111",
+    "PSY 164",
+    "PSY 244",
+    "SJ 161",
+    "SJ 257",
+    "SJ 402",
+    "SJ 403",
+    "THS 111"
+   ],
+   "free_courses": -6.75
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "cert-sustainability",
+  "why": "Certificate with Sustainability Studies, which itself requires SJ 161",
+  "input": {
+   "major": "sustainability-studies-ba",
+   "certificate": "social-justice-leadership-certificate"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "SJ 161",
+    "SJ 257",
+    "SJ 402",
+    "SJ 403"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 8237-8238; majors-auto/sustainability-studies-ba.json slot 61 (SJ 161)",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTD 224",
+    "BIO 161",
+    "ECO 224",
+    "EDU 221",
+    "ENV 265",
+    "FY 101",
+    "GEO 235",
+    "GER 115",
+    "GER 116",
+    "HFA 096",
+    "PHI 264",
+    "PLS 239",
+    "SJ 161",
+    "SJ 257",
+    "SJ 402",
+    "SJ 403",
+    "SOC 164",
+    "SOC 238",
+    "SOC 338",
+    "SUST 457",
+    "THR 115",
+    "THS 237"
+   ],
+   "free_courses": 14.25
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "cert-bs",
+  "why": "Certificate with a BS major ('completion of a liberal arts major')",
+  "input": {
+   "major": "biology-bs",
+   "certificate": "social-justice-leadership-certificate"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "SJ 161",
+    "SJ 257",
+    "SJ 402",
+    "SJ 403"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 8244-8245 ('completion of a liberal arts major'); a Hanover BS is a liberal-arts college degree",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTD 171",
+    "BIO 161",
+    "BIO 185",
+    "BIO 221",
+    "BIO 223",
+    "BIO 227",
+    "BIO 231",
+    "BIO 234",
+    "BIO 235",
+    "BIO 314",
+    "BIO 336",
+    "BIO 462",
+    "CHE 161",
+    "CHE 185",
+    "CHE 221",
+    "CHE 222",
+    "CHE 341",
+    "CHE 342",
+    "ENG 182",
+    "FRE 115",
+    "FRE 116",
+    "FY 101",
+    "HFA 096",
+    "HIS 172",
+    "INS 161",
+    "MAT 101",
+    "MAT 113",
+    "MAT 121",
+    "PHI 264",
+    "SJ 161",
+    "SJ 257",
+    "SJ 402",
+    "SJ 403",
+    "THS 239"
+   ],
+   "free_courses": 2.75
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "cert-unknown",
+  "why": "Unknown certificate id",
+  "input": {
+   "major": "economics-ba",
+   "certificate": "data-analytics-certificate"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "Unknown certificate"
+  },
+  "source": "api/_common.py lines 203-205; only one certificate in data/2026-27/certificates/",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "Unknown certificate 'data-analytics-certificate'. Valid certificates: ['social-justice-leadership-certificate']"
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "theses-eng-his",
+  "why": "English + History: two theses (ENG 471, HIS 471) both offered in Fall",
+  "input": {
+   "major": "english-ba",
+   "track": "Literary Studies",
+   "major2": "history-ba"
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 389-390 (a culminating experience in each major); data/2026-27/rulings.md 'Two Senior Theses' (Dec 5 2026)",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTD 171",
+    "AST 166",
+    "BIO 165",
+    "COM 164",
+    "ENG 186",
+    "ENG 240",
+    "ENG 243",
+    "ENG 245",
+    "ENG 246",
+    "ENG 247",
+    "ENG 251",
+    "ENG 354",
+    "ENG 461",
+    "ENG 471",
+    "FY 101",
+    "HFA 096",
+    "HIS 230",
+    "HIS 231",
+    "HIS 232",
+    "HIS 242",
+    "HIS 264",
+    "HIS 266",
+    "HIS 334",
+    "HIS 372",
+    "HIS 471",
+    "PHI 167",
+    "PSY 164",
+    "SPA 115",
+    "SPA 116"
+   ],
+   "free_courses": 7.25
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "nursing-kip-minor",
+  "why": "Nursing requires KIP 162/186, which are 'not open to students with prior credit in KIP 215 or KIP 230' (the KIP minor's courses)",
+  "input": {
+   "major": "nursing-bs",
+   "minors": [
+    "kinesiology-integrative-physiology-minor"
+   ]
+  },
+  "expect": {
+   "status_in": [
+    200,
+    422
+   ],
+   "error_or_note_contains": "KIP"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 6743, 6749 (an order rule: 162/186 before 215/230 is allowed); either a plan with that order or a clear refusal, never 'could not solve'",
+  "confidence": "inferred",
+  "actual": {
+   "status": 500,
+   "error": "The planner could not solve this major.",
+   "detail": "AssertionError: Infeasible"
+  },
+  "verdict": "DISAGREE",
+  "mismatch": [
+   "status 500 not in [200, 422]"
+  ],
+  "known_failure": true,
+  "explanation": "Planner bug (status): exclusions.json reads KIP 162/186 'Not open to students with prior credit in KIP 215 or KIP 230' (catalogue lines 6743, 6749) as 'never both', so Nursing + the KIP minor is infeasible, and run_plan has no 422 branch for a single major with a minor (api/_common.py lines 292-301), so the student sees a generic 500 'could not solve'. Either plan 162/186 before 215/230 (literal order reading) or refuse with the reason; which reading is right is a question for the Nursing/KIP department.",
+  "decision": "Owner 2026-12-14: never a 500. Plan it, or refuse with a 422 naming the KIP 215/230 rule; add the question to docs/registrar-questions.md."
+ },
+ {
+  "id": "math-ds-double",
+  "why": "Mathematics + Data Science: heavy overlap (MAT 121,122,224,327,337, CS 220)",
+  "input": {
+   "major": "mathematics-ba",
+   "major2": "data-science-ba",
+   "math": "calc"
+  },
+  "expect": {
+   "status": [
+    200,
+    422
+   ],
+   "unique_rule": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 549-553 (each major 7 unique; extra coursework expected rather than a bar)",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "CS 220",
+    "CS 223",
+    "CS 229",
+    "CS 315",
+    "CS 362",
+    "DSCI 110",
+    "DSCI 471",
+    "EDU 221",
+    "ENG 181",
+    "FY 101",
+    "HFA 096",
+    "INS 161",
+    "MAT 121",
+    "MAT 122",
+    "MAT 217",
+    "MAT 220",
+    "MAT 221",
+    "MAT 224",
+    "MAT 311",
+    "MAT 324",
+    "MAT 327",
+    "MAT 337",
+    "MAT 343",
+    "MAT 461",
+    "MAT 496",
+    "PHI 165",
+    "PHY 162",
+    "SPA 115",
+    "SPA 116",
+    "THR 115",
+    "THS 173"
+   ],
+   "free_courses": 6.0
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "cs-ds-double",
+  "why": "Computer Science + Data Science (CS 220, 223, 229/328 shared)",
+  "input": {
+   "major": "computer-science-ba",
+   "major2": "data-science-ba",
+   "math": "calc"
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 549-553",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTH 111",
+    "COM 164",
+    "CS 220",
+    "CS 223",
+    "CS 229",
+    "CS 231",
+    "CS 315",
+    "CS 321",
+    "CS 327",
+    "CS 340",
+    "CS 345",
+    "CS 362",
+    "CS 461",
+    "CS 497",
+    "DSCI 110",
+    "DSCI 471",
+    "EDU 221",
+    "ENG 181",
+    "FY 101",
+    "HFA 096",
+    "MAT 121",
+    "MAT 122",
+    "MAT 217",
+    "MAT 224",
+    "MAT 243",
+    "MAT 327",
+    "MAT 337",
+    "PHI 165",
+    "PHY 162",
+    "SPA 115",
+    "SPA 116",
+    "THS 173"
+   ],
+   "free_courses": 4.75
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "eco-busn-finance",
+  "why": "Economics + Business Finance: ECO 113/114 and a statistics course shared",
+  "input": {
+   "major": "economics-ba",
+   "major2": "business-ba",
+   "track2": "Finance"
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 549-553",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTH 111",
+    "AST 166",
+    "BUSN 211",
+    "BUSN 215",
+    "BUSN 323",
+    "BUSN 325",
+    "BUSN 327",
+    "BUSN 329",
+    "BUSN 335",
+    "BUSN 411",
+    "ECO 113",
+    "ECO 114",
+    "ECO 161",
+    "ECO 213",
+    "ECO 214",
+    "ECO 221",
+    "ECO 234",
+    "ECO 321",
+    "ECO 333",
+    "ECO 461",
+    "ENG 178",
+    "FY 101",
+    "HFA 096",
+    "HIS 172",
+    "MAT 101",
+    "MAT 113",
+    "MAT 217",
+    "PHI 165",
+    "SPA 115",
+    "SPA 116",
+    "THS 173"
+   ],
+   "free_courses": 5.75
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "secondary-not-approved",
+  "why": "Secondary Education with a content major not on the approved teaching list",
+  "input": {
+   "major": "education-secondary-ba",
+   "track": "5-12 licensure",
+   "major2": "sports-management-ba"
+  },
+  "expect": {
+   "status": 200,
+   "plan_text_contains": "not in the catalogue's list of approved teaching majors"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 9793-9797 (approved teaching majors list)",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTH 111",
+    "BIO 165",
+    "BUSN 211",
+    "BUSN 215",
+    "BUSN 325",
+    "BUSN 328",
+    "COM 319",
+    "EDU 203",
+    "EDU 221",
+    "EDU 226",
+    "EDU 231",
+    "EDU 241",
+    "EDU 252",
+    "EDU 255",
+    "EDU 312",
+    "EDU 314",
+    "EDU 315",
+    "EDU 333",
+    "EDU 403",
+    "EDU 455",
+    "EDU 461",
+    "EDU 499",
+    "ENG 172",
+    "FY 101",
+    "HFA 096",
+    "KIP 330",
+    "MAT 217",
+    "PHI 167",
+    "PSY 111",
+    "PSY 164",
+    "PSY 244",
+    "SMGT 216",
+    "SMGT 320",
+    "SMGT 332",
+    "SMGT 357",
+    "SMGT 412",
+    "SPA 115",
+    "SPA 116",
+    "THS 173"
+   ],
+   "free_courses": -4.75
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "secondary-not-approved-reversed",
+  "why": "Same pair with Secondary Education entered as the SECOND major: the warning must still print",
+  "input": {
+   "major": "sports-management-ba",
+   "major2": "education-secondary-ba",
+   "track2": "5-12 licensure"
+  },
+  "expect": {
+   "status": 200,
+   "plan_text_contains": "not in the catalogue's list of approved teaching majors"
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 9793-9797; the rule does not depend on which major is entered first",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTH 111",
+    "BIO 165",
+    "BUSN 211",
+    "BUSN 215",
+    "BUSN 325",
+    "COM 246",
+    "COM 319",
+    "EDU 203",
+    "EDU 221",
+    "EDU 226",
+    "EDU 231",
+    "EDU 241",
+    "EDU 252",
+    "EDU 255",
+    "EDU 312",
+    "EDU 314",
+    "EDU 315",
+    "EDU 333",
+    "EDU 403",
+    "EDU 455",
+    "EDU 461",
+    "EDU 499",
+    "ENG 172",
+    "FY 101",
+    "HFA 096",
+    "KIP 330",
+    "MAT 217",
+    "PHI 167",
+    "PSY 111",
+    "PSY 164",
+    "PSY 244",
+    "SMGT 216",
+    "SMGT 320",
+    "SMGT 332",
+    "SMGT 357",
+    "SMGT 412",
+    "SPA 115",
+    "SPA 116",
+    "THS 173"
+   ],
+   "free_courses": -4.75
+  },
+  "verdict": "DISAGREE",
+  "mismatch": [
+   "plan text lacks 'not in the catalogue's list of approved teaching majors'"
+  ],
+  "known_failure": true,
+  "explanation": "Planner bug: engine/optimize.py lines 1174-1178 print the TEACHING CONTENT MAJOR note (with the 'not in the catalogue's list of approved teaching majors' warning) only when education-secondary-ba is the FIRST major; entered second, a non-approved content major gets no warning (catalogue lines 9793-9797)."
+ },
+ {
+  "id": "secondary-math-mat339",
+  "why": "Secondary Education + Mathematics: Mathematics teaching candidates must take MAT 339; methods course EDU 335",
+  "input": {
+   "major": "education-secondary-ba",
+   "track": "5-12 licensure",
+   "major2": "mathematics-ba",
+   "math": "calc"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "MAT 339",
+    "EDU 335"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 6935-6936: 'Candidates for secondary teaching certification in Mathematics must include MAT 339.'",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTH 111",
+    "CHE 161",
+    "CS 220",
+    "EDU 203",
+    "EDU 221",
+    "EDU 226",
+    "EDU 231",
+    "EDU 241",
+    "EDU 252",
+    "EDU 255",
+    "EDU 312",
+    "EDU 314",
+    "EDU 315",
+    "EDU 335",
+    "EDU 403",
+    "EDU 455",
+    "EDU 461",
+    "EDU 499",
+    "ENG 181",
+    "FY 101",
+    "HFA 096",
+    "MAT 121",
+    "MAT 122",
+    "MAT 220",
+    "MAT 221",
+    "MAT 224",
+    "MAT 311",
+    "MAT 324",
+    "MAT 327",
+    "MAT 337",
+    "MAT 343",
+    "MAT 461",
+    "MAT 496",
+    "PHI 167",
+    "PSY 111",
+    "PSY 244",
+    "SPA 115",
+    "SPA 116",
+    "THS 173"
+   ],
+   "free_courses": -4.0
+  },
+  "verdict": "DISAGREE",
+  "mismatch": [
+   "plan lacks ['MAT 339']"
+  ],
+  "known_failure": true,
+  "explanation": "Planner gap (disclosed in the plan's own note, engine/optimize.py line 1178): catalogue lines 6935-6936 require MAT 339 for Mathematics teaching candidates, but the Secondary Education + Mathematics plan does not include MAT 339."
+ },
+ {
+  "id": "secondary-alone",
+  "why": "Secondary Education without its required content major",
+  "input": {
+   "major": "education-secondary-ba",
+   "track": "5-12 licensure"
+  },
+  "expect": {
+   "status": 200,
+   "field_equals": {
+    "requires_second_major": true
+   }
+  },
+  "source": "data/2026-27/majors-auto/education-secondary-ba.json unparsed 'Paired content major (required for certification)'; api/_common.py line 376",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTH 111",
+    "AST 166",
+    "BIO 165",
+    "EDU 203",
+    "EDU 221",
+    "EDU 226",
+    "EDU 231",
+    "EDU 241",
+    "EDU 252",
+    "EDU 255",
+    "EDU 312",
+    "EDU 314",
+    "EDU 315",
+    "EDU 333",
+    "EDU 403",
+    "EDU 455",
+    "EDU 461",
+    "EDU 499",
+    "ENG 178",
+    "FY 101",
+    "HFA 096",
+    "PHI 167",
+    "PSY 111",
+    "PSY 164",
+    "PSY 244",
+    "SPA 115",
+    "SPA 116",
+    "THS 173"
+   ],
+   "free_courses": 6.25
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "elem-with-second-major",
+  "why": "Elementary Education + a second major: the required minor is waived",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "history-ba"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_not_include": [
+    "MINOR 901"
+   ],
+   "field_equals": {
+    "needs_minor": false
+   }
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 4597-4598: minor required 'except for students who complete a second major or the Teaching Diverse Learners Program'",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "BIO 161",
+    "EDU 172",
+    "EDU 203",
+    "EDU 213",
+    "EDU 221",
+    "EDU 231",
+    "EDU 240",
+    "EDU 241",
+    "EDU 302",
+    "EDU 304",
+    "EDU 305",
+    "EDU 308",
+    "EDU 310",
+    "EDU 341",
+    "EDU 403",
+    "EDU 456",
+    "EDU 461",
+    "FY 101",
+    "HF 101",
+    "HF 105",
+    "HIS 226",
+    "HIS 229",
+    "HIS 230",
+    "HIS 232",
+    "HIS 333",
+    "HIS 336",
+    "HIS 337",
+    "HIS 372",
+    "HIS 471",
+    "MAT 212",
+    "PHI 167",
+    "PSY 111",
+    "PSY 164",
+    "PSY 247",
+    "SPA 115",
+    "SPA 116",
+    "THR 115",
+    "THS 173"
+   ],
+   "free_courses": -3.0
+  },
+  "verdict": "DISAGREE",
+  "mismatch": [
+   "needs_minor=True, expected False"
+  ],
+  "known_failure": true,
+  "explanation": "Planner bug in the API field: the plan itself drops the 5 minor places (no MINOR 901), but run_plan's needs_minor (api/_common.py line 381) checks only 'not minors' and ignores major2, so it reports needs_minor=True although catalogue lines 4597-4598 waive the minor for a second major.",
+  "expectation_fixed": "First run looked for the plan-text marker 'MINOR TO CHOOSE', which the plain-language notes no longer print (they say 'Minor to choose:' and hold MINOR 901-905). The case now checks the MINOR 901-905 places and the needs_minor field."
+ },
+ {
+  "id": "elem-alone",
+  "why": "Elementary Education K-6 alone: the required minor is held as 5 places",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure"
+  },
+  "expect": {
+   "status": 200,
+   "plan_text_contains": "Minor to choose",
+   "plan_must_include": [
+    "MINOR 901",
+    "MINOR 905"
+   ],
+   "field_equals": {
+    "needs_minor": true
+   }
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 4597-4598",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "BIO 161",
+    "EDU 172",
+    "EDU 203",
+    "EDU 213",
+    "EDU 221",
+    "EDU 231",
+    "EDU 240",
+    "EDU 241",
+    "EDU 302",
+    "EDU 304",
+    "EDU 305",
+    "EDU 308",
+    "EDU 310",
+    "EDU 341",
+    "EDU 403",
+    "EDU 456",
+    "EDU 461",
+    "ENG 182",
+    "FY 101",
+    "HF 101",
+    "HF 105",
+    "HIS 229",
+    "MAT 212",
+    "MINOR 901",
+    "MINOR 902",
+    "MINOR 903",
+    "MINOR 904",
+    "MINOR 905",
+    "PHI 167",
+    "PSY 111",
+    "PSY 164",
+    "PSY 247",
+    "SPA 115",
+    "SPA 116",
+    "THS 111"
+   ],
+   "free_courses": 0.0
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false,
+  "expectation_fixed": "First run looked for the plan-text marker 'MINOR TO CHOOSE', which the plain-language notes no longer print (they say 'Minor to choose:' and hold MINOR 901-905). The case now checks the MINOR 901-905 places and the needs_minor field."
+ },
+ {
+  "id": "math-basic-math-phys",
+  "why": "Mathematics + Physics at math placement 'basic': the right remedial chain before Calculus",
+  "input": {
+   "major": "mathematics-ba",
+   "major2": "physics-ba",
+   "math": "basic"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "MAT 101",
+    "MAT 113",
+    "MAT 121",
+    "MAT 122"
+   ],
+   "plan_must_not_include": []
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 6950-6958 (placement levels), 6966-6978 (MAT 113 prereq: MAT 101 or precalc placement; MAT 121 prereq: MAT 113 or calculus placement); courses not needed are not planned",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "CS 220",
+    "EDU 221",
+    "ENG 175",
+    "FY 101",
+    "HFA 096",
+    "INS 161",
+    "MAT 101",
+    "MAT 113",
+    "MAT 121",
+    "MAT 122",
+    "MAT 220",
+    "MAT 221",
+    "MAT 224",
+    "MAT 311",
+    "MAT 324",
+    "MAT 327",
+    "MAT 337",
+    "MAT 343",
+    "MAT 461",
+    "MAT 496",
+    "PHI 165",
+    "PHY 162",
+    "PHY 186",
+    "PHY 225",
+    "PHY 245",
+    "PHY 301",
+    "PHY 320",
+    "PHY 331",
+    "PHY 332",
+    "PHY 340",
+    "PHY 432",
+    "PHY 471",
+    "PHY 499",
+    "SPA 115",
+    "SPA 116",
+    "THR 115",
+    "THS 173"
+   ],
+   "free_courses": 1.0
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "math-precalc-math-phys",
+  "why": "Mathematics + Physics at math placement 'precalc': the right remedial chain before Calculus",
+  "input": {
+   "major": "mathematics-ba",
+   "major2": "physics-ba",
+   "math": "precalc"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "MAT 113",
+    "MAT 121",
+    "MAT 122"
+   ],
+   "plan_must_not_include": [
+    "MAT 101"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 6950-6958 (placement levels), 6966-6978 (MAT 113 prereq: MAT 101 or precalc placement; MAT 121 prereq: MAT 113 or calculus placement); courses not needed are not planned",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTD 171",
+    "COM 164",
+    "CS 220",
+    "ENG 186",
+    "ENG 244",
+    "FY 101",
+    "HFA 096",
+    "INS 161",
+    "MAT 113",
+    "MAT 121",
+    "MAT 122",
+    "MAT 220",
+    "MAT 221",
+    "MAT 224",
+    "MAT 311",
+    "MAT 324",
+    "MAT 327",
+    "MAT 337",
+    "MAT 343",
+    "MAT 461",
+    "MAT 496",
+    "PHI 165",
+    "PHY 162",
+    "PHY 186",
+    "PHY 225",
+    "PHY 245",
+    "PHY 301",
+    "PHY 320",
+    "PHY 331",
+    "PHY 332",
+    "PHY 340",
+    "PHY 432",
+    "PHY 471",
+    "PHY 499",
+    "SPA 115",
+    "SPA 116"
+   ],
+   "free_courses": 1.5
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "math-calc-math-phys",
+  "why": "Mathematics + Physics at math placement 'calc': the right remedial chain before Calculus",
+  "input": {
+   "major": "mathematics-ba",
+   "major2": "physics-ba",
+   "math": "calc"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "MAT 121",
+    "MAT 122"
+   ],
+   "plan_must_not_include": [
+    "MAT 101",
+    "MAT 113"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 6950-6958 (placement levels), 6966-6978 (MAT 113 prereq: MAT 101 or precalc placement; MAT 121 prereq: MAT 113 or calculus placement); courses not needed are not planned",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTD 171",
+    "COM 164",
+    "CS 220",
+    "ENG 186",
+    "ENG 244",
+    "FY 101",
+    "HFA 096",
+    "INS 161",
+    "MAT 121",
+    "MAT 122",
+    "MAT 220",
+    "MAT 221",
+    "MAT 224",
+    "MAT 311",
+    "MAT 324",
+    "MAT 327",
+    "MAT 337",
+    "MAT 343",
+    "MAT 461",
+    "MAT 496",
+    "PHI 165",
+    "PHY 162",
+    "PHY 186",
+    "PHY 225",
+    "PHY 245",
+    "PHY 301",
+    "PHY 320",
+    "PHY 331",
+    "PHY 332",
+    "PHY 340",
+    "PHY 432",
+    "PHY 471",
+    "PHY 499",
+    "SPA 115",
+    "SPA 116"
+   ],
+   "free_courses": 2.5
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "math-basic-eco-math",
+  "why": "Economics + Mathematics at basic placement",
+  "input": {
+   "major": "economics-ba",
+   "major2": "mathematics-ba",
+   "math": "basic"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "MAT 101",
+    "MAT 113",
+    "MAT 121"
+   ],
+   "unique_rule": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 6950-6978",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTD 171",
+    "AST 166",
+    "BUSN 323",
+    "CS 220",
+    "ECO 113",
+    "ECO 114",
+    "ECO 161",
+    "ECO 213",
+    "ECO 214",
+    "ECO 221",
+    "ECO 224",
+    "ECO 234",
+    "ECO 461",
+    "ENG 181",
+    "FY 101",
+    "HFA 096",
+    "HIS 162",
+    "MAT 101",
+    "MAT 113",
+    "MAT 121",
+    "MAT 122",
+    "MAT 217",
+    "MAT 220",
+    "MAT 221",
+    "MAT 224",
+    "MAT 311",
+    "MAT 324",
+    "MAT 327",
+    "MAT 337",
+    "MAT 343",
+    "MAT 461",
+    "MAT 496",
+    "PHI 165",
+    "SPA 115",
+    "SPA 116",
+    "THS 173"
+   ],
+   "free_courses": 1.5
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "math-precalc-chem-phys",
+  "why": "Chemistry + Physics at precalc placement",
+  "input": {
+   "major": "chemistry-ba",
+   "major2": "physics-ba",
+   "math": "precalc"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "MAT 113",
+    "MAT 121"
+   ],
+   "plan_must_not_include": [
+    "MAT 101"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 6966-6978",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "CHE 161",
+    "CHE 185",
+    "CHE 221",
+    "CHE 222",
+    "CHE 225",
+    "CHE 312",
+    "CHE 323",
+    "CHE 324",
+    "CHE 325",
+    "CHE 471",
+    "COM 164",
+    "ENG 172",
+    "FY 101",
+    "HFA 096",
+    "HIS 172",
+    "MAT 113",
+    "MAT 121",
+    "MAT 122",
+    "PHI 165",
+    "PHY 162",
+    "PHY 186",
+    "PHY 225",
+    "PHY 245",
+    "PHY 301",
+    "PHY 320",
+    "PHY 331",
+    "PHY 332",
+    "PHY 340",
+    "PHY 432",
+    "PHY 471",
+    "PHY 499",
+    "SPA 115",
+    "SPA 116",
+    "THR 115",
+    "THS 111"
+   ],
+   "free_courses": 1.75
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "math-calc-cs-math",
+  "why": "Computer Science + Mathematics at calculus placement",
+  "input": {
+   "major": "computer-science-ba",
+   "major2": "mathematics-ba",
+   "math": "calc"
+  },
+  "expect": {
+   "status": [
+    200,
+    422
+   ],
+   "plan_must_not_include": [
+    "MAT 101",
+    "MAT 113"
+   ],
+   "unique_rule": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 6966-6978; lines 549-553",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "AST 166",
+    "CS 220",
+    "CS 223",
+    "CS 231",
+    "CS 233",
+    "CS 315",
+    "CS 321",
+    "CS 327",
+    "CS 340",
+    "CS 345",
+    "CS 362",
+    "CS 461",
+    "CS 497",
+    "EDU 221",
+    "ENG 178",
+    "FY 101",
+    "HFA 096",
+    "INS 161",
+    "MAT 121",
+    "MAT 122",
+    "MAT 220",
+    "MAT 221",
+    "MAT 224",
+    "MAT 243",
+    "MAT 311",
+    "MAT 324",
+    "MAT 327",
+    "MAT 337",
+    "MAT 343",
+    "MAT 461",
+    "MAT 496",
+    "PHI 165",
+    "SPA 115",
+    "SPA 116",
+    "THR 115",
+    "THS 173"
+   ],
+   "free_courses": 1.5
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "math-invalid",
+  "why": "Math placement given as free text 'Calculus'",
+  "input": {
+   "major": "mathematics-ba",
+   "major2": "physics-ba",
+   "math": "Calculus"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "math must be one of"
+  },
+  "source": "api/_common.py lines 126-127 (MATH = basic, precalc, calc)",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "math must be one of ['basic', 'precalc', 'calc']"
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "entry-2026",
+  "why": "Two-major plan for a student entering Fall 2026",
+  "input": {
+   "major": "economics-ba",
+   "major2": "mathematics-ba",
+   "math": "calc",
+   "entry_year": 2026
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true
+  },
+  "source": "api/_common.py lines 185-186 (2022-2030 accepted); catalogue lines 549-553",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTD 171",
+    "AST 166",
+    "CS 220",
+    "ECO 113",
+    "ECO 114",
+    "ECO 161",
+    "ECO 213",
+    "ECO 214",
+    "ECO 221",
+    "ECO 224",
+    "ECO 234",
+    "ECO 321",
+    "ECO 461",
+    "ENG 175",
+    "FY 101",
+    "HFA 096",
+    "INS 161",
+    "MAT 121",
+    "MAT 122",
+    "MAT 217",
+    "MAT 220",
+    "MAT 221",
+    "MAT 224",
+    "MAT 311",
+    "MAT 324",
+    "MAT 327",
+    "MAT 337",
+    "MAT 343",
+    "MAT 461",
+    "MAT 496",
+    "PHI 165",
+    "SPA 115",
+    "SPA 116",
+    "THS 173"
+   ],
+   "free_courses": 3.0
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "entry-2027",
+  "why": "Two-major plan for a student entering Fall 2027",
+  "input": {
+   "major": "history-ba",
+   "major2": "english-ba",
+   "track2": "Literary Studies",
+   "entry_year": 2027
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true
+  },
+  "source": "api/_common.py lines 185-186 (2022-2030 accepted); catalogue lines 549-553",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTH 112",
+    "AST 166",
+    "BIO 165",
+    "ENG 186",
+    "ENG 240",
+    "ENG 243",
+    "ENG 244",
+    "ENG 246",
+    "ENG 247",
+    "ENG 251",
+    "ENG 354",
+    "ENG 461",
+    "ENG 471",
+    "FY 101",
+    "HFA 096",
+    "HIS 217",
+    "HIS 223",
+    "HIS 230",
+    "HIS 232",
+    "HIS 252",
+    "HIS 264",
+    "HIS 334",
+    "HIS 372",
+    "HIS 471",
+    "PHI 167",
+    "PSY 162",
+    "SOC 164",
+    "SPA 115",
+    "SPA 116"
+   ],
+   "free_courses": 7.25
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "entry-2028",
+  "why": "Two-major plan for a student entering Fall 2028",
+  "input": {
+   "major": "economics-ba",
+   "major2": "business-ba",
+   "track2": "Finance",
+   "minors": [
+    "statistics-minor"
+   ],
+   "entry_year": 2028
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true
+  },
+  "source": "api/_common.py lines 185-186 (2022-2030 accepted); catalogue lines 549-553",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "BIO 165",
+    "BUSN 211",
+    "BUSN 215",
+    "BUSN 323",
+    "BUSN 325",
+    "BUSN 327",
+    "BUSN 335",
+    "BUSN 351",
+    "BUSN 411",
+    "CLA 171",
+    "ECO 113",
+    "ECO 114",
+    "ECO 161",
+    "ECO 213",
+    "ECO 214",
+    "ECO 221",
+    "ECO 234",
+    "ECO 321",
+    "ECO 333",
+    "ECO 461",
+    "ENG 172",
+    "ENG 186",
+    "FY 101",
+    "HFA 096",
+    "INS 161",
+    "MAT 101",
+    "MAT 113",
+    "MAT 121",
+    "MAT 122",
+    "MAT 217",
+    "MAT 327",
+    "MAT 337",
+    "PHI 165",
+    "SPA 115",
+    "SPA 116"
+   ],
+   "free_courses": 1.75
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "entry-2029",
+  "why": "Two-major plan for a student entering Fall 2029",
+  "input": {
+   "major": "biology-ba",
+   "major2": "chemistry-ba",
+   "math": "calc",
+   "entry_year": 2029
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true
+  },
+  "source": "api/_common.py lines 185-186 (2022-2030 accepted); catalogue lines 549-553",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "BIO 161",
+    "BIO 185",
+    "BIO 221",
+    "BIO 223",
+    "BIO 234",
+    "BIO 235",
+    "BIO 314",
+    "BIO 336",
+    "BIO 462",
+    "CHE 161",
+    "CHE 185",
+    "CHE 221",
+    "CHE 222",
+    "CHE 225",
+    "CHE 311",
+    "CHE 312",
+    "CHE 323",
+    "CHE 325",
+    "CHE 471",
+    "COM 163",
+    "ENG 181",
+    "FY 101",
+    "HFA 096",
+    "INS 161",
+    "MAT 121",
+    "PHI 167",
+    "PHY 162",
+    "PHY 185",
+    "SPA 115",
+    "SPA 116",
+    "THR 114",
+    "THS 173"
+   ],
+   "free_courses": 4.25
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "entry-2030",
+  "why": "Two-major plan for a student entering Fall 2030",
+  "input": {
+   "major": "sociology-ba",
+   "major2": "political-science-ba",
+   "certificate": "social-justice-leadership-certificate",
+   "entry_year": 2030
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true
+  },
+  "source": "api/_common.py lines 185-186 (2022-2030 accepted); catalogue lines 549-553",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "AST 166",
+    "BIO 165",
+    "EDU 172",
+    "ENG 172",
+    "FRE 115",
+    "FRE 116",
+    "FY 101",
+    "HFA 096",
+    "PHI 165",
+    "PLS 161",
+    "PLS 225",
+    "PLS 231",
+    "PLS 232",
+    "PLS 235",
+    "PLS 239",
+    "PLS 322",
+    "PLS 325",
+    "PLS 326",
+    "PLS 461",
+    "PSY 164",
+    "SJ 161",
+    "SJ 257",
+    "SJ 402",
+    "SJ 403",
+    "SOC 164",
+    "SOC 238",
+    "SOC 241",
+    "SOC 318",
+    "SOC 320",
+    "SOC 328",
+    "SOC 330",
+    "SOC 336",
+    "SOC 338",
+    "SOC 461",
+    "THS 111"
+   ],
+   "free_courses": 1.25
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "entry-2031",
+  "why": "Entry year past the supported range",
+  "input": {
+   "major": "economics-ba",
+   "major2": "history-ba",
+   "entry_year": 2031
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "between 2022 and 2030"
+  },
+  "source": "api/_common.py lines 185-186",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "entry_year must be between 2022 and 2030"
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "entry-2025-fresh",
+  "why": "A Fall 2025 starter planned from Year 1 Fall (already passed)",
+  "input": {
+   "major": "economics-ba",
+   "major2": "history-ba",
+   "entry_year": 2025
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "already begun"
+  },
+  "source": "api/_common.py lines 246-248",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "A student who started in Fall 2025 has already begun: give the next term to plan (next_year and next_term) and the courses completed."
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "entry-2025-continuing",
+  "why": "A Fall 2025 starter, Year 2 Fall next, with principles done, Economics + Business",
+  "input": {
+   "major": "economics-ba",
+   "major2": "business-ba",
+   "track2": "Finance",
+   "entry_year": 2025,
+   "next_year": 2,
+   "next_term": "Fall",
+   "completed": "ECO 113, ECO 114, FY 101, ENG 172, MAT 121",
+   "transfer_units": 3
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_not_include": [],
+   "unique_rule": true
+  },
+  "source": "api/_common.py lines 235-250",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "BUSN 211",
+    "BUSN 215",
+    "BUSN 323",
+    "BUSN 325",
+    "BUSN 327",
+    "BUSN 329",
+    "BUSN 335",
+    "BUSN 411",
+    "COM 243",
+    "ECO 113",
+    "ECO 114",
+    "ECO 213",
+    "ECO 214",
+    "ECO 221",
+    "ECO 224",
+    "ECO 234",
+    "ECO 321",
+    "ECO 333",
+    "ECO 461",
+    "ENG 172",
+    "ENV 265",
+    "FY 101",
+    "HFA 096",
+    "HIS 264",
+    "MAT 121",
+    "MAT 217",
+    "PHI 224",
+    "SPA 115",
+    "SPA 116",
+    "THS 239"
+   ],
+   "free_courses": 3.25
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "lang-three-plus-fre-spa",
+  "why": "French + Spanish double major, three+ years of high-school language",
+  "input": {
+   "major": "french-ba",
+   "major2": "spanish-ba",
+   "hs_language": "three_plus"
+  },
+  "expect": {
+   "status": 200,
+   "plan_text_contains": "116 or above",
+   "unique_rule": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 5581-5584 ('three years or more ... must start at 116 or above')",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "AST 166",
+    "BIO 165",
+    "FRE 115",
+    "FRE 116",
+    "FRE 161",
+    "FRE 217",
+    "FRE 218",
+    "FRE 239",
+    "FRE 240",
+    "FRE 311",
+    "FRE 312",
+    "FRE 336",
+    "FRE 471",
+    "FY 101",
+    "HFA 096",
+    "PHI 165",
+    "PSY 162",
+    "SPA 115",
+    "SPA 116",
+    "SPA 217",
+    "SPA 219",
+    "SPA 228",
+    "SPA 230",
+    "SPA 319",
+    "SPA 320",
+    "SPA 331",
+    "SPA 430",
+    "SPA 457",
+    "THS 173"
+   ],
+   "free_courses": 7.25
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "lang-some-french-choice",
+  "why": "Some high-school language, student picks French, Economics + History",
+  "input": {
+   "major": "economics-ba",
+   "major2": "history-ba",
+   "hs_language": "some",
+   "language": "FRE"
+  },
+  "expect": {
+   "status": 200,
+   "plan_text_contains": "placement test",
+   "plan_must_include": [
+    "FRE 115",
+    "FRE 116"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 5579-5581 (placement test required to continue); line 1879 (WL: 2-unit sequence)",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "AST 166",
+    "BUSN 323",
+    "ECO 113",
+    "ECO 114",
+    "ECO 161",
+    "ECO 213",
+    "ECO 214",
+    "ECO 221",
+    "ECO 224",
+    "ECO 234",
+    "ECO 461",
+    "ENG 178",
+    "FRE 115",
+    "FRE 116",
+    "FY 101",
+    "HFA 096",
+    "HIS 229",
+    "HIS 230",
+    "HIS 231",
+    "HIS 232",
+    "HIS 252",
+    "HIS 264",
+    "HIS 334",
+    "HIS 372",
+    "HIS 471",
+    "MAT 101",
+    "MAT 113",
+    "MAT 217",
+    "PHI 165",
+    "THR 115",
+    "THS 173"
+   ],
+   "free_courses": 5.75
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "lang-met-ap",
+  "why": "World Language already met before Hanover (two WL units of accepted credit): no language course planned",
+  "input": {
+   "major": "history-ba",
+   "major2": "political-science-ba",
+   "transfer_core": [
+    "WL",
+    "WL"
+   ],
+   "next_year": 1,
+   "next_term": "Fall"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_not_include": [
+    "FRE 115",
+    "FRE 116",
+    "GER 115",
+    "GER 116",
+    "SPA 115",
+    "SPA 116",
+    "LAT 115",
+    "LAT 116",
+    "GRE 115",
+    "GRE 116"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt line 1879 (WL is a 2-unit sequence); api/_common.py lines 217-220 (transfer_core fills a Core area, one unit each)",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTD 171",
+    "AST 166",
+    "BIO 165",
+    "ENG 181",
+    "FY 101",
+    "HFA 096",
+    "HIS 217",
+    "HIS 230",
+    "HIS 231",
+    "HIS 232",
+    "HIS 242",
+    "HIS 264",
+    "HIS 334",
+    "HIS 372",
+    "HIS 471",
+    "PHI 165",
+    "PLS 161",
+    "PLS 213",
+    "PLS 222",
+    "PLS 231",
+    "PLS 235",
+    "PLS 239",
+    "PLS 322",
+    "PLS 325",
+    "PLS 326",
+    "PLS 461",
+    "PSY 164",
+    "THS 173"
+   ],
+   "free_courses": 6.25
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "lang-latin",
+  "why": "Student chooses Latin for the World Language requirement",
+  "input": {
+   "major": "classical-studies-ba",
+   "track": "Classics: Archaeology and History",
+   "major2": "history-ba",
+   "language": "LAT"
+  },
+  "expect": {
+   "status": 200,
+   "plan_must_include": [
+    "LAT 115",
+    "LAT 116"
+   ]
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 1917-1928 (Greek and Latin courses listed under World Languages and Cultures)",
+  "confidence": "inferred",
+  "actual": {
+   "status": 400,
+   "error": "Choose French, German, Spanish, or let the planner choose a language."
+  },
+  "verdict": "DISAGREE",
+  "mismatch": [
+   "status 400 not in [200]"
+  ],
+  "known_failure": true,
+  "explanation": "Planner limitation: run_plan (api/_common.py lines 130-131) accepts only FRE, GER or SPA as the language choice, but the catalogue lists Latin and Greek courses under World Languages and Cultures (lines 1917-1928), so a student who wants Latin is refused.",
+  "decision": "Owner 2026-12-14: accept Latin and Greek as the world language (catalogue lines 1917-1928)."
+ },
+ {
+  "id": "track-missing",
+  "why": "Business with no track chosen",
+  "input": {
+   "major": "business-ba",
+   "major2": "economics-ba"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "choose one of"
+  },
+  "source": "api/_common.py lines 121-123; majors-auto/business-ba.json tracks",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "'business-ba' has several versions; choose one of: ['Business (no track)', 'Analytics', 'Finance', 'International Business', 'Management', 'Marketing', 'Technology & Design Management']"
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "track-wrong-case",
+  "why": "Business track typed in lower case",
+  "input": {
+   "major": "business-ba",
+   "track": "finance",
+   "major2": "economics-ba"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "choose one of"
+  },
+  "source": "api/_common.py lines 121-123",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "'business-ba' has several versions; choose one of: ['Business (no track)', 'Analytics', 'Finance', 'International Business', 'Management', 'Marketing', 'Technology & Design Management']"
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "track2-missing",
+  "why": "Second major with tracks but no track2",
+  "input": {
+   "major": "economics-ba",
+   "major2": "business-ba"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "second major"
+  },
+  "source": "api/_common.py lines 172-174",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "The second major 'business-ba' has several versions; choose one of: ['Business (no track)', 'Analytics', 'Finance', 'International Business', 'Management', 'Marketing', 'Technology & Design Management"
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "track-on-trackless",
+  "why": "A track given for a major that has none (ignored)",
+  "input": {
+   "major": "economics-ba",
+   "track": "Finance",
+   "major2": "history-ba"
+  },
+  "expect": {
+   "status": 200,
+   "field_equals": {
+    "track": null
+   }
+  },
+  "source": "api/_common.py lines 124-125",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTD 171",
+    "AST 166",
+    "BUSN 323",
+    "ECO 113",
+    "ECO 114",
+    "ECO 161",
+    "ECO 213",
+    "ECO 214",
+    "ECO 221",
+    "ECO 224",
+    "ECO 234",
+    "ECO 461",
+    "ENG 172",
+    "FY 101",
+    "HFA 096",
+    "HIS 223",
+    "HIS 229",
+    "HIS 232",
+    "HIS 252",
+    "HIS 264",
+    "HIS 266",
+    "HIS 334",
+    "HIS 372",
+    "HIS 471",
+    "MAT 101",
+    "MAT 113",
+    "MAT 217",
+    "PHI 165",
+    "SPA 115",
+    "SPA 116",
+    "THS 173"
+   ],
+   "free_courses": 5.75
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "track-sportsmedia-sportsmgmt",
+  "why": "Communication Sports and Media + Sports Management",
+  "input": {
+   "major": "communication-ba",
+   "track": "Sports and Media",
+   "major2": "sports-management-ba"
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true,
+   "plan_must_include": [
+    "COM 240",
+    "COM 251",
+    "COM 351",
+    "COM 357"
+   ]
+  },
+  "source": "majors-auto/communication-ba.json track 'Sports and Media' slot 96 (COM 240, 251, 351, 357 all required); catalogue lines 549-553",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "AST 166",
+    "BIO 165",
+    "BUSN 211",
+    "BUSN 215",
+    "BUSN 325",
+    "COM 212",
+    "COM 240",
+    "COM 243",
+    "COM 246",
+    "COM 251",
+    "COM 319",
+    "COM 328",
+    "COM 330",
+    "COM 351",
+    "COM 352",
+    "COM 357",
+    "COM 463",
+    "FY 101",
+    "HFA 096",
+    "HIS 172",
+    "KIP 330",
+    "MAT 217",
+    "PHI 167",
+    "SMGT 216",
+    "SMGT 320",
+    "SMGT 332",
+    "SMGT 357",
+    "SMGT 412",
+    "SPA 115",
+    "SPA 116",
+    "THR 115",
+    "THS 173"
+   ],
+   "free_courses": 4.25
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "track-old-elem-name",
+  "why": "Elementary Education by its retired version name",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure without a second major or Teaching Diverse Learners"
+  },
+  "expect": {
+   "status": 400,
+   "error_contains": "choose one of"
+  },
+  "source": "data/2026-27/track-renames.json",
+  "confidence": "certain",
+  "actual": {
+   "status": 400,
+   "error": "'education-elementary-ba' has several versions; choose one of: ['K-6 licensure', 'K-6 licensure + Mild Interventions licence (Teaching Diverse Learners)', 'K-6 licensure + Teaching Diverse Learners co"
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "track-elem-nolicence-minor",
+  "why": "Elementary Education 'No teaching licence' version with a minor chosen",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "No teaching licence (a minor is required)",
+   "minors": [
+    "history-minor"
+   ]
+  },
+  "expect": {
+   "status": 200,
+   "plan_text_not_contains": "Minor to choose",
+   "plan_must_not_include": [
+    "MINOR 901"
+   ],
+   "field_equals": {
+    "needs_minor": false
+   }
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 4597-4598",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "AST 166",
+    "BIO 161",
+    "EDU 172",
+    "EDU 203",
+    "EDU 221",
+    "EDU 231",
+    "EDU 240",
+    "EDU 241",
+    "EDU 302",
+    "EDU 304",
+    "EDU 305",
+    "EDU 308",
+    "EDU 341",
+    "EDU 403",
+    "EDU 461",
+    "ENG 172",
+    "FY 101",
+    "HF 101",
+    "HF 105",
+    "HIS 162",
+    "HIS 167",
+    "HIS 172",
+    "HIS 334",
+    "HIS 335",
+    "PHI 167",
+    "PSY 111",
+    "PSY 164",
+    "PSY 247",
+    "SPA 115",
+    "SPA 116",
+    "THS 173"
+   ],
+   "free_courses": 7.0
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false,
+  "expectation_fixed": "First run looked for the plan-text marker 'MINOR TO CHOOSE', which the plain-language notes no longer print (they say 'Minor to choose:' and hold MINOR 901-905). The case now checks the MINOR 901-905 places and the needs_minor field."
+ },
+ {
+  "id": "track-classics-arch-history",
+  "why": "Classics: Archaeology and History + History major",
+  "input": {
+   "major": "classical-studies-ba",
+   "track": "Classics: Archaeology and History",
+   "major2": "history-ba"
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 549-553",
+  "confidence": "inferred",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "AST 166",
+    "BIO 165",
+    "CLA 225",
+    "CLA 251",
+    "CLA 401",
+    "CLA 471",
+    "CLA 499",
+    "CLA 901",
+    "CLA 902",
+    "CLA 903",
+    "CLA 904",
+    "CLA 905",
+    "COM 164",
+    "ENG 172",
+    "FY 101",
+    "HFA 096",
+    "HIS 230",
+    "HIS 231",
+    "HIS 232",
+    "HIS 242",
+    "HIS 252",
+    "HIS 264",
+    "HIS 334",
+    "HIS 372",
+    "HIS 471",
+    "LAT 115",
+    "LAT 116",
+    "LAT 217",
+    "LAT 218",
+    "PHI 165",
+    "PSY 162",
+    "THS 173"
+   ],
+   "free_courses": 4.75
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "track-busn-intl-eco",
+  "why": "Business International Business + Economics (ECO 333 on the IB list)",
+  "input": {
+   "major": "business-ba",
+   "track": "International Business",
+   "major2": "economics-ba"
+  },
+  "expect": {
+   "status": 200,
+   "unique_rule": true
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 549-553",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "ARTD 171",
+    "BIO 165",
+    "BUSN 211",
+    "BUSN 215",
+    "BUSN 323",
+    "BUSN 325",
+    "BUSN 327",
+    "BUSN 335",
+    "BUSN 411",
+    "ECO 113",
+    "ECO 114",
+    "ECO 161",
+    "ECO 213",
+    "ECO 214",
+    "ECO 221",
+    "ECO 234",
+    "ECO 333",
+    "ECO 461",
+    "ENG 178",
+    "ENG 186",
+    "FY 101",
+    "HFA 096",
+    "INS 161",
+    "MAT 101",
+    "MAT 113",
+    "MAT 217",
+    "PHI 165",
+    "PLS 231",
+    "SPA 115",
+    "SPA 116"
+   ],
+   "free_courses": 6.75
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ },
+ {
+  "id": "track-commpr-cw-minor",
+  "why": "Communication Public Relations (requires COM 246, 251) + Creative Writing minor (lists both)",
+  "input": {
+   "major": "communication-ba",
+   "track": "Public Relations",
+   "minors": [
+    "creative-writing-minor"
+   ]
+  },
+  "expect": {
+   "status": 200,
+   "max_shared": {
+    "minor": "creative-writing-minor",
+    "n": 1,
+    "with": "any",
+    "exempt_major_required": false
+   }
+  },
+  "source": "data/2026-27/catalogue-2026-27.txt lines 4313-4318",
+  "confidence": "certain",
+  "actual": {
+   "status": 200,
+   "courses": [
+    "AST 166",
+    "BIO 165",
+    "COM 212",
+    "COM 240",
+    "COM 246",
+    "COM 251",
+    "COM 320",
+    "COM 324",
+    "COM 328",
+    "COM 330",
+    "COM 342",
+    "COM 350",
+    "COM 352",
+    "COM 461",
+    "ENG 186",
+    "ENG 252",
+    "ENG 336",
+    "ENG 343",
+    "FY 101",
+    "HFA 096",
+    "HIS 172",
+    "PHI 165",
+    "PSY 164",
+    "SPA 115",
+    "SPA 116",
+    "THR 345"
+   ],
+   "free_courses": 10.25
+  },
+  "verdict": "agree",
+  "mismatch": [],
+  "known_failure": false
+ }
+]
