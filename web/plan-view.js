@@ -141,7 +141,7 @@ body { margin:0; color:#19232d; background:#f4f6f8; font:16px/1.5 system-ui,-app
 .document .group { margin:0; padding:4pt 0; border-bottom:1px solid #bbb; }
 .document .program-list { margin-bottom:9pt; } .document .program-list thead { display:table-header-group; }
 .document .catalogue { font-size:9pt; line-height:1.35; }
-.document .notes { margin-top:18pt; border:0; } .document .notes ol { font-size:10pt; margin:4pt 0; padding-left:20pt; } .document .notes li { margin-bottom:5pt; }
+.document .notes { margin-top:18pt; border:0; } .document .notes ol { font-size:10pt; margin:4pt 0; padding-left:20pt; } .document .notes li { margin-bottom:3pt; }
 .document .warn { font-size:9pt; margin:5pt 0; padding:5pt 7pt; }
 .document .sections ul { font-size:9pt; columns:2; padding-left:18pt; }
 .document h2,.document h3,.document h4,.document .sections .muted { break-after:avoid; }
