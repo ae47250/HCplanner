@@ -1,5 +1,7 @@
 {
  "id": "biology-bs",
+ "page": 65,
+ "quote": "Major: Bachelor of Science: Biology courses – 161; 185; 221; 231; 462 (Culminating experience); six others, two of which must be at the 300 level, but not include 301, 307, 308, 309, 357, 370 or 380. Cognate courses: CHE 161 or equivalent, 185, 221 and 222; MAT 121; and one pair from the following: CHE 341 and 342 CS 220 and either 223 or 229 GEO 16x and either a 200- or 300-level GEO course KIP 215 and 230 PHY 161 and 185 PSY 162 and 164 Total of 11 major courses, plus 7 cognates = 18 units. No more than 1 credit of any combination of BIO 308, 309 and 380 can count towards graduation.",
  "name": "Biology (BS)",
  "auto": true,
  "source": "HC-PF card biology-bs, section 3",
