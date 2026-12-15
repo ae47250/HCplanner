@@ -4,6 +4,41 @@ Goal: make HCplanner as trustworthy and accurate as it can be, apart from the qu
 (`docs/registrar-questions.md`, on hold). Items come from what worked in EconPlanner and PathFinder (review of Dec 1, 2026).
 Replace a line's status when it changes; do not add a second line below it.
 
+## Where we stand (updated Dec 15 2026, afternoon). Read this first.
+
+**Live now (done Dec 14-15):**
+- Chat planning in ChatGPT and in the Hanover Guide portal (HCplanner PRs #21, #22; Guide PRs #3, #6): 25 questions per chat, progress messages, message shown at once.
+- Every refused move says why and names the earliest term that works; the planner tries that term before showing it (PR #25; 12,216 moves tested across 43 subjects).
+- Round 1 bug fixes from 189 reviewer cases (PR #27): transfer credit counted twice, Calculus II credit (MAT 122 counts for MAT 113/121), Spanish 116 then 217, Biochemistry barred with Chemistry or Biology, Latin and Greek, two plans checked at once, Regenerate says why it failed.
+- GitHub checks run as 7 parallel jobs, about 5 minutes instead of 19-28 (PR #24).
+- Printable economics guide (PR #26).
+
+**In progress:**
+- Round 2, Codex, branch not yet pushed: an edit keeps the rest of the plan on screen; a full term swaps one course out; every other change is named; moves and "keep" in words by chat. Its final move sweeps are being rerun once after a one-line fix. When its PR opens: Claude reviews, Agust says yes, Claude merges, updates the Guide's form fingerprint and refreshes ChatGPT.
+
+**Next: Round 3, "what the student sees" (one round, form and PDF together; mockups approved in chat Dec 15):**
+1. PDF: "Your next step" box, Student / Advisor / date lines, "Planning guide, not an official degree audit" at the top and in the footer, page numbers, units per term, one summary line, requirement checklists before the notes, no near-empty page.
+2. PDF: "Courses by term" always complete on page 1, however long: one-line course cards in print, then shrink the grid only as far as needed.
+3. One box for each class of the student's choice (as today); never combined.
+4. No thick bars on cards, legend or warning box: thin outline in the program colour and a tinted fill. Thick-bar code to delete: web/plan-view.js lines 58, 72, 73, 93, 118, 123 and the "Core-colored top and left edges" sentence at 195; check web/planner-widget.js and web/econ-guide.js for the same pattern.
+5. Labels: "M1 Economics major", "M2 Business major", "Mi Art History minor" (no parentheses; "M" when there is one major), "C Hanover Core", "F Other course", "Combo counts for both majors".
+6. A course counting for both majors: card split diagonally in the two majors' colours.
+7. Legend: the chips plus one short line ("A tag such as M1+C means the course counts for both."), following published layout guidance (Nielsen Norman Group; WCAG use of colour).
+8. Move mode ends after every attempt, accepted or refused; one clear "Cancel move" button; a refusal offers "Move to <earliest term> instead".
+9. Notes: shorten "How this plan was built"; fix note 4 naming its source twice; the "math-heavy courses" note must not contradict MAT 217 counting for Core.
+10. Rule for this round: every element of the approved mockups is a done-check, and a reviewer compares the printout with the mockups side by side.
+
+**After that: Round 4, spread and wider tests:**
+- Two majors (with or without a minor): program courses pile into Years 3-4. Investigated Dec 15 on six double-major plans (all valid). Cause: Core is chosen at the 100 level, and the term placer ranks "no 100-level course in Years 3-4" above even pacing (engine/termsched.py 564, weight 20, raised Dec 3; and the first-priority step at 648-655, added Dec 13; pacing of major courses is only weight 6 at 507; minor courses are not paced at all, line 470). So Years 1-2 fill with 100-level Core and language, and 200+ program courses and all free choices land in Years 3-4. A more even valid plan exists: with 200-level Core choices in Years 3-4, program units per year went from 3/7/8/7.5 to 5/7/7/6.5 (Psychology + Sociology + Statistics minor) and 4/4/8/7.75 to 5/6/6/6.75 (Math + Computer Science), same free units, no new warning. Catalogue (text lines 680-689) restricts juniors and seniors to 100-level Core only in special cases, so the fix is 200-level Core later, not 100-level Core later. OWNER DECISION NEEDED: accept 200-level Core courses in Years 3-4 in exchange for even program pacing (this reverses part of the Dec 3 and Dec 13 choices). Open problem before building: the test change slowed plans from 2-5 s to 5-57 s (limit 60 s); it must be made fast first. Proposed measure of "even": program units per year (majors plus minors), highest year minus lowest at most 2.
+- Winter start for transfer students (case FY03, on tests/known_failures.json).
+- Every pair of majors; item AA (3-way combinations with NIST's ACTS tool); screen = PDF check; a release check after each merge.
+
+**Only people can do (Agust):** compare about 10 plans with real MyHanover degree audits (items 1, 7); the Registrar questions (item 8); a small student pilot.
+
+**Branches to delete (Agust, GitHub branches page or terminal):** HCplanner: claude/econ-print, claude/edge-cases, claude/faster-checks, claude/todo-combinatorial, codex/move-reasons, codex/round1-fixes, and claude/todo-dec15 once merged. HanoverGuide: codex/hc-chat-progress, hc-pin-round1. Decide separately: whole-elective-slots, claude/project-thread-cvetjj, codex/hc-readonly-stage3 (old drafts, never merged).
+
+**Working rules added Dec 14-15:** review every test change in an agent PR; every refusal says why and what works; long sweeps run once, at the end; a prototype's every element goes on the build checklist; a reviewer checks the wording of reports to Agust.
+
 ## Order of work (re-ranked Dec 7 2026, evening; the ranking is a judgement, not a measurement)
 
 **Finish first:** 18 (Registrar note names the certificate; in review), then delete its branch (19).
