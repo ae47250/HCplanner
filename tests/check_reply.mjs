@@ -22,6 +22,7 @@
 import { readFileSync } from "node:fs";
 import { spawn, execFileSync } from "node:child_process";
 import vm from "node:vm";
+import { createHash } from "node:crypto";
 import {renderPlan} from "../web/plan-view.js";
 
 const PORT = 8765 + Math.floor(Math.random() * 1000);
@@ -256,8 +257,20 @@ try {
   const definitions=(await rpc('tools/list',{})).tools, definition=definitions.find(t=>t.name==='plan_major'), form=definitions.find(t=>t.name==='open_planner');
   check(definition._meta.ui.visibility.includes('model')&&definition._meta.ui.visibility.includes('app')&&!definition._meta['openai/visibility'],"plan_major is not open to both model and app");
   check(definition._meta.ui.resourceUri===form._meta.ui.resourceUri&&definition._meta['openai/outputTemplate']===form._meta['openai/outputTemplate'],"chat plan does not have the form as its output screen");
+  const resource=await rpc('resources/read',{uri:form._meta.ui.resourceUri});
+  const formHash=createHash('sha256').update(resource.contents[0].text).digest('hex');
+  check(formHash==='9eb10f47e38a7ace9209056bbffeb67aaf4868012be1a372b091bc590402e747','resources/read form bytes changed');
+  console.log('PASS unchanged resources/read form SHA-256:',formHash);
   const args={major:'economics-ba',entry_year:2026,math_placement:'calc',minors:['business-minor'],strategy:'balanced'};
   const first=await tool(args);check(!first.isError&&first.structuredContent.checked_by_oracle,"chat's first plan failed its checks");
+  check(first.content.some(c=>c.text?.includes('passed an independent check')), 'checked plan reply omits independent check');
+  const originalFetch=globalThis.fetch;
+  try {
+    globalThis.fetch=async()=>Response.json({...first.structuredContent,checked_by_oracle:false});
+    const unchecked=await tool(args);
+    check(!unchecked.isError&&!unchecked.content.some(c=>c.text?.includes('passed an independent check')), 'unchecked plan reply claims independent check');
+  } finally { globalThis.fetch=originalFetch; }
+  console.log('PASS independent-check reply appears only for a checked plan');
   const els={},el=id=>(els[id]??={innerHTML:'',hidden:false,value:'',checked:false,addEventListener(){},querySelectorAll:()=>[]});
   const messages=[],calls=[],buttons=[{dataset:{option:'0'}},{dataset:{option:'1'}}], regens=[{dataset:{regen:'0'}},{dataset:{regen:'1'}}];
   const application={callServerTool:async r=>{calls.push(structuredClone(r));return rpc('tools/call',r);},updateModelContext:async m=>{messages.push(m.content.map(c=>c.text).join('\n'));},connect:async()=>{}};

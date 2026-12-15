@@ -112,8 +112,10 @@ def add_note(plan_text, heading, text):
 def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, multi_knowledge=False, entry_year=2026, schedule=True, hs_language=None, minors=None, certificate=None,
              completed=None, transfer_units=0, next_year=None, next_term=None, hanover_start=None, transfer_core=None, transfer_courses=None,
              major2=None, track2=None, _inner=False, _t0=None, language=None, language_year=None, strategy="balanced",
-             move_course=None, move_term=None, replace_course=None, with_course=None, edits=None, avoid_schedules=None, same_courses=False):
+             move_course=None, move_term=None, replace_course=None, with_course=None, edits=None, avoid_schedules=None, same_courses=False, _check_move=True, _check_suggestion=True):
     """Run the engine for one major (and an optional second major). Returns (http_status, dict). Every input is checked against a fixed list before it reaches the engine."""
+    request = dict(locals())
+    current = None
     _t0 = _t0 or time.time()  # the second (inner) run gets only what is left of the function's 60 seconds (Dec 7 2026, ChatGPT review of PR #2)
     if major not in AUTO:
         return 400, {"error": f"Unknown major '{major}'. Call the majors list for valid ids."}
@@ -150,6 +152,16 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     catalogue = json.load(open(os.path.join(ROOT, "data/2026-27/catalogue-courses.json")))
     if any(not isinstance(c, str) or not CODE.match(c) or c not in catalogue for c in edited_courses):
         return 400, {"error": "Use a listed Hanover course code such as ECO 113 for an edit."}
+    if spec.get("no_term_plan") and any(e.get("move_course") for e in edits):
+        reason = f"{spec['name']} follows a fixed course sequence set by the program, so its courses can't be moved here."
+        return 422, {"error": reason, "reason": reason}
+    if _check_move and not _inner and edits and edits[-1].get("move_course"):
+        status, current = run_plan(**{**request, "edits": edits[:-1], "move_course": None, "move_term": None, "replace_course": None, "with_course": None, "_check_move": False})
+        if status != 200: return status, current
+        code = edits[-1]["move_course"]
+        if code not in current["course_units"]:
+            reason = f"{code} isn't in your plan, so there is nothing to move."
+            return 422, {"error": reason, "reason": reason}
     avoid_schedules = [] if avoid_schedules is None else avoid_schedules
     if not isinstance(avoid_schedules, list) or len(avoid_schedules) > 12 or any(not isinstance(row, list) or not 1 <= len(row) <= 80 or any(not isinstance(item, str) or not re.fullmatch(r"[A-Z]{2,5} \d{3}[A-Z]?(?: \(\d+/\d+\))?@[1-4]:(Fall|Winter|Spring)", item) for item in row) for row in avoid_schedules):
         return 400, {"error": "Send up to 12 prior schedules to request another plan."}
@@ -317,6 +329,13 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         return 422, {"error": "No different valid term plan was found for this option. The plan already shown is unchanged."}
     if (edits or language_year == 2 or language_year == "2") and plan_rec.get("no_schedule_fit"):
         reason = plan_rec.get("schedule_failure") or "Several course-offering, prerequisite, class-time or load rules may conflict together; no single blocking rule was identified."
+        suggestion = re.search(r" The earliest term that works is Year ([1-4]) (Fall|Winter|Spring)\.", reason)
+        if suggestion and _check_suggestion and edits and edits[-1].get("move_course"):
+            trial = [*edits[:-1], {**edits[-1], "move_term": ":".join(suggestion.groups())}]
+            status, checked = run_plan(**{**request, "edits": trial, "move_course": None, "move_term": None, "replace_course": None, "with_course": None, "_check_move": False, "_check_suggestion": False, "_t0": _t0})
+            if status != 200 or not checked.get("checked_by_oracle"): reason = reason.replace(suggestion.group(), "")
+        elif suggestion: reason = reason.replace(suggestion.group(), "")
+        if reason.startswith("Moving ") and current and any(edits[-1]["move_course"] in t["courses"] for t in current["terms"]): reason += " Its current term works."
         return 422, {"error": f"That choice cannot be placed in a valid four-year term plan. {reason} Your previous plan is still available; try another term or course.", "reason": reason}
     sys.path.insert(0, os.path.join(ROOT, "engine"))
     from plan_text import thesis_text, WINTER_LOAD_NOTE

@@ -31,6 +31,7 @@ Rules (each with its source):
   ordering heuristic (MY OWN, not a Hanover rule): prefer 100-level courses in year 1, 200 in year 2, 300 in year 3, 400 in year 4; spread the load evenly.
 """
 import json, re, pulp
+from graphlib import TopologicalSorter, CycleError
 
 OFFER = json.load(open("data/2026-27/offerings.json"))
 OFFER.update({k: v for k, v in json.load(open("data/2026-27/offering-overrides.json")).items() if not k.startswith("_")})
@@ -241,25 +242,67 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         P += pulp.lpSum(z[c, t] for t in T) == 1
         for t in T:
             if not allowed(c, t): P += z[c, t] == 0
-    for move in moves:
-        moved, target = move.split("@", 1)
-        y, kind = target.split(":", 1)
-        t = (int(y) - 1) * 3 + {"Fall": 0, "Winter": 1, "Spring": 2}[kind]
-        if moved not in courses: return None, [f"MOVE: {moved} is not in the remaining plan."]
-        if t < start: return None, [f"MOVE: Year {y} {kind} is before the next term you are planning."]
-        if moved in WL100 and language_year == 2 and terms[t][1] != 1:
-            return None, [f"MOVE: {moved} belongs in Year 2 because you chose Year 2 for beginning language."]
+    def pre_of(c):  # prerequisite groups of a plan item: a repeated course's first time carries them, its later times follow it
+        b = base_of.get(c, c)
+        if lesson(c) or (b in rpieces and c != rpieces[b][0]): return []
+        return prereq.get(b, {}).get("all_of", [])
+    last_winter = max(t for t in T if terms[t][0] == "Winter")
+    bst = ORD["before_student_teaching"]
+    methods = [(c, st) for st in bst["student_teaching"] if st in courses for c in courses if c.split()[0] == bst["department"] and not PIECE.match(c) and int(re.search(r"\d{3}", c).group()[0]) == bst["level"]]
+    move_targets = {c: (int(term.split(":")[0]) - 1) * 3 + {"Fall": 0, "Winter": 1, "Spring": 2}[term.split(":")[1]] for c, term in (m.split("@", 1) for m in moves)}
+    ordered = [(lastp(r["first"]), firstp(b)) for r in ORD.get("program_before", []) if set(r["programs"]) & ({major_id} | set(programs)) and r["first"] not in done for b in r["then"]] + [(lastp(a), firstp(b)) for a, b in BEFORE] + methods
+    def groups(c):
+        for group in pre_of(c):
+            if any(placement_ok.get(o) or o in done for o in group): continue
+            opts = [firstp(o) for o in group if firstp(o) in courses]
+            if opts: yield opts, concurrent(prereq.get(base_of.get(c, c), {}).get("text", ""))
+        for a, b in ordered:
+            if b == c and a in courses: yield [a], set()
+    def label(t): return f"Year {t // 3 + 1} {terms[t][0].replace('/May', '')}"
+    def move_slots(c, fixed):
+        return [q for q in ([fixed[c]] if c in fixed else range(start, len(terms))) if allowed(c, q) and (c not in EXAMS or q == last_winter) and not (c in WL100 and language_year == 2 and start < 3 and terms[q][1] != 1)]
+    def move_problem(moved, t):
+        if moved in WL100 and language_year == 2 and start < 3 and terms[t][1] != 1:
+            return f"{moved} belongs in Year 2 because you chose Year 2 for beginning language."
         if not allowed(moved, t):
             offered = acad_year(terms[t]) == KNOWN_AY and scheduled(moved) and terms[t][0] not in {NAMES[x] for x in S26.get(moved, [])}
             deadline = next((r["by_year"] for r in ORD.get("major_deadlines", []) if moved in r["courses"] and set(major_ids or [major_id]) & set(r["majors"])), None)
             why = ("is not offered then on the 2026-27 Registrar schedule" if offered else
-                   f"must be taken by the end of Year {deadline} for this major" if deadline and int(y) > deadline else
+                   f"must be taken by the end of Year {deadline} for this major" if deadline and t // 3 + 1 > deadline else
                    "does not meet its term, year, or class-standing rule")
-            return None, [f"MOVE: {moved} {why}."]
-        for group in (prereq.get(moved) or {}).get("all_of", []):
-            if not any(p in done or (p in courses and any(allowed(p, earlier) for earlier in range(start, t))) for p in group):
-                need = group[0] if len(group) == 1 else "one of " + ", ".join(group)
-                return None, [f"MOVE: {moved} needs {need} in an earlier term; none can be taken before Year {y} {kind}."]
+            return f"{moved} {why}."
+        fixed = {**move_targets, moved: t}
+        possible = {c: move_slots(c, fixed) for c in courses}
+        if terms[t][0] == "Spring/May" and uni[moved] == 0.5 and not xload(moved) and not any(c != moved and uni[c] == 0.5 and not xload(c) and t in possible[c] for c in courses):
+            return f"Spring term holds exactly one full course. {moved} is half a unit, and no other half-unit course in your plan can fill the rest of that term."
+        changed = True  # propagate term exclusions along prerequisite chains (Mackworth, 1977)
+        while changed:
+            changed = False
+            for c in [moved] + [c for c in courses if c != moved]:
+                for opts, conc in groups(c):
+                    remaining = [later for later in possible[c] if any(q < later or (q == later and base_of.get(p, p) in conc) for p in opts for q in possible[p])]
+                    if not remaining:
+                        if any((p, c) in methods for p in opts): return f"Methods courses such as {opts[0]} must come before student teaching ({c}), and no later term is left for it."
+                        need = opts[0] if len(opts) == 1 else "one of " + ", ".join(opts)
+                        other = "; ".join(f"you moved {p} to {label(fixed[p])}" for p in opts if p in fixed)
+                        return (f"{c} needs {need} in an earlier term; {other or 'none can be taken before ' + label(t)}." if c == moved else
+                                f"{c} needs {need} earlier; no later term offers {c}.")
+                    if remaining != possible[c]: possible[c] = remaining; changed = True
+            for c in with_st:
+                part = [o for o in SAME_TERM[c]["with_any"] if o in courses]
+                shared = [q for q in possible[c] if any(q in possible[o] for o in part)]
+                if not shared: return f"{c} must be taken in the same term as student teaching ({' or '.join(part)})."
+                if shared != possible[c]: possible[c] = shared; changed = True
+                if len(part) == 1 and possible[part[0]] != shared: possible[part[0]] = shared; changed = True
+    for moved, t in reversed(list(move_targets.items())):
+        if moved not in courses: return None, [f"MOVE: {moved} is not in the remaining plan."]
+        if t < start: return None, [f"MOVE: {label(t)} is before the next term you are planning."]
+        if moved in EXAMS and t != last_winter: return None, [f"MOVE: {moved} is the senior comprehensive exam, which is always in {terms[last_winter][0]} of Year {terms[last_winter][1] + 1}, so it can't be moved."]
+        problem = move_problem(moved, t)
+        if problem:
+            earliest = next((q for q in range(start, len(terms)) if not move_problem(moved, q)), None)
+            suggestion = f" The earliest term that works is {label(earliest)}." if earliest is not None else " No term in the four years works for it with your other changes."
+            return None, ["MOVE: " + problem + suggestion]
         P += z[moved, t] == 1
     for row in avoid_schedules:
         old = {}
@@ -353,10 +396,6 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
             P += pulp.lpSum(uni[c] * (z[c, t] + z[c, t + 1]) for c in courses) + f[t] + f[t + 1] <= 5.5
     tt = {c: pulp.lpSum(t * z[c, t] for t in T) for c in courses}
     inplan = set(courses)
-    def pre_of(c):  # prerequisite groups of a plan item: a repeated course's first time carries them, its later times follow it
-        b = base_of.get(c, c)
-        if lesson(c) or (b in rpieces and c != rpieces[b][0]): return []
-        return prereq.get(b, {}).get("all_of", [])
     for ci, c in enumerate(taken):  # prerequisites: some option completed in an earlier term
         for gi, group in enumerate(pre_of(c)):
             if any(placement_ok.get(o) for o in group) or any(o in done for o in group): continue
@@ -384,14 +423,10 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     for c in with_st:  # catalogue: same term as one of the student-teaching courses in the plan
         part = [o for o in SAME_TERM[c]["with_any"] if o in courses]
         for t in T: P += z[c, t] <= pulp.lpSum(z[o, t] for o in part)
-    last_winter = max(t for t in T if terms[t][0] == "Winter")
     for c in (c for c in courses if c in EXAMS): P += z[c, last_winter] == 1
     stpen = []
-    bst = ORD["before_student_teaching"]  # catalogue Decision Point 2: 300-level EDU (methods) courses finished before student teaching
+    for c, st in methods: P += tt[c] + 1 <= tt[st]
     for st in (o for o in bst["student_teaching"] if o in courses):
-        for c in courses:
-            if c.split()[0] == bst["department"] and not PIECE.match(c) and int(re.search(r"\d{3}", c).group()[0]) == bst["level"]:
-                P += tt[c] + 1 <= tt[st]
         last = max(t for t in T if terms[t][0] == "Winter")  # judgement (order-rules.json): student teaching in the final Winter if it fits
         stpen.append(bst["prefer_last_term"]["weight"] * (1 - z[st, last]))
     for c, ps in list(pieces.items()) + list(rpieces.items()):  # the terms of one multi-term item: different terms, in order
@@ -620,6 +655,19 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     if pulp.LpStatus[P.status] != "Optimal":
         if overload == "tuition" and not relax_standing and any(standing_floor(u_)[0] is not None for c in courses for u_ in (prereq.get(base_of.get(c, c)) or {}).get("unparsed", [])):
             return schedule(**{**_args, "relax_standing": True})  # last resort: a course before its class standing, flagged BEFORE CLASS STANDING
+        if move_targets:
+            moved, t = next(reversed(move_targets.items())); chain = {moved}
+            while True:
+                following = {c for c in courses if any(set(opts) <= chain for opts, _ in groups(c))}
+                if following <= chain: break
+                chain |= following
+            if len(chain) > 1:
+                try: ordered_chain = list(TopologicalSorter({c: {p for opts, _ in groups(c) if set(opts) <= chain for p in opts} for c in sorted(chain)}).static_order())
+                except CycleError: ordered_chain = []
+                if ordered_chain and ordered_chain[0] == moved:
+                    latest = max(move_slots(ordered_chain[-1], move_targets), default=None)
+                    end = f" (latest allowed term: {label(latest)})" if latest is not None else ""
+                    return None, [f"MOVE: Moving {moved} to {label(t)} leaves too little time for the courses that must follow it: {', '.join(ordered_chain[1:])}{end}."]
         left = len([t for t in T if t >= start])
         need = sum(uni.values())
         miss26 = sorted({base_of.get(c, c) for c in courses if scheduled(base_of.get(c, c)) and base_of.get(c, c) not in S26 and all(acad_year(terms[t]) == KNOWN_AY for t in T if t >= start)})
