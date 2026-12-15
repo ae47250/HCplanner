@@ -2,9 +2,5 @@
   {
     "id": "FY03",
     "reason": "Winter arrival needs a new input; deferred to a later round."
-  },
-  {
-    "id": "ED01",
-    "reason": "The live base plan places ECO 213 in Year 3 Winter, not Fall as the case description assumes. Its explicit move to Year 3 Fall requires ECO 214 to leave that term because ECO 213 and ECO 214 cannot share a term. also_changed names ECO 214 moving from Year 3 Fall to Year 3 Winter. The unchanged expectation allows neither move."
   }
 ]

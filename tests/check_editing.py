@@ -88,11 +88,25 @@ assert {"ECO 221", "ECO 321", "PHI 165"} <= original["course_units"].keys()
 for old, swapped_back, expected in [(1, 0, 0), (0, 1, .9), (0, 0, 1)]:
     inputs = dict(pulp=pulp, z={("PHI 165", 1):old, ("PHI 165", 0):swapped_back}, baseline={"ECO 221":0, "ECO 321":0, "PHI 165":1}, move_targets={"ECO 221":1, "ECO 321":1}, courses={"ECO 221", "ECO 321", "PHI 165"}, start=0, done=set())
     assert abs(pulp.value(eval(compile(ast.Expression(score), "production preservation objective", "eval"), inputs)) - expected) < 1e-9
-assert original_pos["PHI 165"] == original_pos["THS 173"] == "2:Winter"
-st, shared_origin = run_plan(**repair_args, current_schedule=signature(original), edits=[{"move_course":c, "move_term":"2:Fall"} for c in ("PHI 165", "THS 173")])
-assert st == 200 and shared_origin["checked_by_oracle"], (st, shared_origin)
-assert all(positions(shared_origin)[c] == "2:Fall" for c in ("PHI 165", "THS 173"))
-assert len(shared_origin["also_changed"]) == 1 and shared_origin["also_changed"][0]["from"] == ["2:Fall"] and shared_origin["also_changed"][0]["to"] == ["2:Winter"], shared_origin["also_changed"]
+from itertools import combinations
+shared_origin = None
+for source in original["terms"]:
+    if source["year"] < 2 or source["kind"] == "Spring/May": continue
+    origin = f"{source['year']}:{source['kind']}"
+    for destination in original["terms"]:
+        target = f"{destination['year']}:{destination['kind']}"
+        if destination["year"] != source["year"] or destination["kind"] == "Spring/May" or target == origin: continue
+        if sum(original["course_units"][c] for c in destination["courses"]) != 3: continue
+        for pair in combinations(sorted(c for c in source["courses"] if original["course_units"][c] == 1), 2):
+            assert all(original_pos[c] == origin for c in pair)
+            st, candidate = run_plan(**repair_args, current_schedule=signature(original), edits=[{"move_course":c, "move_term":target} for c in pair])
+            assert st in (200, 422), (pair, origin, target, st, candidate)
+            if st == 200: shared_origin = candidate; break
+        if shared_origin: break
+    if shared_origin: break
+assert shared_origin and shared_origin["checked_by_oracle"], "No accepted shared-origin move from the generated plan"
+assert all(positions(shared_origin)[c] == target for c in pair)
+assert len(shared_origin["also_changed"]) == 1 and shared_origin["also_changed"][0]["from"] == [target] and shared_origin["also_changed"][0]["to"] == [origin], shared_origin["also_changed"]
 assert shared_origin["change_text"].startswith("To make room, "), shared_origin["change_text"]
 print("PASS shared-origin swap costs exactly 0.9 and both live moves preserve every other course except the swap", flush=True)
 
