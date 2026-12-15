@@ -2,7 +2,7 @@
 
 Plain-language notes for the "Eco 114: Should I major in Economics" ChatGPT plugin and its printable guide. Last updated December 15, 2026.
 
-Status: the printable guide is live. The plugin is connected to it but not yet tested in ChatGPT.
+Status: live and tested. Students get the guide in the chat and can print it as 3 pages.
 
 ## The goal
 
@@ -93,20 +93,25 @@ Updated December 15, 2026.
 
 **Done**
 - [x] Print tool and print page built, tested and merged (pull request #26). Live at `/api/econ-mcp` and `/econ-print`.
-- [x] Plugin edit sent: the plugin (now version 0.19.4) has the print server "Econ-guide" attached, and its instructions use the same checked text as the PDF, written for 18 and 19-year-olds.
+- [x] Plugin wording for 18 and 19-year-olds, using the same checked text as the PDF (plugin version 0.19.4).
+- [x] Print server connected the way the Career Advisor's is: added in ChatGPT as its own app, "Eco114 Major or Minor? Print MCP Guide", then attached to the Eco 114 plugin (plugin version 0.19.5). The first try, putting the server inside the plugin package, did not work: ChatGPT never called the tool and made its own unchecked PDF instead.
+- [x] Rule added to the plugin: if the print tool is not available, it must not make its own PDF.
+- [x] Four live tests passed on December 15 (sports and marketing, finance, Political Science, "not sure yet"). Each printed 3 Letter pages with the same courses as the chat. All test chats deleted.
 
-**Waiting**
-- [ ] The plugin does not show up in the @ list in ChatGPT since the edit, so it can't be tested yet. Agust to check the plugin's page for a switch or "Connect" step for the new server, then say so. Then: one test run in ChatGPT, open the printable guide, save the PDF on a laptop and a phone, delete the test chat.
-- [ ] Delete the temporary branch `claude/econ-print` on GitHub. It is fully merged, but Claude's deletion was blocked by its safety settings, so Agust deletes it (GitHub, Branches page, trash icon next to the branch).
+**Waiting on Agust**
+- [ ] Delete the temporary branch `claude/econ-print` on GitHub (fully merged; Claude's deletion was blocked by its safety settings). GitHub, Branches page, trash icon.
+- [ ] Delete the unchecked PDF "Sports_Ticket_Sales_Economics.pdf" from the ChatGPT Library (left over from the failed print test).
+- [ ] Paste the new description into the print app's page in ChatGPT.
 
-**To do, can be done together (after the test passes)**
+**To do, can be done together**
+- [ ] Make the card's "Open printable guide" button bigger and clearer. In testing, ChatGPT itself suggested "Where's the button to open the printable guide?" as the next reply. Small change to `web/econ-card.js`; the Career Advisor card has the same plain button.
 - [ ] Try it with three to five real first-year students and ask what was unclear.
 - [ ] Decide whether page 1 should name employers closer to the student's goal. The list is mostly banks and insurers.
 - [ ] Ask the Registrar: does the math course count toward the seven courses a double major needs of its own?
 
 **To do later**
 - [ ] Each year: recheck the employer list, the New York Fed figures and the course descriptions, then update the "checked" date in `web/econ-guide.js` and the plugin's instructions.
-- [ ] Only if more plugins need print pages: move the print tools into one "plugin-connections" project. Not needed now.
+- [ ] Only when a third plugin needs a print page: move the print tools into one "plugin-connections" project. Until then each plugin keeps its own print app, so no plugin sees another plugin's tool.
 
 ## Helpful hints
 
