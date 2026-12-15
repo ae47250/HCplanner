@@ -819,7 +819,7 @@
   },
   "expect": {
    "status": 200,
-   "note_contains": "Registrar"
+   "note_contains": "needs the Registrar's confirmation"
   },
   "source": "data/2026-27/catalogue-2026-27.txt line 6942: 'Statistics minor: Mathematics courses - 121 or equivalent; 122; 217; 327; 337' (a Mathematics-department minor); line 542",
   "confidence": "inferred",
@@ -875,7 +875,7 @@
   },
   "expect": {
    "status": 200,
-   "note_contains": "Registrar"
+   "note_contains": "needs the Registrar's confirmation"
   },
   "source": "data/2026-27/catalogue-2026-27.txt lines 5925-5935 (German Studies major: 'a minimum of 5 in German'; German minor 'a minimum of 4 in German'); line 542",
   "confidence": "inferred",

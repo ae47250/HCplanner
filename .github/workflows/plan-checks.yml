@@ -46,6 +46,8 @@ jobs:
               python3 tests/check_concurrent.py
               python3 tests/oracle/faults_per_rule.py
               python3 tests/check_editing.py
+          - name: Reviewer edge cases and known failures
+            run: python3 tests/check_edge_cases.py
           - name: Form build, ChatGPT reply and plan export (Node)
             run: |
               npm ci && npm run build:widget && git diff --exit-code app/api/mcp/widget-html.js app/print/print-html.js

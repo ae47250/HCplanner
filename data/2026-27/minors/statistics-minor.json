@@ -20,5 +20,9 @@
   }
  ],
  "courses_not_in_catalogue": [],
- "not_with_majors": []
+ "not_with_majors": [],
+ "same_discipline_question_majors": [
+  "mathematics-ba"
+ ],
+ "same_discipline_question_source": "Catalogue p.12: A student may not elect a minor in the discipline in which he or she is majoring; whether these programs are the same discipline needs confirmation."
 }

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v44.html";
+const FORM_URI = "ui://hcplanner/planner-v45.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -115,7 +115,7 @@ async function handle(request) {
         track2: z.string().optional().describe("Concentration of the second major exactly as the student said it; only if they named one"),
         entry_year: z.number().int().min(2022).max(2030).optional().describe("Fall the student started or will start, 2022 to 2030; only if they said it"),
         math_placement: z.enum(["basic", "precalc", "calc"]).optional().describe("Only if the student said their placement: basic (not taken / not sure), precalc, calc"),
-        language: z.enum(["FRE", "GER", "SPA"]).optional().describe("Only if the student chose French, German or Spanish; otherwise the form suggests Spanish"),
+        language: z.enum(["FRE", "GER", "SPA", "LAT", "GRE"]).optional().describe("Only if the student chose French, German, Spanish, Latin or Greek; otherwise the form suggests Spanish"),
         language_year: z.union([z.literal(1),z.literal(2)]).optional().describe("Only if the student asked for the beginning language sequence in Year 1 or 2"),
         minors: z.array(z.string()).max(2).optional().describe("Up to two minors exactly as the student named them, e.g. [\"Economics\"]; only if they named any"),
         certificate: z.string().optional().describe("Certificate exactly as the student named it, e.g. \"Social Justice Leadership\"; only if they named one"),
@@ -214,7 +214,7 @@ async function handle(request) {
         major_knowledge_overlap: z.boolean().optional().describe("Whether one course may count toward both the major and a Core Knowledge area (open Registrar question; default true, owner decision Dec 6 2026: the plan names the courses it counts twice and says what the number would be if the answer is no. Pass false only to see the cautious number)"),
         entry_year: z.number().int().min(2022).max(2030).describe("Fall term the student started or starts: 2022 to 2030. Before 2026 the student has already started: also pass next_year, next_term and completed; the plan then warns that the student's own catalogue year applies"),
         hs_language: z.enum(["none", "some", "three_plus"]).optional().describe("Years of one language in high school: none (0-1), some (2), three_plus (3 or more)"),
-        language: z.enum(["FRE", "GER", "SPA"]).optional().describe("Preferred World Language: French, German or Spanish. Keep it if timing conflicts and explain the conflict."),
+        language: z.enum(["FRE", "GER", "SPA", "LAT", "GRE"]).optional().describe("Preferred World Language: French, German, Spanish, Latin or Greek. Keep it if timing conflicts and explain the conflict."),
         language_year: z.union([z.literal(1), z.literal(2)]).optional().describe("Preferred year for the 100-level language pair"),
         strategy: z.enum(["balanced", "explore"]).optional().describe("Balanced workload or explore the major early"),
         move_course: z.string().optional().describe("Course code to move in an existing plan"),

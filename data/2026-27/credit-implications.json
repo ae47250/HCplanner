@@ -1,0 +1,13 @@
+[
+ {
+  "course": "MAT 122",
+  "implies": "MAT 121",
+  "skip_courses": [
+   "MAT 101",
+   "MAT 113",
+   "MAT 121"
+  ],
+  "source": "owner decision 2026-12-15",
+  "note": "MAT 122 (Calculus II) is counted for the MAT 113 or MAT 121 requirement, because MAT 121 is its prerequisite. Confirm with your advisor."
+ }
+]

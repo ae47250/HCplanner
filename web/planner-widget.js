@@ -96,7 +96,7 @@ root.innerHTML = `
   </div>
   <div class="fields">
     <label for="language">World Language</label>
-    <select id="language"><option value="SPA" selected>Spanish (suggested)</option><option value="FRE">French</option><option value="GER">German</option><option value="">Let the planner choose</option></select>
+    <select id="language"><option value="SPA" selected>Spanish (suggested)</option><option value="FRE">French</option><option value="GER">German</option><option value="LAT">Latin</option><option value="GRE">Greek</option><option value="">Let the planner choose</option></select>
     <label for="languageYear">When to take the beginning language sequence</label>
     <select id="languageYear"><option value="1">Year 1</option><option value="2">Year 2</option></select>
   </div>
@@ -228,7 +228,7 @@ let options = [], optionEdits = [[],[]], optionRequests=[null,null], keepEdits=[
 const planContext=()=>`\nplan_major arguments: ${JSON.stringify(optionRequests[chosen]||{...baseArgs,strategy:chosen?"explore":"balanced",edits:optionEdits[chosen]})}`;
 function optionData(result) { return result?.isError ? {...result.structuredContent,error:result.structuredContent?.error||result.content?.[0]?.text||"This option could not be generated."} : (result?.structuredContent||{error:"This option could not be generated."}); }
 const scheduleSignature=p=>(p.terms||[]).flatMap(t=>(t.courses||[]).map(c=>`${c}@${t.year}:${t.kind==="Spring/May"?"Spring":t.kind}`));
-const optionLanguage=i=>baseArgs.language||(options[i]?.core_groups||[]).filter(g=>g.area==="WL").flatMap(g=>g.courses||[]).map(c=>c.split(" ")[0]).find(c=>["FRE","GER","SPA"].includes(c));
+const optionLanguage=i=>baseArgs.language||(options[i]?.core_groups||[]).filter(g=>g.area==="WL").flatMap(g=>g.courses||[]).map(c=>c.split(" ")[0]).find(c=>["FRE","GER","SPA","LAT","GRE"].includes(c));
 function screenContext(requested) {
   const p=options[chosen], courses=[...new Set(optionEdits[chosen].map(e=>e.with_course||e.move_course).filter(Boolean))];
   const positions=courses.map(c=>{const t=(p.terms||[]).find(t=>(t.courses||[]).includes(c));return t?` ${c} is in ${t.kind} Year ${t.year}.`:` ${c} is not in a term.`;}).join("");
@@ -287,7 +287,7 @@ function render() {
         if(!args.edits.length)optionEdits[i]=[];optionRequests[i]=args;
         optionHistory[i].push(next);regenMessage[i]=`Another checked ${i?"Explore":"Balanced"} plan is ready.${added.length||removed.length?` ${added.length?`Added: ${list(added)}. `:""}${removed.length?`Removed: ${list(removed)}.`:""}`:""}`;
       }
-    }catch{regenMessage[i]="Another plan could not be checked. The current plan is unchanged.";}
+    }catch(e){regenMessage[i]=e?.message||"Another plan could not be checked. The current plan is unchanged.";}
     finally{optionBusy[i]=false;render();await app.updateModelContext({content:[{type:"text",text:screenContext(i)}]}).catch(()=>{});}
   });
   const plan=root.querySelector(".plan.editable");
