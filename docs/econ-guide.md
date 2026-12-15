@@ -2,7 +2,7 @@
 
 Plain-language notes for the "Eco 114: Should I major in Economics" ChatGPT plugin and its printable guide. Last updated December 15, 2026.
 
-Status: the printable guide is built and tested on a branch. It is not live until the pull request is merged.
+Status: the printable guide is live. The plugin is connected to it but not yet tested in ChatGPT.
 
 ## The goal
 
@@ -89,23 +89,33 @@ Everything a student reads, on the screen and in the PDF, is written for an 18 o
 
 ## To-do list
 
-- [ ] Agust approves and merges the pull request. Merging publishes `/api/econ-mcp` and `/econ-print`.
-- [ ] One Plugin Creator edit that does three things: adds the server `/api/econ-mcp`, tells the plugin to call `open_econ_guide` when the student asks for the printable guide, and rewrites the plugin's wording for 18 and 19-year-olds so the chat matches the PDF word for word.
-- [ ] Test in ChatGPT: ask for the printable guide, open it, save the PDF on a laptop and on a phone.
-- [ ] Try it with three to five real first-year students and ask what was unclear. This is the check we have not done.
-- [ ] Decide whether page 1 should name employers closer to the student's goal. The list is mostly banks and insurers, which fits a finance student better than a sports or policy student.
-- [ ] Ask the Registrar: does the math course count toward the seven courses a second major needs of its own?
-- [ ] Each year: recheck the employer list, the New York Fed figures and the course descriptions, then update the "checked" date in `web/econ-guide.js`.
-- [ ] Later: move this and the Career Advisor print tool into the planned "plugin-connections" project.
+Updated December 15, 2026.
+
+**Done**
+- [x] Print tool and print page built, tested and merged (pull request #26). Live at `/api/econ-mcp` and `/econ-print`.
+- [x] Plugin edit sent: the plugin (now version 0.19.4) has the print server "Econ-guide" attached, and its instructions use the same checked text as the PDF, written for 18 and 19-year-olds.
+
+**Waiting**
+- [ ] The plugin does not show up in the @ list in ChatGPT since the edit, so it can't be tested yet. Agust to check the plugin's page for a switch or "Connect" step for the new server, then say so. Then: one test run in ChatGPT, open the printable guide, save the PDF on a laptop and a phone, delete the test chat.
+- [ ] Delete the temporary branch `claude/econ-print` on GitHub. It is fully merged, but Claude's deletion was blocked by its safety settings, so Agust deletes it (GitHub, Branches page, trash icon next to the branch).
+
+**To do, can be done together (after the test passes)**
+- [ ] Try it with three to five real first-year students and ask what was unclear.
+- [ ] Decide whether page 1 should name employers closer to the student's goal. The list is mostly banks and insurers.
+- [ ] Ask the Registrar: does the math course count toward the seven courses a double major needs of its own?
+
+**To do later**
+- [ ] Each year: recheck the employer list, the New York Fed figures and the course descriptions, then update the "checked" date in `web/econ-guide.js` and the plugin's instructions.
+- [ ] Only if more plugins need print pages: move the print tools into one "plugin-connections" project. Not needed now.
 
 ## Helpful hints
 
 - **To change any fixed wording,** edit `web/econ-guide.js`, run `npm run build:career`, then run `node tests/check_econ_guide.mjs --print`. The test prints every combination of three gains at the length limits and fails if anything runs past three pages or over the footer.
 - **To add a course,** add it to `COURSES` in `web/econ-guide-schema.js` and to `GAINS` in `web/econ-guide.js`, and add it to the plugin's own list in ChatGPT so the two match.
 - **Keep the plugin and the print page in step.** The plugin's instructions in ChatGPT and `web/econ-guide.js` hold the same facts. Change one, change the other.
-- **Best model for students:** Work mode with GPT-6.3 Astra at Medium. It took about 25 seconds in testing. Pro took about 3 minutes for the same guide.
+- **Best model for students:** GPT-6.3 Astra at Medium. It took about 25 seconds in testing. Pro took about 3 minutes for the same guide.
 - **The "Audit:" line** at the end of Agust's ChatGPT replies comes from his own ChatGPT settings, not the plugin. Students don't see it.
-- **Plugin edits** go in ChatGPT's Work mode, as one message: `@Plugin Creator edit Eco 114: Should I major in Economics migr: <what to do>`.
+- **Plugin edits** go as one message (ChatGPT no longer shows a separate Work mode as of December 15): `@Plugin Creator edit Eco 114: Should I major in Economics migr: <what to do>`.
 - **Phones:** the print page shows a hint. On iPhone, tap Share on the print screen and choose Save to Files. On Android, choose Save as PDF as the printer.
 
 ## Where things are
