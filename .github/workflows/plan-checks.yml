@@ -53,6 +53,10 @@ jobs:
               npm ci && npm run build:widget && git diff --exit-code app/api/mcp/widget-html.js app/print/print-html.js
               node tests/check_reply.mjs
               node tests/check_presentation.mjs
+              node tests/check_moves.mjs
+              sudo apt-get install -y poppler-utils
+              python3 tests/check_catalogue.py
+              node tests/check_print.mjs
               npm run build:career && git diff --exit-code app/api/econ-mcp app/econ-print
               node tests/check_econ_guide.mjs
     steps:
@@ -66,3 +70,11 @@ jobs:
           python3 -c 'import highspy; from pathlib import Path; expected = next(line.split("==")[1] for line in Path("requirements.txt").read_text().splitlines() if line.startswith("highspy==")); actual = highspy.Highs().version(); print(actual); assert actual == expected, f"expected {expected}, installed {actual}"'
       - name: ${{ matrix.name }}
         run: ${{ matrix.run }}
+
+      - uses: actions/upload-artifact@v4
+        if: always() && contains(matrix.name, '(Node)')
+        with:
+          name: round3-printed-plans
+          path: |
+            results/round3-print/*.pdf
+            results/catalogue-check.json

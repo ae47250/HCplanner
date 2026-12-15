@@ -1,5 +1,7 @@
 {
  "id": "data-science-ba",
+ "page": 88,
+ "quote": "Major: Data Science courses: 110; 452 or 471. Computer Science courses: 220; 223; 229 or 328; 362. Mathematics courses: 121; 122; 217; 224; 327; 337. Elective courses: one of CS 263, CS 315, DSCI 451, MAT 221, or MAT 437. Total of 13 courses.",
  "name": "Data Science (BA)",
  "auto": true,
  "source": "HC-PF card data-science-ba, section 3",

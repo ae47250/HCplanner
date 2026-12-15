@@ -158,7 +158,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if avoid_schedules: current_schedule = None  # Regenerate deliberately chooses a different plan.
     if spec.get("no_term_plan") and any(e.get("move_course") for e in edits):
         reason = f"{spec['name']} follows a fixed course sequence set by the program, so its courses can't be moved here."
-        return 422, {"error": reason, "reason": reason}
+        return 422, {"error": reason, "reason": reason, "earliest_term": None}
     if current_schedule is None and _check_move and not _inner and edits and not avoid_schedules:
         status, current = run_plan(**{**request, "edits": edits[:-1], "move_course": None, "move_term": None, "replace_course": None, "with_course": None, "_check_move": False})
         if status != 200: return status, current
@@ -168,7 +168,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     duplicate = next((c for c in moved if moved.count(c) > 1 and not (request.get("current_schedule") and any(e.get("move_course") == c and e.get("move_term") == baseline.get(c) for e in edits))), None)
     if duplicate:
         reason = f"{duplicate} is moved twice in one request; keep one move."
-        return 422, {"error": reason, "reason": reason}
+        return 422, {"error": reason, "reason": reason, "earliest_term": None}
     edits = [e for i, e in enumerate(edits) if not any((e.get("move_course") or e.get("replace_course")) == (later.get("move_course") or later.get("replace_course")) for later in edits[i + 1:])]
     if _check_move and baseline:
         code = next((c for c in moved if c not in baseline and c not in {e.get("with_course") for e in edits}), None)
@@ -351,14 +351,16 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         return 422, {"error": "No different valid term plan was found for this option. The plan already shown is unchanged."}
     if (edits or language_year == 2 or language_year == "2") and plan_rec.get("no_schedule_fit"):
         reason = plan_rec.get("schedule_failure") or "Several course-offering, prerequisite, class-time or load rules may conflict together; no single blocking rule was identified."
+        earliest_term = None
         suggestion = re.search(r" The earliest term that works is Year ([1-4]) (Fall|Winter|Spring)\.", reason)
         if suggestion and _check_suggestion and edits and edits[-1].get("move_course") and baseline.get(edits[-1]["move_course"]) != edits[-1]["move_term"]:
             trial = [*edits[:-1], {**edits[-1], "move_term": ":".join(suggestion.groups())}]
             status, checked = run_plan(**{**request, "edits": trial, "move_course": None, "move_term": None, "replace_course": None, "with_course": None, "_check_move": False, "_check_suggestion": False, "_t0": _t0})
             if status != 200 or not checked.get("checked_by_oracle"): reason = reason.replace(suggestion.group(), "")
+            else: earliest_term = ":".join(suggestion.groups())
         elif suggestion: reason = reason.replace(suggestion.group(), "")
         if reason.startswith("Moving ") and any(reason.startswith(f"Moving {c} to ") for c in baseline): reason += " Its current term works."
-        return 422, {"error": f"That choice cannot be placed in a valid four-year term plan. {reason} Your previous plan is still available; try another term or course.", "reason": reason}
+        return 422, {"error": f"That choice cannot be placed in a valid four-year term plan. {reason} Your previous plan is still available; try another term or course.", "reason": reason, "earliest_term": earliest_term}
     sys.path.insert(0, os.path.join(ROOT, "engine"))
     from plan_text import thesis_text, WINTER_LOAD_NOTE
     thesis_records = [{**r_, "text": thesis_text(r_)} for r_ in plan_rec.get("two_theses", [])]
@@ -440,6 +442,11 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     free_before = current["free_courses"] if current else plan_rec.get("baseline_free")
     free_change = max(0, free_before - free_now) if free_before is not None else 0
     if free_change: messages.append(f"This change leaves you {free_change:g} fewer elective units ({free_before:g} → {free_now:g}).")
+    minor_ids = iter(minors)
+    for program in plan_rec["programs"]:
+        pid = {"M1": major, "M2": major2, "CT": certificate}.get(program["role"]) or next(minor_ids)
+        source = json.load(open(({**AUTO, **HAND, **MINORS, **CERTS})[pid]))
+        program.update(id=pid, quote=source.get("quote", ""), page=source.get("page"))
     return 200, {"current_schedule": signature, "also_changed": also_changed, "change_text": " ".join(messages), "free_change": free_change, "major": major, "name": spec.get("name", major), "track": track, "math_placement": math, "if_core_overlap_allowed": alt,
                  "units_used": float(m.group(1)), "free_courses": float(m.group(2)),
                  "course_units": plan_rec["course_units"], "programs": plan_rec["programs"], "core_groups": plan_rec["core_groups"],

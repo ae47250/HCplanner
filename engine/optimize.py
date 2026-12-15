@@ -1349,8 +1349,8 @@ _KIND = {  # the engine's label: (heading, the label the reader sees)
     "NOT ON RECENT SCHEDULES": (3, "Not on the last two schedules"), "TERM ESTIMATE": (3, "Term is an estimate"), "RARELY OFFERED": (3, "Rarely offered"), "TERM-LIMITED": (3, "Offered in one term only"), "OPPOSITE TERMS": (3, "Offered in opposite terms"),
     "COURSE AT IVY TECH": (4, "Courses at Ivy Tech"), "EXAM": (4, "Senior exam"), "OFF-CAMPUS / TRAVEL": (4, "Off campus"), "REPEATED COURSE": (4, "Repeated course"),
     "EVERY TERM": (4, "Every term"), "COUNTS ONLY TOWARD THE 35 UNITS": (4, "Counts only toward the 35 units"), "TRANSFER CREDIT FOR THE CORE": (4, "Transfer credit for the Core"), "LAB NOT LISTED": (4, "Lab not listed"),
-    "HOW A REQUIREMENT WAS READ": (5, "How we read the catalogue"), "PREREQUISITE ASSUMED": (5, "Courses to take first"), "TERM PLAN assumptions": (5, "How we chose terms"),
-    "CLASS TIMES (2026-27)": (5, "Class times for 2026-27"), "TERM TOTALS": (5, "Term totals"), "LAB": (5, "Labs"), "MATH PLACEMENT": (5, "Math placement"),
+    "HOW A REQUIREMENT WAS READ": (4, "How we read the catalogue"), "PREREQUISITE ASSUMED": (4, "Courses to take first"), "TERM PLAN assumptions": (5, "How we chose terms"),
+    "CLASS TIMES (2026-27)": (5, "Class times for 2026-27"), "TERM TOTALS": (4, "Term totals"), "LAB": (4, "Labs"), "MATH PLACEMENT": (4, "Math placement"),
 }
 _DROP = {"APPROXIMATION", "ALTERNATE YEARS"}  # for the planner's builders only, or a report that nothing is wrong
 _REWRITE = [  # (pattern, replacement): the reader's wording
@@ -1361,9 +1361,9 @@ _REWRITE = [  # (pattern, replacement): the reader's wording
      r"may one course fill two Hanover Core areas at once? The catalogue lists such courses under both areas but never says so. This plan assumes yes for \1. If the answer is no, you need one more Core course for each."),
     (r"If it does, the free-course figure is up to 2 courses higher\. The catalogue does not say which pairs form a sequence\.", "If it does, you have up to 2 more free classes. The catalogue does not say which pairs form a sequence, so ask the Registrar."),
     (r"the placement is below calculus, so this plan does not use Math, Computer Science, Physics, Chemistry, Data Science, statistics or logic courses as Hanover Core choices; courses the major or a minor requires stay\.",
-     "your math placement is below calculus, so this plan keeps math-heavy courses (Math, Computer Science, Physics, Chemistry, Data Science, statistics, logic) out of your Hanover Core choices. Courses your major or minor requires stay. If your placement changes, tell your advisor."),
+     "your math placement is below calculus, so this plan avoids adding math-heavy courses just for the Core. Courses required by your major or minor, including MAT 217 when required, may still count toward the Core. Tell your advisor if your placement changes."),
     (r"terms for later years are guesses from the 2025-26 and 2026-27 schedules \(.*?\); a course that ran in neither is used only when nothing else fits, even when that costs one free elective; a course with no stated term that never ran in Spring/May is planned in Fall or Winter\. Check each year's schedule before registering\.",
-     "terms after 2026-27 are estimates from the last two Registrar schedules. A course on neither schedule is used only when nothing else fits, even when that costs one free elective. A course that never ran in Spring/May is planned in Fall or Winter. Check each year's schedule before you register."),
+     "terms after 2026-27 are estimates from the last two Registrar schedules; check each year's schedule before you register."),
     (r"the student must meet these before registering; the plan cannot check them\.", "you must meet these before you register; the plan cannot check them. If you are not sure you qualify, ask the department that offers the course."),
     (r"Free-course figure is an OVERESTIMATE until this is added\.", "The plan leaves this out, so you have fewer free classes than it shows. Choose it with your advisor and count its courses against your free classes."),
     (r" \(reason: [^()]*(?:\([^()]*\)[^()]*)*\)", ""),
@@ -1376,6 +1376,8 @@ _REWRITE = [  # (pattern, replacement): the reader's wording
      " It is not on the 2026-27 Registrar schedule. Ask the department whether it still holds this exam; if not, this unit becomes one more free choice."),
     (r"Confirm with the Registrar before relying on it\.", "Ask the Registrar which is right before you count on it for the Core."),
     (r"Other ways out: summer courses elsewhere, or a later graduation term\.", "Other ways out: summer courses elsewhere, or a later graduation term. Ask your advisor which fits you."),
+    (r"the sections shown for 2026-27 are one choice with no time clashes .*?Times for later years are not checked\.", "the 2026-27 sections have no known time clashes; confirm seats and fit your choices around them. Times for later years are not checked."),
+    (r" Source: the Economics Department\.", ""),
     (r" Source: the catalogue\.", ""), (r" Source: (the [^.]+)\.", r" (\1)."), (r'Offered Fall Term of senior year, 0\."', 'Offered Fall Term of senior year."'),
     (r"\s*\((?:Registrar question \d+|L\d+|catalogue line \d+|planner judgement|slot audit[^)]*|blind slot review[^)]*|GPT review[^)]*)\)", ""), (r"\s*Registrar question \d+\.", ""),
     (r"; the card's parse dropped it", ""), (r"\bCARD NOTE: ", ""), (r"\bJudgement: ", ""), (r"\bThis plan plans\b", "This plan uses"), (r"\bbecause the math placement\b", "because your math placement"), (r" See Conflicts and gaps\.", ""),

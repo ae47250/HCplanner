@@ -268,9 +268,24 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         if not allowed(moved, t):
             offered = acad_year(terms[t]) == KNOWN_AY and scheduled(moved) and terms[t][0] not in {NAMES[x] for x in S26.get(moved, [])}
             deadline = next((r["by_year"] for r in ORD.get("major_deadlines", []) if moved in r["courses"] and set(major_ids or [major_id]) & set(r["majors"])), None)
+            c = base_of.get(moved, moved); o = OFFER.get(c) or {}; kind, yr, cal = terms[t]
+            floor = next((f for piece in (prereq.get(c) or {}).get("unparsed", []) for f, _ in [standing_floor(piece)] if f is not None and yr < f), None)
+            rule = ("is for seniors" if (o.get("standing") == "senior" or c in SENIOR_TITLED) and yr < 3 else
+                    "is for juniors or seniors" if o.get("standing") == "junior" and yr < 2 else
+                    f"requires {['first-year', 'sophomore', 'junior', 'senior'][floor]} standing or above" if floor is not None and not relax_standing else
+                    f"must be taken by Year {o['by_year']}" if o.get("by_year") and not passed(o["by_year"]) and yr + 1 > o["by_year"] else
+                    "is an Education gateway course due in Year 1" if c in GATEWAY and not passed(GATEWAY[c]+1) and yr > GATEWAY[c] else
+                    "is planned in Year 3 for Core Health and Wellness" if c.startswith("HFA ") and c not in MAJOR_SET and yr != 2 else
+                    "is a beginning language course due by Year 2" if c in WL100 and not passed(2) and yr > 1 else
+                    f"is due by Year {LATEST[c]+1}" if c in LATEST and not passed(LATEST[c]+1) and yr > LATEST[c] else
+                    "is open only to first-year students" if c in FIRST_YEAR else
+                    f"runs in {o['parity']}-numbered years in Spring" if o.get("parity") and kind == "Spring/May" and (cal % 2 == 0) != (o["parity"] == "even") else
+                    "is the first-term First-Year Seminar" if c == "FY 101" else
+                    "is offered in " + " or ".join(NAMES[x] for x in o["terms"]) if o.get("terms") else
+                    "is planned in Fall or Winter because neither recent schedule offers it in Spring")
             why = ("is not offered then on the 2026-27 Registrar schedule" if offered else
                    f"must be taken by the end of Year {deadline} for this major" if deadline and t // 3 + 1 > deadline else
-                   "does not meet its term, year, or class-standing rule")
+                   rule)
             return f"{moved} {why}."
         fixed = {**move_targets, moved: t}
         possible = {c: move_slots(c, fixed) for c in courses}

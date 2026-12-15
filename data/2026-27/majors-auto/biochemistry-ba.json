@@ -1,5 +1,7 @@
 {
  "id": "biochemistry-ba",
+ "page": 65,
+ "quote": "Major: Chemistry courses: CHE 161; 185; 221; 222; 341; 342; one elective from: 225, 311, or 324; and one additional elective at the 300 level, excluding 308, 309, and 372. Biology courses: BIO 161; 185; 221; one elective from: 314 or 336; and an additional elective from 223, 235, 313, 314, 326, 332, 333, 334, 335, or 336. Culminating Experience: BCH 412. Cognate courses: MAT 121; PHY 161 or 162; PHY 185 or 186. Total of 14 major courses, plus 3 cognates = 17. Students majoring or minoring in Chemistry or Biology may not also major in Biochemistry.",
  "name": "Biochemistry (BA)",
  "auto": true,
  "source": "HC-PF card biochemistry-ba, section 3",

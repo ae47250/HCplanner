@@ -22,7 +22,7 @@ for(const input of cases){
  assert.ok(!h.includes('<b>S</b> First-Year Seminar'));
  assert.ok(h.includes(args.major2?'<b>M1</b>':'<b>M</b>'));
  if(args.major2) assert.ok(h.includes('<b>M2</b>'));
- if(args.minors) assert.ok(h.includes('<b>MI</b>'));
+ if(args.minors) assert.ok(h.includes('<b>Mi</b>'));
  for(const p of d.programs) for(const g of p.groups) for(const c of g.courses) assert.ok(h.includes(d.labels[c]||c));
  let rendered='',requests=0;
  const ctx={location:{hash:'#'+encodeURIComponent(JSON.stringify({plan:d,args:a})),pathname:'/print'},history:{replaceState(){}},document:{open(){},write(s){rendered=s},close(){},body:{textContent:''}},fetch(){requests++;throw Error('API unavailable')}};

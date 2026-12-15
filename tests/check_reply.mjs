@@ -72,10 +72,10 @@ async function tool(args) {
   return data.result;
 }
 const src = readFileSync(new URL("../web/planner-widget.js", import.meta.url), "utf8").split("\n");
-const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v46.html");
+const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v47.html");
 const from = src.findIndex(l => l.startsWith("function esc(")), to = src.findIndex(l => l.startsWith("const app = new App("));
 function formHtml(result, args) {
-  const els = {}; const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, addEventListener() {}, querySelectorAll: () => [] });
+  const els = {}; const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, classList:{add(){},remove(){}}, addEventListener() {}, querySelectorAll: () => [] });
   const ctx = { root: { querySelectorAll: () => [], querySelector: q => el(q.slice(1)) }, majors: [], document: {}, renderPlan }; ctx.$ = id => el(id);
   vm.createContext(ctx);
   vm.runInContext(src.slice(from, to).join("\n") + "\noptions=[__r.structuredContent,__r.structuredContent]; baseArgs=__a; render();", Object.assign(ctx, { __r: result, __a: args }));
@@ -213,8 +213,8 @@ try {
   const movedResult=await tool({...args,edits:[edit]}), moved=movedResult?.structuredContent;
   const check=(ok,message)=>{if(!ok)throw Error(message);};
   check(!movedResult.isError&&moved?.checked_by_oracle,"initial moved plan was not checked");
-  const els={}, el=id=>(els[id]??={innerHTML:"",hidden:false,value:"",addEventListener(){},querySelectorAll:()=>[]});
-  const button={dataset:{regen:"0"}}, box={dataset:{keepEdits:"0"},checked:true}, calls=[];
+  const els={}, el=id=>(els[id]??={innerHTML:"",hidden:false,value:"",classList:{add(){},remove(){}},addEventListener(){},querySelectorAll:()=>[]});
+  const button={classList:{add(){}},dataset:{regen:"0"}}, box={dataset:{keepEdits:"0"},checked:true}, calls=[];
   let failNext=false;
   const ctx={majors:[],document:{},renderPlan,__moved:moved,__args:args,__edit:edit,
     root:{querySelector:q=>el(q.slice(1)),querySelectorAll:q=>q==='[data-regen]'?[button]:q==='[data-keep-edits]'&&els.out?.innerHTML.includes('data-keep-edits="0"')?[box]:[]},
@@ -268,7 +268,7 @@ try {
   check(definition._meta.ui.resourceUri===form._meta.ui.resourceUri&&definition._meta['openai/outputTemplate']===form._meta['openai/outputTemplate'],"chat plan does not have the form as its output screen");
   const resource=await rpc('resources/read',{uri:form._meta.ui.resourceUri});
   const formHash=createHash('sha256').update(resource.contents[0].text).digest('hex');
-  check(formHash==='490f0ce71ecfdf88f102f7db35801028292b512a3125ccd685160ebf70593988','resources/read form bytes changed');
+  check(formHash==='53b7966abdba89d932dd3363b08e34ab0dadbdb0b26c120d713b7877b7566892','resources/read form bytes changed');
   console.log('PASS unchanged resources/read form SHA-256:',formHash);
   const args={major:'economics-ba',entry_year:2026,math_placement:'calc',minors:['business-minor'],strategy:'balanced'};
   const first=await tool(args);check(!first.isError&&first.structuredContent.checked_by_oracle,"chat's first plan failed its checks");
@@ -280,8 +280,8 @@ try {
     check(!unchecked.isError&&!unchecked.content.some(c=>c.text?.includes('passed an independent check')), 'unchecked plan reply claims independent check');
   } finally { globalThis.fetch=originalFetch; }
   console.log('PASS independent-check reply appears only for a checked plan');
-  const els={},el=id=>(els[id]??={innerHTML:'',hidden:false,value:'',checked:false,addEventListener(){},querySelectorAll:()=>[]});
-  const messages=[],calls=[],buttons=[{dataset:{option:'0'}},{dataset:{option:'1'}}], regens=[{dataset:{regen:'0'}},{dataset:{regen:'1'}}];
+  const els={},el=id=>(els[id]??={innerHTML:'',hidden:false,value:'',checked:false,classList:{add(){},remove(){}},addEventListener(){},querySelectorAll:()=>[]});
+  const messages=[],calls=[],buttons=[{dataset:{option:'0'}},{dataset:{option:'1'}}], regens=[{dataset:{regen:'0'},classList:{add(){}}},{dataset:{regen:'1'},classList:{add(){}}}];
   const application={callServerTool:async r=>{calls.push(structuredClone(r));return rpc('tools/call',r);},updateModelContext:async m=>{messages.push(m.content.map(c=>c.text).join('\n'));},connect:async()=>{}};
   const ctx={document:{},renderPlan,App:class{constructor(){return application;}},root:{querySelector:q=>el(q.startsWith('#')?q.slice(1):q),querySelectorAll:q=>q==='[data-option]'?buttons:q==='[data-regen]'?regens:[]}};
   ctx.$=el;vm.createContext(ctx);
@@ -342,7 +342,7 @@ try {
     check(signature(state().options[1]).join('|')!==before,'regeneration did not produce a different displayed plan');
   }
   // Exercise the same move through the form's course and destination buttons.
-  const card={dataset:{course:'ECO 213'},classList:{toggle(){}},setAttribute(){}}, destination={dataset:{target:'2:Winter'}};
+  const card={dataset:{course:'ECO 213'},classList:{toggle(){},remove(){}},setAttribute(){}}, destination={dataset:{target:'2:Winter'}};
   const plan=el('.plan.editable');plan.classList={add(){},remove(){}};plan.querySelector=()=>null;
   plan.querySelectorAll=q=>q==='[data-course]'?[card]:q==='button.drop-target'?[destination]:[];
   vm.runInContext('render();',ctx);calls.length=0;
@@ -379,6 +379,6 @@ try {
   console.log(`PASS  chat planning: model-visible tool, Balanced plus Explore, populated form, exact JSON context, and ECO 213 moved from ${termKey(initial)} to ${target}`);
 }catch(e){console.log('FAIL  chat planning:',e.message);bad++;}
 server.kill();
-if (!formVersionOk) { console.log("FAIL  form version is not planner-v46"); bad++; }
+if (!formVersionOk) { console.log("FAIL  form version is not planner-v47"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
 process.exit(bad ? 1 : 0);
