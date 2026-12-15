@@ -20,6 +20,7 @@ Assumptions (switchable, all labelled in output):
 Usage: python3 engine/optimize.py data/2026-27/majors/economics-ba.json
 """
 import json, sys, re, pulp
+BASELINE = dict(item.split("@") for item in json.loads(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--current-schedule=")), "[]")))
 
 # --- Second look at late 100-level Core courses (Dec 3 2026) -----------------------------------------------------------
 # The catalogue (Enrollment in 100-level courses) lets juniors and seniors take 100-level courses only when no 200/300-level
@@ -40,7 +41,8 @@ if "--inner" not in sys.argv:
         out = (r_.stdout.split("\nADVISOR NOTES\n")[0] if raw else r_.stdout) + "\n" + "\n".join(json.loads(raw) if raw else [])  # each note counted once
         late = re.search(r"100-LEVEL IN YEAR 3-4: (.*?)\. The catalogue", out)
         free = re.search(r"FREE COURSES = (-?[\d.]+)", out)
-        return {"late": len(late.group(1).split(", ")) if late else 0, "free": free.group(1) if free else None,
+        placements = {c.strip(): f"{y}:{k.replace('/May', '')}" for y, k, cs in re.findall(r"^  Year (\d) (\S+) +\d+: (.*?) +[\d.]+ required", out, re.M) for c in cs.split(", ")}
+        return {"changed": sum(placements.get(c) != t for c, t in BASELINE.items()), "late": len(late.group(1).split(", ")) if late else 0, "free": free.group(1) if free else None,
                 "plan": bool(re.search(r"^  Year \d ", out, re.M)),
                 "worse": [len(re.findall(pat, out)) for pat in (r"TERM ESTIMATE:", r"which is not the expected year", r"OVERLOAD", r"EXTRA TUITION",
                           r"CATALOGUE CONFLICT", r"MORE THAN 35 UNITS", r"check prereq", r"not on the 2025-26 or 2026-27 schedule")]}
@@ -61,7 +63,7 @@ if "--inner" not in sys.argv:
             _tmp = tempfile.mktemp(suffix=".json") if _pj else None
             _r2 = _run(extra, _tmp)
             _s2 = _score(_r2) if _r2.returncode == 0 else None
-            if _s2 and _s2["plan"] and _s2["free"] == _first["free"] and _cost(_s2) < _cost(_s):
+            if _s2 and _s2["plan"] and _s2["free"] == _first["free"] and _cost(_s2) < _cost(_s) and _s2["changed"] <= _s["changed"]:
                 if _tmp: shutil.move(_tmp, _pj)
                 _r, _s, _best_extra = _r2, _s2, extra
             elif _tmp and os.path.exists(_tmp): os.remove(_tmp)
@@ -846,6 +848,11 @@ if _AVOID and any(all(x[c].value() > 0.5 for c in cs) for cs in _AVOID):
         for name in ["regen_cost", *(f"regen_{j}" for j in range(len(_AVOID)))]: del P.constraints[name]
         P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1))
         assert pulp.LpStatus[P.status] == "Optimal" and P.sol_status == pulp.LpSolutionOptimal
+if BASELINE:
+    P += P.objective <= pulp.value(P.objective) + 0.05, "edit_cost"
+    P.setObjective(pulp.lpSum(1 - x[c] for c in {re.sub(r" \(\d+/\d+\)$", "", c) for c in BASELINE} if c in x and c not in DONE_SET))
+    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1))
+    assert pulp.LpStatus[P.status] == "Optimal"
 taken = [c for c in universe if x[c].value() > 0.5]
 # a course taken more than once (e.g. a 0.25-unit seminar for two terms) adds its extra units
 EXTRA = sum(sl["total_units"] - units(sl["courses"][0]) for sl in ALL_SLOTS if sl.get("total_units") and len(sl.get("courses") or []) == 1)
@@ -977,7 +984,7 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     _total = 35 - EXTRA + sum(units(c_) * (n_ - 1) for c_, n_ in REPEAT.items())
     from termsched import HAS_LAB as _HAS_LAB
     SECS = {}  # 2026-27 terms: the chosen section (and lab) of each course, no two at the same time
-    _edit = dict(strategy=next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--strategy=")), "balanced"), language_year=int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--language-year=")), 1)), moves=[a.split("=", 1)[1] for a in sys.argv if a.startswith("--move=")], dual_core=_dual_core, core=_core_only, major_ids=_major_ids, avoid_schedules=[json.loads(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--avoid-schedule=")])
+    _edit = dict(current_schedule=BASELINE, strategy=next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--strategy=")), "balanced"), language_year=int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--language-year=")), 1)), moves=[a.split("=", 1)[1] for a in sys.argv if a.startswith("--move=")], dual_core=_dual_core, core=_core_only, major_ids=_major_ids, avoid_schedules=[json.loads(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--avoid-schedule=")])
     sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, _schedule_rec, _wl, _w1, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=SECS, load_out=LOAD_OUT, **_edit)
     if sched_rows is None:  # try again with heavier terms, which the catalogue allows with the advisor's approval (p.14)
         _s2 = {}
@@ -1024,6 +1031,7 @@ if _PJ:
     if CERT: programs.append(display_program(CERT, CM, "CT"))
     json.dump({
         "programs": programs,
+        "replacement_choices": {c: sorted({n for allocation in [m, *MM, CM] for code, slot in allocation if code == c for (n, sid), v in allocation.items() if sid == slot and v.value() > .5}) for c in BASELINE if c not in taken},
         "course_units": {**{c: units(c) for c in taken}, "FY 101": .5},
         "core_groups": [{"area": a, "courses": [c for c, u, ms, ks, sk, conf in rows if a in ks + sk]} for a in ["LA", "HS", "PP", "RP", "SMSL", "WL", "W1", "W2", "S", "CP", "QL", "HW"]],
 
@@ -1039,6 +1047,7 @@ if _PJ:
         "certificate": {"spec": CERT_PATH, "id": CERT["id"], "slots": [[cc, s] for (cc, s), v in CM.items() if v.value() > 0.5]} if CERT else None,
         "placeholders": {c_: ph for c_, ph in PH.items()},
         "knowledge": [[cc, a] for (cc, a), v in k.items() if v.value() > 0.5],
+        "baseline_free": 35 - TRANSFER - FY_U - _done_units() - sum((units(c.split(" (")[0]) if c.split(" (")[0] in REPEAT else .25) if " (" in c else units(c) for c, t in BASELINE.items() if c != "FY 101" and c not in DONE_SET and (int(t[0])-1)*3 + ["Fall", "Winter", "Spring"].index(t[2:]) >= START) if BASELINE else None,
         "units_used": used, "extra_units": EXTRA,
         "terms": None if sched_rows is None else [{"kind": kind, "year": yr + 1, "calendar": cal, "courses": here, "free": fr,
                                                     "sections": [{k_: e_[k_] for k_ in ("course", "section", "lab")} for e_ in SECS.get((kind, yr, cal), [])]} for (kind, yr, cal), here, fr in sched_rows],

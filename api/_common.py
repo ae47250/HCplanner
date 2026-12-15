@@ -112,7 +112,7 @@ def add_note(plan_text, heading, text):
 def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, multi_knowledge=False, entry_year=2026, schedule=True, hs_language=None, minors=None, certificate=None,
              completed=None, transfer_units=0, next_year=None, next_term=None, hanover_start=None, transfer_core=None, transfer_courses=None,
              major2=None, track2=None, _inner=False, _t0=None, language=None, language_year=None, strategy="balanced",
-             move_course=None, move_term=None, replace_course=None, with_course=None, edits=None, avoid_schedules=None, same_courses=False, _check_move=True, _check_suggestion=True):
+             move_course=None, move_term=None, replace_course=None, with_course=None, edits=None, avoid_schedules=None, same_courses=False, current_schedule=None, _check_move=True, _check_suggestion=True):
     """Run the engine for one major (and an optional second major). Returns (http_status, dict). Every input is checked against a fixed list before it reaches the engine."""
     request = dict(locals())
     current = None
@@ -152,25 +152,29 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     catalogue = json.load(open(os.path.join(ROOT, "data/2026-27/catalogue-courses.json")))
     if any(not isinstance(c, str) or not CODE.match(c) or c not in catalogue for c in edited_courses):
         return 400, {"error": "Use a listed Hanover course code such as ECO 113 for an edit."}
+    avoid_schedules = [] if avoid_schedules is None else avoid_schedules
+    if not isinstance(avoid_schedules, list) or len(avoid_schedules) > 12 or any(not isinstance(row, list) or not 1 <= len(row) <= 80 or any(not isinstance(item, str) or not re.fullmatch(r"[A-Z]{2,5} \d{3}[A-Z]?(?: \(\d+/\d+\))?@[1-4]:(Fall|Winter|Spring)", item) for item in row) for row in [*avoid_schedules, *([] if current_schedule is None else [current_schedule])]):
+        return 400, {"error": "Send up to 12 prior schedules and a current schedule as lists of COURSE@Year:Term."}
+    if avoid_schedules: current_schedule = None  # Regenerate deliberately chooses a different plan.
+    if spec.get("no_term_plan") and any(e.get("move_course") for e in edits):
+        reason = f"{spec['name']} follows a fixed course sequence set by the program, so its courses can't be moved here."
+        return 422, {"error": reason, "reason": reason}
+    if current_schedule is None and _check_move and not _inner and edits and not avoid_schedules:
+        status, current = run_plan(**{**request, "edits": edits[:-1], "move_course": None, "move_term": None, "replace_course": None, "with_course": None, "_check_move": False})
+        if status != 200: return status, current
+        current_schedule = current["current_schedule"]
+    baseline = dict(item.split("@") for item in current_schedule or [])
     moved = [e["move_course"] for e in edits if e.get("move_course")]
-    duplicate = next((c for c in moved if moved.count(c) > 1), None)
+    duplicate = next((c for c in moved if moved.count(c) > 1 and not (request.get("current_schedule") and any(e.get("move_course") == c and e.get("move_term") == baseline.get(c) for e in edits))), None)
     if duplicate:
         reason = f"{duplicate} is moved twice in one request; keep one move."
         return 422, {"error": reason, "reason": reason}
     edits = [e for i, e in enumerate(edits) if not any((e.get("move_course") or e.get("replace_course")) == (later.get("move_course") or later.get("replace_course")) for later in edits[i + 1:])]
-    if spec.get("no_term_plan") and any(e.get("move_course") for e in edits):
-        reason = f"{spec['name']} follows a fixed course sequence set by the program, so its courses can't be moved here."
-        return 422, {"error": reason, "reason": reason}
-    if _check_move and not _inner and edits and edits[-1].get("move_course"):
-        status, current = run_plan(**{**request, "edits": edits[:-1], "move_course": None, "move_term": None, "replace_course": None, "with_course": None, "_check_move": False})
-        if status != 200: return status, current
-        code = edits[-1]["move_course"]
-        if code not in current["course_units"]:
+    if _check_move and baseline:
+        code = next((c for c in moved if c not in baseline and c not in {e.get("with_course") for e in edits}), None)
+        if code:
             reason = f"{code} isn't in your plan, so there is nothing to move."
-            return 422, {"error": reason, "reason": reason}
-    avoid_schedules = [] if avoid_schedules is None else avoid_schedules
-    if not isinstance(avoid_schedules, list) or len(avoid_schedules) > 12 or any(not isinstance(row, list) or not 1 <= len(row) <= 80 or any(not isinstance(item, str) or not re.fullmatch(r"[A-Z]{2,5} \d{3}[A-Z]?(?: \(\d+/\d+\))?@[1-4]:(Fall|Winter|Spring)", item) for item in row) for row in avoid_schedules):
-        return 400, {"error": "Send up to 12 prior schedules to request another plan."}
+            return 422, {"error": reason, "reason": reason, **({"detail": f"{code} is not in the remaining plan: it is already completed."} if code in (current or {}).get("completed", []) else {})}
     if replace_course and replace_course == with_course:
         return 400, {"error": "Choose a different replacement course."}
     if move_term and not re.fullmatch(r"[1-4]:(Fall|Winter|Spring)", move_term):
@@ -294,6 +298,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         if edit.get("move_course"): cmd += [f"--force-course={edit['move_course']}", f"--move={edit['move_course']}@{edit['move_term']}"]
         if edit.get("replace_course"): cmd += [f"--exclude-course={edit['replace_course']}", f"--force-course={edit['with_course']}"]
     for row in avoid_schedules: cmd.append("--avoid-schedule=" + json.dumps(row, separators=(",", ":")))
+    if current_schedule: cmd.append("--current-schedule=" + json.dumps(current_schedule))
     if same_courses: cmd.append("--same-courses")
     if not major_knowledge_overlap: cmd.append("--no-major-knowledge-overlap")
     if multi_knowledge: cmd.append("--multi-knowledge")
@@ -347,12 +352,12 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if (edits or language_year == 2 or language_year == "2") and plan_rec.get("no_schedule_fit"):
         reason = plan_rec.get("schedule_failure") or "Several course-offering, prerequisite, class-time or load rules may conflict together; no single blocking rule was identified."
         suggestion = re.search(r" The earliest term that works is Year ([1-4]) (Fall|Winter|Spring)\.", reason)
-        if suggestion and _check_suggestion and edits and edits[-1].get("move_course"):
+        if suggestion and _check_suggestion and edits and edits[-1].get("move_course") and baseline.get(edits[-1]["move_course"]) != edits[-1]["move_term"]:
             trial = [*edits[:-1], {**edits[-1], "move_term": ":".join(suggestion.groups())}]
             status, checked = run_plan(**{**request, "edits": trial, "move_course": None, "move_term": None, "replace_course": None, "with_course": None, "_check_move": False, "_check_suggestion": False, "_t0": _t0})
             if status != 200 or not checked.get("checked_by_oracle"): reason = reason.replace(suggestion.group(), "")
         elif suggestion: reason = reason.replace(suggestion.group(), "")
-        if reason.startswith("Moving ") and current and any(edits[-1]["move_course"] in t["courses"] for t in current["terms"]): reason += " Its current term works."
+        if reason.startswith("Moving ") and any(reason.startswith(f"Moving {c} to ") for c in baseline): reason += " Its current term works."
         return 422, {"error": f"That choice cannot be placed in a valid four-year term plan. {reason} Your previous plan is still available; try another term or course.", "reason": reason}
     sys.path.insert(0, os.path.join(ROOT, "engine"))
     from plan_text import thesis_text, WINTER_LOAD_NOTE
@@ -407,7 +412,35 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
             u2 = b2.get("unplaced") or {"required_units": 0, "required": [], "free_units": 0}
             alt = {"free_courses": b2["free_courses"], "unplaced": b2.get("unplaced"),
                    "fits_four_years": b2["over_four_years"] == 0 and b2["free_courses"] >= 0 and u2["required_units"] == 0 and u2["free_units"] == 0}
-    return 200, {"major": major, "name": spec.get("name", major), "track": track, "math_placement": math, "if_core_overlap_allowed": alt,
+    terms = plan_rec.get("terms") or (plan_rec.get("pathway") or {}).get("terms") or []
+    signature = [f"{c}@{t['year']}:{t['kind'].replace('/May', '')}" for t in terms for c in t["courses"]]
+    def positions(items):
+        out = {}
+        for item in items:
+            c, t = item.split("@"); c = re.sub(r" \(\d+/\d+\)$", "", c)
+            if c not in done and (int(t[0]), ["Fall", "Winter", "Spring"].index(t[2:])) >= (int(start[0]), ["Fall", "Winter", "Spring"].index(start[2:])): out.setdefault(c, []).append(t)
+        return {c: sorted(ts) for c, ts in out.items()}
+    before, after = positions(current_schedule or []), positions(signature)
+    also_changed = [{"course": c, "from": before.get(c, []), "to": after.get(c, [])} for c in sorted(before.keys() | after.keys()) if current_schedule and c not in edited_courses and before.get(c) != after.get(c)]
+    label = lambda c: labels.get(c, (plan_rec.get("placeholders", {}).get(c) or {}).get("label", c))
+    term_label = lambda ts: ", ".join(f"Year {t[0]} {t[2:]}" for t in ts)
+    messages, dropped, added = [], [], []
+    targets = {e.get("move_term") for e in edits if baseline.get(e.get("move_course")) != e.get("move_term")}
+    for change in also_changed:
+        c, old, new = change["course"], change["from"], change["to"]
+        if old and new: messages.append((f"To make room, {label(c)} moved" if targets.intersection(old) else f"Also moved: {label(c)}") + f" from {term_label(old)} to {term_label(new)}.")
+        elif old: dropped.append(c)
+        else: added.append(c)
+    core = json.load(open(os.path.join(ROOT, "data/2026-27/core-map.json")))["courses"]
+    replacements = plan_rec.get("replacement_choices", {})
+    for c in list(dropped):
+        replacement = next((n for n in added if n in replacements.get(c, []) or any(set(["SM", "SL"] if g["area"] == "SMSL" else [g["area"]]).intersection(core.get(c, {}).get("areas", [])) and n in g["courses"] for g in plan_rec.get("core_groups", []))), None)
+        if replacement: messages.append(f"{label(c)} was swapped for {label(replacement)}."); dropped.remove(c); added.remove(replacement)
+    if dropped or added: messages.append("Also changed: " + ", ".join([*(f"{label(c)} dropped" for c in dropped), *(f"{label(c)} added" for c in added)]) + ".")
+    free_before = current["free_courses"] if current else plan_rec.get("baseline_free")
+    free_change = max(0, free_before - free_now) if free_before is not None else 0
+    if free_change: messages.append(f"This change leaves you {free_change:g} fewer elective units ({free_before:g} → {free_now:g}).")
+    return 200, {"current_schedule": signature, "also_changed": also_changed, "change_text": " ".join(messages), "free_change": free_change, "major": major, "name": spec.get("name", major), "track": track, "math_placement": math, "if_core_overlap_allowed": alt,
                  "units_used": float(m.group(1)), "free_courses": float(m.group(2)),
                  "course_units": plan_rec["course_units"], "programs": plan_rec["programs"], "core_groups": plan_rec["core_groups"],
                  "terms": plan_rec.get("terms") or (plan_rec.get("pathway") or {}).get("terms", []),

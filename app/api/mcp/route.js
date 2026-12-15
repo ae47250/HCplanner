@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v45.html";
+const FORM_URI = "ui://hcplanner/planner-v46.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -73,7 +73,7 @@ const INSTRUCTIONS = `You are HCplanner, for Hanover College students. Only HCpl
 How to work:
 1. Call plan_major only when the student stated the major, start year and math placement in their own words. Never assume Fall 2026 or basic. A student who says they have not taken the math placement test, or are not sure, has stated basic. Get major and minor ids from list_majors first. Call plan_major once (balanced, unless the student asked for Explore); the card shows both options.
 2. If any of the three is missing, call open_planner with what they gave, so they finish in the form. Also use open_planner if the student asks for the form.
-3. For a change by chat (move or replace a course, another plan, a different major or minor), call plan_major again with the arguments of the plan on screen plus the change (edits, avoid_schedules). Take those arguments from the form's latest message, never from memory. After a change, report only what the form's latest message says is on screen.
+3. For a change by chat (move or replace a course, another plan, a different major or minor), call plan_major again with the arguments of the plan on screen plus the change (edits, avoid_schedules). Take those arguments from the form's latest message, never from memory. After a change, report only what the form's latest message says is on screen. Pass current_schedule from the form's latest message for course moves, replacements and keeps, and for a replan after completed terms. Leave it out for a different major, minor, certificate or strategy. To keep a course where it is while making other changes, include it in edits as a move to the term it is in now. When the student changes a course they moved earlier, replace that earlier edit instead of adding a second one.
 4. Never write a plan, schedule or course list yourself. Answer only from the tool results and the form's messages. For requirement questions, call get_requirements and answer from it with the catalogue page, never from memory. When listing minors for a student, leave out any marked not with their major.
 5. Say the plan is a suggestion to confirm with an advisor and the Registrar. If the card says "At most", the real number is lower.
 Plain words, short sentences; students are about 18.`;
@@ -222,6 +222,7 @@ async function handle(request) {
         replace_course: z.string().optional().describe("Course code to replace in an existing plan"),
         with_course: z.string().optional().describe("Replacement Hanover course code"),
         edits: z.array(z.object({move_course:z.string().optional(),move_term:z.string().optional(),replace_course:z.string().optional(),with_course:z.string().optional()})).max(20).optional().describe("Previously checked course edits to preserve when making another edit"),
+        current_schedule: z.array(z.string()).max(80).optional().describe("The course-to-term schedule currently shown by the form"),
         avoid_schedules: z.array(z.array(z.string())).max(12).optional().describe("Previously shown course-to-term schedules to exclude when finding another valid plan for the same option"),
         same_courses: z.boolean().optional().describe("Keep the courses of the earlier plans and change only their terms."),
         minors: z.array(z.string()).max(2).optional().describe("Up to two minor ids from list_majors"),
@@ -240,7 +241,7 @@ async function handle(request) {
       }
       const { ok, body } = await getJson(origin, "/api/plan", {
         method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ major: args.major, track: args.track, major2: args.major2 || null, track2: args.track2 || null, math: args.math_placement, major_knowledge_overlap: args.major_knowledge_overlap ?? true, entry_year: args.entry_year, hs_language: args.hs_language, minors: args.minors || [], certificate: args.certificate || null, completed: args.completed || null, transfer_units: args.transfer_units || 0, next_year: args.next_year ?? null, next_term: args.next_term ?? null, hanover_start: args.hanover_start ?? null, transfer_core: args.transfer_core || null, transfer_courses: args.transfer_courses || null, language: args.language || null, language_year: args.language_year || null, strategy: args.strategy || "balanced", move_course: args.move_course || null, move_term: args.move_term || null, replace_course: args.replace_course || null, with_course: args.with_course || null, edits: args.edits || [], avoid_schedules: args.avoid_schedules || [], same_courses: args.same_courses || false })
+        body: JSON.stringify({ major: args.major, track: args.track, major2: args.major2 || null, track2: args.track2 || null, math: args.math_placement, major_knowledge_overlap: args.major_knowledge_overlap ?? true, entry_year: args.entry_year, hs_language: args.hs_language, minors: args.minors || [], certificate: args.certificate || null, completed: args.completed || null, transfer_units: args.transfer_units || 0, next_year: args.next_year ?? null, next_term: args.next_term ?? null, hanover_start: args.hanover_start ?? null, transfer_core: args.transfer_core || null, transfer_courses: args.transfer_courses || null, language: args.language || null, language_year: args.language_year || null, strategy: args.strategy || "balanced", move_course: args.move_course || null, move_term: args.move_term || null, replace_course: args.replace_course || null, with_course: args.with_course || null, edits: args.edits || [], current_schedule: args.current_schedule, avoid_schedules: args.avoid_schedules || [], same_courses: args.same_courses || false })
       });
       if (ok) body.print_url = origin + "/print";
       if (!ok) return text(body.error || "The planner could not run.", body, true);
@@ -279,7 +280,7 @@ async function handle(request) {
       const overlap = ovNote ? `\n\nThis number may be higher than you will get. ${ovNote}` : "";
       // unnamed courses are shown by name, never by a made-up number such as INS 901 (Dec 4 2026)
       const shown = Object.entries(body.labels || {}).reduce((t, [c, l]) => t.replace(new RegExp(`\\b${c}\\b`, "g"), l), body.plan_text || "");
-      return text(`${headline}${overlap}\n\n${shown}`, body);
+      return text(`${headline}${overlap}${body.change_text ? "\n\n" + body.change_text : ""}\n\n${shown}`, body);
     });
   }, { serverInfo: { name: "hcplanner", version: "0.1.0" }, instructions: INSTRUCTIONS });
   return handler(request);

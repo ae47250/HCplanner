@@ -2959,7 +2959,8 @@
     "major": "economics-ba",
     "math": "basic",
     "move_course": "ECO 213",
-    "move_term": "3:Fall"
+    "move_term": "3:Fall",
+    "_current_from_step": 0
    }
   ],
   "expect": {
@@ -3049,7 +3050,8 @@
     "major": "economics-ba",
     "math": "basic",
     "move_course": "PHI 165",
-    "move_term": "2:Fall"
+    "move_term": "2:Fall",
+    "_current_from_step": 0
    }
   ],
   "expect": {
@@ -3151,7 +3153,8 @@
     "major": "economics-ba",
     "math": "basic",
     "move_course": "ECO 221",
-    "move_term": "3:Winter"
+    "move_term": "3:Winter",
+    "_current_from_step": 0
    }
   ],
   "expect": {
@@ -3259,7 +3262,8 @@
     "major": "economics-ba",
     "math": "basic",
     "move_course": "ARTH 111",
-    "move_term": "4:Fall"
+    "move_term": "4:Fall",
+    "_current_from_step": 0
    }
   ],
   "expect": {
@@ -3365,7 +3369,8 @@
     "major": "economics-ba",
     "math": "basic",
     "move_course": "ECO 224",
-    "move_term": "2:Spring"
+    "move_term": "2:Spring",
+    "_current_from_step": 0
    }
   ],
   "expect": {
@@ -3474,7 +3479,8 @@
     "major": "economics-ba",
     "math": "basic",
     "replace_course": "ECO 224",
-    "with_course": "ECO 222"
+    "with_course": "ECO 222",
+    "_current_from_step": 0
    }
   ],
   "expect": {
@@ -3583,7 +3589,8 @@
     "major": "economics-ba",
     "math": "basic",
     "replace_course": "SPA 115",
-    "with_course": "FRE 115"
+    "with_course": "FRE 115",
+    "_current_from_step": 0
    }
   ],
   "expect": {
@@ -4670,13 +4677,8 @@
    "move_term": "3:Fall"
   },
   "expect": {
-   "status": 200,
-   "plan_must_include": [
-    "ECO 333@3:Fall"
-   ],
-   "group_size": {
-    "electives": 4
-   }
+   "status": 422,
+   "error_contains": "ECO 333 isn't in your plan, so there is nothing to move."
   },
   "source": "api/_common.py:268 (--force-course); data/2026-27/catalogue-2026-27.txt:4393-4395",
   "confidence": "inferred",
@@ -4753,7 +4755,8 @@
    ],
    "moved_compared_with": "the same input without the edits"
   },
-  "result": "agree"
+  "result": "agree",
+  "decision": "Owner authorized Dec 15: ECO 333 is absent from this plan; refuse the move under the merged rule."
  },
  {
   "id": "ED33",
@@ -4863,7 +4866,8 @@
     "next_year": 2,
     "next_term": "Fall",
     "move_course": "ECO 333",
-    "move_term": "4:Fall"
+    "move_term": "4:Fall",
+    "_current_from_step": 0
    }
   ],
   "expect": {
@@ -5061,7 +5065,8 @@
     "_completed_from_step": 0,
     "_through_year": 1,
     "next_year": 2,
-    "next_term": "Fall"
+    "next_term": "Fall",
+    "_current_from_step": 0
    }
   ],
   "expect": {
@@ -5152,7 +5157,8 @@
     "_completed_from_step": 0,
     "_through_year": 1,
     "next_year": 2,
-    "next_term": "Fall"
+    "next_term": "Fall",
+    "_current_from_step": 0
    },
    {
     "major": "economics-ba",
@@ -5162,7 +5168,8 @@
     "next_year": 2,
     "next_term": "Fall",
     "move_course": "ARTH 111",
-    "move_term": "4:Fall"
+    "move_term": "4:Fall",
+    "_current_from_step": 1
    }
   ],
   "expect": {

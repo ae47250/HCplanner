@@ -72,7 +72,7 @@ async function tool(args) {
   return data.result;
 }
 const src = readFileSync(new URL("../web/planner-widget.js", import.meta.url), "utf8").split("\n");
-const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v45.html");
+const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v46.html");
 const from = src.findIndex(l => l.startsWith("function esc(")), to = src.findIndex(l => l.startsWith("const app = new App("));
 function formHtml(result, args) {
   const els = {}; const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, addEventListener() {}, querySelectorAll: () => [] });
@@ -268,7 +268,7 @@ try {
   check(definition._meta.ui.resourceUri===form._meta.ui.resourceUri&&definition._meta['openai/outputTemplate']===form._meta['openai/outputTemplate'],"chat plan does not have the form as its output screen");
   const resource=await rpc('resources/read',{uri:form._meta.ui.resourceUri});
   const formHash=createHash('sha256').update(resource.contents[0].text).digest('hex');
-  check(formHash==='e1ad630fca697341bf80759b4fc0dda234ee0df0127f717bd814720bc5572e2a','resources/read form bytes changed');
+  check(formHash==='490f0ce71ecfdf88f102f7db35801028292b512a3125ccd685160ebf70593988','resources/read form bytes changed');
   console.log('PASS unchanged resources/read form SHA-256:',formHash);
   const args={major:'economics-ba',entry_year:2026,math_placement:'calc',minors:['business-minor'],strategy:'balanced'};
   const first=await tool(args);check(!first.isError&&first.structuredContent.checked_by_oracle,"chat's first plan failed its checks");
@@ -362,6 +362,11 @@ try {
   check(sent?.length===2&&sent.some(e=>e.move_course==='ECO 213'&&e.move_term==='2:Winter')&&sent.some(e=>e.move_course==='ECO 161'&&e.move_term==='1:Winter'),'second form move discarded the first move in the tool call');
   checkScreen();
   check(state().options[1].terms.some(t=>t.year===1&&t.kind==='Winter'&&t.courses.includes('ECO 161')),'second moved course is missing from its checked term');
+  const onScreen=JSON.parse(messages.at(-1).split('\n').find(l=>l.startsWith('current_schedule: ')).slice('current_schedule: '.length));
+  check(JSON.stringify(onScreen)===JSON.stringify(signature(state().options[state().chosen])),'context current_schedule differs from the displayed plan');
+  check(calls.find(c=>c.name==='plan_major').arguments.current_schedule?.length>0,'form edit omitted its displayed baseline');
+  check(!('current_schedule' in state().baseArgs),'displayed baseline leaked into base choices');
+  check(!state().options[1].change_text||messages.at(-1).includes(state().options[1].change_text),'form context omitted the shared change message');
   check((els.out.innerHTML.match(/<td[^>]*data-target="1:Winter"[^>]*>([\s\S]*?)<\/td>/)?.[1]||'').includes('data-course="ECO 161"'),'rendered form does not show ECO 161 in Winter Year 1');
   console.log('PASS  two form moves retained in the next tool call and on screen: ECO 213 Winter Year 2; ECO 161 Winter Year 1');
   // An unedited duplicate is still rejected, and context describes Balanced after render switches.
@@ -374,6 +379,6 @@ try {
   console.log(`PASS  chat planning: model-visible tool, Balanced plus Explore, populated form, exact JSON context, and ECO 213 moved from ${termKey(initial)} to ${target}`);
 }catch(e){console.log('FAIL  chat planning:',e.message);bad++;}
 server.kill();
-if (!formVersionOk) { console.log("FAIL  form version is not planner-v45"); bad++; }
+if (!formVersionOk) { console.log("FAIL  form version is not planner-v46"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
 process.exit(bad ? 1 : 0);
