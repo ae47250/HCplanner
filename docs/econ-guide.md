@@ -120,7 +120,7 @@ Updated December 15, 2026.
 - **Keep the plugin and the print page in step.** The plugin's instructions in ChatGPT and `web/econ-guide.js` hold the same facts. Change one, change the other.
 - **Best model for students:** GPT-6.3 Astra at Medium. It took about 25 seconds in testing. Pro took about 3 minutes for the same guide.
 - **The "Audit:" line** at the end of Agust's ChatGPT replies comes from his own ChatGPT settings, not the plugin. Students don't see it.
-- **Plugin edits** go as one message (ChatGPT no longer shows a separate Work mode as of December 15): `@Plugin Creator edit Eco 114: Should I major in Economics migr: <what to do>`.
+- **Plugin edits** go as one message (ChatGPT no longer shows a separate Work mode as of December 15): `@Plugin Creator edit Eco 114: Should I major in Economics: <what to do>`.
 - **Phones:** the print page shows a hint. On iPhone, tap Share on the print screen and choose Save to Files. On Android, choose Save as PDF as the printer.
 
 ## Where things are
