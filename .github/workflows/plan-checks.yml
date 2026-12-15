@@ -53,6 +53,8 @@ jobs:
               npm ci && npm run build:widget && git diff --exit-code app/api/mcp/widget-html.js app/print/print-html.js
               node tests/check_reply.mjs
               node tests/check_presentation.mjs
+              npm run build:career && git diff --exit-code app/api/econ-mcp app/econ-print
+              node tests/check_econ_guide.mjs
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
