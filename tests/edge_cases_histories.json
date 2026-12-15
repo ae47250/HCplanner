@@ -1909,7 +1909,12 @@
   "expect": {
    "status": 200,
    "plan_must_not_include": [
-    "MAT 101"
+    "MAT 101",
+    "MAT 113",
+    "MAT 121"
+   ],
+   "plan_text_contains": [
+    "MAT 122"
    ]
   },
   "source": "data/2026-27/catalogue-2026-27.txt:6964 'or above'; data/2026-27/not-open.json MAT 101 lists only MAT 113, MAT 121",
@@ -1965,7 +1970,8 @@
   ],
   "known_failure": true,
   "resolution": "planner bug",
-  "explanation": "catalogue MAT 101 (txt:6964): 'Not open to students with prior credit in MAT113 or MAT121 or above'; data/2026-27/not-open.json lists only MAT 113 and MAT 121, so a Calculus II (MAT 122) student is planned MAT 101 and MAT 113 in Year 2 Fall. Fix: add MAT 122 and higher MAT courses to MAT 101's not_after list (or read 'or above')."
+  "explanation": "catalogue MAT 101 (txt:6964): 'Not open to students with prior credit in MAT113 or MAT121 or above'; data/2026-27/not-open.json lists only MAT 113 and MAT 121, so a Calculus II (MAT 122) student is planned MAT 101 and MAT 113 in Year 2 Fall. Fix: add MAT 122 and higher MAT courses to MAT 101's not_after list (or read 'or above').",
+  "decision": "Owner 2026-12-15: a student with MAT 122 (Calculus II) credit is treated as having met its prerequisite MAT 121. Plan neither MAT 101 nor MAT 113. MAT 122 counts for the 'MAT 113 or MAT 121' requirement, is shown as the course used for it, and the plan carries an advisor note saying so."
  },
  {
   "id": "CH07",
