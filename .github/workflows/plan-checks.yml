@@ -2,6 +2,9 @@ name: Plan checks
 
 on:
   pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
   workflow_dispatch:
 
 concurrency:
@@ -12,12 +15,42 @@ permissions:
   contents: read
 
 jobs:
-  plans:
-    name: Every plan through the engine and the independent oracle
+  checks:
+    name: ${{ matrix.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
       PYTHONHASHSEED: "0"
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Plan checks and independent oracle (all plans + planted faults)
+            run: |
+              python3 tests/check_plans.py
+              python3 tests/oracle/run_all.py
+          - name: Students who have already started, and the "if the Registrar says no" number
+            run: |
+              python3 tests/check_students.py
+              python3 tests/check_if_no.py
+          - name: Cautious Core reading - plan checks
+            run: HC_READING=cautious python3 tests/check_plans.py
+          - name: Cautious Core reading - independent oracle
+            run: HC_READING=cautious python3 tests/oracle/run_all.py
+          - name: Cautious Core reading - students who have already started
+            run: HC_READING=cautious python3 tests/check_students.py
+          - name: Bundle, wording, concurrency, planted faults, editing
+            run: |
+              python3 tests/check_bundle.py
+              python3 tests/check_wording.py
+              python3 tests/check_concurrent.py
+              python3 tests/oracle/faults_per_rule.py
+              python3 tests/check_editing.py
+          - name: Form build, ChatGPT reply and plan export (Node)
+            run: |
+              npm ci && npm run build:widget && git diff --exit-code app/api/mcp/widget-html.js app/print/print-html.js
+              node tests/check_reply.mjs
+              node tests/check_presentation.mjs
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,33 +60,5 @@ jobs:
       - name: Confirm pinned HiGHS version
         run: |
           python3 -c 'import highspy; from pathlib import Path; expected = next(line.split("==")[1] for line in Path("requirements.txt").read_text().splitlines() if line.startswith("highspy==")); actual = highspy.Highs().version(); print(actual); assert actual == expected, f"expected {expected}, installed {actual}"'
-      - name: Plan checks (restricted courses, Finance, timing rules)
-        run: python3 tests/check_plans.py
-      - name: Independent oracle (all plans + planted faults)
-        run: python3 tests/oracle/run_all.py
-      - name: Students who have already started (fictional students, expected results fixed in advance)
-        run: python3 tests/check_students.py
-      - name: The "if the Registrar says no" number is the same when the search for a better order is skipped (what keeps Engineering fast)
-        run: python3 tests/check_if_no.py
-      - name: The same three checks under the cautious Core reading (a course counts for the major or the Core, not both)
-        run: |
-          HC_READING=cautious python3 tests/check_plans.py
-          HC_READING=cautious python3 tests/oracle/run_all.py
-          HC_READING=cautious python3 tests/check_students.py
-      - name: Plans work without the files the live site leaves out
-        run: python3 tests/check_bundle.py
-      - name: No insider wording in what students see
-        run: python3 tests/check_wording.py
-      - name: Two identical requests at the same moment both get a plan
-        run: python3 tests/check_concurrent.py
-      - name: Planted faults, one per checker rule
-        run: python3 tests/oracle/faults_per_rule.py
-      - name: The form ChatGPT shows is built from the current source (catches a forgotten "npm run build:widget")
-        run: npm ci && npm run build:widget && git diff --exit-code app/api/mcp/widget-html.js app/print/print-html.js
-      - name: What the student receives (ChatGPT reply and form) from the real code
-        run: node tests/check_reply.mjs
-
-      - name: Selected plan exports without replanning
-        run: node tests/check_presentation.mjs
-      - name: Compared and edited plans satisfy the independent checker
-        run: python3 tests/check_editing.py
+      - name: ${{ matrix.name }}
+        run: ${{ matrix.run }}
