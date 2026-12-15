@@ -369,3 +369,5 @@ A separate card opens the finished career guide for browser Print / Save as PDF.
 Give ChatGPT `/api/career-mcp`; the print page is `/career-print`. Rebuild with `npm run build:career`.
 It shares no code or state with HCplanner’s server; the tool only validates and returns the guide without storing, logging or forwarding it. The print page receives it only after `#`.
 A firewall rule for `/api/mcp` does not cover `/api/career-mcp`; its rate limit uses `career-mcp`.
+
+The economics guide ("what economics adds to your major") works the same way: give ChatGPT `/api/econ-mcp`; the print page is `/econ-print`; its rate limit uses `econ-mcp`. `npm run build:career` rebuilds it too. See `docs/econ-guide.md`.
