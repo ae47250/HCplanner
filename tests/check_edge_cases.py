@@ -18,6 +18,7 @@ def run_history(case):
     from _common import run_plan
     steps = case.get("steps") or [case["input"]]
     bodies, statuses, used_inputs = [], [], []
+    edit_times = []
     t0 = time.time()
     for s in steps:
         inp = {k: v for k, v in s.items() if not k.startswith("_")}
@@ -33,7 +34,14 @@ def run_history(case):
             inp["completed"] = ", ".join(got); inp["transfer_units"] = free
         if s.get("_avoid_from_steps"):
             inp["avoid_schedules"] = [signature(bodies[k]) for k in s["_avoid_from_steps"]]
+        if s.get("_current_from_step") is not None: inp["current_schedule"] = signature(bodies[s["_current_from_step"]])
+        step_started = time.monotonic()
         st, b = run_plan(**inp)
+        if any(inp.get(k) for k in ("edits", "move_course", "replace_course")): edit_times.append(time.monotonic() - step_started)
+        if st == 200 and bodies and statuses[-1] == 200 and any(inp.get(k) for k in ("edits", "move_course", "replace_course")):
+            prior = bodies[s.get("_current_from_step", len(bodies)-1)]
+            if all(inp.get(k) == used_inputs[-1].get(k) for k in ("major", "major2", "minors", "certificate", "math", "completed", "transfer_units")) and b["free_courses"] < prior["free_courses"]:
+                assert b["free_change"] == prior["free_courses"] - b["free_courses"] and "fewer elective units" in b["change_text"], (case["id"], b)
         statuses.append(st); bodies.append(b); used_inputs.append(inp)
     st, b, e = statuses[-1], bodies[-1], case["expect"]
     probs = []
@@ -81,6 +89,9 @@ def run_history(case):
         if e.get("not_finishable_flagged"):
             if not (b.get("no_schedule_fit") or b.get("over_four_years") or (b.get("unplaced") or {}).get("required_units") or (b.get("unplaced") or {}).get("free_units")):
                 probs.append("plan not flagged as unable to finish in four years")
+    if "free_courses_each_step" in e:
+        if [p.get("free_courses") for p in bodies] != e["free_courses_each_step"]: probs.append("elective units differ from expected before/after totals")
+        if b.get("free_change") != 0 or "fewer elective units" in b.get("change_text", ""): probs.append("unchanged plan falsely reports fewer elective units")
     moved_others = None
     if "unchanged_except" in e and st == 200 and len(bodies) >= 2 and statuses[-2] == 200:
         prev = positions(bodies[-2]); start = b.get("next_term", "1:Fall")
@@ -96,8 +107,10 @@ def run_history(case):
         if set(positions(bodies[k])) != set(pos): probs.append(f"course set differs: +{sorted(set(pos) - set(positions(bodies[k])))} -{sorted(set(positions(bodies[k])) - set(pos))}")
     if "schedule_differs_from_step" in e and st == 200 and signature(bodies[e["schedule_differs_from_step"]]) == signature(b): probs.append("schedule identical to the earlier one")
     actual = {"status": st, "step_statuses": statuses, "seconds": round(time.time() - t0, 1)}
+    actual["slowest_edit_seconds"] = max(edit_times, default=0)
     if st != 200: actual["error"] = err.strip()[:200]
     else:
+        actual["also_changed"] = b.get("also_changed"); actual["change_text"] = b.get("change_text")
         actual["free_courses"] = b.get("free_courses"); actual["no_schedule_fit"] = b.get("no_schedule_fit"); actual["over_four_years"] = b.get("over_four_years")
         actual["terms"] = {f"{t['year']}:{kind_name(t['kind'])}": t["courses"] for t in b.get("terms") or [] if t["courses"]}
     if moved_others is not None: actual["other_courses_moved"] = len(moved_others); actual["moved"] = moved_others
@@ -188,7 +201,11 @@ if __name__ == "__main__":
                    "field_equals": {"completed": completed_math.split(", "), "checked_by_oracle": True},
                    "plan_text_not_contains": "MAT 122 (Calculus II) is counted for the MAT 113 or MAT 121 requirement"}
     }))
-    assert len(cases) == len({c["id"] for _, c in cases}) == 190
+    music = next(s["input"] for s in json.load(open("tests/students.json"))["students"] if s["id"] == "S17")
+    cases.append(("histories", {"id": "music-returner-keep-lessons", "source": "Synthetic S17 returning Music student; unfinished lesson pieces still count",
+        "steps": [music, {**music, "_current_from_step": 0, "edits": [{"move_course": "ENV 265", "move_term": "2:Fall"}]}],
+        "expect": {"status": 200, "free_courses_each_step": [10.75, 10.75], "unchanged_except": [], "plan_must_include": ["ENV 265@2:Fall"]}}))
+    assert len(cases) == len({c["id"] for _, c in cases}) == 191
     catalogue = json.load(open("data/2026-27/catalogue-courses.json"))
     named = set(catalogue) | {code for path in Path('data/2026-27').rglob('*.json') for code in re.findall(r'"([A-Z]{2,5} \d{3}[A-Z]?)"', path.read_text())}
     for family, c in cases:

@@ -2,6 +2,15 @@
 import sys
 sys.path.insert(0, "api")
 from _common import run_plan
+real_run_plan = run_plan
+import time
+edit_times = []
+def run_plan(*args, **kwargs):
+    started = time.monotonic(); result = real_run_plan(*args, **kwargs); elapsed = time.monotonic() - started
+    if any(kwargs.get(k) for k in ("edits", "move_course", "replace_course")):
+        edit_times.append((elapsed, bool(kwargs.get("major2")), args, kwargs))
+        assert elapsed < 57, ("edit exceeded server limit", elapsed, args, kwargs)
+    return result
 
 base = dict(major="economics-ba", math="basic", entry_year=2026, language="FRE", language_year=2)
 plans = []
@@ -56,6 +65,125 @@ assert status == 422 and "needs ECO 113 in an earlier term" in prereq["reason"],
 status, deadline = run_plan("economics-ba", major2="psychology-ba", math="basic", entry_year=2026, move_course="PSY 244", move_term="4:Fall")
 assert status == 422 and "end of Year 3" in deadline["reason"], (status, deadline)
 print("PASS compared plans, Year 2 French, checked move and replacement, and preserved-plan conflict")
+
+# Repair tests use the actual plan on screen, with the independent checker still active.
+from check_edge_cases import positions, signature
+repair_args = dict(major="economics-ba", math="basic", entry_year=2026)
+st, original = run_plan(**repair_args)
+assert st == 200 and original["checked_by_oracle"]
+original_pos = positions(original)
+import json
+from pathlib import Path
+term_key = lambda t: f"{t['year']}:{t['kind'].replace('/May', '')}"
+load = lambda plan, t: sum(plan["course_units"][c] for c in t["courses"])
+capacity = lambda t: 1 if t["kind"] == "Spring/May" else 4
+
+def pick_move(plan, destinations, courses):
+    pos = positions(plan)
+    assert destinations and courses, "No courses/terms for the requested move scenario"
+    for destination in destinations:
+        for course in courses:
+            if pos[course] == term_key(destination): continue
+            st, result = run_plan(**repair_args, current_schedule=signature(plan), move_course=course, move_term=term_key(destination))
+            assert st in (200, 422), (course, destination, st, result)
+            if st == 200: return course, term_key(destination), result
+    raise AssertionError("No accepted move for the requested scenario in the generated plan")
+
+springs = [t for t in original["terms"] if t["kind"] == "Spring/May" and load(original, t) == capacity(t)]
+spring_courses = [c for t in springs for c in t["courses"] if original["course_units"][c] == 1]
+swap_code, swap_target, swapped = pick_move(original, springs, spring_courses)
+assert swapped["checked_by_oracle"] and positions(swapped)[swap_code] == swap_target, swapped
+assert len(swapped["also_changed"]) == 1, swapped["also_changed"]
+displaced = swapped["also_changed"][0]
+assert displaced["from"] == [swap_target] and displaced["to"] == [original_pos[swap_code]], displaced
+assert swapped["change_text"] == f"To make room, {displaced['course']} moved from Year {swap_target.replace(':', ' ')} to Year {original_pos[swap_code].replace(':', ' ')}.", swapped["change_text"]
+
+# Evaluate the actual solver expression: one swap earns one discount, even with a shared origin.
+import ast, pulp
+from pathlib import Path
+score = next(n.value for n in ast.walk(ast.parse(Path("engine/termsched.py").read_text())) if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "preservation" for t in n.targets))
+score_codes = sorted(c for c in original_pos if original["course_units"][c] == 1)[:3]
+assert len(score_codes) == 3
+first, second, displaced_code = score_codes
+for old, swapped_back, expected in [(1, 0, 0), (0, 1, .9), (0, 0, 1)]:
+    inputs = dict(pulp=pulp, z={(displaced_code, 1):old, (displaced_code, 0):swapped_back}, baseline={first:0, second:0, displaced_code:1}, move_targets={first:1, second:1}, courses=set(score_codes), start=0, done=set())
+    assert abs(pulp.value(eval(compile(ast.Expression(score), "production preservation objective", "eval"), inputs)) - expected) < 1e-9
+from itertools import combinations
+shared_origin = None
+for source in original["terms"]:
+    if source["year"] < 2 or source["kind"] == "Spring/May": continue
+    origin = f"{source['year']}:{source['kind']}"
+    for destination in original["terms"]:
+        target = f"{destination['year']}:{destination['kind']}"
+        if destination["year"] != source["year"] or destination["kind"] == "Spring/May" or target == origin: continue
+        if sum(original["course_units"][c] for c in destination["courses"]) != 3: continue
+        for pair in combinations(sorted(c for c in source["courses"] if original["course_units"][c] == 1), 2):
+            assert all(original_pos[c] == origin for c in pair)
+            st, candidate = run_plan(**repair_args, current_schedule=signature(original), edits=[{"move_course":c, "move_term":target} for c in pair])
+            assert st in (200, 422), (pair, origin, target, st, candidate)
+            if st == 200: shared_origin = candidate; break
+        if shared_origin: break
+    if shared_origin: break
+assert shared_origin and shared_origin["checked_by_oracle"], "No accepted shared-origin move from the generated plan"
+assert all(positions(shared_origin)[c] == target for c in pair)
+assert len(shared_origin["also_changed"]) == 1 and shared_origin["also_changed"][0]["from"] == [target] and shared_origin["also_changed"][0]["to"] == [origin], shared_origin["also_changed"]
+assert shared_origin["change_text"].startswith("To make room, "), shared_origin["change_text"]
+print("PASS shared-origin swap costs exactly 0.9 and both live moves preserve every other course except the swap", flush=True)
+
+# First observe who would leave; keep that course and explicitly move a different one to make room.
+full = [t for t in original["terms"] if t["year"] > original["terms"][0]["year"] and t["kind"] != "Spring/May" and load(original, t) == capacity(t)]
+move_courses = sorted(c for c in original_pos if original["course_units"][c] == 1)
+keep_move, keep_target, unkept = pick_move(original, full, move_courses)
+assert unkept["checked_by_oracle"] and len(unkept["also_changed"]) == 1, unkept
+kept = unkept["also_changed"][0]["course"]
+assert original_pos[kept] == keep_target
+choices = [c for c, term in original_pos.items() if term == keep_target and c != kept]
+assert choices, "No other course to move while keeping the displaced course"
+success = None
+for other in choices:
+    edits = [{"move_course":keep_move, "move_term":keep_target}, {"move_course":other, "move_term":original_pos[keep_move]}, {"move_course":kept, "move_term":original_pos[kept]}]
+    st, candidate = run_plan(**repair_args, current_schedule=signature(original), edits=edits)
+    if st == 200 and not candidate["also_changed"]: success = candidate, edits; break
+assert success, (kept, choices)
+candidate, edits = success
+assert candidate["checked_by_oracle"] and all(positions(candidate)[e["move_course"]] == e["move_term"] for e in edits)
+assert not candidate["change_text"]
+# Replace the prior keep, rather than silently pinning it forever.
+release_target = unkept["also_changed"][0]["to"][0]
+changed_keep = [{**e, "move_term":release_target} if e["move_course"] == kept else e for e in edits]
+st, released = run_plan(**repair_args, current_schedule=signature(candidate), edits=changed_keep)
+assert st == 200 and released["checked_by_oracle"] and positions(released)[kept] == release_target, (st, released)
+room = [t for t in original["terms"] if t["kind"] != "Spring/May" and load(original, t) + 1 <= capacity(t)]
+plain_code, plain_target, plain = pick_move(original, room, move_courses)
+assert plain["checked_by_oracle"] and not plain["also_changed"], plain
+catalogue_codes = json.loads(Path("data/2026-27/catalogue-courses.json").read_text())
+absent_code = next((c for c in sorted(catalogue_codes) if c not in original_pos), None)
+assert absent_code and plain_code in original_pos
+st, absent = run_plan(**repair_args, current_schedule=signature(original), edits=[{"move_course":absent_code, "move_term":plain_target}, {"move_course":plain_code, "move_term":plain_target}])
+assert absent_code not in original_pos
+assert st == 422 and absent["reason"] == f"{absent_code} isn't in your plan, so there is nothing to move.", (st, absent)
+st, regenerated = run_plan(**repair_args, avoid_schedules=[signature(original)])
+assert st == 200 and regenerated["checked_by_oracle"] and signature(regenerated) != signature(original)
+# A plain move after Regenerate must preserve the generated plan's other courses.
+regen_room = [t for t in regenerated["terms"] if t["kind"] != "Spring/May" and load(regenerated, t) + 1 <= capacity(t)]
+code, target, success = pick_move(regenerated, regen_room, sorted(c for c in positions(regenerated) if regenerated["course_units"][c] == 1))
+assert success["checked_by_oracle"] and not success["also_changed"], "No isolated move after Regenerate"
+assert all(positions(success).get(c) == term for c, term in positions(regenerated).items() if c != code)
+st, latest_keep = run_plan(**repair_args, current_schedule=signature(original), edits=[{"move_course":plain_code, "move_term":original_pos[plain_code]}, {"move_course":plain_code, "move_term":plain_target}])
+assert st == 200 and latest_keep["checked_by_oracle"] and positions(latest_keep)[plain_code] == plain_target, (st, latest_keep)
+duplicate_target = next((term_key(t) for t in room if term_key(t) not in (original_pos[plain_code], plain_target)), None)
+assert duplicate_target, "No second distinct term with room for the duplicate-move test"
+st, duplicate = run_plan(**repair_args, current_schedule=signature(original), edits=[{"move_course":plain_code, "move_term":plain_target}, {"move_course":plain_code, "move_term":duplicate_target}])
+assert st == 422 and "moved twice" in duplicate["reason"], (st, duplicate)
+prerequisites = json.loads(Path("data/2026-27/prerequisites.json").read_text())
+term_order = {term_key(t): i for i, t in enumerate(original["terms"])}
+conflict = next(((c, group[0], term_key(t)) for c in sorted(original_pos) for group in prerequisites.get(c, {}).get("all_of", []) if len(group) == 1 and group[0] in original_pos for t in original["terms"] if term_order[term_key(t)] < term_order[original_pos[group[0]]]), None)
+assert conflict, "No planned prerequisite with an earlier term for the conflict test"
+dependent, prerequisite, conflict_target = conflict
+st, kept_conflict = run_plan(**repair_args, current_schedule=signature(original), edits=[{"move_course":dependent, "move_term":conflict_target}, {"move_course":prerequisite, "move_term":original_pos[prerequisite]}])
+assert st == 422 and f"you kept {prerequisite} in Year {original_pos[prerequisite].replace(':', ' ')}" in kept_conflict["reason"], (st, kept_conflict)
+assert not kept_conflict["reason"].startswith(f"Moving {prerequisite}"), kept_conflict
+print("PASS swap, two moves plus a keep, replacing a keep, absent-first edit, and edit after Regenerate", flush=True)
 
 # Move explanations: catalogue-backed examples, real solver, then independent oracle.
 import json
@@ -225,3 +353,5 @@ print('SUBJECT RESULT ' + json.dumps(dict(moves_tried=len(wide_rows), seconds=ro
 assert not failures and not wide_failures and not baseline_failures, 'Sweep failures listed above'
 print('PASS full Economics sweep' if '--sweep' in sys.argv else 'PASS every 27th Economics move')
 print('PASS full subject sweep' if '--departments' in sys.argv else 'PASS every 50th subject move')
+
+print("EDIT TIMINGS", {"slowest_seconds":max(t[0] for t in edit_times), "slowest_two_major_seconds":max(t[0] for t in edit_times if t[1])}, flush=True)

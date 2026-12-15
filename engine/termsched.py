@@ -143,7 +143,7 @@ def evidence_notes(c, kind, cal, ay):
         notes.append(f"NOT ON RECENT SCHEDULES: {c} is on neither the 2025-26 nor the 2026-27 Registrar schedule; this plan places it in {lab}. Confirm with the department that it will run.")
     return notes
 
-def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None, major_id=None, programs=(), done=(), start=0, done_units=0.0, late_out=None, done_times=None, sections_out=None, relax_standing=False, load_out=None, strategy="balanced", language_year=1, moves=(), dual_core=(), core=(), major_ids=(), avoid_schedules=()):
+def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None, major_id=None, programs=(), done=(), start=0, done_units=0.0, late_out=None, done_times=None, sections_out=None, relax_standing=False, load_out=None, strategy="balanced", language_year=1, moves=(), dual_core=(), core=(), major_ids=(), avoid_schedules=(), current_schedule=None):
     """taken: list of course codes; returns (rows, notes) or (None, notes) when no schedule exists.
     spread: {placeholder code: n} for unnamed items that are n terms of 0.25 unit (applied lessons, ensembles; catalogue p.142);
     each is split into n pieces "CODE (k/n)" placed in n different Fall/Winter terms, in order, from Year 1.
@@ -151,6 +151,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     up to 1 unit"); each time is a piece "CODE (k/n)" with the course's own units, in n different terms, and each piece keeps
     the course's own term limits, standing and prerequisites."""
     _args = dict(locals())  # the call's own arguments, for the last-resort second try below
+    baseline = {c: (int(t[0])-1)*3 + ["Fall", "Winter", "Spring"].index(t[2:]) for c, t in (current_schedule or {}).items()}
     terms = term_list(entry_year)
     T = range(len(terms))
     # a student who has already started (Dec 1 2026): courses in `done` are completed or in progress before term `start`;
@@ -284,7 +285,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
                     if not remaining:
                         if any((p, c) in methods for p in opts): return f"Methods courses such as {opts[0]} must come before student teaching ({c}), and no later term is left for it."
                         need = opts[0] if len(opts) == 1 else "one of " + ", ".join(opts)
-                        other = "; ".join(f"you moved {p} to {label(fixed[p])}" for p in opts if p in fixed)
+                        other = "; ".join(f"you kept {p} in {label(fixed[p])}" if baseline.get(p) == fixed[p] else f"you moved {p} to {label(fixed[p])}" for p in opts if p in fixed)
                         return (f"{c} needs {need} in an earlier term; {other or 'none can be taken before ' + label(t)}." if c == moved else
                                 f"{c} needs {need} earlier; no later term offers {c}.")
                     if remaining != possible[c]: possible[c] = remaining; changed = True
@@ -294,7 +295,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
                 if not shared: return f"{c} must be taken in the same term as student teaching ({' or '.join(part)})."
                 if shared != possible[c]: possible[c] = shared; changed = True
                 if len(part) == 1 and possible[part[0]] != shared: possible[part[0]] = shared; changed = True
-    for moved, t in reversed(list(move_targets.items())):
+    for moved, t in sorted(reversed(list(move_targets.items())), key=lambda item: baseline.get(item[0]) == item[1]):
         if moved not in courses: return None, [f"MOVE: {moved} is not in the remaining plan."]
         if t < start: return None, [f"MOVE: {label(t)} is before the next term you are planning."]
         if moved in EXAMS and t != last_winter: return None, [f"MOVE: {moved} is the senior comprehensive exam, which is always in {terms[last_winter][0]} of Year {terms[last_winter][1] + 1}, so it can't be moved."]
@@ -562,6 +563,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         if lesson(c): continue
         if int(re.search(r"\d{3}", c).group()[0]) == 1:  # catalogue line 680: juniors/seniors take 100-level courses only when
             wlpen.append(20.0 * pulp.lpSum(z[c, t] for t in T if terms[t][1] >= 2))  # needed, or with permission -> Years 1-2 (weight raised Dec 3 2026: blind review found ARTD 171, CLA 172, HIS 172, PHI 165 in Years 3-4 with room in Year 1)
+    preferred = list(wlpen)
     pace += wlpen
     # a course that opens other planned courses (a prerequisite) is placed early, so the chain after it is not squeezed into
     # the last years (e.g. BUSN 211 -> 325 -> 327 -> 411, PSY 111 -> 220, MAT 101 -> 113 -> 121)
@@ -580,9 +582,9 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     # a major that requires General Chemistry: CHE 161 in Year 1 where it fits (owner decision, Dec 1 2026: science and pre-health
     # students usually take chemistry in the first year; the blind review found it pushed to Year 2 with room in Year 1)
     if "CHE 161" in courses and "CHE 161" in set(major):
-        pace.append(4.0 * pulp.lpSum(z["CHE 161", t] for t in T if terms[t][1] >= 1))
+        pace.append(4.0 * pulp.lpSum(z["CHE 161", t] for t in T if terms[t][1] >= 1)); preferred.append(pace[-1])
     # 100-level math (the placement sequence MAT 101 -> 113 -> 121) is finished in Years 1-2 where possible
-    pace.append(2.0 * pulp.lpSum(z[c, t] for c in courses if c.startswith("MAT 1") for t in T if terms[t][1] >= 2))
+    pace.append(2.0 * pulp.lpSum(z[c, t] for c in courses if c.startswith("MAT 1") for t in T if terms[t][1] >= 2)); preferred.append(pace[-1])
     # major-area lessons continue into the senior-recital term (MUS 471 "Full Senior Recital in the major applied area")
     recital = "MUS 471" if "MUS 471" in courses else None
     for c, ps in pieces.items():
@@ -592,7 +594,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
             pace.append(2.0 * hit)
     # catalogue line 2589 (100/200-level courses "intended primarily for first-year students and sophomores"): the major's own
     # 100-level courses in Years 1-2 (stronger than the evenness preference, so an intro course is not pushed to Year 4)
-    pace.append(8.0 * pulp.lpSum(z[c, t] for c in M if lvl[c] == 1 for t in T if terms[t][1] >= 2))
+    pace.append(8.0 * pulp.lpSum(z[c, t] for c in M if lvl[c] == 1 for t in T if terms[t][1] >= 2)); preferred.append(pace[-1])
     # soft order preferences from data/2026-27/order-rules.json (FRE 320 before advanced French literature; language sequence first)
     def after(a_, b_, w):  # penalty w per term that b_ comes too early (b_ should be at least one term after a_)
         v = pulp.LpVariable(f"ord_{a_}_{b_}".replace(" ", "_"), lowBound=0)
@@ -644,11 +646,13 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         pace.append(4.0 * (fh - fl))
     # free courses go to Fall/Winter first; the one-course Spring/May terms only take what does not fit (my preference)
     P += 40 * pulp.lpSum(z[k] for k in early) + 50 * beyond + pulp.lpSum(pen) + 0.3 * pulp.lpSum(gap) + 2.0 * Lmax + 0.3 * pulp.lpSum(f[t] for t in T if terms[t][0] == "Spring/May") + pulp.lpSum(pace)
-    full_objective = P.objective
+    preservation = pulp.lpSum(1 - z[c, t] - .1 * pulp.lpSum(z[c, old] for old in {baseline[m] for m, target in move_targets.items() if target == t and m in baseline and baseline[m] != t}) for c, t in baseline.items() if c in courses and t >= start and c not in done and c not in move_targets)
+    full_objective = (.001 * (P.objective - pulp.lpSum(preferred)) + pulp.lpSum(preferred) + preservation) if baseline and overload == "tuition" else P.objective  # repair above small pacing preferences, below the retained placement weights
     early100 = [z[c, t] for c in courses if c != "FY 101" and not lesson(c) and int(re.search(r"\d{3}", c).group()[0]) == 1 for t in T if terms[t][1] >= 2]
     solver = pulp.HiGHS(msg=False, gapRel=0, threads=1)  # deterministic best solution (Dec 1 2026)
     priorities = []
     if early100: priorities.append(pulp.lpSum(early100))  # catalogue placement before annual pacing and term shapes
+    if baseline: priorities += [pulp.lpSum(preferred), preservation]
     for objective in ([] if overload == "tuition" else priorities):
         P.setObjective(objective); P.solve(solver)
         if pulp.LpStatus[P.status] != "Optimal": break
@@ -659,7 +663,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         if overload == "tuition" and not relax_standing and any(standing_floor(u_)[0] is not None for c in courses for u_ in (prereq.get(base_of.get(c, c)) or {}).get("unparsed", [])):
             return schedule(**{**_args, "relax_standing": True})  # last resort: a course before its class standing, flagged BEFORE CLASS STANDING
         if move_targets:
-            moved, t = next(reversed(move_targets.items())); chain = {moved}
+            moved, t = next(((c, q) for c, q in reversed(move_targets.items()) if baseline.get(c) != q), next(reversed(move_targets.items()))); chain = {moved}
             while True:
                 following = {c for c in courses if any(set(opts) <= chain for opts, _ in groups(c))}
                 if following <= chain: break
