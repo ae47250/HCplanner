@@ -1,0 +1,118 @@
+# Round 4 results — draft PR #60
+
+Work is on `codex/round4`; main and production are unchanged. The long final runs are still being reconciled. This is not a release approval.
+
+## Plans (A)
+
+Linux sample: [run 49725208797](https://github.com/ae47250/HCplanner/actions/runs/49725208797), after focused engine repairs at `ab29b4c`. Baseline: `8d71283`. Spread means the largest annual total of major/minor units minus the smallest. Free units are unchanged in all 12 cases; no new 100-level course appears in Years 3–4.
+
+| Case | Spread before → after | Free units before → after | Linux seconds |
+|---|---:|---:|---:|
+| Economics | 0 → 0 | 13.75 → 13.75 | 2.144 |
+| Psychology BA | 1.5 → 1.5 | 15.75 → 15.75 | 1.045 |
+| Economics + Business | 1 → 1 | 6.75 → 6.75 | 12.326 |
+| Economics + Business + Art History minor | 3 → 0 | 4.75 → 4.75 | 2.371 |
+| Psychology + Sociology + Statistics minor | 5 → 2 | 1.25 → 1.25 | 3.386 |
+| English + History | 4 → 1 | 7.25 → 7.25 | 1.151 |
+| Mathematics + Computer Science (calc) | 4 → 1.75 | 1.5 → 1.5 | 1.238 |
+| Biology + Chemistry (precalc) | 5 → 1 | 3.25 → 3.25 | 1.214 |
+| Political Science + International Studies + Spanish minor | 4 → 2 | 0.25 → 0.25 | 3.117 |
+| Economics + Mathematics and Statistics minors (calc) | 3 → 1 | 7.25 → 7.25 | 1.262 |
+| History + Philosophy + Classics minor | 4 → 1 | 5.25 → 5.25 | 1.285 |
+| Communication + Business + Journalism minor | 2 → 0 | 4.25 → 4.25 | 1.218 |
+
+Explore follows the owner’s decision: a lighter first year takes priority over the spread target. Larger spreads and the Biology-minor Year 3 dip have advisor notes.
+
+| Psychology case | Year 1 Balanced → Explore | Free units, both |
+|---|---:|---:|
+| BA + Business minor | 4 → 3 | 9.75 |
+| BS + Business minor | 5 → 4 | 6.75 |
+| BA + Biology minor | 3 → 2 | 11.75 |
+
+The five slowest Linux sample requests:
+
+| Request | Seconds | Outcome |
+|---|---:|---|
+| Economics + Business | 12.326 | Checked plan |
+| AD-1 | 8.982 | Specific search-limit response; no timetable |
+| Psychology + Sociology + Statistics minor | 3.386 | Checked plan |
+| AD-2 | 3.221 | Checked plan |
+| Political Science + International Studies + Spanish minor | 3.117 | Checked plan |
+
+FY03 now passes: a Winter Year 1 transfer arrival waives FY 101. Fall remains the default. The API, MCP tool and form carry the arrival term.
+
+The 50-unit pair returns this exact text:
+
+> (none: no four-year placement satisfies the load limits: these courses need 50 units in the 12 terms left, but at most 46.5 units fit even with approved overloads, including permitted additional courses. Choose one major or fewer minors, or ask your advisor about summer courses or a later graduation term.)
+
+Eligible filler pools for programs without their own department: Asian Studies 92, Film Studies 115, Race and Ethnic Studies 273, World Religions 163. Restricted, admission, permission, field-experience and teaching-methods courses are excluded; offerings in both schedule years are preferred. These are eligible pool sizes, not claims that every plan needs a filler.
+
+Catalogue limits: 20 relevant program paragraphs audited; **zero programs gained a new requirement rule**, because the model and independent checker already enforce the modelled limits. Two International Studies rules remain unverifiable: major two-of-four focus courses at 300 level (catalogue lines 6669–6670), minor one-of-three approved courses at 300 level (6674–6675). Their unnamed course placeholders have no approved course pool. Requirements stay unchanged; both cases are recorded in `tests/catalogue_disagreements.json`.
+
+Classics minor: the audited seven-course plan contains five minor courses plus LAT 115/116 preparation for LAT 217; catalogue lines 3729–3732 exclude those preparatory courses from the five-course count. Recorded as explained, with no requirement change. Education Studies “PSY 11” remains unresolved, citing catalogue line 4675 and totals-notes line 56, Registrar question 13.
+
+**A4 is not complete.** All 12 repeat identically within Linux, but 10 of 12 match Mac: Art History 111/112 and English 246/252 exchange equal-quality Year 2 terms across platforms. Strict sequential tie-breaking was too slow; the bounded tie cost still permits these ties. A different final-ordering approach needs its own speed evaluation.
+
+## Screen and print (B)
+
+- The form and PDF use the same document wrapper, compact lists and sizing; 760px has no horizontal overflow and phones use one column.
+- Two- and three-role cards use the legend colours; text contrast passes 4.5:1.
+- The title is HC - Planner; fillers say “extra course”; arrival term is Fall/Winter.
+- Real output contains the Registrar GPA/declaration notes and the MAT 113 Economics-uniqueness qualification.
+- Duplicate legend text and excess note spacing were removed to keep a 32-row schedule on page 1 and avoid a nearly empty final page.
+
+Form URI: `planner-v49`. Final form SHA-256: `5319312da3a258ba011a8fa877df5018e2e4544159792549496de2b78eefa65a`.
+
+## Tests (C)
+
+Microsoft [PICT constrained three-way generation](https://github.com/microsoft/pict/blob/main/doc/pict.md), pinned at `ab76c2548f551fcb46314e58653a1bd1172f3a72`, uses `/o:3 /r:20261215 /t:1`. Every model is checked independently for coverage of all valid triples. All 49 models passed the source-data/expected-answer gate before the long run. This app does not use AI responses in its planner tests, so saved AI-response replays are not applicable.
+
+Per-PR five-major gate, Linux [run 49722737256](https://github.com/ae47250/HCplanner/actions/runs/49722737256):
+
+| Major | Cases | Passed | Known limitations |
+|---|---:|---:|---:|
+| Economics BA | 64 | 64 | 0 |
+| Psychology BA | 68 | 68 | 0 |
+| Biology BS | 48 | 48 | 0 |
+| Music BA | 67 | 65 | 2 |
+| Elementary Education BA | 66 | 65 | 1 |
+
+<!-- FINAL_SWEEPS -->
+
+C2 first run: 470 cases, 4,112/4,112 valid triples covered, 435 passed and 35 failed, **24m26s** including setup. Thirty had no baseline timetable; five exposed a generator limitation when its first candidate for an earlier move was immovable. The generator now tries other courses. Only those five cases are rerun; the full run is not repeated.
+
+The single full standard run did **not** pass. Plan checks and independent oracles passed in both Core readings; bundle, wording and concurrency passed. The empty-course crash, Chemistry late-introductory regression, alternative-number wording mismatch and three missing planted faults were repaired; Linux targeted checks confirm those repairs. There are now 155/155 caught faults, 9/9 valid controls and all 138 checker messages exercised. The catalogue check now has 96 programs accounted for and no unreviewed discrepancy. The 17-case local form/API integration test passes with a real local server; its first sandboxed run could not connect and was an environment failure.
+
+Remaining strict failure: C3 Economics + Business Finance under the cautious Core reading returns a fixed-work-limit response on Linux (full 9.2s, skipped 8.9s); both should return a checked plan. Main succeeds in a local comparison. This test was not weakened. The existing continuing-student case `entry-2025-continuing` is also degraded: main takes 57s locally, while Round 4 returns a specific search-limit response within the budget; it is recorded as a known failure.
+
+<!-- KNOWN_CASES -->
+
+## Test changes and why
+
+| File / line | Change and reason |
+|---|---|
+| `tests/check_round4.py:1`; `tests/round4_baseline.json:1` | New fixed owner sample, real-output baseline, annual units, free units, repeated schedules, Explore, speed and refusal checks. |
+| `tests/check_generated.py:1` | Data-derived C1/C2 models, independent valid-triple coverage, concurrent-prerequisite checks, rule edges, relations, refusal replays and strict known-failure matching. Focused C2 selection does not change full-run expectations. |
+| `.github/workflows/plan-checks.yml:1` | Five majors per PR, manual 49-major/C2/original sweep jobs, isolated artifacts and a focused repair job. |
+| `tests/check_edge_cases.py:220` | C1/C2 entries checked separately from the unchanged 191 reviewer cases; generated entries require input, expected result and evidence. |
+| `tests/check_students.py:28` | Optional case selection for focused repairs; default still runs every student and the failure-injection check. |
+| `tests/check_editing.py:157` | Plain-move fixture retains another first-Fall Writing 1 course. Moving the only such course legitimately requires another move; the zero-other-changes assertion stays intact. Main fixture was checked. |
+| `tests/check_if_no.py:19` | Added N2, T18, N1a/N1e, certificate and Economics + Finance. Numbers/fit still must match; timing is printed separately, as authorized. |
+| `tests/check_presentation.mjs:30` | Exact HTML comparison excludes bundled script spelling; both sizing scripts are executed against the same geometry and must agree. Added role colours, contrast, document wrapper, Winter field and real-output notes/filler checks. |
+| `tests/check_print.mjs:7` | Shared sizing import, real form at 760px, overflow proof and requested Explore PDF. Focused case selection avoids unrelated largest-pair searches; full mode still tests those pairs. All page/font/content checks retained. |
+| `tests/check_reply.mjs:76,279,393` | Approved v48→v49 and form-byte hash changes. Year 1 text now counts major/minor units; the chat-move fixture keeps Explore distinct so the existing subsequent interaction remains possible. |
+| `tests/edge_cases_histories.json:767` | Approved FY03 Winter input; no expected result changed. |
+| `tests/oracle/check_plan.py:87,345,385,441` | Independent restricted-filler and Winter-waiver checks; interdisciplinary department fallback mirrors source-defined course lists. |
+| `tests/oracle/faults_per_rule.py:336,401` | Three new faults exercise restricted fillers and Winter waiver; all prior faults and controls retained. |
+| `tests/catalogue_disagreements.json:1` | Evidence for two unverifiable International Studies level limits and the Classics preparatory-course total; no requirement changed. |
+| `tests/known_failures.json:1` | FY03 removed after passing; every parked generated case keeps its actual input, expected answer and evidence. |
+
+## Scope, evidence and next action
+
+Nonblank source lines (excluding tests/data/results): **5,890 before → 5,958 after**; net +68. No new runtime dependency. PICT was explicitly authorized. The implementation remains within A +250, B +40 and C +450 net-line budgets; generated baseline/registry data are excluded. Final diff statistics will be recorded after sweep reconciliation.
+
+Methods: existing mixed-integer scheduling and [HiGHS fixed-work controls](https://ergo-code.github.io/HiGHS/stable/options/definitions/); PICT’s standard t-way coverage score; existing planted-fault mutation tests; [WCAG 2.2 contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). The owner’s free-unit and spread benchmarks judge this planner; a generic academic-course benchmark does not encode Hanover’s catalogue/transfer rules.
+
+The three requested PDFs and 760px screenshot are retained under `results/round3-print/`. They come from the actual renderer and real generated plans, with a mocked ChatGPT transport; no live ChatGPT account or production deployment was used. PDF text checks confirm all course codes and choice boxes on page 1 and all 96 catalogue paragraphs unchanged.
+
+Next action: review draft [PR #60](https://github.com/ae47250/HCplanner/pull/60), keeping the unresolved engine items visible; do not release while the documented acceptance failures remain. Undo before merging: close the draft PR; production is unaffected.

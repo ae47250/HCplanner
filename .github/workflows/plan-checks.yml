@@ -11,7 +11,7 @@ on:
         description: Round 4 sample, final full suite, or all majors
         default: sample
         type: choice
-        options: [sample, generated, full, all-majors, moves, exhaustive, repairs]
+        options: [sample, generated, full, all-majors, moves, exhaustive, repairs, move-repairs]
 
 concurrency:
   group: plan-checks-${{ github.event.pull_request.number || github.ref }}-${{ inputs.round4_suite || 'pr' }}
@@ -187,7 +187,7 @@ jobs:
           name: generated-all-49
           path: results/generated/
   generated-moves:
-    if: inputs.round4_suite == 'moves' || inputs.round4_suite == 'full'
+    if: inputs.round4_suite == 'moves' || inputs.round4_suite == 'full' || inputs.round4_suite == 'move-repairs'
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:
@@ -205,7 +205,7 @@ jobs:
           cmake -S /tmp/pict -B /tmp/pict/build
           cmake --build /tmp/pict/build --target pict_cli -j2
           cp /tmp/pict/build/cli/pict /tmp/pict/pict
-      - run: python3 tests/check_generated.py --moves
+      - run: python3 tests/check_generated.py --moves ${{ inputs.round4_suite == 'move-repairs' && '--case C2:0009 --case C2:0251 --case C2:0273 --case C2:0308 --case C2:0417' || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

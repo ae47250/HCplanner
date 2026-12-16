@@ -127,7 +127,7 @@ body { margin:0; color:#19232d; background:#f4f6f8; font:16px/1.5 system-ui,-app
 .document .requirements .unit { font-size:9pt; color:black; }
 .document .group { margin:0; padding:0; border:0; }
 .document .catalogue { font-size:9pt; line-height:1.35; }
-.document .notes { margin-top:18pt; border:0; } .document .notes ol { font-size:10pt; margin:4pt 0; padding-left:20pt; } .document .notes li { margin-bottom:3pt; }
+.document .notes { margin-top:0; border:0; } .document .notes ol { font-size:10pt; margin:4pt 0; padding-left:20pt; } .document .notes li { margin-bottom:1pt; }
 .document .warn { font-size:9pt; margin:5pt 0; padding:5pt 7pt; }
 .document .sections ul { font-size:9pt; columns:2; padding-left:18pt; }
 .document h2,.document h3,.document h4,.document .sections .muted { break-after:avoid; }
@@ -237,7 +237,6 @@ function noteGroups(planText) {
  <p class="summary"><b>Planned: ${rows.length?Number((Number(d.units_used)+count).toFixed(2)):d.units_used} units</b> (35 needed) · ${upper?"Up to ":""}${count} class${count===1?"":"es"} of your choice${fraction?"; final full-unit choice fills the fractional gap":""}. Shared courses count once.</p>
  <p>Major and minor units by year: ${yearly.join(" / ")}</p>
  <div class="legend" aria-label="Course color and label key">${programs.map(p=>`<span class="key ${p.role.toLowerCase()}"><b>${p.role}</b> ${esc(programName(p))}</span>`).join("")}<span class="key c"><b>C</b> Hanover Core</span><span class="key f"><b>F</b> Other course</span><span class="muted">Split colour: counts for more than one</span></div>
- <p class="muted">A tag such as M1+C means the course counts for both.</p>
 
  <h2>Courses by term</h2>${editable&&rows.length?`<div class="edit-controls"><p id="moveStatus" role="status">Select a course card, then choose a destination term. On a computer, you can also drag the card.</p><button id="cancelSelection" type="button" hidden>Cancel move</button><button id="moveInstead" type="button" hidden></button><p id="moveError" class="edit-error" role="alert" hidden></p><div id="replaceBox" hidden><label for="replaceWith">Replace <strong id="selectedCourseText"></strong> with another course</label><input id="replaceWith" type="text" maxlength="9" placeholder="FRE 115"><button id="replaceCourse" type="button">Check replacement</button></div></div>`:""}${rows.length?`<table class="schedule"><caption class="muted">Suggested order · units shown for part-unit courses</caption><thead><tr><th scope="col">Year</th><th scope="col">Fall</th><th scope="col">Winter</th><th scope="col">Spring / May</th></tr></thead><tbody>${years}</tbody></table>`:'<p class="warn">No four-year term schedule is available. See the advisor notes.</p>'}
  ${left.length?`<h3>Not yet placed</h3><div class="cards">${left.map(c=>card(c)).join("")}</div>`:""}</section>

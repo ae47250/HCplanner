@@ -159,21 +159,23 @@ def move_cases(generate_only=False):
     cache={}; earlier_cache={}
     for i,r in enumerate(rows[:8] if args.sample else rows):
         cid=f'C2:{i:04}';p=inp(r['major'],r);key=json.dumps(p,sort_keys=True)
+        if args.case and cid not in args.case: continue
         if key not in cache:cache[key]=run_plan(**p)
         st,b=cache[key];pos=positions(b);cs=sorted(c for c in pos if c!='FY 101')
         if st!=200 or not cs:
             record(cid,p,'baseline plan with a course to move',[f'Cannot test move: baseline status {st}: '+str(b.get('error') or 'no term schedule')]);continue
         c=r['course'];edits=[]
         if r['earlier']=='first':
-            other=next(x for x in cs if x!=c);origin=pos[other]
-            prior_key=(key,other)
+            prior_key=(key,c)
             if prior_key not in earlier_cache:
                 earlier_cache[prior_key]=None
-                for destination in range(12):
-                    if destination==origin:continue
-                    trial={'move_course':other,'move_term':label(destination)};s,v=run_plan(**p,edits=[trial],current_schedule=b['current_schedule'])
-                    if s==200 and v.get('current_schedule'):
-                        earlier_cache[prior_key]=(trial,v);break
+                for other in (x for x in cs if x!=c):
+                    for destination in range(12):
+                        if destination==pos[other]:continue
+                        trial={'move_course':other,'move_term':label(destination)};s,v=run_plan(**p,edits=[trial],current_schedule=b['current_schedule'])
+                        if s==200 and v.get('current_schedule'):
+                            earlier_cache[prior_key]=(trial,v);break
+                    if earlier_cache[prior_key]:break
             moved=earlier_cache[prior_key] is not None
             if moved:trial,b=earlier_cache[prior_key];edits=[trial]
             if not moved:
@@ -189,7 +191,8 @@ def move_cases(generate_only=False):
         record(cid,pp,'checked move or specific refusal; every suggested term works',bad,status=s,seconds=round(time.monotonic()-start,3),message=v.get('error'))
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--all',action='store_true');ap.add_argument('--sample',action='store_true');ap.add_argument('--major');ap.add_argument('--moves',action='store_true');ap.add_argument('--generate-only',action='store_true');args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--all',action='store_true');ap.add_argument('--sample',action='store_true');ap.add_argument('--major');ap.add_argument('--moves',action='store_true');ap.add_argument('--generate-only',action='store_true');ap.add_argument('--case',action='append');args=ap.parse_args()
+    assert not args.case or args.moves, '--case selects C2 move cases only'
     (OUT/'results.jsonl').write_text('')
     assert len(SPECS)==49 and all(codes(m) for m in SPECS), 'source data gate'
     assert 'concurrent enrollment in MAT 101' in PRE['MAT 113']['text'] and not prereqs('MAT 113',0,{'MAT 101':0},{'math':'basic'})
@@ -198,5 +201,6 @@ if __name__=='__main__':
         for m in ([args.major] if args.major else sorted(SPECS) if args.all else FIXED):major_cases(m,args.generate_only)
     if not args.generate_only and not args.sample:
         relevant={cid for cid in KNOWN if cid.startswith('C2:' if args.moves else 'C1:') and (args.moves or args.all or cid.split(':')[1] in ([args.major] if args.major else FIXED))}
-        assert relevant<={r['id'] for r in RESULTS}, 'registry contains an ungenerated case'
+        assert (relevant & set(args.case) if args.case else relevant)<={r['id'] for r in RESULTS}, 'registry contains an ungenerated case'
+        assert not args.case or set(args.case)<={r['id'] for r in RESULTS}, 'unknown requested case'
     counts={k:sum(r['result']==k for r in RESULTS) for k in ('PASS','KNOWN','FAIL')};print('RESULT',counts);sys.exit(bool(counts['FAIL']))

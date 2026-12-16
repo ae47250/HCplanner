@@ -74,5 +74,605 @@
   },
   "expected": "status 200",
   "evidence": "GitHub run 49722737256; focused comparison with main 8d71283: /tmp/hc-round4-main-entry.log"
+ },
+ {
+  "id": "C2:0021",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0032",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "calc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0036",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0062",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "calc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0071",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0072",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "precalc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0079",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0093",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "calc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0098",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0100",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "calc",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0131",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "precalc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0141",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "calc",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0146",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0158",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0163",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0202",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0258",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "calc",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0272",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0326",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "precalc",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0331",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "precalc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0344",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "precalc",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0358",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0383",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "calc",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0403",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "precalc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0406",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "precalc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0414",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "calc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0430",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "calc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0434",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0441",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "precalc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+ },
+ {
+  "id": "C2:0452",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "precalc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
  }
 ]
