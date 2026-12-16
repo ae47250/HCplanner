@@ -58,5 +58,21 @@
   },
   "expected": "add-minor preserves its stated free-unit/schedule relation",
   "evidence": "Local actual API output; tests/check_generated.py data-derived add-minor case"
+ },
+ {
+  "id": "entry-2025-continuing",
+  "reason": "Fixed search-work limit returns 504 before finding a timetable; main takes 57.0 seconds locally for this continuing Economics + Business Finance student. The 20-second service target and this existing success expectation are not both met.",
+  "input": {
+   "major": "economics-ba",
+   "major2": "business-ba",
+   "track2": "Finance",
+   "entry_year": 2025,
+   "next_year": 2,
+   "next_term": "Fall",
+   "completed": "ECO 113, ECO 114, FY 101, ENG 172, MAT 121",
+   "transfer_units": 3
+  },
+  "expected": "status 200",
+  "evidence": "GitHub run 49722737256; focused comparison with main 8d71283: /tmp/hc-round4-main-entry.log"
  }
 ]

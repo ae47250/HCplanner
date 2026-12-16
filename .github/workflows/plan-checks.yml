@@ -11,7 +11,7 @@ on:
         description: Round 4 sample, final full suite, or all majors
         default: sample
         type: choice
-        options: [sample, generated, full, all-majors, moves, exhaustive]
+        options: [sample, generated, full, all-majors, moves, exhaustive, repairs]
 
 concurrency:
   group: plan-checks-${{ github.event.pull_request.number || github.ref }}-${{ inputs.round4_suite || 'pr' }}
@@ -21,6 +21,27 @@ permissions:
   contents: read
 
 jobs:
+  round4-repairs:
+    if: github.event_name == 'workflow_dispatch' && inputs.round4_suite == 'repairs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python3 tests/check_students.py R7
+      - run: HC_READING=cautious python3 tests/check_students.py R7
+      - run: python3 tests/check_edge_cases.py CH16 FY03 entry-2025-continuing
+      - run: python3 tests/oracle/faults_per_rule.py
+      - run: python3 tests/check_if_no.py
+      - run: python3 tests/check_round4.py --deterministic --spread --explore --speed --rules
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: round4-repairs
+          path: results/round4-sample.json
   round4-sample:
     if: github.head_ref == 'codex/round4' || (github.event_name == 'workflow_dispatch' && inputs.round4_suite == 'sample')
     runs-on: ubuntu-latest

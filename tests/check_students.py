@@ -22,6 +22,7 @@ TERMS = ["Fall", "Winter", "Spring/May"]
 CAT_UNITS = {c: v.get("units", 1.0) for c, v in json.load(open("data/2026-27/catalogue-courses.json")).items()}
 bad = 0
 for s in json.load(open("tests/students.json"))["students"]:
+    if sys.argv[1:] and s['id'] not in sys.argv[1:]: continue
     i, e = s["input"], s["expect"]
     st, b = run_plan(i["major"], i.get("track"), i.get("math", "basic"), i.get("overlap", os.environ.get("HC_READING") != "cautious"), i.get("multi_knowledge", False), i.get("entry_year", 2026), True, i.get("hs_language"),
                      i.get("minors"), i.get("certificate"), i.get("completed"), i.get("transfer_units", 0), i.get("next_year"), i.get("next_term"),

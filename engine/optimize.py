@@ -70,6 +70,7 @@ if "--inner" not in sys.argv:
                 _r, _s, _best_extra = _r2, _s2, extra
             elif _tmp and os.path.exists(_tmp): os.remove(_tmp)
             return _r2.returncode == 0
+        _try([f"--fewer-free-100={_s['late']}"])  # first keep the two-year offering preference while removing the late introductory choices
         _try(["--single-year-ok"])  # without the preference for free choices that ran in both schedule years
         _base, _late = [e_ for e_ in _best_extra if e_ == "--single-year-ok"], _s["late"]
         # ask for that many fewer; if that cannot be had, ask for fewer than that; if it can and warnings remain, ask for more

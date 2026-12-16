@@ -417,7 +417,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
                                           + (f"{f3:g} elective units instead of {free_now:g}" if f3 >= 0 else f"no elective units (it would need {-f3:g} more than the 35), instead of {free_now:g}")
                                           + ("" if b3["over_four_years"] == 0 and not ((b3.get("unplaced") or {}).get("required_units") or (b3.get("unplaced") or {}).get("free_units")) else ", and it would not fit in four years at a normal load") + ".")
         else:  # the other reading's run failed or ran out of time: say so instead of leaving the question without a number
-            plan_text = plan_text.replace(_gap, _gap + " The alternative Core reading could not be checked within the remaining 18-second request budget; ask your advisor to check that reading separately.")
+            plan_text = plan_text.replace(_gap, _gap + " The alternative Core reading could not be calculated just now within the remaining 18-second request budget; ask your advisor to check that reading separately.")
     if (free_now < 0 or over_now > 0) and not major_knowledge_overlap and not _inner:
         # the cautious reading does not fit: also show what happens if the Registrar lets courses count for both
         st2, b2 = run_plan(major, track, math, True, multi_knowledge, entry_year, schedule, hs_language, minors, certificate,
