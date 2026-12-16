@@ -56,3 +56,6 @@ for(const words of ['Each major and minor needs a GPA of at least 2.0','Declare 
 const filler=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-c',`import json\nfrom api._common import run_plan\ns,d=run_plan(major='history-ba',major2='philosophy-ba',minors=['classics-minor'])\nassert s==200,d\nprint(json.dumps(d))`],{encoding:'utf8'}));
 assert.ok(renderPlan(filler).includes('extra course'),'real filler chip');
 console.log('PASS shared colours, contrast, document wrapper, Winter field and real advisor notes / filler');
+
+const noFit=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-c',`import json\nfrom api._common import run_plan\ns,d=run_plan(major='education-elementary-ba',track='K-6 licensure + Mild Interventions licence (Teaching Diverse Learners)',major2='biochemistry-ba',math='calc')\nassert s==200,d\nprint(json.dumps(d))`],{encoding:'utf8'}));
+assert.match(renderPlan(noFit),/<p class="warn">no four-year placement[^<]*50 units[^<]*46\.5 units[^<]*Choose one major[^<]*<\/p>/,'specific no-timetable reason must appear before the advisor notes');

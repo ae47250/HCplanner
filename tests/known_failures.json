@@ -699,7 +699,7 @@
  {
   "id": "C1:business-ba:pict-001",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "business-ba",
    "track": "Business (no track)",
@@ -720,7 +720,7 @@
  {
   "id": "C1:business-ba:pict-003",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "business-ba",
    "track": "Business (no track)",
@@ -741,7 +741,7 @@
  {
   "id": "C1:business-ba:pict-005",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "business-ba",
    "track": "Business (no track)",
@@ -761,7 +761,7 @@
  {
   "id": "C1:business-ba:pict-008",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "business-ba",
    "track": "Business (no track)",
@@ -781,7 +781,7 @@
  {
   "id": "C1:business-ba:pict-009",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "business-ba",
    "track": "Business (no track)",
@@ -802,7 +802,7 @@
  {
   "id": "C1:business-ba:pict-021",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "business-ba",
    "track": "Business (no track)",
@@ -822,7 +822,7 @@
  {
   "id": "C1:business-ba:pict-034",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "business-ba",
    "track": "Business (no track)",
@@ -882,7 +882,7 @@
  {
   "id": "C1:data-science-ba:pict-001",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "data-science-ba",
    "track": null,
@@ -903,7 +903,7 @@
  {
   "id": "C1:data-science-ba:pict-003",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "data-science-ba",
    "track": null,
@@ -924,7 +924,7 @@
  {
   "id": "C1:data-science-ba:pict-005",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "data-science-ba",
    "track": null,
@@ -944,7 +944,7 @@
  {
   "id": "C1:data-science-ba:pict-008",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "data-science-ba",
    "track": null,
@@ -964,7 +964,7 @@
  {
   "id": "C1:data-science-ba:pict-009",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "data-science-ba",
    "track": null,
@@ -985,7 +985,7 @@
  {
   "id": "C1:data-science-ba:pict-021",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "data-science-ba",
    "track": null,
@@ -1005,7 +1005,7 @@
  {
   "id": "C1:data-science-ba:pict-034",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "data-science-ba",
    "track": null,
@@ -1026,7 +1026,7 @@
  {
   "id": "C1:education-studies-ba:pict-001",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "education-studies-ba",
    "track": "Social Justice theme",
@@ -1047,7 +1047,7 @@
  {
   "id": "C1:education-studies-ba:pict-002",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "education-studies-ba",
    "track": "Social Justice theme",
@@ -1065,7 +1065,7 @@
  {
   "id": "C1:education-studies-ba:pict-003",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "education-studies-ba",
    "track": "Social Justice theme",
@@ -1086,7 +1086,7 @@
  {
   "id": "C1:education-studies-ba:pict-005",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "education-studies-ba",
    "track": "Social Justice theme",
@@ -1106,7 +1106,7 @@
  {
   "id": "C1:education-studies-ba:pict-007",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "education-studies-ba",
    "track": "Social Justice theme",
@@ -1126,7 +1126,7 @@
  {
   "id": "C1:education-studies-ba:pict-008",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "education-studies-ba",
    "track": "Social Justice theme",
@@ -1146,7 +1146,7 @@
  {
   "id": "C1:education-studies-ba:pict-009",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "education-studies-ba",
    "track": "Social Justice theme",
@@ -1167,7 +1167,7 @@
  {
   "id": "C1:education-studies-ba:pict-013",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "education-studies-ba",
    "track": "Social Justice theme",
@@ -1187,7 +1187,7 @@
  {
   "id": "C1:education-studies-ba:pict-021",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "education-studies-ba",
    "track": "Social Justice theme",
@@ -1207,7 +1207,7 @@
  {
   "id": "C1:education-studies-ba:pict-026",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "education-studies-ba",
    "track": "Social Justice theme",
@@ -1227,7 +1227,7 @@
  {
   "id": "C1:education-studies-ba:pict-034",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "education-studies-ba",
    "track": "Social Justice theme",
@@ -1248,7 +1248,7 @@
  {
   "id": "C1:education-studies-ba:swap-forward",
   "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The syntactically permitted combination fails the existing seven-unique-courses rule; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
+  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
   "input": {
    "major": "education-studies-ba",
    "track": "Social Justice theme",

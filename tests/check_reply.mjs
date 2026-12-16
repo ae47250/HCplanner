@@ -276,7 +276,7 @@ try {
   for(const args of [{core_area:'XX'},{course:'ECO 999'},{course:'ECO 221'},{},{core_area:'RP',course:'THS 173'}]){const r=await coreCall(args);check(r.isError&&r.content[0].text.length>40,'Core lookup needs an actionable error');console.log('CORE LOOKUP ERROR',JSON.stringify(args),r.content[0].text);}
   const resource=await rpc('resources/read',{uri:form._meta.ui.resourceUri});
   const formHash=createHash('sha256').update(resource.contents[0].text).digest('hex');
-  check(formHash==='5319312da3a258ba011a8fa877df5018e2e4544159792549496de2b78eefa65a','resources/read form bytes changed');
+  check(formHash==='572c29b46e8d3a17cbdd5e61d94f94d925e1e0a50c319ae7db527755b4b8adb0','resources/read form bytes changed');
   console.log('PASS unchanged resources/read form SHA-256:',formHash);
   const args={major:'economics-ba',entry_year:2026,math_placement:'calc',minors:['business-minor'],strategy:'balanced'};
   const first=await tool(args);check(!first.isError&&first.structuredContent.checked_by_oracle,"chat's first plan failed its checks");
@@ -386,6 +386,13 @@ try {
   check(els.out.innerHTML.includes('Synthetic course-move conflict')&&!els.out.innerHTML.includes('Could not load majors'),"chat planning failure was mislabeled as a majors-loading failure");
   console.log(`PASS  chat planning: model-visible tool, Balanced plus Explore, populated form, exact JSON context, and ECO 213 moved from ${termKey(initial)} to ${target}`);
 }catch(e){console.log('FAIL  chat planning:',e.message);bad++;}
+try {
+  const a={major:'education-elementary-ba',track:'K-6 licensure + Mild Interventions licence (Teaching Diverse Learners)',major2:'biochemistry-ba',math_placement:'calc',entry_year:2026},r=await tool(a);
+  if(!r||r.isError)throw Error(JSON.stringify(r));const h=formAboveNotes(r,a);
+  if(!(h.includes('50 units')&&h.includes('46.5 units')&&h.includes('Choose one major')))throw Error('capacity reason missing before advisor notes');
+  if(!h.includes('No Balanced timetable is available to compare')||h.includes('available only when planning from Year 1 or 2'))throw Error('missing timetable misreported as a starting-year restriction');
+  console.log('PASS 50-unit form: capacity reason, alternatives and correct Explore explanation before notes');
+}catch(e){console.log('FAIL 50-unit form:',e.message);bad++;}
 server.kill();
 if (!formVersionOk) { console.log("FAIL  form version is not planner-v49"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);

@@ -256,7 +256,8 @@ function exploreProblem(edits=[]) {
   if(!balanced||balanced.error||!explore||explore.error)return null;
   const years=(balanced.terms||[]).filter(t=>t.year).map(t=>t.year);
   const first=Math.min(...years);
-  if(!Number.isFinite(first)||first>=3)return "Explore the Major is available only when planning from Year 1 or 2.";
+  if(!Number.isFinite(first))return "No Balanced timetable is available to compare. Choose fewer programs, or review the scheduling limits below with your advisor.";
+  if(first>=3)return "Explore the Major is available only when planning from Year 1 or 2.";
   const count=p=>programUnits(p,first);
   if(!edits.length&&count(explore)>=count(balanced))return "No valid option with fewer major and minor units in the first planned year was found.";
   if(!edits.length&&JSON.stringify(balanced.terms)===JSON.stringify(explore.terms))return "No distinct Explore plan was found.";
