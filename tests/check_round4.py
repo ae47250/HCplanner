@@ -1,0 +1,43 @@
+"""Owner's fixed Round 4 sample; compare actual program units and schedules, never guessed terms."""
+import json, os, re, sys, time
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+os.chdir(ROOT); sys.path.insert(0, str(ROOT))
+from api._common import run_plan, spec_path
+
+SPREAD = [
+    ('economics-ba', None, [], 'basic'), ('psychology-ba', None, [], 'basic'),
+    ('economics-ba', 'business-ba', [], 'basic'), ('economics-ba', 'business-ba', ['art-history-minor'], 'basic'),
+    ('psychology-ba', 'sociology-ba', ['statistics-minor'], 'basic'), ('english-ba', 'history-ba', [], 'basic'),
+    ('mathematics-ba', 'computer-science-ba', [], 'calc'), ('biology-ba', 'chemistry-ba', [], 'precalc'),
+    ('political-science-ba', 'international-studies-ba', ['spanish-minor'], 'basic'),
+    ('economics-ba', None, ['mathematics-minor', 'statistics-minor'], 'calc'),
+    ('history-ba', 'philosophy-ba', ['classics-minor'], 'basic'), ('communication-ba', 'business-ba', ['journalism-minor'], 'basic')]
+def request(m, m2=None, minors=(), math='basic', **kw):
+    track = lambda mid: next(iter(json.loads(Path(spec_path(mid)).read_text()).get('tracks', {})), None) if mid else None
+    return dict(major=m, track=track(m), major2=m2, track2=track(m2), minors=list(minors), math=math, **kw)
+def cases():
+    out = [(f'spread-{i+1:02}', request(*row)) for i,row in enumerate(SPREAD)]
+    out += [(f'explore-{m}-{mn}-{s}', request(m, minors=[mn], strategy=s)) for m,mn in [('psychology-ba','business-minor'),('psychology-bs','business-minor'),('psychology-ba','biology-minor')] for s in ['balanced','explore']]
+    out += [(f'AD-{i+1}',request('economics-ba','sports-management-ba',['business-minor',mn],math,entry_year=2027,strategy=s)) for i,(mn,math,s) in enumerate([('geology-minor','calc','balanced'),('world-religions-minor','precalc','explore')])]
+    out += [('speed-'+m,request(m)) for m in ['economics-ba','psychology-ba','biology-bs','music-ba','education-elementary-ba']]
+    return out
+def measure(args):
+    begin=time.monotonic(); status,b=run_plan(**args); seconds=round(time.monotonic()-begin,3)
+    program={c for p in b.get('programs',[]) if p['role']!='CT' for g in p['groups'] for c in g['courses']}
+    yearly=[sum(b['course_units'].get(c.split(' (')[0],0) for t in b.get('terms') or [] if t['year']==y for c in t['courses'] if c.split(' (')[0] in program) for y in range(1,5)]
+    late=sorted(c for t in b.get('terms') or [] if t['year']>=3 for c in t['courses'] if re.match(r'[A-Z]+ 1\d\d\b',c))
+    return dict(status=status,seconds=seconds,yearly=yearly,spread=max(yearly)-min(yearly),free=b.get('free_courses'),late100=late,schedule=b.get('current_schedule'),body=b)
+if __name__=='__main__':
+    baseline=json.loads(Path('tests/round4_baseline.json').read_text()) if Path('tests/round4_baseline.json').exists() else {}
+    output={}; failures=[]
+    for name,args in cases():
+        r=measure(args); output[name]={'input':args,**r}
+        if name.startswith('spread-'):
+            again=measure(args); r['repeat_identical']=r['schedule']==again['schedule']
+            if r['status']!=200 or not r['schedule']: failures.append(name+': '+str(r['body'].get('error','no schedule')))
+            if baseline and (r['free']!=baseline[name]['free'] or set(r['late100'])-set(baseline[name]['late100'])): failures.append(name+': free units or late 100-level courses regressed')
+            if '--deterministic' in sys.argv and not r['repeat_identical']: failures.append(name+': repeated schedule differs')
+        print(name, json.dumps({k:v for k,v in r.items() if k not in ('body','schedule')}),flush=True)
+    Path('results').mkdir(exist_ok=True); Path('results/round4-sample.json').write_text(json.dumps(output,indent=2))
+    print('FAILURES',failures); sys.exit(bool(failures))

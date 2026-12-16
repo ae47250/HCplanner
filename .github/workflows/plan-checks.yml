@@ -6,6 +6,12 @@ on:
       - 'docs/**'
       - '**/*.md'
   workflow_dispatch:
+    inputs:
+      round4_suite:
+        description: Round 4 sample, final full suite, or all majors
+        default: sample
+        type: choice
+        options: [sample, full, all-majors]
 
 concurrency:
   group: plan-checks-${{ github.event.pull_request.number || github.ref }}
@@ -15,7 +21,26 @@ permissions:
   contents: read
 
 jobs:
+  round4-sample:
+    if: github.head_ref == 'codex/round4' || (github.event_name == 'workflow_dispatch' && inputs.round4_suite == 'sample')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONHASHSEED: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python3 tests/check_round4.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: round4-sample
+          path: results/round4-sample.json
   checks:
+    if: (github.event_name == 'pull_request' && github.head_ref != 'codex/round4') || inputs.round4_suite == 'full'
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
