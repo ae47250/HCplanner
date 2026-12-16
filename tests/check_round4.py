@@ -14,7 +14,7 @@ SPREAD = [
     ('economics-ba', None, ['mathematics-minor', 'statistics-minor'], 'calc'),
     ('history-ba', 'philosophy-ba', ['classics-minor'], 'basic'), ('communication-ba', 'business-ba', ['journalism-minor'], 'basic')]
 def request(m, m2=None, minors=(), math='basic', **kw):
-    track = lambda mid: next(iter(json.loads(Path(spec_path(mid)).read_text()).get('tracks', {})), None) if mid else None
+    track = lambda mid: next(iter(json.loads(Path(spec_path(mid)).read_text()).get('tracks') or {}), None) if mid else None
     return dict(major=m, track=track(m), major2=m2, track2=track(m2), minors=list(minors), math=math, **kw)
 def cases():
     out = [(f'spread-{i+1:02}', request(*row)) for i,row in enumerate(SPREAD)]
