@@ -664,7 +664,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     preservation = pulp.lpSum(1 - z[c, t] - .1 * pulp.lpSum(z[c, old] for old in {baseline[m] for m, target in move_targets.items() if target == t and m in baseline and baseline[m] != t}) for c, t in baseline.items() if c in courses and t >= start and c not in done and c not in move_targets)
     full_objective = (.001 * (P.objective - pulp.lpSum(preferred)) + pulp.lpSum(preferred) + preservation) if baseline and overload == "tuition" else P.objective  # repair above small pacing preferences, below the retained placement weights
     early100 = [z[c, t] for c in courses if c != "FY 101" and not lesson(c) and int(re.search(r"\d{3}", c).group()[0]) == 1 for t in T if terms[t][1] >= 2]
-    solver = pulp.HiGHS(msg=False, gapRel=0, threads=1)  # deterministic best solution (Dec 1 2026)
+    solver = pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0)
     priorities = []
     if early100: priorities.append(pulp.lpSum(early100))  # catalogue placement before annual pacing and term shapes
     if baseline: priorities += [pulp.lpSum(preferred), preservation]
@@ -674,6 +674,17 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         P += objective <= pulp.value(objective) + 1e-6
     if overload == "tuition" or not priorities or pulp.LpStatus[P.status] == "Optimal":
         P.setObjective(full_objective); P.solve(solver)
+    if pulp.LpStatus[P.status] == "Optimal":
+        # Lexicographic tie-break: retain plan quality, then place alphabetically ordered courses earliest.
+        # Four base-12 digits per solve uniquely order their term indices without tiny floating-point costs.
+        P += full_objective <= pulp.value(full_objective) + 1e-7
+        ordered = sorted(courses)
+        for i in range(0, len(ordered), 4):
+            chunk = ordered[i:i + 4]
+            tie = pulp.lpSum(12 ** (len(chunk) - j - 1) * tt[c] for j, c in enumerate(chunk))
+            P.setObjective(tie); P.solve(solver)
+            if pulp.LpStatus[P.status] != "Optimal": break
+            for c in chunk: P += tt[c] == round(pulp.value(tt[c]))
     if pulp.LpStatus[P.status] != "Optimal":
         if overload == "tuition" and not relax_standing and any(standing_floor(u_)[0] is not None for c in courses for u_ in (prereq.get(base_of.get(c, c)) or {}).get("unparsed", [])):
             return schedule(**{**_args, "relax_standing": True})  # last resort: a course before its class standing, flagged BEFORE CLASS STANDING
