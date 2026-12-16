@@ -55,6 +55,10 @@ Round 3 build list (released in PR #46 and PR #48; one leftover, the thick bar i
 | AC, AA | Per-major tests for all 49 majors with Microsoft PICT 3-way combinations (replaces the ACTS plan) | Codex | Released in Round 4 Part C (#60) |
 | N | Reword the "never change" comment in engine/optimize.py; add students to tests/check_if_no.py; report timing separately instead of failing when one run is slow | Codex | Released in Round 4 (comment: Part A5; students: Part C3) (#60) |
 | AH | Same input gave a different plan on a Mac and on Linux. The live site runs on Linux. Fix steps: final sweeps on Linux; tests read starting terms from the plan; later a fixed tie-break. Decided Dec 16 in the approved Round 4 fix-pass prompt: identical on Linux, Mac differences accepted (Agust can revisit) | Codex | Released in Round 4 |
+| O | Move the Registrar line out of the chat reply's opening to one line near the end pointing to the advisor notes, so chat, form and PDF match (app/api/mcp/route.js, search "Ask the Registrar") | Codex | Released Dec 16 (PR #67, form v50); live check: reply opening has no Registrar line, reply ends with the note |
+| AP | When the student clicks "Change your choices", clear the chat's copy of the old plan (idea from closed PR #20) | Codex | Released Dec 16 (PR #67) |
+| R3 | Round 3 leftover: web/econ-guide.js still has a thick left bar (.resume, border-left 4px) | Codex | Released Dec 16 (PR #67) |
+| B | Physics BA could keep its language pair together with German or Latin (choose the language by class time) | Codex | Closed Dec 16: not reproduced on main (12 runs, Physics BA and Engineering BS, both paces and math levels: the language pair stays together) |
 
 ## Done items
 
