@@ -4,6 +4,7 @@ Usage:  python3 scripts/build-schedule.py <2025-26 csv> <2026-27 csv>
 Source: "All_depts_2025-2026_registrar.csv" and "All_depts_2026-2027_registrar.csv" from the Hanover Registrar, supplied by the
 faculty advisor on Dec 1, 2026, who confirmed the 2026-27 schedule is final. The CSVs are not kept in the repository (they name
 instructors); only what the planner needs is written: terms, sections, meeting days and times, and lab sections.
+Instructors go to data/2026-27/instructors.json (scripts/build-instructors.py, owner decision Dec 16, 2026).
 
 What the file says and how the planner uses it:
   terms      the terms each course runs in each year (lab sections fold into their course: "BIO 161L" -> "BIO 161").

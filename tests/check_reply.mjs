@@ -73,7 +73,7 @@ async function tool(args) {
   return data.result;
 }
 const src = readFileSync(new URL("../web/planner-widget.js", import.meta.url), "utf8").split("\n");
-const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v50.html");
+const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v51.html");
 const from = src.findIndex(l => l.startsWith("function esc(")), to = src.findIndex(l => l.startsWith("const app = new App("));
 function formHtml(result, args) {
   const els = {}; const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, classList:{add(){},remove(){}}, addEventListener() {}, querySelectorAll: () => [] });
@@ -279,9 +279,16 @@ try {
   check(!ths.isError&&ths.structuredContent.areas.join(',')==='RP'&&JSON.stringify(ths.structuredContent.courses)===JSON.stringify(rp.structuredContent.courses),'Course lookup differs from RP');
   console.log('CORE LOOKUP RP\n'+rpText+'\nEND CORE LOOKUP RP\nCORE LOOKUP THS 173\n'+ths.content[0].text+'\nEND CORE LOOKUP THS 173');
   for(const args of [{core_area:'XX'},{course:'ECO 999'},{course:'ECO 221'},{},{core_area:'RP',course:'THS 173'}]){const r=await coreCall(args);check(r.isError&&r.content[0].text.length>40,'Core lookup needs an actionable error');console.log('CORE LOOKUP ERROR',JSON.stringify(args),r.content[0].text);}
+  // course_info (Dec 16 2026, to-do EP1): EconPlanner's course facts for any course; unknown codes and missing descriptions say so.
+  const info=await rpc('tools/call',{name:'course_info',arguments:{courses:['ECO 213','PSY 217','COM 260','ECO 999']}}),infoText=info.content[0].text;
+  check(!info.isError&&infoText.includes('ECO 213 Intermediate Microeconomics')&&infoText.includes('(Catalogue 2026-27, PDF page 89)')&&infoText.includes('2026-27: Fall A: Dodge, Eric (TTh 10:00-11:45)')&&infoText.includes('2025-26: Winter J: Dodge, Eric'),'course_info ECO 213 facts');
+  check(infoText.includes('PSY 217 Statistical Analysis')&&infoText.includes('2026-27: Fall A: Saczawa, Mary (MWF 12:00-13:10)'),'course_info PSY 217 section');
+  check(infoText.includes('COM 260 Special Topics\nThe 2026-27 catalogue gives no description for this course.')&&infoText.includes('ECO 999: HCplanner has no record of this course. Check the code, for example ECO 321.'),'course_info missing description or unknown code');
+  check((await rpc('tools/call',{name:'course_info',arguments:{courses:[]}})).isError,'course_info accepts an empty list');
+  const dated=await rpc('tools/call',{name:'plan_major',arguments:{major:'economics-ba',math_placement:'basic',entry_year:2026}});check(/^[A-Z][a-z]+ \d{1,2}, \d{4}$/.test(dated.structuredContent?.prepared||''),'plan has no printed date');
   const resource=await rpc('resources/read',{uri:form._meta.ui.resourceUri});
   const formHash=createHash('sha256').update(resource.contents[0].text).digest('hex');
-  check(formHash==='bce15ab20287dd87ce867c823fa3d6dc6b1e0013e31c480dc43f1392bb37d92e','resources/read form bytes changed');
+  check(formHash==='8f22a209ac6baf616e7e9198618d70b3ac6acf11cec32cb274a7b680f5ef1c75','resources/read form bytes changed');
   console.log('PASS unchanged resources/read form SHA-256:',formHash);
   const args={major:'economics-ba',entry_year:2026,math_placement:'calc',minors:['business-minor'],strategy:'balanced'};
   const first=await tool(args);check(!first.isError&&first.structuredContent.checked_by_oracle,"chat's first plan failed its checks");
@@ -402,6 +409,6 @@ try {
   console.log('PASS 50-unit form: capacity reason, alternatives and correct Explore explanation before notes');
 }catch(e){console.log('FAIL 50-unit form:',e.message);bad++;}
 server.kill();
-if (!formVersionOk) { console.log("FAIL  form version is not planner-v50"); bad++; }
+if (!formVersionOk) { console.log("FAIL  form version is not planner-v51"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
 process.exit(bad ? 1 : 0);

@@ -1,0 +1,13345 @@
+{
+"2025-26": {
+"ANTH 162": [
+{
+"instructors": [
+"Buchman, David"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Buchman, David"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ANTH 238": [
+{
+"instructors": [
+"Buchman, David"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ANTH 242": [
+{
+"instructors": [
+"Buchman, David"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ANTH 260": [
+{
+"instructors": [
+"ONeill, Sean"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ANTH 333": [
+{
+"instructors": [
+"Buchman, David"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ANTH 424": [
+{
+"instructors": [
+"Buchman, David"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ANTH 461": [
+{
+"instructors": [
+"Buchman, David"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ART 499": [
+{
+"instructors": [
+"Gaddie, Matthew",
+"Bennett, Rick, Jackson, Christopher"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ARTD 126": [
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 171": [
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 172": [
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 210": [
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ARTD 213": [
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 224": [
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 226": [
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 227": [
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 236": [
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ARTD 237": [
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 248": [
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ARTD 310": [
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 313": [
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 327": [
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 336": [
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ARTD 337": [
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 348": [
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ARTD 357": [
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "C",
+"term": "Fall"
+}
+],
+"ARTD 370": [
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "T",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 410": [
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 413": [
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 427": [
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 436": [
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ARTD 437": [
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 448": [
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ARTD 471": [
+{
+"instructors": [
+"Jackson, Christopher",
+"Gaddie, Matthew, Bennett, Rick"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Jackson, Christopher",
+"Bennett, Rick, Gaddie, Matthew"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTH 111": [
+{
+"instructors": [
+"Wu, Mandy"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Wu, Mandy"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Wu, Mandy"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTH 112": [
+{
+"instructors": [
+"Wu, Xiaolong"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ARTH 210": [
+{
+"instructors": [
+"Wu, Xiaolong"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ARTH 214": [
+{
+"instructors": [
+"Wu, Mandy"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ARTH 360": [
+{
+"instructors": [
+"Wu, Mandy"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTH 457": [
+{
+"instructors": [
+"Wu, Xiaolong"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ARTH 471": [
+{
+"instructors": [
+"Wu, Xiaolong"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Wu, Mandy"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"AST 165": [
+{
+"instructors": [
+"Robison, Gregory"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"AST 166": [
+{
+"instructors": [
+"Robison, Gregory"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"BCH 412": [
+{
+"instructors": [
+"Henderson, Mickey"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BIO 161": [
+{
+"instructors": [
+"Rubino, Darrin"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Mynhardt, Glen\u00e9"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Gall, Brian"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"malone"
+],
+"section": "D",
+"term": "Fall"
+}
+],
+"BIO 165": [
+{
+"instructors": [
+"Rubino, Darrin"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BIO 185": [
+{
+"instructors": [
+"Mynhardt, Glen\u00e9"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Pretorius, Pamela"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"BIO 214": [
+{
+"instructors": [
+"Mynhardt, Glen\u00e9"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"BIO 221": [
+{
+"instructors": [
+"Pretorius, Pamela"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"BIO 227": [
+{
+"instructors": [
+"Gall, Brian"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"BIO 234": [
+{
+"instructors": [
+"Rubino, Darrin"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"BIO 235": [
+{
+"instructors": [
+"Mynhardt, Glen\u00e9"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BIO 308": [
+{
+"instructors": [
+"Pretorius, Pamela"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Rubino, Darrin"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"BIO 309": [
+{
+"instructors": [
+"Mynhardt, Glen\u00e9"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"BIO 312": [
+{
+"instructors": [
+"Mynhardt, Glen\u00e9"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"BIO 313": [
+{
+"instructors": [
+"Rubino, Darrin"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BIO 314": [
+{
+"instructors": [
+"Pretorius, Pamela"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BIO 317": [
+{
+"instructors": [
+"Gall, Brian"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"BIO 333": [
+{
+"instructors": [
+"Carlson, Kirsten"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BIO 336": [
+{
+"instructors": [
+"Pretorius, Pamela"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"BIO 357": [
+{
+"instructors": [
+"Mynhardt, Glen\u00e9"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Pretorius, Pamela"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"BIO 360": [
+{
+"instructors": [
+"Pretorius, Pamela"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"BIO 380": [
+{
+"instructors": [
+"Mynhardt, Glen\u00e9"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Gall, Brian"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BIO 462": [
+{
+"instructors": [
+"Rubino, Darrin"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"BUSN 211": [
+{
+"instructors": [
+"Ciuffo, Joseph"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Fife, Chad"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Jaradat, Hamzeh"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Fife, Chad"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BUSN 215": [
+{
+"instructors": [
+"O'Daniel, Paul"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"O'Daniel, Paul"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BUSN 216": [
+{
+"instructors": [
+"Melton, Quashawn"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Melton, Quashawn"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BUSN 225": [
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"BUSN 260": [
+{
+"instructors": [
+"Vosmeier, Sarah McNair"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Ciuffo, Joseph",
+"Coon, Jeffrey"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Riddick, John",
+"O'Daniel, Paul"
+],
+"section": "U",
+"term": "Spring (May)"
+}
+],
+"BUSN 307": [
+{
+"instructors": [
+"Riddick, John"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Melton, Quashawn"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Riddick, John"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Melton, Quashawn"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"BUSN 320": [
+{
+"instructors": [
+"Ciuffo, Joseph"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"BUSN 322": [
+{
+"instructors": [
+"O'Daniel, Paul"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"BUSN 323": [
+{
+"instructors": [
+"Riddick, John"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"BUSN 325": [
+{
+"instructors": [
+"Melton, Quashawn"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Melton, Quashawn"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BUSN 327": [
+{
+"instructors": [
+"Melton, Quashawn"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"O'Daniel, Paul"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Melton, Quashawn"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"BUSN 328": [
+{
+"instructors": [
+"Fife, Chad"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BUSN 329": [
+{
+"instructors": [
+"Melton, Quashawn",
+"Ciuffo, Joseph"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"BUSN 331": [
+{
+"instructors": [
+"Bullard, Anthony"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BUSN 333": [
+{
+"instructors": [
+"O'Daniel, Paul"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BUSN 335": [
+{
+"instructors": [
+"Ciuffo, Joseph"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BUSN 351": [
+{
+"instructors": [
+"Riddick, John"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BUSN 352": [
+{
+"instructors": [
+"Ciuffo, Joseph"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Ciuffo, Joseph"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BUSN 357": [
+{
+"instructors": [
+"Melton, Quashawn"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Riddick, John"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"O'Daniel, Paul"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Ciuffo, Joseph"
+],
+"section": "D",
+"term": "Fall"
+},
+{
+"instructors": [
+"Ciuffo, Joseph"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BUSN 411": [
+{
+"instructors": [
+"O'Daniel, Paul"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Riddick, John"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Riddick, John"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CHE 161": [
+{
+"instructors": [
+"Roessler, Allison"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Fantin, Sarah"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Henderson, Mickey"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Fantin, Sarah"
+],
+"section": "D",
+"term": "Fall"
+},
+{
+"instructors": [
+"Roessler, Allison"
+],
+"section": "E",
+"term": "Fall"
+},
+{
+"instructors": [
+"Verkamp, Max"
+],
+"section": "F",
+"term": "Fall"
+}
+],
+"CHE 185": [
+{
+"instructors": [
+"Verkamp, Max"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Roessler, Allison"
+],
+"section": "K",
+"term": "Winter"
+},
+{
+"instructors": [
+"Roessler, Allison"
+],
+"section": "L",
+"term": "Winter"
+},
+{
+"instructors": [
+"Fantin, Sarah"
+],
+"section": "M",
+"term": "Winter"
+}
+],
+"CHE 221": [
+{
+"instructors": [
+"Hall, Edward"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CHE 222": [
+{
+"instructors": [
+"Hall, Edward"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CHE 225": [
+{
+"instructors": [
+"Fantin, Sarah"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CHE 260": [
+{
+"instructors": [
+"Fantin, Sarah",
+"Henderson, Mickey"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Hall, Edward",
+"Roessler, Allison"
+],
+"section": "T",
+"term": "Spring (May)"
+}
+],
+"CHE 308": [
+{
+"instructors": [
+"Fantin, Sarah"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CHE 309": [
+{
+"instructors": [
+"Fantin, Sarah"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Henderson, Mickey"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Fantin, Sarah"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CHE 312": [
+{
+"instructors": [
+"Verkamp, Max"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CHE 324": [
+{
+"instructors": [
+"Verkamp, Max"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CHE 325": [
+{
+"instructors": [
+"Fantin, Sarah"
+],
+"section": "DS",
+"term": "Fall"
+}
+],
+"CHE 341": [
+{
+"instructors": [
+"Henderson, Mickey"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CHE 342": [
+{
+"instructors": [
+"Henderson, Mickey"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CHE 357": [
+{
+"instructors": [
+"Verkamp, Max"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CHE 360": [
+{
+"instructors": [
+"Verkamp, Max"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"CHE 372": [
+{
+"instructors": [
+"Verkamp, Max"
+],
+"section": "DS",
+"term": "Fall"
+}
+],
+"CHE 409": [
+{
+"instructors": [
+"Fantin, Sarah"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CHE 471": [
+{
+"instructors": [
+"Fantin, Sarah"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Henderson, Mickey"
+],
+"section": "K",
+"term": "Winter"
+},
+{
+"instructors": [
+"Hall, Edward"
+],
+"section": "L",
+"term": "Winter"
+},
+{
+"instructors": [
+"Verkamp, Max"
+],
+"section": "M",
+"term": "Winter"
+}
+],
+"CLA 163": [
+{
+"instructors": [
+"ONeill, Sean"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Pittenger, Miriam"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Baechle, Nick"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"CLA 171": [
+{
+"instructors": [
+"Baechle, Nick"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"ONeill, Sean"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CLA 173": [
+{
+"instructors": [
+"Pittenger, Miriam"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CLA 224": [
+{
+"instructors": [
+"ONeill, Sean"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CLA 252": [
+{
+"instructors": [
+"Pittenger, Miriam"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CLA 260": [
+{
+"instructors": [
+"ONeill, Sean"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"CLA 307": [
+{
+"instructors": [
+"Carrell, Don"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CLA 346": [
+{
+"instructors": [
+"Baechle, Nick"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"CLA 401": [
+{
+"instructors": [
+"ONeill, Sean",
+"Pittenger, Miriam, Baechle, Nick"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CLA 471": [
+{
+"instructors": [
+"ONeill, Sean"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Pittenger, Miriam"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CLA 499": [
+{
+"instructors": [
+"Pittenger, Miriam"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 049": [
+{
+"instructors": [
+"Hedges, Lori"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"COM 101": [
+{
+"instructors": [
+"Hedges, Lori"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Hedges, Lori"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 161": [
+{
+"instructors": [
+"Bettler, Bill"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bettler, Bill"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 163": [
+{
+"instructors": [
+"ONeill, Sean"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Pittenger, Miriam"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Baechle, Nick"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"COM 164": [
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 210": [
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"COM 211": [
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Bettler, Bill"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"COM 212": [
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Young, Valerie"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bettler, Bill"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 242": [
+{
+"instructors": [
+"Winters, Elizabeth"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 243": [
+{
+"instructors": [
+"Winters, Elizabeth"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"COM 246": [
+{
+"instructors": [
+"Withered, Angela"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 250": [
+{
+"instructors": [
+"Young, Skip Dine"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"COM 251": [
+{
+"instructors": [
+"Hedges, Lori"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Hedges, Lori"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 260": [
+{
+"instructors": [
+"Hedges, Lori"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Young, Valerie"
+],
+"section": "T",
+"term": "Spring (May)"
+}
+],
+"COM 307": [
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"COM 318": [
+{
+"instructors": [
+"Bettler, Bill"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"COM 319": [
+{
+"instructors": [
+"Young, Valerie"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 321": [
+{
+"instructors": [
+"Bettler, Bill"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"COM 323": [
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"COM 324": [
+{
+"instructors": [
+"Bettler, Bill"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bettler, Bill"
+],
+"section": "DS",
+"term": "Winter"
+}
+],
+"COM 325": [
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 327": [
+{
+"instructors": [
+"Young, Valerie"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"COM 328": [
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"COM 330": [
+{
+"instructors": [
+"Young, Valerie"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"COM 346": [
+{
+"instructors": [
+"Young, Valerie"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 350": [
+{
+"instructors": [
+"Winters, Elizabeth"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"COM 352": [
+{
+"instructors": [
+"Ciuffo, Joseph"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Ciuffo, Joseph"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 357": [
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bettler, Bill"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bettler, Bill"
+],
+"section": "D",
+"term": "Fall"
+},
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "E",
+"term": "Fall"
+},
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Bettler, Bill"
+],
+"section": "T",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Young, Valerie"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "K",
+"term": "Winter"
+},
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "L",
+"term": "Winter"
+}
+],
+"COM 370": [
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 461": [
+{
+"instructors": [
+"Young, Valerie"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 462": [
+{
+"instructors": [
+"Winters, Elizabeth"
+],
+"section": "DS",
+"term": "Fall"
+},
+{
+"instructors": [
+"Winters, Elizabeth"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CS 112": [
+{
+"instructors": [
+"LaMarche, Jeffrey"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"LaMarche, Jeffrey"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"LaMarche, Jeffrey"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"CS 220": [
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"LaMarche, Jeffrey"
+],
+"section": "DS",
+"term": "Winter"
+},
+{
+"instructors": [
+"LaMarche, Jeffrey"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CS 223": [
+{
+"instructors": [
+"LaMarche, Jeffrey"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CS 231": [
+{
+"instructors": [
+"LaMarche, Jeffrey"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CS 233": [
+{
+"instructors": [
+"Skiadas, Haris"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"CS 315": [
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CS 321": [
+{
+"instructors": [
+"Skiadas, Haris"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CS 325": [
+{
+"instructors": [
+"Skiadas, Haris"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CS 345": [
+{
+"instructors": [
+"Skiadas, Haris"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CS 357": [
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"CS 360": [
+{
+"instructors": [
+"hedrick"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CS 362": [
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CS 461": [
+{
+"instructors": [
+"Skiadas, Haris"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CS 497": [
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"DSCI 110": [
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ECO 113": [
+{
+"instructors": [
+"Dodge, Eric"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Dodge, Eric"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Dodge, Eric"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ECO 114": [
+{
+"instructors": [
+"Eiriksson, Agust"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Jaradat, Hamzeh"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Eiriksson, Agust"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Eiriksson, Agust"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"ECO 161": [
+{
+"instructors": [
+"Eiriksson, Agust"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ECO 213": [
+{
+"instructors": [
+"Dodge, Eric"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ECO 214": [
+{
+"instructors": [
+"Eiriksson, Agust"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ECO 221": [
+{
+"instructors": [
+"Dodge, Eric"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ECO 224": [
+{
+"instructors": [
+"Dodge, Eric"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ECO 234": [
+{
+"instructors": [
+"Bates, Jared"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bates, Jared"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ECO 321": [
+{
+"instructors": [
+"Jaradat, Hamzeh"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ECO 333": [
+{
+"instructors": [
+"Eiriksson, Agust"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ECO 337": [
+{
+"instructors": [
+"Jaradat, Hamzeh"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ECO 357": [
+{
+"instructors": [
+"Dodge, Eric"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ECO 461": [
+{
+"instructors": [
+"Eiriksson, Agust"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 172": [
+{
+"instructors": [
+"Stormer, Jane"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"EDU 203": [
+{
+"instructors": [
+"Bailey, Dustin",
+"Hizey, Quinten"
+],
+"section": "DS",
+"term": "Fall"
+},
+{
+"instructors": [
+"Hizey, Quinten"
+],
+"section": "DS",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Hizey, Quinten"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 206": [
+{
+"instructors": [
+"Hizey, Quinten"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"EDU 207": [
+{
+"instructors": [
+"Hizey, Quinten"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 213": [
+{
+"instructors": [
+"Motenko, Elizabeth"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 221": [
+{
+"instructors": [
+"Hizey, Quinten"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Hizey, Quinten"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 240": [
+{
+"instructors": [
+"Motenko, Elizabeth"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"EDU 241": [
+{
+"instructors": [
+"Hanson, Deborah"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"EDU 252": [
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 255": [
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "DS",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 302": [
+{
+"instructors": [
+"Motenko, Elizabeth"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"EDU 304": [
+{
+"instructors": [
+"Motenko, Elizabeth"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 305": [
+{
+"instructors": [
+"Motenko, Elizabeth"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"EDU 308": [
+{
+"instructors": [
+"Motenko, Elizabeth"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 310": [
+{
+"instructors": [
+"Motenko, Elizabeth"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"EDU 312": [
+{
+"instructors": [
+"Bailey, Dustin",
+"Hizey, Quinten"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"EDU 314": [
+{
+"instructors": [
+"Hizey, Quinten"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 315": [
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"EDU 334": [
+{
+"instructors": [
+"Berg, Bartell"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 336": [
+{
+"instructors": [
+"Nussbaum, Stephanie"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 338": [
+{
+"instructors": [
+"Courtney, Stephanie"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 341": [
+{
+"instructors": [
+"Hanson, Deborah"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 370": [
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Hizey, Quinten"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "T",
+"term": "Spring (May)"
+}
+],
+"EDU 403": [
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 455": [
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 456": [
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 457": [
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"EDU 458": [
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 459": [
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 461": [
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 113": [
+{
+"instructors": [
+"jobe"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ENG 172": [
+{
+"instructors": [
+"Battles, Paul"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Battles, Paul"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 175": [
+{
+"instructors": [
+"edenm"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"edenm"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 176": [
+{
+"instructors": [
+"Appelt, Uschi"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENG 177": [
+{
+"instructors": [
+"Battles, Dominique"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 178": [
+{
+"instructors": [
+"Battles, Dominique"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENG 179": [
+{
+"instructors": [
+"Goertz, Dee"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 181": [
+{
+"instructors": [
+"Goertz, Dee"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Goertz, Dee"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"ENG 185": [
+{
+"instructors": [
+"jobe"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 186": [
+{
+"instructors": [
+"knott"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"knott"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 218": [
+{
+"instructors": [
+"Battles, Paul"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 219": [
+{
+"instructors": [
+"Battles, Dominique"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ENG 240": [
+{
+"instructors": [
+"Battles, Paul"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENG 243": [
+{
+"instructors": [
+"edenm"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 244": [
+{
+"instructors": [
+"Battles, Dominique"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENG 246": [
+{
+"instructors": [
+"Goertz, Dee"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENG 247": [
+{
+"instructors": [
+"jobe"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 251": [
+{
+"instructors": [
+"Hedges, Lori"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Hedges, Lori"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 252": [
+{
+"instructors": [
+"Lemerond, Saul"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 260": [
+{
+"instructors": [
+"edenm",
+"Winke, Molly"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Goertz, Dee"
+],
+"section": "T",
+"term": "Spring (May)"
+}
+],
+"ENG 324": [
+{
+"instructors": [
+"jobe"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 326": [
+{
+"instructors": [
+"edenm"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENG 336": [
+{
+"instructors": [
+"Goertz, Dee"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 350": [
+{
+"instructors": [
+"Appelt, Uschi"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ENG 354": [
+{
+"instructors": [
+"jobe"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENG 355": [
+{
+"instructors": [
+"Lemerond, Saul"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 357": [
+{
+"instructors": [
+"Battles, Dominique"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENG 358": [
+{
+"instructors": [
+"Lemerond, Saul"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 461": [
+{
+"instructors": [
+"Goertz, Dee"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 471": [
+{
+"instructors": [
+"edenm"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Lemerond, Saul"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENGR 101": [
+{
+"instructors": [
+"Brooks, Timothy",
+"Schemmel, John"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENGR 190": [
+{
+"instructors": [
+"Schemmel, John"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENGR 207": [
+{
+"instructors": [
+"Schemmel, John"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Schemmel, John"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"ENGR 208": [
+{
+"instructors": [
+"Schemmel, John"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENGR 225": [
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"ENGR 250": [
+{
+"instructors": [
+"Robison, Gregory"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENGR 307": [
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Schemmel, John"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENGR 311": [
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENGR 315": [
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "DS",
+"term": "Fall"
+}
+],
+"ENGR 323": [
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENGR 330": [
+{
+"instructors": [
+"Robison, Gregory"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENGR 334": [
+{
+"instructors": [
+"Sinclair, John"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENGR 336": [
+{
+"instructors": [
+"Albers, David"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENGR 342": [
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENGR 350": [
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ENGR 357": [
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "AA",
+"term": "Fall"
+},
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "D",
+"term": "Fall"
+},
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "E",
+"term": "Fall"
+},
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "F",
+"term": "Fall"
+},
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "G",
+"term": "Fall"
+},
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "H",
+"term": "Fall"
+},
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "I",
+"term": "Fall"
+}
+],
+"ENGR 360": [
+{
+"instructors": [
+"Schemmel, John"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ENGR 370": [
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Schemmel, John"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENGR 401": [
+{
+"instructors": [
+"Schemmel, John"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENGR 408": [
+{
+"instructors": [
+"Schemmel, John",
+"Brooks, Timothy, Albers, David"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Brooks, Timothy",
+"Albers, David, Schemmel, John"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"ENGR 409": [
+{
+"instructors": [
+"Albers, David"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENGR 422": [
+{
+"instructors": [
+"Albers, David"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENGR 471": [
+{
+"instructors": [
+"Schemmel, John",
+"Brooks, Timothy"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENV 201": [
+{
+"instructors": [
+"Bevis, Ken"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENV 265": [
+{
+"instructors": [
+"Bevis, Ken"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENV 401": [
+{
+"instructors": [
+"Bevis, Ken"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENV 457": [
+{
+"instructors": [
+"Gall, Brian"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Dodge, Eric"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bevis, Ken"
+],
+"section": "C",
+"term": "Fall"
+}
+],
+"ENV 471": [
+{
+"instructors": [
+"Bevis, Ken"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"FRE 115": [
+{
+"instructors": [
+"Kirkland, Ann"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Kirkland, Ann"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"FRE 116": [
+{
+"instructors": [
+"Kirkland, Ann"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"FRE 218": [
+{
+"instructors": [
+"Kirkland, Ann"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"FRE 239": [
+{
+"instructors": [
+"Kirkland, Ann"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"FRE 311": [
+{
+"instructors": [
+"Kirkland, Ann"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"FRE 336": [
+{
+"instructors": [
+"Kirkland, Ann"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"FRE 471": [
+{
+"instructors": [
+"Kirkland, Ann"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Kirkland, Ann"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"FY 101": [
+{
+"instructors": [
+"satow"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bailey, Dustin",
+"Hizey, Quinten"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"loehr",
+"Pittenger, Miriam"
+],
+"section": "BB",
+"term": "Fall"
+},
+{
+"instructors": [
+"Baechle, Nick"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Withered, Angela"
+],
+"section": "D",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bettler, Bill",
+"Lambert, Lake"
+],
+"section": "DD",
+"term": "Fall"
+},
+{
+"instructors": [
+"Fantin, Sarah"
+],
+"section": "E",
+"term": "Fall"
+},
+{
+"instructors": [
+"Nguyen, Duong"
+],
+"section": "EE",
+"term": "Fall"
+},
+{
+"instructors": [
+"Young, Skip Dine"
+],
+"section": "F",
+"term": "Fall"
+},
+{
+"instructors": [
+"Schneider, Katy Lowe"
+],
+"section": "FF",
+"term": "Fall"
+},
+{
+"instructors": [
+"Saczawa, Mary"
+],
+"section": "G",
+"term": "Fall"
+},
+{
+"instructors": [
+"warrenr"
+],
+"section": "GG",
+"term": "Fall"
+},
+{
+"instructors": [
+"adamsc",
+"Berg, Bartell"
+],
+"section": "H",
+"term": "Fall"
+},
+{
+"instructors": [
+"alcornn"
+],
+"section": "HH",
+"term": "Fall"
+},
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "I",
+"term": "Fall"
+},
+{
+"instructors": [
+"washington",
+"steelel"
+],
+"section": "II",
+"term": "Fall"
+},
+{
+"instructors": [
+"Schneider, Katy Lowe"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"GEO 161": [
+{
+"instructors": [
+"Laker, Rachel"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bevis, Ken"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Laker, Rachel"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"GEO 221": [
+{
+"instructors": [
+"Bevis, Ken"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"GEO 224": [
+{
+"instructors": [
+"Laker, Rachel"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"GEO 236": [
+{
+"instructors": [
+"Bevis, Ken"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bevis, Ken"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"GEO 262": [
+{
+"instructors": [
+"Laker, Rachel"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"GEO 357": [
+{
+"instructors": [
+"Bevis, Ken"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"GEO 360": [
+{
+"instructors": [
+"Laker, Rachel"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"GEO 370": [
+{
+"instructors": [
+"Bevis, Ken"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Laker, Rachel"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Laker, Rachel"
+],
+"section": "T",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Bevis, Ken",
+"vaniten"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"GEO 471": [
+{
+"instructors": [
+"Bevis, Ken"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bevis, Ken"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Laker, Rachel"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"GEO 496": [
+{
+"instructors": [
+"Bevis, Ken"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"GER 115": [
+{
+"instructors": [
+"Smith, Alexis"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Smith, Alexis"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"GER 116": [
+{
+"instructors": [
+"Smith, Alexis"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Smith, Alexis"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"GER 217": [
+{
+"instructors": [
+"Smith, Alexis"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"GER 218": [
+{
+"instructors": [
+"Smith, Alexis"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"GER 222": [
+{
+"instructors": [
+"Berg, Bartell"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"GER 245": [
+{
+"instructors": [
+"Smith, Alexis"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"GER 322": [
+{
+"instructors": [
+"Berg, Bartell"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"GER 345": [
+{
+"instructors": [
+"Smith, Alexis"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"GER 370": [
+{
+"instructors": [
+"Smith, Alexis"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"GER 471": [
+{
+"instructors": [
+"Smith, Alexis"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Smith, Alexis"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"GNDS 111": [
+{
+"instructors": [
+"edena"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"GRE 115": [
+{
+"instructors": [
+"Pittenger, Miriam"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"GRE 116": [
+{
+"instructors": [
+"Baechle, Nick"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"GRE 217": [
+{
+"instructors": [
+"Baechle, Nick"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"GRE 323": [
+{
+"instructors": [
+"Baechle, Nick"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"GRE 324": [
+{
+"instructors": [
+"Baechle, Nick"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"GRE 370": [
+{
+"instructors": [
+"Baechle, Nick"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HF 101": [
+{
+"instructors": [
+"millerjo"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"nowicki"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"batesj"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HF 105": [
+{
+"instructors": [
+"wellsb"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HF 370": [
+{
+"instructors": [
+"johnsond"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HFA 028": [
+{
+"instructors": [
+"foyh"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HFA 029": [
+{
+"instructors": [],
+"section": "J",
+"term": "Winter"
+}
+],
+"HFA 030": [
+{
+"instructors": [
+"wellsb"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HFA 031": [
+{
+"instructors": [
+"acosta"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"acosta"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"HFA 032": [
+{
+"instructors": [
+"larue"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"larue"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"HFA 033": [
+{
+"instructors": [
+"annorat"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HFA 034": [
+{
+"instructors": [
+"bellak"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HFA 035": [
+{
+"instructors": [
+"collinsworth"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HFA 036": [
+{
+"instructors": [
+"millerjo"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"jjones"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"HFA 037": [
+{
+"instructors": [
+"theobald"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HFA 038": [
+{
+"instructors": [
+"wilkerson"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"wattsj"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"HFA 039": [
+{
+"instructors": [
+"preocanin"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HFA 040": [
+{
+"instructors": [
+"butturi"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"bobb"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"HFA 045": [
+{
+"instructors": [
+"preocanin"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"HFA 060": [
+{
+"instructors": [
+"collinsworth"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"smithsa"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"HFA 066": [
+{
+"instructors": [
+"larue"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"larue"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"HFA 067": [
+{
+"instructors": [
+"wattsj"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"butturi"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"danford"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"wattsj"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"HFA 074": [
+{
+"instructors": [
+"rankin"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"smithsa"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HFA 076": [
+{
+"instructors": [
+"burton"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"bobb"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"annorat"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HFA 077": [
+{
+"instructors": [
+"wilkerson"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"theobald"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"wilkerson"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"theobald"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"HFA 096": [
+{
+"instructors": [
+"acosta"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"acosta"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"HIS 162": [
+{
+"instructors": [
+"Miller, Anthony"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HIS 167": [
+{
+"instructors": [
+"Vosmeier, Sarah McNair"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HIS 172": [
+{
+"instructors": [
+"tock"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"tock"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"HIS 226": [
+{
+"instructors": [
+"Vosmeier, Matthew"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"HIS 229": [
+{
+"instructors": [
+"Vosmeier, Sarah McNair"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HIS 232": [
+{
+"instructors": [
+"Murphy, Dan"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Murphy, Dan"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HIS 234": [
+{
+"instructors": [
+"Murphy, Dan"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"HIS 252": [
+{
+"instructors": [
+"Pittenger, Miriam"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HIS 260": [
+{
+"instructors": [
+"Vosmeier, Sarah McNair"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"tock"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Miller, Anthony"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"HIS 264": [
+{
+"instructors": [
+"Miller, Anthony"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HIS 312": [
+{
+"instructors": [
+"Vosmeier, Sarah McNair"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HIS 333": [
+{
+"instructors": [
+"Vosmeier, Matthew"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HIS 334": [
+{
+"instructors": [
+"Vosmeier, Matthew"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HIS 336": [
+{
+"instructors": [
+"Murphy, Dan"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HIS 337": [
+{
+"instructors": [
+"Murphy, Dan"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HIS 354": [
+{
+"instructors": [
+"Murphy, Dan"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HIS 355": [
+{
+"instructors": [
+"Murphy, Dan"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HIS 357": [
+{
+"instructors": [
+"Vosmeier, Sarah McNair"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HIS 372": [
+{
+"instructors": [
+"Miller, Anthony"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HIS 471": [
+{
+"instructors": [
+"Miller, Anthony"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Murphy, Dan"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Vosmeier, Sarah McNair"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Murphy, Dan"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Vosmeier, Sarah McNair"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"HMS 231": [
+{
+"instructors": [
+"Whitley, Amber"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HMS 324": [
+{
+"instructors": [
+"Thompson, Paige"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HMS 325": [
+{
+"instructors": [
+"johnsond",
+"smithale"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HMS 457": [
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Winke, Molly"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Winke, Molly"
+],
+"section": "D",
+"term": "Fall"
+},
+{
+"instructors": [
+"Winke, Molly"
+],
+"section": "E",
+"term": "Fall"
+},
+{
+"instructors": [
+"Winke, Molly"
+],
+"section": "F",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "G",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "H",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "I",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ID 101": [
+{
+"instructors": [
+"wood"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"wood",
+"jacobs"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"INS 161": [
+{
+"instructors": [
+"Yoon, Mi Yung"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"INS 461": [
+{
+"instructors": [
+"Yoon, Mi Yung"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"KIP 161": [
+{
+"instructors": [
+"Winke, Molly"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"KIP 162": [
+{
+"instructors": [
+"Wiederhoeft, Eric"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"KIP 186": [
+{
+"instructors": [
+"Wiederhoeft, Eric"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"KIP 215": [
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"KIP 225": [
+{
+"instructors": [
+"Via, Jeremy"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Via, Jeremy"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"KIP 230": [
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"KIP 260": [
+{
+"instructors": [
+"Winke, Molly",
+"edenm"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"KIP 322": [
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"KIP 323": [
+{
+"instructors": [
+"Pittenger, Miriam"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"KIP 324": [
+{
+"instructors": [
+"Via, Jeremy"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"KIP 326": [
+{
+"instructors": [
+"Thompson, Paige"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"KIP 327": [
+{
+"instructors": [
+"Via, Jeremy"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"KIP 331": [
+{
+"instructors": [
+"Winke, Molly"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"KIP 341": [
+{
+"instructors": [
+"Winke, Molly"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Via, Jeremy"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"KIP 345": [
+{
+"instructors": [
+"Thompson, Paige"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"KIP 355": [
+{
+"instructors": [
+"Whitley, Amber"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"KIP 356": [
+{
+"instructors": [
+"owens",
+"mossj"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"owens",
+"mossj"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"owens",
+"mossj"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"KIP 357": [
+{
+"instructors": [
+"Winke, Molly"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "D",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "E",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "F",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "G",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "H",
+"term": "Fall"
+},
+{
+"instructors": [
+"Winke, Molly"
+],
+"section": "I",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"KIP 360": [
+{
+"instructors": [
+"Thompson, Paige"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Thompson, Paige"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"KIP 461": [
+{
+"instructors": [
+"Winke, Molly"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"KIP 471": [
+{
+"instructors": [
+"Via, Jeremy"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Winke, Molly"
+],
+"section": "K",
+"term": "Winter"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "L",
+"term": "Winter"
+}
+],
+"LAT 115": [
+{
+"instructors": [
+"Baechle, Nick"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"ONeill, Sean"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"LAT 116": [
+{
+"instructors": [
+"Pittenger, Miriam"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"ONeill, Sean"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"LAT 217": [
+{
+"instructors": [
+"ONeill, Sean"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"LAT 218": [
+{
+"instructors": [
+"Baechle, Nick"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"LAT 321": [
+{
+"instructors": [
+"Pittenger, Miriam"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"MAT 101": [
+{
+"instructors": [
+"Setser, Jennifer"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Setser, Jennifer"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MAT 113": [
+{
+"instructors": [
+"Setser, Jennifer"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Setser, Jennifer"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MAT 121": [
+{
+"instructors": [
+"Nguyen, Duong"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Nguyen, Duong"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Jagels, Carl"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MAT 122": [
+{
+"instructors": [
+"Nguyen, Duong"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Nguyen, Duong"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"MAT 212": [
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MAT 217": [
+{
+"instructors": [
+"Jagels, Carl"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Nguyen, Duong"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Isom, April"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Nguyen, Duong"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Jagels, Carl"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Jagels, Carl"
+],
+"section": "K",
+"term": "Winter"
+},
+{
+"instructors": [
+"Isom, April"
+],
+"section": "L",
+"term": "Winter"
+},
+{
+"instructors": [
+"Isom, April"
+],
+"section": "M",
+"term": "Winter"
+}
+],
+"MAT 221": [
+{
+"instructors": [
+"Jagels, Carl"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"MAT 224": [
+{
+"instructors": [
+"Nguyen, Duong"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MAT 243": [
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "DS",
+"term": "Winter"
+}
+],
+"MAT 343": [
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"MAT 370": [
+{
+"instructors": [
+"Nguyen, Duong"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Skiadas, Haris"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"MAT 461": [
+{
+"instructors": [
+"Skiadas, Haris"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"MAT 496": [
+{
+"instructors": [
+"Skiadas, Haris"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Wahl, Barbara",
+"Skiadas, Haris, Nguyen, Duong"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MUS 001": [
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "K",
+"term": "Winter"
+},
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "L",
+"term": "Winter"
+}
+],
+"MUS 002": [
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"MUS 003": [
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "K",
+"term": "Winter"
+},
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "L",
+"term": "Winter"
+}
+],
+"MUS 071": [
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MUS 073": [
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MUS 074": [
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MUS 101": [
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MUS 102": [
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MUS 103": [
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MUS 104": [
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MUS 112": [
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"MUS 221": [
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"MUS 231": [
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"MUS 232": [
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MUS 233": [
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"MUS 301": [
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MUS 303": [
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MUS 304": [
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"NUR 111": [
+{
+"instructors": [
+"Whitley, Amber"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Whitley, Amber"
+],
+"section": "DS",
+"term": "Winter"
+}
+],
+"NUR 310": [
+{
+"instructors": [
+"Hountz, Rosanne",
+"Whitley, Amber"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PHI 163": [
+{
+"instructors": [
+"Johnson, Kate"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Johnson, Kate"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PHI 165": [
+{
+"instructors": [
+"Carrell, Don"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Carrell, Don"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Carrell, Don"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"PHI 167": [
+{
+"instructors": [
+"Bates, Jared"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bates, Jared"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bates, Jared"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Bates, Jared"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"PHI 222": [
+{
+"instructors": [
+"Carrell, Don"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PHI 224": [
+{
+"instructors": [
+"Johnson, Kate"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PHI 225": [
+{
+"instructors": [
+"Carrell, Don"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PHI 234": [
+{
+"instructors": [
+"Bates, Jared"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bates, Jared"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"PHI 260": [
+{
+"instructors": [
+"Carrell, Don"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Johnson, Kate"
+],
+"section": "T",
+"term": "Spring (May)"
+}
+],
+"PHI 264": [
+{
+"instructors": [
+"Johnson, Kate"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Johnson, Kate"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PHI 321": [
+{
+"instructors": [
+"Bates, Jared"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PHI 325": [
+{
+"instructors": [
+"Johnson, Kate"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PHI 351": [
+{
+"instructors": [
+"Carrell, Don"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PHI 370": [
+{
+"instructors": [
+"Bates, Jared"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Carrell, Don"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PHI 457": [
+{
+"instructors": [
+"Johnson, Kate"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Johnson, Kate"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"PHI 471": [
+{
+"instructors": [
+"Bates, Jared"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bates, Jared"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Carrell, Don"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PHY 161": [
+{
+"instructors": [
+"Sinclair, John"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PHY 162": [
+{
+"instructors": [
+"Sinclair, John"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PHY 185": [
+{
+"instructors": [
+"Sinclair, John"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PHY 186": [
+{
+"instructors": [
+"Robison, Gregory"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PHY 225": [
+{
+"instructors": [
+"Robison, Gregory"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PHY 245": [
+{
+"instructors": [
+"Jagels, Carl"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PHY 331": [
+{
+"instructors": [
+"Sinclair, John"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PLS 161": [
+{
+"instructors": [
+"Kubik, Bill"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Smith, Ron"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Smith, Ron"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PLS 213": [
+{
+"instructors": [
+"Smith, Ron"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PLS 222": [
+{
+"instructors": [
+"Kubik, Bill"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PLS 225": [
+{
+"instructors": [
+"Yoon, Mi Yung"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PLS 231": [
+{
+"instructors": [
+"Yoon, Mi Yung"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PLS 235": [
+{
+"instructors": [
+"Kubik, Bill"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PLS 239": [
+{
+"instructors": [
+"Smith, Ron"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PLS 321": [
+{
+"instructors": [
+"Smith, Ron"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PLS 322": [
+{
+"instructors": [
+"Kubik, Bill"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PLS 325": [
+{
+"instructors": [
+"Kubik, Bill"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PLS 326": [
+{
+"instructors": [
+"Smith, Ron"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PLS 337": [
+{
+"instructors": [
+"Yoon, Mi Yung"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"PLS 360": [
+{
+"instructors": [
+"Kubik, Bill"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"PLS 461": [
+{
+"instructors": [
+"Kubik, Bill"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PLS 471": [
+{
+"instructors": [
+"Patterson, Sara"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PSY 111": [
+{
+"instructors": [
+"Schellenberger, Tony"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Saczawa, Mary"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Thomas, Rachel"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Schellenberger, Tony"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Young, Skip Dine"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"PSY 162": [
+{
+"instructors": [
+"Saczawa, Mary"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PSY 164": [
+{
+"instructors": [
+"Coon, Jeffrey"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PSY 217": [
+{
+"instructors": [
+"Saczawa, Mary"
+],
+"section": "DS",
+"term": "Fall"
+}
+],
+"PSY 220": [
+{
+"instructors": [
+"Coon, Jeffrey"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Coon, Jeffrey"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PSY 231": [
+{
+"instructors": [
+"Young, Skip Dine"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Young, Skip Dine"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PSY 233": [
+{
+"instructors": [
+"Thomas, Rachel"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"PSY 243": [
+{
+"instructors": [
+"Young, Skip Dine"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PSY 244": [
+{
+"instructors": [
+"Thomas, Rachel"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PSY 247": [
+{
+"instructors": [
+"Thomas, Rachel"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Thomas, Rachel"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PSY 250": [
+{
+"instructors": [
+"Young, Skip Dine"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"PSY 260": [
+{
+"instructors": [
+"Saczawa, Mary"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Coon, Jeffrey",
+"Ciuffo, Joseph"
+],
+"section": "T",
+"term": "Spring (May)"
+}
+],
+"PSY 307": [
+{
+"instructors": [
+"Saczawa, Mary"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Thomas, Rachel"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"PSY 332": [
+{
+"instructors": [
+"Young, Skip Dine"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PSY 333": [
+{
+"instructors": [
+"Coon, Jeffrey"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PSY 334": [
+{
+"instructors": [
+"Saczawa, Mary"
+],
+"section": "DS",
+"term": "Fall"
+}
+],
+"PSY 337": [
+{
+"instructors": [
+"Saczawa, Mary"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PSY 344": [
+{
+"instructors": [
+"Saczawa, Mary"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PSY 346": [
+{
+"instructors": [
+"Thomas, Rachel"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Thomas, Rachel"
+],
+"section": "DS",
+"term": "Spring (May)"
+}
+],
+"PSY 357": [
+{
+"instructors": [
+"Thomas, Rachel"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Young, Skip Dine"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Thomas, Rachel"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Thomas, Rachel"
+],
+"section": "D",
+"term": "Fall"
+},
+{
+"instructors": [
+"Young, Skip Dine"
+],
+"section": "E",
+"term": "Fall"
+},
+{
+"instructors": [
+"Thomas, Rachel"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PSY 370": [
+{
+"instructors": [
+"Thomas, Rachel"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Thomas, Rachel"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Saczawa, Mary"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"PSY 401": [
+{
+"instructors": [
+"Young, Skip Dine",
+"Saczawa, Mary, Thomas, Rachel, Coon, Jeffrey"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PSY 462": [
+{
+"instructors": [
+"Saczawa, Mary"
+],
+"section": "DS",
+"term": "Fall"
+},
+{
+"instructors": [
+"Young, Skip Dine",
+"Saczawa, Mary, Thomas, Rachel, Coon, Jeffrey"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SJ 161": [
+{
+"instructors": [
+"Hadley, Kathryn",
+"Patterson, Sara"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SJ 257": [
+{
+"instructors": [
+"Patterson, Sara"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"walch"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"SMGT 216": [
+{
+"instructors": [
+"Melton, Quashawn"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Melton, Quashawn"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SMGT 320": [
+{
+"instructors": [
+"Ciuffo, Joseph"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"SOC 164": [
+{
+"instructors": [
+"Setchfield, Scott"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Ryle, Robyn"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Setchfield, Scott"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Setchfield, Scott"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Ryle, Robyn"
+],
+"section": "K",
+"term": "Winter"
+},
+{
+"instructors": [
+"Setchfield, Scott"
+],
+"section": "L",
+"term": "Winter"
+}
+],
+"SOC 216": [
+{
+"instructors": [
+"Hadley, Kathryn"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SOC 228": [
+{
+"instructors": [
+"Ryle, Robyn"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"SOC 231": [
+{
+"instructors": [
+"Ryle, Robyn"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SOC 241": [
+{
+"instructors": [
+"Setchfield, Scott"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"SOC 328": [
+{
+"instructors": [
+"Setchfield, Scott"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SOC 330": [
+{
+"instructors": [
+"Ryle, Robyn"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"SOC 333": [
+{
+"instructors": [
+"Hadley, Kathryn"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SOC 336": [
+{
+"instructors": [
+"Setchfield, Scott"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"SOC 360": [
+{
+"instructors": [
+"Ryle, Robyn"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"SOC 461": [
+{
+"instructors": [
+"Ryle, Robyn"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SPA 115": [
+{
+"instructors": [
+"Zullo, Fernanda"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Buckwalter, James"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Zullo, Fernanda"
+],
+"section": "C",
+"term": "Fall"
+}
+],
+"SPA 116": [
+{
+"instructors": [
+"Buckwalter, James"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Buckwalter, James"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Villar, Alejandra Juno Rodriguez"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Buckwalter, James"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Zullo, Fernanda"
+],
+"section": "K",
+"term": "Winter"
+},
+{
+"instructors": [
+"Buckwalter, James"
+],
+"section": "L",
+"term": "Winter"
+}
+],
+"SPA 217": [
+{
+"instructors": [
+"Villar, Alejandra Juno Rodriguez"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Villar, Alejandra Juno Rodriguez"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Villar, Alejandra Juno Rodriguez"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"SPA 219": [
+{
+"instructors": [
+"Buckwalter, James"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Buckwalter, James"
+],
+"section": "DS",
+"term": "Fall"
+},
+{
+"instructors": [
+"Buckwalter, James"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SPA 228": [
+{
+"instructors": [
+"Zullo, Fernanda"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Zullo, Fernanda"
+],
+"section": "DS",
+"term": "Fall"
+},
+{
+"instructors": [
+"Buckwalter, James"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SPA 229": [
+{
+"instructors": [
+"Villar, Alejandra Juno Rodriguez"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"SPA 230": [
+{
+"instructors": [
+"Villar, Alejandra Juno Rodriguez"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SPA 319": [
+{
+"instructors": [
+"Villar, Alejandra Juno Rodriguez"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"SPA 320": [
+{
+"instructors": [
+"Zullo, Fernanda"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SPA 330": [
+{
+"instructors": [
+"Zullo, Fernanda"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"SPA 331": [
+{
+"instructors": [
+"Zullo, Fernanda"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SPA 370": [
+{
+"instructors": [
+"Buckwalter, James"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SPA 430": [
+{
+"instructors": [
+"Zullo, Fernanda"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"SPA 431": [
+{
+"instructors": [
+"Zullo, Fernanda"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SPA 457": [
+{
+"instructors": [
+"Buckwalter, James"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Villar, Alejandra Juno Rodriguez"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Buckwalter, James"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"SPA 471": [
+{
+"instructors": [
+"Villar, Alejandra Juno Rodriguez"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Villar, Alejandra Juno Rodriguez"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"THR 051": [
+{
+"instructors": [
+"Vanover, Gabriel"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Vanover, Gabriel"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Vanover, Gabriel"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"THR 114": [
+{
+"instructors": [
+"Schmidt, Jennifer"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"THR 115": [
+{
+"instructors": [
+"Vanover, Gabriel"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"THR 121": [
+{
+"instructors": [
+"Havlin, Kevin"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"THR 125": [
+{
+"instructors": [
+"Vanover, Gabriel"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"THR 251": [
+{
+"instructors": [
+"Vanover, Gabriel"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"THR 260": [
+{
+"instructors": [
+"Schmidt, Jennifer"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"THR 305": [
+{
+"instructors": [
+"Vanover, Gabriel",
+"Schmidt, Jennifer"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"THR 312": [
+{
+"instructors": [
+"Vanover, Gabriel"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"THR 354": [
+{
+"instructors": [
+"Vanover, Gabriel"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"THR 370": [
+{
+"instructors": [
+"Schmidt, Jennifer"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"THR 425": [
+{
+"instructors": [
+"Vanover, Gabriel"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"THR 471": [
+{
+"instructors": [
+"Schmidt, Jennifer"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"THS 111": [
+{
+"instructors": [
+"Lambert, Lake"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"THS 112": [
+{
+"instructors": [
+"Penwell, Stewart"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"THS 173": [
+{
+"instructors": [
+"Marovich, Beatrice"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Marovich, Beatrice"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"THS 226": [
+{
+"instructors": [
+"Patterson, Sara"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Patterson, Sara"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"THS 227": [
+{
+"instructors": [
+"Patterson, Sara"
+],
+"section": "DS",
+"term": "Winter"
+}
+],
+"THS 232": [
+{
+"instructors": [
+"Marovich, Beatrice"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"THS 237": [
+{
+"instructors": [
+"Marovich, Beatrice"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Marovich, Beatrice"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"THS 238": [
+{
+"instructors": [
+"Marovich, Beatrice"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"THS 239": [
+{
+"instructors": [
+"Patterson, Sara"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Patterson, Sara"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"THS 260": [
+{
+"instructors": [
+"Marovich, Beatrice"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"THS 331": [
+{
+"instructors": [
+"Patterson, Sara"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"THS 370": [
+{
+"instructors": [
+"Patterson, Sara"
+],
+"section": "J",
+"term": "Winter"
+}
+]
+},
+"2026-27": {
+"ANTH 162": [
+{
+"instructors": [
+"Buchman, David"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ANTH 228": [
+{
+"instructors": [
+"ONeill, Sean"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ANTH 316": [
+{
+"instructors": [
+"Buchman, David"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ANTH 325": [
+{
+"instructors": [
+"Buchman, David"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ANTH 336": [
+{
+"instructors": [
+"Buchman, David"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 126": [
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 171": [
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 172": [
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 210": [
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ARTD 213": [
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 224": [
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 226": [
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 227": [
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 236": [
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ARTD 237": [
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 248": [
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ARTD 310": [
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 313": [
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 326": [
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 327": [
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 336": [
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ARTD 337": [
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 348": [
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ARTD 402": [
+{
+"instructors": [
+"Bennett, Rick",
+"Jackson, Christopher, Gaddie, Matthew"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ARTD 410": [
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 413": [
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 427": [
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Gaddie, Matthew"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 436": [
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ARTD 437": [
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTD 448": [
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bennett, Rick"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ARTD 471": [
+{
+"instructors": [
+"Jackson, Christopher",
+"Bennett, Rick, Gaddie, Matthew"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTH 111": [
+{
+"instructors": [
+"Wu, Mandy"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTH 112": [
+{
+"instructors": [
+"Wu, Xiaolong"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Wu, Xiaolong"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Wu, Xiaolong"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"ARTH 213": [
+{
+"instructors": [
+"Wu, Mandy"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTH 225": [
+{
+"instructors": [
+"ONeill, Sean"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ARTH 335": [
+{
+"instructors": [
+"Wu, Xiaolong"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ARTH 362": [
+{
+"instructors": [
+"Wu, Xiaolong"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ARTH 457": [
+{
+"instructors": [
+"Wu, Xiaolong"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"AST 165": [
+{
+"instructors": [
+"Robison, Gregory"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"AST 166": [
+{
+"instructors": [
+"Robison, Gregory"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"BCH 412": [
+{
+"instructors": [
+"Henderson, Mickey"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BIO 161": [
+{
+"instructors": [
+"Rubino, Darrin"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"malone"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Hughes, Hannah"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Gall, Brian"
+],
+"section": "D",
+"term": "Fall"
+}
+],
+"BIO 165": [
+{
+"instructors": [
+"Rubino, Darrin"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BIO 185": [
+{
+"instructors": [
+"Mynhardt, Glen\u00e9"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Pretorius, Pamela"
+],
+"section": "K",
+"term": "Winter"
+},
+{
+"instructors": [
+"Hughes, Hannah"
+],
+"section": "L",
+"term": "Winter"
+}
+],
+"BIO 221": [
+{
+"instructors": [
+"Pretorius, Pamela"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"BIO 223": [
+{
+"instructors": [
+"Hughes, Hannah"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Hughes, Hannah"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BIO 225": [
+{
+"instructors": [
+"Mynhardt, Glen\u00e9"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"BIO 231": [
+{
+"instructors": [
+"Gall, Brian"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Gall, Brian"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"BIO 234": [
+{
+"instructors": [
+"Rubino, Darrin"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"BIO 314": [
+{
+"instructors": [
+"Pretorius, Pamela"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BIO 315": [
+{
+"instructors": [
+"Rubino, Darrin"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BIO 316": [
+{
+"instructors": [
+"Gall, Brian"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"BIO 326": [
+{
+"instructors": [
+"Pretorius, Pamela"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"BIO 335": [
+{
+"instructors": [
+"Mynhardt, Glen\u00e9"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BIO 336": [
+{
+"instructors": [
+"Hughes, Hannah"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"BIO 357": [
+{
+"instructors": [
+"Gall, Brian"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"BIO 462": [
+{
+"instructors": [
+"Rubino, Darrin"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"BUSN 211": [
+{
+"instructors": [
+"Jaradat, Hamzeh"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Fife, Chad"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Ciuffo, Joseph"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Fife, Chad"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"BUSN 215": [
+{
+"instructors": [
+"O'Daniel, Paul"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Hizey, Quinten"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"O'Daniel, Paul"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [],
+"section": "K",
+"term": "Winter"
+}
+],
+"BUSN 216": [
+{
+"instructors": [
+"Melton, Quashawn"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Melton, Quashawn"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BUSN 260": [
+{
+"instructors": [
+"Riddick, John",
+"O'Daniel, Paul"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Ciuffo, Joseph",
+"Riddick, John"
+],
+"section": "T",
+"term": "Spring (May)"
+}
+],
+"BUSN 305": [
+{
+"instructors": [
+"Riddick, John"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"BUSN 307": [
+{
+"instructors": [
+"Melton, Quashawn"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Ciuffo, Joseph"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Riddick, John"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Melton, Quashawn"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"BUSN 319": [
+{
+"instructors": [
+"Young, Valerie"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BUSN 320": [
+{
+"instructors": [
+"Ciuffo, Joseph"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"BUSN 322": [
+{
+"instructors": [
+"O'Daniel, Paul"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"BUSN 323": [
+{
+"instructors": [
+"Riddick, John"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"BUSN 325": [
+{
+"instructors": [
+"Melton, Quashawn"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Melton, Quashawn"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BUSN 327": [
+{
+"instructors": [
+"Melton, Quashawn"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Melton, Quashawn"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"O'Daniel, Paul"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"BUSN 329": [
+{
+"instructors": [
+"Melton, Quashawn",
+"Ciuffo, Joseph"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"BUSN 331": [
+{
+"instructors": [],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"BUSN 333": [
+{
+"instructors": [
+"O'Daniel, Paul"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BUSN 335": [
+{
+"instructors": [
+"Ciuffo, Joseph"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BUSN 351": [
+{
+"instructors": [
+"Riddick, John"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BUSN 352": [
+{
+"instructors": [
+"Ciuffo, Joseph"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Ciuffo, Joseph"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"BUSN 357": [
+{
+"instructors": [
+"Melton, Quashawn"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Riddick, John"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"O'Daniel, Paul"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Ciuffo, Joseph"
+],
+"section": "D",
+"term": "Fall"
+}
+],
+"BUSN 360": [
+{
+"instructors": [],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"BUSN 411": [
+{
+"instructors": [
+"O'Daniel, Paul"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Riddick, John"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Riddick, John"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CHE 161": [
+{
+"instructors": [
+"Verkamp, Max"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Verkamp, Max"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Roessler, Allison"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Roessler, Allison"
+],
+"section": "D",
+"term": "Fall"
+}
+],
+"CHE 185": [
+{
+"instructors": [
+"Verkamp, Max"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Roessler, Allison"
+],
+"section": "K",
+"term": "Winter"
+},
+{
+"instructors": [
+"Roessler, Allison"
+],
+"section": "L",
+"term": "Winter"
+}
+],
+"CHE 221": [
+{
+"instructors": [
+"Hall, Edward"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CHE 222": [
+{
+"instructors": [
+"Hall, Edward"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CHE 225": [
+{
+"instructors": [
+"Verkamp, Max"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CHE 260": [
+{
+"instructors": [
+"Roessler, Allison",
+"Verkamp, Max"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"CHE 309": [
+{
+"instructors": [
+"Fantin, Sarah"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Verkamp, Max"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"CHE 311": [
+{
+"instructors": [
+"Verkamp, Max"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CHE 323": [
+{
+"instructors": [
+"Verkamp, Max"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CHE 325": [
+{
+"instructors": [
+"Fantin, Sarah"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CHE 341": [
+{
+"instructors": [
+"Fantin, Sarah"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CHE 342": [
+{
+"instructors": [
+"Henderson, Mickey"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CHE 345": [
+{
+"instructors": [
+"Henderson, Mickey",
+"Hall, Edward"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"CHE 409": [
+{
+"instructors": [
+"Verkamp, Max"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CLA 163": [
+{
+"instructors": [
+"Baechle, Nick"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"ONeill, Sean"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Baechle, Nick"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"CLA 171": [
+{
+"instructors": [
+"Pittenger, Miriam"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CLA 172": [
+{
+"instructors": [
+"Baechle, Nick"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CLA 225": [
+{
+"instructors": [
+"ONeill, Sean"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CLA 228": [
+{
+"instructors": [
+"ONeill, Sean"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"CLA 251": [
+{
+"instructors": [
+"Pittenger, Miriam"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CLA 260": [
+{
+"instructors": [
+"Pittenger, Miriam"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CLA 345": [
+{
+"instructors": [
+"ONeill, Sean"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CLA 351": [
+{
+"instructors": [
+"Pittenger, Miriam"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"CLA 401": [
+{
+"instructors": [
+"Baechle, Nick"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 101": [
+{
+"instructors": [
+"Hedges, Lori"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Hedges, Lori"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 161": [
+{
+"instructors": [
+"Bettler, Bill"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bettler, Bill"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 163": [
+{
+"instructors": [
+"Baechle, Nick"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"ONeill, Sean"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Baechle, Nick"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"COM 164": [
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 210": [
+{
+"instructors": [
+"Jackson, Christopher"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"COM 211": [
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Young, Valerie"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Bettler, Bill"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"COM 212": [
+{
+"instructors": [
+"Young, Valerie"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bettler, Bill"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 240": [
+{
+"instructors": [
+"Bettler, Bill"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"COM 242": [
+{
+"instructors": [
+"Winters, Elizabeth"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 243": [
+{
+"instructors": [
+"Winters, Elizabeth"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"COM 244": [
+{
+"instructors": [
+"Hedges, Lori"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"COM 246": [
+{
+"instructors": [
+"Withered, Angela"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 250": [
+{
+"instructors": [
+"Young, Skip Dine"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"COM 251": [
+{
+"instructors": [
+"Hedges, Lori"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"COM 260": [
+{
+"instructors": [
+"Bettler, Bill"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"COM 319": [
+{
+"instructors": [
+"Young, Valerie"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 320": [
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"COM 324": [
+{
+"instructors": [
+"Bettler, Bill"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"COM 327": [
+{
+"instructors": [
+"Young, Valerie"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"COM 328": [
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 330": [
+{
+"instructors": [
+"Young, Valerie"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"COM 342": [
+{
+"instructors": [
+"Winters, Elizabeth"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"COM 345": [
+{
+"instructors": [
+"Winters, Elizabeth"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"COM 346": [
+{
+"instructors": [
+"Young, Valerie"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 351": [
+{
+"instructors": [
+"Hedges, Lori"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 352": [
+{
+"instructors": [
+"Ciuffo, Joseph"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Ciuffo, Joseph"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 357": [
+{
+"instructors": [
+"Bettler, Bill"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bettler, Bill"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bettler, Bill"
+],
+"section": "C",
+"term": "Fall"
+}
+],
+"COM 461": [
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"COM 462": [
+{
+"instructors": [
+"Winters, Elizabeth"
+],
+"section": "DS",
+"term": "Fall"
+},
+{
+"instructors": [
+"Winters, Elizabeth"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CS 112": [
+{
+"instructors": [
+"LaMarche, Jeffrey"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"LaMarche, Jeffrey"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"CS 160": [
+{
+"instructors": [
+"Skiadas, Haris"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CS 220": [
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"LaMarche, Jeffrey"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CS 223": [
+{
+"instructors": [
+"LaMarche, Jeffrey"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CS 229": [
+{
+"instructors": [
+"Skiadas, Haris"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"CS 231": [
+{
+"instructors": [
+"LaMarche, Jeffrey"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CS 307": [
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CS 315": [
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CS 321": [
+{
+"instructors": [
+"Skiadas, Haris"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CS 327": [
+{
+"instructors": [
+"Skiadas, Haris"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CS 328": [
+{
+"instructors": [
+"Skiadas, Haris"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"CS 340": [
+{
+"instructors": [
+"Stormer, Kevin"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"CS 357": [
+{
+"instructors": [
+"Skiadas, Haris"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"CS 360": [
+{
+"instructors": [
+"LaMarche, Jeffrey"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CS 461": [
+{
+"instructors": [
+"Skiadas, Haris"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"CS 497": [
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"DSCI 110": [
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"DSCI 471": [
+{
+"instructors": [
+"Skiadas, Haris"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ECO 113": [
+{
+"instructors": [
+"Dodge, Eric"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Jaradat, Hamzeh"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Dodge, Eric"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"ECO 114": [
+{
+"instructors": [
+"Eiriksson, Agust"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Eiriksson, Agust"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Jaradat, Hamzeh"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Eiriksson, Agust"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ECO 161": [
+{
+"instructors": [
+"Eiriksson, Agust"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ECO 213": [
+{
+"instructors": [
+"Dodge, Eric"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ECO 214": [
+{
+"instructors": [
+"Eiriksson, Agust"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ECO 221": [
+{
+"instructors": [
+"Dodge, Eric"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ECO 222": [
+{
+"instructors": [
+"Eiriksson, Agust"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ECO 224": [
+{
+"instructors": [
+"Dodge, Eric"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ECO 234": [
+{
+"instructors": [
+"Bates, Jared"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bates, Jared"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ECO 321": [
+{
+"instructors": [
+"Jaradat, Hamzeh"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ECO 333": [
+{
+"instructors": [
+"Eiriksson, Agust"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ECO 461": [
+{
+"instructors": [
+"Dodge, Eric"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 172": [
+{
+"instructors": [
+"Stormer, Jane"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"EDU 203": [
+{
+"instructors": [
+"Hizey, Quinten"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 206": [
+{
+"instructors": [
+"Mires, Jill"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"EDU 207": [
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "DS",
+"term": "Fall"
+},
+{
+"instructors": [
+"Mires, Jill"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 213": [
+{
+"instructors": [
+"Mires, Jill"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"EDU 221": [
+{
+"instructors": [
+"Hizey, Quinten"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Motenko, Elizabeth"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 240": [
+{
+"instructors": [
+"Motenko, Elizabeth"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"EDU 241": [
+{
+"instructors": [
+"Motenko, Elizabeth"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"EDU 255": [
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "DS",
+"term": "Fall"
+},
+{
+"instructors": [
+"Motenko, Elizabeth"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 256": [
+{
+"instructors": [
+"Mires, Jill"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"EDU 302": [
+{
+"instructors": [
+"Mires, Jill"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"EDU 304": [
+{
+"instructors": [
+"Mires, Jill"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 305": [
+{
+"instructors": [
+"Motenko, Elizabeth"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"EDU 307": [
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"EDU 308": [
+{
+"instructors": [
+"Mires, Jill"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 310": [
+{
+"instructors": [
+"Motenko, Elizabeth"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"EDU 312": [
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"EDU 314": [
+{
+"instructors": [
+"Hizey, Quinten"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 315": [
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"EDU 333": [
+{
+"instructors": [
+"Hizey, Quinten"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 336": [
+{
+"instructors": [
+"Nussbaum, Stephanie"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 337": [
+{
+"instructors": [
+"everett"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 338": [
+{
+"instructors": [
+"Courtney, Stephanie"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 341": [
+{
+"instructors": [
+"Motenko, Elizabeth"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 403": [
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 455": [
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"EDU 456": [
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"EDU 458": [
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"EDU 461": [
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bailey, Dustin"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 172": [
+{
+"instructors": [
+"Battles, Paul"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Battles, Paul"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 175": [
+{
+"instructors": [
+"Appelt, Uschi"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENG 177": [
+{
+"instructors": [
+"Battles, Dominique"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 178": [
+{
+"instructors": [
+"Battles, Dominique"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENG 179": [
+{
+"instructors": [
+"Goertz, Dee"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 181": [
+{
+"instructors": [
+"Goertz, Dee"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENG 182": [
+{
+"instructors": [
+"Lemerond, Saul"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Lemerond, Saul"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 183": [
+{
+"instructors": [
+"knott"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 186": [
+{
+"instructors": [
+"knott"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"knott"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"ENG 240": [
+{
+"instructors": [
+"Goertz, Dee"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENG 243": [
+{
+"instructors": [
+"Battles, Dominique"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 244": [
+{
+"instructors": [
+"Battles, Dominique"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENG 245": [
+{
+"instructors": [
+"Appelt, Uschi"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 246": [
+{
+"instructors": [
+"Goertz, Dee"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 251": [
+{
+"instructors": [
+"Hedges, Lori"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENG 252": [
+{
+"instructors": [
+"Lemerond, Saul"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENG 253": [
+{
+"instructors": [
+"Lemerond, Saul"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ENG 322": [
+{
+"instructors": [
+"Lemerond, Saul"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENG 327": [
+{
+"instructors": [
+"Battles, Paul"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 343": [
+{
+"instructors": [
+"Lemerond, Saul"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 348": [
+{
+"instructors": [
+"Goertz, Dee",
+"Vanover, Gabriel"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ENG 354": [
+{
+"instructors": [
+"Battles, Paul"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENG 358": [
+{
+"instructors": [
+"Lemerond, Saul"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 461": [
+{
+"instructors": [
+"Goertz, Dee"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENG 471": [
+{
+"instructors": [
+"Goertz, Dee"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENGR 101": [
+{
+"instructors": [
+"Schemmel, John",
+"Brooks, Timothy"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENGR 190": [
+{
+"instructors": [
+"Schemmel, John"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENGR 226": [
+{
+"instructors": [
+"Albers, David"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENGR 250": [
+{
+"instructors": [
+"Robison, Gregory"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENGR 263": [
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "DS",
+"term": "Fall"
+}
+],
+"ENGR 302": [
+{
+"instructors": [
+"Albers, David"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENGR 311": [
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENGR 315": [
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENGR 316": [
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENGR 321": [
+{
+"instructors": [
+"Albers, David"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENGR 325": [
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENGR 339": [
+{
+"instructors": [
+"Albers, David"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENGR 347": [
+{
+"instructors": [
+"Brooks, Timothy",
+"Schemmel, John"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"ENGR 357": [
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Schemmel, John"
+],
+"section": "AA",
+"term": "Fall"
+},
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Schemmel, John"
+],
+"section": "BB",
+"term": "Fall"
+},
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "D",
+"term": "Fall"
+},
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "E",
+"term": "Fall"
+},
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "F",
+"term": "Fall"
+},
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "G",
+"term": "Fall"
+},
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "H",
+"term": "Fall"
+},
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "I",
+"term": "Fall"
+}
+],
+"ENGR 401": [
+{
+"instructors": [
+"Schemmel, John"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENGR 408": [
+{
+"instructors": [
+"Schemmel, John"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENGR 409": [
+{
+"instructors": [
+"Schemmel, John"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENGR 414": [
+{
+"instructors": [
+"Sinclair, John"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENGR 471": [
+{
+"instructors": [
+"Brooks, Timothy"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENV 201": [
+{
+"instructors": [
+"Bevis, Ken"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENV 265": [
+{
+"instructors": [
+"Bevis, Ken"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"ENV 401": [
+{
+"instructors": [
+"Bevis, Ken"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"ENV 471": [
+{
+"instructors": [
+"Rubino, Darrin"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"FRE 115": [
+{
+"instructors": [
+"Kirkland, Ann"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"FRE 116": [
+{
+"instructors": [
+"Kirkland, Ann"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"FRE 161": [
+{
+"instructors": [
+"Kirkland, Ann"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"FRE 217": [
+{
+"instructors": [
+"Kirkland, Ann"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"FRE 218": [
+{
+"instructors": [
+"Kirkland, Ann"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"FRE 222": [
+{
+"instructors": [
+"Kirkland, Ann"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"FRE 240": [
+{
+"instructors": [
+"Kirkland, Ann"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"FRE 312": [
+{
+"instructors": [
+"Kirkland, Ann"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"FY 101": [
+{
+"instructors": [
+"Miller, Anthony"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"heckler"
+],
+"section": "AA",
+"term": "Fall"
+},
+{
+"instructors": [
+"Melton, Quashawn",
+"Young, Valerie"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"loehr",
+"boehme"
+],
+"section": "BB",
+"term": "Fall"
+},
+{
+"instructors": [
+"johnsons"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Brooks, Timothy",
+"Schemmel, John"
+],
+"section": "CC",
+"term": "Fall"
+},
+{
+"instructors": [
+"Dodge, Eric"
+],
+"section": "D",
+"term": "Fall"
+},
+{
+"instructors": [
+"smithsa"
+],
+"section": "DD",
+"term": "Fall"
+},
+{
+"instructors": [
+"whitney"
+],
+"section": "E",
+"term": "Fall"
+},
+{
+"instructors": [
+"Hizey, Quinten",
+"Bailey, Dustin"
+],
+"section": "EE",
+"term": "Fall"
+},
+{
+"instructors": [
+"Young, Skip Dine"
+],
+"section": "F",
+"term": "Fall"
+},
+{
+"instructors": [
+"Villar, Alejandra Juno Rodriguez"
+],
+"section": "FF",
+"term": "Fall"
+},
+{
+"instructors": [
+"Schneider, Katy Lowe",
+"wood"
+],
+"section": "G",
+"term": "Fall"
+},
+{
+"instructors": [
+"owens"
+],
+"section": "GG",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bettler, Bill",
+"Lambert, Lake"
+],
+"section": "H",
+"term": "Fall"
+},
+{
+"instructors": [
+"alcornn"
+],
+"section": "HH",
+"term": "Fall"
+},
+{
+"instructors": [
+"Davidson, Rachel"
+],
+"section": "I",
+"term": "Fall"
+}
+],
+"GEO 167": [
+{
+"instructors": [
+"Laker, Rachel"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Laker, Rachel"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"GEO 222": [
+{
+"instructors": [
+"Bevis, Ken"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"GEO 235": [
+{
+"instructors": [
+"Bevis, Ken"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"GEO 240": [
+{
+"instructors": [
+"Bevis, Ken",
+"Laker, Rachel"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"GEO 307": [
+{
+"instructors": [
+"Laker, Rachel"
+],
+"section": "DS",
+"term": "Fall"
+}
+],
+"GEO 327": [
+{
+"instructors": [
+"Laker, Rachel"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"GEO 334": [
+{
+"instructors": [
+"Bevis, Ken"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"GEO 360": [
+{
+"instructors": [
+"Laker, Rachel"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"GER 115": [
+{
+"instructors": [
+"Fieler, Andrea"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Fieler, Andrea"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"GER 116": [
+{
+"instructors": [
+"Smith, Alexis"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Smith, Alexis"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"GER 217": [
+{
+"instructors": [
+"Fieler, Andrea"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"GER 218": [
+{
+"instructors": [
+"Smith, Alexis"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"GER 226": [
+{
+"instructors": [
+"Smith, Alexis",
+"Berg, Bartell"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"GER 248": [
+{
+"instructors": [
+"Berg, Bartell"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"GER 260": [
+{
+"instructors": [
+"Berg, Bartell"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"GER 326": [
+{
+"instructors": [
+"Smith, Alexis",
+"Berg, Bartell"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"GER 348": [
+{
+"instructors": [
+"Berg, Bartell"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"GER 360": [
+{
+"instructors": [
+"Berg, Bartell"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"GNDS 471": [
+{
+"instructors": [
+"Goertz, Dee"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"GRE 115": [
+{
+"instructors": [
+"Pittenger, Miriam"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"GRE 116": [
+{
+"instructors": [
+"Baechle, Nick"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"GRE 217": [
+{
+"instructors": [
+"Baechle, Nick"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"GRE 218": [
+{
+"instructors": [
+"ONeill, Sean"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HF 101": [
+{
+"instructors": [
+"millerjo"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"watts"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"batesj"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HF 105": [
+{
+"instructors": [
+"wellsb"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HFA 028": [
+{
+"instructors": [
+"foyh"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HFA 030": [
+{
+"instructors": [
+"wellsb"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HFA 031": [
+{
+"instructors": [
+"acosta"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"acosta"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"HFA 032": [
+{
+"instructors": [
+"larue"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"larue"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"HFA 033": [
+{
+"instructors": [
+"annorat"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HFA 034": [
+{
+"instructors": [
+"bellak"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HFA 035": [
+{
+"instructors": [
+"collinsworth"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HFA 036": [
+{
+"instructors": [
+"millerjo"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"jjones"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"HFA 037": [
+{
+"instructors": [
+"theobald"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HFA 038": [
+{
+"instructors": [
+"wilkerson"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"wattsj"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"HFA 039": [
+{
+"instructors": [
+"preocanin"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HFA 040": [
+{
+"instructors": [
+"butturi"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"bobb"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"HFA 045": [
+{
+"instructors": [
+"preocanin"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"HFA 048": [
+{
+"instructors": [
+"bobb"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HFA 060": [
+{
+"instructors": [
+"smithsa"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"HFA 066": [
+{
+"instructors": [
+"larue"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"larue"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"HFA 067": [
+{
+"instructors": [
+"wattsj"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"butturi"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"danford"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"wattsj"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"HFA 074": [
+{
+"instructors": [
+"deckard"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"deckard"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HFA 076": [
+{
+"instructors": [
+"burton"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"annorat"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HFA 077": [
+{
+"instructors": [
+"wilkerson"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"theobald"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"wilkerson"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"theobald"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"HFA 096": [
+{
+"instructors": [
+"acosta"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"HIS 162": [
+{
+"instructors": [
+"Miller, Anthony"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HIS 167": [
+{
+"instructors": [
+"Vosmeier, Sarah McNair"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HIS 171": [
+{
+"instructors": [
+"Hoeper, Kevin"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HIS 172": [
+{
+"instructors": [
+"Miller, Anthony"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HIS 217": [
+{
+"instructors": [
+"Hoeper, Kevin"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HIS 223": [
+{
+"instructors": [
+"Vosmeier, Sarah McNair"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HIS 224": [
+{
+"instructors": [
+"Vosmeier, Sarah McNair"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"HIS 230": [
+{
+"instructors": [
+"Murphy, Dan"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HIS 231": [
+{
+"instructors": [
+"Murphy, Dan"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HIS 232": [
+{
+"instructors": [
+"Murphy, Dan"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Murphy, Dan"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HIS 236": [
+{
+"instructors": [
+"Murphy, Dan"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"HIS 242": [
+{
+"instructors": [
+"Miller, Anthony"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HIS 251": [
+{
+"instructors": [
+"Pittenger, Miriam"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HIS 260": [
+{
+"instructors": [
+"Miller, Anthony"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Vosmeier, Sarah McNair"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"HIS 264": [
+{
+"instructors": [
+"Miller, Anthony"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HIS 266": [
+{
+"instructors": [
+"Miller, Anthony"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HIS 330": [
+{
+"instructors": [
+"Murphy, Dan"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HIS 334": [
+{
+"instructors": [
+"Vosmeier, Matthew"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HIS 335": [
+{
+"instructors": [
+"Vosmeier, Matthew"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HIS 360": [
+{
+"instructors": [
+"Vosmeier, Sarah McNair"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Murphy, Dan"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HIS 372": [
+{
+"instructors": [
+"Miller, Anthony"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HIS 457": [
+{
+"instructors": [
+"Miller, Anthony"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HIS 471": [
+{
+"instructors": [
+"Miller, Anthony"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Murphy, Dan"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"HMS 231": [
+{
+"instructors": [
+"Whitley, Amber"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HMS 324": [
+{
+"instructors": [
+"Thompson, Paige"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"HMS 325": [
+{
+"instructors": [
+"johnsond",
+"smithale"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"HMS 457": [
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Winke, Molly"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "D",
+"term": "Fall"
+}
+],
+"ID 101": [
+{
+"instructors": [
+"wood"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"INS 161": [
+{
+"instructors": [
+"Yoon, Mi Yung"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Yoon, Mi Yung"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"INS 461": [
+{
+"instructors": [
+"Yoon, Mi Yung"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"KIP 161": [
+{
+"instructors": [
+"Winke, Molly"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"KIP 162": [
+{
+"instructors": [
+"Wiederhoeft, Eric"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"KIP 186": [
+{
+"instructors": [
+"Wiederhoeft, Eric"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"KIP 215": [
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"KIP 225": [
+{
+"instructors": [
+"Via, Jeremy"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Via, Jeremy"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"KIP 230": [
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"KIP 260": [
+{
+"instructors": [
+"Winke, Molly"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"KIP 322": [
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"KIP 323": [
+{
+"instructors": [
+"Pittenger, Miriam"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"KIP 324": [
+{
+"instructors": [
+"Via, Jeremy"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"KIP 326": [
+{
+"instructors": [
+"Thompson, Paige"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"KIP 327": [
+{
+"instructors": [
+"Via, Jeremy"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"KIP 345": [
+{
+"instructors": [
+"Thompson, Paige"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"KIP 355": [
+{
+"instructors": [
+"Whitley, Amber"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"KIP 356": [
+{
+"instructors": [
+"owens",
+"mossj"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"mossj, owens"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"mossj, owens"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"KIP 357": [
+{
+"instructors": [
+"Winke, Molly"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "AA",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "BB",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "CC",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "D",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "E",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "F",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "G",
+"term": "Fall"
+},
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "H",
+"term": "Fall"
+},
+{
+"instructors": [
+"Winke, Molly"
+],
+"section": "I",
+"term": "Fall"
+}
+],
+"KIP 360": [
+{
+"instructors": [
+"Thompson, Paige"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Thompson, Paige"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"KIP 461": [
+{
+"instructors": [
+"Newman, Steven"
+],
+"section": "DS",
+"term": "Fall"
+}
+],
+"KIP 462": [
+{
+"instructors": [
+"Thompson, Paige"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Via, Jeremy"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"KIP 463": [
+{
+"instructors": [
+"Winke, Molly"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"LAT 115": [
+{
+"instructors": [
+"Baechle, Nick"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"ONeill, Sean"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"LAT 116": [
+{
+"instructors": [
+"Pittenger, Miriam"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"ONeill, Sean"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"LAT 217": [
+{
+"instructors": [
+"ONeill, Sean"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"LAT 218": [
+{
+"instructors": [
+"Pittenger, Miriam"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MAT 101": [
+{
+"instructors": [
+"Setser, Jennifer"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Setser, Jennifer"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MAT 113": [
+{
+"instructors": [
+"Setser, Jennifer"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Setser, Jennifer"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MAT 121": [
+{
+"instructors": [
+"Nguyen, Duong"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Nguyen, Duong"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Jagels, Carl"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MAT 122": [
+{
+"instructors": [
+"Nguyen, Duong"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MAT 212": [
+{
+"instructors": [
+"Nguyen, Duong"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MAT 217": [
+{
+"instructors": [
+"Nguyen, Duong"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Isom, April"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "S",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Jagels, Carl"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Jagels, Carl"
+],
+"section": "K",
+"term": "Winter"
+},
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "L",
+"term": "Winter"
+},
+{
+"instructors": [
+"Isom, April"
+],
+"section": "M",
+"term": "Winter"
+}
+],
+"MAT 220": [
+{
+"instructors": [
+"Nguyen, Duong"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"MAT 243": [
+{
+"instructors": [
+"Wahl, Barbara"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"MAT 260": [
+{
+"instructors": [
+"Nguyen, Duong"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MAT 311": [
+{
+"instructors": [
+"Jagels, Carl"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"MAT 324": [
+{
+"instructors": [
+"Skiadas, Haris"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MAT 327": [
+{
+"instructors": [
+"Jagels, Carl"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"MAT 337": [
+{
+"instructors": [
+"Skiadas, Haris"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"MAT 496": [
+{
+"instructors": [
+"Skiadas, Haris"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MUS 001": [
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "L",
+"term": "Winter"
+}
+],
+"MUS 002": [
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"MUS 003": [
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "K",
+"term": "Winter"
+},
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "L",
+"term": "Winter"
+}
+],
+"MUS 071": [
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MUS 073": [
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MUS 074": [
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MUS 101": [
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MUS 102": [
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MUS 103": [
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MUS 104": [
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MUS 112": [
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"MUS 121": [
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"MUS 122": [
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MUS 301": [
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MUS 303": [
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MUS 304": [
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Stanley, Jonathan"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"MUS 325": [
+{
+"instructors": [
+"Batchvarova, Madlen"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"NUR 111": [
+{
+"instructors": [
+"Whitley, Amber"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"NUR 310": [
+{
+"instructors": [
+"Hountz, Rosanne"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"NUR 311": [
+{
+"instructors": [
+"Whitley, Amber",
+"Hountz, Rosanne"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"NUR 312": [
+{
+"instructors": [
+"Whitley, Amber",
+"Hountz, Rosanne"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"NUR 313": [
+{
+"instructors": [
+"Whitley, Amber",
+"Hountz, Rosanne"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"NUR 314": [
+{
+"instructors": [
+"Whitley, Amber",
+"Hountz, Rosanne"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"NUR 315": [
+{
+"instructors": [
+"Whitley, Amber",
+"Hountz, Rosanne"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"NUR 316": [
+{
+"instructors": [
+"Whitley, Amber",
+"Hountz, Rosanne"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"NUR 462": [
+{
+"instructors": [
+"Whitley, Amber"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"PHI 163": [
+{
+"instructors": [
+"Carrell, Don"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Carrell, Don"
+],
+"section": "K",
+"term": "Winter"
+},
+{
+"instructors": [
+"Carrell, Don"
+],
+"section": "L",
+"term": "Winter"
+}
+],
+"PHI 165": [
+{
+"instructors": [
+"Carrell, Don"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Carrell, Don"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"PHI 167": [
+{
+"instructors": [
+"Bates, Jared"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bates, Jared"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bates, Jared"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bates, Jared"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Bates, Jared"
+],
+"section": "K",
+"term": "Winter"
+},
+{
+"instructors": [
+"Bates, Jared"
+],
+"section": "L",
+"term": "Winter"
+}
+],
+"PHI 224": [
+{
+"instructors": [
+"Bates, Jared"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PHI 225": [
+{
+"instructors": [
+"Carrell, Don"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PHI 234": [
+{
+"instructors": [
+"Bates, Jared"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Bates, Jared"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"PHI 260": [
+{
+"instructors": [
+"Carrell, Don"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PHI 351": [
+{
+"instructors": [
+"Carrell, Don"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PHI 471": [
+{
+"instructors": [
+"Carrell, Don"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PHY 161": [
+{
+"instructors": [
+"Sinclair, John"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PHY 162": [
+{
+"instructors": [
+"Robison, Gregory"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PHY 185": [
+{
+"instructors": [
+"Robison, Gregory"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PHY 186": [
+{
+"instructors": [
+"Sinclair, John"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PHY 226": [
+{
+"instructors": [
+"Sinclair, John"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"PHY 245": [
+{
+"instructors": [
+"Jagels, Carl"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Jagels, Carl"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"PHY 320": [
+{
+"instructors": [
+"Sinclair, John"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PHY 332": [
+{
+"instructors": [
+"Robison, Gregory"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PHY 340": [
+{
+"instructors": [
+"Sinclair, John"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PHY 432": [
+{
+"instructors": [
+"Robison, Gregory"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"PLS 161": [
+{
+"instructors": [
+"Kubik, Bill"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Smith, Ron"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Smith, Ron"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Smith, Ron"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PLS 163": [
+{
+"instructors": [
+"Smith, Ron"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"PLS 212": [
+{
+"instructors": [
+"Yoon, Mi Yung"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"PLS 213": [
+{
+"instructors": [
+"Smith, Ron"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PLS 222": [
+{
+"instructors": [
+"Kubik, Bill"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PLS 225": [
+{
+"instructors": [
+"Yoon, Mi Yung"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PLS 231": [
+{
+"instructors": [
+"Yoon, Mi Yung"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PLS 232": [
+{
+"instructors": [
+"Smith, Ron"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PLS 235": [
+{
+"instructors": [
+"Kubik, Bill"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PLS 239": [
+{
+"instructors": [
+"Smith, Ron"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PLS 322": [
+{
+"instructors": [
+"Kubik, Bill"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PLS 325": [
+{
+"instructors": [
+"Kubik, Bill"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PLS 326": [
+{
+"instructors": [
+"Smith, Ron"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PLS 327": [
+{
+"instructors": [
+"Kubik, Bill"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"PLS 335": [
+{
+"instructors": [
+"Yoon, Mi Yung"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PLS 357": [
+{
+"instructors": [
+"Smith, Ron"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PLS 461": [
+{
+"instructors": [
+"Kubik, Bill"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PSY 111": [
+{
+"instructors": [
+"Schellenberger, Tony"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Schellenberger, Tony"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Saczawa, Mary"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Schellenberger, Tony"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Young, Skip Dine"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"PSY 162": [
+{
+"instructors": [
+"Saczawa, Mary"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PSY 164": [
+{
+"instructors": [
+"Coon, Jeffrey"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PSY 217": [
+{
+"instructors": [
+"Saczawa, Mary"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PSY 220": [
+{
+"instructors": [
+"Coon, Jeffrey"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Coon, Jeffrey"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PSY 231": [
+{
+"instructors": [
+"Young, Skip Dine"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Young, Skip Dine"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PSY 234": [
+{
+"instructors": [
+"Saczawa, Mary"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PSY 243": [
+{
+"instructors": [
+"Young, Skip Dine"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PSY 244": [
+{
+"instructors": [
+"Thomas, Rachel"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PSY 247": [
+{
+"instructors": [
+"Schellenberger, Tony"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Thomas, Rachel"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PSY 250": [
+{
+"instructors": [
+"Young, Skip Dine"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"PSY 260": [
+{
+"instructors": [
+"Saczawa, Mary"
+],
+"section": "T",
+"term": "Spring (May)"
+},
+{
+"instructors": [
+"Coon, Jeffrey"
+],
+"section": "U",
+"term": "Spring (May)"
+}
+],
+"PSY 309": [
+{
+"instructors": [
+"Thomas, Rachel"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PSY 332": [
+{
+"instructors": [
+"Young, Skip Dine"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PSY 333": [
+{
+"instructors": [
+"Coon, Jeffrey"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PSY 334": [
+{
+"instructors": [
+"Saczawa, Mary"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PSY 336": [
+{
+"instructors": [
+"Thomas, Rachel"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PSY 346": [
+{
+"instructors": [
+"Thomas, Rachel"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"PSY 347": [
+{
+"instructors": [
+"Thomas, Rachel"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"PSY 357": [
+{
+"instructors": [
+"Young, Skip Dine"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Thomas, Rachel"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"PSY 401": [
+{
+"instructors": [
+"Thomas, Rachel",
+"Saczawa, Mary, Coon, Jeffrey, Young, Skip Dine"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"PSY 462": [
+{
+"instructors": [
+"Thomas, Rachel",
+"Saczawa, Mary, Coon, Jeffrey, Young, Skip Dine"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SJ 161": [
+{
+"instructors": [
+"Hadley, Kathryn",
+"Patterson, Sara"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SJ 257": [
+{
+"instructors": [
+"Hadley, Kathryn"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Hadley, Kathryn"
+],
+"section": "AA",
+"term": "Fall"
+},
+{
+"instructors": [
+"Patterson, Sara"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Patterson, Sara"
+],
+"section": "BB",
+"term": "Fall"
+},
+{
+"instructors": [
+"Patterson, Sara"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Patterson, Sara"
+],
+"section": "D",
+"term": "Fall"
+},
+{
+"instructors": [
+"Patterson, Sara"
+],
+"section": "E",
+"term": "Fall"
+},
+{
+"instructors": [
+"Patterson, Sara"
+],
+"section": "F",
+"term": "Fall"
+},
+{
+"instructors": [
+"Patterson, Sara"
+],
+"section": "G",
+"term": "Fall"
+},
+{
+"instructors": [
+"Patterson, Sara"
+],
+"section": "H",
+"term": "Fall"
+},
+{
+"instructors": [
+"Patterson, Sara"
+],
+"section": "I",
+"term": "Fall"
+}
+],
+"SJ 260": [
+{
+"instructors": [
+"Hadley, Kathryn",
+"Patterson, Sara"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"SJ 402": [
+{
+"instructors": [
+"Patterson, Sara",
+"Hadley, Kathryn"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"SJ 403": [
+{
+"instructors": [
+"Patterson, Sara",
+"Hadley, Kathryn"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SJ 412": [
+{
+"instructors": [
+"Patterson, Sara",
+"Hadley, Kathryn"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Patterson, Sara",
+"Hadley, Kathryn"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SMGT 216": [
+{
+"instructors": [
+"Melton, Quashawn"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Melton, Quashawn"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SMGT 320": [
+{
+"instructors": [
+"Ciuffo, Joseph"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"SMGT 332": [
+{
+"instructors": [],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"SMGT 357": [
+{
+"instructors": [
+"Melton, Quashawn"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"SOC 164": [
+{
+"instructors": [
+"Ryle, Robyn"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Setchfield, Scott"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Hadley, Kathryn"
+],
+"section": "C",
+"term": "Fall"
+},
+{
+"instructors": [
+"Hadley, Kathryn"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Setchfield, Scott"
+],
+"section": "K",
+"term": "Winter"
+},
+{
+"instructors": [],
+"section": "L",
+"term": "Winter"
+}
+],
+"SOC 217": [
+{
+"instructors": [
+"Setchfield, Scott"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SOC 228": [
+{
+"instructors": [
+"Ryle, Robyn"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"SOC 235": [
+{
+"instructors": [
+"Hadley, Kathryn",
+"Patterson, Sara"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"SOC 238": [
+{
+"instructors": [
+"Setchfield, Scott"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SOC 241": [
+{
+"instructors": [
+"Setchfield, Scott"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"SOC 318": [
+{
+"instructors": [
+"Ryle, Robyn"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SOC 320": [
+{
+"instructors": [
+"Hadley, Kathryn"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"SOC 328": [
+{
+"instructors": [
+"Setchfield, Scott"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"SOC 330": [
+{
+"instructors": [
+"Ryle, Robyn"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"SOC 336": [
+{
+"instructors": [
+"Setchfield, Scott"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"SOC 338": [
+{
+"instructors": [
+"Hadley, Kathryn"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SOC 461": [
+{
+"instructors": [
+"Ryle, Robyn"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SPA 115": [
+{
+"instructors": [
+"Zullo, Fernanda"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Zullo, Fernanda"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Buckwalter, James"
+],
+"section": "C",
+"term": "Fall"
+}
+],
+"SPA 116": [
+{
+"instructors": [
+"Buckwalter, James"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Buckwalter, James"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Zullo, Fernanda"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Zullo, Fernanda"
+],
+"section": "K",
+"term": "Winter"
+},
+{
+"instructors": [],
+"section": "L",
+"term": "Winter"
+}
+],
+"SPA 217": [
+{
+"instructors": [
+"Villar, Alejandra Juno Rodriguez"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Villar, Alejandra Juno Rodriguez"
+],
+"section": "B",
+"term": "Fall"
+},
+{
+"instructors": [
+"Villar, Alejandra Juno Rodriguez"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Villar, Alejandra Juno Rodriguez"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"SPA 219": [
+{
+"instructors": [
+"Buckwalter, James"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Buckwalter, James"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SPA 228": [
+{
+"instructors": [
+"Zullo, Fernanda"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SPA 229": [
+{
+"instructors": [
+"Villar, Alejandra Juno Rodriguez"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"SPA 231": [
+{
+"instructors": [
+"Buckwalter, James"
+],
+"section": "DS",
+"term": "Fall"
+},
+{
+"instructors": [
+"Buckwalter, James"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SPA 319": [
+{
+"instructors": [
+"Villar, Alejandra Juno Rodriguez"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Villar, Alejandra Juno Rodriguez"
+],
+"section": "DS",
+"term": "Fall"
+}
+],
+"SPA 320": [
+{
+"instructors": [
+"Zullo, Fernanda"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SPA 330": [
+{
+"instructors": [
+"Zullo, Fernanda"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"SPA 336": [
+{
+"instructors": [
+"Villar, Alejandra Juno Rodriguez"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SPA 370": [
+{
+"instructors": [
+"Zullo, Fernanda"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Buckwalter, James"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"SPA 430": [
+{
+"instructors": [
+"Zullo, Fernanda"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"SPA 436": [
+{
+"instructors": [
+"Villar, Alejandra Juno Rodriguez"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"SPA 457": [
+{
+"instructors": [
+"Zullo, Fernanda"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Buckwalter, James"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"THR 051": [
+{
+"instructors": [
+"Vanover, Gabriel"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Vanover, Gabriel"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"THR 114": [
+{
+"instructors": [
+"Schmidt, Jennifer"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Schmidt, Jennifer"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"THR 115": [
+{
+"instructors": [
+"Vanover, Gabriel"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"THR 121": [
+{
+"instructors": [
+"Havlin, Kevin"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"THR 122": [
+{
+"instructors": [
+"Schmidt, Jennifer"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"THR 216": [
+{
+"instructors": [
+"Schmidt, Jennifer"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"THR 222": [
+{
+"instructors": [
+"Schmidt, Jennifer"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"THR 345": [
+{
+"instructors": [
+"Schmidt, Jennifer"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"THR 348": [
+{
+"instructors": [
+"Vanover, Gabriel",
+"Goertz, Dee"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+],
+"THR 471": [
+{
+"instructors": [
+"Vanover, Gabriel"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"THS 173": [
+{
+"instructors": [
+"Marovich, Beatrice"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Marovich, Beatrice"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"THS 226": [
+{
+"instructors": [
+"Patterson, Sara"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Patterson, Sara"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"THS 231": [
+{
+"instructors": [
+"Marovich, Beatrice"
+],
+"section": "J",
+"term": "Winter"
+}
+],
+"THS 235": [
+{
+"instructors": [
+"Hadley, Kathryn",
+"Patterson, Sara"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"THS 237": [
+{
+"instructors": [
+"Marovich, Beatrice"
+],
+"section": "A",
+"term": "Fall"
+},
+{
+"instructors": [
+"Marovich, Beatrice"
+],
+"section": "B",
+"term": "Fall"
+}
+],
+"THS 239": [
+{
+"instructors": [
+"Patterson, Sara"
+],
+"section": "J",
+"term": "Winter"
+},
+{
+"instructors": [
+"Patterson, Sara"
+],
+"section": "K",
+"term": "Winter"
+}
+],
+"THS 241": [
+{
+"instructors": [
+"Marovich, Beatrice"
+],
+"section": "A",
+"term": "Fall"
+}
+],
+"THS 260": [
+{
+"instructors": [
+"Marovich, Beatrice"
+],
+"section": "S",
+"term": "Spring (May)"
+}
+]
+},
+"_note": "Built by scripts/build-instructors.py from the Registrar's schedules; course, term, section and instructor only."
+}

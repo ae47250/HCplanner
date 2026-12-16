@@ -34,6 +34,8 @@ for(const input of cases){
   vm.runInNewContext(page.match(/<script>([^]*?)<\/script>/)[1],{document:{querySelector:()=>main,fonts:{ready:{then:f=>f()}}}});
   assert.equal(grid.style['--pitch'],'20pt');assert.equal(main.dataset.fits,'true');
  }assert.equal(JSON.stringify(d),snapshot);
+ // The printed date (to-do EP1): shown on the form and the print view when the server sends it, escaped like any text.
+ assert.ok(renderPlan({...d,prepared:'December 16, 2026'},a).includes('not an official degree audit</b> · Prepared December 16, 2026'));assert.ok(!renderPlan({...d,prepared:'<b>x</b>'},a).includes('<b>x</b>'));
  const hostile=renderPlan({...d,name:'<script>alert(1)</script>'},a);
  assert.ok(!hostile.includes('<script>alert'));assert.ok(hostile.includes('&lt;script&gt;'));
  console.log('PASS',args.major,args.major2||args.minors||'',count,'whole electives; identical offline export');
