@@ -13,7 +13,7 @@
    ],
    "id": "54",
    "source": "education-secondary-ba:54",
-   "label": "Gateway course to the program (admission needs i"
+   "label": "Gateway course to the program"
   },
   {
    "type": "all",
@@ -43,7 +43,7 @@
    ],
    "id": "57",
    "source": "education-secondary-ba:57",
-   "label": "Professional collaboration and classroom managem"
+   "label": "Professional collaboration and classroom management"
   },
   {
    "type": "all",
@@ -78,7 +78,7 @@
    ],
    "id": "60",
    "source": "education-secondary-ba:60",
-   "label": "Assessment in a cultural context (taken with stu"
+   "label": "Assessment in a cultural context"
   },
   {
    "type": "all",
@@ -96,7 +96,7 @@
    ],
    "id": "62",
    "source": "education-secondary-ba:62",
-   "label": "Psychology cognate (course from another departme"
+   "label": "Psychology cognate"
   },
   {
    "type": "choose",
@@ -119,7 +119,7 @@
     ],
     "id": "65",
     "source": "education-secondary-ba:65",
-    "label": "Added for 5-12 licensure only (the catalogue cal"
+    "label": "Added for 5-12 licensure"
    },
    {
     "type": "all",

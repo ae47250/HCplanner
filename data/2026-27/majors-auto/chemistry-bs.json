@@ -107,7 +107,7 @@
    ],
    "id": "73",
    "source": "chemistry-bs:73",
-   "label": "Physics cognate, first course (choose 1) (course"
+   "label": "Physics cognate, first course (choose 1)"
   },
   {
    "type": "choose",
@@ -118,7 +118,7 @@
    ],
    "id": "74",
    "source": "chemistry-bs:74",
-   "label": "Physics cognate, second course (choose 1) (cours"
+   "label": "Physics cognate, second course (choose 1)"
   }
  ],
  "tracks": null,

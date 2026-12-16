@@ -18,7 +18,7 @@
    ],
    "id": "63",
    "source": "kinesiology-integrative-physiology-bs:63",
-   "label": "Introduction, anatomy, nutrition, physiology, bi"
+   "label": "Introduction, anatomy, nutrition, physiology, biomechanics and exercise physiology"
   },
   {
    "type": "all",
@@ -27,7 +27,7 @@
    ],
    "id": "64",
    "source": "kinesiology-integrative-physiology-bs:64",
-   "label": "Research Methods and Data Analysis (the catalogu"
+   "label": "Research Methods and Data Analysis"
   },
   {
    "type": "choose",
@@ -39,7 +39,7 @@
    "min_each_level": 300,
    "id": "65",
    "source": "kinesiology-integrative-physiology-bs:65",
-   "label": "Additional units at or above the 300 level in KI"
+   "label": "Additional units at or above the 300 level in KIP or HMS"
   },
   {
    "type": "all",
@@ -51,7 +51,7 @@
    ],
    "id": "66",
    "source": "kinesiology-integrative-physiology-bs:66",
-   "label": "Biology and chemistry cognates (course from anot"
+   "label": "Biology and chemistry cognates"
   },
   {
    "type": "choose",
@@ -62,7 +62,7 @@
    ],
    "id": "67",
    "source": "kinesiology-integrative-physiology-bs:67",
-   "label": "Statistics cognate (choose 1) (course from anoth"
+   "label": "Statistics cognate (choose 1)"
   },
   {
    "type": "choose_group",
@@ -86,7 +86,7 @@
    ],
    "id": "68",
    "source": "kinesiology-integrative-physiology-bs:68",
-   "label": "Organic chemistry or physics (choose 1 pair) (co"
+   "label": "Organic chemistry or physics"
   }
  ],
  "tracks": null,

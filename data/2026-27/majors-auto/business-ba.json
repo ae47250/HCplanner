@@ -43,7 +43,7 @@
    ],
    "id": "71",
    "source": "business-ba:71",
-   "label": "Economics principles (course from another depart"
+   "label": "Economics principles"
   },
   {
    "type": "choose",
@@ -94,7 +94,7 @@
     ],
     "id": "75",
     "source": "business-ba:75",
-    "label": "Statistics (choose 1) (course from another depar"
+    "label": "Statistics (choose 1)"
    }
   ],
   "Analytics": [
@@ -119,7 +119,7 @@
     ],
     "id": "86",
     "source": "business-ba:86",
-    "label": "Statistics (choose 1) (course from another depar"
+    "label": "Statistics (choose 1)"
    },
    {
     "type": "choose",
@@ -158,7 +158,7 @@
     ],
     "id": "75",
     "source": "business-ba:75",
-    "label": "Statistics (choose 1) (course from another depar"
+    "label": "Statistics (choose 1)"
    }
   ],
   "International Business": [
@@ -184,7 +184,7 @@
     ],
     "id": "75",
     "source": "business-ba:75",
-    "label": "Statistics (choose 1) (course from another depar"
+    "label": "Statistics (choose 1)"
    },
    {
     "type": "choose",
@@ -228,7 +228,7 @@
     ],
     "id": "75",
     "source": "business-ba:75",
-    "label": "Statistics (choose 1) (course from another depar"
+    "label": "Statistics (choose 1)"
    }
   ],
   "Technology & Design Management": [
@@ -254,7 +254,7 @@
     ],
     "id": "75",
     "source": "business-ba:75",
-    "label": "Statistics (choose 1) (course from another depar"
+    "label": "Statistics (choose 1)"
    },
    {
     "type": "choose",
@@ -284,7 +284,7 @@
     ],
     "id": "75",
     "source": "business-ba:75",
-    "label": "Statistics (choose 1) (course from another depar"
+    "label": "Statistics (choose 1)"
    },
    {
     "type": "all",

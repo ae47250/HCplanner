@@ -68,7 +68,7 @@
    ],
    "id": "65",
    "source": "computer-science-bs:65",
-   "label": "Comprehensive evaluation (passing grade, 0.5 uni"
+   "label": "Comprehensive evaluation"
   },
   {
    "type": "choose",
@@ -103,7 +103,7 @@
    ],
    "id": "68",
    "source": "computer-science-bs:68",
-   "label": "Two more math cognates (choose 2) (course from a"
+   "label": "Two more math cognates (choose 2)"
   },
   {
    "type": "choose_group",
@@ -167,7 +167,7 @@
    ],
    "id": "69",
    "source": "computer-science-bs:69",
-   "label": "Science pair (choose 1 pair) (course from anothe"
+   "label": "Science pair"
   }
  ],
  "tracks": null,

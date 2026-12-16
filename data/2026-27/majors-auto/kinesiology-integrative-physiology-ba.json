@@ -18,7 +18,7 @@
    ],
    "id": "63",
    "source": "kinesiology-integrative-physiology-ba:63",
-   "label": "Introduction, anatomy, nutrition, physiology, bi"
+   "label": "Introduction, anatomy, nutrition, physiology, biomechanics and exercise physiology"
   },
   {
    "type": "all",
@@ -27,7 +27,7 @@
    ],
    "id": "64",
    "source": "kinesiology-integrative-physiology-ba:64",
-   "label": "Capstone Seminar (the catalogue does not call it"
+   "label": "Capstone Seminar"
   },
   {
    "type": "choose",
@@ -39,7 +39,7 @@
    "min_each_level": 300,
    "id": "65",
    "source": "kinesiology-integrative-physiology-ba:65",
-   "label": "Additional units at or above the 300 level in KI"
+   "label": "Additional units at or above the 300 level in KIP or HMS"
   },
   {
    "type": "choose_group",

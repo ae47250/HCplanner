@@ -24,7 +24,7 @@
    ],
    "id": "62",
    "source": "psychology-ba:62",
-   "label": "Neuropsychology or Cognition and Perception (cho"
+   "label": "Neuropsychology or Cognition and Perception (choose 1)"
   },
   {
    "type": "choose",
@@ -44,7 +44,7 @@
    ],
    "id": "64",
    "source": "psychology-ba:64",
-   "label": "Research Design & Statistics (\"before the end of"
+   "label": "Research Design & Statistics"
   },
   {
    "type": "choose",
@@ -58,7 +58,7 @@
    ],
    "id": "65",
    "source": "psychology-ba:65",
-   "label": "One course from 231, 233, 234, 244 or 247 (\"befo"
+   "label": "One course from 231, 233, 234, 244 or 247"
   },
   {
    "type": "choose",
@@ -112,7 +112,7 @@
    ],
    "id": "70",
    "source": "psychology-ba:70",
-   "label": "Culminating experience (the catalogue entry call"
+   "label": "Culminating experience"
   },
   {
    "type": "choose",
@@ -122,7 +122,7 @@
    ],
    "id": "71",
    "source": "psychology-ba:71",
-   "label": "Biology cognate (course from another department)"
+   "label": "Biology cognate"
   }
  ],
  "tracks": null,

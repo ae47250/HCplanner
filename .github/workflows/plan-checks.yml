@@ -54,6 +54,8 @@ jobs:
               node tests/check_reply.mjs
               node tests/check_presentation.mjs
               node tests/check_moves.mjs
+              python3 tests/check_note_groups.py
+              python3 tests/check_labels.py
               sudo apt-get install -y poppler-utils
               python3 tests/check_catalogue.py
               node tests/check_print.mjs
@@ -77,4 +79,5 @@ jobs:
           name: round3-printed-plans
           path: |
             results/round3-print/*.pdf
+            results/round3-print/*.png
             results/catalogue-check.json
