@@ -655,7 +655,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     FW = [t for t in T if terms[t][0] != "Spring/May" and t >= start]
     load_t = {t: pulp.lpSum(uni[c] * z[c, t] for c in courses) + f[t] for t in FW}
     for t in (t for t in FW if terms[t][1] == 0):
-        if overload and normal_first_year and not baseline: P += load_t[t] <= 4
+        if overload and normal_first_year and not baseline: P += pulp.lpSum(uni[c] * z[c, t] for c in courses if not xload(c)) + f[t] <= 4
         v = pulp.LpVariable(f"y1_over_{t}", lowBound=0); P += v >= load_t[t] - (3.5 if terms[t][0] == "Fall" else 4.0); pace.append(2.0 * v)
     hi, lo = pulp.LpVariable("load_hi", lowBound=0), pulp.LpVariable("load_lo", lowBound=0)
     for t in (t for t in FW if terms[t][1] > 0): P += hi >= load_t[t]; P += lo <= load_t[t]
@@ -694,20 +694,26 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     if program_gap is not None: priorities.append(program_gap)
     priorities += explore_priorities  # a lighter first year outranks secondary pacing preferences
     if baseline: priorities += [pulp.lpSum(preferred), preservation]
+    feasible_standard = False
     for objective in ([] if overload == "tuition" else priorities) + [full_objective]:
         P.setObjective(objective)
+        if program_spread is False and objective is full_objective: solver.optionsDict["mip_max_nodes"] = 100
         try: P.solve(solver)
         except KeyError:
-            if pace_work is not None and program_spread is not False and P.solverModel.getModelStatus().name == "kSolutionLimit": return None, ["PACE LIMIT"]
-            raise
+            if program_spread is False and objective is full_objective and P.solverModel.getModelStatus().name == "kSolutionLimit":
+                if P.solverModel.getInfo().primal_solution_status == 2:
+                    feasible_standard = True; break  # PuLP assigned the feasible incumbent; only optional pacing remains unproved.
+                solver.optionsDict["mip_max_nodes"] = 1000000; P.solve(solver)  # correctness before speed if no feasible incumbent exists
+            elif pace_work is not None and program_spread is not False and P.solverModel.getModelStatus().name == "kSolutionLimit": return None, ["PACE LIMIT"]
+            else: raise
         if pace_work is not None and program_spread is not False:
             pace_work[0] -= P.solverModel.getInfo().mip_node_count
             if pace_work[0] <= 0: return None, ["PACE LIMIT"]
             solver.optionsDict["mip_max_nodes"] = max(1, pace_work[0])
         if pulp.LpStatus[P.status] != "Optimal": break
         if objective is not full_objective: P += objective <= pulp.value(objective) + 1e-6
-    if pulp.LpStatus[P.status] != "Optimal":
-        if overload and normal_first_year and not baseline:
+    if pulp.LpStatus[P.status] != "Optimal" and not feasible_standard:
+        if overload and normal_first_year and not baseline and program_spread in (None, False):
             rows, warnings = schedule(**{**_args, "normal_first_year": False})
             if rows: warnings.append("OVERLOAD: These selected courses cannot all fit in the remaining terms with Year 1 Fall and Winter limited to 4 units; the plan therefore needs the first-year overloads shown. Ask your advisor about summer courses or a later graduation term.")
             return rows, warnings
