@@ -40,7 +40,7 @@ const TAKES = {
 };
 const FOOTER = "AI helped write this guide, so it may have mistakes. An economics professor prepared it. His department gains when students take economics courses.";
 const escape = value => value.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const STYLE = ".code{font-size:8.5pt;font-weight:700;color:var(--muted);white-space:nowrap}.page{font-size:12pt;line-height:1.38}h2{margin:13px 0 5px}.gain{margin:9px 0;padding:10px 12px}.gain p{font-size:10.5pt;margin:4px 0}.resume{margin-top:4px;padding:5px 8px;border-left:4px solid var(--urveska-gold);border-radius:8px;background:#f2f6fa}ul,ol{margin:3px 0;padding-left:20px}li{margin:2px 0}";
+const STYLE = ".code{font-size:8.5pt;font-weight:700;color:var(--muted);white-space:nowrap}.page{font-size:12pt;line-height:1.38}h2{margin:13px 0 5px}.gain{margin:9px 0;padding:10px 12px}.gain p{font-size:10.5pt;margin:4px 0}.resume{margin-top:4px;padding:5px 8px;border:1px solid var(--urveska-gold);border-radius:8px;background:#f2f6fa}ul,ol{margin:3px 0;padding-left:20px}li{margin:2px 0}";
 const page = (subtitle, body, first) => `<section class="page"><header class="banner"><p class="eyebrow">Economics | Hanover College</p><${first ? "h1" : 'p class="banner-title"'}>What economics adds to your major</${first ? "h1" : "p"}><p>${subtitle}</p></header>${body}<footer class="brand-footer" aria-label="Disclaimer and Urveska"><p class="disclaimer">${FOOTER}</p><span class="urveska-mark" role="img" aria-label="Urveska"><span></span><span></span><span></span></span></footer></section>`;
 // style: the <style> block of the career guide template, so both guides share one look.
 export function renderGuide(input, style = "<style></style>") {

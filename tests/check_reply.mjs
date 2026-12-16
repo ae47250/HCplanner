@@ -15,7 +15,7 @@
 //   g. controls (a plan with neither): the lists are empty and none of those phrases is in the reply head or the form.
 //   i. (Dec 6 2026, owner decision: a major's courses also count toward the Core) a request that sends no overlap setting gets the
 //      same free-course number as one that sends true and a different one from one that sends false (Business Finance: 13.25, 13.25, 10.25);
-//      when the plan counts a course twice, the tool reply (before the term plan) says "This plan assumes yes for" with the courses and the
+//      when the plan counts a course twice, the tool reply (in the advisor notes after the term plan; Dec 16 owner decision) says "This plan assumes yes for" with the courses and the
 //      number if the answer is no; in the form that sentence is the FIRST advisor note inside the advisor notes (Dec 7 2026, owner: not on top
 //      of the card, nothing about it above the advisor notes); the cautious request has no such sentence.
 // Usage: node tests/check_reply.mjs     (needs Python with the planner's packages; starts a local copy of the API)
@@ -73,7 +73,7 @@ async function tool(args) {
   return data.result;
 }
 const src = readFileSync(new URL("../web/planner-widget.js", import.meta.url), "utf8").split("\n");
-const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v49.html");
+const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v50.html");
 const from = src.findIndex(l => l.startsWith("function esc(")), to = src.findIndex(l => l.startsWith("const app = new App("));
 function formHtml(result, args) {
   const els = {}; const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, classList:{add(){},remove(){}}, addEventListener() {}, querySelectorAll: () => [] });
@@ -144,7 +144,12 @@ for (const c of CASES) {
         if (!note.includes(c.noText || `would leave ${c.noAnswer} elective units`)) p.push(`i: advisor note does not give ${c.noText || c.noAnswer} as the number if the answer is no`);
       }
     }
-    if (c.assumes !== undefined) for (const [where, t] of [["tool reply", head]]) {
+    const end = flat(txt.includes("TERM PLAN") ? txt.slice(txt.indexOf("TERM PLAN")) : "");
+    const overlapLine = "One advisor note asks the Registrar whether a course may count twice; this number assumes yes.";
+    if (head.includes("Ask the Registrar") || head.includes("This plan assumes yes for") || head.includes("This number may be higher than you will get")) p.push("i: reply opening contains the Registrar question");
+    const countsTwice = /^\s*\d+\. Ask the Registrar: may one course count for both/m.test(b.plan_text || "");
+    if (countsTwice ? !txt.endsWith(overlapLine) : txt.includes(overlapLine)) p.push("i: closing overlap reference does not match the plan's advisor note");
+    if (c.assumes !== undefined) for (const [where, t] of [["tool reply", end]]) {
       if (c.assumes === false) { if (t.includes("This plan assumes yes for")) p.push(`i: ${where} says the plan assumes a course counts twice, but the cautious reading was asked for`); continue; }
       if (!t.includes("This plan assumes yes for")) p.push(`i: ${where} does not say the plan assumes a course counts twice`);
       for (const x of c.assumes) if (!t.includes(x)) p.push(`i: ${where} does not name ${x} as counted twice`);
@@ -276,7 +281,7 @@ try {
   for(const args of [{core_area:'XX'},{course:'ECO 999'},{course:'ECO 221'},{},{core_area:'RP',course:'THS 173'}]){const r=await coreCall(args);check(r.isError&&r.content[0].text.length>40,'Core lookup needs an actionable error');console.log('CORE LOOKUP ERROR',JSON.stringify(args),r.content[0].text);}
   const resource=await rpc('resources/read',{uri:form._meta.ui.resourceUri});
   const formHash=createHash('sha256').update(resource.contents[0].text).digest('hex');
-  check(formHash==='40314d5297aa3814a39123bc705b67fe054a8583d4ae7197049d740da56e7ab2','resources/read form bytes changed');
+  check(formHash==='bce15ab20287dd87ce867c823fa3d6dc6b1e0013e31c480dc43f1392bb37d92e','resources/read form bytes changed');
   console.log('PASS unchanged resources/read form SHA-256:',formHash);
   const args={major:'economics-ba',entry_year:2026,math_placement:'calc',minors:['business-minor'],strategy:'balanced'};
   const first=await tool(args);check(!first.isError&&first.structuredContent.checked_by_oracle,"chat's first plan failed its checks");
@@ -382,6 +387,9 @@ try {
   check(state().chosen===0,'unedited duplicate Explore was accepted');
   check(vm.runInContext('screenContext(1)',ctx).startsWith('Not shown: No valid option with fewer major and minor units in the first planned year was found. On screen: Balanced.'),'fallback context does not identify the displayed Balanced plan');
   console.log(`PASS  Explore chat move: ECO 213 shown in Winter Year 2, exact screen context, explanation, and ${originalLanguage} retained through two regenerations`);
+  let prevented=false;await els.edit.onclick({preventDefault(){prevented=true;}});
+  check(prevented&&els.summary.hidden,"Change your choices did not reopen the form");
+  check(messages.at(-1)==="The student reopened the form to change their choices; the plan shown earlier is no longer on screen.","Change your choices left stale chat context");
   await application.ontoolresult({isError:true,structuredContent:{error:'Synthetic course-move conflict'}});
   check(els.out.innerHTML.includes('Synthetic course-move conflict')&&!els.out.innerHTML.includes('Could not load majors'),"chat planning failure was mislabeled as a majors-loading failure");
   console.log(`PASS  chat planning: model-visible tool, Balanced plus Explore, populated form, exact JSON context, and ECO 213 moved from ${termKey(initial)} to ${target}`);
@@ -394,6 +402,6 @@ try {
   console.log('PASS 50-unit form: capacity reason, alternatives and correct Explore explanation before notes');
 }catch(e){console.log('FAIL 50-unit form:',e.message);bad++;}
 server.kill();
-if (!formVersionOk) { console.log("FAIL  form version is not planner-v49"); bad++; }
+if (!formVersionOk) { console.log("FAIL  form version is not planner-v50"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
 process.exit(bad ? 1 : 0);
