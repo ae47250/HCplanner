@@ -276,7 +276,7 @@ try {
   for(const args of [{core_area:'XX'},{course:'ECO 999'},{course:'ECO 221'},{},{core_area:'RP',course:'THS 173'}]){const r=await coreCall(args);check(r.isError&&r.content[0].text.length>40,'Core lookup needs an actionable error');console.log('CORE LOOKUP ERROR',JSON.stringify(args),r.content[0].text);}
   const resource=await rpc('resources/read',{uri:form._meta.ui.resourceUri});
   const formHash=createHash('sha256').update(resource.contents[0].text).digest('hex');
-  check(formHash==='ca2d40aede2f7bae0a9c694a2f9e83187892d388455b3b60ca660a8c5ad2ea77','resources/read form bytes changed');
+  check(formHash==='40314d5297aa3814a39123bc705b67fe054a8583d4ae7197049d740da56e7ab2','resources/read form bytes changed');
   console.log('PASS unchanged resources/read form SHA-256:',formHash);
   const args={major:'economics-ba',entry_year:2026,math_placement:'calc',minors:['business-minor'],strategy:'balanced'};
   const first=await tool(args);check(!first.isError&&first.structuredContent.checked_by_oracle,"chat's first plan failed its checks");

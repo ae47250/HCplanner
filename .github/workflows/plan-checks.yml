@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   regressions:
-    if: inputs.round4_suite == 'regressions' || inputs.round4_suite == 'last-pass'
+    if: inputs.round4_suite == 'regressions' || inputs.round4_suite == 'last-pass' || inputs.round4_suite == 'repairs'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -31,7 +31,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: python3 tests/check_round4.py --regressions
+      - if: inputs.round4_suite != 'repairs'
+        run: python3 tests/check_round4.py --regressions
         env:
           HC_REGRESSION_FILE: ${{ inputs.round4_suite == 'last-pass' && 'tests/round4_last_pass.json' || 'tests/round4_regressions.json' }}
       - if: inputs.round4_suite == 'last-pass'
@@ -41,12 +42,15 @@ jobs:
           python3 tests/check_edge_cases.py ED36 music-returner-keep-lessons
           HC_PLAN_ONLY=theatre-ba python3 tests/check_plans.py
           HC_PLAN_ONLY=theatre-ba HC_READING=cautious python3 tests/check_plans.py
-      - if: always() && inputs.round4_suite == 'last-pass'
+      - if: always() && (inputs.round4_suite == 'last-pass' || inputs.round4_suite == 'repairs')
         run: |
           npm ci && npm run build:widget
           sudo apt-get install -y poppler-utils
           python3 tests/check_catalogue.py
-          node tests/check_print.mjs --case=largest-double-1
+          node tests/check_presentation.mjs
+          node tests/check_print.mjs --case=largest-double-1 --case=returning --case=four-choices --case=music --case=theatre --case=certificate --case=28-row --case=business-finance
+          npm run build:career && git diff --exit-code app/api/econ-mcp app/econ-print
+          node tests/check_econ_guide.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
