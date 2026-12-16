@@ -1,6 +1,6 @@
 # Economics guide: what it is and how it works
 
-Plain-language notes for the "Eco 114: Should I major in Economics" ChatGPT plugin and its printable guide. Last updated December 15, 2026.
+Plain-language notes for the "Eco 114: Econ Major or Minor?" ChatGPT plugin (formerly "Eco 114: Should I major in Economics") and its printable guide. Last updated December 15, 2026.
 
 Status: live and tested. Students get the guide in the chat and can print it as 3 pages.
 
@@ -92,6 +92,7 @@ Everything a student reads, on the screen and in the PDF, is written for an 18 o
 Updated December 15, 2026.
 
 **Done**
+- [x] Temporary branch `claude/econ-print` deleted (checked December 16, 2026).
 - [x] Print tool and print page built, tested and merged (pull request #26). Live at `/api/econ-mcp` and `/econ-print`.
 - [x] Plugin wording for 18 and 19-year-olds, using the same checked text as the PDF (plugin version 0.19.4).
 - [x] Set up like the Career Advisor: TWO plugins. (1) "EcoMinorMajor? PRINT SERVER" (renamed December 15; was "Eco 114: Should I major in Economics"), link https://chatgpt.com/plugins/plugin_asdk_app_6b21752dd8248191a6d6da9402b62b8e, is the print app itself (ChatGPT made the app and this plugin together). It holds no skill since version 1.2.2, and its description says it is a print server only. Keep it: deleting it would likely delete the print app. Edit the skill only in plugin (2). (2) "Eco 114: Econ Major or Minor?" (version 1.2.2), link https://chatgpt.com/plugins/plugins_6b21820dda50819194e580f09a3bfe15, is the one students use: the same skill (copied word for word), the print app attached, and 3 example prompts (finance, sports management, environment). ChatGPT allows at most 3 example prompts of up to 128 characters, so "Econ Major . . . . or Minor ?" was dropped. Mistake on December 15: the old plugin "…migr", which had the example prompt, was deleted when the two were merged into one; plugin (2) replaces it.
@@ -99,7 +100,6 @@ Updated December 15, 2026.
 - [x] Four live tests passed on December 15 (sports and marketing, finance, Political Science, "not sure yet"), plus one after the merge and one on plugin (2) using the sports example prompt, and one after the print plugin lost its skill and was renamed (finance example prompt). Each printed 3 Letter pages with the same courses as the chat. All test chats deleted.
 
 **Waiting on Agust**
-- [ ] Delete the temporary branch `claude/econ-print` on GitHub (fully merged; Claude's deletion was blocked by its safety settings). GitHub, Branches page, trash icon.
 - [ ] Delete the unchecked PDF "Sports_Ticket_Sales_Economics.pdf" from the ChatGPT Library (left over from the failed print test).
 - [ ] Update the plugin link anywhere students or the AI Tools Tracker use it. Give students the "Eco 114: Econ Major or Minor?" link: https://chatgpt.com/plugins/plugins_6b21820dda50819194e580f09a3bfe15
 
@@ -120,7 +120,7 @@ Updated December 15, 2026.
 - **Keep the plugin and the print page in step.** The plugin's instructions in ChatGPT and `web/econ-guide.js` hold the same facts. Change one, change the other.
 - **Best model for students:** GPT-6.3 Astra at Medium. It took about 25 seconds in testing. Pro took about 3 minutes for the same guide.
 - **The "Audit:" line** at the end of Agust's ChatGPT replies comes from his own ChatGPT settings, not the plugin. Students don't see it.
-- **Plugin edits** go as one message (ChatGPT no longer shows a separate Work mode as of December 15): `@Plugin Creator edit Eco 114: Should I major in Economics: <what to do>`.
+- **Plugin edits** go as one message (ChatGPT no longer shows a separate Work mode as of December 15): `@Plugin Creator edit Eco 114: Econ Major or Minor?: <what to do>`.
 - **Phones:** the print page shows a hint. On iPhone, tap Share on the print screen and choose Save to Files. On Android, choose Save as PDF as the printer.
 
 ## Where things are
