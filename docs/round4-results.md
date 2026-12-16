@@ -157,6 +157,9 @@ Next action: review draft [PR #60](https://github.com/ae47250/HCplanner/pull/60)
 
 Recurring tooling detour (global, not a product defect): `repository-search-large-json-output` is recorded in the friction log at count 6, `AGENTS_CANDIDATE`. Three prior occurrences were 2026-10-17, 2026-10-18 and 2026-11-02; bounded file inventories and selected-field reads recovered each. Proposed instruction: “Before repository-wide content searches, inventory with `rg --files` or use `rg -l`; search verified source paths and keep match output bounded, especially when bundles or generated files exist.” This rule has not been added; owner approval is required.
 
+
+A second existing global candidate, `gh-api-ansi-job-logs`, reached count 4: EconPlanner 2026-09-29 and 2026-10-18, HCplanner Round 3 2026-12-15, and this Round 4 run. Each recovered with the supported escape-sequence option. Proposed instruction: “For trusted GitHub Actions job-log downloads, use gh api --allow-escape-sequences and inspect only needed excerpts.” No instruction was added; owner approval remains required.
+
 ## Final Git diff statistics
 
 `git diff 8d71283 --stat` (includes this report):
@@ -168,7 +171,7 @@ Recurring tooling detour (global, not a product defect): `repository-search-larg
  app/api/mcp/route.js               |    9 +-
  app/api/mcp/widget-html.js         |    2 +-
  app/print/print-html.js            |    2 +-
- docs/round4-results.md             |  194 ++++
+ docs/round4-results.md             |  197 ++++
  docs/todo.md                       |   38 +-
  engine/optimize.py                 |   93 +-
  engine/termsched.py                |   47 +-
@@ -190,5 +193,5 @@ Recurring tooling detour (global, not a product defect): `repository-search-larg
  tests/round4_baseline.json         | 1351 +++++++++++++++++++++++++++
  web/plan-view.js                   |   41 +-
  web/planner-widget.js              |   33 +-
- 28 files changed, 4018 insertions(+), 144 deletions(-)
+ 28 files changed, 4021 insertions(+), 144 deletions(-)
 ```
