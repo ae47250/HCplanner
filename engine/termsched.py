@@ -486,6 +486,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     M = [c for c in courses if base_of.get(c, c) in set(major) and c != "FY 101"]
     pace = list(stpen) + est
     program_gap = None
+    explore_priorities = []
     if M:
         lvl = {c: int(re.search(r"\d{3}", c).group()[0]) for c in M}
         yr_count = [pulp.lpSum(uni[c] * z[c, t] for c in M for t in T if terms[t][1] == y) for y in range(4)]  # in units, so a 0.25-unit exam is not a full course
@@ -529,9 +530,13 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
             P += d >= yr_count[y] - target
             P += d >= target - yr_count[y]
             pace.append((8.0 if strategy == "explore" else 1.0) * d if overload == "tuition" else 6.0 * d)
+            if strategy == "explore" and not baseline and y == first_year: explore_priorities = [s1, d]
+        rising = []
         if strategy == "explore" and overload != "tuition":
             for y in active_years[1:]:
                 v = pulp.LpVariable(f"backload_{y}", lowBound=0); P += v >= yr_count[y - 1] - yr_count[y]; pace.append(0.5 * v)
+                rising.append(v)
+        if explore_priorities: explore_priorities.append(pulp.lpSum(rising))
         if start == 0:  # a full four-year plan: put selected major + Core overlaps early when offerings and prerequisites permit
             pace.append(5.0 * pulp.lpSum(z[c, t] for c in dual_core if c in courses for t in T if terms[t][1] >= 2))
         if overload == "tuition":
@@ -682,6 +687,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     priorities = []
     if early100: priorities.append(pulp.lpSum(early100))  # catalogue placement before annual pacing and term shapes
     if program_gap is not None: priorities.append(program_gap)
+    priorities += explore_priorities  # a lighter first year outranks secondary pacing preferences
     if baseline: priorities += [pulp.lpSum(preferred), preservation]
     for objective in ([] if overload == "tuition" else priorities):
         P.setObjective(objective); P.solve(solver)
@@ -714,6 +720,12 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
                          f"{sum(1 for t in T if t >= start and terms[t][0] == 'Spring/May')} Spring/May terms of 1) for {need:g} units of required courses and {max(free_total, 0):g} units still to reach 35. If the student has taken courses not listed (electives, other credit), adding them may make it fit. " if start > 0 else "")
                       + "Needs a course in a Summer term, an overload approval, a later graduation date, or a different course choice."]
     rows = []
+    if strategy == "explore" and M:
+        yearly = [pulp.value(v) for v in yr_count]
+        explanation = "; Explore keeps the first year lighter."
+        if max(yearly) - min(yearly) > 2 + 1e-6: explanation += " The spread exceeds 2; choose Balanced if a more even spread matters more."
+        if any(a>b+1e-6 for a,b in zip(yearly,yearly[1:])): explanation += " For these courses, introductory-course timing and prerequisite order prevent a steadily rising load after that lighter first year."
+        notes.append("PROGRAM SPREAD: Major and minor units by year: " + " / ".join(f"{u:g}" for u in yearly) + explanation)
     if beyond.value() and beyond.value() > 1e-6:
         notes.append(f"TOTAL PLANNED UNITS: this plan totals about {35 + beyond.value():g} units. Graduation requires at least 35 units; ordinary one-unit electives and a course in each Spring/May term can bring the total above that minimum.")
     late100 = [r[1] for r in []]

@@ -44,7 +44,7 @@ if "--inner" not in sys.argv:
         years = [float(v) for v in spread.group(1).split(" / ")] if spread else [0]
         free = re.search(r"FREE COURSES = (-?[\d.]+)", out)
         placements = {c.strip(): f"{y}:{k.replace('/May', '')}" for y, k, cs in re.findall(r"^  Year (\d) (\S+) +\d+: (.*?) +[\d.]+ required", out, re.M) for c in cs.split(", ")}
-        return {"spread": max(years) - min(years), "changed": sum(placements.get(c) != t for c, t in BASELINE.items()), "late": len(late.group(1).split(", ")) if late else 0, "free": free.group(1) if free else None,
+        return {"first_year": years[0], "spread": max(years) - min(years), "changed": sum(placements.get(c) != t for c, t in BASELINE.items()), "late": len(late.group(1).split(", ")) if late else 0, "free": free.group(1) if free else None,
                 "plan": bool(re.search(r"^  Year \d ", out, re.M)),
                 "worse": [len(re.findall(pat, out)) for pat in (r"TERM ESTIMATE:", r"which is not the expected year", r"OVERLOAD", r"EXTRA TUITION",
                           r"CATALOGUE CONFLICT", r"MORE THAN 35 UNITS", r"check prereq", r"not on the 2025-26 or 2026-27 schedule")]}
@@ -65,7 +65,7 @@ if "--inner" not in sys.argv:
             _tmp = tempfile.mktemp(suffix=".json") if _pj else None
             _r2 = _run(extra, _tmp)
             _s2 = _score(_r2) if _r2.returncode == 0 else None
-            if _s2 and _s2["plan"] and _s2["free"] == _first["free"] and (_s2["spread"] < _s["spread"] or _s2["spread"] == _s["spread"] and _cost(_s2) < _cost(_s)) and _s2["changed"] <= _s["changed"]:
+            if _s2 and _s2["plan"] and _s2["free"] == _first["free"] and ("--strategy=explore" not in sys.argv or _s2["first_year"] <= _s["first_year"]) and (_s2["spread"] < _s["spread"] or _s2["spread"] == _s["spread"] and _cost(_s2) < _cost(_s)) and _s2["changed"] <= _s["changed"]:
                 if _tmp: shutil.move(_tmp, _pj)
                 _r, _s, _best_extra = _r2, _s2, extra
             elif _tmp and os.path.exists(_tmp): os.remove(_tmp)
@@ -988,7 +988,7 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     SECS = {}  # 2026-27 terms: the chosen section (and lab) of each course, no two at the same time
     _edit = dict(current_schedule=BASELINE, strategy=next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--strategy=")), "balanced"), language_year=int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--language-year=")), 1)), moves=[a.split("=", 1)[1] for a in sys.argv if a.startswith("--move=")], dual_core=_dual_core, core=_core_only, major_ids=_major_ids, avoid_schedules=[json.loads(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--avoid-schedule=")])
     # Owner order: spread <=2 at normal load, then approval/tuition; only then normal-load fallback.
-    _trials = [(g, load) for g in ([2, "best"] if MINORS and START == 0 and not BASELINE and "--no-second-look" not in sys.argv else [None]) for load in (False, True, "tuition")]
+    _trials = [(g, load) for g in ([2, "best"] if MINORS and START == 0 and not BASELINE and _edit["strategy"] != "explore" and "--no-second-look" not in sys.argv else [None]) for load in (False, True, "tuition")]
     for _goal, _load in _trials:
         SECS = {}
         sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, _schedule_rec, _wl, _w1, overload=_load, program_spread=_goal, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=SECS, load_out=LOAD_OUT, **_edit)

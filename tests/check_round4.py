@@ -32,6 +32,7 @@ if __name__=='__main__':
     baseline=json.loads(Path('tests/round4_baseline.json').read_text()) if Path('tests/round4_baseline.json').exists() else {}
     output={}; failures=[]
     for name,args in cases():
+        if os.environ.get('HC_ROUND4_ONLY') and not any(name.startswith(p) for p in os.environ['HC_ROUND4_ONLY'].split(',')): continue
         r=measure(args)
         if name.startswith('spread-'):
             again=measure(args); r['repeat_identical']=r['schedule']==again['schedule']
@@ -43,5 +44,10 @@ if __name__=='__main__':
                 if r['spread']>2 and 'Major and minor units by year:' not in note: failures.append(name+': spread above 2 has no explanation')
                 if (r['body']['approval_terms'] or r['body']['tuition_terms']) and 'Spreading your major and minor courses evenly needs' not in note and r['spread']<=2: failures.append(name+': heavier load has no spread explanation')
         output[name]={'input':args,**r}; print(name, json.dumps({k:v for k,v in r.items() if k not in ('body','schedule')}),flush=True)
+    if '--explore' in sys.argv:
+        for name,r in output.items():
+            if name.startswith('explore-') and name.endswith('-explore'):
+                b=output[name[:-7]+'balanced']
+                if r['status']!=200 or r['free']!=b['free'] or r['yearly'][0]>=b['yearly'][0]: failures.append(name+': Explore is not lighter with equal free units')
     Path('results').mkdir(exist_ok=True); Path('results/round4-sample.json').write_text(json.dumps(output,indent=2))
     print('FAILURES',failures); sys.exit(bool(failures))
