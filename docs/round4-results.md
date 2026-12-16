@@ -79,13 +79,20 @@ Per-PR five-major gate, Linux [run 49722737256](https://github.com/ae47250/HCpla
 
 <!-- FINAL_SWEEPS -->
 
-C2 first run: 470 cases, 4,112/4,112 valid triples covered, 435 passed and 35 failed, **24m26s** including setup. Thirty had no baseline timetable; five exposed a generator limitation when its first candidate for an earlier move was immovable. The generator now tries other courses. Only those five cases are rerun; the full run is not repeated.
+C2 first run: 470 cases, 4,112/4,112 valid triples covered, 435 passed and 35 failed, **24m26s** including setup. Thirty had no baseline timetable; five exposed a generator limitation when its first candidate for an earlier move was immovable. The generator now tries other courses. Only those five cases were rerun: all five pass on Linux [run 49727541245](https://github.com/ae47250/HCplanner/actions/runs/49727541245), 3m including setup. Reconciled result: 440 passed, 30 documented no-timetable limitations; the full run was not repeated.
 
 The single full standard run did **not** pass. Plan checks and independent oracles passed in both Core readings; bundle, wording and concurrency passed. The empty-course crash, Chemistry late-introductory regression, alternative-number wording mismatch and three missing planted faults were repaired; Linux targeted checks confirm those repairs. There are now 155/155 caught faults, 9/9 valid controls and all 138 checker messages exercised. The catalogue check now has 96 programs accounted for and no unreviewed discrepancy. The 17-case local form/API integration test passes with a real local server; its first sandboxed run could not connect and was an environment failure.
 
 Remaining strict failure: C3 Economics + Business Finance under the cautious Core reading returns a fixed-work-limit response on Linux (full 9.2s, skipped 8.9s); both should return a checked plan. Main succeeds in a local comparison. This test was not weakened. The existing continuing-student case `entry-2025-continuing` is also degraded: main takes 57s locally, while Round 4 returns a specific search-limit response within the budget; it is recorded as a known failure.
 
-<!-- KNOWN_CASES -->
+New known-failure entries (all inputs, expected answers and evidence are retained in `tests/known_failures.json`):
+
+- `C1:music-ba:pict-029`, `C1:music-ba:pict-035`: Music + Classical Studies + Communication minor reaches the fixed search/work limit; the 39.75-unit combination is 4.75 units above the degree minimum.
+- `C1:education-elementary-ba:add-minor-relation`: a real minor replaces five unspecified minor placeholders and can share Core courses; free units rise 0→1, so this is not a strict addition to a fixed requirement set. The relation test stays strict.
+- `entry-2025-continuing`: continuing Economics + Business Finance reaches the fixed-work limit; main takes 57s locally.
+- `C2:0021`, `C2:0032`, `C2:0036`, `C2:0062`, `C2:0071`, `C2:0072`, `C2:0079`, `C2:0093`, `C2:0098`, `C2:0100`, `C2:0131`, `C2:0141`, `C2:0146`, `C2:0158`, `C2:0163`, `C2:0202`, `C2:0258`, `C2:0272`, `C2:0326`, `C2:0331`, `C2:0344`, `C2:0358`, `C2:0383`, `C2:0403`, `C2:0406`, `C2:0414`, `C2:0430`, `C2:0434`, `C2:0441`, `C2:0452`: Elementary Education K-6 + Economics + Business minor has no four-year timetable. All six math/entry combinations require 45–45.5 units. A representative case also fails to find a timetable on main. The message still lists several constraints instead of naming the binding one; this wording is unfinished engine work.
+
+<!-- C1_FINAL_CASES -->
 
 ## Test changes and why
 
@@ -109,10 +116,12 @@ Remaining strict failure: C3 Economics + Business Finance under the cautious Cor
 
 ## Scope, evidence and next action
 
-Nonblank source lines (excluding tests/data/results): **5,890 before → 5,958 after**; net +68. No new runtime dependency. PICT was explicitly authorized. The implementation remains within A +250, B +40 and C +450 net-line budgets; generated baseline/registry data are excluded. Final diff statistics will be recorded after sweep reconciliation.
+Nonblank source lines (excluding tests/data/results): **5,890 before → 5,958 after**; net +68. No new runtime dependency. PICT was explicitly authorized. Net changes by part, including each part’s tests and workflow: A +79 (136 added / 57 removed), B +38 (90 / 52), C +436 (444 / 8), within the respective +250 / +40 / +450 budgets. 117 source/test/workflow lines were removed rather than left unused; generated baseline/registry data are excluded. Final diff statistics will be recorded after sweep reconciliation.
 
 Methods: existing mixed-integer scheduling and [HiGHS fixed-work controls](https://ergo-code.github.io/HiGHS/stable/options/definitions/); PICT’s standard t-way coverage score; existing planted-fault mutation tests; [WCAG 2.2 contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). The owner’s free-unit and spread benchmarks judge this planner; a generic academic-course benchmark does not encode Hanover’s catalogue/transfer rules.
 
 The three requested PDFs and 760px screenshot are retained under `results/round3-print/`. They come from the actual renderer and real generated plans, with a mocked ChatGPT transport; no live ChatGPT account or production deployment was used. PDF text checks confirm all course codes and choice boxes on page 1 and all 96 catalogue paragraphs unchanged.
 
 Next action: review draft [PR #60](https://github.com/ae47250/HCplanner/pull/60), keeping the unresolved engine items visible; do not release while the documented acceptance failures remain. Undo before merging: close the draft PR; production is unaffected.
+
+Recurring tooling detour (global, not a product defect): `repository-search-large-json-output` is recorded in the friction log at count 6, `AGENTS_CANDIDATE`. Three prior occurrences were 2026-10-17, 2026-10-18 and 2026-11-02; bounded file inventories and selected-field reads recovered each. Proposed instruction: “Before repository-wide content searches, inventory with `rg --files` or use `rg -l`; search verified source paths and keep match output bounded, especially when bundles or generated files exist.” This rule has not been added; owner approval is required.

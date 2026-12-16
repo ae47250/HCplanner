@@ -11,7 +11,7 @@ on:
         description: Round 4 sample, final full suite, or all majors
         default: sample
         type: choice
-        options: [sample, generated, full, all-majors, moves, exhaustive, repairs, move-repairs]
+        options: [sample, generated, full, all-majors, moves, exhaustive, repairs, move-repairs, major-repairs]
 
 concurrency:
   group: plan-checks-${{ github.event.pull_request.number || github.ref }}-${{ inputs.round4_suite || 'pr' }}
@@ -187,7 +187,7 @@ jobs:
           name: generated-all-49
           path: results/generated/
   generated-moves:
-    if: inputs.round4_suite == 'moves' || inputs.round4_suite == 'full' || inputs.round4_suite == 'move-repairs'
+    if: inputs.round4_suite == 'moves' || inputs.round4_suite == 'full' || inputs.round4_suite == 'move-repairs' || inputs.round4_suite == 'major-repairs'
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:
@@ -206,6 +206,12 @@ jobs:
           cmake --build /tmp/pict/build --target pict_cli -j2
           cp /tmp/pict/build/cli/pict /tmp/pict/pict
       - run: python3 tests/check_generated.py --moves ${{ inputs.round4_suite == 'move-repairs' && '--case C2:0009 --case C2:0251 --case C2:0273 --case C2:0308 --case C2:0417' || '' }}
+        if: inputs.round4_suite != 'major-repairs'
+      - run: |
+          HC_GENERATED_OUTPUT=results/generated/communication python3 tests/check_generated.py --major communication-ba --sample
+          HC_GENERATED_OUTPUT=results/generated/nursing python3 tests/check_generated.py --major nursing-bs --sample
+          HC_GENERATED_OUTPUT=results/generated/search python3 tests/check_generated.py --case C1:art-history-ba:pict-012 --case C1:gender-studies-ba:pict-017
+        if: inputs.round4_suite == 'major-repairs'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

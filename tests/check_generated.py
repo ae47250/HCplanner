@@ -70,6 +70,7 @@ def offered(c,t):
     return OFFER_NAMES[t%3] in stated if stated else t%3!=2 or "MAY" in seen  # unseen May is excluded; other historical terms are estimates
 def floor(c):
     text=(OFF.get(c) or {}).get('standing','')+' '+PRE.get(c,{}).get('text','')+' '+CAT.get(c,{}).get('title','')
+    if re.search(r'junior\s+or\s+senior',text,re.I): return 2
     return 3 if re.search(r'\bsenior\b',text,re.I) else 2 if re.search(r'\bjunior\b',text,re.I) else 1 if re.search(r'\bsophomore\b',text,re.I) else 0
 RESULTS=[];KNOWN={x['id']:x for x in json.loads(Path('tests/known_failures.json').read_text())}
 def record(cid,p,expected,problems,**extra):
@@ -114,7 +115,10 @@ def major_cases(m,generate_only=False):
         if s==s2==200:record(prefix+'swap-relation',qq,'swapping majors preserves free units',[] if v['free_courses']==v2['free_courses'] else [f"free units differ: {v['free_courses']} vs {v2['free_courses']}"])
     if not pos:return
     major_courses={c for program in b['programs'] if program['role']=='M1' for g in program['groups'] for c in g['courses']}
-    for rule in ('prerequisite','offering','standing','full-term'):
+    if SPECS[m].get('no_term_plan'):
+        c=next(c for c in pos if c!='FY 101');call(prefix+'fixed-sequence',{**p,'edits':[{'move_course':c,'move_term':label((pos[c]+1)%12)}]},'fixed program sequence refuses moves',['fixed course sequence'])
+        (OUT/(m+'-not-applicable.txt')).open('a').write('move-rule edges: fixed program sequence prevents isolating prerequisite, offering, standing or full-term moves\n')
+    for rule in (() if SPECS[m].get('no_term_plan') else ('prerequisite','offering','standing','full-term')):
         found=None
         for c,origin in sorted(pos.items()):
             if c not in major_courses or c=='FY 101' or c.startswith('HFA ') or c in {x['course'] for x in load('exclusions.json')['first_year']}:continue
@@ -192,11 +196,13 @@ def move_cases(generate_only=False):
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--all',action='store_true');ap.add_argument('--sample',action='store_true');ap.add_argument('--major');ap.add_argument('--moves',action='store_true');ap.add_argument('--generate-only',action='store_true');ap.add_argument('--case',action='append');args=ap.parse_args()
-    assert not args.case or args.moves, '--case selects C2 move cases only'
     (OUT/'results.jsonl').write_text('')
     assert len(SPECS)==49 and all(codes(m) for m in SPECS), 'source data gate'
     assert 'concurrent enrollment in MAT 101' in PRE['MAT 113']['text'] and not prereqs('MAT 113',0,{'MAT 101':0},{'math':'basic'})
-    if args.moves:move_cases(args.generate_only)
+    if args.case and not args.moves:
+        assert all(cid in KNOWN and ':pict-' in cid for cid in args.case), 'C1 replay needs a recorded generated combination'
+        for cid in args.case:call(cid,KNOWN[cid]['input'],KNOWN[cid]['expected'])
+    elif args.moves:move_cases(args.generate_only)
     else:
         for m in ([args.major] if args.major else sorted(SPECS) if args.all else FIXED):major_cases(m,args.generate_only)
     if not args.generate_only and not args.sample:
