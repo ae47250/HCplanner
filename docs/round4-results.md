@@ -1,6 +1,6 @@
 # Round 4 results — draft PR #60
 
-Work is on `codex/round4`; main and production are unchanged. The 49-major and combinatorial runs have been reconciled; the original move sweep is still running. This is not a release approval.
+Work is on `codex/round4`; main and production are unchanged. The 49-major and combinatorial runs have been reconciled; the original move sweep stopped at its four-hour job limit, incomplete and with three failures. This is not a release approval.
 
 ## Plans (A)
 
@@ -89,7 +89,17 @@ Two failures were generator mistakes: Communication’s “junior or senior” w
 | prerequisite (15) | anthropology-ba, art-history-ba, education-elementary-ba, education-studies-ba, english-ba, geology-ba, history-ba, international-studies-ba, latin-ba, medieval-renaissance-studies-ba, nursing-bs, philosophy-ba, political-science-ba, theatre-ba, theological-studies-ba |
 | standing (9) | economics-ba, health-and-movement-studies-ba, kinesiology-integrative-physiology-ba, kinesiology-integrative-physiology-bs, latin-ba, nursing-bs, sociology-ba, spanish-ba, sustainability-studies-ba |
 
-<!-- ORIGINAL_MOVE_SWEEP -->
+Original move sweep: [run 49722900091](https://github.com/ae47250/HCplanner/actions/runs/49722900091), `python3 tests/check_editing.py --sweep --departments`, ran **once** on `9f99ee0`. GitHub marked it cancelled after **4h00m17s** (05:01:18–09:01:35 UTC), at the configured four-hour job limit. Its `exhaustive-moves` artifact preserves the partial output. All 43 subject baselines passed, exposing the expected 11,700 moves. Economics completed **516/516 with no failures** in 1,514.77 seconds; the subject sweep logged **4,212/11,700**, with **three failures**. Total: **4,728/12,216 completed, 4,725 passed, 3 failed, 7,488 unverified**. The subject output reaches Education Studies; no final subject summary or full-sweep pass was emitted. It was not restarted.
+
+All three failures use Biochemistry BA, basic math, entry 2026, Balanced:
+
+| Move | Observed failure | Disposition |
+|---|---|---|
+| BIO 335 → Year 4 Spring | Offering refusal suggests Year 2 Winter; replay returns 504 at the 18-second request budget. | Not done: suggested terms must succeed when replayed. |
+| CHE 342 → Year 2 Winter | Prerequisite refusal suggests Year 3 Winter; replay returns the same request-budget error. | Not done: suggested terms must succeed when replayed. |
+| THR 115 → Year 4 Fall | Initial request returns 504 at the 18-second request budget. | Not done: a single-major move must finish within the budget. |
+
+These failures are retained as strict sweep failures, not reclassified as passing or skipped by the known-failure registry. The fixed solver-work cap does not prevent this request wall-clock budget from expiring under the sweep workload; the precise performance cause has not been isolated. The response suggests “one major at a time” even though these requests already have one major, so that alternative is inadequate. Repair requires a separate focused scheduling/performance pass; the remaining 7,488 moves have no result from this run.
 
 C2 model scope: the five fixed majors, permitted Economics second-major and Business-minor choices, three math placements, two entry years, earlier move/no earlier move, three representative source course codes per major (first/middle/last), and all 12 terms. The 4,112-triple score applies to this model, not every catalogue course under every possible program combination. The original exhaustive sweep separately covers every course/term move in its baseline plans.
 
@@ -137,7 +147,7 @@ Focused Linux [run 49736460361](https://github.com/ae47250/HCplanner/actions/run
 
 ## Scope, evidence and next action
 
-Nonblank source lines (excluding tests/data/results): **5,890 before → 5,959 after**; net +69. No new runtime dependency. PICT was explicitly authorized. Net changes by part, including each part’s tests and workflow: A +79 (136 added / 57 removed), B +49 (103 / 54), C +448 (456 / 8), against the respective +250 / about +40 / +450 budgets. B is eight lines over its approximate budget: the actual no-timetable workflow needed a direct capacity explanation, a correct Explore explanation and integration assertions for both. 117 source/test/workflow lines were removed rather than left unused; generated baseline/registry data are excluded. Final diff statistics will be recorded after sweep reconciliation.
+Nonblank tracked source lines (Python, JavaScript, HTML, CSS, TypeScript and shell; excluding tests/data/results): **6,052 before → 6,121 after**; net +69. No new runtime dependency. PICT was explicitly authorized. Net changes by part, including each part’s tests and workflow: A +79 (136 added / 57 removed), B +49 (103 / 54), C +448 (456 / 8), against the respective +250 / about +40 / +450 budgets. B is nine lines over its approximate budget: the actual no-timetable workflow needed a direct capacity explanation, a correct Explore explanation and integration assertions for both. 119 source/test/workflow lines were removed rather than left unused; generated baseline/registry data are excluded. The diff statistics below include required generated data and bundled files; they are not the source-line budget.
 
 Methods: existing mixed-integer scheduling and [HiGHS fixed-work controls](https://ergo-code.github.io/HiGHS/stable/options/definitions/); PICT’s standard t-way coverage score; existing planted-fault mutation tests; [WCAG 2.2 contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). The owner’s free-unit and spread benchmarks judge this planner; a generic academic-course benchmark does not encode Hanover’s catalogue/transfer rules.
 
@@ -146,3 +156,39 @@ The three requested PDFs and 760px screenshot are retained under `results/round3
 Next action: review draft [PR #60](https://github.com/ae47250/HCplanner/pull/60), keeping the unresolved engine items visible; do not release while the documented acceptance failures remain. Undo before merging: close the draft PR; production is unaffected.
 
 Recurring tooling detour (global, not a product defect): `repository-search-large-json-output` is recorded in the friction log at count 6, `AGENTS_CANDIDATE`. Three prior occurrences were 2026-10-17, 2026-10-18 and 2026-11-02; bounded file inventories and selected-field reads recovered each. Proposed instruction: “Before repository-wide content searches, inventory with `rg --files` or use `rg -l`; search verified source paths and keep match output bounded, especially when bundles or generated files exist.” This rule has not been added; owner approval is required.
+
+## Final Git diff statistics
+
+`git diff 8d71283 --stat` (includes this report):
+
+```text
+ .github/workflows/plan-checks.yml  |  157 +++-
+ api/_common.py                     |   32 +-
+ api/plan.py                        |    2 +-
+ app/api/mcp/route.js               |    9 +-
+ app/api/mcp/widget-html.js         |    2 +-
+ app/print/print-html.js            |    2 +-
+ docs/round4-results.md             |  194 ++++
+ docs/todo.md                       |   38 +-
+ engine/optimize.py                 |   93 +-
+ engine/termsched.py                |   47 +-
+ scripts/build-widget.mjs           |    2 +-
+ tests/catalogue_disagreements.json |    6 +-
+ tests/check_edge_cases.py          |    4 +-
+ tests/check_editing.py             |    5 +-
+ tests/check_generated.py           |  212 +++++
+ tests/check_if_no.py               |   18 +-
+ tests/check_presentation.mjs       |   28 +-
+ tests/check_print.mjs              |   30 +-
+ tests/check_reply.mjs              |   19 +-
+ tests/check_round4.py              |   64 ++
+ tests/check_students.py            |    1 +
+ tests/edge_cases_histories.json    |    1 +
+ tests/known_failures.json          | 1758 +++++++++++++++++++++++++++++++++++-
+ tests/oracle/check_plan.py         |   10 +
+ tests/oracle/faults_per_rule.py    |    3 +
+ tests/round4_baseline.json         | 1351 +++++++++++++++++++++++++++
+ web/plan-view.js                   |   41 +-
+ web/planner-widget.js              |   33 +-
+ 28 files changed, 4018 insertions(+), 144 deletions(-)
+```
