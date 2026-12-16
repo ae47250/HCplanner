@@ -56,7 +56,7 @@
     ],
     "id": "61",
     "source": "classical-studies-ba:61",
-    "label": "Intermediate Greek II or Intermediate Latin II ("
+    "label": "Intermediate Greek II or Intermediate Latin II"
    },
    {
     "type": "choose",
@@ -67,7 +67,7 @@
     ],
     "id": "62",
     "source": "classical-studies-ba:62",
-    "label": "Classical art and archaeology or archaeological "
+    "label": "Classical art and archaeology or archaeological methods"
    }
   ],
   "Classics: Language and Literature": [
@@ -81,7 +81,7 @@
     "only_level": 300,
     "id": "73",
     "source": "classical-studies-ba:73",
-    "label": "Two 300-level courses in Greek and/or Latin. The"
+    "label": "Two 300-level courses in Greek and/or Latin. The catalogue prints no list of specific…"
    }
   ]
  },

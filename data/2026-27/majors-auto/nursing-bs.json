@@ -28,7 +28,7 @@
    ],
    "id": "51",
    "source": "nursing-bs:51",
-   "label": "Upper-level nursing courses (NUR 312, 313, 314 a"
+   "label": "Upper-level nursing courses"
   },
   {
    "type": "all",
@@ -37,7 +37,7 @@
    ],
    "id": "52",
    "source": "nursing-bs:52",
-   "label": "Culminating experience (needs admission to the p"
+   "label": "Culminating experience"
   },
   {
    "type": "all",
@@ -47,7 +47,7 @@
    ],
    "id": "53",
    "source": "nursing-bs:53",
-   "label": "Anatomy and physiology cognate (course from anot"
+   "label": "Anatomy and physiology cognate"
   },
   {
    "type": "choose",
@@ -81,7 +81,7 @@
    ],
    "id": "56",
    "source": "nursing-bs:56",
-   "label": "Communication cognate (choose 1) (course from an"
+   "label": "Communication cognate (choose 1)"
   },
   {
    "type": "all",
@@ -90,7 +90,7 @@
    ],
    "id": "57",
    "source": "nursing-bs:57",
-   "label": "Psychology cognate (course from another departme"
+   "label": "Psychology cognate"
   }
  ],
  "tracks": null,

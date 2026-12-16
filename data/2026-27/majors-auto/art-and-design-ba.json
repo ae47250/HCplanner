@@ -158,7 +158,7 @@
    ],
    "id": "63",
    "source": "art-and-design-ba:63",
-   "label": "Western Art History course (choose 1) (course fr"
+   "label": "Western Art History course (choose 1)"
   },
   {
    "type": "choose",
@@ -170,7 +170,7 @@
    ],
    "id": "64",
    "source": "art-and-design-ba:64",
-   "label": "Eastern Art History course (choose 1) (course fr"
+   "label": "Eastern Art History course (choose 1)"
   }
  ],
  "tracks": null,

@@ -116,7 +116,7 @@
    ],
    "id": "68",
    "source": "biochemistry-ba:68",
-   "label": "Physics cognate, first course (choose 1) (course"
+   "label": "Physics cognate, first course (choose 1)"
   },
   {
    "type": "choose",
@@ -127,7 +127,7 @@
    ],
    "id": "69",
    "source": "biochemistry-ba:69",
-   "label": "Physics cognate, second course (choose 1) (cours"
+   "label": "Physics cognate, second course (choose 1)"
   }
  ],
  "tracks": null,

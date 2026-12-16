@@ -93,7 +93,7 @@
    ],
    "id": "67",
    "source": "geology-bs:67",
-   "label": "Calculus cognate (course from another department"
+   "label": "Calculus cognate"
   },
   {
    "type": "choose",
@@ -105,7 +105,7 @@
    ],
    "id": "68",
    "source": "geology-bs:68",
-   "label": "Second math or data cognate (choose 1) (course f"
+   "label": "Second math or data cognate (choose 1)"
   },
   {
    "type": "choose_group",
@@ -129,7 +129,7 @@
    ],
    "id": "69",
    "source": "geology-bs:69",
-   "label": "Physics cognate pair (choose 1 pair) (course fro"
+   "label": "Physics cognate pair"
   }
  ],
  "tracks": null,

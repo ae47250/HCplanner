@@ -15,8 +15,10 @@ USED_OVERRIDES = set()
 RENAMES = {k: v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(courses_path)), "track-renames.json"))).items() if not k.startswith("_")}
 def label_of(txt):
     """Short readable name of a requirement line: the words before the first colon (or the start of the line)."""
-    head = txt.split(":", 1)[0] if ":" in txt[:70] else txt[:50]
-    return re.sub(r"\s+", " ", head).strip(" .")[:48]
+    txt = re.sub(r"\((?:[^()]|\([^()]*\))*\)", lambda m: m[0] if re.fullmatch(r"\((?:choose|any) \d+\)", m[0]) else "", txt)
+    head = txt.split(":", 1)[0] if ":" in txt[:160] else txt
+    head = re.sub(r"\s+", " ", head).strip(" .")
+    return head if len(head) <= 90 else head[:91].rsplit(" ", 1)[0].rstrip(",;") + "…"
 NUM = {"nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "1": 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8}
 WORD_DEPT = {"history": "HIS", "economics": "ECO", "biology": "BIO", "psychology": "PSY", "communication": "COM", "english": "ENG",
     "sociology": "SOC", "political science": "PLS", "philosophy": "PHI", "mathematics": "MAT", "chemistry": "CHE", "physics": "PHY",

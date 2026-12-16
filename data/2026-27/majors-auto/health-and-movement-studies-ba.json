@@ -15,7 +15,7 @@
    ],
    "id": "63",
    "source": "health-and-movement-studies-ba:63",
-   "label": "Introduction to Kinesiology or Physiology of Exe"
+   "label": "Introduction to Kinesiology or Physiology of Exercise (choose 1)"
   },
   {
    "type": "choose_group",
@@ -96,7 +96,7 @@
    ],
    "id": "70",
    "source": "health-and-movement-studies-ba:70",
-   "label": "Introductory psychology (course from another dep"
+   "label": "Introductory psychology"
   },
   {
    "type": "choose",
@@ -107,7 +107,7 @@
    ],
    "id": "71",
    "source": "health-and-movement-studies-ba:71",
-   "label": "Developmental psychology (choose 1; course from "
+   "label": "Developmental psychology"
   }
  ],
  "tracks": null,

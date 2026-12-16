@@ -13,7 +13,7 @@
    ],
    "id": "64",
    "source": "environmental-science-ba:64",
-   "label": "Seminar (first or second year, Winter Term only)"
+   "label": "Seminar"
   },
   {
    "type": "all",
@@ -95,7 +95,7 @@
     ],
     "id": "70",
     "source": "environmental-science-ba:70",
-    "label": "Chemistry cognate (course from another departmen"
+    "label": "Chemistry cognate"
    },
    {
     "type": "choose",
@@ -108,7 +108,7 @@
     ],
     "id": "71",
     "source": "environmental-science-ba:71",
-    "label": "Geology cognate (choose 1) (course from another "
+    "label": "Geology cognate (choose 1)"
    }
   ],
   "Environmental Geology": [
@@ -176,7 +176,7 @@
     ],
     "id": "84",
     "source": "environmental-science-ba:84",
-    "label": "Chemistry cognate (course from another departmen"
+    "label": "Chemistry cognate"
    },
    {
     "type": "choose",
@@ -187,7 +187,7 @@
     ],
     "id": "85",
     "source": "environmental-science-ba:85",
-    "label": "Biology cognate (choose 1) (course from another "
+    "label": "Biology cognate (choose 1)"
    },
    {
     "type": "all",

@@ -268,7 +268,7 @@ try {
   check(definition._meta.ui.resourceUri===form._meta.ui.resourceUri&&definition._meta['openai/outputTemplate']===form._meta['openai/outputTemplate'],"chat plan does not have the form as its output screen");
   const resource=await rpc('resources/read',{uri:form._meta.ui.resourceUri});
   const formHash=createHash('sha256').update(resource.contents[0].text).digest('hex');
-  check(formHash==='28630d60053188e99a3eed37772c7ada5377c6d3aa1929a058270a88b75706b0','resources/read form bytes changed');
+  check(formHash==='cbe3840578189e8f249cbbaaff196aa7d60bff7c911145c52da97846b695f75a','resources/read form bytes changed');
   console.log('PASS unchanged resources/read form SHA-256:',formHash);
   const args={major:'economics-ba',entry_year:2026,math_placement:'calc',minors:['business-minor'],strategy:'balanced'};
   const first=await tool(args);check(!first.isError&&first.structuredContent.checked_by_oracle,"chat's first plan failed its checks");

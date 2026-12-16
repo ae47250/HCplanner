@@ -56,7 +56,7 @@
    ],
    "id": "51",
    "source": "anthropology-ba:51",
-   "label": "Geographical area courses (at least 2 of the six"
+   "label": "Geographical area courses"
   },
   {
    "type": "choose",
@@ -72,7 +72,7 @@
    ],
    "id": "52",
    "source": "anthropology-ba:52",
-   "label": "Comparative topics courses (at least 2 of the si"
+   "label": "Comparative topics courses"
   }
  ],
  "tracks": null,

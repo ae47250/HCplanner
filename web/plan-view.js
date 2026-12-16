@@ -107,11 +107,6 @@ body { margin:0; color:#19232d; background:#f4f6f8; font:16px/1.5 system-ui,-app
 }
 .plan .next-step { border:1px solid #8a99a7; background:#f4f6f8; padding:8px 10px; }
 .plan .catalogue { font-size:12px; line-height:1.4; }
-.plan .program-block { position:relative; }
-.plan .first-heading { position:absolute; top:0; left:0; right:0; background:white; z-index:1; }
-.plan .program-list { width:100%; border-collapse:collapse; }
-.plan .program-list th { text-align:left; }
-.plan .program-list td { vertical-align:top; }
 .plan .summary { margin:10px 0; }
 .document { width:7.9in; color:#19232d; font:10pt/1.3 system-ui; background:white; }
 .document .plan { display:block; width:100%; max-width:none; margin:0; padding:0; }
@@ -132,21 +127,26 @@ body { margin:0; color:#19232d; background:#f4f6f8; font:16px/1.5 system-ui,-app
 .document .schedule .choice { min-height:0; } .document .schedule .choice .title { white-space:normal; overflow:visible; }
 .document .schedule .unit { font-size:8pt; } .document .schedule .section-time,.document .schedule .lab-note { display:none; }
 .document .requirements { columns:1; } .document .requirements,.document .requirements * { color:black; background:transparent; border-color:#999; }
-.document .requirements .first-heading { background:white; }
-.document .requirements .cards,.document .core-groups { display:block; }
-.document .requirements .course { display:flex; gap:4pt; border:0; border-radius:0; padding:0; margin:2pt 0; font-size:9pt; }
+.document .requirements .cards { display:block; }
+.document .program-columns,.document .core-groups { display:block; columns:2; column-gap:18pt; column-fill:balance; }
+.document .program-columns.dual { columns:auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18pt; align-items:start; }
+.document .requirements h3 { font-size:11pt; font-weight:700; border-bottom:1px solid #999; margin:5pt 0 1pt; }
+.document .requirements h4 { font-size:9pt; font-weight:600; margin:5pt 0 1pt; }
+.document .requirements .course { display:flex; gap:4pt; border:0; border-radius:0; padding:0; margin:0; font-size:9pt; line-height:1.2; }
 .document .requirements .topline { display:contents; } .document .requirements .title { display:inline; margin:0; }
 .document .requirements .role { order:3; margin-left:auto; float:none; font-size:8pt; }
 .document .requirements .unit { font-size:9pt; color:black; }
-.document .group { margin:0; padding:4pt 0; border-bottom:1px solid #bbb; }
-.document .program-list { margin-bottom:9pt; } .document .program-list thead { display:table-header-group; }
+.document .group { margin:0; padding:0; border:0; }
 .document .catalogue { font-size:9pt; line-height:1.35; }
 .document .notes { margin-top:18pt; border:0; } .document .notes ol { font-size:10pt; margin:4pt 0; padding-left:20pt; } .document .notes li { margin-bottom:3pt; }
 .document .warn { font-size:9pt; margin:5pt 0; padding:5pt 7pt; }
 .document .sections ul { font-size:9pt; columns:2; padding-left:18pt; }
 .document h2,.document h3,.document h4,.document .sections .muted { break-after:avoid; }
-.document .program-list tr,.document .group,.document .warn { break-inside:avoid; }
+.document .group,.document .warn { break-inside:avoid; }
 @media screen { .document-page { width:8.5in; padding:.3in .3in .55in; } }
+@media screen and (max-width:650px) {
+ .document-page,.document { width:100%; } .document .program-columns,.document .core-groups { columns:1; } .document .program-columns.dual { columns:1; display:block; }
+}
 @media print {
  .toolbar,.screen-only,.edit-controls,.drop-target { display:none!important; }
  .document .requirements,.document .notes { break-before:page; }
@@ -229,6 +229,7 @@ function noteGroups(planText) {
     ${(() => { const nc = [...new Set(((d.plan_text || "").match(/No catalogue entry: [A-Z]{2,5} \d{3}/g) || []).map((x) => x.slice(20)))]; return nc.length ? `<div class="warn">${esc(nc.join(", "))} ${nc.length > 1 ? "have" : "has"} no course description in the 2026-27 catalogue. The plan counts ${nc.length > 1 ? "them" : "it"} as the program prints ${nc.length > 1 ? "them" : "it"}; ask the department what to take.</div>` : ""; })()}
 `;
  const programName=p=>p.name.split(" - ")[0].replace(/ \([^)]*\)/g,"").replace(/ (major|minor|certificate)$/i,"")+(p.role.startsWith("Mi")?" minor":p.role==="CT"?" certificate":" major");
+ const programList=ps=>ps.map(p=>`<div class="program-block"><h3>${esc(p.role)} · ${esc(programName(p))}</h3>${groups(p.groups)}</div>`).join("");
  const nextNote=ns.find(n=>/^Next registration:/i.test(n));
  const registrar=ns.findIndex(n=>/^Ask the Registrar:/.test(n))+1;
  const yearly=[1,2,3,4].map(y=>rows.filter(t=>t.year===y).flatMap(t=>t.courses).reduce((sum,c)=>{const base=c.replace(/ \(\d+\/\d+\)$/,""), part=c.match(/ \(\d+\/(\d+)\)$/);return sum+([...(roles[base]||[])].some(r=>/^M/.test(r))?(d.course_units?.[base]??1)/(part&&/ 9\d\d$/.test(base)?Number(part[1]):1):0);},0));
@@ -244,7 +245,7 @@ function noteGroups(planText) {
 
  <h2>Courses by term</h2>${editable&&rows.length?`<div class="edit-controls"><p id="moveStatus" role="status">Select a course card, then choose a destination term. On a computer, you can also drag the card.</p><button id="cancelSelection" type="button" hidden>Cancel move</button><button id="moveInstead" type="button" hidden></button><p id="moveError" class="edit-error" role="alert" hidden></p><div id="replaceBox" hidden><label for="replaceWith">Replace <strong id="selectedCourseText"></strong> with another course</label><input id="replaceWith" type="text" maxlength="9" placeholder="FRE 115"><button id="replaceCourse" type="button">Check replacement</button></div></div>`:""}${rows.length?`<table class="schedule"><caption class="muted">Suggested order · units shown for part-unit courses</caption><thead><tr><th scope="col">Year</th><th scope="col">Fall</th><th scope="col">Winter</th><th scope="col">Spring / May</th></tr></thead><tbody>${years}</tbody></table>`:'<p class="warn">No four-year term schedule is available. See the advisor notes.</p>'}
  ${left.length?`<h3>Not yet placed</h3><div class="cards">${left.map(c=>card(c)).join("")}</div>`:""}</section>
- <section class="requirements"><h2>Courses for your programs</h2>${programs.map(p=>`<div class="program-block"><h3 class="first-heading">${esc(p.role)} · ${esc(programName(p))}</h3><table class="program-list"><thead><tr><th><h3>${esc(p.role)} · ${esc(programName(p))} <span class="muted">(continued)</span></h3></th></tr></thead><tbody>${p.groups.filter(g=>g.courses.length).map(g=>`<tr><td>${groups([g])}</td></tr>`).join("")}</tbody></table></div>`).join("")}<h3>Hanover Core covered</h3><div class="core-groups">${groups(core)}</div><p class="muted requirement-note">A course may appear under more than one requirement. It is still one course.</p></section>
+ <section class="requirements"><h2>Courses for your programs</h2><div class="program-columns${d.major2?" dual":""}">${d.major2?`<div>${programList(programs.filter(p=>p.role==="M1"))}</div><div>${programList(programs.filter(p=>p.role!=="M1"))}</div>`:programList(programs)}</div><h3>Hanover Core covered</h3><div class="core-groups">${groups(core)}</div><p class="muted requirement-note">A course may appear under more than one requirement. It is still one course.</p></section>
  <section class="catalogue">${programs.map(p=>`<h3>${esc(programName(p))}</h3><h3>Catalogue text (2026-27, p. ${esc(p.page)}), for checking</h3><p class="catalogue-quote">${esc(catalogueQuote(p,p.role==="M2"?d.track2:d.track)).replace(/\b(only one|one of|at least|at the 100-level|Total of|or|any|(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve) courses?)\b/gi,"<b>$1</b>")}</p>`).join("")}</section>
  ${warnings}
  <section class="notes"><h2>Notes for you and your advisor</h2>

@@ -46,7 +46,7 @@ for(const [name,args] of cases.filter(([n])=>!requested.length||requested.includ
  const grid=document.querySelector('.schedule'),main=document.querySelector('.plan-main');
  const cells=Array.from(grid.querySelectorAll('td')).map(td=>Array.from(td.querySelectorAll('[data-code]')).map((c,index)=>{const r=c.querySelector('strong').getBoundingClientRect();return {code:c.dataset.code,index,x:(r.x-main.getBoundingClientRect().x)*.75,y:(r.y-main.getBoundingClientRect().y)*.75};}));
  const plain=Array.from(document.querySelectorAll('.requirements,.requirements *')).every(e=>{const s=getComputedStyle(e);return s.color==='rgb(0, 0, 0)'&&[s.backgroundColor,s.borderTopColor].every(c=>{const n=c.match(/[\\d.]+/g).map(Number);return n[3]===0||n[0]===n[1]&&n[1]===n[2];});});
- const p=document.createElement('script');p.type='application/json';p.id='layout-proof';p.textContent=JSON.stringify({cells,codeOrder:(main.innerText.split('Courses by term')[1]||'').match(/\\b[A-Z]{2,5} \\d{3}[A-Z]?\\b/g)||[],plain,...main.dataset});document.body.append(p);
+ const p=document.createElement('script');p.type='application/json';p.id='layout-proof';p.textContent=JSON.stringify({cells,listColumns:getComputedStyle(document.querySelector('.program-columns')).columnCount,coreColumns:getComputedStyle(document.querySelector('.core-groups')).columnCount,listDisplay:getComputedStyle(document.querySelector('.program-columns')).display,codeOrder:(main.innerText.split('Courses by term')[1]||'').match(/\\b[A-Z]{2,5} \\d{3}[A-Z]?\\b/g)||[],plain,...main.dataset});document.body.append(p);
 });</script>`;
  const html=planDocument(d,{entry_year:2026}).replace('</body>',proof+'</body>'), page=resolve(out,name+'.html'), pdf=resolve(out,name+'.pdf');writeFileSync(page,html);
  const dom=execFileSync(chrome,['--headless','--no-sandbox','--disable-gpu','--user-data-dir='+resolve(out,'chrome'),'--window-size=816,1100','--dump-dom','--no-pdf-header-footer','--virtual-time-budget=3000','--print-to-pdf='+pdf,'file://'+page],{encoding:'utf8',maxBuffer:10e6,stdio:['ignore','pipe','ignore']});
@@ -65,6 +65,12 @@ for(const [name,args] of cases.filter(([n])=>!requested.length||requested.includ
   assert.ok(p.split('\n').filter(l=>l.trim()).length>=5,name+': nearly empty page '+(i+1));
  }
  assert.ok(pages[1]?.includes('Courses for your programs'),name+': checklist must start on page 2');
+ const listEnd=pages.findIndex(p=>p.includes('A course may appear under more than one requirement'));
+ const listExceptions=new Set(['largest-double-1','largest-double-2','28-row']); // Larger lists retain 9pt type and may use page 3.
+ assert.ok(listEnd===1||(listExceptions.has(name)&&listEnd===2),name+': course list ends on page '+(listEnd+1));
+ assert.ok(!pages.slice(0,1).join('').includes('Courses for your programs')&&listEnd>=1,name+': missing list boundary');
+ if(d.major2)assert.ok(pages[1].split('\n').some(l=>/M1 · .+\s+M2 · /.test(l)),name+': major headings are not side by side');
+ console.log('LIST',name,'pages 2–'+(listEnd+1));
  assert.equal((text.match(/Catalogue text \(2026-27/g)||[]).length,d.programs.length,name+': catalogue heading count');
  if(d.completed.length)assert.ok(text.includes('Already counted'),name+': completed marks missing');
  const choices=(pages[0].match(/Your choice/g)||[]).length;assert.equal(choices,d.terms.reduce((n,t)=>n+t.free,0),name+': separate choice boxes missing');
@@ -84,6 +90,10 @@ for(const [name,args] of cases.filter(([n])=>!requested.length||requested.includ
  }}
  if(name==='business-finance'){const q=catalogueQuote(d.programs[0],args.track);assert.ok(norm(text).includes(norm(q)),name+': selected quote missing from PDF');for(const other of ['Major Tracks: Business.','Business: Analytics Track.','International Business.','Business: Management.','Business: Marketing.','Business: Technology & Design Management Track.'])assert.ok(!text.includes(other),name+': other track printed');}
  if(name==='economics-business-art-history')execFileSync(chrome,['--headless','--no-sandbox','--disable-gpu','--user-data-dir='+resolve(out,'chrome'),'--window-size=816,1200','--virtual-time-budget=3000','--screenshot='+resolve(out,name+'.png'),'file://'+page],{stdio:'ignore'});
+ if(name==='economics-business-art-history'){
+  const phone=execFileSync(chrome,['--headless','--no-sandbox','--disable-gpu','--user-data-dir='+resolve(out,'chrome'),'--window-size=390,1100','--dump-dom','--virtual-time-budget=3000','file://'+page],{encoding:'utf8',maxBuffer:10e6,stdio:['ignore','pipe','ignore']});
+  const mobile=JSON.parse(phone.match(/<script type="application\/json" id="layout-proof">([^]*?)<\/script>/)[1]);assert.deepEqual([mobile.listColumns,mobile.coreColumns,mobile.listDisplay],['1','1','block'],'phone lists must use one column');
+ }
  const notesPage=pages.find(p=>p.includes('Notes for you and your advisor'));assert.ok(notesPage?.trimStart().startsWith('Notes for you and your advisor'),name+': notes need a new page');
  if(name==='economics-business-art-history'){const sub=d.plan_text.split('Runs only in set terms: already built into this plan')[1]?.split('How this plan reads the rules')[0];assert.ok(sub?.includes('Offered in one term only: ECO 461'));}
  console.log('PASS',name,pages.length,'pages; all course codes and choice boxes on page 1');

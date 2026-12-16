@@ -170,7 +170,7 @@
     "only_level": 300,
     "id": "110",
     "source": "communication-ba:110",
-    "label": "One more 300-level Communication elective (COM 3"
+    "label": "One more 300-level Communication elective"
    }
   ],
   "Media": [
@@ -263,7 +263,7 @@
     ],
     "id": "87",
     "source": "communication-ba:87",
-    "label": "Four more units (four units, at least two at 300"
+    "label": "Four more units"
    },
    {
     "type": "choose",
@@ -414,7 +414,7 @@
     ],
     "id": "120",
     "source": "communication-ba:120",
-    "label": "Two more courses (choose 2; also any Political S"
+    "label": "Two more courses"
    },
    {
     "type": "choose",

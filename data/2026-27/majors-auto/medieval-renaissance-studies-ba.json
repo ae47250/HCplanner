@@ -41,7 +41,7 @@
    ],
    "id": "51",
    "source": "medieval-renaissance-studies-ba:51",
-   "label": "One more History course (choose 1; CLA/HIS 252 i"
+   "label": "One more History course"
   },
   {
    "type": "choose_group",
@@ -109,7 +109,7 @@
    ],
    "id": "52",
    "source": "medieval-renaissance-studies-ba:52",
-   "label": "Two literature or language courses, in two diffe"
+   "label": "Two literature or language courses, in two different languages"
   },
   {
    "type": "all",
