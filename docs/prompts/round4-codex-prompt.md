@@ -92,7 +92,7 @@ A4. Same plan on every machine (to-do AH)
 
 A5. Smaller engine items
 - FY03 (tests/known_failures.json):
-  - The case: a transfer student who arrives in Winter of Year 1, after one full-time fall elsewhere. hanover_start can only name a fall today (api/_common.py 230-234), so the First-Year Seminar is not waived.
+  - The case: a transfer student who arrives in Winter of Year 1, after one full-time fall elsewhere. hanover_start can only name a fall today (api/_common.py 256-262), so the First-Year Seminar is not waived.
   - Add a separate field hanover_start_term (Fall by default, or Winter) in the engine, the API, the MCP tool input (route.js 124 and 249) and the form. Keep hanover_start as the fall year (2026 = the 2026-27 year). With Winter, waive FY 101 per catalogue lines 1306-1307.
   - Adding "hanover_start_term": "Winter" to FY03's input in tests/edge_cases_histories.json (line 767) is an approved test change. Make FY03 pass and remove it from known_failures.json.
 - The 50-unit pair (to-do bundle 4): Elementary Education K-6 + Mild Interventions with Biochemistry, calculus placement, returns no term schedule and only "See the advisor notes". Give the specific reason (for example the units needed against the units that fit in four years) and what would work.
@@ -120,7 +120,7 @@ DONE A (check, then go to Part B)
 
    Tracks: business-ba "Business (no track)"; english-ba "Literary Studies"; communication-ba "Communication (general)"; for any other major with tracks, the first listed. On main, all 12 finish in 1.5 to 6.6 seconds. For the 10 with a second major or a minor: spread is 2 or less, or the plan says why not. Free units are not lower than on main. No new 100-level course in Years 3-4. No new warning without its reason sentence. Report a table: case, spread before and after, free units before and after, seconds.
 2. Explore: for the three Psychology cases in A2, Explore's Year 1 program units are lower than Balanced's, with equal free units.
-3. Speed: every plan in DONE A1, the two AD cases and the Part C 5-major sample finishes within 20 seconds on Linux, or returns a specific reason. Report the slowest five with seconds.
+3. Speed: every plan in DONE A1, the two AD cases and the Balanced, basic-math plans of the 5 majors named in C1 finish within 20 seconds on Linux, or returns a specific reason. Report the slowest five with seconds.
 4. Same plan: each of the 12 cases, run twice, gives an identical schedule, and the GitHub (Linux) run matches.
 5. FY03 passes. The 50-unit pair gives a specific reason. Filler and catalogue-limit counts are reported.
 
@@ -130,7 +130,7 @@ PART B - WHAT PEOPLE SEE (form and print view)
 User problem: the plan in ChatGPT and the printed plan look different. Owner rule: "they cannot diverge". Several labels, colours and notes are wrong or missing.
 
 B1. One layout (to-do AO)
-- Both views draw the same HTML from renderPlan (web/plan-view.js 157). The print view wraps it in <div class="document"> (planDocument, 284), and only inside that wrapper do the Round 3b rules apply (lines 110-152): tall page-1 boxes, compact colourless list, majors side by side.
+- Both views draw the same HTML from renderPlan (web/plan-view.js 157). The print view wraps it in <div class="document"> (planDocument, 283), and only inside that wrapper do the Round 3b rules apply (lines 111-153): tall page-1 boxes, compact colourless list, majors side by side.
 - The form (web/planner-widget.js) has no wrapper, so it still shows bordered cards (lines 78-89).
 - Make the form use the same wrapper and rules. The form adds only its own buttons and move/replace controls. Delete the form-only rules this replaces.
 - On screen, .document gets max-width:100% (the fixed 7.9in width applies in print only). Otherwise the form overflows a 760px ChatGPT window, because the form adds 16px padding on each side (planner-widget.js line 7).
