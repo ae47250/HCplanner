@@ -56,9 +56,10 @@ const CASES = [
 const server = spawn(process.env.PYTHON || "python3", ["-c", `
 import sys; sys.path.insert(0, "api")
 from http.server import ThreadingHTTPServer
-import plan, majors
+import plan, majors, requirements
 class R(plan.handler):
     def do_GET(self):
+        if self.path.startswith("/api/requirements"): return requirements.handler.do_GET(self)
         return majors.handler.do_GET(self) if self.path.startswith("/api/majors") else plan.handler.do_GET(self)
 ThreadingHTTPServer(("127.0.0.1", ${PORT}), R).serve_forever()`], { env: { ...process.env, PYTHONHASHSEED: "0" }, stdio: "ignore" });
 for (let i = 0; i < 50; i++) { try { await fetch(`http://127.0.0.1:${PORT}/api/majors`); break; } catch { await new Promise(r => setTimeout(r, 200)); } }
@@ -266,6 +267,13 @@ try {
   const definitions=(await rpc('tools/list',{})).tools, definition=definitions.find(t=>t.name==='plan_major'), form=definitions.find(t=>t.name==='open_planner');
   check(definition._meta.ui.visibility.includes('model')&&definition._meta.ui.visibility.includes('app')&&!definition._meta['openai/visibility'],"plan_major is not open to both model and app");
   check(definition._meta.ui.resourceUri===form._meta.ui.resourceUri&&definition._meta['openai/outputTemplate']===form._meta['openai/outputTemplate'],"chat plan does not have the form as its output screen");
+  const coreTool=definitions.find(t=>t.name==='find_core_courses');check(coreTool?._meta?.ui?.visibility.includes('model')&&coreTool.annotations.readOnlyHint===true&&coreTool.annotations.destructiveHint===false&&coreTool.annotations.openWorldHint===false,'Core lookup annotations or visibility incorrect');
+  const coreCall=async args=>(await rpc('tools/call',{name:'find_core_courses',arguments:args}));
+  const rp=await coreCall({core_area:'RP'}), ths=await coreCall({course:'THS 173'}), rpText=rp.content[0].text;
+  const coreLines=rpText.split('\n').filter(l=>/^[A-Z]+ \d{3} \|/.test(l));check(!rp.isError&&coreLines.length===20&&coreLines.filter(l=>/2026-27: (Fall|Winter|Spring)/.test(l)).length===9,'Core text must expose all 20 courses and nine scheduled courses');
+  check(!ths.isError&&ths.structuredContent.areas.join(',')==='RP'&&JSON.stringify(ths.structuredContent.courses)===JSON.stringify(rp.structuredContent.courses),'Course lookup differs from RP');
+  console.log('CORE LOOKUP RP\n'+rpText+'\nEND CORE LOOKUP RP\nCORE LOOKUP THS 173\n'+ths.content[0].text+'\nEND CORE LOOKUP THS 173');
+  for(const args of [{core_area:'XX'},{course:'ECO 999'},{course:'ECO 221'},{},{core_area:'RP',course:'THS 173'}]){const r=await coreCall(args);check(r.isError&&r.content[0].text.length>40,'Core lookup needs an actionable error');console.log('CORE LOOKUP ERROR',JSON.stringify(args),r.content[0].text);}
   const resource=await rpc('resources/read',{uri:form._meta.ui.resourceUri});
   const formHash=createHash('sha256').update(resource.contents[0].text).digest('hex');
   check(formHash==='cbe3840578189e8f249cbbaaff196aa7d60bff7c911145c52da97846b695f75a','resources/read form bytes changed');

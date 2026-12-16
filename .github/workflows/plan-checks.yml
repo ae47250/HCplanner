@@ -56,6 +56,7 @@ jobs:
               node tests/check_moves.mjs
               python3 tests/check_note_groups.py
               python3 tests/check_labels.py
+              python3 tests/check_core_lookup.py
               sudo apt-get install -y poppler-utils
               python3 tests/check_catalogue.py
               node tests/check_print.mjs
