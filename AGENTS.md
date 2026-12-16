@@ -48,11 +48,12 @@ Running tests:
 - Plain English, written for a 22-year-old college student.
 
 ## The form
-Any change to the form (web/planner-widget.js, web/plan-view.js) changes its fingerprint, and the Hanover Guide portal checks that fingerprint. When the form changes:
-- bump FORM_URI in app/api/mcp/route.js;
-- report the new SHA-256 of the form text.
+The Hanover Guide shows the form exactly as this repository sends it, with no fingerprint check, so a form change reaches the Guide by itself. When the form changes (web/planner-widget.js, web/plan-view.js):
+- bump FORM_URI in app/api/mcp/route.js, because ChatGPT keeps saved copies of the form by that address;
+- keep exactly one <head> tag in the form, because the Guide refuses a form without one;
+- report frame height only with the standard ui/notifications/size-changed message.
 
-The owner's reviewer updates the Guide. Do not edit the Guide repository.
+Do not edit the Guide repository.
 
 ## Report
 Short, plain English. Sections:
