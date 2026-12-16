@@ -20,7 +20,7 @@ Full earlier detail of every item, and all finished work: docs/done.md.
 | H | Engineering BS: language pair stays in Year 2 (class times clash with MAT 122 and PHY 186) | Agust asks the Engineering Director (question 52 in docs/registrar-questions.md) | Decided Dec 16 (Agust): leave the planner as is; waiting on the Director |
 | AG | Does the Registrar's one-shared-course rule govern, or the catalogue? | Agust (Registrar) | Open |
 | 8 | Registrar and department questions (docs/registrar-questions.md) | Agust | On hold |
-| AE | One button fills the Registrar's major and minor declaration forms | Agust gets the minor form, then Codex | Last |
+| AE | One button fills the Registrar's major and minor declaration forms. EconPlanner fills the major form for Economics since Dec 16, 2026 (its `lib/forms/major-declaration.js` holds the form's field names). Before doing it here for every major: the form has a printed Culminating Experience line, and the 2026-27 data marks that course for 41 of 51 majors. Communication's is named in the catalogue (COM 461 or 463) but not marked in its tracks. For Chemistry BA and BS, Data Science, English, Gender Studies, Kinesiology BA and BS and Sports Management the catalogue's requirement sentence does not say which course it is, so the owner or the department must say. | Agust gets the minor form and names those culminating courses, then Codex | Last |
 | 1 | Compare about 10 plans with real MyHanover degree audits | Agust | Not started |
 | 7 | An advisor checks plans for 3-4 majors; a small student pilot | Agust | Not started |
 
