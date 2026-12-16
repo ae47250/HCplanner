@@ -276,7 +276,7 @@ try {
   for(const args of [{core_area:'XX'},{course:'ECO 999'},{course:'ECO 221'},{},{core_area:'RP',course:'THS 173'}]){const r=await coreCall(args);check(r.isError&&r.content[0].text.length>40,'Core lookup needs an actionable error');console.log('CORE LOOKUP ERROR',JSON.stringify(args),r.content[0].text);}
   const resource=await rpc('resources/read',{uri:form._meta.ui.resourceUri});
   const formHash=createHash('sha256').update(resource.contents[0].text).digest('hex');
-  check(formHash==='e5986aa39508b4d7954392adb2bb0fd973eae39c14213f621f82d86d7a4a5c0d','resources/read form bytes changed');
+  check(formHash==='0c3cdfd023b8323e2d356cc76e73bcca11cc3ad440d9a98c31b6486012b2b748','resources/read form bytes changed');
   console.log('PASS unchanged resources/read form SHA-256:',formHash);
   const args={major:'economics-ba',entry_year:2026,math_placement:'calc',minors:['business-minor'],strategy:'balanced'};
   const first=await tool(args);check(!first.isError&&first.structuredContent.checked_by_oracle,"chat's first plan failed its checks");
@@ -312,7 +312,7 @@ try {
   let changed,moved;
   for(const destination of candidates){
     const request={...latest(),edits:[{move_course:'ECO 213',move_term:termKey(destination)}]}, result=await tool(request);
-    if(!result.isError&&result.structuredContent?.checked_by_oracle){changed=request;moved=result;break;}
+    if(!result.isError&&result.structuredContent?.checked_by_oracle){ctx.__candidate=result.structuredContent;if(vm.runInContext('programUnits(__candidate,1)>programUnits(options[1],1)',ctx)){changed=request;moved=result;break;}}
   }
   check(moved,"no different term accepts a checked ECO 213 move");
   const target=changed.edits[0].move_term;
@@ -337,7 +337,7 @@ try {
   checkScreen();
   // Equal-count boundary: use identical checked plans so the display rule must not hide the edited option.
   vm.runInContext('globalThis.originalBalanced=options[0];options[0]=options[1];render();',ctx);
-  check(state().chosen===1&&els.out.innerHTML.includes('Your changes put as many major courses in Year 1 as Balanced.'),'equal-count edited Explore was hidden or its explanation is missing');
+  check(state().chosen===1&&els.out.innerHTML.includes('Your changes put as many major and minor units in Year 1 as Balanced.'),'equal-count edited Explore was hidden or its explanation is missing');
   vm.runInContext('options[0]=originalBalanced;render();',ctx);
   const language=p=>(p.core_groups||[]).filter(g=>g.area==='WL').flatMap(g=>g.courses).map(c=>c.split(' ')[0]).find(c=>['FRE','GER','SPA'].includes(c));
   const originalLanguage=language(state().options[1]);
@@ -380,7 +380,7 @@ try {
   // An unedited duplicate is still rejected, and context describes Balanced after render switches.
   vm.runInContext('options[0]=options[1];optionEdits=[[],[]];chosen=1;render();',ctx);
   check(state().chosen===0,'unedited duplicate Explore was accepted');
-  check(vm.runInContext('screenContext(1)',ctx).startsWith('Not shown: No valid option with fewer major courses in the first planned year was found. On screen: Balanced.'),'fallback context does not identify the displayed Balanced plan');
+  check(vm.runInContext('screenContext(1)',ctx).startsWith('Not shown: No valid option with fewer major and minor units in the first planned year was found. On screen: Balanced.'),'fallback context does not identify the displayed Balanced plan');
   console.log(`PASS  Explore chat move: ECO 213 shown in Winter Year 2, exact screen context, explanation, and ${originalLanguage} retained through two regenerations`);
   await application.ontoolresult({isError:true,structuredContent:{error:'Synthetic course-move conflict'}});
   check(els.out.innerHTML.includes('Synthetic course-move conflict')&&!els.out.innerHTML.includes('Could not load majors'),"chat planning failure was mislabeled as a majors-loading failure");

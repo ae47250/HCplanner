@@ -11,7 +11,7 @@ on:
         description: Round 4 sample, final full suite, or all majors
         default: sample
         type: choice
-        options: [sample, generated, full, all-majors, moves]
+        options: [sample, generated, full, all-majors, moves, exhaustive]
 
 concurrency:
   group: plan-checks-${{ github.event.pull_request.number || github.ref }}-${{ inputs.round4_suite || 'pr' }}
@@ -41,7 +41,7 @@ jobs:
           name: round4-sample
           path: results/round4-sample.json
   checks:
-    if: (github.event_name == 'pull_request' && github.head_ref != 'codex/round4') || inputs.round4_suite == 'full'
+    if: github.event_name == 'pull_request' || inputs.round4_suite == 'full'
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -192,7 +192,7 @@ jobs:
           path: results/generated/
 
   exhaustive-moves:
-    if: github.event_name == 'workflow_dispatch' && inputs.round4_suite == 'full'
+    if: github.event_name == 'workflow_dispatch' && inputs.round4_suite == 'exhaustive'
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:

@@ -238,12 +238,16 @@ function screenContext(requested) {
   const positions=courses.map(c=>{const t=(p.terms||[]).find(t=>(t.courses||[]).includes(c));return t?` ${c} is in ${t.kind} Year ${t.year}.`:` ${c} is not in a term.`;}).join("");
   return `${chosen!==requested?`Not shown: ${(exploreProblem(optionEdits[1])||"The requested option is not selected").replace(/\.$/,"")}. `:""}On screen: ${chosen?"Explore":"Balanced"}.${positions}\n${p.change_text||""}\n${p.plan_text||""}${planContext()}`;
 }
+function programUnits(p,year) {
+  const codes=new Set((p.programs||[]).filter(pr=>pr.role.startsWith("M")).flatMap(pr=>pr.groups||[]).flatMap(g=>g.courses||[]));
+  return (p.terms||[]).filter(t=>t.year===year).flatMap(t=>t.courses||[]).reduce((sum,c)=>{const base=c.replace(/ \(\d+\/\d+\)$/,""), pieces=c.match(/ \(\d+\/(\d+)\)$/);return sum+(codes.has(base)?(p.course_units?.[base]??1)/(pieces&&/ 9\d\d$/.test(base)?Number(pieces[1]):1):0);},0);
+}
 function optionSummary(p) {
   if (p.error) return esc(p.error);
-  const major=new Set((p.programs||[]).filter(pr=>pr.role==="M1"||pr.role==="M2").flatMap(pr=>pr.groups||[]).flatMap(g=>g.courses||[]));
+  const major=new Set((p.programs||[]).filter(pr=>pr.role.startsWith("M")).flatMap(pr=>pr.groups||[]).flatMap(g=>g.courses||[]));
   const core=new Set((p.core_groups||[]).flatMap(g=>g.courses||[]).filter(c=>!major.has(c)));
   const choices=(p.terms||[]).reduce((n,t)=>n+(t.free||0),0);
-  const years=[1,2,3,4].map(y=>{const ts=(p.terms||[]).filter(t=>t.year===y), courses=ts.flatMap(t=>t.courses||[]).map(c=>c.replace(/ \(\d+\/\d+\)$/,"")), m=courses.filter(c=>major.has(c)).length, k=courses.filter(c=>core.has(c)).length, o=courses.length-m-k, f=ts.reduce((n,t)=>n+(t.free||0),0);return `Year ${y}: ${m} major course${m===1?"":"s"}${k?` · ${k} Core course${k===1?"":"s"}`:""}${o?` · ${o} other course${o===1?"":"s"}`:""}${f?` · ${f} choice course${f===1?"":"s"}`:""}`;});
+  const years=[1,2,3,4].map(y=>{const ts=(p.terms||[]).filter(t=>t.year===y), courses=ts.flatMap(t=>t.courses||[]).map(c=>c.replace(/ \(\d+\/\d+\)$/,"")), m=programUnits(p,y), k=courses.filter(c=>core.has(c)).length, o=courses.length-courses.filter(c=>major.has(c)).length-k, f=ts.reduce((n,t)=>n+(t.free||0),0);return `Year ${y}: ${m} major and minor units${k?` · ${k} Core course${k===1?"":"s"}`:""}${o?` · ${o} other course${o===1?"":"s"}`:""}${f?` · ${f} choice course${f===1?"":"s"}`:""}`;});
   const total=p.free_courses<0?`${-p.free_courses} unit${p.free_courses===-1?"":"s"} over 35`:`${choices} course${choices===1?"":"s"} of your choice (${p.free_courses} unit${p.free_courses===1?"":"s"} to reach 35)`;
   return `${esc(total)}<br>${years.map(esc).join("<br>")}`;
 }
@@ -253,8 +257,8 @@ function exploreProblem(edits=[]) {
   const years=(balanced.terms||[]).filter(t=>t.year).map(t=>t.year);
   const first=Math.min(...years);
   if(!Number.isFinite(first)||first>=3)return "Explore the Major is available only when planning from Year 1 or 2.";
-  const count=p=>{const codes=new Set((p.programs||[]).filter(pr=>pr.role==="M1"||pr.role==="M2").flatMap(pr=>pr.groups||[]).flatMap(g=>g.courses||[]));return (p.terms||[]).filter(t=>t.year===first).flatMap(t=>t.courses||[]).filter(c=>codes.has(c.replace(/ \(\d+\/\d+\)$/,""))).length;};
-  if(!edits.length&&count(explore)>=count(balanced))return "No valid option with fewer major courses in the first planned year was found.";
+  const count=p=>programUnits(p,first);
+  if(!edits.length&&count(explore)>=count(balanced))return "No valid option with fewer major and minor units in the first planned year was found.";
   if(!edits.length&&JSON.stringify(balanced.terms)===JSON.stringify(explore.terms))return "No distinct Explore plan was found.";
   return null;
 }
@@ -267,7 +271,7 @@ function render() {
   showForm(false);
   $("edit").onclick=e=>{e.preventDefault();showForm(true);};
   const labels=["Balanced", "Explore the major"];
-  const cards=options.map((p,i)=>{const error=p.error||(i===1&&exploreError), description=i?"Plans fewer major classes this year than Balanced. Classes that need another class first are scheduled later.":(p.terms||[]).length>2?"Spreads the required classes you still need across the years before you graduate.":"";return `<div class="option-panel"><button class="option ${i===chosen?"active":""}" data-option="${i}" ${error?"disabled":""}><strong>${labels[i]}</strong><span>${error?esc(error):`${description?`${esc(description)}<br>`:""}${optionSummary(p)}`}</span></button><button type="button" class="regenerate" data-regen="${i}" aria-label="Regenerate ${labels[i]} plan" ${error||!scheduleSignature(p).length||optionBusy[i]||optionHistory[i].length+regenRejected[i].length>=12?"disabled":""}>Regenerate plan</button>${i===1&&optionEdits[1].length&&(options[0].terms||[]).some(t=>t.year===1)&&exploreProblem([])?.startsWith("No valid option with fewer")?`<p class="muted">Your changes put as many major courses in Year 1 as Balanced.</p>`:""}${optionEdits[i].length?`<label class="keep-edits"><input type="checkbox" data-keep-edits="${i}" ${keepEdits[i]?"checked":""} ${optionBusy[i]?"disabled":""}>Keep my changed courses</label>`:""}<span class="regen-status" role="status">${esc(regenMessage[i])}</span></div>`;}).join("");
+  const cards=options.map((p,i)=>{const error=p.error||(i===1&&exploreError), description=i?"Plans fewer major and minor units this year than Balanced. Classes that need another class first are scheduled later.":(p.terms||[]).length>2?"Spreads the required classes you still need across the years before you graduate.":"";return `<div class="option-panel"><button class="option ${i===chosen?"active":""}" data-option="${i}" ${error?"disabled":""}><strong>${labels[i]}</strong><span>${error?esc(error):`${description?`${esc(description)}<br>`:""}${optionSummary(p)}`}</span></button><button type="button" class="regenerate" data-regen="${i}" aria-label="Regenerate ${labels[i]} plan" ${error||!scheduleSignature(p).length||optionBusy[i]||optionHistory[i].length+regenRejected[i].length>=12?"disabled":""}>Regenerate plan</button>${i===1&&optionEdits[1].length&&(options[0].terms||[]).some(t=>t.year===1)&&exploreProblem([])?.startsWith("No valid option with fewer")?`<p class="muted">Your changes put as many major and minor units in Year 1 as Balanced.</p>`:""}${optionEdits[i].length?`<label class="keep-edits"><input type="checkbox" data-keep-edits="${i}" ${keepEdits[i]?"checked":""} ${optionBusy[i]?"disabled":""}>Keep my changed courses</label>`:""}<span class="regen-status" role="status">${esc(regenMessage[i])}</span></div>`;}).join("");
   $("out").innerHTML=`<h2>Compare your plans</h2><div class="options">${cards}</div><p class="muted">Both options use the same academic requirements. Choose one to inspect, edit or print.</p><div class="toolbar"><button id="export-plan">Open print / PDF view</button><span id="export-status" role="status"></span></div>`+`<div class="document">${renderPlan(d,{...baseArgs,strategy:chosen?"explore":"balanced"},true)}</div>`;
   document.fonts?.ready.then(sizeDocument);
   root.querySelectorAll("[data-option]").forEach(b=>b.onclick=async()=>{chosen=Number(b.dataset.option);render();await app.updateModelContext({content:[{type:"text",text:`The student selected ${chosen?"Explore":"Balanced"}. The plan on screen reads:\n${options[chosen].plan_text||""}${planContext()}`}]}).catch(()=>{});});
