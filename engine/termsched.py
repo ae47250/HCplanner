@@ -682,7 +682,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     tie = pulp.lpSum((len(ordered)-i) * (t+1)**2 * z[c,t] for i,c in enumerate(ordered) for t in T)
     full_objective += (1e-6 if baseline else 1e-3) * tie / (144 * len(ordered)**2)
     early100 = [z[c, t] for c in courses if c != "FY 101" and not lesson(c) and int(re.search(r"\d{3}", c).group()[0]) == 1 for t in T if terms[t][1] >= 2]
-    solver = pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0)
+    solver = pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=10000)
     if isinstance(program_spread, (int, float)): P += pulp.lpSum(early100) == 0  # spreading never creates a late introductory course
     priorities = []
     if early100: priorities.append(pulp.lpSum(early100))  # catalogue placement before annual pacing and term shapes

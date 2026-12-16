@@ -34,6 +34,8 @@ if __name__=='__main__':
     for name,args in cases():
         if os.environ.get('HC_ROUND4_ONLY') and not any(name.startswith(p) for p in os.environ['HC_ROUND4_ONLY'].split(',')): continue
         r=measure(args)
+        if '--speed' in sys.argv and r['seconds']>20: failures.append(name+': exceeded 20 seconds')
+        if '--speed' in sys.argv and r['status']!=200 and ('search' not in r['body'].get('error','').lower() or not any(w in r['body']['error'].lower() for w in ('remove','choose','advisor'))): failures.append(name+': no specific search explanation and alternative')
         if name.startswith('spread-'):
             again=measure(args); r['repeat_identical']=r['schedule']==again['schedule']
             if r['status']!=200 or not r['schedule']: failures.append(name+': '+str(r['body'].get('error','no schedule')))

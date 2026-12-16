@@ -19,7 +19,7 @@ Assumptions (switchable, all labelled in output):
   Tie-break: when two plans use the same units, prefer courses with no catalogue conflict.
 Usage: python3 engine/optimize.py data/2026-27/majors/economics-ba.json
 """
-import json, sys, re, pulp
+import json, sys, re, pulp, time
 BASELINE = dict(item.split("@") for item in json.loads(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--current-schedule=")), "[]")))
 
 # --- Second look at late 100-level Core courses (Dec 3 2026) -----------------------------------------------------------
@@ -30,12 +30,14 @@ BASELINE = dict(item.split("@") for item in json.loads(next((a.split("=", 1)[1] 
 # penalties). A variant replaces the plan in hand only if it has the same free units and a lower warning cost (_cost).
 if "--inner" not in sys.argv:
     import subprocess, os, shutil, tempfile
+    _deadline = time.monotonic() + float(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--budget=")), "18"))
     def _run(extra, pj=None):
         args = [a_ for a_ in sys.argv[1:] if not (pj and a_.startswith("--plan-json="))] + (["--plan-json=" + pj] if pj else [])
-        try:  # a variant gets 12 seconds (most take under 4; with two majors the term placer can need a minute); the first run has no limit
-            return subprocess.run([sys.executable, sys.argv[0]] + args + ["--inner"] + extra, capture_output=True, text=True, timeout=12 if extra else None)
-        except subprocess.TimeoutExpired:
-            return subprocess.CompletedProcess([], 124, "", "variant timed out")
+        try:  # clock exhaustion returns an error; it never selects a different plan
+            return subprocess.run([sys.executable, sys.argv[0]] + args + ["--inner"] + extra, capture_output=True, text=True, timeout=max(.01, _deadline-time.monotonic()))
+        except subprocess.TimeoutExpired as e:
+            sys.stdout.write((e.stdout or b"").decode() if isinstance(e.stdout, bytes) else (e.stdout or ""))
+            sys.stderr.write("HC_SEARCH_LIMIT: term search did not finish within the request budget"); sys.exit(124)
     def _score(r_):  # scored on the notes as written before they are grouped and merged (the inner run sends them on stderr)
         raw = next((l_[9:] for l_ in r_.stderr.split("\n") if l_.startswith("RAWNOTES ")), "")
         out = (r_.stdout.split("\nADVISOR NOTES\n")[0] if raw else r_.stdout) + "\n" + "\n".join(json.loads(raw) if raw else [])  # each note counted once
@@ -52,15 +54,13 @@ if "--inner" not in sys.argv:
     def _cost(sc):  # lower is better: schedule and catalogue warnings weigh 3, a late 100-level course or an off-year placement 1
         w = sc["worse"]
         return 3 * (w[0] + sum(w[2:])) + w[1] + sc["late"]
-    import time
     _r = _run([])
-    _t0 = time.time()
     _s = _score(_r) if _r.returncode == 0 else None
-    if _s and _s["plan"] and _cost(_s) and "--no-second-look" not in sys.argv:  # the site's "if the answer is no" run needs only the free-class count and fit, which the variants never change: skip them (Dec 7 2026)
+    if _s and _s["plan"] and _s["late"] and _cost(_s) and "--no-second-look" not in sys.argv:  # the free-class count is preserved; course choices, warnings and four-year fit may change
         _first, _best_extra, _tried = _s, [], set()
         def _try(extra):
             global _r, _s, _best_extra
-            if tuple(extra) in _tried: return False
+            if tuple(extra) in _tried or len(_tried) >= 4: return False
             _tried.add(tuple(extra))
             _tmp = tempfile.mktemp(suffix=".json") if _pj else None
             _r2 = _run(extra, _tmp)
@@ -73,18 +73,18 @@ if "--inner" not in sys.argv:
         _try(["--single-year-ok"])  # without the preference for free choices that ran in both schedule years
         _base, _late = [e_ for e_ in _best_extra if e_ == "--single-year-ok"], _s["late"]
         # ask for that many fewer; if that cannot be had, ask for fewer than that; if it can and warnings remain, ask for more
-        # (other choices shift, so the exact number is often not the best). Four tries at most, each limited to 5 seconds.
+        # Other choices shift too. Four variants at most, with fixed solver-node limits.
         _n, _step, _tries = _late, 0, 0
-        while _late and 0 < _n <= _late + 3 and _tries < 4 and _cost(_s) and time.time() - _t0 < 25:  # 25 seconds in all for variants
+        while _late and 0 < _n <= _late + 3 and _tries < 4 and _cost(_s) and len(_tried) < 4:  # fixed work count, independent of server load
             _ok = _try(_base + [f"--fewer-free-100={_n}"]); _tries += 1
             if _step == 0: _step = 1 if _ok else -1
             elif (_step == 1) != _ok: break  # going up and it failed, or going down and it worked: done
             _n += _step
-        # then every other count, with and without the single-year preference, while warnings remain and time allows (Dec 4 2026:
+        # then other counts, with and without the single-year preference, within the same four-attempt limit (Dec 4 2026:
         # the stepping above missed the plan with no late 100-level course whenever an unrelated change moved its starting point)
         for _b in ([], ["--single-year-ok"]):
             for _n in range(1, _late + 4):
-                if _late and _cost(_s) and time.time() - _t0 < 25: _try(_b + [f"--fewer-free-100={_n}"])
+                if _late and _cost(_s) and len(_tried) < 4: _try(_b + [f"--fewer-free-100={_n}"])
     sys.stdout.write(_r.stdout); sys.stderr.write("\n".join(l_ for l_ in _r.stderr.split("\n") if not l_.startswith("RAWNOTES "))); sys.exit(_r.returncode)
 
 CORE = json.load(open("data/2026-27/core-map.json"))["courses"]
@@ -804,7 +804,7 @@ if not major.get("no_term_plan"):
         P += pulp.lpSum(units(c) * x[c] for c in universe if not _may_ok(c) and c not in DONE_SET) - _SEEN_IN_MAY <= 4 * _fw_left - _rep + OVER
     P.setObjective(P.objective + 100 * OVER)
 
-P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1))  # threads=1: same plan on every machine; gapRel=0: solve to the true best, so the small tie-breaks are honoured
+P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=10000))  # threads=1: same plan on every machine; gapRel=0: solve to the true best, so the small tie-breaks are honoured
 if pulp.LpStatus[P.status] != "Optimal" and DROPPED and "--keep-hard" not in sys.argv:
     # leaving those courses out made the plan impossible (e.g. Nursing needs APHY 201 because KIP 230 clashes with KIP 162):
     # plan again with them allowed; they are then flagged in the notes
@@ -813,7 +813,7 @@ if pulp.LpStatus[P.status] != "Optimal" and DROPPED and "--keep-hard" not in sys
 if pulp.LpStatus[P.status] != "Optimal" and SCHED_CONS:  # the 2026-27 schedule made it impossible: find out why, and say so
     for n_ in SCHED_CONS: del P.constraints[n_]
     P.setObjective(P.objective + 100 * pulp.lpSum(x[c] for c in SCHED_WHY))  # use a blocked course only when nothing else can fill its place
-    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1))
+    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=10000))
     if pulp.LpStatus[P.status] == "Optimal":
         why_ = [f"{c} ({SCHED_WHY[c]})" for c in universe if c in SCHED_WHY and x[c].value() > 0.5]
         for S_ in sorted({n_[len("sched_room_"):] for n_ in SCHED_CONS if n_.startswith("sched_room_")}, key=len):
@@ -834,7 +834,7 @@ if _FEWER:  # see "Second look at late 100-level Core courses" at the top
     # exactly this many fewer, or stop: the outer pass asks for each number in turn, so nothing is gained by trying fewer here.
     # 5 seconds at most: with two majors this search can take a minute (Education Studies with Business), and the site allows 55.
     P += pulp.lpSum(x[c] for c in _F100) <= _cur - _FEWER, "fewer100"
-    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, timeLimit=5))
+    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, mip_max_nodes=1000))
     if pulp.LpStatus[P.status] != "Optimal" or P.sol_status != pulp.LpSolutionOptimal: sys.exit(3)  # the outer pass keeps the plan it has
 _AVOID = []
 if "--same-courses" not in sys.argv:
@@ -844,16 +844,16 @@ if "--same-courses" not in sys.argv:
 if _AVOID and any(all(x[c].value() > 0.5 for c in cs) for cs in _AVOID):
     P += P.objective <= pulp.value(P.objective) + 0.05, "regen_cost"
     for j, cs in enumerate(_AVOID): P += pulp.lpSum(x[c] for c in cs) <= len(cs) - 1, f"regen_{j}"
-    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, timeLimit=5))
+    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, mip_max_nodes=1000))
     if pulp.LpStatus[P.status] != "Optimal" or P.sol_status != pulp.LpSolutionOptimal:
         if _FEWER or "--single-year-ok" in sys.argv: sys.exit(3)
         for name in ["regen_cost", *(f"regen_{j}" for j in range(len(_AVOID)))]: del P.constraints[name]
-        P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1))
+        P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=10000))
         assert pulp.LpStatus[P.status] == "Optimal" and P.sol_status == pulp.LpSolutionOptimal
 if BASELINE:
     P += P.objective <= pulp.value(P.objective) + 0.05, "edit_cost"
     P.setObjective(pulp.lpSum(1 - x[c] for c in {re.sub(r" \(\d+/\d+\)$", "", c) for c in BASELINE} if c in x and c not in DONE_SET))
-    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1))
+    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=10000))
     assert pulp.LpStatus[P.status] == "Optimal"
 taken = [c for c in universe if x[c].value() > 0.5]
 # a course taken more than once (e.g. a 0.25-unit seminar for two terms) adds its extra units
@@ -912,7 +912,7 @@ print(f"{'course':10} {'units':5} {'counts toward (major or minor)':36} Knowledg
 for c, u, ms, ks, sk, conf in sorted(rows, key=lambda r: (not r[2], r[0])):
     print(f"{c:10} {u:<5} {','.join(ms)[:35]:36} {','.join('SM/SL' if k_ == 'SMSL' else k_ for k_ in ks):10} {','.join(sk):17} {','.join(conf)}")
 NOTMOD = len(major.get("unparsed", []))
-print(f"units used = {used:g}" + (" (incl. First-Year Seminar 0.5)" if FY_U else " (First-Year Seminar waived)") + f"   FREE COURSES = {35 - used:g}" + (f"  (AT MOST: {NOTMOD} requirement line(s) of this major are NOT modelled - see ADVISOR NOTES)" if NOTMOD else ""))
+print(f"units used = {used:g}" + (" (incl. First-Year Seminar 0.5)" if FY_U else " (First-Year Seminar waived)") + f"   FREE COURSES = {35 - used:g}" + (f"  (AT MOST: {NOTMOD} requirement line(s) of this major are NOT modelled - see ADVISOR NOTES)" if NOTMOD else ""), flush=True)
 
 _TERM_TOTALS = []  # (units shown, normal load) of each printed term
 LOAD_OUT = {}  # the terms that need the advisor's approval and the terms that cost extra tuition, written by the pass that found the plan
@@ -1080,6 +1080,7 @@ AREA_NAME = {"LA": "Literary and Artistic Perspectives (LA)", "HS": "Historical 
              "WL": "World Languages (WL)", "W1": "first-level Writing (W1)", "W2": "second-level Writing (W2)", "S": "Speaking (S)",
              "CP": "Cultural Perspectives (CP)", "QL": "Quantitative Literacy (QL)", "HW": "Health and Wellness (HW)"}  # catalogue PDF p.28 Core list
 notes = []
+if used > 35: notes.append(f"MORE THAN 35 UNITS: Your selected programs need {used:g} units, {used-35:g} more than the 35-unit degree minimum. Remove a minor to reduce the required units, or ask your advisor about overload approval, summer courses or a later graduation term.")
 if START % 3 == 2:
     from plan_text import WINTER_LOAD_NOTE
     notes.append("WINTER LOAD UNKNOWN: " + WINTER_LOAD_NOTE)

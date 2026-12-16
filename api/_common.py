@@ -307,10 +307,20 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     import tempfile, uuid
     plan_json = os.path.join(tempfile.gettempdir(), f"hcplan-{uuid.uuid4().hex}.json")  # one file per request: two identical requests at once must not share it
     cmd.append(f"--plan-json={plan_json}")
+    cmd.append(f"--budget={max(.1, 18 - (time.time() - _t0))}")
+    def search_timeout(output="", work_limit=False):
+        names = [spec["name"]] + ([spec2["name"]] if spec2 else []) + [json.load(open(MINORS[m]))["name"] for m in minors]
+        total = re.search(r"units used = ([\d.]+)", output)
+        extra = f" These programs need {float(total[1]):g} units, {float(total[1])-35:g} more than the 35-unit degree minimum." if total and float(total[1])>35 else ""
+        limit = "the fixed search-work limit" if work_limit else "the 18-second request budget"
+        return 504, {"error": "The term search for " + " + ".join(names) + " reached " + limit + " before it could verify a timetable." + extra + " " + ("Remove one minor and plan again, or ask your advisor about a summer course or a later graduation term." if minors else "Try one major at a time, or ask your advisor to check a summer course or later graduation term.")}
+
     try:
-        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=max(1, min(55, 57 - (time.time() - _t0))), env={**os.environ, "PYTHONHASHSEED": "0"})  # same inputs -> same plan every time
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=max(1, min(19, 19 - (time.time() - _t0))), env={**os.environ, "PYTHONHASHSEED": "0"})  # same inputs -> same plan every time
     except subprocess.TimeoutExpired:
-        return 504, {"error": "The planner took too long for this major. Try again."}
+        return search_timeout()
+    if r.returncode == 124 or "HC_SEARCH_LIMIT:" in r.stderr: return search_timeout(r.stdout)
+    if "HighsModelStatus.kSolutionLimit" in r.stderr: return search_timeout(r.stdout, work_limit=True)
     m = re.search(r"units used = ([\d.]+).*FREE COURSES = ([\d.-]+)", r.stdout)
     if m and r.returncode != 0:  # the engine stopped part-way: the plan text would be cut off (no notes), so it is not shown
         return 500, {"error": "The planner stopped before finishing this plan. Please tell your advisor or try another choice.", "detail": r.stderr.strip().split("\n")[-1][:200]}
@@ -405,7 +415,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
                                           + (f"{f3:g} elective units instead of {free_now:g}" if f3 >= 0 else f"no elective units (it would need {-f3:g} more than the 35), instead of {free_now:g}")
                                           + ("" if b3["over_four_years"] == 0 and not ((b3.get("unplaced") or {}).get("required_units") or (b3.get("unplaced") or {}).get("free_units")) else ", and it would not fit in four years at a normal load") + ".")
         else:  # the other reading's run failed or ran out of time: say so instead of leaving the question without a number
-            plan_text = plan_text.replace(_gap, _gap + " The number for that case could not be calculated just now; ask again, or ask your advisor.")
+            plan_text = plan_text.replace(_gap, _gap + " The alternative Core reading could not be checked within the remaining 18-second request budget; ask your advisor to check that reading separately.")
     if (free_now < 0 or over_now > 0) and not major_knowledge_overlap and not _inner:
         # the cautious reading does not fit: also show what happens if the Registrar lets courses count for both
         st2, b2 = run_plan(major, track, math, True, multi_knowledge, entry_year, schedule, hs_language, minors, certificate,
