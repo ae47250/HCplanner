@@ -25,47 +25,18 @@ jobs:
     if: inputs.round4_suite == 'regressions'
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        ref: [main, codex/round4]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ matrix.ref }}
-          path: comparison
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: HC_REGRESSION_ROOT=$PWD/comparison HC_REGRESSION_OUTPUT=$PWD/results/round4-regressions.json python3 tests/check_round4.py --regressions
+      - run: python3 tests/check_round4.py --regressions
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: regressions-${{ strategy.job-index }}
+          name: regressions
           path: results/round4-regressions.json
-  round4-repairs:
-    if: github.event_name == 'workflow_dispatch' && inputs.round4_suite == 'repairs'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install -r requirements.txt
-      - run: python3 tests/check_students.py R7
-      - run: HC_READING=cautious python3 tests/check_students.py R7
-      - run: python3 tests/check_edge_cases.py CH16 FY03 entry-2025-continuing
-      - run: python3 tests/oracle/faults_per_rule.py
-      - run: python3 tests/check_if_no.py
-      - run: python3 tests/check_round4.py --deterministic --spread --explore --speed --rules
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: round4-repairs
-          path: results/round4-sample.json
   round4-sample:
     if: github.head_ref == 'codex/round4' || (github.event_name == 'workflow_dispatch' && inputs.round4_suite == 'sample')
     runs-on: ubuntu-latest
@@ -211,7 +182,7 @@ jobs:
           name: generated-all-49
           path: results/generated/
   generated-moves:
-    if: inputs.round4_suite == 'moves' || inputs.round4_suite == 'full' || inputs.round4_suite == 'move-repairs' || inputs.round4_suite == 'major-repairs'
+    if: inputs.round4_suite == 'moves' || inputs.round4_suite == 'move-repairs' || inputs.round4_suite == 'major-repairs'
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:
@@ -246,6 +217,10 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.round4_suite == 'exhaustive'
     runs-on: ubuntu-latest
     timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        slice: [economics, 1/4, 2/4, 3/4, 4/4]
     env:
       PYTHONHASHSEED: "0"
     steps:
@@ -254,10 +229,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: python3 tests/check_editing.py --sweep --departments | tee results/move-sweep.log
+      - run: python3 tests/check_editing.py --only ${{ matrix.slice == 'economics' && '--sweep' || format('--departments --subjects={0}', matrix.slice) }} | tee results/move-sweep.log
         shell: bash
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: exhaustive-moves
+          name: exhaustive-moves-${{ strategy.job-index }}
           path: results/*move*

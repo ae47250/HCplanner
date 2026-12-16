@@ -494,15 +494,15 @@ in_cert = {c: pulp.lpSum(v for (cc, _), v in CM.items() if cc == c) for c in uni
 _major_required = {c for s_ in major["slots"] if s_["type"] == "all" for c in s_["courses"]}
 EXTRA_MINOR = []  # per minor: extra courses added only to meet the 3-unique rule
 _twin_depts = lambda c: {dept(c)} | {dept(o) for p in CROSS if c in p for o in p}  # one course under two codes is in both departments
-for i, mn in enumerate(MINORS):
-    mine = {cc for (cc, _) in MM[i]}
+for i, mn in enumerate([*MINORS, {**major, "is_major": True}] if MINORS else []):
+    own = in_minor[i] if i < len(MINORS) else in_major
+    others = [v for j,v in enumerate([*in_minor, in_major]) if j != i]
+    mine = {cc for (cc, _) in (MM[i] if i < len(MINORS) else m)}
     uq = {}
     for c in mine:
         uq[c] = pulp.LpVariable(f"uq_{i}_{universe.index(c)}", cat="Binary")
-        P += uq[c] <= in_minor[i][c]
-        P += uq[c] <= 1 - in_major[c]
-        for j in range(len(MINORS)):
-            if j != i: P += uq[c] <= 1 - in_minor[j][c]
+        P += uq[c] <= own[c]
+        for other in others: P += uq[c] <= 1 - other[c]
     # catalogue p.12: if a minor overlaps too much, the student "will be expected to complete sufficient extra coursework";
     # extra courses come from the minor's own departments and count only for the minor
     mdepts = {d_ for s_ in mn["slots"] for d_ in (s_.get("departments") or ([s_["department"]] if s_.get("department") else []))}
@@ -515,12 +515,10 @@ for i, mn in enumerate(MINORS):
                 and (CATALOGUE_COURSES.get(c) or {}).get("title") and not GENERIC_CHOICE.search(CATALOGUE_COURSES[c]["title"]):
             ex[c] = pulp.LpVariable(f"ex_{i}_{universe.index(c)}", cat="Binary")
             P += ex[c] <= x[c]
-            P += ex[c] <= 1 - in_minor[i][c]
-            P += ex[c] <= 1 - in_major[c]
-            for j in range(len(MINORS)):
-                if j != i: P += ex[c] <= 1 - in_minor[j][c]
+            for other in [own, *others]: P += ex[c] <= 1 - other[c]
     EXTRA_MINOR.append(ex)
-    P += pulp.lpSum(uq.values()) + pulp.lpSum(ex.values()) + sum(1 for ph in PH.values() if ph["program"] == mn["id"]) >= (7 if mn.get("is_major") else 3)  # unnamed courses of this program are its own
+    count = pulp.lpSum(uq.values()) + pulp.lpSum(ex.values()) + sum(1 for ph in PH.values() if ph["program"] == mn["id"])
+    P += count >= (7 if mn.get("is_major") else 3)
     if mn.get("max_shared") is not None:  # the minor's own limit; courses the major itself requires do not count against it
         sh = []
         for c in mine:
@@ -532,17 +530,7 @@ for i, mn in enumerate(MINORS):
                     if j != i: P += v_ >= in_minor[i][c] + in_minor[j][c] - 1
             sh.append(v_)
         P += pulp.lpSum(sh) <= mn["max_shared"]
-# Completing Multiple Programs (catalogue p.12): "At least 7 courses for a major and 3 courses for a minor must be unique."
-# With minors, at least 7 of the major's courses must be used by no minor (GPT audit Dec 1 2026: History with Asian
-# Studies and Race and Ethnic Studies gave 6). Unnamed major courses are the major's own.
-if MINORS:
-    _uqm = []
-    for c in {cc for (cc, _) in m}:
-        v_ = pulp.LpVariable(f"uqM_{universe.index(c)}", cat="Binary")
-        P += v_ <= in_major[c]
-        for j in range(len(MINORS)): P += v_ <= 1 - in_minor[j][c]
-        _uqm.append(v_)
-    P += pulp.lpSum(_uqm) + sum(1 for ph in PH.values() if ph["program"] == major.get("id")) >= 7
+EXTRA_MAJOR = EXTRA_MINOR.pop() if MINORS else {}
 # Tie-breaks among equally good choices (tiny weights: they never change the number of units used):
 #  - prefer courses the major's catalogue entry lists as "Recommended" (data/2026-27/major-recommended.json);
 #  - avoid filling a major slot with a course offered only in the one-course May term (advisor preference, Nov 2026).
@@ -568,7 +556,7 @@ _SCH = json.load(open("data/2026-27/schedule.json"))
 _S25, _S26 = _SCH["terms"]["2025-26"], _SCH["terms"]["2026-27"]
 def _real(c): return bool(re.search(r"\d{3}", c)) and int(re.search(r"\d{3}", c).group()) < 900
 UNRUN = {c for c in universe if _real(c) and c not in _S25 and c not in _S26 and c not in DONE_SET and c not in _AWAY}
-P.setObjective(P.objective + 1.1 * pulp.lpSum(x[c] for c in UNRUN) + .006 * pulp.lpSum(v for ex in EXTRA_MINOR for c,v in ex.items() if c not in _S25 or c not in _S26))
+P.setObjective(P.objective + 1.1 * pulp.lpSum(x[c] for c in UNRUN) + .006 * pulp.lpSum(v for ex in [*EXTRA_MINOR, EXTRA_MAJOR] for c,v in ex.items() if c not in _S25 or c not in _S26))
 # tie-break: for a free choice (no program names it), prefer a course that ran in both schedule years over one that ran in
 # only one, which may run every other year and can land in its off year (Dec 3 2026: off-year placements rose when the Core
 # examples changed). 0.006: above the other tie-breaks, far below a quarter unit.
@@ -640,7 +628,7 @@ if not major.get("no_term_plan") and _left and all(_ENTRY0 + t_ // 3 == 2026 for
 
 
 for c in universe:
-    vs_ = [ex[c] for ex in EXTRA_MINOR if c in ex]
+    vs_ = [ex[c] for ex in [*EXTRA_MINOR, EXTRA_MAJOR] if c in ex]
     if len(vs_) > 1: P += pulp.lpSum(vs_) <= 1
 # (4) at most one of the interchangeable intro statistics courses unless a program needs more (tie-break, never changes units)
 _STATS = [c for c in ("MAT 217", "PSY 217", "ECO 257") if c in x]
@@ -662,7 +650,7 @@ for (c, a), v in k.items():
         P += v + in_major[c] <= 1
         for im in in_minor: P += v + im[c] <= 1  # same cautious rule for minor courses
         if CERT: P += v + in_cert[c] <= 1  # and for certificate courses (planner judgement; the catalogue is silent)
-        for ex in EXTRA_MINOR:
+        for ex in [*EXTRA_MINOR, EXTRA_MAJOR]:
             if c in ex: P += v + ex[c] <= 1
 for c in universe:  # A2
     if A2: P += pulp.lpSum(v for (cc, _), v in k.items() if cc == c) <= 1
@@ -887,6 +875,7 @@ for c in taken:
     for i_, mn in enumerate(MINORS):
         lab_ = {sl["id"]: sl.get("label", sl["id"]) for sl in mn["slots"]}
         ms += [f"{_kind(mn)} {mn['name']}: {lab_.get(s, s)}" for (cc, s), v in MM[i_].items() if cc == c and v.value() > 0.5]
+    if c in EXTRA_MAJOR and EXTRA_MAJOR[c].value() > .5: ms.append("major: extra course so 7 count only for this major (catalogue p.12)")
     for i_, mn in enumerate(MINORS):
         if c in EXTRA_MINOR[i_] and EXTRA_MINOR[i_][c].value() > 0.5:
             ms.append(f"{_kind(mn)} {mn['name']}: extra course so {7 if mn.get('is_major') else 3} count only for this {_kind(mn)} (catalogue p.12)")
@@ -974,7 +963,7 @@ elif major.get("no_term_plan"): print("\n(No term plan: this pathway has its own
 if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     from termsched import schedule as _schedule
     ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
-    _major_set = [c for c in taken if sum(v.value() for (cc, _), v in list(m.items()) + [item for alloc in MM for item in alloc.items()] if cc == c) > 0.5 or c in PH and PH[c]["program"] in {major["id"], *(mn["id"] for mn in MINORS)} or any(c in ex and ex[c].value() > .5 for ex in EXTRA_MINOR)]  # all major and minor courses, including extras
+    _major_set = [c for c in taken if sum(v.value() for (cc, _), v in list(m.items()) + [item for alloc in MM for item in alloc.items()] if cc == c) > 0.5 or c in PH and PH[c]["program"] in {major["id"], *(mn["id"] for mn in MINORS)} or any(c in ex and ex[c].value() > .5 for ex in [*EXTRA_MINOR, EXTRA_MAJOR])]  # all major and minor courses, including extras
     _dual_core = [c for c, u, ms, ks, sk, conf in rows if c in _major_set and (ks or sk)]  # actual selected major + Core roles, not merely catalogue eligibility
     _core_only = [c for c, u, ms, ks, sk, conf in rows if c not in _major_set and (ks or sk)]
     _major_ids = [major.get("id")] + ([MAJOR2.get("id")] if MAJOR2 else [])
@@ -1037,7 +1026,7 @@ if _PJ:
         placeholders = [c for c, ph in PH.items() if ph["program"] == prog["id"] and c in taken]
         if placeholders: groups.append({"label": "Required choices", "need": f"{len(placeholders)} course{'s' if len(placeholders) != 1 else ''}", "courses": placeholders})
         return {"role": role, "name": prog["name"], "groups": [g for g in groups if g["courses"]]}
-    programs = [display_program(major, m, "M1")]
+    programs = [display_program(major, m, "M1", [c for c,v in EXTRA_MAJOR.items() if v.value() > .5])]
     for i_, mn in enumerate(MINORS):
         role = "M2" if mn.get("is_major") else ("MI" if N_MINORS == 1 else f"MI{i_ + 1}")
         programs.append(display_program(mn, MM[i_], role, [c for c, v in EXTRA_MINOR[i_].items() if v.value() > .5]))
@@ -1052,6 +1041,7 @@ if _PJ:
         "major_knowledge_overlap": A1, "multi_knowledge": not A2,
         "entry_year": int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026)),
         "taken": taken,
+        "major_extra": [c for c,v in EXTRA_MAJOR.items() if v.value() > .5],
         "major_slots": [[cc, s] for (cc, s), v in m.items() if v.value() > 0.5],
         "minors": [{"spec": MINOR_PATHS[i_], "id": mn["id"], "slots": [[cc, s] for (cc, s), v in MM[i_].items() if v.value() > 0.5],
                     "extra": [cc for cc, v in EXTRA_MINOR[i_].items() if v.value() > 0.5]} for i_, mn in enumerate(MINORS) if not mn.get("is_major")],

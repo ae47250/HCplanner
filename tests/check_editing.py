@@ -225,8 +225,10 @@ assert 'ECO 114' in next(t['courses'] for t in replayed['terms'] if t['year'] ==
 assert suggested(prereq['reason']), prereq
 verify_move(dict(major='economics-ba', math='basic'), 'ECO 213', suggested(prereq['reason']))
 
+only = '--only' in sys.argv
+assert not only or (('--sweep' in sys.argv) != ('--departments' in sys.argv)), '--only requires exactly one sweep kind'
 sweep = []
-for math in ('basic', 'calc'):
+for math in (() if only and '--departments' in sys.argv else ('basic', 'calc')):
     status, plan = run_plan('economics-ba', math=math, entry_year=2026, strategy='balanced')
     assert status == 200 and plan['checked_by_oracle'], (status, plan)
     codes = sorted({c for t in plan['terms'] for c in t['courses']} - {'FY 101'})
@@ -323,6 +325,11 @@ subjects = {}
 for path in sorted(Path('data/2026-27/majors-auto').glob('*.json')):
     subjects.setdefault(re.sub(r'-(ba|bs)$', '', path.stem), path.stem)
 assert subjects and len(subjects) == 43
+shard = next((a.split('=',1)[1] for a in sys.argv if a.startswith('--subjects=')),None)
+if shard:
+    part,total=map(int,shard.split('/')); assert total==4 and 1<=part<=total and '--departments' in sys.argv
+    subjects=dict(list(subjects.items())[part-1::total])
+if only and '--sweep' in sys.argv: subjects={}
 
 def subject_plan(major):
     spec = json.loads(Path(spec_path(major)).read_text())
@@ -354,7 +361,7 @@ for major in subjects.values():
     print('SUBJECT ' + json.dumps(dict(major=major, moves_tried=len(part), accepted=sum(r['status'] == 200 for r in part), refused_by_reason=dict(Counter(r['category'] for r in part if r['status'] == 422)), other_statuses=dict(Counter(r['status'] for r in part if r['status'] not in (200, 422))), seconds_per_move=round(sum(r['seconds'] for r in part)/len(part), 3) if part else None, failures=sum(bool(r['failure']) for r in part))), flush=True)
 print('SUBJECT RESULT ' + json.dumps(dict(moves_tried=len(wide_rows), seconds=round(time.monotonic()-started, 2), generic_reasons=[r for r in wide_rows if 'no single blocking rule' in r['reason']], failures=wide_failures, baseline_failures=baseline_failures)), flush=True)
 assert not failures and not wide_failures and not baseline_failures, 'Sweep failures listed above'
-print('PASS full Economics sweep' if '--sweep' in sys.argv else 'PASS every 27th Economics move')
-print('PASS full subject sweep' if '--departments' in sys.argv else 'PASS every 50th subject move')
+if not (only and '--departments' in sys.argv): print('PASS full Economics sweep' if '--sweep' in sys.argv else 'PASS every 27th Economics move')
+if subjects: print('PASS full subject sweep' if '--departments' in sys.argv else 'PASS every 50th subject move')
 
 print("EDIT TIMINGS", {"slowest_seconds":max(t[0] for t in edit_times), "slowest_two_major_seconds":max(t[0] for t in edit_times if t[1])}, flush=True)

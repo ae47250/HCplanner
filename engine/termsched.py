@@ -684,11 +684,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     P += 40 * pulp.lpSum(z[k] for k in early) + 50 * beyond + pulp.lpSum(pen) + 0.3 * pulp.lpSum(gap) + 2.0 * Lmax + 0.3 * pulp.lpSum(f[t] for t in T if terms[t][0] == "Spring/May") + pulp.lpSum(pace)
     preservation = pulp.lpSum(1 - z[c, t] - .1 * pulp.lpSum(z[c, old] for old in {baseline[m] for m, target in move_targets.items() if target == t and m in baseline and baseline[m] != t}) for c, t in baseline.items() if c in courses and t >= start and c not in done and c not in move_targets)
     full_objective = (.001 * (P.objective - pulp.lpSum(preferred)) + pulp.lpSum(preferred) + preservation) if baseline and overload == "tuition" else P.objective  # repair above small pacing preferences, below the retained placement weights
-    # Bounded deterministic term-order cost, below the smallest primary objective increment.
-    # Alphabetically earlier courses prefer earlier terms; the squared term distinguishes equal linear sums.
-    tie_courses = sorted(courses)
-    tie = pulp.lpSum((len(tie_courses)-i) * (t+1)**2 * z[c,t] for i,c in enumerate(tie_courses) for t in T)
-    if tie_courses: full_objective += (1e-6 if baseline else 1e-3) * tie / (144 * len(tie_courses)**2)
+    # Owner acceptance is identical repeated Linux plans; fixed HiGHS seed and one thread suffice.
     early100 = [z[c, t] for c in courses if c != "FY 101" and not lesson(c) and int(re.search(r"\d{3}", c).group()[0]) == 1 for t in T if terms[t][1] >= 2]
     solver = pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=1000000)
     if isinstance(program_spread, (int, float)): P += pulp.lpSum(early100) == 0  # spreading never creates a late introductory course
@@ -721,6 +717,19 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
                     return None, [f"MOVE: Moving {moved} to {label(t)} leaves too little time for the courses that must follow it: {', '.join(ordered_chain[1:])}{end}."]
         left = len([t for t in T if t >= start])
         need = sum(uni.values())
+        if overload == "tuition" and not move_targets:
+            room = pulp.LpProblem("capacity", pulp.LpMaximize)
+            room += pulp.lpSum(uni[c] * z[c,t] for c in courses for t in T)
+            for c in courses:
+                room += pulp.lpSum(z[c,t] for t in T) <= 1
+                for t in T:
+                    if not allowed(c,t): room += z[c,t] == 0
+            for t in T:
+                room += pulp.lpSum(uni[c]*z[c,t] for c in courses if not xload(c)) <= (1 if terms[t][0] == "Spring/May" else 5.25)
+                room += pulp.lpSum(z[c,t] for c in courses if uni[c]>=1 and not xload(c)) <= (1 if terms[t][0] == "Spring/May" else 5)
+            room.solve(solver)
+            if pulp.LpStatus[room.status] == "Optimal" and pulp.value(room.objective) < need - 1e-6:
+                return None, [f"SCHEDULE: these courses need {need:g} units, but at most {pulp.value(room.objective):g} of them fit in the {left} terms left under their offered terms and course-load limits, even with approved overloads and extra tuition. Choose fewer programs, or ask your advisor about summer courses or a later graduation term."]
         miss26 = sorted({base_of.get(c, c) for c in courses if scheduled(base_of.get(c, c)) and base_of.get(c, c) not in S26 and all(acad_year(terms[t]) == KNOWN_AY for t in T if t >= start)})
         return None, ["SCHEDULE: no four-year placement satisfies the load limits, prerequisite order, term limits and the 2026-27 Registrar schedule (terms and class times) for this course set. "
                       + (f"Not on the 2026-27 schedule, and every term left is in 2026-27: {', '.join(miss26)}. " if miss26 else "")

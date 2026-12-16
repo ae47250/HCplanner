@@ -319,6 +319,7 @@ def check_plan_clash(m1, m2): return any(set(a) & set(b) and s1 < e2 and s2 < e1
 def f_extra_section(d): t = t26(d)[0]; t["sections"].append({"course": "ECO 999", "section": "A", "lab": None})
 
 FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
+    ("major: extra course EDU 221 is missing, shared, outside its departments or restricted", DM, lambda d: d.update(major_extra=["EDU 221"])),
     ("credit: a course waived by completed higher credit is planned again", PH, lambda d: d.update(done=[*d.get("done", []), "MAT 122"])),
     ("a course appears twice in the course list", B, lambda d: d["taken"].append(d["taken"][0])),
     ("are the same course under two numbers", B, f_cross),

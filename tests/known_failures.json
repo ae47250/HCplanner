@@ -1,45 +1,5 @@
 [
  {
-  "id": "C1:music-ba:pict-029",
-  "reason": "Status 504: The term search for Music (BA) + Classical Studies (BA) + Communication reached",
-  "explanation": "Fixed-work/time limit before a verified schedule for this 39.75-unit combination; specific student explanation names the 4.75-unit excess and alternatives. Parked for further engine work.",
-  "input": {
-   "major": "music-ba",
-   "track": null,
-   "major2": "classical-studies-ba",
-   "track2": "Classics: Archaeology and History",
-   "minors": [
-    "communication-minor"
-   ],
-   "math": "basic",
-   "strategy": "explore",
-   "entry_year": 2026,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49719349320, generated-music-ba/results.jsonl"
- },
- {
-  "id": "C1:music-ba:pict-035",
-  "reason": "Status 504: The term search for Music (BA) + Classical Studies (BA) + Communication reached",
-  "explanation": "Fixed-work/time limit before a verified schedule for this 39.75-unit combination; specific student explanation names the 4.75-unit excess and alternatives. Parked for further engine work.",
-  "input": {
-   "major": "music-ba",
-   "track": null,
-   "major2": "classical-studies-ba",
-   "track2": "Classics: Archaeology and History",
-   "minors": [
-    "communication-minor"
-   ],
-   "math": "precalc",
-   "strategy": "explore",
-   "entry_year": 2027,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49719349320, generated-music-ba/results.jsonl"
- },
- {
   "id": "C1:education-elementary-ba:add-minor-relation",
   "reason": "add-minor relation failed: free units 0.0 -> 1.0; baseline reserves an unspecified minor: True",
   "explanation": "The baseline reserves five unspecified minor courses. Selecting a real minor replaces those placeholders and may share courses with the Core; it is not a strict addition to an otherwise fixed set of requirements. Keep the requested monotonicity check visible as a known exception.",
@@ -62,7 +22,7 @@
  {
   "id": "C2:0021",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -77,12 +37,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0021; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.703 seconds"
  },
  {
   "id": "C2:0032",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -97,12 +57,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0032; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.712 seconds"
  },
  {
   "id": "C2:0036",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -117,12 +77,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0036; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.703 seconds"
  },
  {
   "id": "C2:0062",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -137,12 +97,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0062; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.712 seconds"
  },
  {
   "id": "C2:0071",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -157,12 +117,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0071; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.792 seconds"
  },
  {
   "id": "C2:0072",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -177,12 +137,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0072; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.751 seconds"
  },
  {
   "id": "C2:0079",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -197,12 +157,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0079; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.703 seconds"
  },
  {
   "id": "C2:0093",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -217,12 +177,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0093; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.712 seconds"
  },
  {
   "id": "C2:0098",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -237,12 +197,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0098; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.703 seconds"
  },
  {
   "id": "C2:0100",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -257,12 +217,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0100; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.622 seconds"
  },
  {
   "id": "C2:0131",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -277,12 +237,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0131; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.751 seconds"
  },
  {
   "id": "C2:0141",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -297,12 +257,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0141; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.622 seconds"
  },
  {
   "id": "C2:0146",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -317,12 +277,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0146; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.703 seconds"
  },
  {
   "id": "C2:0158",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -337,12 +297,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0158; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.703 seconds"
  },
  {
   "id": "C2:0163",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -357,12 +317,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0163; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.792 seconds"
  },
  {
   "id": "C2:0202",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -377,12 +337,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0202; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.703 seconds"
  },
  {
   "id": "C2:0258",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -397,12 +357,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0258; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.622 seconds"
  },
  {
   "id": "C2:0272",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -417,12 +377,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0272; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.703 seconds"
  },
  {
   "id": "C2:0326",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -437,12 +397,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0326; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.656 seconds"
  },
  {
   "id": "C2:0331",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -457,12 +417,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0331; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.751 seconds"
  },
  {
   "id": "C2:0344",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -477,12 +437,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0344; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.656 seconds"
  },
  {
   "id": "C2:0358",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -497,12 +457,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0358; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.703 seconds"
  },
  {
   "id": "C2:0383",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -517,12 +477,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0383; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.622 seconds"
  },
  {
   "id": "C2:0403",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -537,12 +497,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0403; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.751 seconds"
  },
  {
   "id": "C2:0406",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -557,12 +517,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0406; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.751 seconds"
  },
  {
   "id": "C2:0414",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -577,12 +537,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0414; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.712 seconds"
  },
  {
   "id": "C2:0430",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -597,12 +557,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0430; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.712 seconds"
  },
  {
   "id": "C2:0434",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -617,12 +577,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0434; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.792 seconds"
  },
  {
   "id": "C2:0441",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -637,12 +597,12 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
+  "evidence": "C2:0441; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.751 seconds"
  },
  {
   "id": "C2:0452",
   "reason": "Cannot test move: baseline status 200: no term schedule",
-  "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
   "input": {
    "major": "education-elementary-ba",
    "track": "K-6 licensure",
@@ -657,1084 +617,6 @@
    "language": "SPA"
   },
   "expected": "baseline plan with a course to move",
-  "evidence": "GitHub run 49722891442, generated-moves/results.jsonl and moves.tsv; focused checks of all six baseline input variants"
- },
- {
-  "id": "C1:art-history-ba:pict-012",
-  "reason": "Status 504: The term search for Art History (BA) + Classical Studies (BA) + Communication + Asian Studies reached",
-  "explanation": "Fixed search-work limit prevents a verified timetable for this combination. The response names the programs, excess units and alternatives. Retained as a Linux failure; hardware-dependent successes do not establish cross-platform reliability.",
-  "input": {
-   "major": "art-history-ba",
-   "track": null,
-   "major2": "classical-studies-ba",
-   "track2": "Classics: Archaeology and History",
-   "minors": [
-    "communication-minor",
-    "asian-studies-minor"
-   ],
-   "math": "precalc",
-   "strategy": "explore",
-   "entry_year": 2027,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:business-ba:pict-001",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "business-ba",
-   "track": "Business (no track)",
-   "major2": "sports-management-ba",
-   "track2": null,
-   "minors": [
-    "economics-minor",
-    "communication-minor"
-   ],
-   "math": "basic",
-   "strategy": "explore",
-   "entry_year": 2027,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:business-ba:pict-003",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "business-ba",
-   "track": "Business (no track)",
-   "major2": "sports-management-ba",
-   "track2": null,
-   "minors": [
-    "communication-minor",
-    "economics-minor"
-   ],
-   "math": "basic",
-   "strategy": "balanced",
-   "entry_year": 2026,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:business-ba:pict-005",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "business-ba",
-   "track": "Business (no track)",
-   "major2": "sports-management-ba",
-   "track2": null,
-   "minors": [
-    "economics-minor"
-   ],
-   "math": "calc",
-   "strategy": "balanced",
-   "entry_year": 2027,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:business-ba:pict-008",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "business-ba",
-   "track": "Business (no track)",
-   "major2": "sports-management-ba",
-   "track2": null,
-   "minors": [
-    "economics-minor"
-   ],
-   "math": "calc",
-   "strategy": "explore",
-   "entry_year": 2027,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:business-ba:pict-009",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "business-ba",
-   "track": "Business (no track)",
-   "major2": "sports-management-ba",
-   "track2": null,
-   "minors": [
-    "economics-minor",
-    "communication-minor"
-   ],
-   "math": "calc",
-   "strategy": "balanced",
-   "entry_year": 2026,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:business-ba:pict-021",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "business-ba",
-   "track": "Business (no track)",
-   "major2": "sports-management-ba",
-   "track2": null,
-   "minors": [
-    "economics-minor"
-   ],
-   "math": "precalc",
-   "strategy": "explore",
-   "entry_year": 2027,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:business-ba:pict-034",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "business-ba",
-   "track": "Business (no track)",
-   "major2": "sports-management-ba",
-   "track2": null,
-   "minors": [
-    "economics-minor",
-    "communication-minor"
-   ],
-   "math": "precalc",
-   "strategy": "explore",
-   "entry_year": 2026,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:classical-studies-ba:pict-039",
-  "reason": "Status 504: The term search for Classical Studies (BA) + English (BA) + Communication + Archaeology reached",
-  "explanation": "Fixed search-work limit prevents a verified timetable for this combination. The response names the programs, excess units and alternatives. Retained as a Linux failure; hardware-dependent successes do not establish cross-platform reliability.",
-  "input": {
-   "major": "classical-studies-ba",
-   "track": "Classics: Archaeology and History",
-   "major2": "english-ba",
-   "track2": "Literary Studies",
-   "minors": [
-    "communication-minor",
-    "archaeology-minor"
-   ],
-   "math": "calc",
-   "strategy": "balanced",
-   "entry_year": 2027,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:classical-studies-ba:swap-relation",
-  "reason": "free units differ: 4.75 vs 2.75",
-  "explanation": "Classical Studies (Archaeology and History) + Latin leaves 4.75 free units in one major order and 2.75 in the reverse order. The same difference occurs on main 8d71283. The exact allocation cause and repair remain unresolved; do not promise order-invariant totals.",
-  "input": {
-   "major": "latin-ba",
-   "track": null,
-   "major2": "classical-studies-ba",
-   "track2": "Classics: Archaeology and History",
-   "minors": [],
-   "math": "basic",
-   "strategy": "balanced",
-   "entry_year": 2026,
-   "language": "SPA"
-  },
-  "expected": "swapping majors preserves free units",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:data-science-ba:pict-001",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "data-science-ba",
-   "track": null,
-   "major2": "mathematics-ba",
-   "track2": null,
-   "minors": [
-    "computer-science-minor",
-    "communication-minor"
-   ],
-   "math": "basic",
-   "strategy": "explore",
-   "entry_year": 2027,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:data-science-ba:pict-003",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "data-science-ba",
-   "track": null,
-   "major2": "mathematics-ba",
-   "track2": null,
-   "minors": [
-    "communication-minor",
-    "computer-science-minor"
-   ],
-   "math": "basic",
-   "strategy": "balanced",
-   "entry_year": 2026,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:data-science-ba:pict-005",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "data-science-ba",
-   "track": null,
-   "major2": "mathematics-ba",
-   "track2": null,
-   "minors": [
-    "computer-science-minor"
-   ],
-   "math": "calc",
-   "strategy": "balanced",
-   "entry_year": 2027,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:data-science-ba:pict-008",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "data-science-ba",
-   "track": null,
-   "major2": "mathematics-ba",
-   "track2": null,
-   "minors": [
-    "computer-science-minor"
-   ],
-   "math": "calc",
-   "strategy": "explore",
-   "entry_year": 2027,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:data-science-ba:pict-009",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "data-science-ba",
-   "track": null,
-   "major2": "mathematics-ba",
-   "track2": null,
-   "minors": [
-    "computer-science-minor",
-    "communication-minor"
-   ],
-   "math": "calc",
-   "strategy": "balanced",
-   "entry_year": 2026,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:data-science-ba:pict-021",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "data-science-ba",
-   "track": null,
-   "major2": "mathematics-ba",
-   "track2": null,
-   "minors": [
-    "computer-science-minor"
-   ],
-   "math": "precalc",
-   "strategy": "explore",
-   "entry_year": 2027,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:data-science-ba:pict-034",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "data-science-ba",
-   "track": null,
-   "major2": "mathematics-ba",
-   "track2": null,
-   "minors": [
-    "computer-science-minor",
-    "communication-minor"
-   ],
-   "math": "precalc",
-   "strategy": "explore",
-   "entry_year": 2026,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:education-studies-ba:pict-001",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "education-studies-ba",
-   "track": "Social Justice theme",
-   "major2": "education-secondary-ba",
-   "track2": "5-12 licensure",
-   "minors": [
-    "sociology-minor",
-    "communication-minor"
-   ],
-   "math": "basic",
-   "strategy": "explore",
-   "entry_year": 2027,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:education-studies-ba:pict-002",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "education-studies-ba",
-   "track": "Social Justice theme",
-   "major2": "education-secondary-ba",
-   "track2": "5-12 licensure",
-   "minors": [],
-   "math": "basic",
-   "strategy": "balanced",
-   "entry_year": 2026,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:education-studies-ba:pict-003",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "education-studies-ba",
-   "track": "Social Justice theme",
-   "major2": "education-secondary-ba",
-   "track2": "5-12 licensure",
-   "minors": [
-    "communication-minor",
-    "sociology-minor"
-   ],
-   "math": "basic",
-   "strategy": "balanced",
-   "entry_year": 2026,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:education-studies-ba:pict-005",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "education-studies-ba",
-   "track": "Social Justice theme",
-   "major2": "education-secondary-ba",
-   "track2": "5-12 licensure",
-   "minors": [
-    "sociology-minor"
-   ],
-   "math": "calc",
-   "strategy": "balanced",
-   "entry_year": 2027,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:education-studies-ba:pict-007",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "education-studies-ba",
-   "track": "Social Justice theme",
-   "major2": "education-secondary-ba",
-   "track2": "5-12 licensure",
-   "minors": [
-    "communication-minor"
-   ],
-   "math": "precalc",
-   "strategy": "explore",
-   "entry_year": 2026,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:education-studies-ba:pict-008",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "education-studies-ba",
-   "track": "Social Justice theme",
-   "major2": "education-secondary-ba",
-   "track2": "5-12 licensure",
-   "minors": [
-    "sociology-minor"
-   ],
-   "math": "calc",
-   "strategy": "explore",
-   "entry_year": 2027,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:education-studies-ba:pict-009",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "education-studies-ba",
-   "track": "Social Justice theme",
-   "major2": "education-secondary-ba",
-   "track2": "5-12 licensure",
-   "minors": [
-    "sociology-minor",
-    "communication-minor"
-   ],
-   "math": "calc",
-   "strategy": "balanced",
-   "entry_year": 2026,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:education-studies-ba:pict-013",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "education-studies-ba",
-   "track": "Social Justice theme",
-   "major2": "education-secondary-ba",
-   "track2": "5-12 licensure",
-   "minors": [
-    "communication-minor"
-   ],
-   "math": "precalc",
-   "strategy": "balanced",
-   "entry_year": 2026,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:education-studies-ba:pict-021",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "education-studies-ba",
-   "track": "Social Justice theme",
-   "major2": "education-secondary-ba",
-   "track2": "5-12 licensure",
-   "minors": [
-    "sociology-minor"
-   ],
-   "math": "precalc",
-   "strategy": "explore",
-   "entry_year": 2027,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:education-studies-ba:pict-026",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "education-studies-ba",
-   "track": "Social Justice theme",
-   "major2": "education-secondary-ba",
-   "track2": "5-12 licensure",
-   "minors": [
-    "communication-minor"
-   ],
-   "math": "calc",
-   "strategy": "balanced",
-   "entry_year": 2027,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:education-studies-ba:pict-034",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "education-studies-ba",
-   "track": "Social Justice theme",
-   "major2": "education-secondary-ba",
-   "track2": "5-12 licensure",
-   "minors": [
-    "sociology-minor",
-    "communication-minor"
-   ],
-   "math": "precalc",
-   "strategy": "explore",
-   "entry_year": 2026,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:education-studies-ba:swap-forward",
-  "reason": "Status 422: The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
-  "explanation": "The planner refuses this syntactically permitted combination with its existing seven-unique-courses explanation; the binding constraint has not been independently established; the generator expects a checked plan. Representative Business/Sports Management, Data Science/Mathematics and Education Studies/Secondary Education requests also refuse on main. Requirements and the strict expected result remain unchanged.",
-  "input": {
-   "major": "education-studies-ba",
-   "track": "Social Justice theme",
-   "major2": "education-secondary-ba",
-   "track2": "5-12 licensure",
-   "minors": [],
-   "math": "basic",
-   "strategy": "balanced",
-   "entry_year": 2026,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:gender-studies-ba:pict-017",
-  "reason": "Status 504: The term search for Gender Studies (BA) + Classical Studies (BA) + Sociology + Communication reached",
-  "explanation": "Fixed search-work limit prevents a verified timetable for this combination. The response names the programs, excess units and alternatives. Retained as a Linux failure; hardware-dependent successes do not establish cross-platform reliability.",
-  "input": {
-   "major": "gender-studies-ba",
-   "track": null,
-   "major2": "classical-studies-ba",
-   "track2": "Classics: Archaeology and History",
-   "minors": [
-    "sociology-minor",
-    "communication-minor"
-   ],
-   "math": "calc",
-   "strategy": "balanced",
-   "entry_year": 2027,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:health-and-movement-studies-ba:pict-000",
-  "reason": "Status 504: The term search for Health and Movement Studies (BA) + Classical Studies (BA) + Kinesiology and Integrative Physiology reached",
-  "explanation": "Fixed search-work limit prevents a verified timetable for this combination. The response names the programs, excess units and alternatives. Retained as a Linux failure; hardware-dependent successes do not establish cross-platform reliability.",
-  "input": {
-   "major": "health-and-movement-studies-ba",
-   "track": null,
-   "major2": "classical-studies-ba",
-   "track2": "Classics: Archaeology and History",
-   "minors": [
-    "kinesiology-integrative-physiology-minor"
-   ],
-   "math": "calc",
-   "strategy": "balanced",
-   "entry_year": 2026,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:history-ba:pict-000",
-  "reason": "Status 504: The term search for History (BA) + Classical Studies (BA) + International Studies reached",
-  "explanation": "Fixed search-work limit prevents a verified timetable for this combination. The response names the programs, excess units and alternatives. Retained as a Linux failure; hardware-dependent successes do not establish cross-platform reliability.",
-  "input": {
-   "major": "history-ba",
-   "track": null,
-   "major2": "classical-studies-ba",
-   "track2": "Classics: Archaeology and History",
-   "minors": [
-    "international-studies-minor"
-   ],
-   "math": "calc",
-   "strategy": "balanced",
-   "entry_year": 2026,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:kinesiology-integrative-physiology-ba:pict-034",
-  "reason": "Status 504: The term search for Kinesiology and Integrative Physiology (BA) + Classical Studies (BA) + Health and Movement Studies reached",
-  "explanation": "Fixed search-work limit prevents a verified timetable for this combination. The response names the programs, excess units and alternatives. Retained as a Linux failure; hardware-dependent successes do not establish cross-platform reliability.",
-  "input": {
-   "major": "kinesiology-integrative-physiology-ba",
-   "track": null,
-   "major2": "classical-studies-ba",
-   "track2": "Classics: Archaeology and History",
-   "minors": [
-    "health-and-movement-studies-minor"
-   ],
-   "math": "precalc",
-   "strategy": "balanced",
-   "entry_year": 2027,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:latin-ba:swap-relation",
-  "reason": "free units differ: 2.75 vs 4.75",
-  "explanation": "Classical Studies (Archaeology and History) + Latin leaves 4.75 free units in one major order and 2.75 in the reverse order. The same difference occurs on main 8d71283. The exact allocation cause and repair remain unresolved; do not promise order-invariant totals.",
-  "input": {
-   "major": "classical-studies-ba",
-   "track": "Classics: Archaeology and History",
-   "major2": "latin-ba",
-   "track2": null,
-   "minors": [],
-   "math": "basic",
-   "strategy": "balanced",
-   "entry_year": 2026,
-   "language": "SPA"
-  },
-  "expected": "swapping majors preserves free units",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:nursing-bs:pict-001",
-  "reason": "Status 422: That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
-  "explanation": "Nursing with the selected minor(s) is refused, including in a representative main comparison. The response is generic and incorrectly refers to a previous plan; the binding requirement is not identified. A specific diagnosis and wording repair remain engine work.",
-  "input": {
-   "major": "nursing-bs",
-   "track": null,
-   "major2": null,
-   "track2": null,
-   "minors": [
-    "health-and-movement-studies-minor"
-   ],
-   "math": "calc",
-   "strategy": "balanced",
-   "entry_year": 2027,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:nursing-bs:pict-002",
-  "reason": "Status 422: That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
-  "explanation": "Nursing with the selected minor(s) is refused, including in a representative main comparison. The response is generic and incorrectly refers to a previous plan; the binding requirement is not identified. A specific diagnosis and wording repair remain engine work.",
-  "input": {
-   "major": "nursing-bs",
-   "track": null,
-   "major2": null,
-   "track2": null,
-   "minors": [
-    "communication-minor",
-    "health-and-movement-studies-minor"
-   ],
-   "math": "precalc",
-   "strategy": "balanced",
-   "entry_year": 2026,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:nursing-bs:pict-003",
-  "reason": "Status 422: That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
-  "explanation": "Nursing with the selected minor(s) is refused, including in a representative main comparison. The response is generic and incorrectly refers to a previous plan; the binding requirement is not identified. A specific diagnosis and wording repair remain engine work.",
-  "input": {
-   "major": "nursing-bs",
-   "track": null,
-   "major2": null,
-   "track2": null,
-   "minors": [
-    "communication-minor",
-    "health-and-movement-studies-minor"
-   ],
-   "math": "basic",
-   "strategy": "explore",
-   "entry_year": 2027,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:nursing-bs:pict-004",
-  "reason": "Status 422: That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
-  "explanation": "Nursing with the selected minor(s) is refused, including in a representative main comparison. The response is generic and incorrectly refers to a previous plan; the binding requirement is not identified. A specific diagnosis and wording repair remain engine work.",
-  "input": {
-   "major": "nursing-bs",
-   "track": null,
-   "major2": null,
-   "track2": null,
-   "minors": [
-    "health-and-movement-studies-minor"
-   ],
-   "math": "calc",
-   "strategy": "balanced",
-   "entry_year": 2027,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:nursing-bs:pict-005",
-  "reason": "Status 422: That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
-  "explanation": "Nursing with the selected minor(s) is refused, including in a representative main comparison. The response is generic and incorrectly refers to a previous plan; the binding requirement is not identified. A specific diagnosis and wording repair remain engine work.",
-  "input": {
-   "major": "nursing-bs",
-   "track": null,
-   "major2": null,
-   "track2": null,
-   "minors": [
-    "health-and-movement-studies-minor"
-   ],
-   "math": "precalc",
-   "strategy": "explore",
-   "entry_year": 2026,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:nursing-bs:pict-010",
-  "reason": "Status 422: That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
-  "explanation": "Nursing with the selected minor(s) is refused, including in a representative main comparison. The response is generic and incorrectly refers to a previous plan; the binding requirement is not identified. A specific diagnosis and wording repair remain engine work.",
-  "input": {
-   "major": "nursing-bs",
-   "track": null,
-   "major2": null,
-   "track2": null,
-   "minors": [
-    "health-and-movement-studies-minor"
-   ],
-   "math": "basic",
-   "strategy": "balanced",
-   "entry_year": 2026,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:nursing-bs:pict-011",
-  "reason": "Status 422: That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
-  "explanation": "Nursing with the selected minor(s) is refused, including in a representative main comparison. The response is generic and incorrectly refers to a previous plan; the binding requirement is not identified. A specific diagnosis and wording repair remain engine work.",
-  "input": {
-   "major": "nursing-bs",
-   "track": null,
-   "major2": null,
-   "track2": null,
-   "minors": [
-    "communication-minor",
-    "health-and-movement-studies-minor"
-   ],
-   "math": "precalc",
-   "strategy": "explore",
-   "entry_year": 2027,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:nursing-bs:pict-012",
-  "reason": "Status 422: That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
-  "explanation": "Nursing with the selected minor(s) is refused, including in a representative main comparison. The response is generic and incorrectly refers to a previous plan; the binding requirement is not identified. A specific diagnosis and wording repair remain engine work.",
-  "input": {
-   "major": "nursing-bs",
-   "track": null,
-   "major2": null,
-   "track2": null,
-   "minors": [
-    "health-and-movement-studies-minor"
-   ],
-   "math": "precalc",
-   "strategy": "explore",
-   "entry_year": 2026,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:nursing-bs:pict-013",
-  "reason": "Status 422: That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
-  "explanation": "Nursing with the selected minor(s) is refused, including in a representative main comparison. The response is generic and incorrectly refers to a previous plan; the binding requirement is not identified. A specific diagnosis and wording repair remain engine work.",
-  "input": {
-   "major": "nursing-bs",
-   "track": null,
-   "major2": null,
-   "track2": null,
-   "minors": [
-    "health-and-movement-studies-minor",
-    "communication-minor"
-   ],
-   "math": "basic",
-   "strategy": "balanced",
-   "entry_year": 2027,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:nursing-bs:pict-014",
-  "reason": "Status 422: That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
-  "explanation": "Nursing with the selected minor(s) is refused, including in a representative main comparison. The response is generic and incorrectly refers to a previous plan; the binding requirement is not identified. A specific diagnosis and wording repair remain engine work.",
-  "input": {
-   "major": "nursing-bs",
-   "track": null,
-   "major2": null,
-   "track2": null,
-   "minors": [
-    "communication-minor",
-    "health-and-movement-studies-minor"
-   ],
-   "math": "calc",
-   "strategy": "explore",
-   "entry_year": 2026,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:nursing-bs:pict-016",
-  "reason": "Status 422: That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
-  "explanation": "Nursing with the selected minor(s) is refused, including in a representative main comparison. The response is generic and incorrectly refers to a previous plan; the binding requirement is not identified. A specific diagnosis and wording repair remain engine work.",
-  "input": {
-   "major": "nursing-bs",
-   "track": null,
-   "major2": null,
-   "track2": null,
-   "minors": [
-    "health-and-movement-studies-minor",
-    "communication-minor"
-   ],
-   "math": "precalc",
-   "strategy": "balanced",
-   "entry_year": 2027,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:nursing-bs:pict-019",
-  "reason": "Status 422: That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
-  "explanation": "Nursing with the selected minor(s) is refused, including in a representative main comparison. The response is generic and incorrectly refers to a previous plan; the binding requirement is not identified. A specific diagnosis and wording repair remain engine work.",
-  "input": {
-   "major": "nursing-bs",
-   "track": null,
-   "major2": null,
-   "track2": null,
-   "minors": [
-    "health-and-movement-studies-minor",
-    "communication-minor"
-   ],
-   "math": "precalc",
-   "strategy": "balanced",
-   "entry_year": 2026,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:nursing-bs:pict-020",
-  "reason": "Status 422: That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
-  "explanation": "Nursing with the selected minor(s) is refused, including in a representative main comparison. The response is generic and incorrectly refers to a previous plan; the binding requirement is not identified. A specific diagnosis and wording repair remain engine work.",
-  "input": {
-   "major": "nursing-bs",
-   "track": null,
-   "major2": null,
-   "track2": null,
-   "minors": [
-    "health-and-movement-studies-minor",
-    "communication-minor"
-   ],
-   "math": "calc",
-   "strategy": "explore",
-   "entry_year": 2026,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:nursing-bs:pict-023",
-  "reason": "Status 422: That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
-  "explanation": "Nursing with the selected minor(s) is refused, including in a representative main comparison. The response is generic and incorrectly refers to a previous plan; the binding requirement is not identified. A specific diagnosis and wording repair remain engine work.",
-  "input": {
-   "major": "nursing-bs",
-   "track": null,
-   "major2": null,
-   "track2": null,
-   "minors": [
-    "health-and-movement-studies-minor"
-   ],
-   "math": "basic",
-   "strategy": "explore",
-   "entry_year": 2027,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:nursing-bs:pict-025",
-  "reason": "Status 422: That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
-  "explanation": "Nursing with the selected minor(s) is refused, including in a representative main comparison. The response is generic and incorrectly refers to a previous plan; the binding requirement is not identified. A specific diagnosis and wording repair remain engine work.",
-  "input": {
-   "major": "nursing-bs",
-   "track": null,
-   "major2": null,
-   "track2": null,
-   "minors": [
-    "communication-minor",
-    "health-and-movement-studies-minor"
-   ],
-   "math": "basic",
-   "strategy": "balanced",
-   "entry_year": 2026,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:nursing-bs:pict-026",
-  "reason": "Status 422: That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
-  "explanation": "Nursing with the selected minor(s) is refused, including in a representative main comparison. The response is generic and incorrectly refers to a previous plan; the binding requirement is not identified. A specific diagnosis and wording repair remain engine work.",
-  "input": {
-   "major": "nursing-bs",
-   "track": null,
-   "major2": null,
-   "track2": null,
-   "minors": [
-    "health-and-movement-studies-minor",
-    "communication-minor"
-   ],
-   "math": "basic",
-   "strategy": "explore",
-   "entry_year": 2027,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:nursing-bs:add-minor",
-  "reason": "Status 422: That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
-  "explanation": "Nursing with the selected minor(s) is refused, including in a representative main comparison. The response is generic and incorrectly refers to a previous plan; the binding requirement is not identified. A specific diagnosis and wording repair remain engine work.",
-  "input": {
-   "major": "nursing-bs",
-   "track": null,
-   "major2": null,
-   "track2": null,
-   "minors": [
-    "health-and-movement-studies-minor"
-   ],
-   "math": "basic",
-   "strategy": "balanced",
-   "entry_year": 2026,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:political-science-ba:pict-032",
-  "reason": "Status 504: The term search for Political Science (BA) + Classical Studies (BA) + Communication reached",
-  "explanation": "Fixed search-work limit prevents a verified timetable for this combination. The response names the programs, excess units and alternatives. Retained as a Linux failure; hardware-dependent successes do not establish cross-platform reliability.",
-  "input": {
-   "major": "political-science-ba",
-   "track": null,
-   "major2": "classical-studies-ba",
-   "track2": "Classics: Archaeology and History",
-   "minors": [
-    "communication-minor"
-   ],
-   "math": "calc",
-   "strategy": "balanced",
-   "entry_year": 2026,
-   "language": "FRE"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
- },
- {
-  "id": "C1:spanish-ba:pict-039",
-  "reason": "Status 504: The term search for Spanish (BA) + Classical Studies (BA) + Communication + Race and Ethnic Studies reached",
-  "explanation": "Fixed search-work limit prevents a verified timetable for this combination. The response names the programs, excess units and alternatives. Retained as a Linux failure; hardware-dependent successes do not establish cross-platform reliability.",
-  "input": {
-   "major": "spanish-ba",
-   "track": null,
-   "major2": "classical-studies-ba",
-   "track2": "Classics: Archaeology and History",
-   "minors": [
-    "communication-minor",
-    "race-and-ethnic-studies-minor"
-   ],
-   "math": "calc",
-   "strategy": "balanced",
-   "entry_year": 2027,
-   "language": "SPA"
-  },
-  "expected": "checked plan",
-  "evidence": "GitHub run 49722881242, generated-all-49/results.jsonl; focused replay against current code, plus representative comparisons with main 8d71283"
+  "evidence": "C2:0452; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.751 seconds"
  }
 ]

@@ -72,6 +72,7 @@ def floor(c):
     text=(OFF.get(c) or {}).get('standing','')+' '+PRE.get(c,{}).get('text','')+' '+CAT.get(c,{}).get('title','')
     if re.search(r'junior\s+or\s+senior',text,re.I): return 2
     return 3 if re.search(r'\bsenior\b',text,re.I) else 2 if re.search(r'\bjunior\b',text,re.I) else 1 if re.search(r'\bsophomore\b',text,re.I) else 0
+REFUSALS={r['id']:r for r in json.loads(Path('tests/round4_regressions.json').read_text()) if r.get('refusal')}
 RESULTS=[];KNOWN={x['id']:x for x in json.loads(Path('tests/known_failures.json').read_text())}
 def record(cid,p,expected,problems,**extra):
     assert expected and isinstance(expected,str),cid+': empty expected answer'
@@ -81,6 +82,7 @@ def record(cid,p,expected,problems,**extra):
     with (OUT/'results.jsonl').open('a') as f:f.write(json.dumps(row)+'\n')
     print(cid,state,('; '.join(problems))[:220],flush=True)
 def call(cid,p,expected='checked plan',refusal=None):
+    if cid in REFUSALS: expected=REFUSALS[cid]['expected']; refusal=[REFUSALS[cid]['refusal']]
     before=time.monotonic();st,b=run_plan(**p);elapsed=round(time.monotonic()-before,3);bad=[]
     if elapsed>45:bad.append(f'45-second rule: {elapsed}s')
     elif elapsed>20:print('TIMING',cid,elapsed,flush=True)

@@ -309,7 +309,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     import tempfile, uuid
     plan_json = os.path.join(tempfile.gettempdir(), f"hcplan-{uuid.uuid4().hex}.json")  # one file per request: two identical requests at once must not share it
     cmd.append(f"--plan-json={plan_json}")
-    cmd.append(f"--budget={max(.1, 45 - (time.time() - _t0))}")
+    cmd.append(f"--budget={max(.1, 45 - (time.time() - _t0) - .5)}")
     def search_timeout(output="", work_limit=False):
         names = [spec["name"]] + ([spec2["name"]] if spec2 else []) + [json.load(open(MINORS[m]))["name"] for m in minors]
         total = re.search(r"units used = ([\d.]+)", output)
@@ -328,8 +328,13 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         return 500, {"error": "The planner stopped before finishing this plan. Please tell your advisor or try another choice.", "detail": r.stderr.strip().split("\n")[-1][:200]}
     if not m:
         required = set(done) | {c for sp, tr in [(spec, track), *([(spec2, track2)] if spec2 else []), *[(json.load(open(MINORS[mn])), None) for mn in minors]] for sl in (sp.get("common") or sp.get("slots") or []) + (sp.get("tracks") or {}).get(tr, []) if sl.get("type") == "all" for c in sl.get("courses", [])}
+        dependencies = json.load(open(os.path.join(ROOT, "data/2026-27/prerequisites.json"))); implied = {}
+        while True:
+            extra = {g[0]:c for c in required for g in dependencies.get(c, {}).get("all_of", []) if len(g) == 1 and g[0] not in required and not g[0].startswith("placement:")}
+            if not extra: break
+            required.update(extra); implied.update(extra)
         conflict = next((r for r in json.load(open(os.path.join(ROOT, "data/2026-27/exclusions.json")))["pairs"] if set(r["courses"]) <= required and not set(r["courses"]) <= set(done) and not ("not open" in r["catalogue"].lower() and r["entry"] in done)), None)
-        if conflict: return 422, {"error": f"The required courses {' and '.join(conflict['courses'])} conflict: {conflict['entry']} — {conflict['catalogue']} Ask the Registrar whether this is an order rule or whether both courses can never count."}
+        if conflict: return 422, {"error": " ".join(f"{implied[c]} requires {c}." for c in conflict["courses"] if c in implied) + " " + f"The required courses {' and '.join(conflict['courses'])} conflict: {conflict['entry']} — {conflict['catalogue']} Choose a different minor or ask the Registrar whether the stated prior-credit restriction permits these courses in the opposite order."}
         sb = re.search(r"SCHEDULE-BLOCKED: these programs need (.*?), which", r.stderr)
         if sb:  # owner rule (Dec 1 2026): the final 2026-27 schedule is a hard limit
             return 422, {"error": f"Every term left is in 2026-27, and with the Registrar's final 2026-27 schedule this program cannot be finished by the end "
