@@ -90,6 +90,7 @@ def named(spec, track):
 
 results, failures = [], []
 for mid in sorted(auto):
+    if os.environ.get("HC_PLAN_ONLY") and mid != os.environ["HC_PLAN_ONLY"]: continue
     path = hand.get(mid, auto[mid]); spec = json.load(open(path))
     for t in (list((spec.get("tracks") or {}).keys()) or [None]):
         cmd = [sys.executable, "engine/optimize.py", path, f"--math={MATH}", f"--entry-year={YEAR}", *FLAG] + ([f"--track={t}"] if t else [])

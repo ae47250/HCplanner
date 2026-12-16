@@ -655,7 +655,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     FW = [t for t in T if terms[t][0] != "Spring/May" and t >= start]
     load_t = {t: pulp.lpSum(uni[c] * z[c, t] for c in courses) + f[t] for t in FW}
     for t in (t for t in FW if terms[t][1] == 0):
-        if overload and normal_first_year and not baseline: P += pulp.lpSum(uni[c] * z[c, t] for c in courses if not xload(c)) + f[t] <= 4
+        if overload and start == 0 and normal_first_year and not baseline: P += pulp.lpSum(uni[c] * z[c, t] for c in courses if not xload(c)) + f[t] <= 4
         v = pulp.LpVariable(f"y1_over_{t}", lowBound=0); P += v >= load_t[t] - (3.5 if terms[t][0] == "Fall" else 4.0); pace.append(2.0 * v)
     hi, lo = pulp.LpVariable("load_hi", lowBound=0), pulp.LpVariable("load_lo", lowBound=0)
     for t in (t for t in FW if terms[t][1] > 0): P += hi >= load_t[t]; P += lo <= load_t[t]
@@ -689,6 +689,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     early100 = [z[c, t] for c in courses if c != "FY 101" and not lesson(c) and int(re.search(r"\d{3}", c).group()[0]) == 1 for t in T if terms[t][1] >= 2]
     solver = pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=max(1, pace_work[0]) if pace_work is not None and program_spread is not False else 1000000)
     if isinstance(program_spread, (int, float)) and program_spread is not False: P += pulp.lpSum(early100) == 0  # spreading never creates a late introductory course
+    if overload and start == 0 and normal_first_year and not baseline and M: P += pulp.lpSum(z[c, t] for c in M if lvl[c] == 1 for t in T if terms[t][1] >= 2) == 0
     priorities = []
     if early100: priorities.append(pulp.lpSum(early100))  # catalogue placement before annual pacing and term shapes
     if program_gap is not None: priorities.append(program_gap)
@@ -713,9 +714,9 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         if pulp.LpStatus[P.status] != "Optimal": break
         if objective is not full_objective: P += objective <= pulp.value(objective) + 1e-6
     if pulp.LpStatus[P.status] != "Optimal" and not feasible_standard:
-        if overload and normal_first_year and not baseline and program_spread in (None, False):
+        if overload and start == 0 and normal_first_year and not baseline and program_spread in (None, False):
             rows, warnings = schedule(**{**_args, "normal_first_year": False})
-            if rows: warnings.append("OVERLOAD: These selected courses cannot all fit in the remaining terms with Year 1 Fall and Winter limited to 4 units; the plan therefore needs the first-year overloads shown. Ask your advisor about summer courses or a later graduation term.")
+            if rows: warnings.append("OVERLOAD: These selected courses cannot keep introductory program courses in Years 1–2 and fit the remaining terms with Year 1 Fall and Winter limited to 4 units; the plan therefore needs the first-year overloads shown. Ask your advisor about summer courses or a later graduation term.")
             return rows, warnings
         if overload == "tuition" and not relax_standing and any(standing_floor(u_)[0] is not None for c in courses for u_ in (prereq.get(base_of.get(c, c)) or {}).get("unparsed", [])):
             return schedule(**{**_args, "relax_standing": True})  # last resort: a course before its class standing, flagged BEFORE CLASS STANDING

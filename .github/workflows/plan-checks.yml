@@ -36,14 +36,24 @@ jobs:
           HC_REGRESSION_FILE: ${{ inputs.round4_suite == 'last-pass' && 'tests/round4_last_pass.json' || 'tests/round4_regressions.json' }}
       - if: inputs.round4_suite == 'last-pass'
         run: |
-          python3 tests/check_students.py D6 R12 S21 T3
-          HC_READING=cautious python3 tests/check_students.py D6 R12 S21 T3
+          python3 tests/check_students.py D6 R12 S21 T3 C8
+          HC_READING=cautious python3 tests/check_students.py D6 R12 S21 T3 C8
           python3 tests/check_edge_cases.py ED36 music-returner-keep-lessons
+          HC_PLAN_ONLY=theatre-ba python3 tests/check_plans.py
+          HC_PLAN_ONLY=theatre-ba HC_READING=cautious python3 tests/check_plans.py
+      - if: always() && inputs.round4_suite == 'last-pass'
+        run: |
+          npm ci && npm run build:widget
+          sudo apt-get install -y poppler-utils
+          python3 tests/check_catalogue.py
+          node tests/check_print.mjs --case=largest-double-1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: regressions
-          path: results/round4-regressions.json
+          path: |
+            results/round4-regressions.json
+            results/round3-print/*.pdf
   round4-sample:
     if: github.head_ref == 'codex/round4' || (github.event_name == 'workflow_dispatch' && inputs.round4_suite == 'sample')
     runs-on: ubuntu-latest
