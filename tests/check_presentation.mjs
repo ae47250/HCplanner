@@ -27,9 +27,32 @@ for(const input of cases){
  let rendered='',requests=0;
  const ctx={location:{hash:'#'+encodeURIComponent(JSON.stringify({plan:d,args:a})),pathname:'/print'},history:{replaceState(){}},document:{open(){},write(s){rendered=s},close(){},body:{textContent:''}},fetch(){requests++;throw Error('API unavailable')}};
  vm.runInNewContext(PRINT_HTML.match(/<script type="module">([\s\S]*)<\/script>/)[1],ctx);
- assert.equal(requests,0);assert.equal(rendered,doc);assert.equal(JSON.stringify(d),snapshot);
+ assert.equal(requests,0);assert.equal(rendered.replace(/<script>[^]*?<\/script>/g,''),doc.replace(/<script>[^]*?<\/script>/g,''));
+ for(const page of [rendered,doc]){
+  const grid={tBodies:[{rows:[],getBoundingClientRect:()=>({top:100})}],style:{setProperty(k,v){this[k]=v}},getBoundingClientRect:()=>({bottom:300})};
+  const main={querySelector:()=>grid,getBoundingClientRect:()=>({top:0,bottom:400,height:400}),dataset:{}};
+  vm.runInNewContext(page.match(/<script>([^]*?)<\/script>/)[1],{document:{querySelector:()=>main,fonts:{ready:{then:f=>f()}}}});
+  assert.equal(grid.style['--pitch'],'20pt');assert.equal(main.dataset.fits,'true');
+ }assert.equal(JSON.stringify(d),snapshot);
  const hostile=renderPlan({...d,name:'<script>alert(1)</script>'},a);
  assert.ok(!hostile.includes('<script>alert'));assert.ok(hostile.includes('&lt;script&gt;'));
  console.log('PASS',args.major,args.major2||args.minors||'',count,'whole electives; identical offline export');
 }
 console.log('PASS presentation checks');
+// Every role uses its legend colour, including two- and three-way sharing.
+const {PLAN_CSS}=await import('../web/plan-view.js');
+for(const roles of [['M1','C'],['Mi','C'],['M1','M2','C']]){
+ const code='ECO 113',d={major2:'business-ba',programs:roles.filter(r=>r!=='C').map(role=>({role,name:role,groups:[{label:'Required',courses:[code]}]})),core_groups:roles.includes('C')?[{label:'Core',courses:[code]}]:[],plan_text:'Year 1 Fall 2026: ECO 113  1 required + 0 free',titles:{[code]:'Economics'}};
+ const h=renderPlan(d);const card=h.match(/class="course [^"]+ combo" style="([^"]+)"/);assert.ok(card,roles.join('+'));
+ assert.equal((card[1].match(/#[a-f0-9]{6}/g)||[]).length,roles.length);
+}
+const lum=hex=>hex.match(/\w\w/g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+for(const fill of [...PLAN_CSS.matchAll(/--fill:#([a-f0-9]{6})/g)].map(m=>m[1]))for(const ink of ['19232d','4b5663'])assert.ok((lum(fill)+.05)/(lum(ink)+.05)>=4.5,fill+' contrast');
+const widget=readFileSync('web/planner-widget.js','utf8');assert.ok(widget.includes('<div class="document">${renderPlan'));
+assert.ok(PLAN_CSS.includes('.document .requirements .cards { display:block; }'));
+assert.ok(widget.includes('<h2>HC - Planner</h2>')&&widget.includes('args.hanover_start_term = $("hstartTerm").value'));
+const real=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-c',`import json\nfrom api._common import run_plan\ns,d=run_plan(major='business-ba',track='Finance',major2='economics-ba')\nassert s==200,d\nprint(json.dumps(d))`],{encoding:'utf8'}));
+for(const words of ['Each major and minor needs a GPA of at least 2.0','Declare each minor with the Registrar','MAT 113 math cognate','one additional unique Economics course'])assert.ok(real.plan_text.includes(words),words);
+const filler=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-c',`import json\nfrom api._common import run_plan\ns,d=run_plan(major='history-ba',major2='philosophy-ba',minors=['classics-minor'])\nassert s==200,d\nprint(json.dumps(d))`],{encoding:'utf8'}));
+assert.ok(renderPlan(filler).includes('extra course'),'real filler chip');
+console.log('PASS shared colours, contrast, document wrapper, Winter field and real advisor notes / filler');

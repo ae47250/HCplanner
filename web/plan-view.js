@@ -67,7 +67,7 @@ body { margin:0; color:#19232d; background:#f4f6f8; font:16px/1.5 system-ui,-app
 .plan .schedule tbody th { vertical-align:top; border-top:1px solid #cad2da; }
 .plan .calendar { display:block; font-size:12px; font-weight:400; }
 .plan .course { display:block; margin:0 0 5px; padding:5px 7px; border:1px solid var(--role); border-radius:3px; background:var(--fill); font-size:16px; line-height:1.25; break-inside:avoid; overflow-wrap:anywhere; }
-.plan .combo { background:linear-gradient(135deg,#e4f1e9 50%,#fff0dc 50%); }
+
 .plan .course strong { font-weight:700; }
 .plan .course .topline { display:flex; gap:6px; align-items:baseline; justify-content:space-between; }
 .plan .course .role { white-space:nowrap; font-size:12px; font-weight:700; }
@@ -78,15 +78,8 @@ body { margin:0; color:#19232d; background:#f4f6f8; font:16px/1.5 system-ui,-app
 .plan .requirements { display:block; columns:2; column-gap:18px; order:1; }
 .plan .requirement-note { grid-column:1 / -1; }
 .plan .group { break-inside:avoid; margin:0 0 12px; }
-.plan .cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }
 .plan .core-groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 18px; }
-.plan .cards .topline { flex-wrap:nowrap; gap:3px; }
-.plan .cards .topline strong { white-space:nowrap; }
-.plan .cards .role { font-size:11px; }
 .plan .sections { order:3; }
-.plan .cards .course { font-size:13px; margin:0; min-width:0; }
-.plan .cards .title { display:block; }
-.plan .cards .course { border:1px solid var(--role); padding:4px 7px; }
 .plan .warn { padding:9px 11px; margin:10px 0; font-size:14px; background:#fff5dc; border:1px solid #936309; border-radius:0; }
 .plan .notes { order:2; margin-top:24px; border-top:1px solid #cad2da; }
 .plan .notes ol { padding-left:23px; font-size:16px; }
@@ -100,15 +93,11 @@ body { margin:0; color:#19232d; background:#f4f6f8; font:16px/1.5 system-ui,-app
  .plan .schedule td { border:0; padding:5px 0; } .plan .schedule td::before { content:attr(data-term); display:block; font-weight:600; margin:4px 0; }
  .plan .schedule th:first-child { width:auto; margin-top:14px; } .plan .calendar { display:inline; margin-left:8px; }
 }
-@media screen and (max-width:400px) { .plan .cards { grid-template-columns:1fr; } }
-@page { size:Letter; margin:.3in .3in .55in;
- @bottom-left { content:"Planning guide, not an official degree audit. Confirm with your advisor and the Registrar."; font:7pt system-ui; }
- @bottom-right { content:"Page " counter(page) " of " counter(pages); font:7pt system-ui; }
-}
+
 .plan .next-step { border:1px solid #8a99a7; background:#f4f6f8; padding:8px 10px; }
 .plan .catalogue { font-size:12px; line-height:1.4; }
 .plan .summary { margin:10px 0; }
-.document { width:7.9in; color:#19232d; font:10pt/1.3 system-ui; background:white; }
+.document { width:100%; max-width:100%; color:#19232d; font:10pt/1.3 system-ui; background:white; }
 .document .plan { display:block; width:100%; max-width:none; margin:0; padding:0; }
 .document .plan-main { font-size:9pt; line-height:1.2; }
 .document .next-step { padding:4pt 6pt; }
@@ -148,6 +137,11 @@ body { margin:0; color:#19232d; background:#f4f6f8; font:16px/1.5 system-ui,-app
  .document-page,.document { width:100%; } .document .program-columns,.document .core-groups { columns:1; } .document .program-columns.dual { columns:1; display:block; }
 }
 @media print {
+@page { size:Letter; margin:.3in .3in .55in;
+ @bottom-left { content:"Planning guide, not an official degree audit. Confirm with your advisor and the Registrar."; font:7pt system-ui; }
+ @bottom-right { content:"Page " counter(page) " of " counter(pages); font:7pt system-ui; }
+}
+ .document { width:7.9in; }
  .toolbar,.screen-only,.edit-controls,.drop-target { display:none!important; }
  .document .requirements,.document .notes { break-before:page; }
  .document * { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
@@ -186,7 +180,7 @@ function noteGroups(planText) {
  const rows=termRows(d.plan_text||""), ns=notes(d.plan_text||""), upper=d.free_courses_is_overestimate;
  const away=awayBlock(d.plan_text||""), left=notPlaced(d.plan_text||"");
  const programs=(d.programs||[]).map(p=>({...p,role:p.role==="M1"&&!d.major2?"M":p.role.replace(/^MI/,"Mi")})).sort((a,b)=>["M","M1","M2","Mi","Mi1","Mi2","CT"].indexOf(a.role)-["M","M1","M2","Mi","Mi1","Mi2","CT"].indexOf(b.role)), core=d.core_groups||[];
- const roles={};
+ const roles={}, extras=new Set(programs.flatMap(p=>p.groups.filter(g=>/Additional courses required for this program/i.test(g.label||"")).flatMap(g=>g.courses)));
  for(const p of programs) for(const g of p.groups) for(const c of g.courses) (roles[c]??=new Set()).add(p.role);
  for(const g of core) for(const c of g.courses) (roles[c]??=new Set()).add("C");
 
@@ -198,7 +192,9 @@ function noteGroups(planText) {
   const title=LABELS[base]?"":TITLES[base]||"";
   const piece=c.match(/ \(\d+\/(\d+)\)$/), unit=piece&&/ 9\d\d$/.test(base)?d.course_units?.[base]/Number(piece[1]):d.course_units?.[base];
   const canEdit=editable&&!compact&&c===base&&base!=="FY 101"&&/^[A-Z]{2,5} \d{3}[A-Z]?$/.test(base)&&!/ 9\d\d/.test(base);
-  return `<div class="course ${main.toLowerCase()}${rr.includes("M1")&&rr.includes("M2")?" combo":""}" data-code="${esc(shown(base))}"${canEdit?` data-course="${esc(base)}" tabindex="0" role="button" aria-pressed="false" draggable="true" aria-label="Move or replace ${esc(base)}"`:""} title="${esc(title)}"><span class="topline"><strong>${esc(shown(base))}${unit!==undefined&&unit!==1?` <span class="unit">(${unit})</span>`:""}${c!==base?` ${esc(c.slice(base.length))}`:""}</strong><span class="role">${esc(rr.join("+"))}</span></span>${title?`<span class="title">${esc(title)}</span>`:""}${!compact&&detail?.labs?.has(c)?'<span class="unit lab-note">Includes a lab</span>':""}${sec&&!compact?`<span class="unit section-time">Section ${esc(sec)}</span>`:""}${done.has(base)?'<span class="unit">Already counted</span>':""}</div>`;
+  const fills={M:"#e4f1e9",M1:"#e4f1e9",M2:"#fff0dc",Mi:"#f1e8f6",Mi1:"#f1e8f6",Mi2:"#e1f3f3",CT:"#f9e9ef",C:"#e8eefb",F:"#f7f8fa"};
+  const split=rr.length>1?` style="background:linear-gradient(135deg,${rr.map((r,i)=>`${fills[r]} ${100*i/rr.length}% ${100*(i+1)/rr.length}%`).join(",")})"`:"";
+  return `<div class="course ${main.toLowerCase()}${rr.length>1?" combo":""}"${compact?"":split} data-code="${esc(shown(base))}"${canEdit?` data-course="${esc(base)}" tabindex="0" role="button" aria-pressed="false" draggable="true" aria-label="Move or replace ${esc(base)}"`:""} title="${esc(title)}"><span class="topline"><strong>${esc(shown(base))}${unit!==undefined&&unit!==1?` <span class="unit">(${unit})</span>`:""}${c!==base?` ${esc(c.slice(base.length))}`:""}</strong><span class="role">${extras.has(base)?"extra course":esc(rr.join("+"))}</span></span>${title?`<span class="title">${esc(title)}</span>`:""}${!compact&&detail?.labs?.has(c)?'<span class="unit lab-note">Includes a lab</span>':""}${sec&&!compact?`<span class="unit section-time">Section ${esc(sec)}</span>`:""}${done.has(base)?'<span class="unit">Already counted</span>':""}</div>`;
  }
  const count=rows.reduce((s,t)=>s+t.free,0), gap=Math.max(0,Number(d.free_courses)||0), fraction=gap%1;
  let choiceIndex=0;
@@ -240,7 +236,7 @@ function noteGroups(planText) {
  ${registrar?`<p>Open question for the Registrar: see note ${registrar}</p>`:""}
  <p class="summary"><b>Planned: ${rows.length?Number((Number(d.units_used)+count).toFixed(2)):d.units_used} units</b> (35 needed) · ${upper?"Up to ":""}${count} class${count===1?"":"es"} of your choice${fraction?"; final full-unit choice fills the fractional gap":""}. Shared courses count once.</p>
  <p>Major and minor units by year: ${yearly.join(" / ")}</p>
- <div class="legend" aria-label="Course color and label key">${programs.map(p=>`<span class="key ${p.role.toLowerCase()}"><b>${p.role}</b> ${esc(programName(p))}</span>`).join("")}<span class="key c"><b>C</b> Hanover Core</span><span class="key f"><b>F</b> Other course</span>${d.major2?'<span class="key m1 combo"><b>Combo</b> counts for both majors</span>':""}</div>
+ <div class="legend" aria-label="Course color and label key">${programs.map(p=>`<span class="key ${p.role.toLowerCase()}"><b>${p.role}</b> ${esc(programName(p))}</span>`).join("")}<span class="key c"><b>C</b> Hanover Core</span><span class="key f"><b>F</b> Other course</span><span class="muted">Split colour: counts for more than one</span></div>
  <p class="muted">A tag such as M1+C means the course counts for both.</p>
 
  <h2>Courses by term</h2>${editable&&rows.length?`<div class="edit-controls"><p id="moveStatus" role="status">Select a course card, then choose a destination term. On a computer, you can also drag the card.</p><button id="cancelSelection" type="button" hidden>Cancel move</button><button id="moveInstead" type="button" hidden></button><p id="moveError" class="edit-error" role="alert" hidden></p><div id="replaceBox" hidden><label for="replaceWith">Replace <strong id="selectedCourseText"></strong> with another course</label><input id="replaceWith" type="text" maxlength="9" placeholder="FRE 115"><button id="replaceCourse" type="button">Check replacement</button></div></div>`:""}${rows.length?`<table class="schedule"><caption class="muted">Suggested order · units shown for part-unit courses</caption><thead><tr><th scope="col">Year</th><th scope="col">Fall</th><th scope="col">Winter</th><th scope="col">Spring / May</th></tr></thead><tbody>${years}</tbody></table>`:'<p class="warn">No four-year term schedule is available. See the advisor notes.</p>'}
@@ -269,8 +265,8 @@ export function catalogueQuote(p,track) {
  const i=tracks.indexOf(track||tracks[0]); if(i<0)return q;
  return q.slice(q.indexOf(openers[i]),i+1<openers.length?q.indexOf(openers[i+1]):undefined).trim();
 }
-const DOCUMENT_SCRIPT=`function gridPitch(R, available) { return Math.max(13,Math.min(20,available/R)); }
-function sizeDocument() {
+export function sizeDocument() {
+ const gridPitch=(R,available)=>Math.max(13,Math.min(20,available/R));
  const main=document.querySelector(".plan-main"), grid=main?.querySelector(".schedule"); if(!grid)return;
  const years=Array.from(grid.tBodies[0].rows), R=years.reduce((n,r)=>n+Math.max(0,...Array.from(r.cells).map(c=>c.querySelectorAll(".course").length)),0);
  const pt=px=>px*.75, head=pt(grid.tBodies[0].getBoundingClientRect().top-main.getBoundingClientRect().top);
@@ -279,7 +275,7 @@ function sizeDocument() {
  const pitch=gridPitch(R,available); grid.style.setProperty("--pitch",pitch+"pt");
  main.dataset.rows=R; main.dataset.pitch=pitch; main.dataset.available=available; main.dataset.fits=String(pt(main.getBoundingClientRect().height)<=730);
 }
-document.fonts.ready.then(sizeDocument);`;
+const DOCUMENT_SCRIPT=`const sizeDocument=${sizeDocument.toString()}; document.fonts.ready.then(sizeDocument);`;
 export function planDocument(d,args) {
  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(d.name)} — Hanover course plan</title><style>${PLAN_CSS}</style></head><body class="document-page"><div class="toolbar"><button onclick="window.print()">Print / save PDF</button><span>Same document as on screen.</span></div><div class="document">${renderPlan(d,args)}</div><script>${DOCUMENT_SCRIPT}</script></body></html>`;
 }

@@ -1331,6 +1331,11 @@ for _p in [major] + ([MAJOR2] if MAJOR2 else []):
     if _p.get("id") in _DECL:
         notes.append(f"BEFORE DECLARING: to declare the {_p['name']} major the student must {_DECL[_p['id']]['text']} (catalogue).")
 
+notes.append("PROGRAM GRADES: Each major and minor needs a GPA of at least 2.0, with no more than two courses in the D range (Registrar's Major/Minor Declaration page). This plan cannot check grades.")
+notes.append("DECLARE MINORS: Declare each minor with the Registrar before you graduate (Registrar's Major/Minor Declaration page).")
+if MAJOR2 and {major['id'], MAJOR2['id']} == {'business-ba', 'economics-ba'} and 'Finance' in (track, MAJOR2.get('track')) and 'MAT 113' in taken:
+    notes.append("ECONOMICS UNIQUE COURSES: This plan counts the MAT 113 math cognate toward the 7 unique Economics courses; the catalogue lists it separately from the 11 major courses (p.89). Ask the Registrar whether it counts. If it does not, this plan needs one additional unique Economics course, reducing your free units by one.")
+
 # --- Advisor notes, grouped (owner decision Dec 4 2026, after two blind advisor reviews) --------------------------------
 # Notes of one kind that differ only in the course are merged into one note with a list.
 def _label(n):  # the note's leading capitalised words, e.g. "ALTERNATE YEARS (ESTIMATE)", "OFF-CAMPUS / TRAVEL"
@@ -1347,6 +1352,9 @@ _KIND = {  # In reader order: (group, existing reader label).
     "NEXT REGISTRATION": (0, "Next registration"),
     "PATHWAY": (0, "Nursing pathway"),
     "TWO MAJORS": (0, "Two majors"),
+    "PROGRAM GRADES": (0, "Program grades"),
+    "DECLARE MINORS": (0, "Declare minors"),
+    "ECONOMICS UNIQUE COURSES": (3, "Ask the Registrar"),
     "BEFORE DECLARING": (0, "Before you declare"),
     "SECOND MAJOR REQUIRED": (0, "Second major required"),
     "EDU GATEWAY": (0, "Start Education in Year 1"),

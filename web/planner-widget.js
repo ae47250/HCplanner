@@ -1,4 +1,4 @@
-import { renderPlan, PLAN_CSS } from "./plan-view.js";
+import { renderPlan, PLAN_CSS, sizeDocument } from "./plan-view.js";
 import { App } from "@modelcontextprotocol/ext-apps";
 
 const css = `
@@ -55,7 +55,7 @@ document.head.append(style);
 const root = document.createElement("div");
 root.className = "wrap";
 root.innerHTML = `
-  <h2>HCplanner</h2>
+  <h2>HC - Planner</h2>
   <p class="formpart">See a four-year plan for one Hanover major (or two), up to two minors, and the Hanover Core (the classes every Hanover student takes), and how many classes you get to pick yourself.</p>
   <p class="muted formpart">You need at least 35 course units to graduate. Your major and the Core use some. The rest are your choice. Already at Hanover, or have AP or dual credit? Fill in the last part of the form.</p>
   <div class="formpart">
@@ -116,9 +116,10 @@ root.innerHTML = `
   <label for="xfer">Other credit with no Hanover course number <span class="hint">(course units; leave 0 if none)</span></label>
   <input id="xfer" type="number" min="0" max="18" step="0.25" value="0">
   <details id="xferbox"><summary>Transferred from another college?</summary>
-  <label for="hstart">First term at Hanover <span class="hint">(sets which catalogue applies to you)</span></label>
+  <label for="hstart">First academic year at Hanover <span class="hint">(sets which catalogue applies to you)</span></label>
   <select id="hstart"><option value="">Same as when I started college</option>
-    <option value="2023">Fall 2023</option><option value="2024">Fall 2024</option><option value="2025">Fall 2025</option><option value="2026">Fall 2026</option><option value="2027">Fall 2027</option></select>
+    <option value="2023">2023-24</option><option value="2024">2024-25</option><option value="2025">2025-26</option><option value="2026">2026-27</option><option value="2027">2027-28</option></select>
+  <label for="hstartTerm">First term at Hanover</label><select id="hstartTerm"><option>Fall</option><option>Winter</option></select>
   <label for="tcore">Transfer credit the Registrar accepted for Core areas <span class="hint">(one code per unit, e.g. HS, HS, SM, W1; codes: LA HS PP RP SM SL WL W1 W2 S CP QL HW)</span></label>
   <input id="tcore" type="text" maxlength="200" placeholder="HS, HS, SM, W1">
   <label for="tcourses">Which of your finished courses were taken at another college <span class="hint">(Hanover course numbers from the list above)</span></label>
@@ -267,7 +268,8 @@ function render() {
   $("edit").onclick=e=>{e.preventDefault();showForm(true);};
   const labels=["Balanced", "Explore the major"];
   const cards=options.map((p,i)=>{const error=p.error||(i===1&&exploreError), description=i?"Plans fewer major classes this year than Balanced. Classes that need another class first are scheduled later.":(p.terms||[]).length>2?"Spreads the required classes you still need across the years before you graduate.":"";return `<div class="option-panel"><button class="option ${i===chosen?"active":""}" data-option="${i}" ${error?"disabled":""}><strong>${labels[i]}</strong><span>${error?esc(error):`${description?`${esc(description)}<br>`:""}${optionSummary(p)}`}</span></button><button type="button" class="regenerate" data-regen="${i}" aria-label="Regenerate ${labels[i]} plan" ${error||!scheduleSignature(p).length||optionBusy[i]||optionHistory[i].length+regenRejected[i].length>=12?"disabled":""}>Regenerate plan</button>${i===1&&optionEdits[1].length&&(options[0].terms||[]).some(t=>t.year===1)&&exploreProblem([])?.startsWith("No valid option with fewer")?`<p class="muted">Your changes put as many major courses in Year 1 as Balanced.</p>`:""}${optionEdits[i].length?`<label class="keep-edits"><input type="checkbox" data-keep-edits="${i}" ${keepEdits[i]?"checked":""} ${optionBusy[i]?"disabled":""}>Keep my changed courses</label>`:""}<span class="regen-status" role="status">${esc(regenMessage[i])}</span></div>`;}).join("");
-  $("out").innerHTML=`<h2>Compare your plans</h2><div class="options">${cards}</div><p class="muted">Both options use the same academic requirements. Choose one to inspect, edit or print.</p><div class="toolbar"><button id="export-plan">Open print / PDF view</button><span id="export-status" role="status"></span></div>`+renderPlan(d,{...baseArgs,strategy:chosen?"explore":"balanced"},true);
+  $("out").innerHTML=`<h2>Compare your plans</h2><div class="options">${cards}</div><p class="muted">Both options use the same academic requirements. Choose one to inspect, edit or print.</p><div class="toolbar"><button id="export-plan">Open print / PDF view</button><span id="export-status" role="status"></span></div>`+`<div class="document">${renderPlan(d,{...baseArgs,strategy:chosen?"explore":"balanced"},true)}</div>`;
+  document.fonts?.ready.then(sizeDocument);
   root.querySelectorAll("[data-option]").forEach(b=>b.onclick=async()=>{chosen=Number(b.dataset.option);render();await app.updateModelContext({content:[{type:"text",text:`The student selected ${chosen?"Explore":"Balanced"}. The plan on screen reads:\n${options[chosen].plan_text||""}${planContext()}`}]}).catch(()=>{});});
   root.querySelectorAll("[data-keep-edits]").forEach(box=>box.onchange=()=>{keepEdits[Number(box.dataset.keepEdits)]=box.checked;});
   root.querySelectorAll("[data-regen]").forEach(button=>button.onclick=async()=>{
@@ -395,7 +397,7 @@ app.ontoolresult = async (result) => {
     const catalog=catalogue.status==="fulfilled"?catalogue.value:null;
     if(!catalog?.isError&&Array.isArray(catalog?.structuredContent?.majors)) {
       for(const id of ["major2","track2","minor1","minor2","cert","done","next","xfer","hstart","tcore","tcourses"])$(id).value="";
-      const names={major:"major",track:"track",major2:"major2",track2:"track2",entry_year:"entry_year",math_placement:"math",language:"language",language_year:"language_year",minors:"minors",certificate:"certificate",completed:"completed",transfer_units:"transfer_units",hanover_start:"hanover_start",transfer_core:"transfer_core",transfer_courses:"transfer_courses"};
+      const names={major:"major",track:"track",major2:"major2",track2:"track2",entry_year:"entry_year",math_placement:"math",language:"language",language_year:"language_year",minors:"minors",certificate:"certificate",completed:"completed",transfer_units:"transfer_units",hanover_start:"hanover_start",hanover_start_term:"hanover_start_term",transfer_core:"transfer_core",transfer_courses:"transfer_courses"};
       const prefills=Object.fromEntries(Object.entries(names).map(([k,v])=>[`prefill_${v}`,a[k]??null]));
       await app.ontoolresult({structuredContent:{...catalog.structuredContent,...prefills,prefill_next:a.next_year&&a.next_term?`${a.next_year}:${a.next_term}`:""}});
       $("language").value=a.language||"";$("languageYear").value=String(a.language_year||1);root.querySelector(`input[name="lang"][value="${a.hs_language||"none"}"]`).checked=true;
@@ -420,6 +422,7 @@ app.ontoolresult = async (result) => {
     if (d.prefill_completed) $("done").value = d.prefill_completed;
     if (d.prefill_next && root.querySelector(`#next option[value="${d.prefill_next}"]`)) $("next").value = d.prefill_next;
     if (d.prefill_transfer_units) $("xfer").value = String(d.prefill_transfer_units);
+    $("hstartTerm").value = d.prefill_hanover_start_term || "Fall";
     if (d.prefill_hanover_start && root.querySelector(`#hstart option[value="${d.prefill_hanover_start}"]`)) $("hstart").value = String(d.prefill_hanover_start);
     if (d.prefill_transfer_core) $("tcore").value = d.prefill_transfer_core;
     if (d.prefill_transfer_courses) $("tcourses").value = d.prefill_transfer_courses;
@@ -458,6 +461,7 @@ $("go").addEventListener("click", async () => {
   const xfer = Number($("xfer").value);
   if (xfer > 0) args.transfer_units = xfer;
   if ($("next").value) { const [y, t] = $("next").value.split(":"); args.next_year = Number(y); args.next_term = t; }
+  args.hanover_start_term = $("hstartTerm").value;
   if ($("hstart").value) args.hanover_start = Number($("hstart").value);
   if ($("tcore").value.trim()) args.transfer_core = $("tcore").value.trim();
   if ($("tcourses").value.trim()) args.transfer_courses = $("tcourses").value.trim();
