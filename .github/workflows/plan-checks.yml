@@ -11,7 +11,7 @@ on:
         description: Round 4 sample, final full suite, or all majors
         default: sample
         type: choice
-        options: [sample, generated, full, all-majors, moves, exhaustive, repairs, move-repairs, major-repairs]
+        options: [sample, generated, full, all-majors, moves, exhaustive, repairs, move-repairs, major-repairs, regressions]
 
 concurrency:
   group: plan-checks-${{ github.event.pull_request.number || github.ref }}-${{ inputs.round4_suite || 'pr' }}
@@ -21,6 +21,30 @@ permissions:
   contents: read
 
 jobs:
+  regressions:
+    if: inputs.round4_suite == 'regressions'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: [main, codex/round4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+          path: comparison
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: HC_REGRESSION_ROOT=$PWD/comparison HC_REGRESSION_OUTPUT=$PWD/results/round4-regressions.json python3 tests/check_round4.py --regressions
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regressions-${{ strategy.job-index }}
+          path: results/round4-regressions.json
   round4-repairs:
     if: github.event_name == 'workflow_dispatch' && inputs.round4_suite == 'repairs'
     runs-on: ubuntu-latest

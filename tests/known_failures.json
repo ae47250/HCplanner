@@ -60,22 +60,6 @@
   "evidence": "Local actual API output; tests/check_generated.py data-derived add-minor case"
  },
  {
-  "id": "entry-2025-continuing",
-  "reason": "Fixed search-work limit returns 504 before finding a timetable; main takes 57.0 seconds locally for this continuing Economics + Business Finance student. The 20-second service target and this existing success expectation are not both met.",
-  "input": {
-   "major": "economics-ba",
-   "major2": "business-ba",
-   "track2": "Finance",
-   "entry_year": 2025,
-   "next_year": 2,
-   "next_term": "Fall",
-   "completed": "ECO 113, ECO 114, FY 101, ENG 172, MAT 121",
-   "transfer_units": 3
-  },
-  "expected": "status 200",
-  "evidence": "GitHub run 49722737256; focused comparison with main 8d71283: /tmp/hc-round4-main-entry.log"
- },
- {
   "id": "C2:0021",
   "reason": "Cannot test move: baseline status 200: no term schedule",
   "explanation": "Elementary Education K-6 + Economics + Business minor needs 45 units (45.5 at basic math) and returns no four-year timetable, so the requested move cannot be exercised. The response lists load, prerequisite, offering and schedule constraints together rather than identifying one binding reason. A representative basic-math 2027 case also has no timetable on main 8d71283. Parked for the engine round; choose fewer programs or discuss summer courses/later graduation.",

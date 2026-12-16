@@ -30,7 +30,7 @@ BASELINE = dict(item.split("@") for item in json.loads(next((a.split("=", 1)[1] 
 # penalties). A variant replaces the plan in hand only if it has the same free units and a lower warning cost (_cost).
 if "--inner" not in sys.argv:
     import subprocess, os, shutil, tempfile
-    _deadline = time.monotonic() + float(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--budget=")), "18"))
+    _deadline = time.monotonic() + float(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--budget=")), "45"))
     def _run(extra, pj=None):
         args = [a_ for a_ in sys.argv[1:] if not (pj and a_.startswith("--plan-json="))] + (["--plan-json=" + pj] if pj else [])
         try:  # clock exhaustion returns an error; it never selects a different plan
@@ -808,7 +808,7 @@ if not major.get("no_term_plan"):
         P += pulp.lpSum(units(c) * x[c] for c in universe if not _may_ok(c) and c not in DONE_SET) - _SEEN_IN_MAY <= 4 * _fw_left - _rep + OVER
     P.setObjective(P.objective + 100 * OVER)
 
-P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=10000))  # threads=1: same plan on every machine; gapRel=0: solve to the true best, so the small tie-breaks are honoured
+P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=1000000))  # threads=1: same plan on every machine; gapRel=0: solve to the true best, so the small tie-breaks are honoured
 if pulp.LpStatus[P.status] != "Optimal" and DROPPED and "--keep-hard" not in sys.argv:
     # leaving those courses out made the plan impossible (e.g. Nursing needs APHY 201 because KIP 230 clashes with KIP 162):
     # plan again with them allowed; they are then flagged in the notes
@@ -817,7 +817,7 @@ if pulp.LpStatus[P.status] != "Optimal" and DROPPED and "--keep-hard" not in sys
 if pulp.LpStatus[P.status] != "Optimal" and SCHED_CONS:  # the 2026-27 schedule made it impossible: find out why, and say so
     for n_ in SCHED_CONS: del P.constraints[n_]
     P.setObjective(P.objective + 100 * pulp.lpSum(x[c] for c in SCHED_WHY))  # use a blocked course only when nothing else can fill its place
-    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=10000))
+    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=1000000))
     if pulp.LpStatus[P.status] == "Optimal":
         why_ = [f"{c} ({SCHED_WHY[c]})" for c in universe if c in SCHED_WHY and x[c].value() > 0.5]
         for S_ in sorted({n_[len("sched_room_"):] for n_ in SCHED_CONS if n_.startswith("sched_room_")}, key=len):
@@ -852,12 +852,12 @@ if _AVOID and any(all(x[c].value() > 0.5 for c in cs) for cs in _AVOID):
     if pulp.LpStatus[P.status] != "Optimal" or P.sol_status != pulp.LpSolutionOptimal:
         if _FEWER or "--single-year-ok" in sys.argv: sys.exit(3)
         for name in ["regen_cost", *(f"regen_{j}" for j in range(len(_AVOID)))]: del P.constraints[name]
-        P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=10000))
+        P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=1000000))
         assert pulp.LpStatus[P.status] == "Optimal" and P.sol_status == pulp.LpSolutionOptimal
 if BASELINE:
     P += P.objective <= pulp.value(P.objective) + 0.05, "edit_cost"
     P.setObjective(pulp.lpSum(1 - x[c] for c in {re.sub(r" \(\d+/\d+\)$", "", c) for c in BASELINE} if c in x and c not in DONE_SET))
-    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=10000))
+    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=1000000))
     assert pulp.LpStatus[P.status] == "Optimal"
 taken = [c for c in universe if x[c].value() > 0.5]
 # a course taken more than once (e.g. a 0.25-unit seminar for two terms) adds its extra units

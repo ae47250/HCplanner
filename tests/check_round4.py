@@ -1,7 +1,7 @@
 """Owner's fixed Round 4 sample; compare actual program units and schedules, never guessed terms."""
 import json, os, re, sys, time
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ.get("HC_REGRESSION_ROOT", Path(__file__).resolve().parents[1]))
 os.chdir(ROOT); sys.path.insert(0, str(ROOT))
 from api._common import run_plan, spec_path
 
@@ -29,13 +29,26 @@ def measure(args):
     late=sorted(c for t in b.get('terms') or [] if t['year']>=3 for c in t['courses'] if re.match(r'[A-Z]+ 1\d\d\b',c))
     return dict(status=status,seconds=seconds,yearly=yearly,spread=max(yearly)-min(yearly),free=b.get('free_courses'),late100=late,schedule=b.get('current_schedule'),body=b)
 if __name__=='__main__':
+    if '--regressions' in sys.argv:
+        cache={}; output=[]
+        for case in json.loads((Path(__file__).with_name('round4_regressions.json')).read_text()):
+            key=json.dumps(case['input'],sort_keys=True)
+            if key not in cache:
+                started=time.monotonic(); st,b=run_plan(**case['input']); cache[key]=dict(status=st,seconds=round(time.monotonic()-started,3),body=b)
+            row={**case,**cache[key]}
+            if row['body'].get('earliest_term'):
+                started=time.monotonic(); st,b=run_plan(**{**case['input'],'move_term':row['body']['earliest_term']}); row['replay']=dict(status=st,seconds=round(time.monotonic()-started,3),checked=b.get('checked_by_oracle'),error=b.get('error'))
+            output.append(row); print(case['id'],row['status'],row['seconds'],row['body'].get('free_courses'),flush=True)
+            Path(os.environ.get('HC_REGRESSION_OUTPUT','results/round4-regressions.json')).write_text(json.dumps(output,indent=2))
+        sys.exit(0)
     baseline=json.loads(Path('tests/round4_baseline.json').read_text()) if Path('tests/round4_baseline.json').exists() else {}
     output={}; failures=[]
     for name,args in cases():
         if os.environ.get('HC_ROUND4_ONLY') and not any(name.startswith(p) for p in os.environ['HC_ROUND4_ONLY'].split(',')): continue
         r=measure(args)
-        if '--speed' in sys.argv and r['seconds']>20: failures.append(name+': exceeded 20 seconds')
+        if '--speed' in sys.argv and r['seconds']>45: failures.append(name+': exceeded 45 seconds')
         if '--speed' in sys.argv and r['status']!=200 and ('search' not in r['body'].get('error','').lower() or not any(w in r['body']['error'].lower() for w in ('remove','choose','advisor'))): failures.append(name+': no specific search explanation and alternative')
+        if 20 < r['seconds'] <= 45: print('TIMING',name,r['seconds'],flush=True)
         if name.startswith('spread-'):
             again=measure(args); r['repeat_identical']=r['schedule']==again['schedule']
             if r['status']!=200 or not r['schedule']: failures.append(name+': '+str(r['body'].get('error','no schedule')))

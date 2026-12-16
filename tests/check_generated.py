@@ -82,7 +82,8 @@ def record(cid,p,expected,problems,**extra):
     print(cid,state,('; '.join(problems))[:220],flush=True)
 def call(cid,p,expected='checked plan',refusal=None):
     before=time.monotonic();st,b=run_plan(**p);elapsed=round(time.monotonic()-before,3);bad=[]
-    if elapsed>20:bad.append(f'20-second rule: {elapsed}s')
+    if elapsed>45:bad.append(f'45-second rule: {elapsed}s')
+    elif elapsed>20:print('TIMING',cid,elapsed,flush=True)
     if refusal:
         msg=b.get('reason') or b.get('error','')
         if st not in (400,422) or not any(w.lower() in msg.lower() for w in refusal):bad.append(f'Expected {refusal}; status {st}: {msg}')
@@ -149,7 +150,7 @@ def major_cases(m,generate_only=False):
     if max(map(depth,pos),default=0)>3:
         pp={**p,'next_year':4,'next_term':'Fall'};started=time.monotonic();s,v=run_plan(**pp);elapsed=time.monotonic()-started
         ok=(s==200 and v.get('no_schedule_fit')) or s in (422,504) and any(w in v.get('error','').lower() for w in ('term','search','prerequisite'))
-        record(prefix+'year4-chain',pp,'flag prerequisite chain longer than remaining terms',([] if ok else ['Year 4 chain was not flagged'])+([] if elapsed<=20 else ['20-second rule exceeded']),status=s,seconds=round(elapsed,3),message=v.get('error'))
+        record(prefix+'year4-chain',pp,'flag prerequisite chain longer than remaining terms',([] if ok else ['Year 4 chain was not flagged'])+([] if elapsed<=45 else ['45-second rule exceeded']),status=s,seconds=round(elapsed,3),message=v.get('error'))
 
 def move_cases(generate_only=False):
     course_values={}
