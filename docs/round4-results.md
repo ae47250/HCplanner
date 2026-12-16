@@ -6,31 +6,31 @@ Production is unchanged. This pass starts at `8b48dd8`; the Linux main compariso
 
 The last pass starts at `f2b9385` and merges main `f10dfbe`. `docs/todo.md` and `docs/done.md` are restored byte-for-byte from that main commit and left to the owner's reviewer. The evidence below this section describes the earlier pass; final acceptance for the last pass is recorded in [PR #60](https://github.com/ae47250/HCplanner/pull/60).
 
-- D6 remains a checked, at-risk plan (36.5 units), but Year 1 now has 3.5 units in Fall and 4 in Winter instead of 4.5 in each. Normal first-year loads are tried before first-year overloads; any necessary fallback explains why the selected courses cannot fit that limit. The existing activity/music load exclusions remain intact.
+- D6 remains a checked, at-risk plan (36.5 units), but Year 1 now has 3.5 units in Fall and 4 in Winter instead of 4.5 in each. For a fresh four-year plan, normal first-year loads are tried only while keeping introductory program courses in Years 1–2, before first-year overloads; any necessary fallback explains why the selected courses cannot fit that limit. The existing activity/music load exclusions remain intact.
 - S21/T3 retain the measured capacity reason, address a single-major student correctly, and say that adding completed courses not yet listed may make the plan fit.
 - The new pacing search has a shared fixed 100-node allowance per course selection, using the existing [HiGHS branch-and-bound node limit](https://ergo-code.github.io/HiGHS/stable/options/definitions/#mip_max_nodes). When exhausted, the planner keeps Balanced or Explore and uses its standard placement; it states exactly: “A more even plan was not found in time; this plan uses the standard order for your pace.” The standard fallback also bounds its final, optional pacing objective at 100 nodes and keeps a solver-certified feasible result; catalogue and edit-preservation priorities are already fixed, and the independent checker still checks the full plan. If no feasible result exists at that bound, the established feasibility search continues: a correct plan takes priority. The clock never selects a different plan. Normal load is considered before an overload merely to improve spread.
-- The sections list uses smaller vertical margins at the same font size in both screen and print. The unchanged largest-double-1 PDF test now produces six pages locally. The exact form/print HTML comparison is restored, including the sizing script.
+- The sections list uses smaller vertical margins and advisor notes use 1.2 line spacing at the same 10pt font size in both screen and print. The unchanged largest-double-1 PDF test now produces six pages on Linux; the last page was visually inspected and has 47 nonempty text lines. The exact form/print HTML comparison is restored, including the sizing script.
 
 ## Last fix pass — checks with links
 
-Focused Linux checks: [named failures and slow cases](https://github.com/ae47250/HCplanner/actions/runs/49840156467); [existing small Round 4 sample](https://github.com/ae47250/HCplanner/actions/runs/49840158539). Both focused runs passed, including all 12 identical Linux sample repeats. Final PR checks, all-major, C2 and exhaustive runs will each run once on the final commit; their links and complete results belong in PR #60 after the commit is frozen.
+Focused Linux checks: [named failures and slow cases](https://github.com/ae47250/HCplanner/actions/runs/49852172449); [existing small Round 4 sample](https://github.com/ae47250/HCplanner/actions/runs/49852192098). Both focused runs passed, including all 12 identical Linux sample repeats. Final PR checks, all-major, C2 and exhaustive runs will each run once on the final commit; their links and complete results belong in PR #60 after the commit is frozen.
 
-Focused Linux code `4e7ee7d`: all twelve named cases meet the 20-second target. C2:0323's suggested term also returns a checked plan in 5.035s.
+Focused Linux code `2e6fb33`: all twelve named cases meet the 20-second target. C2:0323's suggested term also returns a checked plan in 3.738s.
 
 | Case | Result | Linux seconds |
 |---|---|---:|
-| C1:anthropology-ba:pict-007 | checked timetable | 2.343 |
-| C1:french-ba:pict-009 | checked timetable | 3.513 |
-| C1:history-ba:pict-026 | checked timetable | 6.050 |
-| C1:international-studies-ba:pict-007 | checked timetable | 2.199 |
-| C1:music-ba:pict-029 | checked timetable | 10.206 |
-| C1:theatre-ba:pict-007 | checked timetable | 3.621 |
-| C2:0123 | checked timetable | 5.522 |
-| C2:0210 | checked timetable | 4.593 |
-| C2:0323 | specific 422 refusal | 5.831 |
-| spread-03 | checked timetable | 8.509 |
-| AD-1 | checked timetable | 3.990 |
-| ED36 | checked move, no other course changed | 8.200 total; 3.424 move |
+| C1:anthropology-ba:pict-007 | checked timetable | 2.109 |
+| C1:french-ba:pict-009 | checked timetable | 2.704 |
+| C1:history-ba:pict-026 | checked timetable | 4.004 |
+| C1:international-studies-ba:pict-007 | checked timetable | 1.825 |
+| C1:music-ba:pict-029 | checked timetable | 9.848 |
+| C1:theatre-ba:pict-007 | checked timetable | 3.139 |
+| C2:0123 | checked timetable | 4.942 |
+| C2:0210 | checked timetable | 5.184 |
+| C2:0323 | specific 422 refusal | 4.397 |
+| spread-03 | checked timetable | 7.112 |
+| AD-1 | checked timetable | 3.120 |
+| ED36 | checked move, no other course changed | 6.700 total; 2.821 move |
 
 Local debugging checks passed: D6/R12/S21/T3, ED36, Music returner, exact presentation comparison, largest-double-1 printing, `npm run build:career`, its generated-file diff check, and `node tests/check_econ_guide.mjs`. Mac timings are not acceptance evidence. Chrome and pdftotext were already installed; Python dependencies were installed in the existing `.venv` because system Python is managed, and `npm ci` installed the locked Node dependencies. No dependency was added.
 
@@ -46,7 +46,13 @@ Chemistry BS: catalogue p.73 (`catalogue-2026-27.txt:3582–3593`) lists require
 
 The generic optimization benchmark would not measure these product regressions. I retained the established solver and used the owner's exact named inputs, independent catalogue checker and existing Round 4 sample; no new benchmark or scheduling method was invented. Normal-load feasibility and source rules outrank even spread.
 
-The owner explicitly says unreleased `planner-v49` stays v49, overriding the general URI-bump rule. Both generated form files were rebuilt. Form SHA-256: `332d24b3b29ff1f5581d80de541d653ec905bbab4a4c9f0122df92829c236b9a`.
+The owner explicitly says unreleased `planner-v49` stays v49, overriding the general URI-bump rule. Both generated form files were rebuilt. Form SHA-256: `ca2d40aede2f7bae0a9c694a2f9e83187892d388455b3b60ca660a8c5ad2ea77`.
+
+## Validation correction and process failure
+
+The first final-validation attempt on `79e94ac` started prematurely. Its [standard run](https://github.com/ae47250/HCplanner/actions/runs/49841337391) exposed Theatre introductory courses after Year 2 and C8's extra tuition term; the Linux PDF passed the five-line assertion but still had a sparse seventh page. Those are real regressions/product failures, not stale expectations. The prior frozen Linux checks passed Theatre and C8. Two local Theatre hypotheses about search limits failed and were removed; comparison of the old and new load models identified the first-year cap as the cause. The correction protects introductory timing before attempting a normal first year, and leaves continuing students' load behavior unchanged.
+
+The corrected focused Linux run passes Theatre in both readings, D6/C8, all named slow cases and the unchanged PDF test; visual inspection confirms six pages with 47 text lines on the last. The small sample passes all 12 repeat comparisons and has no timing over 20 seconds. The superseded all-major/sweep runs were stopped to avoid continuing validation of replaced code; partial results are not claimed as full passes. Its C2 run had completed (440 pass, 30 known, no failures). A replacement final validation on the corrected final commit is necessary. This extra validation pass is an execution error in this task and is reported explicitly, not attributed to new owner requirements.
 
 ## Last fix pass — Not done
 
@@ -61,13 +67,14 @@ No merge, release or deployment is authorized. Production remains unchanged. Fin
 | `tests/check_students.py:47` | Only “no four-year placement” accepted for no timetable → also accept quantified need/fit explanation | S21/T3 have the more specific capacity refusal. |
 | `tests/check_edge_cases.py:103` | Requested edits counted as other changed courses → exclude the requested edits | The computed requested-course set was unused by this assertion; every other course remains protected. |
 | `tests/check_presentation.mjs:30` | Strip scripts before equality → exact equality | Restore the original strict test; build embeds canonical script bytes. |
-| `tests/check_reply.mjs:279` | `572c29b46e8d3a17cbdd5e61d94f94d925e1e0a50c319ae7db527755b4b8adb0` → `332d24b3b29ff1f5581d80de541d653ec905bbab4a4c9f0122df92829c236b9a` | Rebuilt unreleased v49 form; full new hash above. |
+| `tests/check_reply.mjs:279` | `572c29b46e8d3a17cbdd5e61d94f94d925e1e0a50c319ae7db527755b4b8adb0` → `ca2d40aede2f7bae0a9c694a2f9e83187892d388455b3b60ca660a8c5ad2ea77` | Rebuilt unreleased v49 form; full new hash above. |
 | `tests/check_round4.py:34–44`; `tests/round4_last_pass.json:1` | Only earlier regression fixture → optional exact last-pass inputs; replay multi-edit suggestions correctly | Eleven named cases have non-empty expected outcomes; ED36 uses the existing reviewer test. Require timetables for successful speed cases; C2:0323 retains its specific 422. Existing 45-second failure threshold is unchanged; all measured times are reported against the owner's 20-second target. |
-| `.github/workflows/plan-checks.yml:16–41` | No focused last-pass option → last-pass named tests only | Avoid rerunning unrelated suites while fixing. |
+| `.github/workflows/plan-checks.yml:16–51` | No focused last-pass option → named tests plus the failing Linux PDF and its catalogue prerequisite | Avoid unrelated suites while fixing; print runs even if another focused step fails. |
+| `tests/check_plans.py:93` | No focused selector → optional `HC_PLAN_ONLY` | Run the existing Theatre assertions in both readings; default still runs every major and no expectation changes. |
 
 ## Last fix pass — line counts
 
-Budget: approximately +40 net code lines, excluding data/generated files. Source nonblank lines (excluding tests/data/results): **6,125 → 6,147**. Code/test/workflow changes: **61 added, 32 removed, net +29**, within the approximately +40 budget. The complete diff against `f2b9385`, including the requested main merge, is recorded with the final checks in PR #60. Replaced code was deleted.
+Budget: approximately +40 net code lines, excluding data/generated files. Source nonblank lines (excluding tests/data/results): **6,125 → 6,148**. Code/test/workflow changes: **75 added, 34 removed, net +41**, one line above the approximate +40 budget; the added focused Theatre selector and Linux PDF prerequisite steps allow the discovered regressions to be checked without an unrelated full suite. The complete diff against `f2b9385`, including the requested main merge, is recorded with the final checks in PR #60. Replaced code was deleted.
 
 Undo before release: close the unmerged PR; production is unchanged. The reviewer can inspect D6's first year, S21's capacity explanation and the largest-double PDF on the PR build; no live-site change is claimed.
 
@@ -281,7 +288,7 @@ Undo before merging: close the unmerged draft PR; production is unaffected. Next
 Last-pass diff statistics against `f2b9385` (includes the explicitly requested main merge and reviewer-document restoration):
 
 ```text
- .github/workflows/plan-checks.yml     |  11 +-
+ .github/workflows/plan-checks.yml     |  23 +-
  AGENTS.md                             |  65 ++++++
  README.md                             |   2 +
  app/api/mcp/widget-html.js            |   2 +-
@@ -289,18 +296,19 @@ Last-pass diff statistics against `f2b9385` (includes the explicitly requested m
  docs/done.md                          | 138 ++++++++++++
  docs/econ-guide.md                    |  41 ++--
  docs/prompts/round4-fixpass-prompt.md |  74 +++++++
- docs/round4-results.md                | 101 +++++++++
+ docs/round4-results.md                | 109 +++++++++
  docs/todo.md                          | 178 ++++-----------
  engine/optimize.py                    |  13 +-
- engine/termsched.py                   |  43 ++--
+ engine/termsched.py                   |  44 ++--
  scripts/build-widget.mjs              |   6 +-
  tests/check_edge_cases.py             |   2 +-
+ tests/check_plans.py                  |   1 +
  tests/check_presentation.mjs          |   2 +-
  tests/check_reply.mjs                 |   2 +-
  tests/check_round4.py                 |   8 +-
  tests/check_students.py               |   2 +-
  tests/round4_last_pass.json           | 406 ++++++++++++++++++++++++++++++++++
  tests/students.json                   |   9 +-
- web/plan-view.js                      |   4 +-
- 21 files changed, 928 insertions(+), 183 deletions(-)
+ web/plan-view.js                      |   6 +-
+ 22 files changed, 950 insertions(+), 185 deletions(-)
 ```
