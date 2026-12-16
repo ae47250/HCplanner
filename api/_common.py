@@ -112,7 +112,7 @@ def add_note(plan_text, heading, text):
 def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, multi_knowledge=False, entry_year=2026, schedule=True, hs_language=None, minors=None, certificate=None,
              completed=None, transfer_units=0, next_year=None, next_term=None, hanover_start=None, transfer_core=None, transfer_courses=None,
              major2=None, track2=None, _inner=False, _t0=None, language=None, language_year=None, strategy="balanced",
-             move_course=None, move_term=None, replace_course=None, with_course=None, edits=None, avoid_schedules=None, same_courses=False, current_schedule=None, _check_move=True, _check_suggestion=True):
+             move_course=None, move_term=None, replace_course=None, with_course=None, edits=None, avoid_schedules=None, same_courses=False, current_schedule=None, _check_move=True, _check_suggestion=True, hanover_start_term="Fall"):
     """Run the engine for one major (and an optional second major). Returns (http_status, dict). Every input is checked against a fixed list before it reaches the engine."""
     request = dict(locals())
     current = None
@@ -258,6 +258,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         hanover_start = int(hanover_start) if hanover_start not in (None, "") else entry_year
     except (TypeError, ValueError):
         return 400, {"error": "hanover_start must be the fall the student first enrolled at Hanover, such as 2026"}
+    if hanover_start_term not in ("Fall", "Winter"): return 400, {"error": "First term at Hanover must be Fall or Winter; keep hanover_start as the fall year of that academic year."}
     if not entry_year <= hanover_start <= entry_year + 3:
         return 400, {"error": f"hanover_start ({hanover_start}) must be between the fall the student started college ({entry_year}) and three years later."}
     if next_year is None and next_term is None and not done and not transfer_units and not tcore:
@@ -276,7 +277,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
             return 400, {"error": f"A student who started in Fall {entry_year} has already begun: give the next term to plan (next_year and next_term) and the courses completed."}
         if entry_year + int(start.split(":")[0]) - 1 < 2026:
             return 400, {"error": f"Year {start.split(':')[0]} of a Fall {entry_year} start is before 2026-27, so it has passed. Choose the next term the student has not started."}
-    if entry_year + int(start.split(":")[0]) - 1 < hanover_start:
+    if (entry_year + int(start.split(":")[0]) - 1, {"Fall":0,"Winter":1,"Spring":2}[start.split(":")[1]]) < (hanover_start, 1 if hanover_start_term == "Winter" else 0):
         return 400, {"error": "hanover_start cannot be later than the next term to plan."}
     if strategy == "explore" and int(start.split(":")[0]) >= 3:
         return 422, {"error": "Explore the Major is for a student planning from Year 1 or 2; use Balanced for the remaining years."}
@@ -285,7 +286,8 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if transfer_units: cmd.append(f"--transfer-units={transfer_units:g}")
     if tcore: cmd.append("--transfer-core=" + ",".join(tcore))
     if tcourses: cmd.append("--transfer-courses=" + ",".join(tcourses))
-    if hanover_start != entry_year: cmd.append(f"--hanover-start={hanover_start}")
+    if hanover_start != entry_year or hanover_start_term == "Winter": cmd.append(f"--hanover-start={hanover_start}")
+    cmd.append(f"--hanover-start-term={hanover_start_term}")
     if start != "1:Fall": cmd.append(f"--start={start}")
     if certificate: cmd.append(f"--certificate={CERTS[certificate]}")
     if track: cmd.append(f"--track={track}")
@@ -307,17 +309,32 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     import tempfile, uuid
     plan_json = os.path.join(tempfile.gettempdir(), f"hcplan-{uuid.uuid4().hex}.json")  # one file per request: two identical requests at once must not share it
     cmd.append(f"--plan-json={plan_json}")
+    cmd.append(f"--budget={max(.1, 45 - (time.time() - _t0) - .5)}")
+    def search_timeout(output="", work_limit=False):
+        names = [spec["name"]] + ([spec2["name"]] if spec2 else []) + [json.load(open(MINORS[m]))["name"] for m in minors]
+        total = re.search(r"units used = ([\d.]+)", output)
+        extra = f" These programs need {float(total[1]):g} units, {float(total[1])-35:g} more than the 35-unit degree minimum." if total and float(total[1])>35 else ""
+        limit = "the fixed search-work limit" if work_limit else "the 45-second request budget"
+        return 504, {"error": "The term search for " + " + ".join(names) + " reached " + limit + " before it could verify a timetable." + extra + " " + ("Remove one minor and plan again, or ask your advisor about a summer course or a later graduation term." if minors else "Try one major at a time, or ask your advisor to check a summer course or later graduation term." if major2 else "Ask your advisor to check the remaining course sequence, summer courses or a later graduation term.")}
+
     try:
-        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=max(1, min(55, 57 - (time.time() - _t0))), env={**os.environ, "PYTHONHASHSEED": "0"})  # same inputs -> same plan every time
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=max(1, min(45, 45 - (time.time() - _t0))), env={**os.environ, "PYTHONHASHSEED": "0"})  # same inputs -> same plan every time
     except subprocess.TimeoutExpired:
-        return 504, {"error": "The planner took too long for this major. Try again."}
+        return search_timeout()
+    if r.returncode == 124 or "HC_SEARCH_LIMIT:" in r.stderr: return search_timeout(r.stdout)
+    if "HighsModelStatus.kSolutionLimit" in r.stderr: return search_timeout(r.stdout, work_limit=True)
     m = re.search(r"units used = ([\d.]+).*FREE COURSES = ([\d.-]+)", r.stdout)
     if m and r.returncode != 0:  # the engine stopped part-way: the plan text would be cut off (no notes), so it is not shown
         return 500, {"error": "The planner stopped before finishing this plan. Please tell your advisor or try another choice.", "detail": r.stderr.strip().split("\n")[-1][:200]}
     if not m:
         required = set(done) | {c for sp, tr in [(spec, track), *([(spec2, track2)] if spec2 else []), *[(json.load(open(MINORS[mn])), None) for mn in minors]] for sl in (sp.get("common") or sp.get("slots") or []) + (sp.get("tracks") or {}).get(tr, []) if sl.get("type") == "all" for c in sl.get("courses", [])}
+        dependencies = json.load(open(os.path.join(ROOT, "data/2026-27/prerequisites.json"))); implied = {}
+        while True:
+            extra = {g[0]:c for c in required for g in dependencies.get(c, {}).get("all_of", []) if len(g) == 1 and g[0] not in required and not g[0].startswith("placement:")}
+            if not extra: break
+            required.update(extra); implied.update(extra)
         conflict = next((r for r in json.load(open(os.path.join(ROOT, "data/2026-27/exclusions.json")))["pairs"] if set(r["courses"]) <= required and not set(r["courses"]) <= set(done) and not ("not open" in r["catalogue"].lower() and r["entry"] in done)), None)
-        if conflict: return 422, {"error": f"The required courses {' and '.join(conflict['courses'])} conflict: {conflict['entry']} — {conflict['catalogue']} Ask the Registrar whether this is an order rule or whether both courses can never count."}
+        if conflict: return 422, {"error": " ".join(f"{implied[c]} requires {c}." for c in conflict["courses"] if c in implied) + " " + f"The required courses {' and '.join(conflict['courses'])} conflict: {conflict['entry']} — {conflict['catalogue']} Choose a different minor or ask the Registrar whether the stated prior-credit restriction permits these courses in the opposite order."}
         sb = re.search(r"SCHEDULE-BLOCKED: these programs need (.*?), which", r.stderr)
         if sb:  # owner rule (Dec 1 2026): the final 2026-27 schedule is a hard limit
             return 422, {"error": f"Every term left is in 2026-27, and with the Registrar's final 2026-27 schedule this program cannot be finished by the end "
@@ -398,18 +415,18 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     _gap = "If the answer is no, you need other Core courses and have fewer classes left for your own choice."
     if major_knowledge_overlap and not _inner and _gap in plan_text:
         # put the other reading's number in the note itself (Dec 4 2026: the note pointed to "the figure" for that case, which was nowhere)
-        st3, b3 = run_plan(major, track, math, False, multi_knowledge, entry_year, schedule, hs_language, minors, certificate, *_args, _inner=True, _t0=_t0, language=language, language_year=language_year, strategy=strategy, edits=edits)
+        st3, b3 = run_plan(major, track, math, False, multi_knowledge, entry_year, schedule, hs_language, minors, certificate, *_args, _inner=True, _t0=_t0, hanover_start_term=hanover_start_term, language=language, language_year=language_year, strategy=strategy, edits=edits)
         if st3 == 200:
             f3 = b3["free_courses"]
             plan_text = plan_text.replace(_gap, f"If the answer is no, you need other Core courses: this plan would leave "
                                           + (f"{f3:g} elective units instead of {free_now:g}" if f3 >= 0 else f"no elective units (it would need {-f3:g} more than the 35), instead of {free_now:g}")
                                           + ("" if b3["over_four_years"] == 0 and not ((b3.get("unplaced") or {}).get("required_units") or (b3.get("unplaced") or {}).get("free_units")) else ", and it would not fit in four years at a normal load") + ".")
         else:  # the other reading's run failed or ran out of time: say so instead of leaving the question without a number
-            plan_text = plan_text.replace(_gap, _gap + " The number for that case could not be calculated just now; ask again, or ask your advisor.")
+            plan_text = plan_text.replace(_gap, _gap + " The alternative Core reading could not be calculated just now within the remaining 45-second request budget; ask your advisor to check that reading separately.")
     if (free_now < 0 or over_now > 0) and not major_knowledge_overlap and not _inner:
         # the cautious reading does not fit: also show what happens if the Registrar lets courses count for both
         st2, b2 = run_plan(major, track, math, True, multi_knowledge, entry_year, schedule, hs_language, minors, certificate,
-                           *_args, _inner=True, _t0=_t0, language=language, language_year=language_year, strategy=strategy, edits=edits)  # same student, only the overlap reading changes
+                           *_args, _inner=True, _t0=_t0, hanover_start_term=hanover_start_term, language=language, language_year=language_year, strategy=strategy, edits=edits)  # same student, only the overlap reading changes
         if st2 == 200:
             u2 = b2.get("unplaced") or {"required_units": 0, "required": [], "free_units": 0}
             alt = {"free_courses": b2["free_courses"], "unplaced": b2.get("unplaced"),
@@ -457,7 +474,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
                  "free_courses_is_overestimate": unmodelled > 0 or minor_unmodelled > 0 or (major == "education-secondary-ba" and not major2),
                  "titles": titles, "labels": labels, "checked_by_oracle": True, "minors": minors, "minor_names": minor_names,
                  "certificate": certificate, "certificate_name": json.load(open(CERTS[certificate]))["name"] if certificate else None,
-                 "over_four_years": float(over.group(1)) if over else 0, "unplaced": unplaced, "no_schedule_fit": "no four-year placement satisfies" in r.stdout, "approval_terms": approval_terms, "tuition_terms": tuition_terms, "two_theses": thesis_records, "winter_load_note": WINTER_LOAD_NOTE if plan_rec["winter_load_unknown"] else None,
+                 "over_four_years": float(over.group(1)) if over else 0, "unplaced": unplaced, "no_schedule_fit": plan_rec.get("no_schedule_fit", False), "approval_terms": approval_terms, "tuition_terms": tuition_terms, "two_theses": thesis_records, "winter_load_note": WINTER_LOAD_NOTE if plan_rec["winter_load_unknown"] else None,
                  "needs_minor": (not minors) and (not major2) and major in AUTO and major not in HAND and any(u.get("text", "").lower().startswith("minor") and u.get("groupId") not in {sl.get("source") for sl in ((json.load(open(AUTO[major])).get("tracks") or {}).get(track) or [])} for u in json.load(open(AUTO[major])).get("unparsed", [])), "total_units_beyond_35": float(beyond35.group(1)) if beyond35 else None, "hs_language": hs_language if hs_language in LANG_NOTES else None,
-                 "completed": done, "transfer_units": transfer_units, "transfer_core": tcore, "transfer_courses": tcourses, "hanover_start": hanover_start, "next_term": start, "plan_text": plan_text,
+                 "completed": done, "transfer_units": transfer_units, "transfer_core": tcore, "transfer_courses": tcourses, "hanover_start": hanover_start, "hanover_start_term": hanover_start_term, "next_term": start, "plan_text": plan_text,
                  "strategy": strategy, "language": language or next((c.split()[0] for c, a in plan_rec.get("knowledge", []) if a == "WL"), None), "language_year": int(language_year or 1)}

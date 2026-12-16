@@ -319,6 +319,7 @@ def check_plan_clash(m1, m2): return any(set(a) & set(b) and s1 < e2 and s2 < e1
 def f_extra_section(d): t = t26(d)[0]; t["sections"].append({"course": "ECO 999", "section": "A", "lab": None})
 
 FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
+    ("major: extra course EDU 221 is missing, shared, outside its departments or restricted", DM, lambda d: d.update(major_extra=["EDU 221"])),
     ("credit: a course waived by completed higher credit is planned again", PH, lambda d: d.update(done=[*d.get("done", []), "MAT 122"])),
     ("a course appears twice in the course list", B, lambda d: d["taken"].append(d["taken"][0])),
     ("are the same course under two numbers", B, f_cross),
@@ -333,6 +334,8 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("minor medieval-renaissance-studies-minor: the catalogue requires", MR, lambda d: d["placeholders"].pop(next(k for k, v in d["placeholders"].items() if v["program"] == "medieval-renaissance-studies-minor"))),
     ("does not allow this minor with", M, lambda d: d.update(major_id="economics-ba")),
     ("extra course ECO 999 not in the course list", M, f_minor_extra_unlisted),
+    ("minor economics-minor: extra course EDU 221 is restricted; fillers must be open to anyone", M, lambda d: d["minors"][0].setdefault("extra", []).append("EDU 221")),
+    ("First-Year Seminar: waiver disagrees with the first Hanover term (catalogue p.28)", B, lambda d: d.update(hanover_start=d["entry_year"], hanover_start_term="Winter", start_index=1, fy_units=.5)),
     ("is also used elsewhere", M, f_minor_extra_shared),
     ("is not from the minor's own department", M, f_minor_wrong_dept),
     ("course(s) used for no other program", M, lambda d: d["minors"][0].update(slots=[x for x in d["minors"][0]["slots"] if x[0] in {c for c, _ in d["major_slots"]}] + [x for x in d["minors"][0]["slots"] if x[0] not in {c for c, _ in d["major_slots"]}][:1])),
@@ -395,6 +398,7 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
     ("used for no other program; the catalogue requires 7", DM, f_m2_shared),
     ("counted for both the second major and the Core", DM, f_m2_core),
     ("is not from the second major's own department", DM, f_m2_wrong_dept),
+    ("extra course EDU 221 is restricted; fillers must be open to anyone", DM, lambda d: d["major2"].setdefault("extra", []).append("EDU 221")),
     ("from the major's own department", GE, f_minor_own_dept),
     ("eligibility: BIO 462", B, lambda d: add_course(d, "BIO 462", yr(d, 4, "Fall"))),
     ("prerequisite count: BCH 412", BC, lambda d: move(d, "BCH 412", yr(d, 2, "Fall"))),

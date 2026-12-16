@@ -19,7 +19,7 @@ Assumptions (switchable, all labelled in output):
   Tie-break: when two plans use the same units, prefer courses with no catalogue conflict.
 Usage: python3 engine/optimize.py data/2026-27/majors/economics-ba.json
 """
-import json, sys, re, pulp
+import json, sys, re, pulp, time
 BASELINE = dict(item.split("@") for item in json.loads(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--current-schedule=")), "[]")))
 
 # --- Second look at late 100-level Core courses (Dec 3 2026) -----------------------------------------------------------
@@ -30,19 +30,23 @@ BASELINE = dict(item.split("@") for item in json.loads(next((a.split("=", 1)[1] 
 # penalties). A variant replaces the plan in hand only if it has the same free units and a lower warning cost (_cost).
 if "--inner" not in sys.argv:
     import subprocess, os, shutil, tempfile
+    _deadline = time.monotonic() + float(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--budget=")), "45"))
     def _run(extra, pj=None):
         args = [a_ for a_ in sys.argv[1:] if not (pj and a_.startswith("--plan-json="))] + (["--plan-json=" + pj] if pj else [])
-        try:  # a variant gets 12 seconds (most take under 4; with two majors the term placer can need a minute); the first run has no limit
-            return subprocess.run([sys.executable, sys.argv[0]] + args + ["--inner"] + extra, capture_output=True, text=True, timeout=12 if extra else None)
-        except subprocess.TimeoutExpired:
-            return subprocess.CompletedProcess([], 124, "", "variant timed out")
+        try:  # clock exhaustion returns an error; it never selects a different plan
+            return subprocess.run([sys.executable, sys.argv[0]] + args + ["--inner"] + extra, capture_output=True, text=True, timeout=max(.01, _deadline-time.monotonic()))
+        except subprocess.TimeoutExpired as e:
+            sys.stdout.write((e.stdout or b"").decode() if isinstance(e.stdout, bytes) else (e.stdout or ""))
+            sys.stderr.write("HC_SEARCH_LIMIT: term search did not finish within the request budget"); sys.exit(124)
     def _score(r_):  # scored on the notes as written before they are grouped and merged (the inner run sends them on stderr)
         raw = next((l_[9:] for l_ in r_.stderr.split("\n") if l_.startswith("RAWNOTES ")), "")
         out = (r_.stdout.split("\nADVISOR NOTES\n")[0] if raw else r_.stdout) + "\n" + "\n".join(json.loads(raw) if raw else [])  # each note counted once
         late = re.search(r"100-LEVEL IN YEAR 3-4: (.*?)\. The catalogue", out)
+        spread = re.search(r"Major and minor units by year: ([\d. /]+);", out)
+        years = [float(v) for v in spread.group(1).split(" / ")] if spread else [0]
         free = re.search(r"FREE COURSES = (-?[\d.]+)", out)
         placements = {c.strip(): f"{y}:{k.replace('/May', '')}" for y, k, cs in re.findall(r"^  Year (\d) (\S+) +\d+: (.*?) +[\d.]+ required", out, re.M) for c in cs.split(", ")}
-        return {"changed": sum(placements.get(c) != t for c, t in BASELINE.items()), "late": len(late.group(1).split(", ")) if late else 0, "free": free.group(1) if free else None,
+        return {"first_year": years[0], "spread": max(years) - min(years), "changed": sum(placements.get(c) != t for c, t in BASELINE.items()), "late": len(late.group(1).split(", ")) if late else 0, "free": free.group(1) if free else None,
                 "plan": bool(re.search(r"^  Year \d ", out, re.M)),
                 "worse": [len(re.findall(pat, out)) for pat in (r"TERM ESTIMATE:", r"which is not the expected year", r"OVERLOAD", r"EXTRA TUITION",
                           r"CATALOGUE CONFLICT", r"MORE THAN 35 UNITS", r"check prereq", r"not on the 2025-26 or 2026-27 schedule")]}
@@ -50,39 +54,38 @@ if "--inner" not in sys.argv:
     def _cost(sc):  # lower is better: schedule and catalogue warnings weigh 3, a late 100-level course or an off-year placement 1
         w = sc["worse"]
         return 3 * (w[0] + sum(w[2:])) + w[1] + sc["late"]
-    import time
     _r = _run([])
-    _t0 = time.time()
     _s = _score(_r) if _r.returncode == 0 else None
-    if _s and _s["plan"] and _cost(_s) and "--no-second-look" not in sys.argv:  # the site's "if the answer is no" run needs only the free-class count and fit, which the variants never change: skip them (Dec 7 2026)
+    if _s and _s["plan"] and _s["late"] and _cost(_s) and "--no-second-look" not in sys.argv:  # the free-class count is preserved; course choices, warnings and four-year fit may change
         _first, _best_extra, _tried = _s, [], set()
         def _try(extra):
             global _r, _s, _best_extra
-            if tuple(extra) in _tried: return False
+            if tuple(extra) in _tried or len(_tried) >= 4: return False
             _tried.add(tuple(extra))
             _tmp = tempfile.mktemp(suffix=".json") if _pj else None
             _r2 = _run(extra, _tmp)
             _s2 = _score(_r2) if _r2.returncode == 0 else None
-            if _s2 and _s2["plan"] and _s2["free"] == _first["free"] and _cost(_s2) < _cost(_s) and _s2["changed"] <= _s["changed"]:
+            if _s2 and _s2["plan"] and _s2["free"] == _first["free"] and ("--strategy=explore" not in sys.argv or _s2["first_year"] <= _s["first_year"]) and (_s2["spread"] < _s["spread"] or _s2["spread"] == _s["spread"] and _cost(_s2) < _cost(_s)) and _s2["changed"] <= _s["changed"]:
                 if _tmp: shutil.move(_tmp, _pj)
                 _r, _s, _best_extra = _r2, _s2, extra
             elif _tmp and os.path.exists(_tmp): os.remove(_tmp)
             return _r2.returncode == 0
+        _try([f"--fewer-free-100={_s['late']}"])  # first keep the two-year offering preference while removing the late introductory choices
         _try(["--single-year-ok"])  # without the preference for free choices that ran in both schedule years
         _base, _late = [e_ for e_ in _best_extra if e_ == "--single-year-ok"], _s["late"]
         # ask for that many fewer; if that cannot be had, ask for fewer than that; if it can and warnings remain, ask for more
-        # (other choices shift, so the exact number is often not the best). Four tries at most, each limited to 5 seconds.
+        # Other choices shift too. Four variants at most, with fixed solver-node limits.
         _n, _step, _tries = _late, 0, 0
-        while _late and 0 < _n <= _late + 3 and _tries < 4 and _cost(_s) and time.time() - _t0 < 25:  # 25 seconds in all for variants
+        while _late and 0 < _n <= _late + 3 and _tries < 4 and _cost(_s) and len(_tried) < 4:  # fixed work count, independent of server load
             _ok = _try(_base + [f"--fewer-free-100={_n}"]); _tries += 1
             if _step == 0: _step = 1 if _ok else -1
             elif (_step == 1) != _ok: break  # going up and it failed, or going down and it worked: done
             _n += _step
-        # then every other count, with and without the single-year preference, while warnings remain and time allows (Dec 4 2026:
+        # then other counts, with and without the single-year preference, within the same four-attempt limit (Dec 4 2026:
         # the stepping above missed the plan with no late 100-level course whenever an unrelated change moved its starting point)
         for _b in ([], ["--single-year-ok"]):
             for _n in range(1, _late + 4):
-                if _late and _cost(_s) and time.time() - _t0 < 25: _try(_b + [f"--fewer-free-100={_n}"])
+                if _late and _cost(_s) and len(_tried) < 4: _try(_b + [f"--fewer-free-100={_n}"])
     sys.stdout.write(_r.stdout); sys.stderr.write("\n".join(l_ for l_ in _r.stderr.split("\n") if not l_.startswith("RAWNOTES "))); sys.exit(_r.returncode)
 
 CORE = json.load(open("data/2026-27/core-map.json"))["courses"]
@@ -187,6 +190,7 @@ TRANSFER += len(TCORE)
 # completed courses taken elsewhere (for the catalogue rule: at least half of a major's or minor's courses at Hanover)
 TCOURSES = {c.strip().upper() for a_ in sys.argv if a_.startswith("--transfer-courses=") for c in a_.split("=", 1)[1].split(",") if c.strip()}
 HSTART = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--hanover-start=")), 0) or 0)  # fall of first Hanover term
+HSTART_TERM = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--hanover-start-term=")), "Fall")
 _st = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--start=")), "1:Fall")
 START = (int(_st.split(":")[0]) - 1) * 3 + {"Fall": 0, "Winter": 1, "Spring": 2, "Spring/May": 2}[_st.split(":")[1]]  # term index 0-11
 # catalogue p.28: the First-Year Seminar is waived for a transfer student with a full-time college term elsewhere (C- or above),
@@ -197,7 +201,7 @@ START = (int(_st.split(":")[0]) - 1) * 3 + {"Fall": 0, "Winter": 1, "Spring": 2,
 # first year of college was somewhere other than Hanover. HSTART is 0 (its "not passed" default) for every student whose Hanover
 # start equals their entry year, i.e. every non-transfer student, so this is also false for them.
 _FY_ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
-FY_U = 0.0 if START > 0 and HSTART > _FY_ENTRY else 0.5
+FY_U = 0.0 if START > 0 and (HSTART > _FY_ENTRY or HSTART == _FY_ENTRY and HSTART_TERM == "Winter") else 0.5
 # minors (up to two): --minor=data/2026-27/minors/<id>.json
 MINOR_PATHS = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--minor=")]
 MINORS = [json.load(open(p_)) for p_ in MINOR_PATHS]
@@ -293,7 +297,7 @@ P.setObjective(P.objective + 0.0002 * pulp.lpSum((level(c) // 100 - 1) * x[c] fo
 # a student planning from Year 2 or later will take most remaining Core courses as a junior or senior: the catalogue (Enrollment in 100-level courses, PDF p.15)
 # lets juniors and seniors take 100-level courses only when no 200/300-level option is possible, so for a free choice
 # (a Core area, not a course a program names) prefer a 200/300-level option of the same cost
-if START >= 3:  # from Year 2 on, most remaining Core terms fall in Years 3-4 (a 200-level Core course is open to anyone)
+if START >= 3 or (MINORS and "--strategy=explore" not in sys.argv):  # combinations need early room for all programs; equally costly 200-level Core choices can also start in Year 1
     P.setObjective(P.objective + 0.004 * pulp.lpSum(x[c] for c in universe if c not in _named_all and c not in PH and c not in DONE_SET and level(c) < 200 and c != "FY 101"))
 # tie-break: a course a program names but that is restricted, or missing from the 2026-27 catalogue, is used only when no
 # same-cost alternative exists (e.g. a Film Studies minor prefers a course taught in English over FRE 312)
@@ -490,31 +494,31 @@ in_cert = {c: pulp.lpSum(v for (cc, _), v in CM.items() if cc == c) for c in uni
 _major_required = {c for s_ in major["slots"] if s_["type"] == "all" for c in s_["courses"]}
 EXTRA_MINOR = []  # per minor: extra courses added only to meet the 3-unique rule
 _twin_depts = lambda c: {dept(c)} | {dept(o) for p in CROSS if c in p for o in p}  # one course under two codes is in both departments
-for i, mn in enumerate(MINORS):
-    mine = {cc for (cc, _) in MM[i]}
+for i, mn in enumerate([*MINORS, {**major, "is_major": True}] if MINORS else []):
+    own = in_minor[i] if i < len(MINORS) else in_major
+    others = [v for j,v in enumerate([*in_minor, in_major]) if j != i]
+    mine = {cc for (cc, _) in (MM[i] if i < len(MINORS) else m)}
     uq = {}
     for c in mine:
         uq[c] = pulp.LpVariable(f"uq_{i}_{universe.index(c)}", cat="Binary")
-        P += uq[c] <= in_minor[i][c]
-        P += uq[c] <= 1 - in_major[c]
-        for j in range(len(MINORS)):
-            if j != i: P += uq[c] <= 1 - in_minor[j][c]
+        P += uq[c] <= own[c]
+        for other in others: P += uq[c] <= 1 - other[c]
     # catalogue p.12: if a minor overlaps too much, the student "will be expected to complete sufficient extra coursework";
     # extra courses come from the minor's own departments and count only for the minor
     mdepts = {d_ for s_ in mn["slots"] for d_ in (s_.get("departments") or ([s_["department"]] if s_.get("department") else []))}
     mdepts |= {d_ for s_ in mn["slots"] if s_.get("courses") for d_ in (set().union(*map(_twin_depts, s_["courses"])) if s_.get("type") == "all" else set.intersection(*map(_twin_depts, s_["courses"])))}  # a department is the program's own when a required slot names it or every option of a choice slot is in it (a cross-listed course, ENG/COM 251, is in both); one option among several departments (Economics' statistics slot: ECO 257, MAT 217 or PSY 217) is not (Dec 7 2026, PSY 111 fix)
+    if not mdepts: mdepts = {dept(c) for c in mine}  # interdisciplinary programs use departments in their own course lists
     ex = {}
     for c in universe:
-        if dept(c) in mdepts and c not in PH and units(c) >= 1 and c not in NOMAJOR and c not in RESTRICTED \
+        if dept(c) in mdepts and c not in PH and units(c) >= 1 and c not in NOMAJOR and c not in RESTRICTED and c not in _ONLY \
+                and c not in {"EDU 221", "EDU 255"} and not (dept(c) == "EDU" and level(c) >= 300) \
                 and (CATALOGUE_COURSES.get(c) or {}).get("title") and not GENERIC_CHOICE.search(CATALOGUE_COURSES[c]["title"]):
             ex[c] = pulp.LpVariable(f"ex_{i}_{universe.index(c)}", cat="Binary")
             P += ex[c] <= x[c]
-            P += ex[c] <= 1 - in_minor[i][c]
-            P += ex[c] <= 1 - in_major[c]
-            for j in range(len(MINORS)):
-                if j != i: P += ex[c] <= 1 - in_minor[j][c]
+            for other in [own, *others]: P += ex[c] <= 1 - other[c]
     EXTRA_MINOR.append(ex)
-    P += pulp.lpSum(uq.values()) + pulp.lpSum(ex.values()) + sum(1 for ph in PH.values() if ph["program"] == mn["id"]) >= (7 if mn.get("is_major") else 3)  # unnamed courses of this program are its own
+    count = pulp.lpSum(uq.values()) + pulp.lpSum(ex.values()) + sum(1 for ph in PH.values() if ph["program"] == mn["id"])
+    P += count >= (7 if mn.get("is_major") else 3)
     if mn.get("max_shared") is not None:  # the minor's own limit; courses the major itself requires do not count against it
         sh = []
         for c in mine:
@@ -526,17 +530,7 @@ for i, mn in enumerate(MINORS):
                     if j != i: P += v_ >= in_minor[i][c] + in_minor[j][c] - 1
             sh.append(v_)
         P += pulp.lpSum(sh) <= mn["max_shared"]
-# Completing Multiple Programs (catalogue p.12): "At least 7 courses for a major and 3 courses for a minor must be unique."
-# With minors, at least 7 of the major's courses must be used by no minor (GPT audit Dec 1 2026: History with Asian
-# Studies and Race and Ethnic Studies gave 6). Unnamed major courses are the major's own.
-if MINORS:
-    _uqm = []
-    for c in {cc for (cc, _) in m}:
-        v_ = pulp.LpVariable(f"uqM_{universe.index(c)}", cat="Binary")
-        P += v_ <= in_major[c]
-        for j in range(len(MINORS)): P += v_ <= 1 - in_minor[j][c]
-        _uqm.append(v_)
-    P += pulp.lpSum(_uqm) + sum(1 for ph in PH.values() if ph["program"] == major.get("id")) >= 7
+EXTRA_MAJOR = EXTRA_MINOR.pop() if MINORS else {}
 # Tie-breaks among equally good choices (tiny weights: they never change the number of units used):
 #  - prefer courses the major's catalogue entry lists as "Recommended" (data/2026-27/major-recommended.json);
 #  - avoid filling a major slot with a course offered only in the one-course May term (advisor preference, Nov 2026).
@@ -562,7 +556,7 @@ _SCH = json.load(open("data/2026-27/schedule.json"))
 _S25, _S26 = _SCH["terms"]["2025-26"], _SCH["terms"]["2026-27"]
 def _real(c): return bool(re.search(r"\d{3}", c)) and int(re.search(r"\d{3}", c).group()) < 900
 UNRUN = {c for c in universe if _real(c) and c not in _S25 and c not in _S26 and c not in DONE_SET and c not in _AWAY}
-P.setObjective(P.objective + 1.1 * pulp.lpSum(x[c] for c in UNRUN))
+P.setObjective(P.objective + 1.1 * pulp.lpSum(x[c] for c in UNRUN) + .006 * pulp.lpSum(v for ex in [*EXTRA_MINOR, EXTRA_MAJOR] for c,v in ex.items() if c not in _S25 or c not in _S26))
 # tie-break: for a free choice (no program names it), prefer a course that ran in both schedule years over one that ran in
 # only one, which may run every other year and can land in its off year (Dec 3 2026: off-year placements rose when the Core
 # examples changed). 0.006: above the other tie-breaks, far below a quarter unit.
@@ -634,7 +628,7 @@ if not major.get("no_term_plan") and _left and all(_ENTRY0 + t_ // 3 == 2026 for
 
 
 for c in universe:
-    vs_ = [ex[c] for ex in EXTRA_MINOR if c in ex]
+    vs_ = [ex[c] for ex in [*EXTRA_MINOR, EXTRA_MAJOR] if c in ex]
     if len(vs_) > 1: P += pulp.lpSum(vs_) <= 1
 # (4) at most one of the interchangeable intro statistics courses unless a program needs more (tie-break, never changes units)
 _STATS = [c for c in ("MAT 217", "PSY 217", "ECO 257") if c in x]
@@ -656,7 +650,7 @@ for (c, a), v in k.items():
         P += v + in_major[c] <= 1
         for im in in_minor: P += v + im[c] <= 1  # same cautious rule for minor courses
         if CERT: P += v + in_cert[c] <= 1  # and for certificate courses (planner judgement; the catalogue is silent)
-        for ex in EXTRA_MINOR:
+        for ex in [*EXTRA_MINOR, EXTRA_MAJOR]:
             if c in ex: P += v + ex[c] <= 1
 for c in universe:  # A2
     if A2: P += pulp.lpSum(v for (cc, _), v in k.items() if cc == c) <= 1
@@ -802,7 +796,7 @@ if not major.get("no_term_plan"):
         P += pulp.lpSum(units(c) * x[c] for c in universe if not _may_ok(c) and c not in DONE_SET) - _SEEN_IN_MAY <= 4 * _fw_left - _rep + OVER
     P.setObjective(P.objective + 100 * OVER)
 
-P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1))  # threads=1: same plan on every machine; gapRel=0: solve to the true best, so the small tie-breaks are honoured
+P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=1000000))  # threads=1: same plan on every machine; gapRel=0: solve to the true best, so the small tie-breaks are honoured
 if pulp.LpStatus[P.status] != "Optimal" and DROPPED and "--keep-hard" not in sys.argv:
     # leaving those courses out made the plan impossible (e.g. Nursing needs APHY 201 because KIP 230 clashes with KIP 162):
     # plan again with them allowed; they are then flagged in the notes
@@ -811,7 +805,7 @@ if pulp.LpStatus[P.status] != "Optimal" and DROPPED and "--keep-hard" not in sys
 if pulp.LpStatus[P.status] != "Optimal" and SCHED_CONS:  # the 2026-27 schedule made it impossible: find out why, and say so
     for n_ in SCHED_CONS: del P.constraints[n_]
     P.setObjective(P.objective + 100 * pulp.lpSum(x[c] for c in SCHED_WHY))  # use a blocked course only when nothing else can fill its place
-    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1))
+    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=1000000))
     if pulp.LpStatus[P.status] == "Optimal":
         why_ = [f"{c} ({SCHED_WHY[c]})" for c in universe if c in SCHED_WHY and x[c].value() > 0.5]
         for S_ in sorted({n_[len("sched_room_"):] for n_ in SCHED_CONS if n_.startswith("sched_room_")}, key=len):
@@ -832,7 +826,7 @@ if _FEWER:  # see "Second look at late 100-level Core courses" at the top
     # exactly this many fewer, or stop: the outer pass asks for each number in turn, so nothing is gained by trying fewer here.
     # 5 seconds at most: with two majors this search can take a minute (Education Studies with Business), and the site allows 55.
     P += pulp.lpSum(x[c] for c in _F100) <= _cur - _FEWER, "fewer100"
-    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, timeLimit=5))
+    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, mip_max_nodes=1000))
     if pulp.LpStatus[P.status] != "Optimal" or P.sol_status != pulp.LpSolutionOptimal: sys.exit(3)  # the outer pass keeps the plan it has
 _AVOID = []
 if "--same-courses" not in sys.argv:
@@ -842,16 +836,16 @@ if "--same-courses" not in sys.argv:
 if _AVOID and any(all(x[c].value() > 0.5 for c in cs) for cs in _AVOID):
     P += P.objective <= pulp.value(P.objective) + 0.05, "regen_cost"
     for j, cs in enumerate(_AVOID): P += pulp.lpSum(x[c] for c in cs) <= len(cs) - 1, f"regen_{j}"
-    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, timeLimit=5))
+    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, mip_max_nodes=1000))
     if pulp.LpStatus[P.status] != "Optimal" or P.sol_status != pulp.LpSolutionOptimal:
         if _FEWER or "--single-year-ok" in sys.argv: sys.exit(3)
         for name in ["regen_cost", *(f"regen_{j}" for j in range(len(_AVOID)))]: del P.constraints[name]
-        P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1))
+        P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=1000000))
         assert pulp.LpStatus[P.status] == "Optimal" and P.sol_status == pulp.LpSolutionOptimal
 if BASELINE:
     P += P.objective <= pulp.value(P.objective) + 0.05, "edit_cost"
     P.setObjective(pulp.lpSum(1 - x[c] for c in {re.sub(r" \(\d+/\d+\)$", "", c) for c in BASELINE} if c in x and c not in DONE_SET))
-    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1))
+    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=1000000))
     assert pulp.LpStatus[P.status] == "Optimal"
 taken = [c for c in universe if x[c].value() > 0.5]
 # a course taken more than once (e.g. a 0.25-unit seminar for two terms) adds its extra units
@@ -881,6 +875,7 @@ for c in taken:
     for i_, mn in enumerate(MINORS):
         lab_ = {sl["id"]: sl.get("label", sl["id"]) for sl in mn["slots"]}
         ms += [f"{_kind(mn)} {mn['name']}: {lab_.get(s, s)}" for (cc, s), v in MM[i_].items() if cc == c and v.value() > 0.5]
+    if c in EXTRA_MAJOR and EXTRA_MAJOR[c].value() > .5: ms.append("major: extra course so 7 count only for this major (catalogue p.12)")
     for i_, mn in enumerate(MINORS):
         if c in EXTRA_MINOR[i_] and EXTRA_MINOR[i_][c].value() > 0.5:
             ms.append(f"{_kind(mn)} {mn['name']}: extra course so {7 if mn.get('is_major') else 3} count only for this {_kind(mn)} (catalogue p.12)")
@@ -910,7 +905,7 @@ print(f"{'course':10} {'units':5} {'counts toward (major or minor)':36} Knowledg
 for c, u, ms, ks, sk, conf in sorted(rows, key=lambda r: (not r[2], r[0])):
     print(f"{c:10} {u:<5} {','.join(ms)[:35]:36} {','.join('SM/SL' if k_ == 'SMSL' else k_ for k_ in ks):10} {','.join(sk):17} {','.join(conf)}")
 NOTMOD = len(major.get("unparsed", []))
-print(f"units used = {used:g}" + (" (incl. First-Year Seminar 0.5)" if FY_U else " (First-Year Seminar waived)") + f"   FREE COURSES = {35 - used:g}" + (f"  (AT MOST: {NOTMOD} requirement line(s) of this major are NOT modelled - see ADVISOR NOTES)" if NOTMOD else ""))
+print(f"units used = {used:g}" + (" (incl. First-Year Seminar 0.5)" if FY_U else " (First-Year Seminar waived)") + f"   FREE COURSES = {35 - used:g}" + (f"  (AT MOST: {NOTMOD} requirement line(s) of this major are NOT modelled - see ADVISOR NOTES)" if NOTMOD else ""), flush=True)
 
 _TERM_TOTALS = []  # (units shown, normal load) of each printed term
 LOAD_OUT = {}  # the terms that need the advisor's approval and the terms that cost extra tuition, written by the pass that found the plan
@@ -968,7 +963,7 @@ elif major.get("no_term_plan"): print("\n(No term plan: this pathway has its own
 if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     from termsched import schedule as _schedule
     ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
-    _major_set = [c for c in taken if sum(v.value() for (cc, _), v in list(m.items()) + (list(MM[-1].items()) if MAJOR2 else []) if cc == c) > 0.5]  # both majors
+    _major_set = [c for c in taken if sum(v.value() for (cc, _), v in list(m.items()) + [item for alloc in MM for item in alloc.items()] if cc == c) > 0.5 or c in PH and PH[c]["program"] in {major["id"], *(mn["id"] for mn in MINORS)} or any(c in ex and ex[c].value() > .5 for ex in [*EXTRA_MINOR, EXTRA_MAJOR])]  # all major and minor courses, including extras
     _dual_core = [c for c, u, ms, ks, sk, conf in rows if c in _major_set and (ks or sk)]  # actual selected major + Core roles, not merely catalogue eligibility
     _core_only = [c for c, u, ms, ks, sk, conf in rows if c not in _major_set and (ks or sk)]
     _major_ids = [major.get("id")] + ([MAJOR2.get("id")] if MAJOR2 else [])
@@ -985,17 +980,18 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     from termsched import HAS_LAB as _HAS_LAB
     SECS = {}  # 2026-27 terms: the chosen section (and lab) of each course, no two at the same time
     _edit = dict(current_schedule=BASELINE, strategy=next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--strategy=")), "balanced"), language_year=int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--language-year=")), 1)), moves=[a.split("=", 1)[1] for a in sys.argv if a.startswith("--move=")], dual_core=_dual_core, core=_core_only, major_ids=_major_ids, avoid_schedules=[json.loads(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--avoid-schedule=")])
-    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, _schedule_rec, _wl, _w1, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=SECS, load_out=LOAD_OUT, **_edit)
-    if sched_rows is None:  # try again with heavier terms, which the catalogue allows with the advisor's approval (p.14)
-        _s2 = {}
-        _r2, _n2 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, _schedule_rec, _wl, _w1, overload=True, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=_s2, load_out=LOAD_OUT, **_edit)
-        if _r2 is not None:
-            sched_rows, sched_notes, SECS = _r2, _n2, _s2
-        else:  # last resort: cross the extra-tuition lines (allowed with approval, catalogue p.14; it costs extra tuition)
-            _s3 = {}
-            _r3, _n3 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, _schedule_rec, _wl, _w1, overload="tuition", spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=_s3, load_out=LOAD_OUT, **_edit)
-            if _r3 is not None:
-                sched_rows, sched_notes, SECS = _r3, _n3, _s3
+    # Try even pacing with fixed work; standard placement keeps the chosen pace when that work is exhausted.
+    _pace_work, _pace_limited = [100], False
+    _trials = [(g, load) for load in (False, True, "tuition") for g in ([2, "best", False] if MINORS and START == 0 and not BASELINE and _edit["strategy"] != "explore" and "--no-second-look" not in sys.argv else [None, False])]
+    for _goal, _load in _trials:
+        if _pace_limited and _goal is not False: continue
+        SECS = {}
+        sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, _schedule_rec, _wl, _w1, overload=_load, program_spread=_goal, pace_work=_pace_work, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=SECS, load_out=LOAD_OUT, **_edit)
+        if sched_notes == ["PACE LIMIT"]: _pace_limited = True
+        if sched_rows is not None: break
+    if sched_rows and (_pace_limited or MINORS and _goal == "best"):
+        _years = [sum(units(c.split(" (")[0]) if " (" not in c or c.split(" (")[0] in REPEAT else .25 for (k,y,cal),cs,fr in sched_rows if y == yr for c in cs if c.split(" (")[0] in _major_set) for yr in range(4)]
+        sched_notes.append("PROGRAM SPREAD: Major and minor units by year: " + " / ".join(f"{u:g}" for u in _years) + "; " + ("A more even plan was not found in time; this plan uses the standard order for your pace." if _pace_limited else "The required course order, offered terms and load limits do not allow a spread of 2 or less without adding a late 100-level course. Ask your advisor about another course choice."))
     print("\nTERM PLAN (courses by term; where a Core area has many options the course shown is one example choice; 'free' = units left for the student's own choices, spread so each Fall and Winter has at least 3 units)")
     if sched_rows:
         for (kind, yr, cal), here, fr in sched_rows:
@@ -1033,7 +1029,7 @@ if _PJ:
         placeholders = [c for c, ph in PH.items() if ph["program"] == prog["id"] and c in taken]
         if placeholders: groups.append({"label": "Required choices", "need": f"{len(placeholders)} course{'s' if len(placeholders) != 1 else ''}", "courses": placeholders})
         return {"role": role, "name": prog["name"], "groups": [g for g in groups if g["courses"]]}
-    programs = [display_program(major, m, "M1")]
+    programs = [display_program(major, m, "M1", [c for c,v in EXTRA_MAJOR.items() if v.value() > .5])]
     for i_, mn in enumerate(MINORS):
         role = "M2" if mn.get("is_major") else ("MI" if N_MINORS == 1 else f"MI{i_ + 1}")
         programs.append(display_program(mn, MM[i_], role, [c for c, v in EXTRA_MINOR[i_].items() if v.value() > .5]))
@@ -1048,6 +1044,7 @@ if _PJ:
         "major_knowledge_overlap": A1, "multi_knowledge": not A2,
         "entry_year": int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026)),
         "taken": taken,
+        "major_extra": [c for c,v in EXTRA_MAJOR.items() if v.value() > .5],
         "major_slots": [[cc, s] for (cc, s), v in m.items() if v.value() > 0.5],
         "minors": [{"spec": MINOR_PATHS[i_], "id": mn["id"], "slots": [[cc, s] for (cc, s), v in MM[i_].items() if v.value() > 0.5],
                     "extra": [cc for cc, v in EXTRA_MINOR[i_].items() if v.value() > 0.5]} for i_, mn in enumerate(MINORS) if not mn.get("is_major")],
@@ -1068,7 +1065,8 @@ if _PJ:
         "closed_flagged": [c for c in CLOSED if x[c].value() > 0.5],
         # the course set is valid but no four-year term placement exists (the plan says so and shows no terms)
         "no_schedule_fit": sched_rows is None and not major.get("no_term_plan") and "--no-schedule" not in sys.argv,
-        "schedule_failure": next((n_[6:] for n_ in sched_notes if n_.startswith("MOVE: ")), "") if sched_rows is None else "",
+        "schedule_failure": next((n_.split(": ",1)[1] for n_ in sched_notes if n_.startswith(("MOVE: ","SCHEDULE: "))), "") if sched_rows is None else "",
+        "hanover_start": HSTART or _FY_ENTRY, "hanover_start_term": HSTART_TERM,
         "transfer_core": TCORE, "done": DONE, "done_times": {c_: _done_times(c_) for c_ in DONE if _done_times(c_) > 1}, "transfer_units": TRANSFER, "start_index": START, "fy_units": FY_U,
         "late": LATE,
         "early_standing": [n_.split(": ", 1)[1].split(" is planned in ")[0] for n_ in (sched_notes or []) if n_.startswith("BEFORE CLASS STANDING: ")],  # placed before the class standing, flagged (last resort)
@@ -1080,6 +1078,7 @@ AREA_NAME = {"LA": "Literary and Artistic Perspectives (LA)", "HS": "Historical 
              "WL": "World Languages (WL)", "W1": "first-level Writing (W1)", "W2": "second-level Writing (W2)", "S": "Speaking (S)",
              "CP": "Cultural Perspectives (CP)", "QL": "Quantitative Literacy (QL)", "HW": "Health and Wellness (HW)"}  # catalogue PDF p.28 Core list
 notes = []
+if used > 35: notes.append(f"MORE THAN 35 UNITS: Your selected programs need {used:g} units, {used-35:g} more than the 35-unit degree minimum. {'Remove a minor' if N_MINORS else 'Choose one major' if MAJOR2 else 'Review the required courses with your advisor'} to reduce the required units, or ask your advisor about overload approval, summer courses or a later graduation term.")
 if START % 3 == 2:
     from plan_text import WINTER_LOAD_NOTE
     notes.append("WINTER LOAD UNKNOWN: " + WINTER_LOAD_NOTE)
@@ -1326,6 +1325,11 @@ for _p in [major] + ([MAJOR2] if MAJOR2 else []):
     if _p.get("id") in _DECL:
         notes.append(f"BEFORE DECLARING: to declare the {_p['name']} major the student must {_DECL[_p['id']]['text']} (catalogue).")
 
+notes.append("PROGRAM GRADES: Each major and minor needs a GPA of at least 2.0, with no more than two courses in the D range (Registrar's Major/Minor Declaration page). This plan cannot check grades.")
+notes.append("DECLARE MINORS: Declare each minor with the Registrar before you graduate (Registrar's Major/Minor Declaration page).")
+if MAJOR2 and {major['id'], MAJOR2['id']} == {'business-ba', 'economics-ba'} and 'Finance' in (track, MAJOR2.get('track')) and 'MAT 113' in taken:
+    notes.append("ECONOMICS UNIQUE COURSES: This plan counts the MAT 113 math cognate toward the 7 unique Economics courses; the catalogue lists it separately from the 11 major courses (p.89). Ask the Registrar whether it counts. If it does not, this plan needs one additional unique Economics course, reducing your free units by one.")
+
 # --- Advisor notes, grouped (owner decision Dec 4 2026, after two blind advisor reviews) --------------------------------
 # Notes of one kind that differ only in the course are merged into one note with a list.
 def _label(n):  # the note's leading capitalised words, e.g. "ALTERNATE YEARS (ESTIMATE)", "OFF-CAMPUS / TRAVEL"
@@ -1342,6 +1346,9 @@ _KIND = {  # In reader order: (group, existing reader label).
     "NEXT REGISTRATION": (0, "Next registration"),
     "PATHWAY": (0, "Nursing pathway"),
     "TWO MAJORS": (0, "Two majors"),
+    "PROGRAM GRADES": (0, "Program grades"),
+    "DECLARE MINORS": (0, "Declare minors"),
+    "ECONOMICS UNIQUE COURSES": (3, "Ask the Registrar"),
     "BEFORE DECLARING": (0, "Before you declare"),
     "SECOND MAJOR REQUIRED": (0, "Second major required"),
     "EDU GATEWAY": (0, "Start Education in Year 1"),
@@ -1409,6 +1416,7 @@ _KIND = {  # In reader order: (group, existing reader label).
     "TRANSFER CREDIT FOR THE CORE": (3, "Transfer credit for the Core"),
     "LAB": (3, "Labs"),
     "LAB NOT LISTED": (3, "Lab not listed"),
+    "PROGRAM SPREAD": (3, "Major and minor spread"),
     "TERM TOTALS": (3, "Term totals"),
     "TOTAL PLANNED UNITS": (3, "Total planned units"),
     "TERM PLAN assumptions": (3, "How we chose terms"),

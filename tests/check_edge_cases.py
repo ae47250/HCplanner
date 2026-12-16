@@ -100,7 +100,7 @@ def run_history(case):
         changed = sorted(c for c in set(prev) | set(pos) if prev.get(c) != pos.get(c))
         edited = {c for ed in (used_inputs[-1].get("edits") or []) for c in ed.values() if isinstance(c, str) and " " in c} | {used_inputs[-1].get(k) for k in ("move_course", "replace_course", "with_course") if used_inputs[-1].get(k)}
         moved_others = [f"{c}: {prev.get(c, '-')} -> {pos.get(c, '-')}" for c in changed if c not in edited]
-        bad = [c for c in changed if c not in e["unchanged_except"]]
+        bad = [c for c in changed if c not in edited and c not in e["unchanged_except"]]
         if bad: probs.append(f"{len(bad)} other course(s) changed: " + "; ".join(f"{c} {prev.get(c, '-')}->{pos.get(c, '-')}" for c in bad))
     if "same_course_set_as_step" in e and st == 200:
         k = e["same_course_set_as_step"]
@@ -217,7 +217,9 @@ if __name__ == "__main__":
                 assert code in named or code == "FY 101" or re.fullmatch(r"[A-Z]+ 9\d\d", code), (c["id"], code)
     known = json.load(open("tests/known_failures.json"))
     assert all(k.get("id") and k.get("reason") for k in known)
-    known = {k["id"]: k["reason"] for k in known}
+    generated = [k for k in known if k["id"].startswith(("C1:", "C2:"))]
+    assert all(k.get("input") and k.get("expected") and k.get("evidence") for k in generated)
+    known = {k["id"]: k["reason"] for k in known if k not in generated}
     assert set(known) <= {c["id"] for _, c in cases}
     only = set(sys.argv[1:])
     assert not only or only <= {c["id"] for _, c in cases}, only

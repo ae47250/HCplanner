@@ -1,6 +1,622 @@
 [
-  {
-    "id": "FY03",
-    "reason": "Winter arrival needs a new input; deferred to a later round."
-  }
+ {
+  "id": "C1:education-elementary-ba:add-minor-relation",
+  "reason": "add-minor relation failed: free units 0.0 -> 1.0; baseline reserves an unspecified minor: True",
+  "explanation": "The baseline reserves five unspecified minor courses. Selecting a real minor replaces those placeholders and may share courses with the Core; it is not a strict addition to an otherwise fixed set of requirements. Keep the requested monotonicity check visible as a known exception.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": null,
+   "track2": null,
+   "minors": [
+    "psychology-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "add-minor preserves its stated free-unit/schedule relation",
+  "evidence": "Local actual API output; tests/check_generated.py data-derived add-minor case"
+ },
+ {
+  "id": "C2:0021",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0021; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.703 seconds"
+ },
+ {
+  "id": "C2:0032",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "calc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0032; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.712 seconds"
+ },
+ {
+  "id": "C2:0036",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0036; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.703 seconds"
+ },
+ {
+  "id": "C2:0062",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "calc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0062; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.712 seconds"
+ },
+ {
+  "id": "C2:0071",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0071; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.792 seconds"
+ },
+ {
+  "id": "C2:0072",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "precalc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0072; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.751 seconds"
+ },
+ {
+  "id": "C2:0079",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0079; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.703 seconds"
+ },
+ {
+  "id": "C2:0093",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "calc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0093; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.712 seconds"
+ },
+ {
+  "id": "C2:0098",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0098; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.703 seconds"
+ },
+ {
+  "id": "C2:0100",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "calc",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0100; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.622 seconds"
+ },
+ {
+  "id": "C2:0131",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "precalc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0131; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.751 seconds"
+ },
+ {
+  "id": "C2:0141",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "calc",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0141; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.622 seconds"
+ },
+ {
+  "id": "C2:0146",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0146; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.703 seconds"
+ },
+ {
+  "id": "C2:0158",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0158; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.703 seconds"
+ },
+ {
+  "id": "C2:0163",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0163; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.792 seconds"
+ },
+ {
+  "id": "C2:0202",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0202; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.703 seconds"
+ },
+ {
+  "id": "C2:0258",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "calc",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0258; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.622 seconds"
+ },
+ {
+  "id": "C2:0272",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0272; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.703 seconds"
+ },
+ {
+  "id": "C2:0326",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "precalc",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0326; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.656 seconds"
+ },
+ {
+  "id": "C2:0331",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "precalc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0331; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.751 seconds"
+ },
+ {
+  "id": "C2:0344",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "precalc",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0344; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.656 seconds"
+ },
+ {
+  "id": "C2:0358",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0358; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.703 seconds"
+ },
+ {
+  "id": "C2:0383",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "calc",
+   "strategy": "balanced",
+   "entry_year": 2027,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0383; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.622 seconds"
+ },
+ {
+  "id": "C2:0403",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "precalc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0403; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.751 seconds"
+ },
+ {
+  "id": "C2:0406",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "precalc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0406; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.751 seconds"
+ },
+ {
+  "id": "C2:0414",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "calc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0414; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.712 seconds"
+ },
+ {
+  "id": "C2:0430",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "calc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0430; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.712 seconds"
+ },
+ {
+  "id": "C2:0434",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0434; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.792 seconds"
+ },
+ {
+  "id": "C2:0441",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "precalc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0441; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.751 seconds"
+ },
+ {
+  "id": "C2:0452",
+  "reason": "Cannot test move: baseline status 200: no term schedule",
+  "explanation": "The required courses exceed the course-load capacity within their available terms. The message now leads with required units and maximum placeable units, then fewer programs, summer courses or a later graduation. Main also has no timetable for this exact input.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": "economics-ba",
+   "track2": null,
+   "minors": [
+    "business-minor"
+   ],
+   "math": "precalc",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "baseline plan with a course to move",
+  "evidence": "C2:0452; main f7ba541 Linux run 49786528121, status 200 checked but no timetable; 1.751 seconds"
+ }
 ]

@@ -1,0 +1,406 @@
+[
+  {
+    "id": "C1:anthropology-ba:pict-007",
+    "input": {
+      "major": "anthropology-ba",
+      "track": null,
+      "major2": "international-studies-ba",
+      "track2": null,
+      "minors": [
+        "communication-minor"
+      ],
+      "math": "basic",
+      "strategy": "explore",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "checked timetable",
+    "previous": {
+      "status": 200,
+      "seconds": 44.679
+    }
+  },
+  {
+    "id": "C1:french-ba:pict-009",
+    "input": {
+      "major": "french-ba",
+      "track": null,
+      "major2": "theological-studies-ba",
+      "track2": null,
+      "minors": [
+        "film-studies-minor",
+        "communication-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "checked timetable",
+    "previous": {
+      "status": 200,
+      "seconds": 40.279
+    }
+  },
+  {
+    "id": "C1:history-ba:pict-026",
+    "input": {
+      "major": "history-ba",
+      "track": null,
+      "major2": "international-studies-ba",
+      "track2": null,
+      "minors": [
+        "communication-minor"
+      ],
+      "math": "calc",
+      "strategy": "explore",
+      "entry_year": 2026,
+      "language": "FRE"
+    },
+    "expected": "checked timetable",
+    "previous": {
+      "status": 504,
+      "seconds": 44.69
+    }
+  },
+  {
+    "id": "C1:international-studies-ba:pict-007",
+    "input": {
+      "major": "international-studies-ba",
+      "track": null,
+      "major2": "anthropology-ba",
+      "track2": null,
+      "minors": [
+        "communication-minor"
+      ],
+      "math": "basic",
+      "strategy": "explore",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "checked timetable",
+    "previous": {
+      "status": 200,
+      "seconds": 44.691
+    }
+  },
+  {
+    "id": "C1:music-ba:pict-029",
+    "input": {
+      "major": "music-ba",
+      "track": null,
+      "major2": "classical-studies-ba",
+      "track2": "Classics: Archaeology and History",
+      "minors": [
+        "communication-minor"
+      ],
+      "math": "basic",
+      "strategy": "explore",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "checked timetable",
+    "previous": {
+      "status": 200,
+      "seconds": 25.541
+    }
+  },
+  {
+    "id": "C1:theatre-ba:pict-007",
+    "input": {
+      "major": "theatre-ba",
+      "track": null,
+      "major2": "theological-studies-ba",
+      "track2": null,
+      "minors": [
+        "communication-minor"
+      ],
+      "math": "basic",
+      "strategy": "explore",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "checked timetable",
+    "previous": {
+      "status": 200,
+      "seconds": 44.682
+    }
+  },
+  {
+    "id": "C2:0123",
+    "input": {
+      "major": "music-ba",
+      "track": null,
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA",
+      "current_schedule": [
+        "MAT 121@1:Fall",
+        "MUS 231@1:Fall",
+        "MUS 901 (1/8)@1:Fall",
+        "MUS 903 (1/6)@1:Fall",
+        "SPA 115@1:Fall",
+        "FY 101@1:Fall",
+        "ECO 113@1:Winter",
+        "ECO 114@1:Winter",
+        "ECO 161@1:Winter",
+        "MUS 901 (2/8)@1:Winter",
+        "MUS 903 (2/6)@1:Winter",
+        "SPA 116@1:Winter",
+        "MAT 217@1:Spring",
+        "BUSN 211@2:Fall",
+        "ECO 234@2:Fall",
+        "MUS 121@2:Fall",
+        "MUS 901 (3/8)@2:Fall",
+        "MUS 903 (3/6)@2:Fall",
+        "THS 237@2:Fall",
+        "BUSN 212@2:Winter",
+        "COM 251@2:Winter",
+        "MUS 122@2:Winter",
+        "MUS 901 (4/8)@2:Winter",
+        "MUS 902 (1/4)@2:Winter",
+        "MUS 903 (4/6)@2:Winter",
+        "MUS 325@2:Spring",
+        "ECO 214@3:Fall",
+        "MUS 221@3:Fall",
+        "MUS 901 (5/8)@3:Fall",
+        "MUS 902 (2/4)@3:Fall",
+        "MUS 903 (5/6)@3:Fall",
+        "PLS 225@3:Fall",
+        "BUSN 325@3:Winter",
+        "ECO 213@3:Winter",
+        "MUS 232@3:Winter",
+        "MUS 901 (6/8)@3:Winter",
+        "MUS 902 (3/4)@3:Winter",
+        "MUS 903 (6/6)@3:Winter",
+        "HFA 096@3:Spring",
+        "MUS 233@3:Spring",
+        "BUSN 323@4:Fall",
+        "BUSN 327@4:Fall",
+        "ENV 265@4:Fall",
+        "MUS 471@4:Fall",
+        "MUS 901 (7/8)@4:Fall",
+        "MUS 902 (4/4)@4:Fall",
+        "BUSN 411@4:Winter",
+        "ECO 221@4:Winter",
+        "ECO 461@4:Winter",
+        "MUS 499@4:Winter",
+        "MUS 901 (8/8)@4:Winter",
+        "ECO 224@4:Spring"
+      ],
+      "edits": [
+        {
+          "move_course": "MUS 121",
+          "move_term": "3:Fall"
+        }
+      ]
+    },
+    "expected": "checked timetable",
+    "previous": {
+      "status": 200,
+      "seconds": 44.776
+    }
+  },
+  {
+    "id": "C2:0210",
+    "input": {
+      "major": "music-ba",
+      "track": null,
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA",
+      "current_schedule": [
+        "MAT 121@1:Fall",
+        "MUS 231@1:Fall",
+        "MUS 901 (1/8)@1:Fall",
+        "MUS 903 (1/6)@1:Fall",
+        "SPA 115@1:Fall",
+        "FY 101@1:Fall",
+        "ECO 113@1:Winter",
+        "ECO 114@1:Winter",
+        "ECO 161@1:Winter",
+        "MUS 901 (2/8)@1:Winter",
+        "MUS 903 (2/6)@1:Winter",
+        "SPA 116@1:Winter",
+        "MAT 217@1:Spring",
+        "BUSN 211@2:Fall",
+        "ECO 234@2:Fall",
+        "MUS 121@2:Fall",
+        "MUS 901 (3/8)@2:Fall",
+        "MUS 903 (3/6)@2:Fall",
+        "THS 237@2:Fall",
+        "BUSN 212@2:Winter",
+        "COM 251@2:Winter",
+        "MUS 122@2:Winter",
+        "MUS 901 (4/8)@2:Winter",
+        "MUS 902 (1/4)@2:Winter",
+        "MUS 903 (4/6)@2:Winter",
+        "MUS 325@2:Spring",
+        "ECO 214@3:Fall",
+        "MUS 221@3:Fall",
+        "MUS 901 (5/8)@3:Fall",
+        "MUS 902 (2/4)@3:Fall",
+        "MUS 903 (5/6)@3:Fall",
+        "PLS 225@3:Fall",
+        "BUSN 325@3:Winter",
+        "ECO 213@3:Winter",
+        "MUS 232@3:Winter",
+        "MUS 901 (6/8)@3:Winter",
+        "MUS 902 (3/4)@3:Winter",
+        "MUS 903 (6/6)@3:Winter",
+        "HFA 096@3:Spring",
+        "MUS 233@3:Spring",
+        "BUSN 323@4:Fall",
+        "BUSN 327@4:Fall",
+        "ENV 265@4:Fall",
+        "MUS 471@4:Fall",
+        "MUS 901 (7/8)@4:Fall",
+        "MUS 902 (4/4)@4:Fall",
+        "BUSN 411@4:Winter",
+        "ECO 221@4:Winter",
+        "ECO 461@4:Winter",
+        "MUS 499@4:Winter",
+        "MUS 901 (8/8)@4:Winter",
+        "ECO 224@4:Spring"
+      ],
+      "edits": [
+        {
+          "move_course": "MUS 121",
+          "move_term": "2:Winter"
+        }
+      ]
+    },
+    "expected": "checked timetable",
+    "previous": {
+      "status": 200,
+      "seconds": 44.773
+    }
+  },
+  {
+    "id": "C2:0323",
+    "input": {
+      "major": "music-ba",
+      "track": null,
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "precalc",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA",
+      "current_schedule": [
+        "COM 251@1:Fall",
+        "MUS 231@1:Fall",
+        "MUS 901 (1/8)@1:Fall",
+        "MUS 903 (1/6)@1:Fall",
+        "SPA 115@1:Fall",
+        "FY 101@1:Fall",
+        "ECO 113@1:Winter",
+        "ECO 114@1:Winter",
+        "ECO 161@1:Winter",
+        "MUS 901 (2/8)@1:Winter",
+        "MUS 903 (2/6)@1:Winter",
+        "SPA 116@1:Winter",
+        "MAT 217@1:Spring",
+        "ECO 234@2:Fall",
+        "MAT 113@2:Fall",
+        "MUS 121@2:Fall",
+        "MUS 901 (3/8)@2:Fall",
+        "MUS 903 (3/6)@2:Fall",
+        "THS 237@2:Fall",
+        "BUSN 211@2:Winter",
+        "BUSN 212@2:Winter",
+        "MUS 122@2:Winter",
+        "MUS 901 (4/8)@2:Winter",
+        "MUS 902 (1/4)@2:Winter",
+        "MUS 903 (4/6)@2:Winter",
+        "MUS 325@2:Spring",
+        "ECO 214@3:Fall",
+        "MUS 221@3:Fall",
+        "MUS 901 (5/8)@3:Fall",
+        "MUS 902 (2/4)@3:Fall",
+        "MUS 903 (5/6)@3:Fall",
+        "PLS 225@3:Fall",
+        "BUSN 325@3:Winter",
+        "ECO 213@3:Winter",
+        "MUS 232@3:Winter",
+        "MUS 901 (6/8)@3:Winter",
+        "MUS 902 (3/4)@3:Winter",
+        "MUS 903 (6/6)@3:Winter",
+        "HFA 096@3:Spring",
+        "MUS 233@3:Spring",
+        "BUSN 323@4:Fall",
+        "BUSN 327@4:Fall",
+        "ENV 265@4:Fall",
+        "MUS 471@4:Fall",
+        "MUS 901 (7/8)@4:Fall",
+        "MUS 902 (4/4)@4:Fall",
+        "BUSN 411@4:Winter",
+        "ECO 221@4:Winter",
+        "ECO 461@4:Winter",
+        "MUS 499@4:Winter",
+        "MUS 901 (8/8)@4:Winter",
+        "ECO 224@4:Spring"
+      ],
+      "edits": [
+        {
+          "move_course": "BUSN 211",
+          "move_term": "2:Winter"
+        },
+        {
+          "move_course": "MUS 232",
+          "move_term": "3:Spring"
+        }
+      ]
+    },
+    "expected": "422: MUS 232 has no Spring offering",
+    "previous": {
+      "status": 422,
+      "seconds": 39.692
+    },
+    "refusal": "MUS 232 is planned in Fall or Winter"
+  },
+  {
+    "id": "spread-03",
+    "input": {
+      "major": "economics-ba",
+      "track": null,
+      "major2": "business-ba",
+      "track2": "Business (no track)",
+      "minors": [],
+      "math": "basic"
+    },
+    "expected": "checked timetable"
+  },
+  {
+    "id": "AD-1",
+    "input": {
+      "major": "economics-ba",
+      "track": null,
+      "major2": "sports-management-ba",
+      "track2": null,
+      "minors": [
+        "business-minor",
+        "geology-minor"
+      ],
+      "math": "calc",
+      "entry_year": 2027,
+      "strategy": "balanced"
+    },
+    "expected": "checked timetable"
+  }
+]

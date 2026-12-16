@@ -84,6 +84,7 @@ for a, b in CROSS:  # a cross-listed course shares its prerequisite
     if b not in PRE and a in PRE: PRE[b] = PRE[a]
 NOT_FOR_MAJOR = load("not-for-major.json")
 RESTRICTED = {c for c in load("restricted-courses.json") if not c.startswith("_")}
+FILLER_RESTRICTED = RESTRICTED | set(load("majors-only.json")) | {"EDU 221", "EDU 255"} | {c for c in CAT if c.startswith("EDU ") and int(c.split()[1][:3]) >= 300}  # catalogue 4515, 4709-4710, 4744-4745: admission / field experience
 EXCL = load("exclusions.json")
 TOPIC = re.compile(r"directed study|internship|special topics|senior thesis|independent study|practicum|student teaching|tutorial", re.I)
 GENERIC = re.compile(r"directed study|internship|special topics|senior thesis|independent study|research|practicum|student teaching|tutorial", re.I)  # "topics in" removed Dec 2 2026 (regular courses CLA 224, 345, 353, CS 320, HIS 353)
@@ -333,13 +334,15 @@ def _check(plan, rendered=None):
         want2 = [x for x in (ADDITIONS.get(m2_spec.get("id")) or {}).get("placeholders", []) if not x.get("tracks") or m2.get("track") in x["tracks"]]
         have2 = [ph for c, ph in PLACEHOLDERS.items() if ph.get("program") == m2_spec.get("id")]
         if len(have2) != len(want2): p.append(f"{lab}: the program data calls for {len(want2)} unnamed course(s); the plan has {len(have2)}")
-        others2 = set(m_assign) | {c for _, b in minor_assigns for c in b}
+        others2 = set(m_assign) | set(plan.get("major_extra", [])) | {c for _, b in minor_assigns for c in b}
         # an extra course only comes from the second major's own department(s): a slot's declared department(s), the department
         # of a course in a required ("all") slot, or a department every option of a choice slot is in (a cross-listed course is
         # in both); one option among several departments is not its own (Dec 7 2026, PSY 111 fix: Economics' statistics slot offers ECO 257, MAT 217 or PSY 217)
         m2_own_depts = {d for s in program_slots(m2_spec, m2.get("track")) for d in (s.get("departments") or ([s["department"]] if s.get("department") else []))}
         m2_own_depts |= {d for s in program_slots(m2_spec, m2.get("track")) for d in slot_own_depts(s)}
+        if not m2_own_depts: m2_own_depts = {dept(c) for sl in program_slots(m2_spec, m2.get("track")) for c in sl.get("courses", [])}
         for c in m2.get("extra", []):
+            if c in FILLER_RESTRICTED or GENERIC.search((CAT.get(c) or {}).get("title", "")): p.append(f"{lab}: extra course {c} is restricted; fillers must be open to anyone")
             if c not in tset: p.append(f"{lab}: extra course {c} not in the course list")
             if c in others2 or c in m2_assign: p.append(f"{lab}: extra course {c} is also used elsewhere")
             if dept(c) not in m2_own_depts: p.append(f"{lab}: extra course {c} is not from the second major's own department")
@@ -369,15 +372,22 @@ def _check(plan, rendered=None):
             if c not in DONE: p.append(f"eligibility: {c} is limited to {', '.join(_only[c]['programs'])} ({_only[c]['catalogue']})")
     if minor_assigns or m2:  # catalogue p.12: at least 7 of the major's courses used for no other program
         in_minors = {c for _, b in minor_assigns for c in b} | set(m2_assign)
-        uq_major = [c for c in m_assign if c not in in_minors] + [c for c, ph in PLACEHOLDERS.items() if ph["program"] == major_spec.get("id")]
+        extra = plan.get("major_extra", [])
+        own = {d for sl in program_slots(major_spec, plan.get("track")) for d in [*slot_own_depts(sl), *sl.get("departments", []), *([sl["department"]] if sl.get("department") else [])]}
+        if not own: own = {dept(c) for sl in program_slots(major_spec, plan.get("track")) for c in sl.get("courses", [])}
+        for c in extra:
+            if c not in tset or c in in_minors or c in {v for pr in [*minors, m2 or {}] for v in pr.get("extra", [])} or c in m_assign or dept(c) not in own or c in FILLER_RESTRICTED or GENERIC.search((CAT.get(c) or {}).get("title", "")): p.append(f"major: extra course {c} is missing, shared, outside its departments or restricted")
+        uq_major = [c for c in m_assign if c not in in_minors] + extra + [c for c, ph in PLACEHOLDERS.items() if ph["program"] == major_spec.get("id")]
         if len(uq_major) < 7: p.append(f"major: only {len(uq_major)} course(s) used for no minor; the catalogue requires 7 (Completing Multiple Programs, p.12)")
     for i, (spec, a) in enumerate(minor_assigns):
-        others = set(m_assign) | set(m2_assign) | {c for j, (_, b) in enumerate(minor_assigns) if j != i for c in b}
+        others = set(m_assign) | set(plan.get("major_extra", [])) | set(m2_assign) | {c for j, (_, b) in enumerate(minor_assigns) if j != i for c in b}
         extra = minors[i].get("extra", [])
         # same own-department rule as the second major, above
         minor_own_depts = {d for s in spec.get("slots", []) for d in (s.get("departments") or ([s["department"]] if s.get("department") else []))}
         minor_own_depts |= {d for s in spec.get("slots", []) for d in slot_own_depts(s)}
+        if not minor_own_depts: minor_own_depts = {dept(c) for sl in spec.get("slots", []) for c in sl.get("courses", [])}
         for c in extra:
+            if c in FILLER_RESTRICTED or GENERIC.search((CAT.get(c) or {}).get("title", "")): p.append(f"minor {spec['id']}: extra course {c} is restricted; fillers must be open to anyone")
             if c not in tset: p.append(f"minor {spec['id']}: extra course {c} not in the course list")
             if c in others or c in a: p.append(f"minor {spec['id']}: extra course {c} is also used elsewhere")
             if dept(c) not in minor_own_depts: p.append(f"minor {spec['id']}: extra course {c} is not from the minor's own department")
@@ -404,7 +414,7 @@ def _check(plan, rendered=None):
             if len(ars) > 1: p.append(f"Core: {c} counted for two Knowledge areas {ars}")
     if not plan.get("major_knowledge_overlap"):
         for c in kn:
-            if c in m_assign: p.append(f"Core: {c} counted for both the major and the Core (plan says no overlap)")
+            if c in m_assign or c in plan.get("major_extra", []): p.append(f"Core: {c} counted for both the major and the Core (plan says no overlap)")
             if m2 and (c in m2_assign or c in m2.get("extra", [])): p.append(f"Core: {c} counted for both the second major and the Core (plan says no overlap)")
             for i_, (spec_, a_) in enumerate(minor_assigns):
                 if c in a_ or c in minors[i_].get("extra", []): p.append(f"Core: {c} counted for both the {spec_['id']} minor and the Core (plan says no overlap)")
@@ -431,6 +441,11 @@ def _check(plan, rendered=None):
     for sk in ["W1", "W2", "S", "CP", "QL", "HW"]:
         if not TC[sk] and not any(sk in areas(c) for c in taken): p.append(f"Core: no course meets {sk}")
 
+    # Catalogue lines 1306-1307: a full college term before Hanover waives the seminar.
+    if "hanover_start" in plan:
+        arrived = (plan["hanover_start"], plan.get("hanover_start_term", "Fall") == "Winter")
+        waived = plan.get("start_index",0)>0 and arrived > (plan["entry_year"], False)
+        if plan.get("fy_units",.5) != (0 if waived else .5): p.append("First-Year Seminar: waiver disagrees with the first Hanover term (catalogue p.28)")
     # --- units ---
     used = sum(units(c) for c in taken) + plan.get("fy_units", 0.5) + plan.get("extra_units", 0) + plan.get("transfer_units", 0)
     if abs(used - plan["units_used"]) > 1e-6: p.append(f"units: oracle counts {used:g}, plan says {plan['units_used']:g}")

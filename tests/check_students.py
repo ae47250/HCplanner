@@ -22,6 +22,7 @@ TERMS = ["Fall", "Winter", "Spring/May"]
 CAT_UNITS = {c: v.get("units", 1.0) for c, v in json.load(open("data/2026-27/catalogue-courses.json")).items()}
 bad = 0
 for s in json.load(open("tests/students.json"))["students"]:
+    if sys.argv[1:] and s['id'] not in sys.argv[1:]: continue
     i, e = s["input"], s["expect"]
     st, b = run_plan(i["major"], i.get("track"), i.get("math", "basic"), i.get("overlap", os.environ.get("HC_READING") != "cautious"), i.get("multi_knowledge", False), i.get("entry_year", 2026), True, i.get("hs_language"),
                      i.get("minors"), i.get("certificate"), i.get("completed"), i.get("transfer_units", 0), i.get("next_year"), i.get("next_term"),
@@ -43,7 +44,7 @@ for s in json.load(open("tests/students.json"))["students"]:
         if rows:
             first = (int(rows[0][0]), rows[0][1])
             if first != (int(ny), {"Fall": "Fall", "Winter": "Winter", "Spring": "Spring/May"}[nt]): probs.append(f"b: first term shown is Year {first[0]} {first[1]}, expected Year {ny} {nt}")
-        elif "no four-year placement" not in t: probs.append("b: no term plan and no explanation")
+        elif "no four-year placement" not in t and not re.search(r"these courses need [\d.]+ units, but at most [\d.]+ of them fit", t): probs.append("b: no term plan and no explanation")
         for frag in e.get("notes", []):
             if frag not in t: probs.append(f"c: note missing: '{frag}'")
         for frag in e.get("not_notes", []):

@@ -1,0 +1,2443 @@
+[
+  {
+    "id": "C1:music-ba:pict-029",
+    "input": {
+      "major": "music-ba",
+      "track": null,
+      "major2": "classical-studies-ba",
+      "track2": "Classics: Archaeology and History",
+      "minors": [
+        "communication-minor"
+      ],
+      "math": "basic",
+      "strategy": "explore",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 200,
+      "seconds": 14.048,
+      "checked": true,
+      "terms": 12,
+      "free": -4.75,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:music-ba:pict-035",
+    "input": {
+      "major": "music-ba",
+      "track": null,
+      "major2": "classical-studies-ba",
+      "track2": "Classics: Archaeology and History",
+      "minors": [
+        "communication-minor"
+      ],
+      "math": "precalc",
+      "strategy": "explore",
+      "entry_year": 2027,
+      "language": "FRE"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 200,
+      "seconds": 2.684,
+      "checked": true,
+      "terms": 12,
+      "free": -4.75,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:education-elementary-ba:add-minor-relation",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": null,
+      "track2": null,
+      "minors": [
+        "psychology-minor"
+      ],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "add-minor preserves its stated free-unit/schedule relation",
+    "main": {
+      "status": 200,
+      "seconds": 2.202,
+      "checked": true,
+      "terms": 12,
+      "free": 1.0,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "entry-2025-continuing",
+    "input": {
+      "major": "economics-ba",
+      "major2": "business-ba",
+      "track2": "Finance",
+      "entry_year": 2025,
+      "next_year": 2,
+      "next_term": "Fall",
+      "completed": "ECO 113, ECO 114, FY 101, ENG 172, MAT 121",
+      "transfer_units": 3
+    },
+    "expected": "status 200",
+    "main": {
+      "status": 200,
+      "seconds": 57.054,
+      "checked": true,
+      "terms": 9,
+      "free": 3.25,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0021",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.703,
+      "checked": true,
+      "terms": 0,
+      "free": -10.5,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0032",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.712,
+      "checked": true,
+      "terms": 0,
+      "free": -10.0,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0036",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.703,
+      "checked": true,
+      "terms": 0,
+      "free": -10.5,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0062",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.712,
+      "checked": true,
+      "terms": 0,
+      "free": -10.0,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0071",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.792,
+      "checked": true,
+      "terms": 0,
+      "free": -10.5,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0072",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "precalc",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.751,
+      "checked": true,
+      "terms": 0,
+      "free": -10.0,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0079",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.703,
+      "checked": true,
+      "terms": 0,
+      "free": -10.5,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0093",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.712,
+      "checked": true,
+      "terms": 0,
+      "free": -10.0,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0098",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.703,
+      "checked": true,
+      "terms": 0,
+      "free": -10.5,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0100",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.622,
+      "checked": true,
+      "terms": 0,
+      "free": -10.0,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0131",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "precalc",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.751,
+      "checked": true,
+      "terms": 0,
+      "free": -10.0,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0141",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.622,
+      "checked": true,
+      "terms": 0,
+      "free": -10.0,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0146",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.703,
+      "checked": true,
+      "terms": 0,
+      "free": -10.5,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0158",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.703,
+      "checked": true,
+      "terms": 0,
+      "free": -10.5,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0163",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.792,
+      "checked": true,
+      "terms": 0,
+      "free": -10.5,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0202",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.703,
+      "checked": true,
+      "terms": 0,
+      "free": -10.5,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0258",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.622,
+      "checked": true,
+      "terms": 0,
+      "free": -10.0,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0272",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.703,
+      "checked": true,
+      "terms": 0,
+      "free": -10.5,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0326",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "precalc",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.656,
+      "checked": true,
+      "terms": 0,
+      "free": -10.0,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0331",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "precalc",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.751,
+      "checked": true,
+      "terms": 0,
+      "free": -10.0,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0344",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "precalc",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.656,
+      "checked": true,
+      "terms": 0,
+      "free": -10.0,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0358",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.703,
+      "checked": true,
+      "terms": 0,
+      "free": -10.5,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0383",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.622,
+      "checked": true,
+      "terms": 0,
+      "free": -10.0,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0403",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "precalc",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.751,
+      "checked": true,
+      "terms": 0,
+      "free": -10.0,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0406",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "precalc",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.751,
+      "checked": true,
+      "terms": 0,
+      "free": -10.0,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0414",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.712,
+      "checked": true,
+      "terms": 0,
+      "free": -10.0,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0430",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.712,
+      "checked": true,
+      "terms": 0,
+      "free": -10.0,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0434",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.792,
+      "checked": true,
+      "terms": 0,
+      "free": -10.5,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0441",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "precalc",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.751,
+      "checked": true,
+      "terms": 0,
+      "free": -10.0,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C2:0452",
+    "input": {
+      "major": "education-elementary-ba",
+      "track": "K-6 licensure",
+      "major2": "economics-ba",
+      "track2": null,
+      "minors": [
+        "business-minor"
+      ],
+      "math": "precalc",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "baseline plan with a course to move",
+    "main": {
+      "status": 200,
+      "seconds": 1.751,
+      "checked": true,
+      "terms": 0,
+      "free": -10.0,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:art-history-ba:pict-012",
+    "input": {
+      "major": "art-history-ba",
+      "track": null,
+      "major2": "classical-studies-ba",
+      "track2": "Classics: Archaeology and History",
+      "minors": [
+        "communication-minor",
+        "asian-studies-minor"
+      ],
+      "math": "precalc",
+      "strategy": "explore",
+      "entry_year": 2027,
+      "language": "FRE"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 200,
+      "seconds": 3.032,
+      "checked": true,
+      "terms": 12,
+      "free": -1.25,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:business-ba:pict-001",
+    "input": {
+      "major": "business-ba",
+      "track": "Business (no track)",
+      "major2": "sports-management-ba",
+      "track2": null,
+      "minors": [
+        "economics-minor",
+        "communication-minor"
+      ],
+      "math": "basic",
+      "strategy": "explore",
+      "entry_year": 2027,
+      "language": "FRE"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.838,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:business-ba:pict-003",
+    "input": {
+      "major": "business-ba",
+      "track": "Business (no track)",
+      "major2": "sports-management-ba",
+      "track2": null,
+      "minors": [
+        "communication-minor",
+        "economics-minor"
+      ],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "FRE"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.852,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:business-ba:pict-005",
+    "input": {
+      "major": "business-ba",
+      "track": "Business (no track)",
+      "major2": "sports-management-ba",
+      "track2": null,
+      "minors": [
+        "economics-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.83,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:business-ba:pict-008",
+    "input": {
+      "major": "business-ba",
+      "track": "Business (no track)",
+      "major2": "sports-management-ba",
+      "track2": null,
+      "minors": [
+        "economics-minor"
+      ],
+      "math": "calc",
+      "strategy": "explore",
+      "entry_year": 2027,
+      "language": "FRE"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.812,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:business-ba:pict-009",
+    "input": {
+      "major": "business-ba",
+      "track": "Business (no track)",
+      "major2": "sports-management-ba",
+      "track2": null,
+      "minors": [
+        "economics-minor",
+        "communication-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.869,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:business-ba:pict-021",
+    "input": {
+      "major": "business-ba",
+      "track": "Business (no track)",
+      "major2": "sports-management-ba",
+      "track2": null,
+      "minors": [
+        "economics-minor"
+      ],
+      "math": "precalc",
+      "strategy": "explore",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.829,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:business-ba:pict-034",
+    "input": {
+      "major": "business-ba",
+      "track": "Business (no track)",
+      "major2": "sports-management-ba",
+      "track2": null,
+      "minors": [
+        "economics-minor",
+        "communication-minor"
+      ],
+      "math": "precalc",
+      "strategy": "explore",
+      "entry_year": 2026,
+      "language": "FRE"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.88,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:classical-studies-ba:pict-039",
+    "input": {
+      "major": "classical-studies-ba",
+      "track": "Classics: Archaeology and History",
+      "major2": "english-ba",
+      "track2": "Literary Studies",
+      "minors": [
+        "communication-minor",
+        "archaeology-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 200,
+      "seconds": 2.907,
+      "checked": true,
+      "terms": 12,
+      "free": -3.25,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:classical-studies-ba:swap-relation",
+    "input": {
+      "major": "latin-ba",
+      "track": null,
+      "major2": "classical-studies-ba",
+      "track2": "Classics: Archaeology and History",
+      "minors": [],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "swapping majors preserves free units",
+    "main": {
+      "status": 200,
+      "seconds": 1.923,
+      "checked": true,
+      "terms": 12,
+      "free": 2.75,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:data-science-ba:pict-001",
+    "input": {
+      "major": "data-science-ba",
+      "track": null,
+      "major2": "mathematics-ba",
+      "track2": null,
+      "minors": [
+        "computer-science-minor",
+        "communication-minor"
+      ],
+      "math": "basic",
+      "strategy": "explore",
+      "entry_year": 2027,
+      "language": "FRE"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.822,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:data-science-ba:pict-003",
+    "input": {
+      "major": "data-science-ba",
+      "track": null,
+      "major2": "mathematics-ba",
+      "track2": null,
+      "minors": [
+        "communication-minor",
+        "computer-science-minor"
+      ],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "FRE"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.823,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:data-science-ba:pict-005",
+    "input": {
+      "major": "data-science-ba",
+      "track": null,
+      "major2": "mathematics-ba",
+      "track2": null,
+      "minors": [
+        "computer-science-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.82,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:data-science-ba:pict-008",
+    "input": {
+      "major": "data-science-ba",
+      "track": null,
+      "major2": "mathematics-ba",
+      "track2": null,
+      "minors": [
+        "computer-science-minor"
+      ],
+      "math": "calc",
+      "strategy": "explore",
+      "entry_year": 2027,
+      "language": "FRE"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.82,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:data-science-ba:pict-009",
+    "input": {
+      "major": "data-science-ba",
+      "track": null,
+      "major2": "mathematics-ba",
+      "track2": null,
+      "minors": [
+        "computer-science-minor",
+        "communication-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.867,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:data-science-ba:pict-021",
+    "input": {
+      "major": "data-science-ba",
+      "track": null,
+      "major2": "mathematics-ba",
+      "track2": null,
+      "minors": [
+        "computer-science-minor"
+      ],
+      "math": "precalc",
+      "strategy": "explore",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.829,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:data-science-ba:pict-034",
+    "input": {
+      "major": "data-science-ba",
+      "track": null,
+      "major2": "mathematics-ba",
+      "track2": null,
+      "minors": [
+        "computer-science-minor",
+        "communication-minor"
+      ],
+      "math": "precalc",
+      "strategy": "explore",
+      "entry_year": 2026,
+      "language": "FRE"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.847,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:education-studies-ba:pict-001",
+    "input": {
+      "major": "education-studies-ba",
+      "track": "Social Justice theme",
+      "major2": "education-secondary-ba",
+      "track2": "5-12 licensure",
+      "minors": [
+        "sociology-minor",
+        "communication-minor"
+      ],
+      "math": "basic",
+      "strategy": "explore",
+      "entry_year": 2027,
+      "language": "FRE"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.716,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:education-studies-ba:pict-002",
+    "input": {
+      "major": "education-studies-ba",
+      "track": "Social Justice theme",
+      "major2": "education-secondary-ba",
+      "track2": "5-12 licensure",
+      "minors": [],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.454,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:education-studies-ba:pict-003",
+    "input": {
+      "major": "education-studies-ba",
+      "track": "Social Justice theme",
+      "major2": "education-secondary-ba",
+      "track2": "5-12 licensure",
+      "minors": [
+        "communication-minor",
+        "sociology-minor"
+      ],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "FRE"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.737,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:education-studies-ba:pict-005",
+    "input": {
+      "major": "education-studies-ba",
+      "track": "Social Justice theme",
+      "major2": "education-secondary-ba",
+      "track2": "5-12 licensure",
+      "minors": [
+        "sociology-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.74,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:education-studies-ba:pict-007",
+    "input": {
+      "major": "education-studies-ba",
+      "track": "Social Justice theme",
+      "major2": "education-secondary-ba",
+      "track2": "5-12 licensure",
+      "minors": [
+        "communication-minor"
+      ],
+      "math": "precalc",
+      "strategy": "explore",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.498,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:education-studies-ba:pict-008",
+    "input": {
+      "major": "education-studies-ba",
+      "track": "Social Justice theme",
+      "major2": "education-secondary-ba",
+      "track2": "5-12 licensure",
+      "minors": [
+        "sociology-minor"
+      ],
+      "math": "calc",
+      "strategy": "explore",
+      "entry_year": 2027,
+      "language": "FRE"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.745,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:education-studies-ba:pict-009",
+    "input": {
+      "major": "education-studies-ba",
+      "track": "Social Justice theme",
+      "major2": "education-secondary-ba",
+      "track2": "5-12 licensure",
+      "minors": [
+        "sociology-minor",
+        "communication-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.755,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:education-studies-ba:pict-013",
+    "input": {
+      "major": "education-studies-ba",
+      "track": "Social Justice theme",
+      "major2": "education-secondary-ba",
+      "track2": "5-12 licensure",
+      "minors": [
+        "communication-minor"
+      ],
+      "math": "precalc",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "FRE"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.472,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:education-studies-ba:pict-021",
+    "input": {
+      "major": "education-studies-ba",
+      "track": "Social Justice theme",
+      "major2": "education-secondary-ba",
+      "track2": "5-12 licensure",
+      "minors": [
+        "sociology-minor"
+      ],
+      "math": "precalc",
+      "strategy": "explore",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.725,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:education-studies-ba:pict-026",
+    "input": {
+      "major": "education-studies-ba",
+      "track": "Social Justice theme",
+      "major2": "education-secondary-ba",
+      "track2": "5-12 licensure",
+      "minors": [
+        "communication-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "FRE"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.454,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:education-studies-ba:pict-034",
+    "input": {
+      "major": "education-studies-ba",
+      "track": "Social Justice theme",
+      "major2": "education-secondary-ba",
+      "track2": "5-12 licensure",
+      "minors": [
+        "sociology-minor",
+        "communication-minor"
+      ],
+      "math": "precalc",
+      "strategy": "explore",
+      "entry_year": 2026,
+      "language": "FRE"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.771,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:education-studies-ba:swap-forward",
+    "input": {
+      "major": "education-studies-ba",
+      "track": "Social Justice theme",
+      "major2": "education-secondary-ba",
+      "track2": "5-12 licensure",
+      "minors": [],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 422,
+      "seconds": 0.454,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:gender-studies-ba:pict-017",
+    "input": {
+      "major": "gender-studies-ba",
+      "track": null,
+      "major2": "classical-studies-ba",
+      "track2": "Classics: Archaeology and History",
+      "minors": [
+        "sociology-minor",
+        "communication-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "FRE"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 200,
+      "seconds": 2.736,
+      "checked": true,
+      "terms": 12,
+      "free": -3.25,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:health-and-movement-studies-ba:pict-000",
+    "input": {
+      "major": "health-and-movement-studies-ba",
+      "track": null,
+      "major2": "classical-studies-ba",
+      "track2": "Classics: Archaeology and History",
+      "minors": [
+        "kinesiology-integrative-physiology-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 200,
+      "seconds": 4.541,
+      "checked": true,
+      "terms": 12,
+      "free": -1.25,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:history-ba:pict-000",
+    "input": {
+      "major": "history-ba",
+      "track": null,
+      "major2": "classical-studies-ba",
+      "track2": "Classics: Archaeology and History",
+      "minors": [
+        "international-studies-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 200,
+      "seconds": 4.609,
+      "checked": true,
+      "terms": 12,
+      "free": -0.25,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:kinesiology-integrative-physiology-ba:pict-034",
+    "input": {
+      "major": "kinesiology-integrative-physiology-ba",
+      "track": null,
+      "major2": "classical-studies-ba",
+      "track2": "Classics: Archaeology and History",
+      "minors": [
+        "health-and-movement-studies-minor"
+      ],
+      "math": "precalc",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "FRE"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 200,
+      "seconds": 4.544,
+      "checked": true,
+      "terms": 12,
+      "free": -0.25,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:latin-ba:swap-relation",
+    "input": {
+      "major": "classical-studies-ba",
+      "track": "Classics: Archaeology and History",
+      "major2": "latin-ba",
+      "track2": null,
+      "minors": [],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "swapping majors preserves free units",
+    "main": {
+      "status": 200,
+      "seconds": 2.228,
+      "checked": true,
+      "terms": 12,
+      "free": 4.75,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:nursing-bs:pict-001",
+    "input": {
+      "major": "nursing-bs",
+      "track": null,
+      "major2": null,
+      "track2": null,
+      "minors": [
+        "health-and-movement-studies-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "FRE"
+    },
+    "expected": "422: Nursing KIP 162 conflicts with KIP 230 required by minor course KIP 345; name alternative",
+    "main": {
+      "status": 422,
+      "seconds": 0.755,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    },
+    "refusal": "KIP 345 requires KIP 230. The required courses KIP 162 and KIP 230 conflict",
+    "source": "catalogue-2026-27.txt:6739\u20136744,6811\u20136814; health-and-movement-studies-minor.json required KIP 345"
+  },
+  {
+    "id": "C1:nursing-bs:pict-002",
+    "input": {
+      "major": "nursing-bs",
+      "track": null,
+      "major2": null,
+      "track2": null,
+      "minors": [
+        "communication-minor",
+        "health-and-movement-studies-minor"
+      ],
+      "math": "precalc",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "422: Nursing KIP 162 conflicts with KIP 230 required by minor course KIP 345; name alternative",
+    "main": {
+      "status": 422,
+      "seconds": 1.024,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    },
+    "refusal": "KIP 345 requires KIP 230. The required courses KIP 162 and KIP 230 conflict",
+    "source": "catalogue-2026-27.txt:6739\u20136744,6811\u20136814; health-and-movement-studies-minor.json required KIP 345"
+  },
+  {
+    "id": "C1:nursing-bs:pict-003",
+    "input": {
+      "major": "nursing-bs",
+      "track": null,
+      "major2": null,
+      "track2": null,
+      "minors": [
+        "communication-minor",
+        "health-and-movement-studies-minor"
+      ],
+      "math": "basic",
+      "strategy": "explore",
+      "entry_year": 2027,
+      "language": "FRE"
+    },
+    "expected": "422: Nursing KIP 162 conflicts with KIP 230 required by minor course KIP 345; name alternative",
+    "main": {
+      "status": 422,
+      "seconds": 0.761,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    },
+    "refusal": "KIP 345 requires KIP 230. The required courses KIP 162 and KIP 230 conflict",
+    "source": "catalogue-2026-27.txt:6739\u20136744,6811\u20136814; health-and-movement-studies-minor.json required KIP 345"
+  },
+  {
+    "id": "C1:nursing-bs:pict-004",
+    "input": {
+      "major": "nursing-bs",
+      "track": null,
+      "major2": null,
+      "track2": null,
+      "minors": [
+        "health-and-movement-studies-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "422: Nursing KIP 162 conflicts with KIP 230 required by minor course KIP 345; name alternative",
+    "main": {
+      "status": 422,
+      "seconds": 0.725,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    },
+    "refusal": "KIP 345 requires KIP 230. The required courses KIP 162 and KIP 230 conflict",
+    "source": "catalogue-2026-27.txt:6739\u20136744,6811\u20136814; health-and-movement-studies-minor.json required KIP 345"
+  },
+  {
+    "id": "C1:nursing-bs:pict-005",
+    "input": {
+      "major": "nursing-bs",
+      "track": null,
+      "major2": null,
+      "track2": null,
+      "minors": [
+        "health-and-movement-studies-minor"
+      ],
+      "math": "precalc",
+      "strategy": "explore",
+      "entry_year": 2026,
+      "language": "FRE"
+    },
+    "expected": "422: Nursing KIP 162 conflicts with KIP 230 required by minor course KIP 345; name alternative",
+    "main": {
+      "status": 422,
+      "seconds": 1.019,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    },
+    "refusal": "KIP 345 requires KIP 230. The required courses KIP 162 and KIP 230 conflict",
+    "source": "catalogue-2026-27.txt:6739\u20136744,6811\u20136814; health-and-movement-studies-minor.json required KIP 345"
+  },
+  {
+    "id": "C1:nursing-bs:pict-010",
+    "input": {
+      "major": "nursing-bs",
+      "track": null,
+      "major2": null,
+      "track2": null,
+      "minors": [
+        "health-and-movement-studies-minor"
+      ],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "FRE"
+    },
+    "expected": "422: Nursing KIP 162 conflicts with KIP 230 required by minor course KIP 345; name alternative",
+    "main": {
+      "status": 422,
+      "seconds": 1.009,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    },
+    "refusal": "KIP 345 requires KIP 230. The required courses KIP 162 and KIP 230 conflict",
+    "source": "catalogue-2026-27.txt:6739\u20136744,6811\u20136814; health-and-movement-studies-minor.json required KIP 345"
+  },
+  {
+    "id": "C1:nursing-bs:pict-011",
+    "input": {
+      "major": "nursing-bs",
+      "track": null,
+      "major2": null,
+      "track2": null,
+      "minors": [
+        "communication-minor",
+        "health-and-movement-studies-minor"
+      ],
+      "math": "precalc",
+      "strategy": "explore",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "422: Nursing KIP 162 conflicts with KIP 230 required by minor course KIP 345; name alternative",
+    "main": {
+      "status": 422,
+      "seconds": 0.77,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    },
+    "refusal": "KIP 345 requires KIP 230. The required courses KIP 162 and KIP 230 conflict",
+    "source": "catalogue-2026-27.txt:6739\u20136744,6811\u20136814; health-and-movement-studies-minor.json required KIP 345"
+  },
+  {
+    "id": "C1:nursing-bs:pict-012",
+    "input": {
+      "major": "nursing-bs",
+      "track": null,
+      "major2": null,
+      "track2": null,
+      "minors": [
+        "health-and-movement-studies-minor"
+      ],
+      "math": "precalc",
+      "strategy": "explore",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "422: Nursing KIP 162 conflicts with KIP 230 required by minor course KIP 345; name alternative",
+    "main": {
+      "status": 422,
+      "seconds": 1.009,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    },
+    "refusal": "KIP 345 requires KIP 230. The required courses KIP 162 and KIP 230 conflict",
+    "source": "catalogue-2026-27.txt:6739\u20136744,6811\u20136814; health-and-movement-studies-minor.json required KIP 345"
+  },
+  {
+    "id": "C1:nursing-bs:pict-013",
+    "input": {
+      "major": "nursing-bs",
+      "track": null,
+      "major2": null,
+      "track2": null,
+      "minors": [
+        "health-and-movement-studies-minor",
+        "communication-minor"
+      ],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "422: Nursing KIP 162 conflicts with KIP 230 required by minor course KIP 345; name alternative",
+    "main": {
+      "status": 422,
+      "seconds": 0.761,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    },
+    "refusal": "KIP 345 requires KIP 230. The required courses KIP 162 and KIP 230 conflict",
+    "source": "catalogue-2026-27.txt:6739\u20136744,6811\u20136814; health-and-movement-studies-minor.json required KIP 345"
+  },
+  {
+    "id": "C1:nursing-bs:pict-014",
+    "input": {
+      "major": "nursing-bs",
+      "track": null,
+      "major2": null,
+      "track2": null,
+      "minors": [
+        "communication-minor",
+        "health-and-movement-studies-minor"
+      ],
+      "math": "calc",
+      "strategy": "explore",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "422: Nursing KIP 162 conflicts with KIP 230 required by minor course KIP 345; name alternative",
+    "main": {
+      "status": 422,
+      "seconds": 1.011,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    },
+    "refusal": "KIP 345 requires KIP 230. The required courses KIP 162 and KIP 230 conflict",
+    "source": "catalogue-2026-27.txt:6739\u20136744,6811\u20136814; health-and-movement-studies-minor.json required KIP 345"
+  },
+  {
+    "id": "C1:nursing-bs:pict-016",
+    "input": {
+      "major": "nursing-bs",
+      "track": null,
+      "major2": null,
+      "track2": null,
+      "minors": [
+        "health-and-movement-studies-minor",
+        "communication-minor"
+      ],
+      "math": "precalc",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "FRE"
+    },
+    "expected": "422: Nursing KIP 162 conflicts with KIP 230 required by minor course KIP 345; name alternative",
+    "main": {
+      "status": 422,
+      "seconds": 0.767,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    },
+    "refusal": "KIP 345 requires KIP 230. The required courses KIP 162 and KIP 230 conflict",
+    "source": "catalogue-2026-27.txt:6739\u20136744,6811\u20136814; health-and-movement-studies-minor.json required KIP 345"
+  },
+  {
+    "id": "C1:nursing-bs:pict-019",
+    "input": {
+      "major": "nursing-bs",
+      "track": null,
+      "major2": null,
+      "track2": null,
+      "minors": [
+        "health-and-movement-studies-minor",
+        "communication-minor"
+      ],
+      "math": "precalc",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "422: Nursing KIP 162 conflicts with KIP 230 required by minor course KIP 345; name alternative",
+    "main": {
+      "status": 422,
+      "seconds": 1.027,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    },
+    "refusal": "KIP 345 requires KIP 230. The required courses KIP 162 and KIP 230 conflict",
+    "source": "catalogue-2026-27.txt:6739\u20136744,6811\u20136814; health-and-movement-studies-minor.json required KIP 345"
+  },
+  {
+    "id": "C1:nursing-bs:pict-020",
+    "input": {
+      "major": "nursing-bs",
+      "track": null,
+      "major2": null,
+      "track2": null,
+      "minors": [
+        "health-and-movement-studies-minor",
+        "communication-minor"
+      ],
+      "math": "calc",
+      "strategy": "explore",
+      "entry_year": 2026,
+      "language": "FRE"
+    },
+    "expected": "422: Nursing KIP 162 conflicts with KIP 230 required by minor course KIP 345; name alternative",
+    "main": {
+      "status": 422,
+      "seconds": 0.98,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    },
+    "refusal": "KIP 345 requires KIP 230. The required courses KIP 162 and KIP 230 conflict",
+    "source": "catalogue-2026-27.txt:6739\u20136744,6811\u20136814; health-and-movement-studies-minor.json required KIP 345"
+  },
+  {
+    "id": "C1:nursing-bs:pict-023",
+    "input": {
+      "major": "nursing-bs",
+      "track": null,
+      "major2": null,
+      "track2": null,
+      "minors": [
+        "health-and-movement-studies-minor"
+      ],
+      "math": "basic",
+      "strategy": "explore",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "422: Nursing KIP 162 conflicts with KIP 230 required by minor course KIP 345; name alternative",
+    "main": {
+      "status": 422,
+      "seconds": 0.738,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    },
+    "refusal": "KIP 345 requires KIP 230. The required courses KIP 162 and KIP 230 conflict",
+    "source": "catalogue-2026-27.txt:6739\u20136744,6811\u20136814; health-and-movement-studies-minor.json required KIP 345"
+  },
+  {
+    "id": "C1:nursing-bs:pict-025",
+    "input": {
+      "major": "nursing-bs",
+      "track": null,
+      "major2": null,
+      "track2": null,
+      "minors": [
+        "communication-minor",
+        "health-and-movement-studies-minor"
+      ],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "422: Nursing KIP 162 conflicts with KIP 230 required by minor course KIP 345; name alternative",
+    "main": {
+      "status": 422,
+      "seconds": 1.03,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    },
+    "refusal": "KIP 345 requires KIP 230. The required courses KIP 162 and KIP 230 conflict",
+    "source": "catalogue-2026-27.txt:6739\u20136744,6811\u20136814; health-and-movement-studies-minor.json required KIP 345"
+  },
+  {
+    "id": "C1:nursing-bs:pict-026",
+    "input": {
+      "major": "nursing-bs",
+      "track": null,
+      "major2": null,
+      "track2": null,
+      "minors": [
+        "health-and-movement-studies-minor",
+        "communication-minor"
+      ],
+      "math": "basic",
+      "strategy": "explore",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "422: Nursing KIP 162 conflicts with KIP 230 required by minor course KIP 345; name alternative",
+    "main": {
+      "status": 422,
+      "seconds": 0.74,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    },
+    "refusal": "KIP 345 requires KIP 230. The required courses KIP 162 and KIP 230 conflict",
+    "source": "catalogue-2026-27.txt:6739\u20136744,6811\u20136814; health-and-movement-studies-minor.json required KIP 345"
+  },
+  {
+    "id": "C1:nursing-bs:add-minor",
+    "input": {
+      "major": "nursing-bs",
+      "track": null,
+      "major2": null,
+      "track2": null,
+      "minors": [
+        "health-and-movement-studies-minor"
+      ],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "422: Nursing KIP 162 conflicts with KIP 230 required by minor course KIP 345; name alternative",
+    "main": {
+      "status": 422,
+      "seconds": 0.979,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    },
+    "refusal": "KIP 345 requires KIP 230. The required courses KIP 162 and KIP 230 conflict",
+    "source": "catalogue-2026-27.txt:6739\u20136744,6811\u20136814; health-and-movement-studies-minor.json required KIP 345"
+  },
+  {
+    "id": "C1:political-science-ba:pict-032",
+    "input": {
+      "major": "political-science-ba",
+      "track": null,
+      "major2": "classical-studies-ba",
+      "track2": "Classics: Archaeology and History",
+      "minors": [
+        "communication-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "FRE"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 200,
+      "seconds": 2.996,
+      "checked": true,
+      "terms": 12,
+      "free": -1.25,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:spanish-ba:pict-039",
+    "input": {
+      "major": "spanish-ba",
+      "track": null,
+      "major2": "classical-studies-ba",
+      "track2": "Classics: Archaeology and History",
+      "minors": [
+        "communication-minor",
+        "race-and-ethnic-studies-minor"
+      ],
+      "math": "calc",
+      "strategy": "balanced",
+      "entry_year": 2027,
+      "language": "SPA"
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 200,
+      "seconds": 2.474,
+      "checked": true,
+      "terms": 12,
+      "free": -3.25,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "finance-cautious",
+    "input": {
+      "major": "economics-ba",
+      "major2": "business-ba",
+      "track2": "Finance",
+      "major_knowledge_overlap": false
+    },
+    "expected": "checked plan",
+    "main": {
+      "status": 200,
+      "seconds": 0.756,
+      "checked": true,
+      "terms": 12,
+      "free": 2.75,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "biochemistry-BIO-335",
+    "input": {
+      "major": "biochemistry-ba",
+      "math": "basic",
+      "entry_year": 2026,
+      "strategy": "balanced",
+      "move_course": "BIO 335",
+      "move_term": "4:Spring"
+    },
+    "expected": "checked move or specific refusal; suggested term works",
+    "main": {
+      "status": 422,
+      "seconds": 14.972,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "That choice cannot be placed in a valid four-year term plan. BIO 335 is planned in Fall or Winter because neither recent schedule offers it in Spring. The earliest term that works is Year 2 Winter. Your previous plan is still available; try another term or course.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "biochemistry-CHE-342",
+    "input": {
+      "major": "biochemistry-ba",
+      "math": "basic",
+      "entry_year": 2026,
+      "strategy": "balanced",
+      "move_course": "CHE 342",
+      "move_term": "2:Winter"
+    },
+    "expected": "checked move or specific refusal; suggested term works",
+    "main": {
+      "status": 422,
+      "seconds": 15.039,
+      "checked": false,
+      "terms": 0,
+      "free": null,
+      "message": "That choice cannot be placed in a valid four-year term plan. CHE 342 needs CHE 341 in an earlier term; none can be taken before Year 2 Winter. The earliest term that works is Year 3 Winter. Your previous plan is still available; try another term or course.",
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "biochemistry-THR-115",
+    "input": {
+      "major": "biochemistry-ba",
+      "math": "basic",
+      "entry_year": 2026,
+      "strategy": "balanced",
+      "move_course": "THR 115",
+      "move_term": "4:Fall"
+    },
+    "expected": "checked move or specific refusal; suggested term works",
+    "main": {
+      "status": 200,
+      "seconds": 13.875,
+      "checked": true,
+      "terms": 12,
+      "free": 7.75,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:classical-studies-ba:swap-relation-forward",
+    "input": {
+      "major": "classical-studies-ba",
+      "track": "Classics: Archaeology and History",
+      "major2": "latin-ba",
+      "track2": null,
+      "minors": [],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "checked plan; equal free units in both orders",
+    "main": {
+      "status": 200,
+      "seconds": 2.228,
+      "checked": true,
+      "terms": 12,
+      "free": 4.75,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  },
+  {
+    "id": "C1:latin-ba:swap-relation-forward",
+    "input": {
+      "major": "latin-ba",
+      "track": null,
+      "major2": "classical-studies-ba",
+      "track2": "Classics: Archaeology and History",
+      "minors": [],
+      "math": "basic",
+      "strategy": "balanced",
+      "entry_year": 2026,
+      "language": "SPA"
+    },
+    "expected": "checked plan; equal free units in both orders",
+    "main": {
+      "status": 200,
+      "seconds": 1.923,
+      "checked": true,
+      "terms": 12,
+      "free": 2.75,
+      "message": null,
+      "evidence": "https://github.com/ae47250/HCplanner/actions/runs/49786528121 (main f7ba541)"
+    }
+  }
+]

@@ -6,16 +6,79 @@ on:
       - 'docs/**'
       - '**/*.md'
   workflow_dispatch:
+    inputs:
+      round4_suite:
+        description: Round 4 sample, final full suite, or all majors
+        default: sample
+        type: choice
+        options: [sample, generated, full, all-majors, moves, exhaustive, repairs, move-repairs, major-repairs, regressions, last-pass]
 
 concurrency:
-  group: plan-checks-${{ github.event.pull_request.number || github.ref }}
+  group: plan-checks-${{ github.event.pull_request.number || github.ref }}-${{ inputs.round4_suite || 'pr' }}
   cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
+  regressions:
+    if: inputs.round4_suite == 'regressions' || inputs.round4_suite == 'last-pass' || inputs.round4_suite == 'repairs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - if: inputs.round4_suite != 'repairs'
+        run: python3 tests/check_round4.py --regressions
+        env:
+          HC_REGRESSION_FILE: ${{ inputs.round4_suite == 'last-pass' && 'tests/round4_last_pass.json' || 'tests/round4_regressions.json' }}
+      - if: inputs.round4_suite == 'last-pass'
+        run: |
+          python3 tests/check_students.py D6 R12 S21 T3 C8
+          HC_READING=cautious python3 tests/check_students.py D6 R12 S21 T3 C8
+          python3 tests/check_edge_cases.py ED36 music-returner-keep-lessons
+          HC_PLAN_ONLY=theatre-ba python3 tests/check_plans.py
+          HC_PLAN_ONLY=theatre-ba HC_READING=cautious python3 tests/check_plans.py
+      - if: always() && (inputs.round4_suite == 'last-pass' || inputs.round4_suite == 'repairs')
+        run: |
+          npm ci && npm run build:widget
+          sudo apt-get install -y poppler-utils
+          python3 tests/check_catalogue.py
+          node tests/check_presentation.mjs
+          node tests/check_print.mjs --case=largest-double-1 --case=returning --case=four-choices --case=music --case=theatre --case=certificate --case=28-row --case=business-finance
+          npm run build:career && git diff --exit-code app/api/econ-mcp app/econ-print
+          node tests/check_econ_guide.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regressions
+          path: |
+            results/round4-regressions.json
+            results/round3-print/*.pdf
+  round4-sample:
+    if: github.head_ref == 'codex/round4' || (github.event_name == 'workflow_dispatch' && inputs.round4_suite == 'sample')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONHASHSEED: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python3 tests/check_round4.py --deterministic --spread --explore --speed --rules
+      - run: python3 tests/check_edge_cases.py FY03
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: round4-sample
+          path: results/round4-sample.json
   checks:
+    if: github.event_name == 'pull_request' || inputs.round4_suite == 'full'
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -82,3 +145,115 @@ jobs:
             results/round3-print/*.pdf
             results/round3-print/*.png
             results/catalogue-check.json
+
+  generated-five:
+    if: github.event_name == 'pull_request' || inputs.round4_suite == 'generated' || inputs.round4_suite == 'full'
+    name: Generated cases (${{ matrix.major }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        major: [economics-ba, psychology-ba, biology-bs, music-ba, education-elementary-ba]
+    env:
+      PYTHONHASHSEED: "0"
+      PICT: /tmp/pict/pict
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Build Microsoft PICT (MIT)
+        run: |
+          git clone https://github.com/microsoft/pict.git /tmp/pict
+          git -C /tmp/pict checkout ab76c2548f551fcb46314e58653a1bd1172f3a72
+          cmake -S /tmp/pict -B /tmp/pict/build
+          cmake --build /tmp/pict/build --target pict_cli -j2
+          cp /tmp/pict/build/cli/pict /tmp/pict/pict
+      - run: python3 tests/check_generated.py --major ${{ matrix.major }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: generated-${{ matrix.major }}
+          path: results/generated/
+  generated-all:
+    if: github.event_name == 'workflow_dispatch' && inputs.round4_suite == 'all-majors'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      PYTHONHASHSEED: "0"
+      PICT: /tmp/pict/pict
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: |
+          git clone https://github.com/microsoft/pict.git /tmp/pict
+          git -C /tmp/pict checkout ab76c2548f551fcb46314e58653a1bd1172f3a72
+          cmake -S /tmp/pict -B /tmp/pict/build
+          cmake --build /tmp/pict/build --target pict_cli -j2
+          cp /tmp/pict/build/cli/pict /tmp/pict/pict
+      - run: python3 tests/check_generated.py --all
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: generated-all-49
+          path: results/generated/
+  generated-moves:
+    if: inputs.round4_suite == 'moves' || inputs.round4_suite == 'move-repairs' || inputs.round4_suite == 'major-repairs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      PYTHONHASHSEED: "0"
+      PICT: /tmp/pict/pict
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: |
+          git clone https://github.com/microsoft/pict.git /tmp/pict
+          git -C /tmp/pict checkout ab76c2548f551fcb46314e58653a1bd1172f3a72
+          cmake -S /tmp/pict -B /tmp/pict/build
+          cmake --build /tmp/pict/build --target pict_cli -j2
+          cp /tmp/pict/build/cli/pict /tmp/pict/pict
+      - run: python3 tests/check_generated.py --moves ${{ inputs.round4_suite == 'move-repairs' && '--case C2:0009 --case C2:0251 --case C2:0273 --case C2:0308 --case C2:0417' || '' }}
+        if: inputs.round4_suite != 'major-repairs'
+      - run: |
+          HC_GENERATED_OUTPUT=results/generated/communication python3 tests/check_generated.py --major communication-ba --sample
+          HC_GENERATED_OUTPUT=results/generated/nursing python3 tests/check_generated.py --major nursing-bs --sample
+          HC_GENERATED_OUTPUT=results/generated/search python3 tests/check_generated.py --case C1:art-history-ba:pict-012 --case C1:gender-studies-ba:pict-017
+        if: inputs.round4_suite == 'major-repairs'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: generated-moves
+          path: results/generated/
+
+  exhaustive-moves:
+    if: github.event_name == 'workflow_dispatch' && inputs.round4_suite == 'exhaustive'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        slice: [economics, 1/4, 2/4, 3/4, 4/4]
+    env:
+      PYTHONHASHSEED: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python3 tests/check_editing.py --only ${{ matrix.slice == 'economics' && '--sweep' || format('--departments --subjects={0}', matrix.slice) }} | tee results/move-sweep.log
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exhaustive-moves-${{ strategy.job-index }}
+          path: results/*move*
