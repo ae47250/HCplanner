@@ -980,15 +980,18 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     from termsched import HAS_LAB as _HAS_LAB
     SECS = {}  # 2026-27 terms: the chosen section (and lab) of each course, no two at the same time
     _edit = dict(current_schedule=BASELINE, strategy=next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--strategy=")), "balanced"), language_year=int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--language-year=")), 1)), moves=[a.split("=", 1)[1] for a in sys.argv if a.startswith("--move=")], dual_core=_dual_core, core=_core_only, major_ids=_major_ids, avoid_schedules=[json.loads(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--avoid-schedule=")])
-    # Owner order: spread <=2 at normal load, then approval/tuition; only then normal-load fallback.
-    _trials = [(g, load) for g in ([2, "best"] if MINORS and START == 0 and not BASELINE and _edit["strategy"] != "explore" and "--no-second-look" not in sys.argv else [None]) for load in (False, True, "tuition")]
+    # Try even pacing with fixed work; standard placement keeps the chosen pace when that work is exhausted.
+    _pace_work, _pace_limited = [100], False
+    _trials = [(g, load) for load in (False, True, "tuition") for g in ([2, "best", False] if MINORS and START == 0 and not BASELINE and _edit["strategy"] != "explore" and "--no-second-look" not in sys.argv else [None, False])]
     for _goal, _load in _trials:
+        if _pace_limited and _goal is not False: continue
         SECS = {}
-        sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, _schedule_rec, _wl, _w1, overload=_load, program_spread=_goal, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=SECS, load_out=LOAD_OUT, **_edit)
+        sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, _schedule_rec, _wl, _w1, overload=_load, program_spread=_goal, pace_work=_pace_work, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=SECS, load_out=LOAD_OUT, **_edit)
+        if sched_notes == ["PACE LIMIT"]: _pace_limited = True
         if sched_rows is not None: break
-    if MINORS and sched_rows and _goal == "best":
+    if sched_rows and (_pace_limited or MINORS and _goal == "best"):
         _years = [sum(units(c.split(" (")[0]) if " (" not in c or c.split(" (")[0] in REPEAT else .25 for (k,y,cal),cs,fr in sched_rows if y == yr for c in cs if c.split(" (")[0] in _major_set) for yr in range(4)]
-        sched_notes.append("PROGRAM SPREAD: Major and minor units by year: " + " / ".join(f"{u:g}" for u in _years) + "; the required course order, offered terms and load limits do not allow a spread of 2 or less without adding a late 100-level course. Ask your advisor about another course choice.")
+        sched_notes.append("PROGRAM SPREAD: Major and minor units by year: " + " / ".join(f"{u:g}" for u in _years) + "; " + ("A more even plan was not found in time; this plan uses the standard order for your pace." if _pace_limited else "The required course order, offered terms and load limits do not allow a spread of 2 or less without adding a late 100-level course. Ask your advisor about another course choice."))
     print("\nTERM PLAN (courses by term; where a Core area has many options the course shown is one example choice; 'free' = units left for the student's own choices, spread so each Fall and Winter has at least 3 units)")
     if sched_rows:
         for (kind, yr, cal), here, fr in sched_rows:

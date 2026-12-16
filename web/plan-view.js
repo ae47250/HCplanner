@@ -129,7 +129,7 @@ body { margin:0; color:#19232d; background:#f4f6f8; font:16px/1.5 system-ui,-app
 .document .catalogue { font-size:9pt; line-height:1.35; }
 .document .notes { margin-top:0; border:0; } .document .notes ol { font-size:10pt; margin:4pt 0; padding-left:20pt; } .document .notes li { margin-bottom:1pt; }
 .document .warn { font-size:9pt; margin:5pt 0; padding:5pt 7pt; }
-.document .sections ul { font-size:9pt; columns:2; padding-left:18pt; }
+.document .sections ul { font-size:9pt; columns:2; padding-left:18pt; margin:3pt 0; }
 .document h2,.document h3,.document h4,.document .sections .muted { break-after:avoid; }
 .document .group,.document .warn { break-inside:avoid; }
 @media screen { .document-page { width:8.5in; padding:.3in .3in .55in; } }
@@ -274,7 +274,7 @@ export function sizeDocument() {
  const pitch=gridPitch(R,available); grid.style.setProperty("--pitch",pitch+"pt");
  main.dataset.rows=R; main.dataset.pitch=pitch; main.dataset.available=available; main.dataset.fits=String(pt(main.getBoundingClientRect().height)<=730);
 }
-const DOCUMENT_SCRIPT=`const sizeDocument=${sizeDocument.toString()}; document.fonts.ready.then(sizeDocument);`;
+const DOCUMENT_SCRIPT=typeof __DOCUMENT_SCRIPT__ === "string" ? __DOCUMENT_SCRIPT__ : `const sizeDocument=${sizeDocument.toString()}; document.fonts.ready.then(sizeDocument);`;
 export function planDocument(d,args) {
  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(d.name)} — Hanover course plan</title><style>${PLAN_CSS}</style></head><body class="document-page"><div class="toolbar"><button onclick="window.print()">Print / save PDF</button><span>Same document as on screen.</span></div><div class="document">${renderPlan(d,args)}</div><script>${DOCUMENT_SCRIPT}</script></body></html>`;
 }

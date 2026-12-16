@@ -44,7 +44,7 @@ for s in json.load(open("tests/students.json"))["students"]:
         if rows:
             first = (int(rows[0][0]), rows[0][1])
             if first != (int(ny), {"Fall": "Fall", "Winter": "Winter", "Spring": "Spring/May"}[nt]): probs.append(f"b: first term shown is Year {first[0]} {first[1]}, expected Year {ny} {nt}")
-        elif "no four-year placement" not in t: probs.append("b: no term plan and no explanation")
+        elif "no four-year placement" not in t and not re.search(r"these courses need [\d.]+ units, but at most [\d.]+ of them fit", t): probs.append("b: no term plan and no explanation")
         for frag in e.get("notes", []):
             if frag not in t: probs.append(f"c: note missing: '{frag}'")
         for frag in e.get("not_notes", []):

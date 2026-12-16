@@ -27,7 +27,7 @@ for(const input of cases){
  let rendered='',requests=0;
  const ctx={location:{hash:'#'+encodeURIComponent(JSON.stringify({plan:d,args:a})),pathname:'/print'},history:{replaceState(){}},document:{open(){},write(s){rendered=s},close(){},body:{textContent:''}},fetch(){requests++;throw Error('API unavailable')}};
  vm.runInNewContext(PRINT_HTML.match(/<script type="module">([\s\S]*)<\/script>/)[1],ctx);
- assert.equal(requests,0);assert.equal(rendered.replace(/<script>[^]*?<\/script>/g,''),doc.replace(/<script>[^]*?<\/script>/g,''));
+ assert.equal(requests,0);assert.equal(rendered,doc);
  for(const page of [rendered,doc]){
   const grid={tBodies:[{rows:[],getBoundingClientRect:()=>({top:100})}],style:{setProperty(k,v){this[k]=v}},getBoundingClientRect:()=>({bottom:300})};
   const main={querySelector:()=>grid,getBoundingClientRect:()=>({top:0,bottom:400,height:400}),dataset:{}};

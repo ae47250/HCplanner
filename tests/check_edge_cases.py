@@ -100,7 +100,7 @@ def run_history(case):
         changed = sorted(c for c in set(prev) | set(pos) if prev.get(c) != pos.get(c))
         edited = {c for ed in (used_inputs[-1].get("edits") or []) for c in ed.values() if isinstance(c, str) and " " in c} | {used_inputs[-1].get(k) for k in ("move_course", "replace_course", "with_course") if used_inputs[-1].get(k)}
         moved_others = [f"{c}: {prev.get(c, '-')} -> {pos.get(c, '-')}" for c in changed if c not in edited]
-        bad = [c for c in changed if c not in e["unchanged_except"]]
+        bad = [c for c in changed if c not in edited and c not in e["unchanged_except"]]
         if bad: probs.append(f"{len(bad)} other course(s) changed: " + "; ".join(f"{c} {prev.get(c, '-')}->{pos.get(c, '-')}" for c in bad))
     if "same_course_set_as_step" in e and st == 200:
         k = e["same_course_set_as_step"]

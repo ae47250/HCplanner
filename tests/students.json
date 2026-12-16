@@ -945,7 +945,7 @@
   },
   {
    "id": "R12",
-   "who": "Chemistry BS first-year, lowest math placement: the plan warns that calculus, physics and organic chemistry share Year 2 and names the BA (Dec 3 2026)",
+   "who": "Chemistry BS, lowest math placement: no heavy-term warning when calculus and the science courses are separated",
    "input": {
     "overlap": false,
     "major": "chemistry-bs",
@@ -953,7 +953,7 @@
    },
    "expect": {
     "status": 200,
-    "notes": [
+    "not_notes": [
      "Heavy terms",
      "Chemistry (BA)"
     ]
@@ -1047,7 +1047,7 @@
   },
   {
    "id": "D6",
-   "who": "Education Studies with Secondary Education: the two cannot both be met, said plainly",
+   "who": "Education Studies with Secondary Education: two BA majors are allowed (catalogue p.12); the checked plan flags units above 35",
    "input": {
     "major": "education-studies-ba",
     "track": "Learning theme",
@@ -1056,7 +1056,8 @@
     "math": "precalc"
    },
    "expect": {
-    "status": 422
+    "status": 200,
+    "notes": ["More than 35 units"]
    }
   },
   {

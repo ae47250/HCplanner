@@ -143,7 +143,7 @@ def evidence_notes(c, kind, cal, ay):
         notes.append(f"NOT ON RECENT SCHEDULES: {c} is on neither the 2025-26 nor the 2026-27 Registrar schedule; this plan places it in {lab}. Confirm with the department that it will run.")
     return notes
 
-def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None, major_id=None, programs=(), done=(), start=0, done_units=0.0, late_out=None, done_times=None, sections_out=None, relax_standing=False, load_out=None, strategy="balanced", language_year=1, moves=(), dual_core=(), core=(), major_ids=(), avoid_schedules=(), current_schedule=None, program_spread=None):
+def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None, major_id=None, programs=(), done=(), start=0, done_units=0.0, late_out=None, done_times=None, sections_out=None, relax_standing=False, load_out=None, strategy="balanced", language_year=1, moves=(), dual_core=(), core=(), major_ids=(), avoid_schedules=(), current_schedule=None, program_spread=None, pace_work=None, normal_first_year=True):
     """taken: list of course codes; returns (rows, notes) or (None, notes) when no schedule exists.
     spread: {placeholder code: n} for unnamed items that are n terms of 0.25 unit (applied lessons, ensembles; catalogue p.142);
     each is split into n pieces "CODE (k/n)" placed in n different Fall/Winter terms, in order, from Year 1.
@@ -498,7 +498,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     if M:
         lvl = {c: int(re.search(r"\d{3}", c).group()[0]) for c in M}
         yr_count = [pulp.lpSum(uni[c] * z[c, t] for c in M for t in T if terms[t][1] == y) for y in range(4)]  # in units, so a 0.25-unit exam is not a full course
-        if isinstance(program_spread, (int, float)):
+        if isinstance(program_spread, (int, float)) and program_spread is not False:
             for y in range(start // 3, 4):
                 for other in range(start // 3, 4): P += yr_count[y] - yr_count[other] <= program_spread
         elif program_spread == "best":
@@ -538,7 +538,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
             P += d >= yr_count[y] - target
             P += d >= target - yr_count[y]
             pace.append((8.0 if strategy == "explore" else 1.0) * d if overload == "tuition" else 6.0 * d)
-            if strategy == "explore" and not baseline and y == first_year: explore_priorities = [s1, d]
+            if strategy == "explore" and program_spread is not False and not baseline and y == first_year: explore_priorities = [s1, d]
         rising = []
         if strategy == "explore" and overload != "tuition":
             for y in active_years[1:]:
@@ -655,6 +655,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     FW = [t for t in T if terms[t][0] != "Spring/May" and t >= start]
     load_t = {t: pulp.lpSum(uni[c] * z[c, t] for c in courses) + f[t] for t in FW}
     for t in (t for t in FW if terms[t][1] == 0):
+        if overload and normal_first_year and not baseline: P += load_t[t] <= 4
         v = pulp.LpVariable(f"y1_over_{t}", lowBound=0); P += v >= load_t[t] - (3.5 if terms[t][0] == "Fall" else 4.0); pace.append(2.0 * v)
     hi, lo = pulp.LpVariable("load_hi", lowBound=0), pulp.LpVariable("load_lo", lowBound=0)
     for t in (t for t in FW if terms[t][1] > 0): P += hi >= load_t[t]; P += lo <= load_t[t]
@@ -686,20 +687,30 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     full_objective = (.001 * (P.objective - pulp.lpSum(preferred)) + pulp.lpSum(preferred) + preservation) if baseline and overload == "tuition" else P.objective  # repair above small pacing preferences, below the retained placement weights
     # Owner acceptance is identical repeated Linux plans; fixed HiGHS seed and one thread suffice.
     early100 = [z[c, t] for c in courses if c != "FY 101" and not lesson(c) and int(re.search(r"\d{3}", c).group()[0]) == 1 for t in T if terms[t][1] >= 2]
-    solver = pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=1000000)
-    if isinstance(program_spread, (int, float)): P += pulp.lpSum(early100) == 0  # spreading never creates a late introductory course
+    solver = pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=max(1, pace_work[0]) if pace_work is not None and program_spread is not False else 1000000)
+    if isinstance(program_spread, (int, float)) and program_spread is not False: P += pulp.lpSum(early100) == 0  # spreading never creates a late introductory course
     priorities = []
     if early100: priorities.append(pulp.lpSum(early100))  # catalogue placement before annual pacing and term shapes
     if program_gap is not None: priorities.append(program_gap)
     priorities += explore_priorities  # a lighter first year outranks secondary pacing preferences
     if baseline: priorities += [pulp.lpSum(preferred), preservation]
-    for objective in ([] if overload == "tuition" else priorities):
-        P.setObjective(objective); P.solve(solver)
+    for objective in ([] if overload == "tuition" else priorities) + [full_objective]:
+        P.setObjective(objective)
+        try: P.solve(solver)
+        except KeyError:
+            if pace_work is not None and program_spread is not False and P.solverModel.getModelStatus().name == "kSolutionLimit": return None, ["PACE LIMIT"]
+            raise
+        if pace_work is not None and program_spread is not False:
+            pace_work[0] -= P.solverModel.getInfo().mip_node_count
+            if pace_work[0] <= 0: return None, ["PACE LIMIT"]
+            solver.optionsDict["mip_max_nodes"] = max(1, pace_work[0])
         if pulp.LpStatus[P.status] != "Optimal": break
-        P += objective <= pulp.value(objective) + 1e-6
-    if overload == "tuition" or not priorities or pulp.LpStatus[P.status] == "Optimal":
-        P.setObjective(full_objective); P.solve(solver)
+        if objective is not full_objective: P += objective <= pulp.value(objective) + 1e-6
     if pulp.LpStatus[P.status] != "Optimal":
+        if overload and normal_first_year and not baseline:
+            rows, warnings = schedule(**{**_args, "normal_first_year": False})
+            if rows: warnings.append("OVERLOAD: These selected courses cannot all fit in the remaining terms with Year 1 Fall and Winter limited to 4 units; the plan therefore needs the first-year overloads shown. Ask your advisor about summer courses or a later graduation term.")
+            return rows, warnings
         if overload == "tuition" and not relax_standing and any(standing_floor(u_)[0] is not None for c in courses for u_ in (prereq.get(base_of.get(c, c)) or {}).get("unparsed", [])):
             return schedule(**{**_args, "relax_standing": True})  # last resort: a course before its class standing, flagged BEFORE CLASS STANDING
         if move_targets:
@@ -729,7 +740,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
                 room += pulp.lpSum(z[c,t] for c in courses if uni[c]>=1 and not xload(c)) <= (1 if terms[t][0] == "Spring/May" else 5)
             room.solve(solver)
             if pulp.LpStatus[room.status] == "Optimal" and pulp.value(room.objective) < need - 1e-6:
-                return None, [f"SCHEDULE: these courses need {need:g} units, but at most {pulp.value(room.objective):g} of them fit in the {left} terms left under their offered terms and course-load limits, even with approved overloads and extra tuition. Choose fewer programs, or ask your advisor about summer courses or a later graduation term."]
+                return None, [f"SCHEDULE: these courses need {need:g} units, but at most {pulp.value(room.objective):g} of them fit in the {left} terms left under their offered terms and course-load limits, even with approved overloads and extra tuition. " + ("Choose fewer programs, or ask" if len(major_ids) + len(programs) > 1 else "Ask") + " your advisor about summer courses or a later graduation term." + (" If you have taken courses not listed (electives or other credit), adding them may make it fit." if start > 0 else "")]
         miss26 = sorted({base_of.get(c, c) for c in courses if scheduled(base_of.get(c, c)) and base_of.get(c, c) not in S26 and all(acad_year(terms[t]) == KNOWN_AY for t in T if t >= start)})
         return None, ["SCHEDULE: no four-year placement satisfies the load limits, prerequisite order, term limits and the 2026-27 Registrar schedule (terms and class times) for this course set. "
                       + (f"Not on the 2026-27 schedule, and every term left is in 2026-27: {', '.join(miss26)}. " if miss26 else "")
@@ -779,7 +790,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     if load_out is not None:
         load_out["approval"] = [{"kind": terms[t][0], "calendar": terms[t][2]} for t in appr]
         load_out["tuition"] = [{"kind": terms[t][0], "calendar": terms[t][2]} for t in tuit]
-    if isinstance(program_spread, (int, float)) and (tuit or appr):
+    if isinstance(program_spread, (int, float)) and program_spread is not False and (tuit or appr):
         what = "extra tuition" if tuit else "an overload"
         when = ", ".join(f"{terms[t][0]} {terms[t][2]}" for t in (tuit or appr))
         notes.append(f"PROGRAM SPREAD: Spreading your major and minor courses evenly needs {what} in {when}.")

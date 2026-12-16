@@ -11,7 +11,7 @@ on:
         description: Round 4 sample, final full suite, or all majors
         default: sample
         type: choice
-        options: [sample, generated, full, all-majors, moves, exhaustive, repairs, move-repairs, major-repairs, regressions]
+        options: [sample, generated, full, all-majors, moves, exhaustive, repairs, move-repairs, major-repairs, regressions, last-pass]
 
 concurrency:
   group: plan-checks-${{ github.event.pull_request.number || github.ref }}-${{ inputs.round4_suite || 'pr' }}
@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   regressions:
-    if: inputs.round4_suite == 'regressions'
+    if: inputs.round4_suite == 'regressions' || inputs.round4_suite == 'last-pass'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -32,6 +32,13 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python3 tests/check_round4.py --regressions
+        env:
+          HC_REGRESSION_FILE: ${{ inputs.round4_suite == 'last-pass' && 'tests/round4_last_pass.json' || 'tests/round4_regressions.json' }}
+      - if: inputs.round4_suite == 'last-pass'
+        run: |
+          python3 tests/check_students.py D6 R12 S21 T3
+          HC_READING=cautious python3 tests/check_students.py D6 R12 S21 T3
+          python3 tests/check_edge_cases.py ED36 music-returner-keep-lessons
       - uses: actions/upload-artifact@v4
         if: always()
         with:

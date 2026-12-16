@@ -31,17 +31,17 @@ def measure(args):
 if __name__=='__main__':
     if '--regressions' in sys.argv:
         cache={}; output=[]; failures=[]
-        for case in json.loads((Path(__file__).with_name('round4_regressions.json')).read_text()):
+        for case in json.loads((Path(os.environ.get('HC_REGRESSION_FILE', Path(__file__).with_name('round4_regressions.json')))).read_text()):
             if os.environ.get('HC_REGRESSION_ONLY') and case['id'] not in os.environ['HC_REGRESSION_ONLY'].split(','): continue
             key=json.dumps(case['input'],sort_keys=True)
             if key not in cache:
                 started=time.monotonic(); st,b=run_plan(**case['input']); cache[key]=dict(status=st,seconds=round(time.monotonic()-started,3),body=b)
             row={**case,**cache[key]}
             if row['body'].get('earliest_term'):
-                started=time.monotonic(); st,b=run_plan(**{**case['input'],'move_term':row['body']['earliest_term']}); row['replay']=dict(status=st,seconds=round(time.monotonic()-started,3),checked=b.get('checked_by_oracle'),error=b.get('error'))
+                started=time.monotonic(); st,b=run_plan(**{**case['input'],**({'edits':case['input']['edits'][:-1]+[{**case['input']['edits'][-1],'move_term':row['body']['earliest_term']}]} if case['input'].get('edits') else {'move_term':row['body']['earliest_term']})}); row['replay']=dict(status=st,seconds=round(time.monotonic()-started,3),checked=b.get('checked_by_oracle'),error=b.get('error'))
             if not os.environ.get('HC_REGRESSION_ROOT'):
-                b=row['body']; good=(row['status']==422 and case['refusal'] in b.get('error','')) if case.get('refusal') else (row['status'] in (200,422) and bool(b.get('reason') or b.get('checked_by_oracle'))) if case['id'].startswith('biochemistry-') else row['status']==200 and b.get('checked_by_oracle')
-                if not good or row['seconds']>45 or case['main']['terms'] and not b.get('terms') or row.get('replay',{}).get('status',200)!=200: failures.append(case['id'])
+                b=row['body']; good=(row['status']==422 and case['refusal'] in (b.get('error') or b.get('reason',''))) if case.get('refusal') else (row['status'] in (200,422) and bool(b.get('reason') or b.get('checked_by_oracle'))) if case['id'].startswith('biochemistry-') else row['status']==200 and b.get('checked_by_oracle')
+                if not good or row['seconds']>45 or case.get('expected')=='checked timetable' and not b.get('terms') or case.get('main',{}).get('terms') and not b.get('terms') or row.get('replay',{}).get('status',200)!=200: failures.append(case['id'])
             output.append(row); print(case['id'],row['status'],row['seconds'],row['body'].get('free_courses'),flush=True)
             Path(os.environ.get('HC_REGRESSION_OUTPUT','results/round4-regressions.json')).write_text(json.dumps(output,indent=2))
         from unittest.mock import patch
