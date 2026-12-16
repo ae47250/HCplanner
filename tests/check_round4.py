@@ -44,6 +44,10 @@ if __name__=='__main__':
                 if not good or row['seconds']>45 or case['main']['terms'] and not b.get('terms') or row.get('replay',{}).get('status',200)!=200: failures.append(case['id'])
             output.append(row); print(case['id'],row['status'],row['seconds'],row['body'].get('free_courses'),flush=True)
             Path(os.environ.get('HC_REGRESSION_OUTPUT','results/round4-regressions.json')).write_text(json.dumps(output,indent=2))
+        from unittest.mock import patch
+        import subprocess
+        with patch('api._common.subprocess.run',side_effect=subprocess.TimeoutExpired('engine',45)):
+            st,b=run_plan('biochemistry-ba'); assert st==504 and 'one major at a time' not in b['error'] and 'advisor' in b['error']
         print('REGRESSION FAILURES',failures); sys.exit(bool(failures))
     baseline=json.loads(Path('tests/round4_baseline.json').read_text()) if Path('tests/round4_baseline.json').exists() else {}
     output={}; failures=[]
