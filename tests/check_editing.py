@@ -154,7 +154,10 @@ changed_keep = [{**e, "move_term":release_target} if e["move_course"] == kept el
 st, released = run_plan(**repair_args, current_schedule=signature(candidate), edits=changed_keep)
 assert st == 200 and released["checked_by_oracle"] and positions(released)[kept] == release_target, (st, released)
 room = [t for t in original["terms"] if t["kind"] != "Spring/May" and load(original, t) + 1 <= capacity(t)]
-plain_code, plain_target, plain = pick_move(original, room, move_courses)
+first_term=term_key(original["terms"][0])
+w1={c for g in original["core_groups"] if g["area"]=="W1" for c in g["courses"]}
+plain_courses=[c for c in move_courses if c not in w1 or original_pos[c]!=first_term or any(o!=c and original_pos.get(o)==first_term for o in w1)]
+plain_code, plain_target, plain = pick_move(original, room, plain_courses)
 assert plain["checked_by_oracle"] and not plain["also_changed"], plain
 catalogue_codes = json.loads(Path("data/2026-27/catalogue-courses.json").read_text())
 absent_code = next((c for c in sorted(catalogue_codes) if c not in original_pos), None)

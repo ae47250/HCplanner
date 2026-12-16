@@ -14,7 +14,7 @@ on:
         options: [sample, generated, full, all-majors, moves]
 
 concurrency:
-  group: plan-checks-${{ github.event.pull_request.number || github.ref }}
+  group: plan-checks-${{ github.event.pull_request.number || github.ref }}-${{ inputs.round4_suite || 'pr' }}
   cancel-in-progress: true
 
 permissions:
@@ -190,3 +190,23 @@ jobs:
         with:
           name: generated-moves
           path: results/generated/
+
+  exhaustive-moves:
+    if: github.event_name == 'workflow_dispatch' && inputs.round4_suite == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      PYTHONHASHSEED: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python3 tests/check_editing.py --sweep --departments | tee results/move-sweep.log
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exhaustive-moves
+          path: results/*move*

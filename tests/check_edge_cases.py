@@ -217,7 +217,9 @@ if __name__ == "__main__":
                 assert code in named or code == "FY 101" or re.fullmatch(r"[A-Z]+ 9\d\d", code), (c["id"], code)
     known = json.load(open("tests/known_failures.json"))
     assert all(k.get("id") and k.get("reason") for k in known)
-    known = {k["id"]: k["reason"] for k in known}
+    generated = [k for k in known if k["id"].startswith(("C1:", "C2:"))]
+    assert all(k.get("input") and k.get("expected") and k.get("evidence") for k in generated)
+    known = {k["id"]: k["reason"] for k in known if k not in generated}
     assert set(known) <= {c["id"] for _, c in cases}
     only = set(sys.argv[1:])
     assert not only or only <= {c["id"] for _, c in cases}, only

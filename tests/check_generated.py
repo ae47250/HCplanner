@@ -106,22 +106,26 @@ def major_cases(m,generate_only=False):
     record(prefix+'independent-prerequisites',p,'every source prerequisite earlier, or concurrent when explicitly allowed',bad)
     for name,change,relation in [('repeat',{},lambda v:v.get('current_schedule')==b.get('current_schedule')),('explore',{'strategy':'explore'},lambda v:v['free_courses']==b['free_courses']),('higher-math',{'math':'calc'},lambda v:v['free_courses']>=b['free_courses']),('add-minor',{'minors':[next(n for n in factors['minor1'] if n!='none')]},lambda v:v['free_courses']<=b['free_courses'])]:
         s,v=call(prefix+name,{**p,**change})
-        if s==200:record(prefix+name+'-relation',{**p,**change},name+' preserves its stated free-unit/schedule relation',[] if relation(v) else [name+' relation failed'])
+        if s==200:record(prefix+name+'-relation',{**p,**change},name+' preserves its stated free-unit/schedule relation',[] if relation(v) else [f"{name} relation failed: free units {b['free_courses']} -> {v['free_courses']}; baseline reserves an unspecified minor: {b.get('needs_minor',False)}"])
     second=next((x for x in factors['second'] if x!='none'),None)
     if second:
         pp={**p,'major2':second,'track2':track(second)};s,v=call(prefix+'swap-forward',pp)
         qq={**pp,'major':second,'track':track(second),'major2':m,'track2':track(m)};s2,v2=call(prefix+'swap-reverse',qq)
         if s==s2==200:record(prefix+'swap-relation',qq,'swapping majors preserves free units',[] if v['free_courses']==v2['free_courses'] else [f"free units differ: {v['free_courses']} vs {v2['free_courses']}"])
     if not pos:return
+    major_courses={c for program in b['programs'] if program['role']=='M1' for g in program['groups'] for c in g['courses']}
     for rule in ('prerequisite','offering','standing','full-term'):
         found=None
         for c,origin in sorted(pos.items()):
-            if c=='FY 101' or c.startswith('HFA ') or c in {x['course'] for x in load('exclusions.json')['first_year']}:continue
+            if c not in major_courses or c=='FY 101' or c.startswith('HFA ') or c in {x['course'] for x in load('exclusions.json')['first_year']}:continue
             for t in range(3,12):
                 if t==origin or ((c.startswith(('SPA ','FRE ','GER ','LAT ')) and int(c.split()[1][:3])<200 or c in ('ECO 113','ECO 114','PSY 220')) and t>=6) or c=='EDU 221' and t>=3:continue
                 target=next((x for x in b['terms'] if term(x)==t),{'courses':[]})
-                term_units=sum(b['course_units'].get(x,0) for x in target['courses'] if x!=c)+b['course_units'].get(c,1)
+                extra={r['course'] for r in load('order-rules.json')['same_term'] if set(r['with_any'])&set(target['courses']+[c])}
+                term_units=sum(b['course_units'].get(x,0) for x in target['courses']+[c] if x not in extra and not x.startswith('HFA ') and not (x.startswith('MUS ') and b['course_units'].get(x,0)<1))
                 violations=[r for r,yes in [('prerequisite',bool(prereqs(c,t,pos,p))),('offering',not offered(c,t)),('standing',t//3<floor(c)),('full-term',term_units>(1 if t%3==2 else 5.25))] if yes]
+                changed={**pos,c:t}
+                if any(prereqs(x,q,changed,p) for x,q in pos.items() if x!=c):continue
                 if violations==[rule]:found=(c,t,target);break
             if found:break
         if not found:
@@ -129,23 +133,27 @@ def major_cases(m,generate_only=False):
         c,t,target=found
         pins=[{'move_course':x,'move_term':label(pos[x])} for x in (target['courses'] if rule=='full-term' else {o for g in PRE.get(c,{}).get('all_of',[]) for o in g if o in pos}) if x!=c and x in pos and x!='FY 101']
         pp={**p,'current_schedule':b['current_schedule'],'edits':pins+[{'move_course':c,'move_term':label(t)}]}
-        words={'prerequisite':['prerequisite','before','needs'],'offering':['offered','runs'],'standing':['senior','junior','sophomore','standing'],'full-term':['load','full','room']}[rule]
+        words={'prerequisite':['prerequisite','before','needs'],'offering':['offered','runs','neither recent schedule'],'standing':['senior','junior','sophomore','standing'],'full-term':['load','full','room']}[rule]
         s,v=call(prefix+rule,pp,'only '+rule+' violated in a one-course counterfactual',words)
         if s==422 and v.get('earliest_term'):
             call(prefix+rule+'-suggestion',{**pp,'edits':pins+[{'move_course':c,'move_term':v['earliest_term']}]})
-    completed=[c for t in b['terms'] if t['year']<=2 for c in t['courses']]
+    completed=[re.sub(r' \(\d+/\d+\)$','',c) for t in b['terms'] if t['year']<=2 for c in t['courses']]
     call(prefix+'year3-follow',{**p,'completed':', '.join(completed),'transfer_units':sum(t['free'] for t in b['terms'] if t['year']<=2),'next_year':3,'next_term':'Fall'})
     def depth(c,seen=()):
         if c in seen:return 0
         return 1+max((min((depth(o,seen+(c,)) for o in g if o in CAT),default=0) for g in PRE.get(c,{}).get('all_of',[]) if not any(placed(p,o) for o in g)),default=0)
     if max(map(depth,pos),default=0)>3:
-        pp={**p,'next_year':4,'next_term':'Fall'};s,v=run_plan(**pp)
+        pp={**p,'next_year':4,'next_term':'Fall'};started=time.monotonic();s,v=run_plan(**pp);elapsed=time.monotonic()-started
         ok=(s==200 and v.get('no_schedule_fit')) or s in (422,504) and any(w in v.get('error','').lower() for w in ('term','search','prerequisite'))
-        record(prefix+'year4-chain',pp,'flag prerequisite chain longer than remaining terms',[] if ok else ['Year 4 chain was not flagged'],status=s,message=v.get('error'))
+        record(prefix+'year4-chain',pp,'flag prerequisite chain longer than remaining terms',([] if ok else ['Year 4 chain was not flagged'])+([] if elapsed<=20 else ['20-second rule exceeded']),status=s,seconds=round(elapsed,3),message=v.get('error'))
 
 def move_cases(generate_only=False):
-    factors=dict(major=FIXED,second=['none','economics-ba'],minor1=['none','business-minor'],math=['basic','precalc','calc'],entry=['2026','2027'],earlier=['none','first'],course=['first','middle','last'],term=[label(t) for t in range(12)])
-    valid=lambda r:pair_ok(r['major'],r['second']) and minor_ok(r['minor1'],r['major'],r['second'])
+    course_values={}
+    for m in FIXED:
+        cs=sorted(c for c in codes(m) if c in CAT and int(c.split()[1][:3])<900);assert cs
+        course_values[m]={cs[0],cs[len(cs)//2],cs[-1]}
+    factors=dict(major=FIXED,second=['none','economics-ba'],minor1=['none','business-minor'],math=['basic','precalc','calc'],entry=['2026','2027'],earlier=['none','first'],course=sorted(set.union(*course_values.values())),term=[label(t) for t in range(12)])
+    valid=lambda r:pair_ok(r['major'],r['second']) and minor_ok(r['minor1'],r['major'],r['second']) and r['course'] in course_values[r['major']]
     rows=model('moves',factors,valid)
     if generate_only:return
     cache={}; earlier_cache={}
@@ -155,7 +163,7 @@ def move_cases(generate_only=False):
         st,b=cache[key];pos=positions(b);cs=sorted(c for c in pos if c!='FY 101')
         if st!=200 or not cs:
             record(cid,p,'baseline plan with a course to move',[f'Cannot test move: baseline status {st}: '+str(b.get('error') or 'no term schedule')]);continue
-        c=cs[{'first':0,'middle':len(cs)//2,'last':len(cs)-1}[r['course']]];edits=[]
+        c=r['course'];edits=[]
         if r['earlier']=='first':
             other=next(x for x in cs if x!=c);origin=pos[other]
             prior_key=(key,other)
@@ -174,7 +182,7 @@ def move_cases(generate_only=False):
         start=time.monotonic();s,v=run_plan(**pp);bad=[];reason=v.get('reason','')
         if s==200:
             if not v.get('checked_by_oracle'):bad.append('Plan lacks independent check')
-        elif s!=422 or not reason or 'no single blocking rule' in reason or not any(w in reason.lower() for w in ('offered','needs','before','after','senior','junior','standing','load','room','term','prerequisite')):bad.append(f'Status {s}: '+str(v.get('error')))
+        elif s!=422 or not reason or 'no single blocking rule' in reason or not any(w in reason.lower() for w in ('offered','needs','before','after','senior','junior','standing','load','room','term','prerequisite',"isn't in your plan")):bad.append(f'Status {s}: '+str(v.get('error')))
         if v.get('earliest_term'):
             suggestion={**pp,'edits':edits+[{'move_course':c,'move_term':v['earliest_term']}]};ss,vv=run_plan(**suggestion)
             if ss!=200 or not vv.get('checked_by_oracle'):bad.append('Suggested term failed: '+str(vv.get('error')))
@@ -188,4 +196,7 @@ if __name__=='__main__':
     if args.moves:move_cases(args.generate_only)
     else:
         for m in ([args.major] if args.major else sorted(SPECS) if args.all else FIXED):major_cases(m,args.generate_only)
+    if not args.generate_only and not args.sample:
+        relevant={cid for cid in KNOWN if cid.startswith('C2:' if args.moves else 'C1:') and (args.moves or args.all or cid.split(':')[1] in ([args.major] if args.major else FIXED))}
+        assert relevant<={r['id'] for r in RESULTS}, 'registry contains an ungenerated case'
     counts={k:sum(r['result']==k for r in RESULTS) for k in ('PASS','KNOWN','FAIL')};print('RESULT',counts);sys.exit(bool(counts['FAIL']))

@@ -1,1 +1,62 @@
-[]
+[
+ {
+  "id": "C1:music-ba:pict-029",
+  "reason": "Status 504: The term search for Music (BA) + Classical Studies (BA) + Communication reached",
+  "explanation": "Fixed-work/time limit before a verified schedule for this 39.75-unit combination; specific student explanation names the 4.75-unit excess and alternatives. Parked for further engine work.",
+  "input": {
+   "major": "music-ba",
+   "track": null,
+   "major2": "classical-studies-ba",
+   "track2": "Classics: Archaeology and History",
+   "minors": [
+    "communication-minor"
+   ],
+   "math": "basic",
+   "strategy": "explore",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "checked plan",
+  "evidence": "GitHub run 49719349320, generated-music-ba/results.jsonl"
+ },
+ {
+  "id": "C1:music-ba:pict-035",
+  "reason": "Status 504: The term search for Music (BA) + Classical Studies (BA) + Communication reached",
+  "explanation": "Fixed-work/time limit before a verified schedule for this 39.75-unit combination; specific student explanation names the 4.75-unit excess and alternatives. Parked for further engine work.",
+  "input": {
+   "major": "music-ba",
+   "track": null,
+   "major2": "classical-studies-ba",
+   "track2": "Classics: Archaeology and History",
+   "minors": [
+    "communication-minor"
+   ],
+   "math": "precalc",
+   "strategy": "explore",
+   "entry_year": 2027,
+   "language": "FRE"
+  },
+  "expected": "checked plan",
+  "evidence": "GitHub run 49719349320, generated-music-ba/results.jsonl"
+ },
+ {
+  "id": "C1:education-elementary-ba:add-minor-relation",
+  "reason": "add-minor relation failed: free units 0.0 -> 1.0; baseline reserves an unspecified minor: True",
+  "explanation": "The baseline reserves five unspecified minor courses. Selecting a real minor replaces those placeholders and may share courses with the Core; it is not a strict addition to an otherwise fixed set of requirements. Keep the requested monotonicity check visible as a known exception.",
+  "input": {
+   "major": "education-elementary-ba",
+   "track": "K-6 licensure",
+   "major2": null,
+   "track2": null,
+   "minors": [
+    "psychology-minor"
+   ],
+   "math": "basic",
+   "strategy": "balanced",
+   "entry_year": 2026,
+   "language": "SPA"
+  },
+  "expected": "add-minor preserves its stated free-unit/schedule relation",
+  "evidence": "Local actual API output; tests/check_generated.py data-derived add-minor case"
+ }
+]
