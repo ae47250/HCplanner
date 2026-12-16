@@ -2,6 +2,77 @@
 
 Production is unchanged. This pass starts at `8b48dd8`; the Linux main comparison is `f7ba541` (its only change from the previous main baseline is the owner's fix-pass prompt). The focused repaired code is `5da2236`. Final release status and the four final-run links/results are maintained in [PR #60](https://github.com/ae47250/HCplanner/pull/60); the older incomplete sweep is not counted as this pass's validation.
 
+## Last fix pass — what changed
+
+The last pass starts at `f2b9385` and merges main `f10dfbe`. `docs/todo.md` and `docs/done.md` are restored byte-for-byte from that main commit and left to the owner's reviewer. The evidence below this section describes the earlier pass; final acceptance for the last pass is recorded in [PR #60](https://github.com/ae47250/HCplanner/pull/60).
+
+- D6 remains a checked, at-risk plan (36.5 units), but Year 1 now has 3.5 units in Fall and 4 in Winter instead of 4.5 in each. Normal first-year loads are tried before first-year overloads; any necessary fallback explains why the selected courses cannot fit that limit. The existing activity/music load exclusions remain intact.
+- S21/T3 retain the measured capacity reason, address a single-major student correctly, and say that adding completed courses not yet listed may make the plan fit.
+- The new pacing search has a shared fixed 100-node allowance per course selection, using the existing [HiGHS branch-and-bound node limit](https://ergo-code.github.io/HiGHS/stable/options/definitions/#mip_max_nodes). When exhausted, the planner keeps Balanced or Explore and uses its standard placement; it states exactly: “A more even plan was not found in time; this plan uses the standard order for your pace.” The standard fallback also bounds its final, optional pacing objective at 100 nodes and keeps a solver-certified feasible result; catalogue and edit-preservation priorities are already fixed, and the independent checker still checks the full plan. If no feasible result exists at that bound, the established feasibility search continues: a correct plan takes priority. The clock never selects a different plan. Normal load is considered before an overload merely to improve spread.
+- The sections list uses smaller vertical margins at the same font size in both screen and print. The unchanged largest-double-1 PDF test now produces six pages locally. The exact form/print HTML comparison is restored, including the sizing script.
+
+## Last fix pass — checks with links
+
+Focused Linux checks: [named failures and slow cases](https://github.com/ae47250/HCplanner/actions/runs/49840156467); [existing small Round 4 sample](https://github.com/ae47250/HCplanner/actions/runs/49840158539). Both focused runs passed, including all 12 identical Linux sample repeats. Final PR checks, all-major, C2 and exhaustive runs will each run once on the final commit; their links and complete results belong in PR #60 after the commit is frozen.
+
+Focused Linux code `4e7ee7d`: all twelve named cases meet the 20-second target. C2:0323's suggested term also returns a checked plan in 5.035s.
+
+| Case | Result | Linux seconds |
+|---|---|---:|
+| C1:anthropology-ba:pict-007 | checked timetable | 2.343 |
+| C1:french-ba:pict-009 | checked timetable | 3.513 |
+| C1:history-ba:pict-026 | checked timetable | 6.050 |
+| C1:international-studies-ba:pict-007 | checked timetable | 2.199 |
+| C1:music-ba:pict-029 | checked timetable | 10.206 |
+| C1:theatre-ba:pict-007 | checked timetable | 3.621 |
+| C2:0123 | checked timetable | 5.522 |
+| C2:0210 | checked timetable | 4.593 |
+| C2:0323 | specific 422 refusal | 5.831 |
+| spread-03 | checked timetable | 8.509 |
+| AD-1 | checked timetable | 3.990 |
+| ED36 | checked move, no other course changed | 8.200 total; 3.424 move |
+
+Local debugging checks passed: D6/R12/S21/T3, ED36, Music returner, exact presentation comparison, largest-double-1 printing, `npm run build:career`, its generated-file diff check, and `node tests/check_econ_guide.mjs`. Mac timings are not acceptance evidence. Chrome and pdftotext were already installed; Python dependencies were installed in the existing `.venv` because system Python is managed, and `npm ci` installed the locked Node dependencies. No dependency was added.
+
+The previous frozen sweep has now completed: **12,216 passed, zero failures**, [run 49789945098](https://github.com/ae47250/HCplanner/actions/runs/49789945098). Economics: 516 in 19m38s; slices 1–4: 2,904 in 2h09m58s, 2,976 in 2h19m57s, 2,832 in 1h30m13s, and 2,988 in 3h13m48s. These are job durations, including setup/shared checks; they do not replace the new final sweep.
+
+S21's actual API output is: “these courses need 19.25 units, but at most 18.25 of them fit in the 8 terms left under their offered terms and course-load limits, even with approved overloads and extra tuition. Ask your advisor about summer courses or a later graduation term. If you have taken courses not listed (electives or other credit), adding them may make it fit.” T3 has the same advice, with 17.25 needed and 16.25 fitting; these are distinct student inputs.
+
+## Last fix pass — Decisions I made
+
+D6's two BA majors are permitted by catalogue p.12 (`catalogue-2026-27.txt:379–394`); their requirements appear on pp.93–94. The existing independent checker verifies both major allocations and unique courses. The original 422 expectation was therefore wrong, and the owner explicitly accepts the at-risk presentation.
+
+Chemistry BS: catalogue p.73 (`catalogue-2026-27.txt:3582–3593`) lists requirements and asks students to plan with their advisors; it does not assign CHE 161 to Year 1. Course descriptions (`:3605–3621`) require CHE 161 → 185 → 221 → 222, which the plan preserves: Year 2 Fall, Year 2 Winter, Year 3 Fall, Year 3 Winter respectively. I did not invent a first-year requirement or change the catalogue data. R12 now forbids the unnecessary heavy-term note and its Chemistry BA suggestion.
+
+The generic optimization benchmark would not measure these product regressions. I retained the established solver and used the owner's exact named inputs, independent catalogue checker and existing Round 4 sample; no new benchmark or scheduling method was invented. Normal-load feasibility and source rules outrank even spread.
+
+The owner explicitly says unreleased `planner-v49` stays v49, overriding the general URI-bump rule. Both generated form files were rebuilt. Form SHA-256: `332d24b3b29ff1f5581d80de541d653ec905bbab4a4c9f0122df92829c236b9a`.
+
+## Last fix pass — Not done
+
+No merge, release or deployment is authorized. Production remains unchanged. Final run results and any unresolved cases are reported together in PR #60; no test limit is changed and no failing case is parked.
+
+## Last fix pass — test changes
+
+| File / line | Old value → new value | Reason |
+|---|---|---|
+| `tests/students.json:956–958` | R12 requires “Heavy terms” / “Chemistry (BA)” → forbids both | No triggering calculus-plus-two-sciences term exists; owner-approved correction. |
+| `tests/students.json:1059–1060` | D6 status 422 → 200 and “More than 35 units” note | Two BA majors are permitted; retain the at-risk warning. |
+| `tests/check_students.py:47` | Only “no four-year placement” accepted for no timetable → also accept quantified need/fit explanation | S21/T3 have the more specific capacity refusal. |
+| `tests/check_edge_cases.py:103` | Requested edits counted as other changed courses → exclude the requested edits | The computed requested-course set was unused by this assertion; every other course remains protected. |
+| `tests/check_presentation.mjs:30` | Strip scripts before equality → exact equality | Restore the original strict test; build embeds canonical script bytes. |
+| `tests/check_reply.mjs:279` | `572c29b46e8d3a17cbdd5e61d94f94d925e1e0a50c319ae7db527755b4b8adb0` → `332d24b3b29ff1f5581d80de541d653ec905bbab4a4c9f0122df92829c236b9a` | Rebuilt unreleased v49 form; full new hash above. |
+| `tests/check_round4.py:34–44`; `tests/round4_last_pass.json:1` | Only earlier regression fixture → optional exact last-pass inputs; replay multi-edit suggestions correctly | Eleven named cases have non-empty expected outcomes; ED36 uses the existing reviewer test. Require timetables for successful speed cases; C2:0323 retains its specific 422. Existing 45-second failure threshold is unchanged; all measured times are reported against the owner's 20-second target. |
+| `.github/workflows/plan-checks.yml:16–41` | No focused last-pass option → last-pass named tests only | Avoid rerunning unrelated suites while fixing. |
+
+## Last fix pass — line counts
+
+Budget: approximately +40 net code lines, excluding data/generated files. Source nonblank lines (excluding tests/data/results): **6,125 → 6,147**. Code/test/workflow changes: **61 added, 32 removed, net +29**, within the approximately +40 budget. The complete diff against `f2b9385`, including the requested main merge, is recorded with the final checks in PR #60. Replaced code was deleted.
+
+Undo before release: close the unmerged PR; production is unchanged. The reviewer can inspect D6's first year, S21's capacity explanation and the largest-double PDF on the PR build; no live-site change is claimed.
+
+## Earlier fix-pass evidence
+
 ## Named regressions
 
 [Main Linux measurements](https://github.com/ae47250/HCplanner/actions/runs/49786528121) and [repaired Linux checks](https://github.com/ae47250/HCplanner/actions/runs/49788362338): all 93 named-case rows satisfy the focused checks. Repeated inputs are cached and retain their actual measured time. A checked requirement plan with no timetable is labelled separately below. Every named input that has a checked timetable on main has one on this branch within 45 seconds; this is evidence for the tested inputs, not a claim about all possible inputs.
@@ -170,6 +241,9 @@ Screen/print code and form v49 are unchanged in this pass; SHA-256 remains `572c
 
 | File / line | Old → new, and reason |
 |---|---|
+| `tests/check_if_no.py:19` | Earlier Round 4 added N2, T18, N1a/N1e, certificate and Economics + Finance; the former speed failure became a printed timing line, explicitly approved in `docs/prompts/round4-codex-prompt.md`. Number and fit assertions remain strict. |
+| `tests/catalogue_disagreements.json:19,45,55` | International Studies major/minor changed from “explained” to “unresolved” because unnamed department-approved placeholders cannot establish the 300-level counts; accepted course/total differences and requirements stay unchanged. Added “explained” Classics minor: five minor courses plus LAT 115–116 prerequisites make seven scheduled courses; catalogue lines 3729–3732 exclude those two from the minor requirement. |
+| `tests/check_presentation.mjs:30` | Earlier Round 4 removed scripts before comparing HTML; the last fix pass restores exact equality, including scripts, by embedding the same sizing script bytes during both builds. |
 | `tests/check_round4.py:32` | No named regression comparison → the 93 source-backed inputs, recorded main results, timetable preservation, 45-second limit, suggested-term replays and single-major timeout wording. |
 | `tests/check_round4.py:55` | Failure above 20 seconds → failure above 45 seconds, with 20–45 reported; explicitly approved. Linux repeat comparison remains strict; there is no Mac schedule acceptance check. |
 | `tests/check_generated.py:75,85` | Nursing's 17 named inputs expected a checked plan → a 422 refusal naming the KIP 345→230 prerequisite and KIP 162 conflict; source and exact expectations are in `tests/round4_regressions.json`. Every other success expectation remains unchanged. |
@@ -202,4 +276,31 @@ Undo before merging: close the unmerged draft PR; production is unaffected. Next
  tests/oracle/faults_per_rule.py   |    1 +
  tests/round4_regressions.json     | 2443 +++++++++++++++++++++++++++++++++++++
  13 files changed, 2805 insertions(+), 1448 deletions(-)
+```
+
+Last-pass diff statistics against `f2b9385` (includes the explicitly requested main merge and reviewer-document restoration):
+
+```text
+ .github/workflows/plan-checks.yml     |  11 +-
+ AGENTS.md                             |  65 ++++++
+ README.md                             |   2 +
+ app/api/mcp/widget-html.js            |   2 +-
+ app/print/print-html.js               |   2 +-
+ docs/done.md                          | 138 ++++++++++++
+ docs/econ-guide.md                    |  41 ++--
+ docs/prompts/round4-fixpass-prompt.md |  74 +++++++
+ docs/round4-results.md                | 101 +++++++++
+ docs/todo.md                          | 178 ++++-----------
+ engine/optimize.py                    |  13 +-
+ engine/termsched.py                   |  43 ++--
+ scripts/build-widget.mjs              |   6 +-
+ tests/check_edge_cases.py             |   2 +-
+ tests/check_presentation.mjs          |   2 +-
+ tests/check_reply.mjs                 |   2 +-
+ tests/check_round4.py                 |   8 +-
+ tests/check_students.py               |   2 +-
+ tests/round4_last_pass.json           | 406 ++++++++++++++++++++++++++++++++++
+ tests/students.json                   |   9 +-
+ web/plan-view.js                      |   4 +-
+ 21 files changed, 928 insertions(+), 183 deletions(-)
 ```
