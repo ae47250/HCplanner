@@ -143,7 +143,7 @@ def evidence_notes(c, kind, cal, ay):
         notes.append(f"NOT ON RECENT SCHEDULES: {c} is on neither the 2025-26 nor the 2026-27 Registrar schedule; this plan places it in {lab}. Confirm with the department that it will run.")
     return notes
 
-def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None, major_id=None, programs=(), done=(), start=0, done_units=0.0, late_out=None, done_times=None, sections_out=None, relax_standing=False, load_out=None, strategy="balanced", language_year=1, moves=(), dual_core=(), core=(), major_ids=(), avoid_schedules=(), current_schedule=None):
+def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None, major_id=None, programs=(), done=(), start=0, done_units=0.0, late_out=None, done_times=None, sections_out=None, relax_standing=False, load_out=None, strategy="balanced", language_year=1, moves=(), dual_core=(), core=(), major_ids=(), avoid_schedules=(), current_schedule=None, program_spread=None):
     """taken: list of course codes; returns (rows, notes) or (None, notes) when no schedule exists.
     spread: {placeholder code: n} for unnamed items that are n terms of 0.25 unit (applied lessons, ensembles; catalogue p.142);
     each is split into n pieces "CODE (k/n)" placed in n different Fall/Winter terms, in order, from Year 1.
@@ -483,11 +483,19 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     #   Major courses spread evenly over the four years, with at least two in Year 4.
     #   Avoid major courses in May (a course offered only in May still goes there).
     #   Within a year, spread major courses between Fall and Winter.
-    M = [c for c in courses if base_of.get(c, c) in set(major) and c != "FY 101" and not lesson(c)]
+    M = [c for c in courses if base_of.get(c, c) in set(major) and c != "FY 101"]
     pace = list(stpen) + est
+    program_gap = None
     if M:
         lvl = {c: int(re.search(r"\d{3}", c).group()[0]) for c in M}
         yr_count = [pulp.lpSum(uni[c] * z[c, t] for c in M for t in T if terms[t][1] == y) for y in range(4)]  # in units, so a 0.25-unit exam is not a full course
+        if isinstance(program_spread, (int, float)):
+            for y in range(start // 3, 4):
+                for other in range(start // 3, 4): P += yr_count[y] - yr_count[other] <= program_spread
+        elif program_spread == "best":
+            program_gap = pulp.LpVariable("program_gap", lowBound=0)
+            for y in range(4):
+                for other in range(4): P += program_gap >= yr_count[y] - yr_count[other]
         # majors with no 100-level course (e.g. History) start with their lowest level; a 0-level practicum (THR 051, COM 049)
         # is not an introductory course, so it does not set the starting level
         low = min((v for v in lvl.values() if v > 0), default=min(lvl.values()))
@@ -663,10 +671,17 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     P += 40 * pulp.lpSum(z[k] for k in early) + 50 * beyond + pulp.lpSum(pen) + 0.3 * pulp.lpSum(gap) + 2.0 * Lmax + 0.3 * pulp.lpSum(f[t] for t in T if terms[t][0] == "Spring/May") + pulp.lpSum(pace)
     preservation = pulp.lpSum(1 - z[c, t] - .1 * pulp.lpSum(z[c, old] for old in {baseline[m] for m, target in move_targets.items() if target == t and m in baseline and baseline[m] != t}) for c, t in baseline.items() if c in courses and t >= start and c not in done and c not in move_targets)
     full_objective = (.001 * (P.objective - pulp.lpSum(preferred)) + pulp.lpSum(preferred) + preservation) if baseline and overload == "tuition" else P.objective  # repair above small pacing preferences, below the retained placement weights
+    # Bounded deterministic term-order cost, below the smallest primary objective increment.
+    # Alphabetically earlier courses prefer earlier terms; the squared term distinguishes equal linear sums.
+    ordered = sorted(courses)
+    tie = pulp.lpSum((len(ordered)-i) * (t+1)**2 * z[c,t] for i,c in enumerate(ordered) for t in T)
+    full_objective += (1e-6 if baseline else 1e-3) * tie / (144 * len(ordered)**2)
     early100 = [z[c, t] for c in courses if c != "FY 101" and not lesson(c) and int(re.search(r"\d{3}", c).group()[0]) == 1 for t in T if terms[t][1] >= 2]
     solver = pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0)
+    if isinstance(program_spread, (int, float)): P += pulp.lpSum(early100) == 0  # spreading never creates a late introductory course
     priorities = []
     if early100: priorities.append(pulp.lpSum(early100))  # catalogue placement before annual pacing and term shapes
+    if program_gap is not None: priorities.append(program_gap)
     if baseline: priorities += [pulp.lpSum(preferred), preservation]
     for objective in ([] if overload == "tuition" else priorities):
         P.setObjective(objective); P.solve(solver)
@@ -674,17 +689,6 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         P += objective <= pulp.value(objective) + 1e-6
     if overload == "tuition" or not priorities or pulp.LpStatus[P.status] == "Optimal":
         P.setObjective(full_objective); P.solve(solver)
-    if pulp.LpStatus[P.status] == "Optimal":
-        # Lexicographic tie-break: retain plan quality, then place alphabetically ordered courses earliest.
-        # Four base-12 digits per solve uniquely order their term indices without tiny floating-point costs.
-        P += full_objective <= pulp.value(full_objective) + 1e-7
-        ordered = sorted(courses)
-        for i in range(0, len(ordered), 4):
-            chunk = ordered[i:i + 4]
-            tie = pulp.lpSum(12 ** (len(chunk) - j - 1) * tt[c] for j, c in enumerate(chunk))
-            P.setObjective(tie); P.solve(solver)
-            if pulp.LpStatus[P.status] != "Optimal": break
-            for c in chunk: P += tt[c] == round(pulp.value(tt[c]))
     if pulp.LpStatus[P.status] != "Optimal":
         if overload == "tuition" and not relax_standing and any(standing_floor(u_)[0] is not None for c in courses for u_ in (prereq.get(base_of.get(c, c)) or {}).get("unparsed", [])):
             return schedule(**{**_args, "relax_standing": True})  # last resort: a course before its class standing, flagged BEFORE CLASS STANDING
@@ -746,10 +750,14 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     if load_out is not None:
         load_out["approval"] = [{"kind": terms[t][0], "calendar": terms[t][2]} for t in appr]
         load_out["tuition"] = [{"kind": terms[t][0], "calendar": terms[t][2]} for t in tuit]
+    if isinstance(program_spread, (int, float)) and (tuit or appr):
+        what = "extra tuition" if tuit else "an overload"
+        when = ", ".join(f"{terms[t][0]} {terms[t][2]}" for t in (tuit or appr))
+        notes.append(f"PROGRAM SPREAD: Spreading your major and minor courses evenly needs {what} in {when}.")
     appr_txt = ", ".join(f"{terms[t][0]} {terms[t][2]}" for t in appr)
     if tuit:
         notes.append("EXTRA TUITION: this plan goes over an extra-tuition line in " + ", ".join(f"Winter+Spring {terms[t][2]}" if terms[t][0] == "Winter" else f"{terms[t][0]} {terms[t][2]}" for t in tuit)
-                     + " (more than 4.50 units in Fall, or more than 5.50 across a Winter and the Spring after it; catalogue p.14). For the courses this plan chose, no four-year timetable under those lines was found. "
+                     + " (more than 4.50 units in Fall, or more than 5.50 across a Winter and the Spring after it; catalogue p.14). For the courses this plan chose, no four-year timetable under those lines" + (" with a program-unit spread of at most 2" if program_spread is not None else "") + " was found. "
                      + (f"The terms above the normal 4 units are {appr_txt}; each needs your advisor's approval (up to 5.25 units in Fall or Winter; not while on academic probation). " if appr else "")
                      + "Other ways out: summer courses elsewhere, or a later graduation term.")
     elif appr:

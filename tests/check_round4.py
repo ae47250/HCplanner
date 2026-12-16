@@ -38,6 +38,10 @@ if __name__=='__main__':
             if r['status']!=200 or not r['schedule']: failures.append(name+': '+str(r['body'].get('error','no schedule')))
             if baseline and (r['free']!=baseline[name]['free'] or set(r['late100'])-set(baseline[name]['late100'])): failures.append(name+': free units or late 100-level courses regressed')
             if '--deterministic' in sys.argv and not r['repeat_identical']: failures.append(name+': repeated schedule differs')
+            if '--spread' in sys.argv and (args.get('major2') or args.get('minors')) and r['status']==200:
+                note=r['body']['plan_text']
+                if r['spread']>2 and 'Major and minor units by year:' not in note: failures.append(name+': spread above 2 has no explanation')
+                if (r['body']['approval_terms'] or r['body']['tuition_terms']) and 'Spreading your major and minor courses evenly needs' not in note and r['spread']<=2: failures.append(name+': heavier load has no spread explanation')
         output[name]={'input':args,**r}; print(name, json.dumps({k:v for k,v in r.items() if k not in ('body','schedule')}),flush=True)
     Path('results').mkdir(exist_ok=True); Path('results/round4-sample.json').write_text(json.dumps(output,indent=2))
     print('FAILURES',failures); sys.exit(bool(failures))

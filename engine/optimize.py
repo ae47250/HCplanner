@@ -40,9 +40,11 @@ if "--inner" not in sys.argv:
         raw = next((l_[9:] for l_ in r_.stderr.split("\n") if l_.startswith("RAWNOTES ")), "")
         out = (r_.stdout.split("\nADVISOR NOTES\n")[0] if raw else r_.stdout) + "\n" + "\n".join(json.loads(raw) if raw else [])  # each note counted once
         late = re.search(r"100-LEVEL IN YEAR 3-4: (.*?)\. The catalogue", out)
+        spread = re.search(r"Major and minor units by year: ([\d. /]+);", out)
+        years = [float(v) for v in spread.group(1).split(" / ")] if spread else [0]
         free = re.search(r"FREE COURSES = (-?[\d.]+)", out)
         placements = {c.strip(): f"{y}:{k.replace('/May', '')}" for y, k, cs in re.findall(r"^  Year (\d) (\S+) +\d+: (.*?) +[\d.]+ required", out, re.M) for c in cs.split(", ")}
-        return {"changed": sum(placements.get(c) != t for c, t in BASELINE.items()), "late": len(late.group(1).split(", ")) if late else 0, "free": free.group(1) if free else None,
+        return {"spread": max(years) - min(years), "changed": sum(placements.get(c) != t for c, t in BASELINE.items()), "late": len(late.group(1).split(", ")) if late else 0, "free": free.group(1) if free else None,
                 "plan": bool(re.search(r"^  Year \d ", out, re.M)),
                 "worse": [len(re.findall(pat, out)) for pat in (r"TERM ESTIMATE:", r"which is not the expected year", r"OVERLOAD", r"EXTRA TUITION",
                           r"CATALOGUE CONFLICT", r"MORE THAN 35 UNITS", r"check prereq", r"not on the 2025-26 or 2026-27 schedule")]}
@@ -63,7 +65,7 @@ if "--inner" not in sys.argv:
             _tmp = tempfile.mktemp(suffix=".json") if _pj else None
             _r2 = _run(extra, _tmp)
             _s2 = _score(_r2) if _r2.returncode == 0 else None
-            if _s2 and _s2["plan"] and _s2["free"] == _first["free"] and _cost(_s2) < _cost(_s) and _s2["changed"] <= _s["changed"]:
+            if _s2 and _s2["plan"] and _s2["free"] == _first["free"] and (_s2["spread"] < _s["spread"] or _s2["spread"] == _s["spread"] and _cost(_s2) < _cost(_s)) and _s2["changed"] <= _s["changed"]:
                 if _tmp: shutil.move(_tmp, _pj)
                 _r, _s, _best_extra = _r2, _s2, extra
             elif _tmp and os.path.exists(_tmp): os.remove(_tmp)
@@ -968,7 +970,7 @@ elif major.get("no_term_plan"): print("\n(No term plan: this pathway has its own
 if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     from termsched import schedule as _schedule
     ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
-    _major_set = [c for c in taken if sum(v.value() for (cc, _), v in list(m.items()) + (list(MM[-1].items()) if MAJOR2 else []) if cc == c) > 0.5]  # both majors
+    _major_set = [c for c in taken if sum(v.value() for (cc, _), v in list(m.items()) + [item for alloc in MM for item in alloc.items()] if cc == c) > 0.5 or c in PH and PH[c]["program"] in {major["id"], *(mn["id"] for mn in MINORS)} or any(c in ex and ex[c].value() > .5 for ex in EXTRA_MINOR)]  # all major and minor courses, including extras
     _dual_core = [c for c, u, ms, ks, sk, conf in rows if c in _major_set and (ks or sk)]  # actual selected major + Core roles, not merely catalogue eligibility
     _core_only = [c for c, u, ms, ks, sk, conf in rows if c not in _major_set and (ks or sk)]
     _major_ids = [major.get("id")] + ([MAJOR2.get("id")] if MAJOR2 else [])
@@ -985,17 +987,15 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     from termsched import HAS_LAB as _HAS_LAB
     SECS = {}  # 2026-27 terms: the chosen section (and lab) of each course, no two at the same time
     _edit = dict(current_schedule=BASELINE, strategy=next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--strategy=")), "balanced"), language_year=int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--language-year=")), 1)), moves=[a.split("=", 1)[1] for a in sys.argv if a.startswith("--move=")], dual_core=_dual_core, core=_core_only, major_ids=_major_ids, avoid_schedules=[json.loads(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--avoid-schedule=")])
-    sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, _schedule_rec, _wl, _w1, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=SECS, load_out=LOAD_OUT, **_edit)
-    if sched_rows is None:  # try again with heavier terms, which the catalogue allows with the advisor's approval (p.14)
-        _s2 = {}
-        _r2, _n2 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, _schedule_rec, _wl, _w1, overload=True, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=_s2, load_out=LOAD_OUT, **_edit)
-        if _r2 is not None:
-            sched_rows, sched_notes, SECS = _r2, _n2, _s2
-        else:  # last resort: cross the extra-tuition lines (allowed with approval, catalogue p.14; it costs extra tuition)
-            _s3 = {}
-            _r3, _n3 = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, _schedule_rec, _wl, _w1, overload="tuition", spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=_s3, load_out=LOAD_OUT, **_edit)
-            if _r3 is not None:
-                sched_rows, sched_notes, SECS = _r3, _n3, _s3
+    # Owner order: spread <=2 at normal load, then approval/tuition; only then normal-load fallback.
+    _trials = [(g, load) for g in ([2, "best"] if MINORS and START == 0 and not BASELINE and "--no-second-look" not in sys.argv else [None]) for load in (False, True, "tuition")]
+    for _goal, _load in _trials:
+        SECS = {}
+        sched_rows, sched_notes = _schedule(taken, units, PREREQ, PLACEMENT_OK, ENTRY, _total, _major_set, _schedule_rec, _wl, _w1, overload=_load, program_spread=_goal, spread=_spread, major_lessons=_mlessons, repeat=REPEAT, major_id=major.get("id"), programs=[mn.get("id") for mn in MINORS], done=DONE_SET, start=START, done_units=_done_units() + TRANSFER - (0.5 - FY_U), late_out=LATE, done_times=DONE_TIMES, sections_out=SECS, load_out=LOAD_OUT, **_edit)
+        if sched_rows is not None: break
+    if MINORS and sched_rows and _goal == "best":
+        _years = [sum(units(c.split(" (")[0]) if " (" not in c or c.split(" (")[0] in REPEAT else .25 for (k,y,cal),cs,fr in sched_rows if y == yr for c in cs if c.split(" (")[0] in _major_set) for yr in range(4)]
+        sched_notes.append("PROGRAM SPREAD: Major and minor units by year: " + " / ".join(f"{u:g}" for u in _years) + "; the required course order, offered terms and load limits do not allow a spread of 2 or less without adding a late 100-level course. Ask your advisor about another course choice.")
     print("\nTERM PLAN (courses by term; where a Core area has many options the course shown is one example choice; 'free' = units left for the student's own choices, spread so each Fall and Winter has at least 3 units)")
     if sched_rows:
         for (kind, yr, cal), here, fr in sched_rows:
@@ -1409,6 +1409,7 @@ _KIND = {  # In reader order: (group, existing reader label).
     "TRANSFER CREDIT FOR THE CORE": (3, "Transfer credit for the Core"),
     "LAB": (3, "Labs"),
     "LAB NOT LISTED": (3, "Lab not listed"),
+    "PROGRAM SPREAD": (3, "Major and minor spread"),
     "TERM TOTALS": (3, "Term totals"),
     "TOTAL PLANNED UNITS": (3, "Total planned units"),
     "TERM PLAN assumptions": (3, "How we chose terms"),
