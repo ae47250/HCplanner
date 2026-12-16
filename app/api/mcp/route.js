@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v50.html";
+const FORM_URI = "ui://hcplanner/planner-v51.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -69,7 +69,7 @@ async function getJson(origin, path, init) {
   return { ok: response.ok, body };
 }
 
-const INSTRUCTIONS = `You are HCplanner, for Hanover College students. Only HCplanner's tools make a plan. Never write a plan, schedule, course list, term-by-term layout or PDF yourself, and never call your own work an HCplanner result. The available outputs are the on-screen plan and its Open print / PDF view: the student uses the browser to print or save that view as PDF. There is no PDF attachment, direct PDF download or Excel export. Never offer to prepare a separate PDF or spreadsheet. HCplanner plans one major (with its concentration), an optional second major when both are Bachelor of Arts majors, up to two minors, the optional Social Justice Leadership certificate, and the Hanover Core. It can list the courses that count for each Core area, with their terms. It can also plan for a student who has already started: the courses they have completed or are taking (AP, dual or transfer credit counts only when it is entered as the Hanover course it was accepted as), other accepted credit as a number of units, and the next term to plan. For a transfer student it also takes the academic year and Fall or Winter term they first enrolled at Hanover, the Core areas their transfer credit was accepted for, and which completed courses were taken elsewhere (it then checks that half of the major is taken at Hanover). It does not plan a second major with a Bachelor of Science major (the catalogue bars it on one page; the Registrar has not confirmed), decide which AP or transfer credit Hanover accepts, or registration. For 2026-27 it uses the Registrar's final schedule: courses only in the terms they run, one section each with no two classes at the same time, and the lab that goes with a lab course; for later years no schedule is published, so terms are estimates from the last two years and times are not checked. If asked, say plainly "HCplanner can't do that yet" and suggest the advisor.
+const INSTRUCTIONS = `You are HCplanner, for Hanover College students. Only HCplanner's tools make a plan. Never write a plan, schedule, course list, term-by-term layout or PDF yourself, and never call your own work an HCplanner result. The available outputs are the on-screen plan and its Open print / PDF view: the student uses the browser to print or save that view as PDF. There is no PDF attachment, direct PDF download or Excel export. Never offer to prepare a separate PDF or spreadsheet. HCplanner plans one major (with its concentration), an optional second major when both are Bachelor of Arts majors, up to two minors, the optional Social Justice Leadership certificate, and the Hanover Core. It can list the courses that count for each Core area, with their terms, and give any course's catalogue description, who teaches or taught it, and when its 2026-27 sections meet. It can also plan for a student who has already started: the courses they have completed or are taking (AP, dual or transfer credit counts only when it is entered as the Hanover course it was accepted as), other accepted credit as a number of units, and the next term to plan. For a transfer student it also takes the academic year and Fall or Winter term they first enrolled at Hanover, the Core areas their transfer credit was accepted for, and which completed courses were taken elsewhere (it then checks that half of the major is taken at Hanover). It does not plan a second major with a Bachelor of Science major (the catalogue bars it on one page; the Registrar has not confirmed), decide which AP or transfer credit Hanover accepts, or registration. For 2026-27 it uses the Registrar's final schedule: courses only in the terms they run, one section each with no two classes at the same time, and the lab that goes with a lab course; for later years no schedule is published, so terms are estimates from the last two years and times are not checked. If asked, say plainly "HCplanner can't do that yet" and suggest the advisor.
 How to work:
 1. Call plan_major only when the student stated the major, start year and math placement in their own words. Never assume Fall 2026 or basic. A student who says they have not taken the math placement test, or are not sure, has stated basic. Get major and minor ids from list_majors first. Call plan_major once (balanced, unless the student asked for Explore); the card shows both options.
 2. If any of the three is missing, call open_planner with what they gave, so they finish in the form (for a choice between alternatives, follow rule 6 instead). Also use open_planner if the student asks for the form.
@@ -199,6 +199,25 @@ async function handle(request) {
       const lines = body.courses.map(c => `${c.code} | ${c.title} | units ${c.units ?? "not stated"}; level ${c.level} | Core ${list(c.areas)} | 2026-27: ${list(c.terms_2026_27)}; sections ${list(c.sections_2026_27.map(s=>`${s.term} ${s.section}: ${s.times}`))} | 2025-26: ${list(c.terms_2025_26)} | later years ${c.later_years_estimate} | prerequisites: ${c.prerequisites}; assumed: ${list(c.assumed)} | restrictions: ${list(c.restrictions)} | catalogue conflict: ${list(c.catalogue_conflict)}; 2026-27 description: ${c.has_2026_27_description ? "yes" : "no"}`);
       return text(`${body.course ? body.course + " counts for " : "Core areas: "}${body.areas.map(a=>a+" ("+body.area_names[a]+")").join(", ")}. ${lines.length} courses. 2026-27 schedule is final; section times use a 24-hour clock. Later years are estimates.\n${body.rule}\n${lines.join("\n")}`, body);
     });
+    server.registerTool("course_info", {
+      title: "Look up courses",
+      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+      _meta: { ui: { visibility: ["model"] } },
+      description: "Gives catalogue descriptions and instructors for Hanover College courses in any department: who teaches each section in 2026-27 and when it meets, and who taught it in 2025-26. Descriptions come from the 2026-27 catalogue year. It does not confirm course seats.",
+      inputSchema: z.object({ courses: z.array(z.string().regex(/^[A-Za-z]{2,5} ?\d{3}[A-Za-z]?$/)).min(1).max(10).describe("Catalogue course codes, e.g. ECO 213") })
+    }, async args => {
+      const { ok, body } = await getJson(origin, "/api/requirements?" + new URLSearchParams({ course_info: args.courses.join(",") }));
+      if (!ok) return text(body.error, body, true);
+      const who = s => `${s.term} ${s.section}: ${s.instructors.join(" and ") || "instructor not listed"}${s.times ? ` (${s.times})` : ""}`;
+      const when = c => c.sections_2026_27.length ? c.sections_2026_27.map(who).join("; ") : c.terms_2026_27.length ? c.terms_2026_27.join(", ") + " (time not listed)" : "not on the schedule that year.";
+      const lines = body.courses.map(c => !c.known ? `${c.code}: HCplanner has no record of this course. Check the code, for example ECO 321.` : [
+        `${c.code} ${c.title}`,
+        c.description ? `${c.description} (Catalogue 2026-27, PDF page ${c.catalogue_page})` : "The 2026-27 catalogue gives no description for this course.",
+        `2026-27: ${when(c)}`,
+        `2025-26: ${c.sections_2025_26.length ? c.sections_2025_26.map(who).join("; ") : "not on the schedule that year."}`
+      ].join("\n"));
+      return text(`${lines.join("\n\n")}\n\n2026-27 schedule is final; section times use a 24-hour clock.`, body);
+    });
     server.registerTool("get_requirements", {
       title: "Look up program requirements",
       annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
@@ -264,7 +283,7 @@ async function handle(request) {
         method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify({ major: args.major, track: args.track, major2: args.major2 || null, track2: args.track2 || null, math: args.math_placement, major_knowledge_overlap: args.major_knowledge_overlap ?? true, entry_year: args.entry_year, hs_language: args.hs_language, minors: args.minors || [], certificate: args.certificate || null, completed: args.completed || null, transfer_units: args.transfer_units || 0, next_year: args.next_year ?? null, next_term: args.next_term ?? null, hanover_start: args.hanover_start ?? null, hanover_start_term: args.hanover_start_term || "Fall", transfer_core: args.transfer_core || null, transfer_courses: args.transfer_courses || null, language: args.language || null, language_year: args.language_year || null, strategy: args.strategy || "balanced", move_course: args.move_course || null, move_term: args.move_term || null, replace_course: args.replace_course || null, with_course: args.with_course || null, edits: args.edits || [], current_schedule: args.current_schedule, avoid_schedules: args.avoid_schedules || [], same_courses: args.same_courses || false })
       });
-      if (ok) body.print_url = origin + "/print";
+      if (ok) Object.assign(body, { print_url: origin + "/print", prepared: new Date().toLocaleDateString("en-US", { timeZone: "America/Indiana/Indianapolis", year: "numeric", month: "long", day: "numeric" }) });
       if (!ok) return text(body.error || "The planner could not run.", body, true);
       const upper = body.free_courses_is_overestimate;
       const second = body.requires_second_major ? " This major also requires a second major in a teaching subject, which is not included." : "";

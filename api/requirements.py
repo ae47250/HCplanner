@@ -43,11 +43,17 @@ def find(program, track):
         if sel: trs = sel
     return {"kind": "major", "id": m["id"], "name": m["name"], "pages": m["pages"], "tracks": trs, "catalogue": MAP["catalogue"]}
 
+def load(name): return json.load(open(os.path.join(ROOT, "data/2026-27/" + name + ".json")))
+TERM_NAMES = {"FALL": "Fall", "WINTER": "Winter", "MAY": "Spring (May)"}
+def terms(ts): return [v for k, v in TERM_NAMES.items() if k in (ts or [])]
+def clock(m): return f"{m // 60}:{m % 60:02d}"
+def sections(sched, code):
+    return [{"term": TERM_NAMES[x["term"]], "section": x["sec"], "times": "; ".join(f"{d.replace('R', 'Th')} {clock(a)}-{clock(b)}" for d, a, b in x["meet"]) or "time not listed"} for x in sched["sections"].get(code, [])]
+
 CORE_NAMES = dict(zip("LA HS PP RP SM SL WL W1 W2 S CP QL HW".split(), ["Literary and Artistic Perspectives", "Historical and Social Perspectives", "Philosophical Perspectives", "Religious Perspectives", "Scientific, Mathematical and Algorithmic Methods", "Scientific, Mathematical and Algorithmic Methods", "World Languages", "Writing 1", "Writing 2", "Speaking", "Cultural Perspectives", "Quantitative Literacy", "Health and Wellness"]))
 def core_lookup(area=None, course=None):
     if (area is None) == (course is None) or not str(area if area is not None else course).strip():
         return {"error": "Give exactly one of core_area or course: an area such as RP, or a course such as THS 173, not both."}
-    def load(name): return json.load(open(os.path.join(ROOT, "data/2026-27/" + name + ".json")))
     core, catalogue = load("core-map"), load("catalogue-courses")
     courses = core["courses"]; course = re.sub(r"\s+", " ", course.strip().upper()) if course is not None else None
     valid = "; ".join(f"{k} {v}" for k, v in CORE_NAMES.items())
@@ -65,9 +71,6 @@ def core_lookup(area=None, course=None):
     # Same merge as termsched.py; avoid its planner globals, solver import and working-directory-relative file reads.
     offer, sched, prereq, restricted, closed = (load(n) for n in ["offerings", "schedule", "prerequisites", "restricted-courses", "not-open"])
     offer.update({k: v for k, v in load("offering-overrides").items() if not k.startswith("_")})
-    names = {"FALL": "Fall", "WINTER": "Winter", "MAY": "Spring (May)"}
-    def terms(ts): return [v for k, v in names.items() if k in (ts or [])]
-    def clock(m): return f"{m // 60}:{m % 60:02d}"
     rows = []
     for code, c in courses.items():
         if not set(selected).intersection(c["areas"]): continue
@@ -77,18 +80,48 @@ def core_lookup(area=None, course=None):
         estimate = "estimate: " + o.get("text", "no pattern in the catalogue") + "; terms: " + (", ".join(later) if later else "Fall or Winter assumed by the planner")
         if bool(t25) != bool(t26) and o.get("pattern") != "rare": estimate += "; may run every other year after " + ("2025-26" if t25 else "2026-27")
         limits = list(restricted.get(code, {}).get("why", {}).values()) + ([closed["rules"][code]["catalogue"]] if code in closed["rules"] else [])
-        sections = [{"term": names[x["term"]], "section": x["sec"], "times": "; ".join(f"{d.replace('R', 'Th')} {clock(a)}-{clock(b)}" for d, a, b in x["meet"]) or "time not listed"} for x in sched["sections"].get(code, [])]
         rows.append({"code": code, "title": c["title"], "units": c["units"], "level": int(re.search(r"\d", code)[0]), "areas": c["areas"],
-                     "terms_2026_27": terms(t26), "sections_2026_27": sections, "terms_2025_26": terms(t25), "later_years_estimate": estimate,
+                     "terms_2026_27": terms(t26), "sections_2026_27": sections(sched, code), "terms_2025_26": terms(t25), "later_years_estimate": estimate,
                      "prerequisites": pre.get("text", "none stated"), "assumed": pre.get("assumed", []), "restrictions": limits,
                      "catalogue_conflict": c["catalogue_conflict"], "has_2026_27_description": c["has_2026_27_description"]})
     return {"course": course, "areas": selected, "area_names": {a: CORE_NAMES[a] for a in selected}, "rule": core["meta"]["rule"],
             "schedule_status": sched["_final"], "courses": sorted(rows, key=lambda c: (not c["terms_2026_27"], c["level"], c["code"]))}
 
+# Course descriptions as scripts/build-core-map.py reads them: "CODE Title - description" up to the paragraph end, or the
+# short form "CODE. Title. .25 unit." The page is the "## PDF page N" heading above the entry.
+def _descriptions():
+    out, page = {}, None
+    lines = open(os.path.join(ROOT, "data/2026-27/catalogue-2026-27.md")).read().split("\n")
+    for i, l in enumerate(lines):
+        m = re.match(r"^## PDF page (\d+)", l)
+        if m: page = int(m[1]); continue
+        m = re.match(r"^([A-Z]{2,4} \d{3}[A-Z]?) [^\n]*? - (.+)$", l) or re.match(r"^([A-Z]{2,4} \d{3}[A-Z]?)\. [^.]+\. ((?:0?\.\d+|\d) units?\..*)$", l)
+        if m and m[1] not in out: out[m[1]] = {"description": " ".join(m[2].split()), "page": page}
+    return out
+DESCRIPTIONS = _descriptions()
+
+def course_facts(codes):
+    """Catalogue title, description and page, and who teaches each section and when: 2026-27 sections with days and times, and
+    2025-26 sections (data/2026-27/instructors.json, from the Registrar's schedules)."""
+    codes = [re.sub(r"\s+", " ", c.strip().upper()) for c in codes.split(",") if c.strip()]
+    if not codes or len(codes) > 10: return {"error": "Give one to ten course codes separated by commas, such as ECO 213,PSY 217."}
+    catalogue, sched, teach = load("catalogue-courses"), load("schedule"), load("instructors")
+    rows = []
+    for code in codes:
+        if code not in catalogue:
+            rows.append({"code": code, "known": False}); continue
+        d = DESCRIPTIONS.get(code, {})
+        rows.append({"code": code, "known": True, "title": catalogue[code]["title"], "units": catalogue[code].get("units"),
+                     "description": d.get("description"), "catalogue_page": d.get("page"),
+                     "terms_2026_27": terms(sched["terms"]["2026-27"].get(code)),
+                     "sections_2026_27": [{**x, "instructors": next((r["instructors"] for r in teach["2026-27"].get(code, []) if (r["term"], r["section"]) == (x["term"], x["section"])), [])} for x in sections(sched, code)],
+                     "sections_2025_26": teach["2025-26"].get(code, [])})
+    return {"courses": rows, "schedule_status": sched["_final"]}
+
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):
         q = {k: v[0] for k, v in parse_qs(urlparse(self.path).query, keep_blank_values=True).items()}
-        body = core_lookup(q.get("core_area"), q.get("core_course")) if "core_area" in q or "core_course" in q else find(q.get("program", ""), q.get("track")) if q.get("program") else {"error": "Say which program, e.g. program=Economics minor"}
+        body = course_facts(q["course_info"]) if "course_info" in q else core_lookup(q.get("core_area"), q.get("core_course")) if "core_area" in q or "core_course" in q else find(q.get("program", ""), q.get("track")) if q.get("program") else {"error": "Say which program, e.g. program=Economics minor"}
         data = json.dumps(body).encode()
         self.send_response(400 if "error" in body else 200)
         self.send_header("content-type", "application/json")
