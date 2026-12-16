@@ -11,7 +11,7 @@ on:
         description: Round 4 sample, final full suite, or all majors
         default: sample
         type: choice
-        options: [sample, full, all-majors]
+        options: [sample, generated, full, all-majors, moves]
 
 concurrency:
   group: plan-checks-${{ github.event.pull_request.number || github.ref }}
@@ -108,3 +108,85 @@ jobs:
             results/round3-print/*.pdf
             results/round3-print/*.png
             results/catalogue-check.json
+
+  generated-five:
+    if: github.event_name == 'pull_request' || inputs.round4_suite == 'generated' || inputs.round4_suite == 'full'
+    name: Generated cases (${{ matrix.major }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        major: [economics-ba, psychology-ba, biology-bs, music-ba, education-elementary-ba]
+    env:
+      PYTHONHASHSEED: "0"
+      PICT: /tmp/pict/pict
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Build Microsoft PICT (MIT)
+        run: |
+          git clone https://github.com/microsoft/pict.git /tmp/pict
+          git -C /tmp/pict checkout ab76c2548f551fcb46314e58653a1bd1172f3a72
+          cmake -S /tmp/pict -B /tmp/pict/build
+          cmake --build /tmp/pict/build --target pict_cli -j2
+          cp /tmp/pict/build/cli/pict /tmp/pict/pict
+      - run: python3 tests/check_generated.py --major ${{ matrix.major }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: generated-${{ matrix.major }}
+          path: results/generated/
+  generated-all:
+    if: github.event_name == 'workflow_dispatch' && inputs.round4_suite == 'all-majors'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      PYTHONHASHSEED: "0"
+      PICT: /tmp/pict/pict
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: |
+          git clone https://github.com/microsoft/pict.git /tmp/pict
+          git -C /tmp/pict checkout ab76c2548f551fcb46314e58653a1bd1172f3a72
+          cmake -S /tmp/pict -B /tmp/pict/build
+          cmake --build /tmp/pict/build --target pict_cli -j2
+          cp /tmp/pict/build/cli/pict /tmp/pict/pict
+      - run: python3 tests/check_generated.py --all
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: generated-all-49
+          path: results/generated/
+  generated-moves:
+    if: inputs.round4_suite == 'moves' || inputs.round4_suite == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      PYTHONHASHSEED: "0"
+      PICT: /tmp/pict/pict
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: |
+          git clone https://github.com/microsoft/pict.git /tmp/pict
+          git -C /tmp/pict checkout ab76c2548f551fcb46314e58653a1bd1172f3a72
+          cmake -S /tmp/pict -B /tmp/pict/build
+          cmake --build /tmp/pict/build --target pict_cli -j2
+          cp /tmp/pict/build/cli/pict /tmp/pict/pict
+      - run: python3 tests/check_generated.py --moves
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: generated-moves
+          path: results/generated/

@@ -323,6 +323,11 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
             suggestion = f" The earliest term that works is {label(earliest)}." if earliest is not None else " No term in the four years works for it with your other changes."
             return None, ["MOVE: " + problem + suggestion]
         P += z[moved, t] == 1
+    for t in set(move_targets.values()):
+        pinned = [c for c,q in move_targets.items() if q == t and not xload(c)]
+        maxc, maxu = (5, 5.25) if overload and terms[t][0] != "Spring/May" else CAP[terms[t][0]]
+        if sum(uni[c] for c in pinned) > maxu or sum(uni[c] >= 1 for c in pinned) > maxc:
+            return None, [f"MOVE: {label(t)} is full: your pinned courses ({', '.join(pinned)}) need {sum(uni[c] for c in pinned):g} units; its limit is {maxu:g} units and {maxc} full-unit courses. Move one of those courses to another term."]
     for row in avoid_schedules:
         old = {}
         for item in row:
@@ -681,9 +686,9 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     full_objective = (.001 * (P.objective - pulp.lpSum(preferred)) + pulp.lpSum(preferred) + preservation) if baseline and overload == "tuition" else P.objective  # repair above small pacing preferences, below the retained placement weights
     # Bounded deterministic term-order cost, below the smallest primary objective increment.
     # Alphabetically earlier courses prefer earlier terms; the squared term distinguishes equal linear sums.
-    ordered = sorted(courses)
-    tie = pulp.lpSum((len(ordered)-i) * (t+1)**2 * z[c,t] for i,c in enumerate(ordered) for t in T)
-    full_objective += (1e-6 if baseline else 1e-3) * tie / (144 * len(ordered)**2)
+    tie_courses = sorted(courses)
+    tie = pulp.lpSum((len(tie_courses)-i) * (t+1)**2 * z[c,t] for i,c in enumerate(tie_courses) for t in T)
+    full_objective += (1e-6 if baseline else 1e-3) * tie / (144 * len(tie_courses)**2)
     early100 = [z[c, t] for c in courses if c != "FY 101" and not lesson(c) and int(re.search(r"\d{3}", c).group()[0]) == 1 for t in T if terms[t][1] >= 2]
     solver = pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=10000)
     if isinstance(program_spread, (int, float)): P += pulp.lpSum(early100) == 0  # spreading never creates a late introductory course
