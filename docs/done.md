@@ -32,6 +32,30 @@ Round 3 build list (released in PR #46 and PR #48; one leftover, the thick bar i
 
 - Advisor pages of the PDF (owner, Dec 15): above the notes, add the catalogue's own requirement paragraph for each program in the plan (majors, minors, certificate), word for word, in small type, headed "Catalogue text (2026-27, p. N), for checking". Bold only the choice words that an advisor must check, such as "or", "any four others", "only one of which", "one of three", "at the 100-level", "Total of". Source: data/2026-27/catalogue-2026-27.txt split by page (form feed), pages from data/2026-27/requirements-map.json; checked Dec 15: all 49 majors have their "Major:" paragraph on the recorded page (Economics, p.89). Minors already store theirs (data/2026-27/minors/*.json "quote" and "page"). Test: for every major and minor, the printed text matches the catalogue text exactly, apart from the bold marks.
 
+## Released in Round 4 (PR #60, Dec 16, 2026)
+
+| # | Item | Who | Status |
+|---|---|---|---|
+| Spread | Even spread of major and minor courses across the four years, all programs together: heaviest year minus lightest at most 2 program units; when the even plan adds a warning, show it with the reason in plain words; a 200-level Core course may go in Year 1 (owner decisions Dec 15, docs/done.md) | Codex | Released in Round 4 Part A (#60) |
+| Speed | Cap the second look so no plan exceeds a set time (owner: up to 20 s with a spinner); report the slowest of the full panel | Codex | Released in Round 4 Part A (#60) |
+| AM | Explore must give a lighter Year 1 than Balanced when one exists (Psychology BA + Business minor, Psychology BS, Psychology BA + Biology minor) | Codex | Released in Round 4 Part A (#60) |
+| AD | (1) Economics + Sports Management + Business and Geology minors, calculus, 2027: no plan in 55 s and a generic message. (2) Same with World Religions minor, precalculus, Explore: 32 s. (3) Leftover: a refusal names the one rule (part 3 itself released in PR #46) | Codex | Released in Round 4 Part A (#60) |
+| G | (1) Plan can depend on server speed (Geology BA + Engineering Science). (2) Engineering with the cautious reading took 42.5 s live. (3) Not known how many plans take over 12 s alone | Codex | Released in Round 4 Part A (#60) |
+| FY03 | Winter start for transfer students | Codex | Released in Round 4 Part A (#60) |
+| AF | Enforce the limits in the catalogue text ("only one at the 100-level" and the like); the checker itself is done (PR #46). Hand-check the programs where the planner schedules fewer courses than the catalogue: Latin, Sustainability Studies (both still "unresolved" in tests/catalogue_disagreements.json, 12 unresolved entries in all) | Codex | Released in Round 4 Part A (#60) |
+| V, 17 | Filler courses open to anyone; programs with no own department | Codex | Released in Round 4 Part A (#60) |
+| Edu | Elementary Education K-6 + Mild Interventions with Biochemistry, calculus: 50 units, no schedule; give the specific reason and a checked alternative | Codex | Released in Round 4 Part A (#60) |
+| AO | One layout for the in-chat form and the print view ("they cannot diverge") | Codex | Released in Round 4 Part B (#60) |
+| AN | Shared colours for any course that counts twice (Mi+C, M1+C) and three colours for three | Codex | Released in Round 4 Part B (#60) |
+| AL | Form title "HC - Planner" (part 1, the chat reply, is done) | Codex | Released in Round 4 Part B (#60) |
+| M | Card shows an "extra course" chip, not "Major" | Codex | Released in Round 4 Part B (#60) |
+| E, 16 | Note wording: ECO 461 heading and source named twice; MAT 113 counted in Economics' 7 own courses | Codex | Released in Round 4 Part B (#60) |
+| GPA | Two advisor notes from the Registrar declaration page: major/minor GPA 2.0 and at most two D grades; declare a minor before graduating | Codex | Released in Round 4 Part B (#60) |
+| Tests | Every pair of majors; a screen = PDF check; a release check after each merge | Codex | Released in Round 4 Part C (#60) |
+| AC, AA | Per-major tests for all 49 majors with Microsoft PICT 3-way combinations (replaces the ACTS plan) | Codex | Released in Round 4 Part C (#60) |
+| N | Reword the "never change" comment in engine/optimize.py; add students to tests/check_if_no.py; report timing separately instead of failing when one run is slow | Codex | Released in Round 4 (comment: Part A5; students: Part C3) (#60) |
+| AH | Same input gave a different plan on a Mac and on Linux. The live site runs on Linux. Fix steps: final sweeps on Linux; tests read starting terms from the plan; later a fixed tie-break. Decided Dec 16 in the approved Round 4 fix-pass prompt: identical on Linux, Mac differences accepted (Agust can revisit) | Codex | Released in Round 4 |
+
 ## Done items
 
 | # | Item | Why it matters | Who | Status |
