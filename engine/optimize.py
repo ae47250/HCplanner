@@ -189,6 +189,7 @@ TRANSFER += len(TCORE)
 # completed courses taken elsewhere (for the catalogue rule: at least half of a major's or minor's courses at Hanover)
 TCOURSES = {c.strip().upper() for a_ in sys.argv if a_.startswith("--transfer-courses=") for c in a_.split("=", 1)[1].split(",") if c.strip()}
 HSTART = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--hanover-start=")), 0) or 0)  # fall of first Hanover term
+HSTART_TERM = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--hanover-start-term=")), "Fall")
 _st = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--start=")), "1:Fall")
 START = (int(_st.split(":")[0]) - 1) * 3 + {"Fall": 0, "Winter": 1, "Spring": 2, "Spring/May": 2}[_st.split(":")[1]]  # term index 0-11
 # catalogue p.28: the First-Year Seminar is waived for a transfer student with a full-time college term elsewhere (C- or above),
@@ -199,7 +200,7 @@ START = (int(_st.split(":")[0]) - 1) * 3 + {"Fall": 0, "Winter": 1, "Spring": 2,
 # first year of college was somewhere other than Hanover. HSTART is 0 (its "not passed" default) for every student whose Hanover
 # start equals their entry year, i.e. every non-transfer student, so this is also false for them.
 _FY_ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
-FY_U = 0.0 if START > 0 and HSTART > _FY_ENTRY else 0.5
+FY_U = 0.0 if START > 0 and (HSTART > _FY_ENTRY or HSTART == _FY_ENTRY and HSTART_TERM == "Winter") else 0.5
 # minors (up to two): --minor=data/2026-27/minors/<id>.json
 MINOR_PATHS = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--minor=")]
 MINORS = [json.load(open(p_)) for p_ in MINOR_PATHS]
@@ -295,7 +296,7 @@ P.setObjective(P.objective + 0.0002 * pulp.lpSum((level(c) // 100 - 1) * x[c] fo
 # a student planning from Year 2 or later will take most remaining Core courses as a junior or senior: the catalogue (Enrollment in 100-level courses, PDF p.15)
 # lets juniors and seniors take 100-level courses only when no 200/300-level option is possible, so for a free choice
 # (a Core area, not a course a program names) prefer a 200/300-level option of the same cost
-if START >= 3:  # from Year 2 on, most remaining Core terms fall in Years 3-4 (a 200-level Core course is open to anyone)
+if START >= 3 or (MINORS and "--strategy=explore" not in sys.argv):  # combinations need early room for all programs; equally costly 200-level Core choices can also start in Year 1
     P.setObjective(P.objective + 0.004 * pulp.lpSum(x[c] for c in universe if c not in _named_all and c not in PH and c not in DONE_SET and level(c) < 200 and c != "FY 101"))
 # tie-break: a course a program names but that is restricted, or missing from the 2026-27 catalogue, is used only when no
 # same-cost alternative exists (e.g. a Film Studies minor prefers a course taught in English over FRE 312)
@@ -505,9 +506,11 @@ for i, mn in enumerate(MINORS):
     # extra courses come from the minor's own departments and count only for the minor
     mdepts = {d_ for s_ in mn["slots"] for d_ in (s_.get("departments") or ([s_["department"]] if s_.get("department") else []))}
     mdepts |= {d_ for s_ in mn["slots"] if s_.get("courses") for d_ in (set().union(*map(_twin_depts, s_["courses"])) if s_.get("type") == "all" else set.intersection(*map(_twin_depts, s_["courses"])))}  # a department is the program's own when a required slot names it or every option of a choice slot is in it (a cross-listed course, ENG/COM 251, is in both); one option among several departments (Economics' statistics slot: ECO 257, MAT 217 or PSY 217) is not (Dec 7 2026, PSY 111 fix)
+    if not mdepts: mdepts = {dept(c) for c in mine}  # interdisciplinary programs use departments in their own course lists
     ex = {}
     for c in universe:
-        if dept(c) in mdepts and c not in PH and units(c) >= 1 and c not in NOMAJOR and c not in RESTRICTED \
+        if dept(c) in mdepts and c not in PH and units(c) >= 1 and c not in NOMAJOR and c not in RESTRICTED and c not in _ONLY \
+                and c not in {"EDU 221", "EDU 255"} and not (dept(c) == "EDU" and level(c) >= 300) \
                 and (CATALOGUE_COURSES.get(c) or {}).get("title") and not GENERIC_CHOICE.search(CATALOGUE_COURSES[c]["title"]):
             ex[c] = pulp.LpVariable(f"ex_{i}_{universe.index(c)}", cat="Binary")
             P += ex[c] <= x[c]
@@ -564,7 +567,7 @@ _SCH = json.load(open("data/2026-27/schedule.json"))
 _S25, _S26 = _SCH["terms"]["2025-26"], _SCH["terms"]["2026-27"]
 def _real(c): return bool(re.search(r"\d{3}", c)) and int(re.search(r"\d{3}", c).group()) < 900
 UNRUN = {c for c in universe if _real(c) and c not in _S25 and c not in _S26 and c not in DONE_SET and c not in _AWAY}
-P.setObjective(P.objective + 1.1 * pulp.lpSum(x[c] for c in UNRUN))
+P.setObjective(P.objective + 1.1 * pulp.lpSum(x[c] for c in UNRUN) + .006 * pulp.lpSum(v for ex in EXTRA_MINOR for c,v in ex.items() if c not in _S25 or c not in _S26))
 # tie-break: for a free choice (no program names it), prefer a course that ran in both schedule years over one that ran in
 # only one, which may run every other year and can land in its off year (Dec 3 2026: off-year placements rose when the Core
 # examples changed). 0.006: above the other tie-breaks, far below a quarter unit.
@@ -1068,7 +1071,8 @@ if _PJ:
         "closed_flagged": [c for c in CLOSED if x[c].value() > 0.5],
         # the course set is valid but no four-year term placement exists (the plan says so and shows no terms)
         "no_schedule_fit": sched_rows is None and not major.get("no_term_plan") and "--no-schedule" not in sys.argv,
-        "schedule_failure": next((n_[6:] for n_ in sched_notes if n_.startswith("MOVE: ")), "") if sched_rows is None else "",
+        "schedule_failure": next((n_.split(": ",1)[1] for n_ in sched_notes if n_.startswith(("MOVE: ","SCHEDULE: "))), "") if sched_rows is None else "",
+        "hanover_start": HSTART or _FY_ENTRY, "hanover_start_term": HSTART_TERM,
         "transfer_core": TCORE, "done": DONE, "done_times": {c_: _done_times(c_) for c_ in DONE if _done_times(c_) > 1}, "transfer_units": TRANSFER, "start_index": START, "fy_units": FY_U,
         "late": LATE,
         "early_standing": [n_.split(": ", 1)[1].split(" is planned in ")[0] for n_ in (sched_notes or []) if n_.startswith("BEFORE CLASS STANDING: ")],  # placed before the class standing, flagged (last resort)
@@ -1080,7 +1084,7 @@ AREA_NAME = {"LA": "Literary and Artistic Perspectives (LA)", "HS": "Historical 
              "WL": "World Languages (WL)", "W1": "first-level Writing (W1)", "W2": "second-level Writing (W2)", "S": "Speaking (S)",
              "CP": "Cultural Perspectives (CP)", "QL": "Quantitative Literacy (QL)", "HW": "Health and Wellness (HW)"}  # catalogue PDF p.28 Core list
 notes = []
-if used > 35: notes.append(f"MORE THAN 35 UNITS: Your selected programs need {used:g} units, {used-35:g} more than the 35-unit degree minimum. Remove a minor to reduce the required units, or ask your advisor about overload approval, summer courses or a later graduation term.")
+if used > 35: notes.append(f"MORE THAN 35 UNITS: Your selected programs need {used:g} units, {used-35:g} more than the 35-unit degree minimum. {'Remove a minor' if N_MINORS else 'Choose one major' if MAJOR2 else 'Review the required courses with your advisor'} to reduce the required units, or ask your advisor about overload approval, summer courses or a later graduation term.")
 if START % 3 == 2:
     from plan_text import WINTER_LOAD_NOTE
     notes.append("WINTER LOAD UNKNOWN: " + WINTER_LOAD_NOTE)

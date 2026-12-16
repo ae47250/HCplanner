@@ -51,5 +51,14 @@ if __name__=='__main__':
             if name.startswith('explore-') and name.endswith('-explore'):
                 b=output[name[:-7]+'balanced']
                 if r['status']!=200 or r['free']!=b['free'] or r['yearly'][0]>=b['yearly'][0]: failures.append(name+': Explore is not lighter with equal free units')
+    if '--rules' in sys.argv:
+        inp=request('education-elementary-ba','biochemistry-ba',math='calc'); inp['track']='K-6 licensure + Mild Interventions licence (Teaching Diverse Learners)'
+        r=measure(inp); output['capacity-50']={'input':inp,**r}
+        if not r['body'].get('no_schedule_fit') or not all(w in r['body'].get('plan_text','') for w in ('50 units','46.5 units','summer courses')): failures.append('50-unit capacity explanation')
+        for major,course in [('economics-ba','ECO 461'),('psychology-ba','PSY 401'),('psychology-ba','PSY 462')]:
+            inp=request(major); st,b=run_plan(**inp,move_course=course,move_term='1:Fall')
+            if st!=422 or not b.get('earliest_term') or not any(w in b.get('reason','') for w in ('offered','seniors')): failures.append(course+': refusal lacks rule and earliest term')
+            elif run_plan(**inp,move_course=course,move_term=b['earliest_term'])[0]!=200: failures.append(course+': suggested term failed')
+            output[course]={'status':st,'body':b}
     Path('results').mkdir(exist_ok=True); Path('results/round4-sample.json').write_text(json.dumps(output,indent=2))
     print('FAILURES',failures); sys.exit(bool(failures))

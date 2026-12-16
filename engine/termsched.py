@@ -180,6 +180,9 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     # EDU 403 placed with student teaching sits on top of that term's 4 units (catalogue; flagged for the Education Department)
     with_st = {c for c in courses if c in SAME_TERM and any(o in courses for o in SAME_TERM[c]["with_any"])}
     def xload(c): return extra_load(c, uni[c]) or c in with_st
+    capacity = sum((1 if terms[t][0] == "Spring/May" else 5.25 if overload else 4) for t in T if t >= start) + sum(uni[c] for c in courses if xload(c))
+    if sum(uni.values()) > capacity + 1e-6:
+        return None, [f"SCHEDULE: no four-year placement satisfies the load limits: these courses need {sum(uni.values()):g} units in the {12-start} terms left, but at most {capacity:g} units fit " + ("even with approved overloads" if overload else "at normal loads") + ", including permitted additional courses. Choose one major or fewer minors, or ask your advisor about summer courses or a later graduation term."]
     P = pulp.LpProblem("terms", pulp.LpMinimize)
     z = {(c, t): pulp.LpVariable(f"z_{i}_{t}", cat="Binary") for i, c in enumerate(courses) for t in T if True}
     notes, flags = [], {}

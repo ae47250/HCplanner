@@ -84,6 +84,7 @@ for a, b in CROSS:  # a cross-listed course shares its prerequisite
     if b not in PRE and a in PRE: PRE[b] = PRE[a]
 NOT_FOR_MAJOR = load("not-for-major.json")
 RESTRICTED = {c for c in load("restricted-courses.json") if not c.startswith("_")}
+FILLER_RESTRICTED = RESTRICTED | set(load("majors-only.json")) | {"EDU 221", "EDU 255"} | {c for c in CAT if c.startswith("EDU ") and int(c.split()[1][:3]) >= 300}  # catalogue 4515, 4709-4710, 4744-4745: admission / field experience
 EXCL = load("exclusions.json")
 TOPIC = re.compile(r"directed study|internship|special topics|senior thesis|independent study|practicum|student teaching|tutorial", re.I)
 GENERIC = re.compile(r"directed study|internship|special topics|senior thesis|independent study|research|practicum|student teaching|tutorial", re.I)  # "topics in" removed Dec 2 2026 (regular courses CLA 224, 345, 353, CS 320, HIS 353)
@@ -339,7 +340,9 @@ def _check(plan, rendered=None):
         # in both); one option among several departments is not its own (Dec 7 2026, PSY 111 fix: Economics' statistics slot offers ECO 257, MAT 217 or PSY 217)
         m2_own_depts = {d for s in program_slots(m2_spec, m2.get("track")) for d in (s.get("departments") or ([s["department"]] if s.get("department") else []))}
         m2_own_depts |= {d for s in program_slots(m2_spec, m2.get("track")) for d in slot_own_depts(s)}
+        if not m2_own_depts: m2_own_depts = {dept(c) for sl in program_slots(m2_spec, m2.get("track")) for c in sl.get("courses", [])}
         for c in m2.get("extra", []):
+            if c in FILLER_RESTRICTED or GENERIC.search((CAT.get(c) or {}).get("title", "")): p.append(f"{lab}: extra course {c} is restricted; fillers must be open to anyone")
             if c not in tset: p.append(f"{lab}: extra course {c} not in the course list")
             if c in others2 or c in m2_assign: p.append(f"{lab}: extra course {c} is also used elsewhere")
             if dept(c) not in m2_own_depts: p.append(f"{lab}: extra course {c} is not from the second major's own department")
@@ -377,7 +380,9 @@ def _check(plan, rendered=None):
         # same own-department rule as the second major, above
         minor_own_depts = {d for s in spec.get("slots", []) for d in (s.get("departments") or ([s["department"]] if s.get("department") else []))}
         minor_own_depts |= {d for s in spec.get("slots", []) for d in slot_own_depts(s)}
+        if not minor_own_depts: minor_own_depts = {dept(c) for sl in spec.get("slots", []) for c in sl.get("courses", [])}
         for c in extra:
+            if c in FILLER_RESTRICTED or GENERIC.search((CAT.get(c) or {}).get("title", "")): p.append(f"minor {spec['id']}: extra course {c} is restricted; fillers must be open to anyone")
             if c not in tset: p.append(f"minor {spec['id']}: extra course {c} not in the course list")
             if c in others or c in a: p.append(f"minor {spec['id']}: extra course {c} is also used elsewhere")
             if dept(c) not in minor_own_depts: p.append(f"minor {spec['id']}: extra course {c} is not from the minor's own department")
@@ -431,6 +436,11 @@ def _check(plan, rendered=None):
     for sk in ["W1", "W2", "S", "CP", "QL", "HW"]:
         if not TC[sk] and not any(sk in areas(c) for c in taken): p.append(f"Core: no course meets {sk}")
 
+    # Catalogue lines 1306-1307: a full college term before Hanover waives the seminar.
+    if "hanover_start" in plan:
+        arrived = (plan["hanover_start"], plan.get("hanover_start_term", "Fall") == "Winter")
+        waived = plan.get("start_index",0)>0 and arrived > (plan["entry_year"], False)
+        if plan.get("fy_units",.5) != (0 if waived else .5): p.append("First-Year Seminar: waiver disagrees with the first Hanover term (catalogue p.28)")
     # --- units ---
     used = sum(units(c) for c in taken) + plan.get("fy_units", 0.5) + plan.get("extra_units", 0) + plan.get("transfer_units", 0)
     if abs(used - plan["units_used"]) > 1e-6: p.append(f"units: oracle counts {used:g}, plan says {plan['units_used']:g}")

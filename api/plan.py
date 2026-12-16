@@ -25,7 +25,7 @@ class handler(BaseHTTPRequestHandler):
                                 _bool(p.get("major_knowledge_overlap"), True), _bool(p.get("multi_knowledge"), False),
                                 p.get("entry_year") or 2026, _bool(p.get("schedule"), True), p.get("hs_language"), p.get("minors"), p.get("certificate"),
                                 p.get("completed"), p.get("transfer_units") or 0, p.get("next_year"), p.get("next_term"),
-                                hanover_start=p.get("hanover_start"), transfer_core=p.get("transfer_core"), transfer_courses=p.get("transfer_courses"),
+                                hanover_start=p.get("hanover_start"), hanover_start_term=p.get("hanover_start_term") or "Fall", transfer_core=p.get("transfer_core"), transfer_courses=p.get("transfer_courses"),
                                 major2=p.get("major2"), track2=p.get("track2"), language=p.get("language"), language_year=p.get("language_year"),
                                 strategy=p.get("strategy") or "balanced", move_course=p.get("move_course"), move_term=p.get("move_term"),
                                 replace_course=p.get("replace_course"), with_course=p.get("with_course"), edits=p.get("edits"),
