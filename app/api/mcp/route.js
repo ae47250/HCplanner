@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v49.html";
+const FORM_URI = "ui://hcplanner/planner-v50.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -295,10 +295,10 @@ async function handle(request) {
         ? `${body.name}${body.track ? " - " + body.track : ""}: AT MOST ${body.free_courses} elective units remaining to reach the 35-unit minimum.${choiceCountText} This is an upper limit, not an estimate: ${why}, so the real number is lower (see the notes below).${second}`
         : `${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} elective units remaining to reach the 35-unit minimum.${choiceCountText}`).replace(`${body.name}${body.track ? " - " + body.track : ""}:`, `${body.name}${body.track ? " - " + body.track : ""}${mins}:`) + started + thesisTxt + loadTxt + fewTxt + unplacedTxt + lateTxt + tooMuch + altTxt + certTxt + checkedText;
       const ovNote = ((body.plan_text || "").match(/^\s*\d+\. (Ask the Registrar: may one course count for both[^\n]*)/m) || [])[1];  // said only when this plan really counts a course twice (Dec 6 2026)
-      const overlap = ovNote ? `\n\nThis number may be higher than you will get. ${ovNote}` : "";
+      const overlap = ovNote ? "\n\nOne advisor note asks the Registrar whether a course may count twice; this number assumes yes." : "";
       // unnamed courses are shown by name, never by a made-up number such as INS 901 (Dec 4 2026)
       const shown = Object.entries(body.labels || {}).reduce((t, [c, l]) => t.replace(new RegExp(`\\b${c}\\b`, "g"), l), body.plan_text || "");
-      return text(`${headline}${overlap}${body.change_text ? "\n\n" + body.change_text : ""}\n\n${shown}`, body);
+      return text(`${headline}${body.change_text ? "\n\n" + body.change_text : ""}\n\n${shown}${overlap}`, body);
     });
   }, { serverInfo: { name: "hcplanner", version: "0.1.0" }, instructions: INSTRUCTIONS });
   return handler(request);
