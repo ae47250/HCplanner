@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v54.html";
+const FORM_URI = "ui://hcplanner/planner-v59.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -119,8 +119,7 @@ async function handle(request) {
         entry_year: z.number().int().min(2022).max(2030).optional().describe("Fall the student started or will start, 2022 to 2030; only if they said it"),
         math_placement: z.enum(["basic", "precalc", "calc"]).optional().describe("Only if the student said their placement: basic (not taken / not sure), precalc, calc"),
         language: z.enum(["FRE", "GER", "SPA", "LAT", "GRE"]).optional().describe("Only if the student chose French, German, Spanish, Latin or Greek; otherwise the form suggests Spanish"),
-        study_abroad_term: z.enum(["3:Fall", "3:Winter", "3:Spring"]).optional().describe("Junior-year term abroad; Spring is May"),
-        study_abroad_may: z.boolean().optional().describe("Keep the following May free after junior Winter abroad"),
+        study_abroad_term: z.enum(["3:Fall", "3:Winter"]).optional().describe("Junior-year term abroad; Winter abroad also keeps that May free"),
         early_graduation: z.boolean().optional().describe("Include a separate one-year-early comparison"),
         language_year: z.union([z.literal(1),z.literal(2)]).optional().describe("Only if the student asked for the beginning language sequence in Year 1 or 2"),
         minors: z.array(z.string()).max(2).optional().describe("Up to two minors exactly as the student named them, e.g. [\"Economics\"]; only if they named any"),
@@ -165,7 +164,7 @@ async function handle(request) {
       prefillMinors.splice(0, prefillMinors.length, ...prefillMinors.filter(id => !blocked.includes(id)));
       const noMinor = sameDiscipline + (unmatchedMinors.length ? ` No minor matched "${unmatchedMinors.join('", "')}"; the student picks from the list in the form.` : "");
       return text("The HCplanner form is now showing, with the answers the student gave already chosen. The student checks them, fills in anything missing and presses \"Show my plan\". Do not describe a plan yet. In one short sentence, tell the student to check the form and press Show my plan." + unmatched + generalNote + noSecond + noMinor,
-        { majors, minors, certificates, prefill_major: prefill, major_candidates: candidates, prefill_track: prefillTrack || (unmatched ? "?" : ""), prefill_major2: prefill2, prefill_track2: prefillTrack2 || (args.track2 && m2 && m2.tracks.length ? "?" : ""), prefill_entry_year: year, prefill_math: math, prefill_language: args.language || null, prefill_study_abroad_term: args.study_abroad_term, prefill_study_abroad_may: args.study_abroad_may, prefill_early_graduation: args.early_graduation, prefill_language_year: args.language_year || null, prefill_minors: prefillMinors, prefill_certificate: prefillCert,
+        { majors, minors, certificates, prefill_major: prefill, major_candidates: candidates, prefill_track: prefillTrack || (unmatched ? "?" : ""), prefill_major2: prefill2, prefill_track2: prefillTrack2 || (args.track2 && m2 && m2.tracks.length ? "?" : ""), prefill_entry_year: year, prefill_math: math, prefill_language: args.language || null, prefill_study_abroad_term: args.study_abroad_term, prefill_early_graduation: args.early_graduation, prefill_language_year: args.language_year || null, prefill_minors: prefillMinors, prefill_certificate: prefillCert,
           prefill_completed: typeof args.completed === "string" ? args.completed.slice(0, 600) : "",
           prefill_next: Number.isInteger(args.next_year) && args.next_term ? `${args.next_year}:${args.next_term}` : "",
           prefill_transfer_units: typeof args.transfer_units === "number" ? args.transfer_units : 0,
@@ -194,7 +193,7 @@ async function handle(request) {
       description: "Use this when a student asks which courses count for a Hanover Core area, what a course counts for in the Core, or what could replace a Core course. Returns every course that counts for the area in the 2026-27 catalogue, with the other Core areas it covers, its 2026-27 terms and section times, its catalogue offering pattern for later years, prerequisites and restrictions. To check whether a swap keeps a plan valid, use plan_major with replace_course and with_course.",
       inputSchema: z.object({ core_area: z.string().optional().describe("Core area code or name, e.g. RP or Religious Perspectives"), course: z.string().optional().describe("Catalogue course code, e.g. THS 173; give exactly one input") })
     }, async args => {
-      if ((args.core_area !== undefined) === (args.course !== undefined) || !(args.core_area ?? args.course ?? "").trim()) return text("Give exactly one of core_area or course: an area such as RP, or a course such as THS 173, not both.", {}, true);
+      if ((args.core_area !== undefined) === (args.course !== undefined) || !(args.core_area ?? args.course ?? "").trim()) return text("Ask about one Core area (such as RP) or one course (such as THS 173), not both.", {}, true);
       const q = new URLSearchParams(args.core_area !== undefined ? { core_area: args.core_area } : { core_course: args.course });
       const { ok, body } = await getJson(origin, "/api/requirements?" + q);
       if (!ok) return text(body.error, body, true);
@@ -257,8 +256,7 @@ async function handle(request) {
         entry_year: z.number().int().min(2022).max(2030).describe("Fall term the student started or starts: 2022 to 2030. Before 2026 the student has already started: also pass next_year, next_term and completed; the plan then warns that the student's own catalogue year applies"),
         hs_language: z.enum(["none", "some", "three_plus"]).optional().describe("Years of one language in high school: none (0-1), some (2), three_plus (3 or more)"),
         language: z.enum(["FRE", "GER", "SPA", "LAT", "GRE"]).optional().describe("Preferred World Language: French, German, Spanish, Latin or Greek. Keep it if timing conflicts and explain the conflict."),
-        study_abroad_term: z.enum(["3:Fall", "3:Winter", "3:Spring"]).optional().describe("Junior-year term abroad; Spring is May"),
-        study_abroad_may: z.boolean().optional().describe("Keep the following May free after junior Winter abroad"),
+        study_abroad_term: z.enum(["3:Fall", "3:Winter"]).optional().describe("Junior-year term abroad; Winter abroad also keeps that May free"),
         early_graduation: z.boolean().optional().describe("Include a separate one-year-early comparison"),
         language_year: z.union([z.literal(1), z.literal(2)]).optional().describe("Preferred year for the 100-level language pair"),
         strategy: z.enum(["balanced", "explore", "early"]).optional().describe("Balanced workload, Explore, or the separate one-year-early option"),
@@ -287,7 +285,7 @@ async function handle(request) {
       }
       const { ok, body } = await getJson(origin, "/api/plan", {
         method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ major: args.major, track: args.track, major2: args.major2 || null, track2: args.track2 || null, math: args.math_placement, major_knowledge_overlap: args.major_knowledge_overlap ?? true, entry_year: args.entry_year, hs_language: args.hs_language, minors: args.minors || [], certificate: args.certificate || null, completed: args.completed || null, transfer_units: args.transfer_units || 0, next_year: args.next_year ?? null, next_term: args.next_term ?? null, hanover_start: args.hanover_start ?? null, hanover_start_term: args.hanover_start_term || "Fall", transfer_core: args.transfer_core || null, transfer_courses: args.transfer_courses || null, language: args.language || null, language_year: args.language_year || null, study_abroad_term: args.study_abroad_term, study_abroad_may: args.study_abroad_may || false, early_graduation: args.early_graduation || false, strategy: args.strategy || "balanced", move_course: args.move_course || null, move_term: args.move_term || null, replace_course: args.replace_course || null, with_course: args.with_course || null, edits: args.edits || [], current_schedule: args.current_schedule, avoid_schedules: args.avoid_schedules || [], same_courses: args.same_courses || false })
+        body: JSON.stringify({ major: args.major, track: args.track, major2: args.major2 || null, track2: args.track2 || null, math: args.math_placement, major_knowledge_overlap: args.major_knowledge_overlap ?? true, entry_year: args.entry_year, hs_language: args.hs_language, minors: args.minors || [], certificate: args.certificate || null, completed: args.completed || null, transfer_units: args.transfer_units || 0, next_year: args.next_year ?? null, next_term: args.next_term ?? null, hanover_start: args.hanover_start ?? null, hanover_start_term: args.hanover_start_term || "Fall", transfer_core: args.transfer_core || null, transfer_courses: args.transfer_courses || null, language: args.language || null, language_year: args.language_year || null, study_abroad_term: args.study_abroad_term, early_graduation: args.early_graduation || false, strategy: args.strategy || "balanced", move_course: args.move_course || null, move_term: args.move_term || null, replace_course: args.replace_course || null, with_course: args.with_course || null, edits: args.edits || [], current_schedule: args.current_schedule, avoid_schedules: args.avoid_schedules || [], same_courses: args.same_courses || false })
       });
       if (ok) Object.assign(body, { print_url: origin + "/print", prepared: new Date().toLocaleDateString("en-US", { timeZone: "America/Indiana/Indianapolis", year: "numeric", month: "long", day: "numeric" }) });
       if (ok && body.early_plan && !body.early_plan.error) Object.assign(body.early_plan, { print_url: body.print_url, prepared: body.prepared });

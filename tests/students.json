@@ -558,7 +558,7 @@
    },
    "expect": {
     "status": 400,
-    "error": "hanover_start"
+    "error": "first fall at Hanover (2025)"
    }
   },
   {
@@ -575,7 +575,7 @@
    },
    "expect": {
     "status": 400,
-    "error": "transfer_courses"
+    "error": "must also be in the list of completed courses"
    }
   },
   {
@@ -591,7 +591,7 @@
    },
    "expect": {
     "status": 400,
-    "error": "transfer_core"
+    "error": "are not Hanover Core area codes: XX"
    }
   },
   {

@@ -13,6 +13,11 @@ const css = `
   .hint { font-weight: 400; font-size: 13px; opacity: .72; }
   select, textarea, input[type=number], input[type=text] { width: 100%; padding: 7px 8px; font: inherit; border-radius: 8px; border: 1px solid rgba(128,128,128,.5); background: transparent; color: inherit; }
   option { color: #000; }
+  .pair { display:flex; flex-wrap:wrap; gap:0 20px; }
+  .pair .radios label { margin-right:10px; }
+  .pair fieldset, fieldset.plain { border:0; margin:0; padding:0; }
+  .pair legend, fieldset.plain legend { font-weight:600; margin:12px 0 4px; padding:0; }
+  .radios.stack label { display: flex; }
   .radios label { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; margin: 2px 14px 2px 0; }
   button { margin-top: 14px; padding: 9px 16px; font: inherit; font-weight: 600; border: 0; border-radius: 999px; background: #0b6b3a; color: #fff; cursor: pointer; }
   button:disabled { opacity: .5; cursor: default; }
@@ -21,16 +26,20 @@ const css = `
   button.link { background: none; color: inherit; padding: 0; margin-top: 8px; font-weight: 600; text-decoration: underline; border-radius: 0; }
   .warn { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: rgba(230,160,0,.15); font-size: 14px; }
   .err { margin-top: 10px; color: #c0392b; }
-  .options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:16px 0; }
-  .option { text-align:left; border:2px solid #b7c2cb; border-radius:10px; background:#fff; color:#19232d; padding:12px; cursor:pointer; font:inherit; margin:0; }
-  .option.active { border-color:#176a44; background:#e4f1e9; }
-  .option strong,.option span { display:block; }
-  .option span { font-size:13px; margin-top:5px; }
-  .option-panel { min-width:0; }
-  .option-panel .option { width:100%; }
-  .option-panel .regenerate { margin:6px 0 0; padding:6px 10px; font-size:13px; }
-  .option-panel .keep-edits { display:inline-flex; align-items:center; gap:4px; margin:6px 0 0 8px; font-size:13px; font-weight:400; }
-  .option-panel .regen-status { display:block; margin-top:4px; font-size:13px; }
+  .options { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:8px; margin:12px 0 6px; }
+  .option { text-align:left; border:1px solid #b7c2cb; border-radius:10px; background:#fff; color:#19232d; padding:10px 12px; cursor:pointer; font:inherit; margin:0; }
+  .option strong { display:flex; align-items:center; gap:8px; }
+  .option strong::before { content:""; width:12px; height:12px; flex:none; border:1.5px solid #66788a; border-radius:50%; }
+  .option.active { border:2px solid #176a44; background:#e4f1e9; padding:9px 11px; }
+  .option.active strong::before { border-color:#176a44; background:radial-gradient(#176a44 45%,transparent 50%); }
+  .option span { display:block; font-size:13px; margin-top:4px; }
+  .plan-controls { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin:8px 0 12px; }
+  .plan-controls button { margin:0; }
+  .plan-controls .keep-edits { display:inline-flex; align-items:center; gap:4px; margin:0; font-size:13px; font-weight:400; }
+  .plan-controls .regen-status { flex-basis:100%; font-size:13px; }
+  .group { border:0; border-top:1px solid rgba(128,128,128,.35); margin:16px 0 0; padding:10px 0 0; }
+  .group > legend, .group > summary { font-weight:700; font-size:16px; padding:0; }
+  details.group > summary { cursor:pointer; }
   .plan.editable .edit-controls { border:1px solid #b7c2cb; border-radius:8px; padding:8px 12px; margin:8px 0; }
   .plan.editable .edit-controls label { margin:8px 0 4px; }
   .plan.editable #cancelSelection { margin:4px 0; padding:4px 8px; border:1px solid #176a44; border-radius:4px; background:#fff; color:#124d34; font-size:13px; }
@@ -45,7 +54,6 @@ const css = `
   .busy::before { content:""; display:inline-block; width:12px; height:12px; margin-right:7px; border:2px solid #aab5be; border-top-color:#176a44; border-radius:50%; animation:spin .8s linear infinite; }
   @keyframes spin { to { transform:rotate(360deg); } }
   @media(prefers-reduced-motion:reduce) { .busy::before { animation:none; } }
-  @media(max-width:620px) { .options { grid-template-columns:1fr; } }
   @media print { .plan .edit-controls,.plan .drop-target,.plan .drop-error { display:none!important; } }
 `;
 
@@ -58,8 +66,9 @@ root.className = "wrap";
 root.innerHTML = `
   <h2>HC - Planner</h2>
   <p class="formpart">See a four-year plan for one Hanover major (or two), up to two minors, and the Hanover Core (the classes every Hanover student takes), and how many classes you get to pick yourself.</p>
-  <p class="muted formpart">You need at least 35 course units to graduate. Your major and the Core use some. The rest are your choice. Already at Hanover, or have AP or dual credit? Fill in the last part of the form.</p>
+  <p class="muted formpart">You need at least 35 course units to graduate. Your major and the Core use some. The rest are your choice. Already at Hanover, or have AP or dual credit? Open that part of the form below.</p>
   <div class="formpart">
+  <fieldset class="group"><legend>Your program</legend>
   <label for="term">Which fall did you (or will you) start?</label>
   <select id="term">
     <option value="2022">Fall 2022</option><option value="2023">Fall 2023</option><option value="2024">Fall 2024</option><option value="2025">Fall 2025</option>
@@ -67,25 +76,20 @@ root.innerHTML = `
   </select>
   <label for="major">Which major are you thinking about?</label>
   <select id="major"><option value="">Loading majors…</option></select>
-  <div id="trackBox" hidden>
-    <label for="track">Which concentration (track)?</label>
-    <select id="track"></select>
-  </div>
+  <fieldset class="plain" id="trackBox" hidden><legend>Which concentration (track)?</legend><div class="radios" id="track"></div></fieldset>
   <div id="major2Box">
     <label for="major2">Second major <span class="hint">(optional; only when both majors are Bachelor of Arts)</span></label>
     <select id="major2"><option value="">No second major</option></select>
-    <div id="track2Box" hidden>
-      <label for="track2">Concentration of the second major</label>
-      <select id="track2"></select>
-    </div>
+    <fieldset class="plain" id="track2Box" hidden><legend>Concentration of the second major</legend><div class="radios" id="track2"></div></fieldset>
   </div>
   <label for="minor1">Minors <span class="hint">(optional, up to two)</span></label>
   <select id="minor1"><option value="">No minor</option></select>
   <select id="minor2" style="margin-top:6px"><option value="">No second minor</option></select>
   <div id="certBox" hidden>
-    <label for="cert">Certificate <span class="hint">(optional; needs acceptance into the program)</span></label>
-    <select id="cert"><option value="">No certificate</option></select>
+    <label><input type="checkbox" id="cert"><span id="certName"></span> <span class="hint">(optional; needs acceptance into the program)</span></label>
   </div>
+  </fieldset>
+  <fieldset class="group"><legend>Math and language</legend>
   <label>Math placement level <span class="hint">(from the placement test; changes which math classes are in the plan)</span></label>
   <div class="radios">
     <label><input type="radio" name="math" value="basic" checked> I haven't taken it / not sure</label>
@@ -98,12 +102,16 @@ root.innerHTML = `
     <label><input type="radio" name="lang" value="some"> 2 years</label>
     <label><input type="radio" name="lang" value="three_plus"> 3 or more years</label>
   </div>
-  <div class="fields">
-    <label for="language">World Language</label>
-    <select id="language"><option value="SPA" selected>Spanish (suggested)</option><option value="FRE">French</option><option value="GER">German</option><option value="LAT">Latin</option><option value="GRE">Greek</option><option value="">Let the planner choose</option></select>
-    <label for="languageYear">When to take the beginning language sequence</label>
-    <select id="languageYear"><option value="1">Year 1</option><option value="2">Year 2</option></select>
+  <div class="pair">
+    <fieldset><legend>World language</legend><div class="radios" id="language">
+      <label><input type="radio" name="worldLang" value="SPA" checked> Spanish</label><label><input type="radio" name="worldLang" value="FRE"> French</label><label><input type="radio" name="worldLang" value="GER"> German</label><label><input type="radio" name="worldLang" value="LAT"> Latin</label><label><input type="radio" name="worldLang" value="GRE"> Greek</label><label><input type="radio" name="worldLang" value=""> No preference</label>
+    </div></fieldset>
+    <fieldset><legend>Start it in</legend><div class="radios" id="languageYear">
+      <label><input type="radio" name="langYear" value="1" checked> Year 1</label><label><input type="radio" name="langYear" value="2"> Year 2</label>
+    </div></fieldset>
   </div>
+  </fieldset>
+  <details class="group" id="creditbox"><summary>Already at Hanover, or have AP or transfer credit?</summary>
   <label for="next">Already started at Hanover? <span class="hint">(choose the next term you have not started)</span></label>
   <select id="next">
     <option value="">Not started yet</option>
@@ -126,9 +134,13 @@ root.innerHTML = `
   <label for="tcourses">Which of your finished courses were taken at another college <span class="hint">(Hanover course numbers from the list above)</span></label>
   <input id="tcourses" type="text" maxlength="600" placeholder="ECO 113, PSY 111">
   </details>
-  <label for="abroad">Study abroad (Year 3)</label><select id="abroad"><option value="">None</option><option value="3:Fall">Fall</option><option value="3:Winter">Winter</option><option value="3:Spring">Spring (May)</option></select>
-  <label id="abroadMayBox" hidden><input type="checkbox" id="abroadMay">Keep the following May free</label>
+  </details>
+  <fieldset class="group"><legend>Timeline <span class="hint">(optional)</span></legend>
+  <fieldset class="plain"><legend>Study abroad in Year 3</legend><div class="radios" id="abroad">
+    <label><input type="radio" name="abroad" value="" checked> None</label><label><input type="radio" name="abroad" value="3:Fall"> Fall</label><label><input type="radio" name="abroad" value="3:Winter"> Winter <span class="hint">(and that May)</span></label>
+  </div></fieldset>
   <div id="earlyBox"><label><input type="checkbox" id="early"><span id="earlyLabel">Graduate one year early</span></label><p id="earlyTargets" class="hint"></p></div>
+  </fieldset>
   <button id="go" disabled>Show my plan</button> <span id="goHint" class="hint" hidden>Choose a concentration above to continue.</span>
   </div>
   <p id="summary" hidden></p>
@@ -138,9 +150,9 @@ document.body.append(root);
 
 const $ = (id) => root.querySelector("#" + id);
 let majors = [];
+const picked = (id) => root.querySelector(`#${id} input:checked`)?.value ?? "";
+const pick = (id, value) => { const b = root.querySelector(`#${id} input[value="${value}"]`); if (b) b.checked = true; };
 function timelineChoices() {
-  $("abroadMayBox").hidden=$("abroad").value!=="3:Winter";
-  if($("abroadMayBox").hidden)$("abroadMay").checked=false;
   $("earlyBox").hidden=majors.some(m=>m.id===$("major").value&&m.no_term_plan)||$("next").value.startsWith("4:");
   if($("earlyBox").hidden)$("early").checked=false;
   $("earlyLabel").textContent=$("next").value.startsWith("3:")?"I’d like to graduate next year":"Graduate one year early";
@@ -174,6 +186,11 @@ function fillMajors() {
 
 const generalTrack = (tracks) => tracks.find((t) => /\bno track\b|\(general\)/i.test(t)) || "";
 const trackLabel = (m, t) => (m.track_labels || {})[t] || t.replace(/\(no track\)/i, "(general)");
+function trackButtons(id, m, tracks, chosen) {
+  $(id).innerHTML = tracks.map((t) => `<label><input type="radio" name="${id}" value="${esc(t)}"> ${esc(trackLabel(m, t))}</label>`).join("");
+  $(id).classList[tracks.some((t) => trackLabel(m, t).length > 32) ? "add" : "remove"]("stack");
+  pick(id, chosen);
+}
 function onMajor() {
   timelineChoices();
   const m = majors.find((x) => x.id === $("major").value);
@@ -181,8 +198,7 @@ function onMajor() {
   $("trackBox").hidden = tracks.length === 0;
   // the general version is chosen for the student when the major has one (Business, Communication; owner, Dec 7 2026); otherwise
   // they pick one. A concentration ChatGPT passes (the one the student named) replaces the default
-  $("track").innerHTML = `<option value="">Choose a concentration</option>` + tracks.map((t) => `<option value="${esc(t)}">${esc(trackLabel(m, t))}</option>`).join("");
-  $("track").value = tracks.includes(prefillTrack) ? prefillTrack : prefillTrack === "?" ? "" : generalTrack(tracks);  // "?": a named concentration matched none
+  trackButtons("track", m, tracks, tracks.includes(prefillTrack) ? prefillTrack : prefillTrack === "?" ? "" : generalTrack(tracks));  // "?": a named concentration matched none
   prefillTrack = "";
   fillMajor2();
 }
@@ -200,10 +216,9 @@ function fillMajor2() {
 function onMajor2() {
   const m2 = majors.find((x) => x.id === $("major2").value);
   const tracks = m2 ? m2.tracks || [] : [];
-  const keep2 = prefillTrack2 || $("track2").value;  // changing the first major must not reset a concentration already chosen
+  const keep2 = prefillTrack2 || picked("track2");  // changing the first major must not reset a concentration already chosen
   $("track2Box").hidden = tracks.length === 0;
-  $("track2").innerHTML = `<option value="">Choose a concentration</option>` + tracks.map((t) => `<option value="${esc(t)}">${esc(trackLabel(m2, t))}</option>`).join("");
-  $("track2").value = tracks.includes(keep2) ? keep2 : keep2 === "?" ? "" : generalTrack(tracks);
+  trackButtons("track2", m2, tracks, tracks.includes(keep2) ? keep2 : keep2 === "?" ? "" : generalTrack(tracks));
   prefillTrack2 = "";
   fillMinors();
   checkReady();
@@ -222,14 +237,14 @@ function fillMinors() {
 }
 function fillCerts() {
   $("certBox").hidden = certList.length === 0;
-  $("cert").innerHTML = `<option value="">No certificate</option>` + certList.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
-  if (prefillCert && certList.some((c) => c.id === prefillCert)) $("cert").value = prefillCert;
+  $("certName").textContent = certList.length ? `Add the ${certList[0].name.replace(/ \(certificate\)$/i, " certificate")}` : "";
+  $("cert").checked = !!certList.length && prefillCert === certList[0].id;
 }
 function checkReady() {
   const m = majors.find((x) => x.id === $("major").value);
   const needsTrack = m && (m.tracks || []).length > 0;
   const m2 = majors.find((x) => x.id === $("major2").value);
-  const trackMissing = Boolean((needsTrack && !$("track").value) || (m2 && (m2.tracks || []).length > 0 && !$("track2").value));
+  const trackMissing = Boolean((needsTrack && !picked("track")) || (m2 && (m2.tracks || []).length > 0 && !picked("track2")));
   $("go").disabled = !m || trackMissing;
   $("goHint").hidden = !trackMissing;
 }
@@ -262,15 +277,6 @@ function programUnits(p,year) {
   const codes=new Set((p.programs||[]).filter(pr=>pr.role.startsWith("M")).flatMap(pr=>pr.groups||[]).flatMap(g=>g.courses||[]));
   return (p.terms||[]).filter(t=>t.year===year).flatMap(t=>t.courses||[]).reduce((sum,c)=>{const base=c.replace(/ \(\d+\/\d+\)$/,""), pieces=c.match(/ \(\d+\/(\d+)\)$/);return sum+(codes.has(base)?(p.course_units?.[base]??1)/(pieces&&/ 9\d\d$/.test(base)?Number(pieces[1]):1):0);},0);
 }
-function optionSummary(p) {
-  if (p.error) return esc(p.error);
-  const major=new Set((p.programs||[]).filter(pr=>pr.role.startsWith("M")).flatMap(pr=>pr.groups||[]).flatMap(g=>g.courses||[]));
-  const core=new Set((p.core_groups||[]).flatMap(g=>g.courses||[]).filter(c=>!major.has(c)));
-  const choices=(p.terms||[]).reduce((n,t)=>n+(t.free||0),0);
-  const years=[1,2,3,4].filter(y=>!p.early_graduation||y<=3).map(y=>{const ts=(p.terms||[]).filter(t=>t.year===y), courses=ts.flatMap(t=>t.courses||[]).map(c=>c.replace(/ \(\d+\/\d+\)$/,"")), m=programUnits(p,y), k=courses.filter(c=>core.has(c)).length, o=courses.length-courses.filter(c=>major.has(c)).length-k, f=ts.reduce((n,t)=>n+(t.free||0),0);return `Year ${y}: ${m} major and minor units${k?` · ${k} Core course${k===1?"":"s"}`:""}${o?` · ${o} other course${o===1?"":"s"}`:""}${f?` · ${f} choice course${f===1?"":"s"}`:""}`;});
-  const total=p.free_courses<0?`${-p.free_courses} unit${p.free_courses===-1?"":"s"} over 35`:`${choices} course${choices===1?"":"s"} of your choice (${p.free_courses} unit${p.free_courses===1?"":"s"} to reach 35)`;
-  return `${esc(total)}<br>${years.map(esc).join("<br>")}`;
-}
 function exploreProblem(edits=[]) {
   const [balanced,explore]=options;
   if(!balanced||balanced.error||!explore||explore.error)return null;
@@ -292,8 +298,18 @@ function render() {
   showForm(false);
   $("edit").onclick=async e=>{e.preventDefault();showForm(true);await app.updateModelContext({content:[{type:"text",text:"The student reopened the form to change their choices; the plan shown earlier is no longer on screen."}]}).catch(()=>{});};
   const labels=["Balanced", "Explore the major", "One year early"];
-  const cards=options.map((p,i)=>{const error=p.error||(i===1&&exploreError), description=i===2?"Balanced rules, finishing after Year 3 May.":i===1?"Plans fewer major and minor units this year than Balanced. Classes that need another class first are scheduled later.":(p.terms||[]).length>2?"Spreads the required classes you still need across the years before you graduate.":"";return `<div class="option-panel"><button class="option ${i===chosen?"active":""}" data-option="${i}" ${error?"disabled":""}><strong>${labels[i]}</strong><span>${error?esc(error):`${description?`${esc(description)}<br>`:""}${optionSummary(p)}`}</span></button><button type="button" class="regenerate" data-regen="${i}" aria-label="Regenerate ${labels[i]} plan" ${error||!scheduleSignature(p).length||optionBusy[i]||optionHistory[i].length+regenRejected[i].length>=12?"disabled":""}>Regenerate plan</button>${i===1&&optionEdits[1].length&&(options[0].terms||[]).some(t=>t.year===1)&&exploreProblem([])?.startsWith("No valid option with fewer")?`<p class="muted">Your changes put as many major and minor units in Year 1 as Balanced.</p>`:""}${optionEdits[i].length?`<label class="keep-edits"><input type="checkbox" data-keep-edits="${i}" ${keepEdits[i]?"checked":""} ${optionBusy[i]?"disabled":""}>Keep my changed courses</label>`:""}<span class="regen-status" role="status">${esc(regenMessage[i])}</span></div>`;}).join("");
-  $("out").innerHTML=`<h2>Compare your plans</h2><div class="options">${cards}</div><p class="muted">All options use the same academic requirements. Choose one to inspect, edit or print.</p><div class="toolbar"><button id="export-plan">Open print / PDF view</button><span id="export-status" role="status"></span></div>`+`<div class="document">${renderPlan(d,{...baseArgs,strategy:["balanced","explore","early"][chosen]},true)}</div>`;
+  const fmt=n=>Number(n.toFixed(2)), finish=p=>Number(baseArgs.entry_year)+Math.max(...(p.terms||[]).filter(t=>t.year).map(t=>t.year));
+  const first=Math.min(...(options[0].terms||[]).filter(t=>t.year).map(t=>t.year));
+  const line=i=>{
+    if(i===2)return `Finish May ${finish(options[2])} instead of May ${options[0].terms?.length?finish(options[0]):Number(baseArgs.entry_year)+4}.`;
+    if(!Number.isFinite(first))return "";
+    const u=programUnits(options[i],first), b=programUnits(options[0],first);
+    return i===0?`Steady pace: ${fmt(u)} major and minor units in Year ${first}.`:u<b?`Lighter start: ${fmt(u)} major and minor units in Year ${first} instead of ${fmt(b)}.`:`Your changes put as many major and minor units in Year ${first} as Balanced.`;
+  };
+  const cards=options.map((p,i)=>{const error=p.error||(i===1&&exploreError);return `<button class="option ${i===chosen?"active":""}" data-option="${i}" role="radio" aria-checked="${i===chosen}" ${error?"disabled":""}><strong>${labels[i]}</strong><span>${esc(error||line(i))}</span></button>`;}).join("");
+  const i=chosen, regenOff=!scheduleSignature(d).length||optionBusy[i]||optionHistory[i].length+regenRejected[i].length>=12;
+  const controls=`<div class="plan-controls"><button type="button" class="regenerate" data-regen="${i}" aria-label="Regenerate ${labels[i]} plan" ${regenOff?"disabled":""}>Regenerate this plan</button>${optionEdits[i].length?`<label class="keep-edits"><input type="checkbox" data-keep-edits="${i}" ${keepEdits[i]?"checked":""} ${optionBusy[i]?"disabled":""}>Keep my changed courses</label>`:""}<button id="export-plan">Open print / PDF view</button><span id="export-status" role="status"></span><span class="regen-status" role="status">${esc(regenMessage[i])}</span></div>`;
+  $("out").innerHTML=`<h2>Compare your plans</h2><div class="options" role="radiogroup" aria-label="Plan">${cards}</div><p class="muted">Same requirements in every plan. The plan you choose is shown in full below.</p>${controls}`+`<div class="document">${renderPlan(d,{...baseArgs,strategy:["balanced","explore","early"][chosen]},true)}</div>`;
   document.fonts?.ready.then(sizeDocument);
   root.querySelectorAll("[data-option]").forEach(b=>b.onclick=async()=>{chosen=Number(b.dataset.option);render();await app.updateModelContext({content:[{type:"text",text:`The student selected ${["Balanced","Explore","One year early"][chosen]}. The plan on screen reads:\n${options[chosen].plan_text||""}${planContext()}`}]}).catch(()=>{});});
   root.querySelectorAll("[data-keep-edits]").forEach(box=>box.onchange=()=>{keepEdits[Number(box.dataset.keepEdits)]=box.checked;});
@@ -421,11 +437,11 @@ app.ontoolresult = async (result) => {
     const [other,catalogue]=await Promise.allSettled([app.callServerTool({name:"plan_major",arguments:optionRequests[i===0?1:0]}),app.callServerTool({name:"list_majors",arguments:{}})]);
     const catalog=catalogue.status==="fulfilled"?catalogue.value:null;
     if(!catalog?.isError&&Array.isArray(catalog?.structuredContent?.majors)) {
-      for(const id of ["major2","track2","minor1","minor2","cert","done","next","xfer","hstart","tcore","tcourses"])$(id).value="";
-      const names={major:"major",track:"track",major2:"major2",track2:"track2",entry_year:"entry_year",math_placement:"math",language:"language",language_year:"language_year",minors:"minors",certificate:"certificate",completed:"completed",transfer_units:"transfer_units",hanover_start:"hanover_start",hanover_start_term:"hanover_start_term",transfer_core:"transfer_core",transfer_courses:"transfer_courses",study_abroad_term:"study_abroad_term",study_abroad_may:"study_abroad_may",early_graduation:"early_graduation"};
+      for(const id of ["major2","minor1","minor2","done","next","xfer","hstart","tcore","tcourses"])$(id).value="";$("track2").innerHTML="";$("cert").checked=false;
+      const names={major:"major",track:"track",major2:"major2",track2:"track2",entry_year:"entry_year",math_placement:"math",language:"language",language_year:"language_year",minors:"minors",certificate:"certificate",completed:"completed",transfer_units:"transfer_units",hanover_start:"hanover_start",hanover_start_term:"hanover_start_term",transfer_core:"transfer_core",transfer_courses:"transfer_courses",study_abroad_term:"study_abroad_term",early_graduation:"early_graduation"};
       const prefills=Object.fromEntries(Object.entries(names).map(([k,v])=>[`prefill_${v}`,a[k]??null]));
       await app.ontoolresult({structuredContent:{...catalog.structuredContent,...prefills,prefill_next:a.next_year&&a.next_term?`${a.next_year}:${a.next_term}`:""}});
-      $("language").value=a.language||"";$("languageYear").value=String(a.language_year||1);root.querySelector(`input[name="lang"][value="${a.hs_language||"none"}"]`).checked=true;
+      pick("language",a.language||"");pick("languageYear",String(a.language_year||1));root.querySelector(`input[name="lang"][value="${a.hs_language||"none"}"]`).checked=true;
     }
     options=[];options[i]=d;options[i===0?1:0]=other.status==="fulfilled"?optionData(other.value):{error:"This option could not be generated. Try again."};
     optionEdits=[[],[]];optionEdits[i]=edits;keepEdits=[true,true];optionBusy=[false,false];optionHistory=options.map(p=>p.error?[]:[p]);regenRejected=[[],[]];regenMessage=["",""];chosen=i;
@@ -454,11 +470,12 @@ app.ontoolresult = async (result) => {
     if (d.prefill_transfer_core) $("tcore").value = d.prefill_transfer_core;
     if (d.prefill_transfer_courses) $("tcourses").value = d.prefill_transfer_courses;
     if (d.prefill_hanover_start || d.prefill_transfer_core || d.prefill_transfer_courses) $("xferbox").open = true;
+    if (d.prefill_next || d.prefill_completed || d.prefill_transfer_units || $("xferbox").open) $("creditbox").open = true;
     if (d.prefill_math) { const r = root.querySelector(`input[name="math"][value="${d.prefill_math}"]`); if (r) r.checked = true; }
-    if (d.prefill_language) $("language").value=d.prefill_language;
-    if (d.prefill_language_year) $("languageYear").value=String(d.prefill_language_year);
+    if (d.prefill_language) pick("language",d.prefill_language);
+    if (d.prefill_language_year) pick("languageYear",String(d.prefill_language_year));
     candidates = Array.isArray(d.major_candidates) ? d.major_candidates : [];
-    $("abroad").value=d.prefill_study_abroad_term||"";$("abroadMay").checked=!!d.prefill_study_abroad_may;$("early").checked=!!d.prefill_early_graduation;
+    pick("abroad",d.prefill_study_abroad_term||"");$("early").checked=!!d.prefill_early_graduation;
     fillMajors();timelineChoices();
   }
 };
@@ -468,23 +485,23 @@ $("go").addEventListener("click", async () => {
   if (!major) return;
   const m = majors.find((x) => x.id === major);
   const args = {
-    major, study_abroad_term:$("abroad").value||undefined, study_abroad_may:$("abroadMay").checked, early_graduation:$("early").checked,
+    major, study_abroad_term:picked("abroad")||undefined, early_graduation:$("early").checked,
     entry_year: Number($("term").value),
     math_placement: root.querySelector('input[name="math"]:checked').value,
     hs_language: root.querySelector('input[name="lang"]:checked').value,
-    ...( $("language").value ? {language:$("language").value} : {} ),
-    language_year:Number($("languageYear").value),
+    ...( picked("language") ? {language:picked("language")} : {} ),
+    language_year:Number(picked("languageYear")),
     minors: [...new Set([$("minor1").value, $("minor2").value].filter(Boolean))]
   };
   if ($("major2").value) {
     args.major2 = $("major2").value;
     const m2 = majors.find((x) => x.id === args.major2);
     if (m2 && m2.tracks && m2.tracks.length) {
-      if (!$("track2").value) return;  // the second major's concentration must be chosen
-      args.track2 = $("track2").value;
+      if (!picked("track2")) return;  // the second major's concentration must be chosen
+      args.track2 = picked("track2");
     }
   }
-  if ($("cert").value) args.certificate = $("cert").value;
+  if ($("cert").checked) args.certificate = certList[0].id;
   if ($("done").value.trim()) args.completed = $("done").value.trim();
   const xfer = Number($("xfer").value);
   if (xfer > 0) args.transfer_units = xfer;
@@ -494,8 +511,8 @@ $("go").addEventListener("click", async () => {
   if ($("tcore").value.trim()) args.transfer_core = $("tcore").value.trim();
   if ($("tcourses").value.trim()) args.transfer_courses = $("tcourses").value.trim();
   if (m && m.tracks && m.tracks.length) {
-    if (!$("track").value) return;  // a concentration must be chosen
-    args.track = $("track").value;
+    if (!picked("track")) return;  // a concentration must be chosen
+    args.track = picked("track");
   }
   $("go").disabled = true; $("go").classList.add("busy");
   $("go").textContent = "Planning…";
