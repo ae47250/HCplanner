@@ -43,6 +43,9 @@ NAMES = {"FALL": "Fall", "WINTER": "Winter", "MAY": "Spring/May"}
 # Later years have no published schedule: the terms a course ran in 2025-26 and 2026-27 are a preference (an estimate), and an
 # "alternate years" course that ran in only one of those years is expected two years later (estimate). Times are not guessed.
 SCHED = json.load(open("data/2026-27/schedule.json"))
+TWINS = {}  # one course, two codes (cross-listed.json): the schedule may list it under only one of them
+for _a, _b in (p["courses"] for p in json.load(open("data/2026-27/cross-listed.json"))):
+    TWINS.setdefault(_a, set()).add(_b); TWINS.setdefault(_b, set()).add(_a)
 S25, S26 = SCHED["terms"]["2025-26"], SCHED["terms"]["2026-27"]
 SECTIONS, LABS, HAS_LAB = SCHED["sections"], SCHED["labs"], set(SCHED["has_lab"])
 KNOWN_AY = 2026
@@ -279,29 +282,32 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         return [q for q in ([fixed[c]] if c in fixed else range(start, len(terms))) if allowed(c, q) and (c not in EXAMS or q == last_winter) and not (c in WL100 and language_year == 2 and start < 3 and terms[q][1] != 1)]
     def move_problem(moved, t):
         if moved in WL100 and language_year == 2 and start < 3 and terms[t][1] != 1:
-            return f"{moved} belongs in Year 2 because you chose Year 2 for beginning language."
+            return "It belongs in Year 2, because you chose Year 2 to start your language."
         if not allowed(moved, t):
             offered = acad_year(terms[t]) == KNOWN_AY and scheduled(moved) and terms[t][0] not in {NAMES[x] for x in S26.get(moved, [])}
             deadline = next((r["by_year"] for r in ORD.get("major_deadlines", []) if moved in r["courses"] and set(major_ids or [major_id]) & set(r["majors"])), None)
             c = base_of.get(moved, moved); o = OFFER.get(c) or {}; kind, yr, cal = terms[t]
             floor = next((f for piece in (prereq.get(c) or {}).get("unparsed", []) for f, _ in [standing_floor(piece)] if f is not None and yr < f), None)
-            rule = ("is for seniors" if (o.get("standing") == "senior" or c in SENIOR_TITLED) and yr < years - 1 else
-                    "is for juniors or seniors" if o.get("standing") == "junior" and yr < 2 else
-                    f"requires {['first-year', 'sophomore', 'junior', 'senior'][floor]} standing or above" if floor is not None and not relax_standing else
-                    f"must be taken by Year {o['by_year']}" if o.get("by_year") and not passed(o["by_year"]) and yr + 1 > o["by_year"] else
-                    "is an Education gateway course due in Year 1" if c in GATEWAY and not passed(GATEWAY[c]+1) and yr > GATEWAY[c] else
-                    "is planned in Year 3 for Core Health and Wellness" if c.startswith("HFA ") and c not in MAJOR_SET and yr != 2 else
-                    "is a beginning language course due by Year 2" if c in WL100 and not passed(2) and yr > 1 else
-                    f"is due by Year {LATEST[c]+1}" if c in LATEST and not passed(LATEST[c]+1) and yr > LATEST[c] else
-                    "is open only to first-year students" if c in FIRST_YEAR else
-                    f"runs in {o['parity']}-numbered years in Spring" if o.get("parity") and kind == "Spring/May" and (cal % 2 == 0) != (o["parity"] == "even") else
-                    "is the first-term First-Year Seminar" if c == "FY 101" else
-                    "is offered in " + " or ".join(NAMES[x] for x in o["terms"]) if o.get("terms") else
-                    "is planned in Fall or Winter because neither recent schedule offers it in Spring")
-            why = ("is not offered then on the 2026-27 Registrar schedule" if offered else
-                   f"must be taken by the end of Year {deadline} for this major" if deadline and t // 3 + 1 > deadline else
+            springs = [str(terms[q][2]) for q in range(start, len(terms)) if terms[q][0] == "Spring/May" and (terms[q][2] % 2 == 0) == (o.get("parity") == "even")]
+            rule = ("It's open only to seniors" if (o.get("standing") == "senior" or c in SENIOR_TITLED) and yr < years - 1 else
+                    "It's open only to juniors and seniors" if o.get("standing") == "junior" and yr < 2 else
+                    f"It's open only to students in Year {floor + 1} or later" if floor is not None and not relax_standing else
+                    f"It must be taken by the end of Year {o['by_year']}" if o.get("by_year") and not passed(o["by_year"]) and yr + 1 > o["by_year"] else
+                    "It's planned in Year 1 for the Education program" if c in GATEWAY and not passed(GATEWAY[c]+1) and yr > GATEWAY[c] else
+                    "It stays in Year 3, where the planner uses it for Core Health and Wellness" if c.startswith("HFA ") and c not in MAJOR_SET and yr != 2 else
+                    "It's a beginning language course, which must be done by the end of Year 2" if c in WL100 and not passed(2) and yr > 1 else
+                    f"It must be taken by the end of Year {LATEST[c]+1}" if c in LATEST and not passed(LATEST[c]+1) and yr > LATEST[c] else
+                    "It's open only to first-year students" if c in FIRST_YEAR else
+                    (f"It runs only in Spring {' and '.join(springs)}" if springs else f"It runs only in Spring of {o.get('parity')}-numbered years, and none is left in this plan") if o.get("parity") and kind == "Spring/May" and (cal % 2 == 0) != (o["parity"] == "even") else
+                    "It's the First-Year Seminar, taken in your first term" if c == "FY 101" else
+                    "It's offered only in " + " or ".join(NAMES[x] for x in o["terms"]) if o.get("terms") else
+                    "It's kept in Fall or Winter because the last two class schedules didn't offer it in Spring")
+            twin = next((x for x in sorted(TWINS.get(moved, ())) if kind in {NAMES[y] for y in S26.get(x, [])}), None)
+            why = ((f"It's on the 2026-27 class schedule for that term only as {twin}, the same course under another code. Ask your advisor which code to register under" if twin else
+                    "It isn't on the 2026-27 class schedule for that term") if offered else
+                   f"It must be taken by the end of Year {deadline} for your major" if deadline and t // 3 + 1 > deadline else
                    rule)
-            return f"{moved} {why}."
+            return f"{why}."
         fixed = {**move_targets, moved: t}
         possible = {c: move_slots(c, fixed) for c in courses}
         if terms[t][0] == "Spring/May" and uni[moved] == 0.5 and not xload(moved) and not any(c != moved and uni[c] == 0.5 and not xload(c) and t in possible[c] for c in courses):
@@ -315,9 +321,9 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
                     if not remaining:
                         if any((p, c) in methods for p in opts): return f"Methods courses such as {opts[0]} must come before student teaching ({c}), and no later term is left for it."
                         need = opts[0] if len(opts) == 1 else "one of " + ", ".join(opts)
-                        other = "; ".join(f"you kept {p} in {label(fixed[p])}" if baseline.get(p) == fixed[p] else f"you moved {p} to {label(fixed[p])}" for p in opts if p in fixed)
-                        return (f"{c} needs {need} in an earlier term; {other or 'none can be taken before ' + label(t)}." if c == moved else
-                                f"{c} needs {need} earlier; no later term offers {c}.")
+                        other = ", and ".join(f"you kept {p} in {label(fixed[p])}" if baseline.get(p) == fixed[p] else f"you moved {p} to {label(fixed[p])}" for p in opts if p in fixed)
+                        return (f"{c} needs {need} in an earlier term. {(other[0].upper() + other[1:]) if other else label(t) + ' is the first term in your plan' if t == start else 'None can be taken before ' + label(t)}." if c == moved else
+                                f"{c} needs {need} earlier. No later term offers {c}.")
                     if remaining != possible[c]: possible[c] = remaining; changed = True
             for c in with_st:
                 part = [o for o in SAME_TERM[c]["with_any"] if o in courses]
@@ -332,14 +338,14 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
         problem = move_problem(moved, t)
         if problem:
             earliest = next((q for q in range(start, len(terms)) if not move_problem(moved, q)), None)
-            suggestion = f" The earliest term that works is {label(earliest)}." if earliest is not None else " No term in the four years works for it with your other changes."
+            suggestion = f" The earliest term that works is {label(earliest)}." if earliest is not None else " No term in the four years works for it with your other changes. Undo another change or ask your advisor."
             return None, ["MOVE: " + problem + suggestion]
         P += z[moved, t] == 1
     for t in set(move_targets.values()):
         pinned = [c for c,q in move_targets.items() if q == t and not xload(c)]
         maxc, maxu = (5, 5.25) if overload and terms[t][0] != "Spring/May" else CAP[terms[t][0]]
         if sum(uni[c] for c in pinned) > maxu or sum(uni[c] >= 1 for c in pinned) > maxc:
-            return None, [f"MOVE: {label(t)} is full: your pinned courses ({', '.join(pinned)}) need {sum(uni[c] for c in pinned):g} units; its limit is {maxu:g} units and {maxc} full-unit courses. Move one of those courses to another term."]
+            return None, [f"MOVE: {label(t)} is full: your pinned courses ({', '.join(pinned)}) need {sum(uni[c] for c in pinned):g} units. Its limit is {maxu:g} units and {maxc} full-unit courses. Move one of those courses to another term."]
     for row in avoid_schedules:
         old = {}
         for item in row:
@@ -744,8 +750,8 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
                 except CycleError: ordered_chain = []
                 if ordered_chain and ordered_chain[0] == moved:
                     latest = max(move_slots(ordered_chain[-1], move_targets), default=None)
-                    end = f" (latest allowed term: {label(latest)})" if latest is not None else ""
-                    return None, [f"MOVE: Moving {moved} to {label(t)} leaves too little time for the courses that must follow it: {', '.join(ordered_chain[1:])}{end}."]
+                    end = f" {ordered_chain[-1]} can go no later than {label(latest)}." if latest is not None else ""
+                    return None, [f"MOVE: It leaves too little time for the courses that must follow it, one after another: {', '.join(ordered_chain[1:])}.{end}"]
         left = len([t for t in T if t >= start])
         need = sum(uni.values())
         if overload == "tuition" and not move_targets:

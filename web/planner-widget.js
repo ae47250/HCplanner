@@ -43,7 +43,9 @@ const css = `
   .plan.editable .edit-controls { border:1px solid #b7c2cb; border-radius:8px; padding:8px 12px; margin:8px 0; }
   .plan.editable .edit-controls label { margin:8px 0 4px; }
   .plan.editable #cancelSelection { margin:4px 0; padding:4px 8px; border:1px solid #176a44; border-radius:4px; background:#fff; color:#124d34; font-size:13px; }
-  .plan.editable .edit-error { margin:8px 0; padding:8px 10px; border:1px solid #ad2630; background:#fff0f1; color:#8b1720; font-weight:600; }
+  .plan.editable .edit-error { margin:8px 0; padding:8px 36px 8px 10px; border:1px solid #ad2630; background:#fff0f1; color:#8b1720; font-weight:600; }
+  .plan.editable .move-notice { position:relative; }
+  .plan.editable .close-notice { position:absolute; top:4px; right:4px; margin:0; padding:0 8px; border:0; background:none; color:#8b1720; font-size:20px; line-height:28px; cursor:pointer; }
   .plan.editable .course[data-course] { cursor:grab; }
   .plan.editable .course[data-course]:hover,.plan.editable .course[data-course]:focus-visible { outline:2px solid #176a44; outline-offset:2px; }
   .plan.editable .course.selected { outline:3px solid #176a44; outline-offset:2px; }
@@ -348,13 +350,13 @@ function render() {
     selected=""; plan.classList.remove("moving");
     plan.querySelectorAll("[data-course]").forEach(el=>{el.classList.remove("selected");el.setAttribute("aria-pressed","false");});
     $("cancelSelection").hidden=true; $("replaceBox").hidden=true; $("replaceWith").value="";
-    clearErrors(); $("moveError").hidden=true; $("moveInstead").hidden=true; $("moveStatus").textContent=hint;
+    clearErrors(); $("moveError").hidden=true; $("closeMoveError").hidden=true; $("moveInstead").hidden=true; $("moveStatus").textContent=hint;
     if(focus)card?.focus();
   };
   const fail=(message,target="",reason="",earliest=null,course="")=>{
     clear();
-    const error=$("moveError"); if(error){error.textContent=`Change not made. ${message}`;error.hidden=false;}
-    const status=$("moveStatus"); if(status)status.textContent=`Change not made. ${reason||message}`;
+    const error=$("moveError"); if(error){error.textContent=message;error.hidden=false;$("closeMoveError").hidden=false;}
+    const status=$("moveStatus"); if(status)status.textContent="Select a course card to try another change.";  // the red box itself is announced (role="alert")
     const instead=$("moveInstead"); instead.hidden=!earliest;
     if(earliest){instead.textContent=`Move to Year ${earliest.replace(":"," ")} instead`;instead.onclick=()=>checkEdit({move_course:course,move_term:earliest});}
     clearErrors();
@@ -362,7 +364,7 @@ function render() {
     if(cell){
       const button=cell.querySelector(".drop-target"), note=document.createElement("p");
       note.id=`drop-error-${target.replace(":","-")}`;note.className="drop-error";
-      note.textContent=reason||"This term cannot fit the course while meeting the plan rules. See the full message above.";
+      note.textContent=reason||"This term can't take the course. See the message above.";
       button.before(note);button.setAttribute("aria-describedby",note.id);note.scrollIntoView({block:"nearest"});
     }
   };
@@ -386,16 +388,21 @@ function render() {
     const proposal=[...optionEdits[optionIndex].filter(e=>e!==prior&&e.move_course!==code&&e.replace_course!==code),change];
     optionBusy[optionIndex]=true; clearErrors(); $("moveError").hidden=true; $("cancelSelection").disabled=true; $("moveStatus").textContent="Checking requirements and terms…"; $("moveStatus").classList.add("busy"); $("moveInstead").hidden=true;
     try { const result=await app.callServerTool({name:"plan_major",arguments:{...baseArgs,language:optionLanguage(optionIndex),strategy:["balanced","explore","early"][optionIndex],edits:proposal,current_schedule:scheduleSignature(options[optionIndex])}}); const next=optionData(result);
-      if(next.error) { if(chosen===optionIndex)fail(next.error,change.move_term,next.reason,next.earliest_term,code); return; }
+      if(next.error) {
+        const opening=change.move_term?`Can't move ${code} to Year ${change.move_term.replace(":"," ")}.`:`Can't swap ${code} for ${change.with_course}.`;
+        const text=next.change_refused?`${opening} ${next.reason} Your plan hasn't changed.`:`Couldn't make this change. ${next.error} Your plan hasn't changed.`;
+        if(chosen===optionIndex)fail(text,change.move_term,next.change_refused?next.reason:"",next.earliest_term,code); else {regenMessage[optionIndex]=text;}
+        return; }
       if(chosen===optionIndex)clear();
       options[optionIndex]=next; optionEdits[optionIndex]=proposal; optionRequests[optionIndex]={...baseArgs,language:optionLanguage(optionIndex),strategy:["balanced","explore","early"][optionIndex],edits:proposal}; keepEdits[optionIndex]=true; optionHistory[optionIndex]=[next]; regenRejected[optionIndex]=[]; regenMessage[optionIndex]=""; render();
       const status=$("moveStatus"); if(status)status.textContent=chosen===optionIndex?(change.move_term?`${code} moved to Year ${change.move_term.replace(":"," ")}. Requirements checked.`:`${code} replaced by ${change.with_course}. Requirements checked.`):`Change saved to ${["Balanced","Explore the major","One year early"][optionIndex]}.`;
       if(status&&next.change_text)status.textContent+=" " + next.change_text;
       await app.updateModelContext({content:[{type:"text",text:screenContext(optionIndex)}]}).catch(()=>{});
-    } catch {if(chosen===optionIndex)fail("The change could not be checked. Your plan is unchanged.",change.move_term);}
+    } catch {const text="Couldn't check this change. The planner didn't respond. Your plan hasn't changed. Try again."; if(chosen===optionIndex)fail(text,change.move_term); else {regenMessage[optionIndex]=text;}}
     finally {optionBusy[optionIndex]=false; const cancel=$("cancelSelection"); if(cancel)cancel.disabled=false; $("moveStatus")?.classList.remove("busy");}
   };
   $("cancelSelection").onclick=()=>clear(true);
+  $("closeMoveError").onclick=()=>clear();
   plan.addEventListener("keydown",e=>{if(e.key==="Escape"&&selected){e.preventDefault();clear(true);}});
   plan.querySelectorAll("[data-course]").forEach(card=>{
     card.onclick=()=>pick(card);
@@ -423,6 +430,9 @@ app.ontoolinput = p => { pendingArgs=p.arguments; };
 app.ontoolresult = async (result) => {
   const d = (result && result.structuredContent) || {};
   if (result && result.isError) {
+    if (pendingArgs?.edits?.length && !$("summary").hidden && $("moveError")) {  // a change asked for in the chat failed while its plan is on screen: keep the plan
+      $("moveError").textContent=d.error||result.content?.find(c=>c.type==="text")?.text||"Couldn't make this change. Your plan hasn't changed."; $("moveError").hidden=false; $("closeMoveError").hidden=false; return;
+    }
     if(!pendingArgs.major||pendingArgs.entry_year===undefined||pendingArgs.math_placement===undefined)$("major").innerHTML = `<option value="">Could not load majors</option>`;
     $("out").innerHTML = `<p class="err">${esc(d.error||result.content?.find(c=>c.type==="text")?.text||"The request could not be completed. Open the planner again.")}</p>`;
     return;

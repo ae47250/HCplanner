@@ -140,7 +140,7 @@ def major_cases(m,generate_only=False):
         c,t,target=found
         pins=[{'move_course':x,'move_term':label(pos[x])} for x in (target['courses'] if rule=='full-term' else {o for g in PRE.get(c,{}).get('all_of',[]) for o in g if o in pos}) if x!=c and x in pos and x!='FY 101']
         pp={**p,'current_schedule':b['current_schedule'],'edits':pins+[{'move_course':c,'move_term':label(t)}]}
-        words={'prerequisite':['prerequisite','before','needs'],'offering':['offered','runs','neither recent schedule'],'standing':['senior','junior','sophomore','standing'],'full-term':['load','full','room']}[rule]
+        words={'prerequisite':['prerequisite','before','needs'],'offering':['offered','runs','class schedule'],'standing':['senior','junior','sophomore','standing','or later'],'full-term':['load','full','room']}[rule]
         s,v=call(prefix+rule,pp,'only '+rule+' violated in a one-course counterfactual',words)
         if s==422 and v.get('earliest_term'):
             call(prefix+rule+'-suggestion',{**pp,'edits':pins+[{'move_course':c,'move_term':v['earliest_term']}]})
@@ -191,7 +191,7 @@ def move_cases(generate_only=False):
         start=time.monotonic();s,v=run_plan(**pp);bad=[];reason=v.get('reason','')
         if s==200:
             if not v.get('checked_by_oracle'):bad.append('Plan lacks independent check')
-        elif s!=422 or not reason or 'no single blocking rule' in reason or not any(w in reason.lower() for w in ('offered','needs','before','after','senior','junior','standing','load','room','term','prerequisite',"isn't in your plan")):bad.append(f'Status {s}: '+str(v.get('error')))
+        elif s!=422 or not reason or 'so no single rule can be named' in reason or not any(w in reason.lower() for w in ('offered','needs','before','after','senior','junior','standing','load','room','term','prerequisite',"isn't in your plan")):bad.append(f'Status {s}: '+str(v.get('error')))
         if v.get('earliest_term'):
             suggestion={**pp,'edits':edits+[{'move_course':c,'move_term':v['earliest_term']}]};ss,vv=run_plan(**suggestion)
             if ss!=200 or not vv.get('checked_by_oracle'):bad.append('Suggested term failed: '+str(vv.get('error')))

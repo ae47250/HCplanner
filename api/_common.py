@@ -109,6 +109,17 @@ def add_note(plan_text, heading, text):
             k += 1; ls[i] = re.sub(r"^ \d+\. ", f" {k}. ", l)
     return head + sep + "\n".join(ls) + "\n"
 
+def _whole(x):  # a year must be a whole number: 2026, not 2026.5 (int() would cut the fraction off without a word)
+    return x in (None, "") or (isinstance(x, int) and not isinstance(x, bool)) or (isinstance(x, float) and x.is_integer()) or (isinstance(x, str) and x.strip().isdigit())
+
+
+def _opening(edits, baseline):  # the first sentence of a refused change: the newest change that is not a "keep" (a course left in its own term)
+    edit = next((e for e in reversed(edits) if not (e.get("move_course") and baseline.get(e["move_course"]) == e.get("move_term"))), edits[-1])
+    if edit.get("move_course"): return f"Can't move {edit['move_course']} to {_term_words(edit['move_term'])}."
+    if edit.get("replace_course"): return f"Can't swap {edit['replace_course']} for {edit['with_course']}."
+    return ""
+
+
 def _term_words(term):
     year, _, kind = str(term).partition(":")
     return f"Year {year} {kind}"
@@ -132,6 +143,8 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         track = None
     if math not in MATH:
         return 400, {"error": "Math placement must be one of: not taken or not sure, Precalculus, Calculus."}
+    if hs_language not in (None, "", "none", *LANG_NOTES):
+        return 400, {"error": "Years of one language in high school must be 0 or 1, 2, or 3 or more."}
     if strategy not in ("balanced", "explore", "early"):
         return 400, {"error": "Choose a plan type: Balanced, Explore the major or One year early."}
     if study_abroad_term not in (None, "", "3:Fall", "3:Winter"):
@@ -222,6 +235,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
                                   "and a correlated Environmental Science track (p.108). Choose a different Environmental Science track or a different major."}
     else:
         track2 = None
+    if not _whole(entry_year): return 400, {"error": "The start year must be a fall such as Fall 2026."}
     try:
         entry_year = int(entry_year)
     except (TypeError, ValueError):
@@ -260,6 +274,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         transfer_units = float(transfer_units or 0)
     except (TypeError, ValueError):
         return 400, {"error": "Other credit must be a number of course units, such as 2 or 1.5."}
+    if transfer_units < 0: return 400, {"error": "Other credit can't be less than 0 units. Enter 0 if there is none."}
     # transfer students: Core areas their accepted transfer credit fills (1 unit each), which completed courses were taken
     # elsewhere (for the half-at-Hanover rule), and the fall they first enrolled at Hanover (their catalogue year)
     tcore = [a.strip().upper() for a in (transfer_core if isinstance(transfer_core, list) else str(transfer_core or "").split(",")) if a.strip()]
@@ -274,6 +289,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     away = transfer_units + len(tcore) + sum((_cu.get(c) or {}).get("units", 1.0) for c in tcourses)
     if not 0 <= away <= 18:
         return 400, {"error": f"Credit from other schools comes to {away:g} units (other credit, transferred Core areas and transferred courses together); at most 18 can count, because Hanover requires at least 17 of the 35 units to be earned at Hanover (catalogue p.7)"}
+    if not _whole(hanover_start): return 400, {"error": "The first fall at Hanover must be a year such as 2026."}
     try:
         hanover_start = int(hanover_start) if hanover_start not in (None, "") else entry_year
     except (TypeError, ValueError):
@@ -284,6 +300,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if next_year is None and next_term is None and not done and not transfer_units and not tcore:
         start = "1:Fall"
     else:
+        if not _whole(next_year) or next_year in (0, "0"): return 400, {"error": "The next term to plan must be in Year 1, 2, 3 or 4."}
         try:
             ny = int(next_year or 1)
         except (TypeError, ValueError):
@@ -375,8 +392,11 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
             return 422, {"error": "With these completed courses the planner finds no way to finish this major (and the Core and any chosen minor). "
                                   "A completed course may close one the program requires (for example \"not open to students with credit in ...\"), "
                                   "or the requirements cannot all be met. Check the completed list with the advisor.", "detail": r.stderr.strip().split("\n")[-1][:200]}
-        if language or edits:
-            return 422, {"error": "That choice cannot fit with the required courses, prerequisites and available terms. Your previous plan is still available. Try another term or course; ask your advisor about a substitution.", "detail": r.stderr.strip().split("\n")[-1][:200]}
+        if edits:
+            why = "That change doesn't fit with your required courses, prerequisites and terms. Ask your advisor whether another course can count instead."
+            return 422, {"error": f"{_opening(edits, baseline)} {why} Your plan hasn't changed.", "reason": why, "change_refused": True, "detail": r.stderr.strip().split("\n")[-1][:200]}
+        if language:
+            return 422, {"error": "The planner finds no plan that fits your required courses, prerequisites and terms with these choices. Try another language or minor, or ask your advisor.", "detail": r.stderr.strip().split("\n")[-1][:200]}
         return 500, {"error": "The planner could not solve this major.", "detail": r.stderr.strip().split("\n")[-1][:200]}
     # independent oracle (tests/oracle/check_plan.py): every plan is re-checked from the data before a student sees it
     oracle_problems = None
@@ -392,7 +412,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if oracle_problems:
         return 500, {"error": "The planner made a plan that the independent checker rejects, so it is not shown. Please tell your advisor or try another choice.",
                      "checker_problems": oracle_problems[:10]}
-    if (abroad or strategy == "early") and plan_rec.get("no_schedule_fit"):
+    if (abroad or strategy == "early") and plan_rec.get("no_schedule_fit") and not edits:  # a refused change is explained below, with its checked earliest term
         reason = plan_rec.get("schedule_failure")
         if abroad and _check_suggestion:
             status, plain = run_plan(**{**request, "study_abroad_term": None, "early_graduation": False, "_t0": _t0, "_inner": True})
@@ -412,17 +432,21 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if avoid_schedules and plan_rec.get("no_schedule_fit"):
         return 422, {"error": "No different valid term plan was found for this option. The plan already shown is unchanged."}
     if (edits or language_year == 2 or language_year == "2") and plan_rec.get("no_schedule_fit"):
-        reason = plan_rec.get("schedule_failure") or "Several course-offering, prerequisite, class-time or load rules may conflict together; no single blocking rule was identified."
+        reason = plan_rec.get("schedule_failure") or "Several course rules (terms offered, prerequisites, class times or term loads) conflict together, so no single rule can be named."
         earliest_term = None
         suggestion = re.search(r" The earliest term that works is Year ([1-4]) (Fall|Winter|Spring)\.", reason)
+        if suggestion and edits and edits[-1].get("move_course") and baseline.get(edits[-1]["move_course"]) == ":".join(suggestion.groups()):
+            reason = reason.replace(suggestion.group(), " Its current term is the earliest that works."); suggestion = None  # no button that moves it where it already is
         if suggestion and _check_suggestion and edits and edits[-1].get("move_course") and baseline.get(edits[-1]["move_course"]) != edits[-1]["move_term"]:
             trial = [*edits[:-1], {**edits[-1], "move_term": ":".join(suggestion.groups())}]
             status, checked = run_plan(**{**request, "edits": trial, "move_course": None, "move_term": None, "replace_course": None, "with_course": None, "_check_move": False, "_check_suggestion": False, "_t0": _t0})
             if status != 200 or not checked.get("checked_by_oracle"): reason = reason.replace(suggestion.group(), "")
             else: earliest_term = ":".join(suggestion.groups())
         elif suggestion: reason = reason.replace(suggestion.group(), "")
-        if reason.startswith("Moving ") and any(reason.startswith(f"Moving {c} to ") for c in baseline): reason += " Its current term works."
-        return 422, {"error": f"That choice cannot be placed in a valid four-year term plan. {reason} Your previous plan is still available; try another term or course.", "reason": reason, "earliest_term": earliest_term}
+        if reason.startswith("It leaves too little time") and edits and edits[-1].get("move_course") in baseline: reason += " Its current term works."
+        if strategy == "early": reason = reason.replace("four-year", "three-year").replace("four years", "three years")
+        if not edits: return 422, {"error": reason, "reason": reason}
+        return 422, {"error": f"{_opening(edits, baseline)} {reason} Your plan hasn't changed.", "reason": reason, "earliest_term": earliest_term, "change_refused": True}
     sys.path.insert(0, os.path.join(ROOT, "engine"))
     from plan_text import thesis_text, WINTER_LOAD_NOTE
     thesis_records = [{**r_, "text": thesis_text(r_)} for r_ in plan_rec.get("two_theses", [])]

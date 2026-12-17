@@ -10,11 +10,16 @@ from api._common import run_plan
 args=dict(major='economics-ba',math='calc')
 s,p=run_plan(**args);assert s==200,p
 key=lambda t:str(t['year'])+':'+t['kind'].replace('/May','')
-course=next(c for t in p['terms'] for c in t['courses'] if 'Senior' in p['titles'].get(c,''))
-origin=next(t for t in p['terms'] if course in t['courses'])
-early=next(t for t in p['terms'] if t['year']<origin['year'] and t['kind']==origin['kind'])
-change=dict(move_course=course,move_term=key(early))
-s,refused=run_plan(**args,**change,current_schedule=p['current_schedule']);assert s==422 and refused['earliest_term'],refused
+# a refused move whose suggested term is a real move (Dec 17, 2026: the planner no longer suggests the term a course is already in)
+def tries():
+    for t in p['terms']:
+        for course in t['courses']:
+            if t.get('year',0)<2 or ' (' in course: continue
+            for target in ('1:Fall','1:Winter'):
+                change=dict(move_course=course,move_term=target)
+                s,refused=run_plan(**args,**change,current_schedule=p['current_schedule'])
+                if s==422 and refused.get('earliest_term') and refused['earliest_term']!=key(t): return course,change,refused
+course,change,refused=tries()
 s,accepted=run_plan(**args,move_course=course,move_term=refused['earliest_term'],current_schedule=p['current_schedule']);assert s==200,accepted
 print(json.dumps(dict(plan=p,refused=refused,accepted=accepted,change=change)))
 `],{encoding:'utf8',env:{...process.env,PYTHONHASHSEED:'0'}}));
@@ -33,7 +38,7 @@ card.onclick();assert.ok(card.classList.contains('selected'));assert.equal(el('c
 destination.onclick();assert.ok(el('moveStatus').classList.contains('busy'));
 finish({isError:true,structuredContent:fixture.refused});await idle();
 assert.equal(card.classList.contains('selected'),false);assert.equal(card['aria-pressed'],'false');assert.equal(plan.classList.contains('moving'),false);
-assert.equal(el('cancelSelection').hidden,true);assert.equal(el('moveInstead').hidden,false);assert.ok(el('moveStatus').textContent.includes(fixture.refused.reason));
+assert.equal(el('cancelSelection').hidden,true);assert.equal(el('moveInstead').hidden,false);assert.equal(el('moveError').textContent,`Can't move ${fixture.change.move_course} to Year ${fixture.change.move_term.replace(':',' ')}. ${fixture.refused.reason} Your plan hasn't changed.`);assert.equal(el('moveError').hidden,false);assert.equal(el('closeMoveError').hidden,false);assert.equal(el('moveStatus').textContent,'Select a course card to try another change.');
 assert.equal(el('moveStatus').classList.contains('busy'),false);
 const move=el('moveInstead').onclick();assert.equal(calls.at(-1).arguments.edits.at(-1).move_term,fixture.refused.earliest_term);
 finish({structuredContent:fixture.accepted});await move;await idle();
