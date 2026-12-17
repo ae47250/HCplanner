@@ -9,20 +9,19 @@ Full earlier detail of every item, and all finished work: docs/done.md.
 - **Released Dec 16, 2026:** Round 4 (PR #60, form v49) and the last small round (PR #67, form v50: Registrar line moved to the end of the chat reply, "Change your choices" clears the chat's old plan, thin outline on the economics guide). Both checked live; ChatGPT tools refreshed.
 - **Waiting on Agust:** ask the Engineering Director question 52 (H); the minor form and 8 culminating courses (AE).
 - **Dec 16, 2026, evening:** the explore-round pull request is merged (#69). Vercel now builds only `main` (`vercel.json`, PR #74): work branches get no preview build, because previews used up the 100-a-day free limit. A branch made before PR #74 (codex/ep2) keeps getting previews until it is updated from `main`.
-- **Next:** EP2 (Codex prompt given Dec 16), then the Vice Provost sample (P).
+- **Next:** the Vice Provost sample (P).
 
 ## Open
 
 | # | Item | Who | Status |
 |---|---|---|---|
-| AI | Branch cleanup. Dec 16, 2026 (checked on GitHub): claude/explore-round, claude/ep1, claude/ep1-fix and claude/todo-ep1 are deleted. Left: codex/ep2 (open pull request #73) and each new merged branch until the owner deletes it. Turning on "Automatically delete head branches" in this repository's settings ends this item for good, as in EconPlanner. | Agust | Open |
+| AI | Branch cleanup. Dec 16, 2026 (checked on GitHub): claude/explore-round, claude/ep1, claude/ep1-fix, claude/todo-ep1, codex/ep2 and claude/todo-ep2 are deleted. Left: codex/ep2 (open pull request #73) and each new merged branch until the owner deletes it. Turning on "Automatically delete head branches" in this repository's settings ends this item for good, as in EconPlanner. | Agust | Open |
 | P | Printed HCplanner sample for the Vice Provost meeting (the PDF-matches-card check is done: form and print must now be identical, PR #60) | Claude | Open |
 | 16R | Ask the Registrar: does MAT 113 count in Economics' 7 courses of its own? (not yet in docs/registrar-questions.md) | Agust (Registrar) | Open |
 | H | Engineering BS: language pair stays in Year 2 (class times clash with MAT 122 and PHY 186) | Agust asks the Engineering Director (question 52 in docs/registrar-questions.md) | Decided Dec 16 (Agust): leave the planner as is; waiting on the Director |
 | AG | Does the Registrar's one-shared-course rule govern, or the catalogue? | Agust (Registrar) | Open |
 | 8 | Registrar and department questions (docs/registrar-questions.md) | Agust | On hold |
 | AE | One button fills the Registrar's major and minor declaration forms, for every major. EconPlanner's explore-round pull request of Dec 16, 2026 does it for Economics; once merged, its `lib/forms/major-declaration.js` holds the form's field names. Blocked on people: (1) the minor form; (2) the culminating course for 8 majors. The form has a printed Culminating Experience line, and the 2026-27 data marks that course for 41 of 51 majors. Communication's is named in the catalogue (COM 461 or 463) but not marked in its tracks. For Chemistry BA and BS, Data Science, English, Gender Studies, Kinesiology BA and BS and Sports Management the catalogue's requirement sentence does not say which course it is. | Agust gets the minor form and names those culminating courses, then one code round | Blocked |
-| EP2 | Bundle 2, long sweep run once (both change how plans are built): study abroad in a chosen term and early graduation, for every major, as EconPlanner does them for Economics. | Claude or Codex, one round | To do, after the Vice Provost sample unless the owner wants it shown there |
 | RM | One tool call that ranks every minor (and second major) for a student by free courses left and courses added. Found in the Dec 16, 2026 live demo in the Guide: "Which minor adds the fewest across all Hanover minors?" needs one plan per minor at about 10 seconds each, so the chat stopped at its two-minute limit. Until this exists, the Guide chat compares at most three options per reply and says which ones (HanoverGuide `hc_chat.py`). | Claude or Codex, HCplanner chat | To do |
 | 1 | Compare about 10 plans with real MyHanover degree audits | Agust | Not started |
 | 7 | An advisor checks plans for 3-4 majors; a small student pilot | Agust | Not started |
