@@ -3,6 +3,12 @@
 Moved here from docs/todo.md on Dec 16, 2026, word for word. docs/todo.md now holds only what is open.
 Line numbers in the old text below may have moved since; search for the function or text instead.
 
+## Finished Dec 17, 2026
+
+- PR #78 (form v53): "Other credit" (AP, dual credit) no longer counts as transfer for the one-year-early rule; a CSS rule hid the May box properly.
+- PR #79 (form v54): owner decision, transfer students may ask for the one-year-early plan; seniors still get the standard timeline.
+- PR #80 (form v59), owner-approved from screenshots: plan choices are one-line radio tiles, each naming its one difference, with one Regenerate button; plan header in four lines (major, second major, minors and certificate in one heading; "Your next step" box removed because the same sentence is in the advisor notes; units by year in the schedule caption); form in titled groups (Your program; Math and language; Already at Hanover, or have AP or transfer credit?, closed unless filled; Timeline); round buttons for tracks, language, language start year and study abroad (U.S. Web Design System: radio buttons for fewer than seven options); language and start year on one line (Baymard: related fields may share a line); Spanish listed first; one certificate checkbox with a guard test; study abroad Year 3 Fall or Winter only, Winter keeps that May free, in the chat tool, the server and the form; every server notice in plain words, with a guard test against field names and term codes.
+
 ## Finished before Dec 16, 2026
 
 **Live now (done Dec 14-15):**
