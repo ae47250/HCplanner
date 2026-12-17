@@ -109,7 +109,7 @@ root.innerHTML = `
   </div>
   <div class="pair">
     <fieldset><legend>World language</legend><div class="radios" id="language">
-      <label><input type="radio" name="worldLang" value="SPA" checked> Spanish (suggested)</label><label><input type="radio" name="worldLang" value="FRE"> French</label><label><input type="radio" name="worldLang" value="GER"> German</label><label><input type="radio" name="worldLang" value="LAT"> Latin</label><label><input type="radio" name="worldLang" value="GRE"> Greek</label><label><input type="radio" name="worldLang" value=""> No preference</label>
+      <label><input type="radio" name="worldLang" value="SPA" checked> Spanish</label><label><input type="radio" name="worldLang" value="FRE"> French</label><label><input type="radio" name="worldLang" value="GER"> German</label><label><input type="radio" name="worldLang" value="LAT"> Latin</label><label><input type="radio" name="worldLang" value="GRE"> Greek</label><label><input type="radio" name="worldLang" value=""> No preference</label>
     </div></fieldset>
     <fieldset><legend>Start it in</legend><div class="radios" id="languageYear">
       <label><input type="radio" name="langYear" value="1" checked> Year 1</label><label><input type="radio" name="langYear" value="2"> Year 2</label>
@@ -440,7 +440,7 @@ app.ontoolresult = async (result) => {
     const catalog=catalogue.status==="fulfilled"?catalogue.value:null;
     if(!catalog?.isError&&Array.isArray(catalog?.structuredContent?.majors)) {
       for(const id of ["major2","track2","minor1","minor2","done","next","xfer","hstart","tcore","tcourses"])$(id).value="";$("cert").checked=false;
-      const names={major:"major",track:"track",major2:"major2",track2:"track2",entry_year:"entry_year",math_placement:"math",language:"language",language_year:"language_year",minors:"minors",certificate:"certificate",completed:"completed",transfer_units:"transfer_units",hanover_start:"hanover_start",hanover_start_term:"hanover_start_term",transfer_core:"transfer_core",transfer_courses:"transfer_courses",study_abroad_term:"study_abroad_term",study_abroad_may:"study_abroad_may",early_graduation:"early_graduation"};
+      const names={major:"major",track:"track",major2:"major2",track2:"track2",entry_year:"entry_year",math_placement:"math",language:"language",language_year:"language_year",minors:"minors",certificate:"certificate",completed:"completed",transfer_units:"transfer_units",hanover_start:"hanover_start",hanover_start_term:"hanover_start_term",transfer_core:"transfer_core",transfer_courses:"transfer_courses",study_abroad_term:"study_abroad_term",early_graduation:"early_graduation"};
       const prefills=Object.fromEntries(Object.entries(names).map(([k,v])=>[`prefill_${v}`,a[k]??null]));
       await app.ontoolresult({structuredContent:{...catalog.structuredContent,...prefills,prefill_next:a.next_year&&a.next_term?`${a.next_year}:${a.next_term}`:""}});
       pick("language",a.language||"");pick("languageYear",String(a.language_year||1));root.querySelector(`input[name="lang"][value="${a.hs_language||"none"}"]`).checked=true;
@@ -487,7 +487,7 @@ $("go").addEventListener("click", async () => {
   if (!major) return;
   const m = majors.find((x) => x.id === major);
   const args = {
-    major, study_abroad_term:picked("abroad")||undefined, study_abroad_may:picked("abroad")==="3:Winter", early_graduation:$("early").checked,
+    major, study_abroad_term:picked("abroad")||undefined, early_graduation:$("early").checked,
     entry_year: Number($("term").value),
     math_placement: root.querySelector('input[name="math"]:checked').value,
     hs_language: root.querySelector('input[name="lang"]:checked').value,

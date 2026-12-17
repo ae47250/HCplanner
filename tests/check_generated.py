@@ -218,7 +218,7 @@ def timeline_edges():
            [] if sp==200 and plan.get('checked_by_oracle') and plan.get('tuition_terms') and max(t['year'] for t in plan['terms'])==3 and 'no three-year timetable' in plan['plan_text'] else ['Early tuition plan or horizon wording missing'])
     for name,change,status,words in [
         ('junior-only',{'study_abroad_term':'2:Fall'},400,'junior-year'),
-        ('winter-only',{'study_abroad_may':True},400,'junior Winter'),
+        ('spring',{'study_abroad_term':'3:Spring'},400,'3:Fall or 3:Winter'),
         ('past',{'entry_year':2024,'next_year':3,'next_term':'Winter','study_abroad_term':'3:Fall'},400,'before the next term'),
         ('move-abroad',{'study_abroad_term':'3:Fall','move_course':'ECO 113','move_term':'3:Fall'},422,'reserved for Study abroad'),
         ('move-year4',{'strategy':'early','move_course':'ECO 461','move_term':'4:Winter'},422,'after the one-year-early target'),
@@ -229,7 +229,7 @@ def timeline_edges():
 def timeline_cases(m):
     assert m in SPECS and codes(m), 'C3 source expectations must resolve to a program'
     p=inp(m); baseline_status,baseline=run_plan(**p)
-    for name,choice in [('fall',{'study_abroad_term':'3:Fall'}),('winter-may',{'study_abroad_term':'3:Winter','study_abroad_may':True}),('early',{'early_graduation':True})]:
+    for name,choice in [('fall',{'study_abroad_term':'3:Fall'}),('winter-may',{'study_abroad_term':'3:Winter'}),('early',{'early_graduation':True})]:
         pp={**p,**choice};before=time.monotonic();st,b=run_plan(**pp);elapsed=time.monotonic()-before;bad=[]
         candidate=b.get('early_plan',{}) if name=='early' and st==200 else b
         reason=candidate.get('reason') or candidate.get('error') or ''
