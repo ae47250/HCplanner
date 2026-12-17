@@ -191,7 +191,7 @@ def move_cases(generate_only=False):
         start=time.monotonic();s,v=run_plan(**pp);bad=[];reason=v.get('reason','')
         if s==200:
             if not v.get('checked_by_oracle'):bad.append('Plan lacks independent check')
-        elif s!=422 or not reason or 'no single blocking rule' in reason or not any(w in reason.lower() for w in ('offered','needs','before','after','senior','junior','standing','load','room','term','prerequisite',"isn't in your plan")):bad.append(f'Status {s}: '+str(v.get('error')))
+        elif s!=422 or not reason or 'so no single rule can be named' in reason or not any(w in reason.lower() for w in ('offered','needs','before','after','senior','junior','standing','load','room','term','prerequisite',"isn't in your plan")):bad.append(f'Status {s}: '+str(v.get('error')))
         if v.get('earliest_term'):
             suggestion={**pp,'edits':edits+[{'move_course':c,'move_term':v['earliest_term']}]};ss,vv=run_plan(**suggestion)
             if ss!=200 or not vv.get('checked_by_oracle'):bad.append('Suggested term failed: '+str(vv.get('error')))

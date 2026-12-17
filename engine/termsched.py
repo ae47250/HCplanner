@@ -322,7 +322,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
                         if any((p, c) in methods for p in opts): return f"Methods courses such as {opts[0]} must come before student teaching ({c}), and no later term is left for it."
                         need = opts[0] if len(opts) == 1 else "one of " + ", ".join(opts)
                         other = ", and ".join(f"you kept {p} in {label(fixed[p])}" if baseline.get(p) == fixed[p] else f"you moved {p} to {label(fixed[p])}" for p in opts if p in fixed)
-                        return (f"{c} needs {need} in an earlier term. {(other[0].upper() + other[1:]) if other else 'None can be taken before ' + label(t)}." if c == moved else
+                        return (f"{c} needs {need} in an earlier term. {(other[0].upper() + other[1:]) if other else label(t) + ' is the first term in your plan' if t == start else 'None can be taken before ' + label(t)}." if c == moved else
                                 f"{c} needs {need} earlier. No later term offers {c}.")
                     if remaining != possible[c]: possible[c] = remaining; changed = True
             for c in with_st:
@@ -750,8 +750,8 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
                 except CycleError: ordered_chain = []
                 if ordered_chain and ordered_chain[0] == moved:
                     latest = max(move_slots(ordered_chain[-1], move_targets), default=None)
-                    end = f" (latest allowed term: {label(latest)})" if latest is not None else ""
-                    return None, [f"MOVE: It leaves too little time for the courses that must follow it: {', '.join(ordered_chain[1:])}{end}."]
+                    end = f" {ordered_chain[-1]} can go no later than {label(latest)}." if latest is not None else ""
+                    return None, [f"MOVE: It leaves too little time for the courses that must follow it, one after another: {', '.join(ordered_chain[1:])}.{end}"]
         left = len([t for t in T if t >= start])
         need = sum(uni.values())
         if overload == "tuition" and not move_targets:

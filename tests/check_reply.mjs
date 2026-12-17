@@ -439,18 +439,31 @@ try {
 try{
   const call=async(name,args,url=`http://127.0.0.1:${PORT}/api/mcp`)=>{const req=new Request(url,{method:"POST",headers:{"content-type":"application/json",accept:"application/json, text/event-stream"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/call",params:{name,arguments:args}})});const raw=await (await POST(req)).text();const d=raw.split("\n").filter(l=>l.startsWith("data: ")).map(l=>JSON.parse(l.slice(6))).find(x=>x.result||x.error)||JSON.parse(raw);return d.result||{isError:true,content:[{type:"text",text:"protocol error: "+JSON.stringify(d.error)}]};};
   const said=r=>r.content?.[0]?.text||"";
-  for(const [args,want] of [[{study_abroad_term:"3:Spring"},"Study abroad is a junior-year term: Year 3, Fall or Winter."],[{math_placement:"algebra"},"Math placement must be one of"],[{entry_year:2026.5},"The start year must be a fall such as Fall 2026."],[{hs_language:"lots"},"Years of one language in high school must be"],[{transfer_units:-1},"Other credit can't be less than 0 units."]]){
+  for(const [args,want] of [[{study_abroad_term:"3:Spring"},"Study abroad is a junior-year term: Year 3, Fall or Winter."],[{math_placement:"algebra"},"Math placement must be one of"],[{entry_year:2026.5},"The start year must be a fall such as Fall 2026."],[{hs_language:"lots"},"Years of one language in high school must be"],[{transfer_units:-1},"Other credit can't be less than 0 units."],[{entry_year:0},"The start year must be a fall between 2022 and 2030."]]){
     const r=await call("plan_major",{major:"economics-ba",math_placement:"basic",entry_year:2026,...args});
     if(!r.isError||!said(r).includes(want)||/Input validation error|Invalid arguments/.test(said(r))){console.log(`FAIL  chat value ${JSON.stringify(args)} did not get the planner's reason: ${said(r).slice(0,160)}`);bad++;}
   }
   console.log("PASS  chat values outside a list or range get the planner's plain reason");
+  for(const args of [{entry_year:"2026"},{math_placement:"Calculus"},{language:"French",study_abroad_term:"Winter"}]){
+    const r=await call("plan_major",{major:"economics-ba",math_placement:"basic",entry_year:2026,...args});
+    if(r.isError){console.log(`FAIL  the chat's plain value ${JSON.stringify(args)} was refused: ${said(r).slice(0,160)}`);bad++;}
+  }
+  console.log("PASS  values as a student says them (\"2026\", Calculus, French, Winter) are understood");
   const fake=createServer((q,a)=>{a.writeHead(401,{"content-type":"application/json"});a.end(JSON.stringify({error:{code:"not_authenticated",message:"Authentication Required"}}));});
   await new Promise(r=>fake.listen(0,"127.0.0.1",r));
   const locked=await call("plan_major",{major:"economics-ba",math_placement:"basic",entry_year:2026},`http://127.0.0.1:${fake.address().port}/api/mcp`); fake.close();
   if(typeof said(locked)!=="string"||said(locked)!=="Authentication Required"){console.log("FAIL  an error object did not become a sentence:",JSON.stringify(locked).slice(0,200));bad++;} else console.log("PASS  an error object from the planner becomes a sentence");
   const rank=await call("compare_programs",{rank:"minors",major:"economics-ba",math_placement:"basic",entry_year:2026}), sc=rank.structuredContent||{};
-  const okRank=!rank.isError&&said(rank).length<=2000&&sc.ranked?.length>=5&&sc.ranked.length+sc.refused.length+sc.not_ranked.length===46&&(!sc.not_ranked.length||/Not ranked, because time ran out/.test(said(rank)))&&sc.refused?.some(o=>o.name==="Economics minor"&&/same discipline/.test(o.reason))&&sc.ranked.every((o,i,a)=>!i||a[i-1].free_courses>=o.free_courses)&&sc.ranked.every(o=>["checked","no fit","not checked"].includes(o.term_plan))&&/Economics minor \(The Economics minor is in the same discipline/.test(said(rank));
-  if(!okRank){console.log("FAIL  compare_programs ranking:",said(rank).slice(0,300));bad++;} else console.log(`PASS  compare_programs ranks ${sc.ranked.length} minors, best first, refuses the Economics minor with its reason, ${said(rank).length} characters`);
+  const conds={notError:!rank.isError,short:said(rank).length<=2000,fiveRanked:sc.ranked?.length>=5,all46:(sc.ranked?.length+sc.refused?.length+sc.not_ranked?.length)===46,
+    partialSaid:!sc.not_ranked?.length||/could be counted in time, so this is not a full ranking/.test(said(rank)),econRefused:!!sc.refused?.some(o=>o.name==="Economics minor"&&/same discipline/.test(o.reason)),
+    bestFirst:!!sc.ranked?.filter(o=>!o.at_most).every((o,i,a)=>!i||a[i-1].free_courses>=o.free_courses),upperLast:((n)=>n<0||sc.ranked.slice(n).every(o=>o.at_most))(sc.ranked?.findIndex(o=>o.at_most)??-1),
+    termPlan:!!sc.ranked?.every(o=>["checked","no fit","not checked"].includes(o.term_plan)),reasonShown:/Economics minor\. The Economics minor is in the same discipline/.test(said(rank))};
+  const okRank=Object.values(conds).every(Boolean);
+  if(!okRank){console.log("FAIL  compare_programs ranking, failed checks:",Object.keys(conds).filter(k=>!conds[k]).join(", "));bad++;} else console.log(`PASS  compare_programs ranks ${sc.ranked.length} minors, best first, refuses the Economics minor with its reason, ${said(rank).length} characters`);
+  const nb=await call("compare_programs",{rank:"second_majors",major:"nursing-bs",math_placement:"basic",entry_year:2026});
+  if(!nb.isError||!said(nb).startsWith("A second major is possible only with a Bachelor of Arts major")){console.log("FAIL  second majors for a BS major:",said(nb).slice(0,160));bad++;}
+  const dbl=await call("compare_programs",{rank:"minors",major:"economics-ba",major2:"history-ba",math_placement:"basic",entry_year:2026});
+  if(said(dbl).length>2000){console.log(`FAIL  ranking with two majors is ${said(dbl).length} characters, over the Guide's 2,000`);bad++;}
   const two=await call("compare_programs",{rank:"minors",major:"economics-ba",minors:["history-minor","art-history-minor"],math_placement:"basic",entry_year:2026});
   if(!two.isError||!said(two).startsWith("You already have two minors")){console.log("FAIL  two minors were not stopped:",said(two));bad++;}
 }catch(e){console.log('FAIL Dec 17 chat round:',e.message);bad++;}

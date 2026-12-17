@@ -432,9 +432,11 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if avoid_schedules and plan_rec.get("no_schedule_fit"):
         return 422, {"error": "No different valid term plan was found for this option. The plan already shown is unchanged."}
     if (edits or language_year == 2 or language_year == "2") and plan_rec.get("no_schedule_fit"):
-        reason = plan_rec.get("schedule_failure") or "Several course-offering, prerequisite, class-time or load rules may conflict together; no single blocking rule was identified."
+        reason = plan_rec.get("schedule_failure") or "Several course rules (terms offered, prerequisites, class times or term loads) conflict together, so no single rule can be named."
         earliest_term = None
         suggestion = re.search(r" The earliest term that works is Year ([1-4]) (Fall|Winter|Spring)\.", reason)
+        if suggestion and edits and edits[-1].get("move_course") and baseline.get(edits[-1]["move_course"]) == ":".join(suggestion.groups()):
+            reason = reason.replace(suggestion.group(), " No term before its current one works."); suggestion = None  # no button that moves it where it already is
         if suggestion and _check_suggestion and edits and edits[-1].get("move_course") and baseline.get(edits[-1]["move_course"]) != edits[-1]["move_term"]:
             trial = [*edits[:-1], {**edits[-1], "move_term": ":".join(suggestion.groups())}]
             status, checked = run_plan(**{**request, "edits": trial, "move_course": None, "move_term": None, "replace_course": None, "with_course": None, "_check_move": False, "_check_suggestion": False, "_t0": _t0})

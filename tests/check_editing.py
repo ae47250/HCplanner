@@ -247,13 +247,14 @@ print('PASS absent courses, moved prerequisites and earliest-term replays, place
 for math, code in [('basic', 'MAT 101'), ('basic', 'MAT 113'), ('calc', 'MAT 121')]:
     status, body = run_plan('economics-ba', math=math, move_course=code, move_term='3:Winter')
     assert status == 422 and body['reason'].startswith('It leaves too little time') and body['error'].startswith(f"Can't move {code} to Year 3 Winter."), (status, body)
-    assert 'ECO 213, ECO 214, ECO 461 (latest allowed term: Year 4 Winter)' in body['reason'], body
+    assert 'ECO 213, ECO 214, ECO 461. ECO 461 can go no later than Year 4 Winter.' in body['reason'], body
     assert body['reason'].endswith('Its current term works.'), body
 for math, code, target in [('basic', 'MAT 101', '4:Fall'), ('basic', 'MAT 101', '4:Winter'), ('basic', 'MAT 113', '4:Fall'), ('calc', 'MAT 121', '4:Fall')]:
     status, body = run_plan('economics-ba', math=math, move_course=code, move_term=target)
     assert status == 422 and 'No later term offers' in body['reason'] and not body['reason'].startswith('It leaves too little time'), (status, body)
-    assert suggested(body['reason']), body
-    verify_move(dict(major='economics-ba', math=math), code, suggested(body['reason']))
+    # Dec 17, 2026: when the earliest term that works is the course's own term, the planner says so instead of offering a move to where it already is
+    if "No term before its current one works." in body['reason']: assert not body.get('earliest_term') and not suggested(body['reason']), body
+    else: assert suggested(body['reason']), body; verify_move(dict(major='economics-ba', math=math), code, suggested(body['reason']))
 print('PASS three chain fallbacks and four specific propagated explanations', flush=True)
 
 # Catalogue-backed regressions from the full subject sweep; check the actual API reply.
@@ -302,7 +303,7 @@ def sweep_move(case):
     failure = []
     if status not in (200, 422) and not (status == 400 and code not in catalogue): failure.append(f'unexpected status {status}: {body}')
     if status == 200 and (not body.get('checked_by_oracle') or not any(code in t['courses'] and target == f"{t['year']}:{t['kind'].replace('/May', '')}" for t in body['terms'])): failure.append('accepted move absent from checked plan')
-    if status == 422 and (not reason or 'no single blocking rule' in reason): failure.append('generic reason')
+    if status == 422 and (not reason or 'so no single rule can be named' in reason): failure.append('generic reason')
     replay = suggested(reason)
     if replay:
         try: verify_move(args, code, replay)
