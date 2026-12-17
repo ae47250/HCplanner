@@ -220,6 +220,7 @@ def timeline_cases(m):
         if elapsed>45:bad.append(f'45-second rule: {elapsed:.3f}s')
         elif elapsed>20:print('TIMING','C3:'+m+':'+name,elapsed,flush=True)
         if candidate.get('error'):
+            if 'load limits, prerequisite order, term limits' in reason:bad.append('Broad scheduling fallback is not a specific refusal')
             if st not in (200,422) or not reason or not re.search(r'fixed course sequence|(?:units|course|load|prerequisite|offered|standing|Study abroad|request budget)',reason,re.I) or not re.search(r'\d|Fall|Winter|May|term|fixed course sequence',reason):bad.append(f'Non-specific refusal ({st}): {reason}')
         elif st!=200 or not candidate.get('checked_by_oracle') or not candidate.get('terms') or candidate.get('no_schedule_fit'):bad.append(f'No checked plan or specific refusal ({st}): {reason}')
         else:

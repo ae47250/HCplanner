@@ -402,6 +402,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
                         break
             elif plain.get("error"): reason = plain["error"]
             elif plain.get("no_schedule_fit"): reason = plain.get("schedule_failure") or reason
+        if strategy == "early": reason = reason.replace("four-year", "three-year").replace("four years", "three years")
         return 422, {"error": reason, "reason": reason}
     if avoid_schedules and plan_rec.get("no_schedule_fit"):
         return 422, {"error": "No different valid term plan was found for this option. The plan already shown is unchanged."}

@@ -184,7 +184,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     capacity = sum((1 if terms[t][0] == "Spring/May" else 5.25 if overload else 4) for t in T if t >= start and t not in abroad) + sum(uni[c] for c in courses if xload(c))
     abroad_units = sum(CAP[terms[t][0]][1] for t in abroad)
     if early_graduation and overload == "tuition" and max(sum(uni.values()), total_units - done_units - (0.5 if start > 0 else 0) - abroad_units) > capacity + 1e-6:
-        return None, [f"SCHEDULE: These courses need {max(35, total_units):g} units, but at most {capacity + done_units + (0.5 if start > 0 else 0) + abroad_units:g} fit by May {entry_year + 3}, even with approved overloads. AP, transfer or summer credit could close the gap; otherwise graduate in May {entry_year + 4}."]
+        return None, [f"SCHEDULE: These courses need {max(35, total_units, sum(uni.values()) + done_units + (0.5 if start > 0 else 0) + abroad_units):g} units, but at most {capacity + done_units + (0.5 if start > 0 else 0) + abroad_units:g} fit by May {entry_year + 3}, even with approved overloads. AP, transfer or summer credit could close the gap; otherwise graduate in May {entry_year + 4}."]
     if sum(uni.values()) > capacity + 1e-6:
         return None, [f"SCHEDULE: no four-year placement satisfies the load limits: these courses need {sum(uni.values()):g} units in the {len(terms)-start} terms left, but at most {capacity:g} units fit " + ("even with approved overloads" if overload else "at normal loads") + ", including permitted additional courses. Choose one major or fewer minors, or ask your advisor about summer courses or a later graduation term."]
     P = pulp.LpProblem("terms", pulp.LpMinimize)
@@ -248,6 +248,11 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
                 early[c0, t] = (piece, perm_)
         return True
 
+    if early_graduation or abroad:
+        for c, ps in list(pieces.items()) + list(rpieces.items()):
+            available = {t for q in ps for t in T if allowed(q, t)}
+            if len(ps) > len(available):
+                return None, [f"SCHEDULE: This plan's {c} course sequence needs {len(ps)} separate terms, but only {len(available)} eligible Hanover terms remain by May {entry_year + years}. Choose a later graduation term or ask the department about a shorter approved sequence."]
     for c in courses:
         P += pulp.lpSum(z[c, t] for t in T) == 1
         for t in T:
