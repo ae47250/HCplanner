@@ -364,7 +364,7 @@ async function handle(request) {
         if ([head, ...lines, line, ...tail].join("\n").length > 1850 && lines.length) break;  // the Guide keeps 2,000 characters of an answer for later turns
         lines.push(line); shown += g.rows.length;
       }
-      if (shown < ranked.length) lines.push(`- ${ranked.length - shown} more ${kind} leave fewer classes of your choice (all rows are in the full result).`);
+      if (shown < ranked.length) lines.push(`- ${ranked.length - shown} more ${kind} leave ${ranked[shown].free} or fewer classes of your choice (all rows are in the full result).`);  // a number, so "fewer" isn't read as fewer than the current major
       const out = [head, ...lines, ...tail];
       return text(out.join("\n"), { rank: args.rank, programs_alone_free: alone.free, ranked: [...ranked, ...upper].map(o => ({ name: o.name, free_courses: o.free, units_added: Number((o.units - alone.units).toFixed(2)), at_most: o.atMost, term_plan: o.checked === true ? "checked" : o.checked === false ? "no fit" : "not checked" })), refused: refused.map(o => ({ name: o.name, reason: o.why })), not_ranked: missing.map(o => o.name) });
     });
