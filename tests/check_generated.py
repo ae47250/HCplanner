@@ -218,7 +218,7 @@ def timeline_edges():
            [] if sp==200 and plan.get('checked_by_oracle') and plan.get('tuition_terms') and max(t['year'] for t in plan['terms'])==3 and 'no three-year timetable' in plan['plan_text'] else ['Early tuition plan or horizon wording missing'])
     for name,change,status,words in [
         ('junior-only',{'study_abroad_term':'2:Fall'},400,'junior-year'),
-        ('spring',{'study_abroad_term':'3:Spring'},400,'Year 3 Fall or Year 3 Winter'),
+        ('spring',{'study_abroad_term':'3:Spring'},400,'Year 3, Fall or Winter'),
         ('past',{'entry_year':2024,'next_year':3,'next_term':'Winter','study_abroad_term':'3:Fall'},400,'before the next term'),
         ('move-abroad',{'study_abroad_term':'3:Fall','move_course':'ECO 113','move_term':'3:Fall'},422,'reserved for Study abroad'),
         ('move-year4',{'strategy':'early','move_course':'ECO 461','move_term':'4:Winter'},422,'after the one-year-early target'),

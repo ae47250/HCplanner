@@ -73,7 +73,7 @@ async function tool(args) {
   return data.result;
 }
 const src = readFileSync(new URL("../web/planner-widget.js", import.meta.url), "utf8").split("\n");
-const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v58.html");
+const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v59.html");
 const from = src.findIndex(l => l.startsWith("function esc(")), to = src.findIndex(l => l.startsWith("const app = new App("));
 function formHtml(result, args) {
   const els = {}; const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, classList:{add(){},remove(){}}, addEventListener() {}, querySelectorAll: () => [] });
@@ -435,8 +435,13 @@ try {
   console.log('PASS 50-unit form: capacity reason, alternatives and correct Explore explanation before notes');
 }catch(e){console.log('FAIL 50-unit form:',e.message);bad++;}
 server.kill();
+// Owner rule Dec 17, 2026: notices a student or the chat can see contain no internal codes (field names such as transfer_units, or term codes such as 3:Fall).
+{const fs=await import("node:fs");const bad=[];
+ for(const f of ["api/_common.py","api/plan.py","api/requirements.py"])for(const m of fs.readFileSync(new URL("../"+f,import.meta.url),"utf8").matchAll(/"error":\s*f?"([^"]*)"/g))
+  if(/\b[a-z]+_[a-z_]+\b|\b\d:(?:Fall|Winter|Spring)\b/.test(m[1].replace(/\{[^}]*\}/g,"")))bad.push(`${f}: ${m[1].slice(0,80)}`);
+ if(bad.length){console.log("FAIL  internal codes in notices:\n  "+bad.join("\n  "));bad.length&&bad++;process.exitCode=1;}else console.log("PASS  no internal codes in server notices");}
 // The form shows the certificate as one checkbox, which only works while the data has exactly one certificate.
 import("node:fs").then(fs=>{const n=fs.readdirSync(new URL("../data/2026-27/certificates/",import.meta.url)).filter(f=>f.endsWith(".json")).length;if(n!==1){console.log(`FAIL  ${n} certificates in the data; the form's single certificate checkbox needs a list again`);process.exitCode=1;}});
-if (!formVersionOk) { console.log("FAIL  form version is not planner-v58"); bad++; }
+if (!formVersionOk) { console.log("FAIL  form version is not planner-v59"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
 process.exit(bad ? 1 : 0);

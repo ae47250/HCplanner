@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v58.html";
+const FORM_URI = "ui://hcplanner/planner-v59.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -193,7 +193,7 @@ async function handle(request) {
       description: "Use this when a student asks which courses count for a Hanover Core area, what a course counts for in the Core, or what could replace a Core course. Returns every course that counts for the area in the 2026-27 catalogue, with the other Core areas it covers, its 2026-27 terms and section times, its catalogue offering pattern for later years, prerequisites and restrictions. To check whether a swap keeps a plan valid, use plan_major with replace_course and with_course.",
       inputSchema: z.object({ core_area: z.string().optional().describe("Core area code or name, e.g. RP or Religious Perspectives"), course: z.string().optional().describe("Catalogue course code, e.g. THS 173; give exactly one input") })
     }, async args => {
-      if ((args.core_area !== undefined) === (args.course !== undefined) || !(args.core_area ?? args.course ?? "").trim()) return text("Give exactly one of core_area or course: an area such as RP, or a course such as THS 173, not both.", {}, true);
+      if ((args.core_area !== undefined) === (args.course !== undefined) || !(args.core_area ?? args.course ?? "").trim()) return text("Ask about one Core area (such as RP) or one course (such as THS 173), not both.", {}, true);
       const q = new URLSearchParams(args.core_area !== undefined ? { core_area: args.core_area } : { core_course: args.course });
       const { ok, body } = await getJson(origin, "/api/requirements?" + q);
       if (!ok) return text(body.error, body, true);

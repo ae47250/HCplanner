@@ -3312,7 +3312,7 @@
   },
   "expect": {
    "status": 400,
-   "error_contains": "math must be one of"
+   "error_contains": "Math placement must be one of"
   },
   "source": "api/_common.py lines 126-127 (MATH = basic, precalc, calc)",
   "confidence": "certain",

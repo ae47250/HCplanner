@@ -109,6 +109,11 @@ def add_note(plan_text, heading, text):
             k += 1; ls[i] = re.sub(r"^ \d+\. ", f" {k}. ", l)
     return head + sep + "\n".join(ls) + "\n"
 
+def _term_words(term):
+    year, _, kind = str(term).partition(":")
+    return f"Year {year} {kind}"
+
+
 def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, multi_knowledge=False, entry_year=2026, schedule=True, hs_language=None, minors=None, certificate=None,
              completed=None, transfer_units=0, next_year=None, next_term=None, hanover_start=None, transfer_core=None, transfer_courses=None,
              major2=None, track2=None, _inner=False, _t0=None, language=None, language_year=None, strategy="balanced",
@@ -118,21 +123,21 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     current = None
     _t0 = _t0 or time.time()  # the second (inner) run gets only what is left of the function's 60 seconds (Dec 7 2026, ChatGPT review of PR #2)
     if major not in AUTO:
-        return 400, {"error": f"Unknown major '{major}'. Call the majors list for valid ids."}
+        return 400, {"error": f"There is no major called '{major}' in the 2026-27 catalogue. Choose a major from the list."}
     spec = json.load(open(spec_path(major)))
     tracks = list((spec.get("tracks") or {}).keys())
     if tracks and track not in tracks:
-        return 400, {"error": f"'{major}' has several versions; choose one of: {tracks}", "tracks": tracks}
+        return 400, {"error": f"{spec['name']} has several concentrations (tracks); choose one of: {', '.join(tracks)}.", "tracks": tracks}
     if not tracks:
         track = None
     if math not in MATH:
-        return 400, {"error": f"math must be one of {list(MATH)}"}
+        return 400, {"error": "Math placement must be one of: not taken or not sure, Precalculus, Calculus."}
     if strategy not in ("balanced", "explore", "early"):
-        return 400, {"error": "strategy must be balanced, explore or early"}
+        return 400, {"error": "Choose a plan type: Balanced, Explore the major or One year early."}
     if study_abroad_term not in (None, "", "3:Fall", "3:Winter"):
-        return 400, {"error": "Study abroad can be in Year 3 Fall or Year 3 Winter, the junior-year terms. Spring is not an option: students abroad in Winter stay through that May, which the plan keeps free."}
+        return 400, {"error": "Study abroad is a junior-year term: Year 3, Fall or Winter. Spring is not an option, because students abroad in Winter stay through that May, which the plan keeps free."}
     if type(early_graduation) is not bool:
-        return 400, {"error": "early_graduation must be true or false."}
+        return 400, {"error": "The one-year-early choice must be yes or no."}
     # Owner decision Dec 17, 2026: Hanover students abroad in Winter do not come back for May.
     study_abroad_may = study_abroad_term == "3:Winter"
     abroad = ([6 + ["Fall", "Winter", "Spring"].index(study_abroad_term[2:])] + ([8] if study_abroad_may else [])) if study_abroad_term else []
@@ -141,7 +146,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if language not in (None, "", "FRE", "GER", "SPA", "LAT", "GRE"):
         return 400, {"error": "Choose French, German, Spanish, Latin, Greek, or let the planner choose a language."}
     if language_year not in (None, "", 1, 2, "1", "2"):
-        return 400, {"error": "Language timing must be Year 1 or Year 2."}
+        return 400, {"error": "The language sequence starts in Year 1 or 2."}
     if bool(move_course) != bool(move_term) or bool(replace_course) != bool(with_course) or (move_course and replace_course):
         return 400, {"error": "To edit a plan, give one course and its new term, or one course and its replacement."}
     if edits is not None and not isinstance(edits, list):
@@ -156,11 +161,11 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if any(e.get("replace_course") == e.get("with_course") for e in edits if e.get("replace_course")):
         return 400, {"error": "Choose a different replacement course."}
     if any(e.get("move_term") and (not isinstance(e["move_term"], str) or not re.fullmatch(r"[1-4]:(Fall|Winter|Spring)", e["move_term"])) for e in edits):
-        return 400, {"error": "Choose a term such as 2:Fall, 2:Winter or 2:Spring."}
+        return 400, {"error": "Choose a year and term, such as Year 2 Fall, Winter or Spring."}
     for e in edits:
         t = e.get("move_term")
         if t and (int(t[0]) - 1) * 3 + ["Fall", "Winter", "Spring"].index(t[2:]) in abroad:
-            return 422, {"error": f"{t} is reserved for Study abroad; no Hanover course can be moved there. Choose a Hanover term."}
+            return 422, {"error": f"{_term_words(t)} is set aside for study abroad, so no Hanover course can move there. Choose another term."}
         if t and strategy == "early" and t.startswith("4:"):
             return 422, {"error": "Year 4 is after the one-year-early target. Choose a term through Year 3 May."}
     edited_courses = [c for e in edits for c in (e.get("move_course"), e.get("replace_course"), e.get("with_course")) if c]
@@ -169,7 +174,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         return 400, {"error": "Use a listed Hanover course code such as ECO 113 for an edit."}
     avoid_schedules = [] if avoid_schedules is None else avoid_schedules
     if not isinstance(avoid_schedules, list) or len(avoid_schedules) > 12 or any(not isinstance(row, list) or not 1 <= len(row) <= 80 or any(not isinstance(item, str) or not re.fullmatch(r"[A-Z]{2,5} \d{3}[A-Z]?(?: \(\d+/\d+\))?@[1-4]:(Fall|Winter|Spring)", item) for item in row) for row in [*avoid_schedules, *([] if current_schedule is None else [current_schedule])]):
-        return 400, {"error": "Send up to 12 prior schedules and a current schedule as lists of COURSE@Year:Term."}
+        return 400, {"error": "Send up to 12 prior schedules and the current schedule, each as a list of courses with their terms."}
     if avoid_schedules: current_schedule = None  # Regenerate deliberately chooses a different plan.
     if spec.get("no_term_plan") and any(e.get("move_course") for e in edits):
         reason = f"{spec['name']} follows a fixed course sequence set by the program, so its courses can't be moved here."
@@ -193,13 +198,13 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if replace_course and replace_course == with_course:
         return 400, {"error": "Choose a different replacement course."}
     if move_term and not re.fullmatch(r"[1-4]:(Fall|Winter|Spring)", move_term):
-        return 400, {"error": "Choose a term such as 2:Fall, 2:Winter or 2:Spring."}
+        return 400, {"error": "Choose a year and term, such as Year 2 Fall, Winter or Spring."}
     # a second major (catalogue p.12: up to two Bachelor of Arts majors; rules in data/2026-27/double-majors.json)
     major2 = major2 or None
     spec2 = None
     if major2 is not None:
         if major2 not in AUTO:
-            return 400, {"error": f"Unknown second major '{major2}'. Call the majors list for valid ids."}
+            return 400, {"error": f"There is no second major called '{major2}' in the 2026-27 catalogue. Choose a major from the list."}
         if major2 == major:
             return 400, {"error": "The second major is the same as the first. Choose a different one, or leave it empty."}
         if not (major.endswith("-ba") and major2.endswith("-ba")):
@@ -208,7 +213,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         spec2 = json.load(open(spec_path(major2)))
         tracks2 = list((spec2.get("tracks") or {}).keys())
         if tracks2 and track2 not in tracks2:
-            return 400, {"error": f"The second major '{major2}' has several versions; choose one of: {tracks2}", "tracks2": tracks2}
+            return 400, {"error": f"The second major, {spec2['name']}, has several concentrations (tracks); choose one of: {', '.join(tracks2)}.", "tracks2": tracks2}
         if not tracks2: track2 = None
         if any(set(b["majors"]) == {major, major2} for b in DOUBLE["barred_pairs"]):
             return 400, {"error": "The catalogue does not allow a Biochemistry major together with a Chemistry or Biology major (catalogue p.65). Choose a different second major for Biochemistry, or take Chemistry or Biology without Biochemistry."}
@@ -220,9 +225,9 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     try:
         entry_year = int(entry_year)
     except (TypeError, ValueError):
-        return 400, {"error": "entry_year must be a year such as 2026"}
+        return 400, {"error": "The start year must be a fall such as Fall 2026."}
     if not 2022 <= entry_year <= 2030:
-        return 400, {"error": "entry_year must be between 2022 and 2030"}
+        return 400, {"error": "The start year must be a fall between 2022 and 2030."}
     if isinstance(minors, str): minors = [minors]
     minors = [m for m in (minors or []) if m]
     if len(minors) > 2:
@@ -231,7 +236,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         return 400, {"error": "The same minor was chosen twice."}
     for mn in minors:
         if mn not in MINORS:
-            return 400, {"error": f"Unknown minor '{mn}'. Valid minors: {sorted(MINORS)}"}
+            return 400, {"error": f"There is no minor called '{mn}' in the 2026-27 catalogue. Choose a minor from the list."}
         d = json.load(open(MINORS[mn]))
         if major2 in d.get("not_with_majors", []):
             return 400, {"error": f"The {d['name']} minor cannot go with the second major (same discipline, or a rule in the catalogue). Choose a different minor."}
@@ -241,7 +246,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
             return 400, {"error": f"The {d['name']} minor is in the same discipline as this major. The catalogue says: \"A student may not elect a minor in the discipline in which he or she is majoring.\" (p.12)"}
     certificate = certificate or None
     if certificate is not None and certificate not in CERTS:
-        return 400, {"error": f"Unknown certificate '{certificate}'. Valid certificates: {sorted(CERTS)}"}
+        return 400, {"error": f"Unknown certificate '{certificate}'. Choose the certificate from the list."}
     # a student who has already started: completed (or in-progress) courses, other accepted credit, and the next term to plan
     done = parse_courses(completed)
     for e in edits:
@@ -250,55 +255,55 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         if set(pair["courses"]) <= set(done): return 400, {"error": f"{' and '.join(pair['courses'])} are the same course; list it once."}
     bad = [c for c in done if not CODE.match(c)]
     if bad:
-        return 400, {"error": f"These are not course codes like ECO 113: {bad}. Enter credit with no Hanover course number as transfer_units."}
+        return 400, {"error": f"These are not course codes like ECO 113: {', '.join(bad)}. Enter credit with no Hanover course number as other credit, in units."}
     try:
         transfer_units = float(transfer_units or 0)
     except (TypeError, ValueError):
-        return 400, {"error": "transfer_units must be a number of course units, such as 2 or 1.5"}
+        return 400, {"error": "Other credit must be a number of course units, such as 2 or 1.5."}
     # transfer students: Core areas their accepted transfer credit fills (1 unit each), which completed courses were taken
     # elsewhere (for the half-at-Hanover rule), and the fall they first enrolled at Hanover (their catalogue year)
     tcore = [a.strip().upper() for a in (transfer_core if isinstance(transfer_core, list) else str(transfer_core or "").split(",")) if a.strip()]
     badc = [a for a in tcore if a not in CORE_CODES]
     if badc:
-        return 400, {"error": f"transfer_core: {badc} are not Hanover Core area codes. Use {sorted(CORE_CODES)} (catalogue PDF p.28), one per unit of transfer credit."}
+        return 400, {"error": f"These are not Hanover Core area codes: {', '.join(badc)}. Use {', '.join(sorted(CORE_CODES))} (catalogue PDF p.28), one per unit of transferred credit."}
     tcourses = list(dict.fromkeys(parse_courses(transfer_courses)))
     if [c for c in tcourses if c not in done]:
-        return 400, {"error": f"transfer_courses: {[c for c in tcourses if c not in done]} must also be in the completed list (enter each as the Hanover course it was accepted as)."}
+        return 400, {"error": f"These transferred courses must also be in the list of completed courses (enter each as the Hanover course it was accepted as): {', '.join(c for c in tcourses if c not in done)}."}
     # named courses taken elsewhere count too (Dec 5 2026, ChatGPT review: 12 units plus 8 named courses left 15.25 at Hanover)
     _cu = json.load(open(os.path.join(ROOT, "data/2026-27/catalogue-courses.json")))
     away = transfer_units + len(tcore) + sum((_cu.get(c) or {}).get("units", 1.0) for c in tcourses)
     if not 0 <= away <= 18:
-        return 400, {"error": f"Credit from other schools comes to {away:g} units (transfer_units, transfer_core and transfer_courses together); at most 18 can count, because Hanover requires at least 17 of the 35 units to be earned at Hanover (catalogue p.7)"}
+        return 400, {"error": f"Credit from other schools comes to {away:g} units (other credit, transferred Core areas and transferred courses together); at most 18 can count, because Hanover requires at least 17 of the 35 units to be earned at Hanover (catalogue p.7)"}
     try:
         hanover_start = int(hanover_start) if hanover_start not in (None, "") else entry_year
     except (TypeError, ValueError):
-        return 400, {"error": "hanover_start must be the fall the student first enrolled at Hanover, such as 2026"}
-    if hanover_start_term not in ("Fall", "Winter"): return 400, {"error": "First term at Hanover must be Fall or Winter; keep hanover_start as the fall year of that academic year."}
+        return 400, {"error": "The first fall at Hanover must be a year such as 2026."}
+    if hanover_start_term not in ("Fall", "Winter"): return 400, {"error": "The first term at Hanover must be Fall or Winter. Give the fall of that school year as the first fall at Hanover."}
     if not entry_year <= hanover_start <= entry_year + 3:
-        return 400, {"error": f"hanover_start ({hanover_start}) must be between the fall the student started college ({entry_year}) and three years later."}
+        return 400, {"error": f"The first fall at Hanover ({hanover_start}) must be between the fall the student started college ({entry_year}) and three years later."}
     if next_year is None and next_term is None and not done and not transfer_units and not tcore:
         start = "1:Fall"
     else:
         try:
             ny = int(next_year or 1)
         except (TypeError, ValueError):
-            return 400, {"error": "next_year must be 1, 2, 3 or 4"}
+            return 400, {"error": "The next term to plan must be in Year 1, 2, 3 or 4."}
         nt = TERMS.get(str(next_term or "fall").strip().lower())
         if ny not in (1, 2, 3, 4) or not nt:
-            return 400, {"error": "The next term to plan needs next_year 1-4 and next_term Fall, Winter or Spring"}
+            return 400, {"error": "The next term to plan needs a year (1 to 4) and a term: Fall, Winter or Spring."}
         start = f"{ny}:{nt}"
     if entry_year < 2026:  # a student already at Hanover: the next term to plan must be in 2026-27 or later
         if start == "1:Fall":
-            return 400, {"error": f"A student who started in Fall {entry_year} has already begun: give the next term to plan (next_year and next_term) and the courses completed."}
+            return 400, {"error": f"A student who started in Fall {entry_year} has already begun: give the next term to plan and the courses completed."}
         if entry_year + int(start.split(":")[0]) - 1 < 2026:
             return 400, {"error": f"Year {start.split(':')[0]} of a Fall {entry_year} start is before 2026-27, so it has passed. Choose the next term the student has not started."}
     if (entry_year + int(start.split(":")[0]) - 1, {"Fall":0,"Winter":1,"Spring":2}[start.split(":")[1]]) < (hanover_start, 1 if hanover_start_term == "Winter" else 0):
-        return 400, {"error": "hanover_start cannot be later than the next term to plan."}
+        return 400, {"error": "The first term at Hanover cannot be later than the next term to plan."}
     if strategy == "explore" and int(start.split(":")[0]) >= 3:
         return 422, {"error": "Explore the Major is for a student planning from Year 1 or 2; use Balanced for the remaining years."}
     start_index = (int(start[0]) - 1) * 3 + ["Fall", "Winter", "Spring"].index(start[2:])
     if abroad and min(abroad) < start_index:
-        return 400, {"error": f"Study abroad in {study_abroad_term} is before the next term to plan ({start}). Choose a junior-year term still ahead."}
+        return 400, {"error": f"Study abroad in {_term_words(study_abroad_term)} is before the next term to plan ({_term_words(start)}). Choose a junior-year term still ahead."}
     # Owner decision Dec 17, 2026: transfer students may ask for the one-year-early plan too.
     early_reason = "One Year Early is available through junior standing. This senior request will use the standard graduation timeline." if start_index >= 9 else None
     if strategy == "early" and early_reason: return 422, {"error": early_reason}

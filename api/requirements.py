@@ -53,7 +53,7 @@ def sections(sched, code):
 CORE_NAMES = dict(zip("LA HS PP RP SM SL WL W1 W2 S CP QL HW".split(), ["Literary and Artistic Perspectives", "Historical and Social Perspectives", "Philosophical Perspectives", "Religious Perspectives", "Scientific, Mathematical and Algorithmic Methods", "Scientific, Mathematical and Algorithmic Methods", "World Languages", "Writing 1", "Writing 2", "Speaking", "Cultural Perspectives", "Quantitative Literacy", "Health and Wellness"]))
 def core_lookup(area=None, course=None):
     if (area is None) == (course is None) or not str(area if area is not None else course).strip():
-        return {"error": "Give exactly one of core_area or course: an area such as RP, or a course such as THS 173, not both."}
+        return {"error": "Ask about one Core area (such as RP) or one course (such as THS 173), not both."}
     core, catalogue = load("core-map"), load("catalogue-courses")
     courses = core["courses"]; course = re.sub(r"\s+", " ", course.strip().upper()) if course is not None else None
     valid = "; ".join(f"{k} {v}" for k, v in CORE_NAMES.items())
@@ -112,7 +112,7 @@ def course_facts(codes):
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):
         q = {k: v[0] for k, v in parse_qs(urlparse(self.path).query, keep_blank_values=True).items()}
-        body = course_facts(q["course_info"]) if "course_info" in q else core_lookup(q.get("core_area"), q.get("core_course")) if "core_area" in q or "core_course" in q else find(q.get("program", ""), q.get("track")) if q.get("program") else {"error": "Say which program, e.g. program=Economics minor"}
+        body = course_facts(q["course_info"]) if "course_info" in q else core_lookup(q.get("core_area"), q.get("core_course")) if "core_area" in q or "core_course" in q else find(q.get("program", ""), q.get("track")) if q.get("program") else {"error": "Say which program, such as the Economics minor."}
         data = json.dumps(body).encode()
         self.send_response(400 if "error" in body else 200)
         self.send_header("content-type", "application/json")

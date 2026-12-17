@@ -248,7 +248,7 @@
   },
   "expect": {
    "status": 400,
-   "error_contains": "transfer_units must be a number"
+   "error_contains": "Other credit must be a number"
   },
   "source": "api/_common.py:211-214",
   "confidence": "certain",
@@ -863,7 +863,7 @@
   },
   "expect": {
    "status": 400,
-   "error_contains": "hanover_start"
+   "error_contains": "cannot be later than the next term to plan"
   },
   "source": "api/_common.py:233-234 checks only entry_year <= hanover_start <= entry_year+3; data/2026-27/catalogue-2026-27.txt:1304 (Hanover terms start at matriculation)",
   "confidence": "inferred",
@@ -1004,7 +1004,7 @@
   },
   "expect": {
    "status": 400,
-   "error_contains": "hanover_start (2024)"
+   "error_contains": "first fall at Hanover (2024)"
   },
   "source": "api/_common.py:233-234",
   "confidence": "certain",
@@ -1032,7 +1032,7 @@
   },
   "expect": {
    "status": 400,
-   "error_contains": "hanover_start must be the fall"
+   "error_contains": "The first fall at Hanover must be"
   },
   "source": "api/_common.py:229-232",
   "confidence": "certain",
@@ -1312,7 +1312,7 @@
   },
   "expect": {
    "status": 400,
-   "error_contains": "next_year 1-4"
+   "error_contains": "a year (1 to 4)"
   },
   "source": "api/_common.py:243-244",
   "confidence": "certain",
@@ -1339,7 +1339,7 @@
   },
   "expect": {
    "status": 400,
-   "error_contains": "next_year must be 1, 2, 3 or 4"
+   "error_contains": "must be in Year 1, 2, 3 or 4"
   },
   "source": "api/_common.py:238-241",
   "confidence": "certain",
@@ -4332,7 +4332,7 @@
   },
   "expect": {
    "status": 400,
-   "error_contains": "Choose a term such as 2:Fall"
+   "error_contains": "Choose a year and term, such as Year 2 Fall"
   },
   "source": "api/_common.py:147-148,158-159",
   "confidence": "certain",
