@@ -87,18 +87,9 @@ def core_lookup(area=None, course=None):
     return {"course": course, "areas": selected, "area_names": {a: CORE_NAMES[a] for a in selected}, "rule": core["meta"]["rule"],
             "schedule_status": sched["_final"], "courses": sorted(rows, key=lambda c: (not c["terms_2026_27"], c["level"], c["code"]))}
 
-# Course descriptions as scripts/build-core-map.py reads them: "CODE Title - description" up to the paragraph end, or the
-# short form "CODE. Title. .25 unit." The page is the "## PDF page N" heading above the entry.
-def _descriptions():
-    out, page = {}, None
-    lines = open(os.path.join(ROOT, "data/2026-27/catalogue-2026-27.md")).read().split("\n")
-    for i, l in enumerate(lines):
-        m = re.match(r"^## PDF page (\d+)", l)
-        if m: page = int(m[1]); continue
-        m = re.match(r"^([A-Z]{2,4} \d{3}[A-Z]?) [^\n]*? - (.+)$", l) or re.match(r"^([A-Z]{2,4} \d{3}[A-Z]?)\. [^.]+\. ((?:0?\.\d+|\d) units?\..*)$", l)
-        if m and m[1] not in out: out[m[1]] = {"description": " ".join(m[2].split()), "page": page}
-    return out
-DESCRIPTIONS = _descriptions()
+# Descriptions and pages, built by scripts/build-descriptions.py from the catalogue text. The server function is not given the
+# catalogue text files (vercel.json excludeFiles), so it reads this small file instead.
+DESCRIPTIONS = load("course-descriptions")
 
 def course_facts(codes):
     """Catalogue title, description and page, and who teaches each section and when: 2026-27 sections with days and times, and

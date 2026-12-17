@@ -25,3 +25,17 @@ assert 'ECO 999' not in cat and 'not in the 2026-27 catalogue' in core_lookup(co
 assert 'ECO 221' in cat and not core.get('ECO 221',{}).get('areas') and 'ECO 113' in core_lookup(course='ECO 221')['error']
 for args in [(None,None),('RP','THS 173'),('',None)]: assert 'Give exactly one' in core_lookup(*args)['error']
 print('PASS Core lookup: RP 20/9, course and area aliases, QL/W1/WL, clock times, prerequisites and actionable errors')
+# The live server function is not given the files vercel.json excludes; a lookup that reads one fails for every request
+# (Dec 16 2026: course_info read catalogue-2026-27.md and took the whole /api/requirements down). Import it without them.
+import os, subprocess, shutil, tempfile, fnmatch
+ex = json.load(open('vercel.json'))['functions']['api/requirements.py']['excludeFiles'].strip('{}').split(',')
+with tempfile.TemporaryDirectory() as tmp:
+    for root, dirs, files in os.walk('.'):
+        dirs[:] = [d for d in dirs if d not in ('.git', 'node_modules')]
+        for f in files:
+            rel = os.path.relpath(os.path.join(root, f))
+            if not any(fnmatch.fnmatch(rel, pat) for pat in ex):
+                os.makedirs(os.path.join(tmp, os.path.dirname(rel)), exist_ok=True); shutil.copy(rel, os.path.join(tmp, rel))
+    out = subprocess.run([sys.executable, '-c', 'import sys; sys.path.insert(0, "api"); import requirements as r; assert r.course_facts("ECO 213")["courses"][0]["description"]; assert r.core_lookup("RP")["courses"]'], cwd=tmp, capture_output=True, text=True)
+    assert out.returncode == 0, 'requirements.py needs a file the live server does not get: ' + out.stderr[-400:]
+print('PASS requirements lookup runs with only the files the live server gets')
