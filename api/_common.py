@@ -299,8 +299,8 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     start_index = (int(start[0]) - 1) * 3 + ["Fall", "Winter", "Spring"].index(start[2:])
     if abroad and min(abroad) < start_index:
         return 400, {"error": f"Study abroad in {study_abroad_term} is before the next term to plan ({start}). Choose a junior-year term still ahead."}
-    early_reason = ("One Year Early is not available to transfer students. This request will use the standard graduation timeline." if tcore or tcourses or hanover_start > entry_year else
-                    "One Year Early is available through junior standing. This senior request will use the standard graduation timeline." if start_index >= 9 else None)
+    # Owner decision Dec 17, 2026: transfer students may ask for the one-year-early plan too.
+    early_reason = "One Year Early is available through junior standing. This senior request will use the standard graduation timeline." if start_index >= 9 else None
     if strategy == "early" and early_reason: return 422, {"error": early_reason}
     cmd = [sys.executable, "engine/optimize.py", spec_path(major), f"--math={math}", f"--entry-year={entry_year}"] + [f"--minor={MINORS[m]}" for m in minors]
     if done: cmd.append("--done=" + ",".join(done))

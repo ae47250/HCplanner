@@ -141,12 +141,12 @@ let majors = [];
 function timelineChoices() {
   $("abroadMayBox").hidden=$("abroad").value!=="3:Winter";
   if($("abroadMayBox").hidden)$("abroadMay").checked=false;
-  $("earlyBox").hidden=majors.some(m=>m.id===$("major").value&&m.no_term_plan)||!!$("tcore").value.trim()||!!$("tcourses").value.trim()||Number($("hstart").value)>Number($("term").value)||$("next").value.startsWith("4:");
+  $("earlyBox").hidden=majors.some(m=>m.id===$("major").value&&m.no_term_plan)||$("next").value.startsWith("4:");
   if($("earlyBox").hidden)$("early").checked=false;
   $("earlyLabel").textContent=$("next").value.startsWith("3:")?"I’d like to graduate next year":"Graduate one year early";
   $("earlyTargets").textContent=`Standard target: May ${Number($("term").value)+4}. One-year-early target: May ${Number($("term").value)+3}.`;
 }
-for(const id of ["abroad","term","next","hstart","tcore","tcourses"])$(id).addEventListener("input",timelineChoices);
+for(const id of ["abroad","term","next"])$(id).addEventListener("input",timelineChoices);
 timelineChoices();
 let prefill = "";
 let prefillTrack = "";
