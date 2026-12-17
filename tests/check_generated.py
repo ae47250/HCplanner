@@ -220,7 +220,7 @@ def timeline_edges():
         ('junior-only',{'study_abroad_term':'2:Fall'},400,'junior-year'),
         ('spring',{'study_abroad_term':'3:Spring'},400,'Year 3, Fall or Winter'),
         ('past',{'entry_year':2024,'next_year':3,'next_term':'Winter','study_abroad_term':'3:Fall'},400,'before the next term'),
-        ('move-abroad',{'study_abroad_term':'3:Fall','move_course':'ECO 113','move_term':'3:Fall'},422,'reserved for Study abroad'),
+        ('move-abroad',{'study_abroad_term':'3:Fall','move_course':'ECO 113','move_term':'3:Fall'},422,'set aside for study abroad'),
         ('move-year4',{'strategy':'early','move_course':'ECO 461','move_term':'4:Winter'},422,'after the one-year-early target'),
     ]:
         p={**base,**change};st,b=run_plan(**p);message=(b.get('early_plan') or b).get('error','')
