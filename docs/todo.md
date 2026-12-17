@@ -7,14 +7,15 @@ Full earlier detail of every item, and all finished work: docs/done.md.
 ## Now
 
 - **Released Dec 16, 2026:** Round 4 (PR #60, form v49) and the last small round (PR #67, form v50: Registrar line moved to the end of the chat reply, "Change your choices" clears the chat's old plan, thin outline on the economics guide). Both checked live; ChatGPT tools refreshed.
-- **Waiting on Agust:** merge the explore-round pull request; ask the Engineering Director question 52 (H); the minor form and 8 culminating courses (AE).
+- **Waiting on Agust:** ask the Engineering Director question 52 (H); the minor form and 8 culminating courses (AE).
+- **Dec 16, 2026, evening:** the explore-round pull request is merged (#69). Vercel now builds only `main` (`vercel.json`, PR #74): work branches get no preview build, because previews used up the 100-a-day free limit. A branch made before PR #74 (codex/ep2) keeps getting previews until it is updated from `main`.
 - **Next:** EP2 (Codex prompt given Dec 16), then the Vice Provost sample (P).
 
 ## Open
 
 | # | Item | Who | Status |
 |---|---|---|---|
-| AI | Branch cleanup: after the explore-round pull request merges, delete branches claude/explore-round, claude/ep1, claude/ep1-fix and claude/todo-ep1. Every other branch was deleted by Dec 16, 2026 (checked on GitHub). Turning on "Automatically delete head branches" in this repository's settings ends this item for good, as in EconPlanner. | Agust | Open |
+| AI | Branch cleanup. Dec 16, 2026 (checked on GitHub): claude/explore-round, claude/ep1, claude/ep1-fix and claude/todo-ep1 are deleted. Left: codex/ep2 (open pull request #73) and each new merged branch until the owner deletes it. Turning on "Automatically delete head branches" in this repository's settings ends this item for good, as in EconPlanner. | Agust | Open |
 | P | Printed HCplanner sample for the Vice Provost meeting (the PDF-matches-card check is done: form and print must now be identical, PR #60) | Claude | Open |
 | 16R | Ask the Registrar: does MAT 113 count in Economics' 7 courses of its own? (not yet in docs/registrar-questions.md) | Agust (Registrar) | Open |
 | H | Engineering BS: language pair stays in Year 2 (class times clash with MAT 122 and PHY 186) | Agust asks the Engineering Director (question 52 in docs/registrar-questions.md) | Decided Dec 16 (Agust): leave the planner as is; waiting on the Director |
