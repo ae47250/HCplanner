@@ -94,13 +94,11 @@ body { margin:0; color:#19232d; background:#f4f6f8; font:16px/1.5 system-ui,-app
  .plan .schedule th:first-child { width:auto; margin-top:14px; } .plan .calendar { display:inline; margin-left:8px; }
 }
 
-.plan .next-step { border:1px solid #8a99a7; background:#f4f6f8; padding:8px 10px; }
 .plan .catalogue { font-size:12px; line-height:1.4; }
 .plan .summary { margin:10px 0; }
 .document { width:100%; max-width:100%; color:#19232d; font:10pt/1.3 system-ui; background:white; }
 .document .plan { display:block; width:100%; max-width:none; margin:0; padding:0; }
 .document .plan-main { font-size:9pt; line-height:1.2; }
-.document .next-step { padding:4pt 6pt; }
 .document h1 { font-size:17pt; } .document h2 { font-size:14pt; font-weight:800; margin:8pt 0 4pt; }
 .document h3 { font-size:11pt; font-weight:700; margin:7pt 0 4pt; } .plan h4 { font-size:10pt; font-weight:600; margin:5pt 0 3pt; }
 .document p,.document .summary { margin:2pt 0; } .document .meta,.document .muted,.document .eyebrow,.document .key { font-size:8pt; }
@@ -226,12 +224,11 @@ function noteGroups(planText) {
 `;
  const programName=p=>p.name.split(" - ")[0].replace(/ \([^)]*\)/g,"").replace(/ (major|minor|certificate)$/i,"")+(p.role.startsWith("Mi")?" minor":p.role==="CT"?" certificate":" major");
  const programList=ps=>ps.map(p=>`<div class="program-block"><h3>${esc(p.role)} · ${esc(programName(p))}</h3>${groups(p.groups)}</div>`).join("");
- const nextNote=ns.find(n=>/^Next registration:/i.test(n));
  const registrar=ns.findIndex(n=>/^Ask the Registrar:/.test(n))+1;
  const yearly=[1,2,3,4].map(y=>rows.filter(t=>t.year===y).flatMap(t=>t.courses).reduce((sum,c)=>{const base=c.replace(/ \(\d+\/\d+\)$/,""), part=c.match(/ \(\d+\/(\d+)\)$/);return sum+([...(roles[base]||[])].some(r=>/^M/.test(r))?(d.course_units?.[base]??1)/(part&&/ 9\d\d$/.test(base)?Number(part[1]):1):0);},0));
  return `<article class="plan${editable?" editable":""}"><section class="plan-main"><header><div class="eyebrow">HANOVER COLLEGE · YOUR COURSE PLAN${d.strategy?` · ${d.strategy==="early"?"ONE YEAR EARLY":d.strategy==="explore"?"EXPLORE THE MAJOR":"BALANCED"}`:""}</div><h1>${[`${esc(d.name)}`,...(d.major2_name?[esc(d.major2_name)]:[]),...(d.minor_names||[]).map(n=>esc(n)+" minor"),...(d.certificate_name?[esc(d.certificate_name)]:[])].join(" + ")}</h1>${[d.track,d.track2].filter(Boolean).length?`<p class="meta">${[d.track,d.track2].filter(Boolean).map(esc).join(" · ")}</p>`:""}</header>
  <p class="summary"><b>Planned: ${rows.length?Number((Number(d.units_used)+count).toFixed(2)):d.units_used} units</b> (35 needed) · ${upper?"Up to ":""}${count} class${count===1?"":"es"} of your choice</p>
- <div class="next-step"><b>Your next step</b><p>${esc(nextNote?nextNote:"Take this plan to your advisor before you register.")}${registrar?` Open question for the Registrar: see note ${registrar}.`:""}</p></div>
+ ${registrar?`<p>Open question for the Registrar: see note ${registrar}.</p>`:""}
  <p><b>Planning guide, not an official degree audit</b>${d.prepared?` · Prepared ${esc(d.prepared)}`:""} · Starts Fall ${esc(args.entry_year||2026)} · 2026–27 catalogue</p>
  <p>Student: ____________ &nbsp; Advisor: ____________ &nbsp; Date: ____________</p>
  <div class="legend" aria-label="Course color and label key">${programs.map(p=>`<span class="key ${p.role.toLowerCase()}"><b>${p.role}</b> ${esc(programName(p))}</span>`).join("")}<span class="key c"><b>C</b> Hanover Core</span><span class="key f"><b>F</b> Other course</span><span class="muted">Split colour: counts for more than one</span></div>

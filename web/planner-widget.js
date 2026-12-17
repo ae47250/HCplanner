@@ -13,6 +13,10 @@ const css = `
   .hint { font-weight: 400; font-size: 13px; opacity: .72; }
   select, textarea, input[type=number], input[type=text] { width: 100%; padding: 7px 8px; font: inherit; border-radius: 8px; border: 1px solid rgba(128,128,128,.5); background: transparent; color: inherit; }
   option { color: #000; }
+  .pair { display:flex; flex-wrap:wrap; gap:0 20px; }
+  .pair .radios label { margin-right:10px; }
+  .pair fieldset, fieldset.plain { border:0; margin:0; padding:0; }
+  .pair legend, fieldset.plain legend { font-weight:600; margin:12px 0 4px; padding:0; }
   .radios label { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; margin: 2px 14px 2px 0; }
   button { margin-top: 14px; padding: 9px 16px; font: inherit; font-weight: 600; border: 0; border-radius: 999px; background: #0b6b3a; color: #fff; cursor: pointer; }
   button:disabled { opacity: .5; cursor: default; }
@@ -61,9 +65,9 @@ root.className = "wrap";
 root.innerHTML = `
   <h2>HC - Planner</h2>
   <p class="formpart">See a four-year plan for one Hanover major (or two), up to two minors, and the Hanover Core (the classes every Hanover student takes), and how many classes you get to pick yourself.</p>
-  <p class="muted formpart">You need at least 35 course units to graduate. Your major and the Core use some. The rest are your choice. Already at Hanover, or have AP or dual credit? Open part 3.</p>
+  <p class="muted formpart">You need at least 35 course units to graduate. Your major and the Core use some. The rest are your choice. Already at Hanover, or have AP or dual credit? Open that part of the form below.</p>
   <div class="formpart">
-  <fieldset class="group"><legend>1 · Your program</legend>
+  <fieldset class="group"><legend>Your program</legend>
   <label for="term">Which fall did you (or will you) start?</label>
   <select id="term">
     <option value="2022">Fall 2022</option><option value="2023">Fall 2023</option><option value="2024">Fall 2024</option><option value="2025">Fall 2025</option>
@@ -90,7 +94,7 @@ root.innerHTML = `
     <label><input type="checkbox" id="cert"><span id="certName"></span> <span class="hint">(optional; needs acceptance into the program)</span></label>
   </div>
   </fieldset>
-  <fieldset class="group"><legend>2 · Math and language</legend>
+  <fieldset class="group"><legend>Math and language</legend>
   <label>Math placement level <span class="hint">(from the placement test; changes which math classes are in the plan)</span></label>
   <div class="radios">
     <label><input type="radio" name="math" value="basic" checked> I haven't taken it / not sure</label>
@@ -103,14 +107,16 @@ root.innerHTML = `
     <label><input type="radio" name="lang" value="some"> 2 years</label>
     <label><input type="radio" name="lang" value="three_plus"> 3 or more years</label>
   </div>
-  <div class="fields">
-    <label for="language">World Language</label>
-    <select id="language"><option value="SPA" selected>Spanish (suggested)</option><option value="FRE">French</option><option value="GER">German</option><option value="LAT">Latin</option><option value="GRE">Greek</option><option value="">Let the planner choose</option></select>
-    <label for="languageYear">When to take the beginning language sequence</label>
-    <select id="languageYear"><option value="1">Year 1</option><option value="2">Year 2</option></select>
+  <div class="pair">
+    <fieldset><legend>World language</legend><div class="radios" id="language">
+      <label><input type="radio" name="worldLang" value="SPA" checked> Spanish (suggested)</label><label><input type="radio" name="worldLang" value="FRE"> French</label><label><input type="radio" name="worldLang" value="GER"> German</label><label><input type="radio" name="worldLang" value="LAT"> Latin</label><label><input type="radio" name="worldLang" value="GRE"> Greek</label><label><input type="radio" name="worldLang" value=""> No preference</label>
+    </div></fieldset>
+    <fieldset><legend>Start it in</legend><div class="radios" id="languageYear">
+      <label><input type="radio" name="langYear" value="1" checked> Year 1</label><label><input type="radio" name="langYear" value="2"> Year 2</label>
+    </div></fieldset>
   </div>
   </fieldset>
-  <details class="group" id="creditbox"><summary>3 · Already at Hanover, or have AP or transfer credit?</summary>
+  <details class="group" id="creditbox"><summary>Already at Hanover, or have AP or transfer credit?</summary>
   <label for="next">Already started at Hanover? <span class="hint">(choose the next term you have not started)</span></label>
   <select id="next">
     <option value="">Not started yet</option>
@@ -134,9 +140,10 @@ root.innerHTML = `
   <input id="tcourses" type="text" maxlength="600" placeholder="ECO 113, PSY 111">
   </details>
   </details>
-  <fieldset class="group"><legend>4 · Timeline <span class="hint">(optional)</span></legend>
-  <label for="abroad">Study abroad (Year 3)</label><select id="abroad"><option value="">None</option><option value="3:Fall">Fall</option><option value="3:Winter">Winter</option><option value="3:Spring">Spring (May)</option></select>
-  <label id="abroadMayBox" hidden><input type="checkbox" id="abroadMay">Keep the following May free</label>
+  <fieldset class="group"><legend>Timeline <span class="hint">(optional)</span></legend>
+  <fieldset class="plain"><legend>Study abroad in Year 3</legend><div class="radios" id="abroad">
+    <label><input type="radio" name="abroad" value="" checked> None</label><label><input type="radio" name="abroad" value="3:Fall"> Fall</label><label><input type="radio" name="abroad" value="3:Winter"> Winter <span class="hint">(and that May)</span></label>
+  </div></fieldset>
   <div id="earlyBox"><label><input type="checkbox" id="early"><span id="earlyLabel">Graduate one year early</span></label><p id="earlyTargets" class="hint"></p></div>
   </fieldset>
   <button id="go" disabled>Show my plan</button> <span id="goHint" class="hint" hidden>Choose a concentration above to continue.</span>
@@ -148,9 +155,9 @@ document.body.append(root);
 
 const $ = (id) => root.querySelector("#" + id);
 let majors = [];
+const picked = (id) => root.querySelector(`#${id} input:checked`)?.value ?? "";
+const pick = (id, value) => { const b = root.querySelector(`#${id} input[value="${value}"]`); if (b) b.checked = true; };
 function timelineChoices() {
-  $("abroadMayBox").hidden=$("abroad").value!=="3:Winter";
-  if($("abroadMayBox").hidden)$("abroadMay").checked=false;
   $("earlyBox").hidden=majors.some(m=>m.id===$("major").value&&m.no_term_plan)||$("next").value.startsWith("4:");
   if($("earlyBox").hidden)$("early").checked=false;
   $("earlyLabel").textContent=$("next").value.startsWith("3:")?"I’d like to graduate next year":"Graduate one year early";
@@ -436,7 +443,7 @@ app.ontoolresult = async (result) => {
       const names={major:"major",track:"track",major2:"major2",track2:"track2",entry_year:"entry_year",math_placement:"math",language:"language",language_year:"language_year",minors:"minors",certificate:"certificate",completed:"completed",transfer_units:"transfer_units",hanover_start:"hanover_start",hanover_start_term:"hanover_start_term",transfer_core:"transfer_core",transfer_courses:"transfer_courses",study_abroad_term:"study_abroad_term",study_abroad_may:"study_abroad_may",early_graduation:"early_graduation"};
       const prefills=Object.fromEntries(Object.entries(names).map(([k,v])=>[`prefill_${v}`,a[k]??null]));
       await app.ontoolresult({structuredContent:{...catalog.structuredContent,...prefills,prefill_next:a.next_year&&a.next_term?`${a.next_year}:${a.next_term}`:""}});
-      $("language").value=a.language||"";$("languageYear").value=String(a.language_year||1);root.querySelector(`input[name="lang"][value="${a.hs_language||"none"}"]`).checked=true;
+      pick("language",a.language||"");pick("languageYear",String(a.language_year||1));root.querySelector(`input[name="lang"][value="${a.hs_language||"none"}"]`).checked=true;
     }
     options=[];options[i]=d;options[i===0?1:0]=other.status==="fulfilled"?optionData(other.value):{error:"This option could not be generated. Try again."};
     optionEdits=[[],[]];optionEdits[i]=edits;keepEdits=[true,true];optionBusy=[false,false];optionHistory=options.map(p=>p.error?[]:[p]);regenRejected=[[],[]];regenMessage=["",""];chosen=i;
@@ -467,10 +474,10 @@ app.ontoolresult = async (result) => {
     if (d.prefill_hanover_start || d.prefill_transfer_core || d.prefill_transfer_courses) $("xferbox").open = true;
     if (d.prefill_next || d.prefill_completed || d.prefill_transfer_units || $("xferbox").open) $("creditbox").open = true;
     if (d.prefill_math) { const r = root.querySelector(`input[name="math"][value="${d.prefill_math}"]`); if (r) r.checked = true; }
-    if (d.prefill_language) $("language").value=d.prefill_language;
-    if (d.prefill_language_year) $("languageYear").value=String(d.prefill_language_year);
+    if (d.prefill_language) pick("language",d.prefill_language);
+    if (d.prefill_language_year) pick("languageYear",String(d.prefill_language_year));
     candidates = Array.isArray(d.major_candidates) ? d.major_candidates : [];
-    $("abroad").value=d.prefill_study_abroad_term||"";$("abroadMay").checked=!!d.prefill_study_abroad_may;$("early").checked=!!d.prefill_early_graduation;
+    pick("abroad",d.prefill_study_abroad_term||"");$("early").checked=!!d.prefill_early_graduation;
     fillMajors();timelineChoices();
   }
 };
@@ -480,12 +487,12 @@ $("go").addEventListener("click", async () => {
   if (!major) return;
   const m = majors.find((x) => x.id === major);
   const args = {
-    major, study_abroad_term:$("abroad").value||undefined, study_abroad_may:$("abroadMay").checked, early_graduation:$("early").checked,
+    major, study_abroad_term:picked("abroad")||undefined, study_abroad_may:picked("abroad")==="3:Winter", early_graduation:$("early").checked,
     entry_year: Number($("term").value),
     math_placement: root.querySelector('input[name="math"]:checked').value,
     hs_language: root.querySelector('input[name="lang"]:checked').value,
-    ...( $("language").value ? {language:$("language").value} : {} ),
-    language_year:Number($("languageYear").value),
+    ...( picked("language") ? {language:picked("language")} : {} ),
+    language_year:Number(picked("languageYear")),
     minors: [...new Set([$("minor1").value, $("minor2").value].filter(Boolean))]
   };
   if ($("major2").value) {
