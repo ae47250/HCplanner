@@ -23,7 +23,7 @@ assert core_lookup('Writing')['areas'] == ['W1','W2'] and core_lookup(CORE_NAMES
 assert all(k in core_lookup('XX')['error'] for k in CORE_NAMES)
 assert 'ECO 999' not in cat and 'not in the 2026-27 catalogue' in core_lookup(course='ECO 999')['error']
 assert 'ECO 221' in cat and not core.get('ECO 221',{}).get('areas') and 'ECO 113' in core_lookup(course='ECO 221')['error']
-for args in [(None,None),('RP','THS 173'),('',None)]: assert 'Give exactly one' in core_lookup(*args)['error']
+for args in [(None,None),('RP','THS 173'),('',None)]: assert 'one Core area (such as RP) or one course' in core_lookup(*args)['error']
 print('PASS Core lookup: RP 20/9, course and area aliases, QL/W1/WL, clock times, prerequisites and actionable errors')
 # The live server function is not given the files vercel.json excludes; a lookup that reads one fails for every request
 # (Dec 16 2026: course_info read catalogue-2026-27.md and took the whole /api/requirements down). Import it without them.
