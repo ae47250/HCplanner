@@ -130,7 +130,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if strategy not in ("balanced", "explore", "early"):
         return 400, {"error": "strategy must be balanced, explore or early"}
     if study_abroad_term not in (None, "", "3:Fall", "3:Winter"):
-        return 400, {"error": "Choose a junior-year study-abroad term: 3:Fall or 3:Winter (Winter abroad also keeps that May free)."}
+        return 400, {"error": "Study abroad can be in Year 3 Fall or Year 3 Winter, the junior-year terms. Spring is not an option: students abroad in Winter stay through that May, which the plan keeps free."}
     if type(early_graduation) is not bool:
         return 400, {"error": "early_graduation must be true or false."}
     # Owner decision Dec 17, 2026: Hanover students abroad in Winter do not come back for May.
