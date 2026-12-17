@@ -461,12 +461,18 @@ try{
   const okRank=Object.values(conds).every(Boolean);
   if(!okRank){console.log("FAIL  compare_programs ranking, failed checks:",Object.keys(conds).filter(k=>!conds[k]).join(", "));bad++;} else console.log(`PASS  compare_programs ranks ${sc.ranked.length} minors, best first, refuses the Economics minor with its reason, ${said(rank).length} characters`);
   // Owner request Dec 17, 2026: "should I switch from Economics?" ranks every other major, keeping the student's other choices.
+  // Attack review Dec 17: the own major's other concentrations count as switches, a minor that blocks a switch is dropped and named, Nursing is counted, the comparison names the concentration.
   const majorsList=(await (await fetch(`http://127.0.0.1:${PORT}/api/majors`)).json()).majors;
-  const expected=majorsList.filter(m=>m.id!=="economics-ba"&&!m.no_term_plan).reduce((n,m)=>n+Math.max(1,m.tracks.length),0);
-  const sw=await call("compare_programs",{rank:"majors",major:"economics-ba",math_placement:"basic",entry_year:2026}), ss=sw.structuredContent||{};
-  const swOk=!sw.isError&&said(sw).length<=2000&&(ss.ranked.length+ss.refused.length+ss.not_ranked.length)===expected&&!ss.ranked.some(o=>o.name.startsWith("Economics (BA)"))
-    &&(ss.not_ranked.length?/could be counted in time, so this is not a full ranking/.test(said(sw)):/ranked by classes of your own choice left if you switched from Economics \(BA\), which leaves/.test(said(sw)));
-  if(!swOk){console.log("FAIL  switch-majors ranking:",said(sw).slice(0,240));bad++;} else console.log(`PASS  switch-majors ranking accounts for all ${expected} other majors and concentrations, ${said(sw).length} characters`);
+  const expected=majorsList.reduce((n,m)=>n+Math.max(1,m.tracks.length),0)-1;
+  const sw=await call("compare_programs",{rank:"Major",major:"business-ba",track:"Finance",minors:["history-minor"],math_placement:"basic",entry_year:2026}), ss=sw.structuredContent||{}, swt=said(sw);
+  const names=[...(ss.ranked||[]),...(ss.refused||[])].map(o=>o.name).concat(ss.not_ranked||[]);
+  const hist=(ss.ranked||[]).find(o=>o.name.startsWith("History (BA)"));
+  const alone=ss.programs_alone_free, rows=[...swt.matchAll(/^- (-?[\d.]+) classes of your choice left, (?:([\d.]+) (more|fewer) than|the same as) Business \(BA\), Finance:/gm)];
+  const sconds={notError:!sw.isError,short:swt.length<=2000,all:names.length===expected,ownTracks:names.includes("Business (BA), Analytics")&&!names.some(n=>n.startsWith("Business (BA), Finance")),nursing:names.some(n=>n.startsWith("Nursing")),
+    header:ss.not_ranked?.length?/could be counted in time, so this is not a full ranking/.test(swt):/if you switched from Business \(BA\), Finance, which leaves/.test(swt),
+    historyDropped:hist?hist.name.includes("if you drop the History minor"):(ss.not_ranked||[]).some(n=>n.startsWith("History (BA)")),noHistoryRefusal:!(ss.refused||[]).some(o=>o.name.startsWith("History (BA)")),
+    arithmetic:rows.length>0&&rows.every(m=>{const d=Number((Number(m[1])-alone).toFixed(2));return m[2]===undefined?d===0:(m[3]==="more"?d:-d)===Number(m[2]);})};
+  if(!Object.values(sconds).every(Boolean)){console.log("FAIL  switch-majors ranking, failed checks:",Object.keys(sconds).filter(k=>!sconds[k]).join(", "),"|",swt.slice(0,300));bad++;} else console.log(`PASS  switch-majors ranking accounts for all ${expected} other majors and concentrations, drops the blocking minor by name, ${swt.length} characters`);
   const nb=await call("compare_programs",{rank:"second_majors",major:"nursing-bs",math_placement:"basic",entry_year:2026});
   if(!nb.isError||!said(nb).startsWith("A second major is possible only with a Bachelor of Arts major")){console.log("FAIL  second majors for a BS major:",said(nb).slice(0,160));bad++;}
   const dbl=await call("compare_programs",{rank:"minors",major:"economics-ba",major2:"history-ba",math_placement:"basic",entry_year:2026});

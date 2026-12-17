@@ -291,7 +291,8 @@ async function handle(request) {
       })
     }, async args => {
       args = asPlanner(args);
-      if (!["minors", "second_majors", "majors"].includes(args.rank)) return text("Say what to rank: every minor, every second major, or every other major.", {}, true);
+      args.rank = { minor: "minors", second_major: "second_majors", major: "majors" }[String(args.rank || "").toLowerCase().replace(/ /g, "_")] || String(args.rank || "").toLowerCase().replace(/ /g, "_");
+      if (!["minors", "second_majors", "majors"].includes(args.rank)) return text("Say what to rank, using one of these words: minors, second_majors, or majors.", {}, true);
       if (args.rank === "minors" && (args.minors || []).length >= 2) return text("You already have two minors, the most a plan allows. Remove one to rank the others.", {}, true);
       try {  // its own limit, because one ranking starts about 50 planner runs (active once a rule with this id exists in the Vercel dashboard)
         const { rateLimited } = await checkRateLimit("hcplanner-compare", { request, timeout: 2000 });
@@ -306,7 +307,7 @@ async function handle(request) {
       const options = args.rank === "minors"
         ? lists.minors.filter(m => !student.minors.includes(m.id)).map(m => ({ name: `${m.name} minor`, change: { minors: [...student.minors, m.id] } }))
         : args.rank === "second_majors" ? lists.majors.filter(m => m.id.endsWith("-ba") && m.id !== args.major && !m.no_term_plan).flatMap(m => (m.tracks.length ? m.tracks : [null]).map(t => ({ name: t ? `${m.name}, ${t}` : m.name, change: { major2: m.id, track2: t } })))
-        : lists.majors.filter(m => m.id !== args.major && m.id !== args.major2 && !m.no_term_plan).flatMap(m => (m.tracks.length ? m.tracks : [null]).map(t => ({ name: t ? `${m.name}, ${t}` : m.name, change: { major: m.id, track: t } })));  // switching majors: the student keeps every other choice
+        : lists.majors.filter(m => m.id !== args.major2).flatMap(m => (m.tracks.length ? m.tracks : [null]).filter(t => !(m.id === args.major && (t || null) === (args.track || null))).map(t => ({ name: t ? `${m.name}, ${t}` : m.name, change: { major: m.id, track: t }, noPlan: !!m.no_term_plan })));  // switching majors: the student keeps every other choice; the current major's other concentrations count as switches
       const run = async (change, schedule) => {
         const left = budget - (Date.now() - started);
         if (left < 3000) return { status: "not ranked" };
@@ -323,30 +324,37 @@ async function handle(request) {
         const batch = options.slice(i, i + 24);
         (await Promise.all(batch.map(o => run(o.change, false)))).forEach((r, j) => Object.assign(batch[j], r));
       }
+      if (args.rank === "majors") {  // a switch blocked only by a minor or the second major: count it with that one dropped
+        const minorName = id => (lists.minors.find(m => m.id === id)?.name || id) + " minor";
+        const drops = [...student.minors.map(id => ({ label: `if you drop the ${minorName(id)}`, change: { minors: student.minors.filter(x => x !== id) } })), ...(student.major2 ? [{ label: "if you drop your second major", change: { major2: null, track2: null } }] : [])];
+        await Promise.all(options.filter(o => o.status === "refused").map(async o => {
+          for (const d of drops) { const r = await run({ ...d.change, ...o.change }, false); if (r.status === "ok") { Object.assign(o, r, { name: `${o.name} (${d.label})`, change: { ...d.change, ...o.change } }); return; } if (r.status === "not ranked") { o.status = "not ranked"; return; } }
+        }));
+      }
       const base = await aloneFull;
       const counted = options.filter(o => o.status === "ok");
       const ranked = counted.filter(o => !o.atMost).sort((a, b) => b.free - a.free || a.name.localeCompare(b.name));
       const upper = counted.filter(o => o.atMost).sort((a, b) => b.free - a.free || a.name.localeCompare(b.name));  // the planner can't check every requirement: the real count is lower
-      for (let i = 0; base.status === "ok" && !base.noFit && i < ranked.length && ranked.filter(o => o.checked === true).length < 5 && budget - (Date.now() - started) > 14000; i += 5) {
-        const batch = ranked.slice(i, i + 5);
+      for (let i = 0; (args.rank === "majors" || (base.status === "ok" && !base.noFit)) && i < ranked.length && ranked.filter(o => o.checked === true).length < 5 && budget - (Date.now() - started) > 14000; i += 5) {
+        const batch = ranked.filter(o => !o.noPlan).slice(i, i + 5);
         (await Promise.all(batch.map(o => run(o.change, true)))).forEach((r, j) => { batch[j].checked = r.status === "ok" ? !r.noFit : undefined; });
       }
-      const mark = o => o.checked === true ? " (term plan checked)" : o.checked === false ? " (no term plan fits)" : "";
+      const mark = o => o.noPlan ? " (course count only: the planner makes no term plan for it)" : o.checked === true ? " (term plan checked)" : o.checked === false ? " (no term plan fits)" : "";
       const groups = [];
       for (const o of ranked) { const g = groups.at(-1); if (g && g.free === o.free) g.rows.push(o); else groups.push({ free: o.free, units: o.units, rows: [o] }); }
-      const kind = { minors: "minors", second_majors: "second majors", majors: "other majors" }[args.rank], now = own?.name || "your current major";
+      const kind = { minors: "minors", second_majors: "second majors", majors: "other majors" }[args.rank], now = own ? own.name + (args.track ? `, ${args.track}` : "") : "your current major";
       const unitsText = u => `${u} unit${u === 1 ? "" : "s"}`;
       const left = f => f >= 0 ? `${f} classes of your choice left` : `${unitsText(-f)} over the 35 needed, no classes of your choice left`;
       const refused = options.filter(o => o.status === "refused"), missing = options.filter(o => o.status === "not ranked");
       const byReason = {}; for (const o of refused) (byReason[o.why] ??= []).push(o.name);
-      const noFit = base.status === "ok" && base.noFit;
+      const noFit = args.rank !== "majors" && base.status === "ok" && base.noFit;  // when switching, how the current major fits doesn't matter
       const head = noFit ? `Your programs alone have no term plan that fits, so these counts can't show which ${kind} would work. Call plan_major to see why.`
         : missing.length ? `Only ${counted.length} of ${options.length} ${kind} could be counted in time, so this is not a full ranking. Your programs alone leave ${alone.free} classes of your choice.`
         : args.rank === "majors" ? `${ranked.length} ${kind} ranked by classes of your own choice left if you switched from ${now}, which leaves ${alone.free}. Rows not marked "term plan checked" are a course count only; class times are not checked yet.`
         : `${ranked.length} ${kind} ranked by classes of your own choice left. Your programs alone leave ${alone.free}. Rows not marked "term plan checked" are a course count only; class times are not checked yet.`;
       const tail = [
         ...(upper.length ? [`Upper limits only, because the planner can't check every requirement of these: ${upper.slice(0, 4).map(o => `${o.name} (${o.free >= 0 ? `at most ${o.free}` : "over the 35 needed"})`).join("; ")}${upper.length > 4 ? ` and ${upper.length - 4} more` : ""}.`] : []),
-        ...Object.entries(byReason).map(([why, names]) => `Not possible with your programs: ${names.length > 4 ? `${names.slice(0, 4).join("; ")} and ${names.length - 4} more` : names.join("; ")}. ${why}`),
+        ...Object.entries(byReason).map(([why, names]) => `Not possible with your programs: ${names.length > 4 && args.rank !== "majors" ? `${names.slice(0, 4).join("; ")} and ${names.length - 4} more` : names.join("; ")}. ${why}`),
         "These counts leave out interests, career and graduate-school plans. Call plan_major for any one of them to see its full plan."];
       const lines = []; let shown = 0;
       for (const g of groups) {
