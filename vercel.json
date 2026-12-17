@@ -11,5 +11,11 @@
     "api/requirements.py": {
       "excludeFiles": "{results/**,scripts/**,tests/*.*,node_modules/**,data/2026-27/catalogue-2026-27.txt,data/2026-27/catalogue-2026-27.json,data/2026-27/catalogue-2026-27.md}"
     }
+  },
+  "git": {
+    "deploymentEnabled": {
+      "main": true,
+      "**": false
+    }
   }
 }
