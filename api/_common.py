@@ -175,7 +175,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         reason = f"{spec['name']} follows a fixed course sequence set by the program, so its courses can't be moved here."
         return 422, {"error": reason, "reason": reason, "earliest_term": None}
     if current_schedule is None and _check_move and not _inner and edits and not avoid_schedules:
-        status, current = run_plan(**{**request, "edits": edits[:-1], "move_course": None, "move_term": None, "replace_course": None, "with_course": None, "_check_move": False})
+        status, current = run_plan(**{**request, "edits": edits[:-1], "move_course": None, "move_term": None, "replace_course": None, "with_course": None, "_check_move": False, "early_graduation": False, "_t0": _t0})
         if status != 200: return status, current
         current_schedule = current["current_schedule"]
     baseline = dict(item.split("@") for item in current_schedule or [])
@@ -520,7 +520,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
                  "study_abroad_term": study_abroad_term, "study_abroad_may": study_abroad_may, "early_graduation": strategy == "early",
                  "strategy": strategy, "language": language or next((c.split()[0] for c, a in plan_rec.get("knowledge", []) if a == "WL"), None), "language_year": int(language_year or 1)}
 
-    if early_graduation and strategy == "balanced" and not _inner:
+    if early_graduation and strategy != "early" and not _inner:
         if early_reason: result["early_plan"] = {"error": early_reason}
         elif time.time() - _t0 >= 44: result["early_plan"] = {"error": "The one-year-early plan reached the 45-second request budget. Keep the standard plan or ask your advisor to check an early plan."}
         else:

@@ -199,6 +199,10 @@ def move_cases(generate_only=False):
 
 def timeline_edges():
     base=inp('economics-ba')
+    st,plain=run_plan(**{**base,'strategy':'explore'})
+    se,early=run_plan(**{**base,'strategy':'explore','early_graduation':True})
+    record('C3:edges:explore-comparison',base,'Explore keeps its standard terms and returns the requested early comparison',
+           [] if st==se==200 and early.get('early_plan') and plain['terms']==early['terms'] else ['Explore lost its schedule or early comparison'])
     for name,change,status,words in [
         ('junior-only',{'study_abroad_term':'2:Fall'},400,'junior-year'),
         ('winter-only',{'study_abroad_may':True},400,'junior Winter'),
