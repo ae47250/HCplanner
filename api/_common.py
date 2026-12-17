@@ -436,7 +436,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         earliest_term = None
         suggestion = re.search(r" The earliest term that works is Year ([1-4]) (Fall|Winter|Spring)\.", reason)
         if suggestion and edits and edits[-1].get("move_course") and baseline.get(edits[-1]["move_course"]) == ":".join(suggestion.groups()):
-            reason = reason.replace(suggestion.group(), " No term before its current one works."); suggestion = None  # no button that moves it where it already is
+            reason = reason.replace(suggestion.group(), " Its current term is the earliest that works."); suggestion = None  # no button that moves it where it already is
         if suggestion and _check_suggestion and edits and edits[-1].get("move_course") and baseline.get(edits[-1]["move_course"]) != edits[-1]["move_term"]:
             trial = [*edits[:-1], {**edits[-1], "move_term": ":".join(suggestion.groups())}]
             status, checked = run_plan(**{**request, "edits": trial, "move_course": None, "move_term": None, "replace_course": None, "with_course": None, "_check_move": False, "_check_suggestion": False, "_t0": _t0})

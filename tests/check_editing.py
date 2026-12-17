@@ -253,7 +253,7 @@ for math, code, target in [('basic', 'MAT 101', '4:Fall'), ('basic', 'MAT 101', 
     status, body = run_plan('economics-ba', math=math, move_course=code, move_term=target)
     assert status == 422 and 'No later term offers' in body['reason'] and not body['reason'].startswith('It leaves too little time'), (status, body)
     # Dec 17, 2026: when the earliest term that works is the course's own term, the planner says so instead of offering a move to where it already is
-    if "No term before its current one works." in body['reason']: assert not body.get('earliest_term') and not suggested(body['reason']), body
+    if "Its current term is the earliest that works." in body['reason']: assert not body.get('earliest_term') and not suggested(body['reason']), body
     else: assert suggested(body['reason']), body; verify_move(dict(major='economics-ba', math=math), code, suggested(body['reason']))
 print('PASS three chain fallbacks and four specific propagated explanations', flush=True)
 
