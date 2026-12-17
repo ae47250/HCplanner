@@ -288,7 +288,7 @@ try {
   const dated=await rpc('tools/call',{name:'plan_major',arguments:{major:'economics-ba',math_placement:'basic',entry_year:2026}});check(/^[A-Z][a-z]+ \d{1,2}, \d{4}$/.test(dated.structuredContent?.prepared||''),'plan has no printed date');
   const resource=await rpc('resources/read',{uri:form._meta.ui.resourceUri});
   const formHash=createHash('sha256').update(resource.contents[0].text).digest('hex');
-  check(formHash==='4dcfe58b9f25c9547960c02d9af5124542d89271e23f6dc186f33f292ebc3a0f','resources/read form bytes changed');
+  check(formHash==='71c8630ec537ddabe34ff7afbabed4991520062473ed2993ae6d33bd1379c7e5','resources/read form bytes changed');
   console.log('PASS unchanged resources/read form SHA-256:',formHash);
   const args={major:'economics-ba',entry_year:2026,math_placement:'calc',minors:['business-minor'],strategy:'balanced'};
   const first=await tool(args);check(!first.isError&&first.structuredContent.checked_by_oracle,"chat's first plan failed its checks");
@@ -413,7 +413,7 @@ try {
   buttons.push({dataset:{option:'2'}});regens.push({dataset:{regen:'2'},classList:{add(){}}});
   application.ontoolinput({arguments:earlyArgs});await application.ontoolresult(earlyResult);
   check(state().options.length===3&&els.out.innerHTML.includes('One year early'),'third card missing');
-  await buttons[2].onclick();check(latest().strategy==='early'&&els.out.innerHTML.includes('ONE YEAR EARLY')&&els.out.innerHTML.includes('Study abroad'),'early selection/context/abroad display');
+  await buttons[2].onclick();check(latest().strategy==='early'&&latest().early_graduation===true&&els.out.innerHTML.includes('ONE YEAR EARLY')&&els.out.innerHTML.includes('Study abroad'),'early selection/context/abroad display');
   const standardTerms=JSON.stringify(state().options[0].terms);calls.length=0;await regens[2].onclick();
   check(calls.some(c=>c.name==='plan_major'&&c.arguments.strategy==='early'&&c.arguments.study_abroad_term==='3:Fall'),'early regenerate lost choices');
   check(state().options[2].terms.every(t=>t.year<=3)&&JSON.stringify(state().options[0].terms)===standardTerms,'early regeneration changed standard or grew a Year 4');

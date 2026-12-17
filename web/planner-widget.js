@@ -245,7 +245,7 @@ let options = [], optionEdits = [[],[]], optionRequests=[null,null], keepEdits=[
 const planContext=()=>`\nplan_major arguments: ${JSON.stringify(optionRequests[chosen]||{...baseArgs,strategy:["balanced","explore","early"][chosen],edits:optionEdits[chosen]},(k,v)=>k==="current_schedule"?undefined:v)}\ncurrent_schedule: ${JSON.stringify(scheduleSignature(options[chosen]))}`;
 function includeEarly(plan) {
   if(!plan)return;
-  options[2]=plan;optionRequests[2]={...baseArgs,strategy:"early",early_graduation:false,edits:optionEdits[2]||[]};
+  options[2]=plan;optionRequests[2]={...baseArgs,strategy:"early",early_graduation:true,edits:optionEdits[2]||[]};
   optionEdits[2] ||= [];keepEdits[2]=true;optionBusy[2]=false;optionHistory[2]=plan.error?[]:[plan];regenRejected[2]=[];regenMessage[2]="";
 }
 function optionData(result) { return result?.isError ? {...result.structuredContent,error:result.structuredContent?.error||result.content?.[0]?.text||"This option could not be generated."} : (result?.structuredContent||{error:"This option could not be generated."}); }
