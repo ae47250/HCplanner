@@ -58,8 +58,8 @@ assert status == 200 and replaced["checked_by_oracle"], (status, replaced)
 assert "FRE 115" in replaced["course_units"] and "SPA 115" not in replaced["course_units"]
 
 status, conflict = run_plan(**base, move_course="FRE 115", move_term="1:Fall")
-assert status == 422 and "previous plan" in conflict["error"], (status, conflict)
-assert "Year 2 for beginning language" in conflict["reason"], conflict
+assert status == 422 and "Your plan hasn't changed." in conflict["error"], (status, conflict)
+assert "you chose Year 2 to start your language" in conflict["reason"], conflict
 status, prereq = run_plan("economics-ba", math="basic", entry_year=2026, move_course="ECO 213", move_term="1:Fall")
 assert status == 422 and "needs ECO 113 in an earlier term" in prereq["reason"], (status, prereq)
 status, deadline = run_plan("economics-ba", major2="psychology-ba", math="basic", entry_year=2026, move_course="PSY 244", move_term="4:Fall")
@@ -184,8 +184,8 @@ conflict = next(((c, group[0], term_key(t)) for c in sorted(original_pos) for gr
 assert conflict, "No planned prerequisite with an earlier term for the conflict test"
 dependent, prerequisite, conflict_target = conflict
 st, kept_conflict = run_plan(**repair_args, current_schedule=signature(original), edits=[{"move_course":dependent, "move_term":conflict_target}, {"move_course":prerequisite, "move_term":original_pos[prerequisite]}])
-assert st == 422 and f"you kept {prerequisite} in Year {original_pos[prerequisite].replace(':', ' ')}" in kept_conflict["reason"], (st, kept_conflict)
-assert not kept_conflict["reason"].startswith(f"Moving {prerequisite}"), kept_conflict
+assert st == 422 and f"You kept {prerequisite} in Year {original_pos[prerequisite].replace(':', ' ')}" in kept_conflict["reason"], (st, kept_conflict)
+assert not kept_conflict["reason"].startswith("It leaves too little time") and kept_conflict["error"].startswith(f"Can't move {dependent} to "), kept_conflict
 print("PASS swap, two moves plus a keep, replacing a keep, absent-first edit, and edit after Regenerate", flush=True)
 
 # Move explanations: catalogue-backed examples, real solver, then independent oracle.
@@ -246,12 +246,12 @@ print('PASS absent courses, moved prerequisites and earliest-term replays, place
 # These three combined-rule failures must use the chain only after specific checks fail.
 for math, code in [('basic', 'MAT 101'), ('basic', 'MAT 113'), ('calc', 'MAT 121')]:
     status, body = run_plan('economics-ba', math=math, move_course=code, move_term='3:Winter')
-    assert status == 422 and body['reason'].startswith(f'Moving {code} to Year 3 Winter leaves too little time'), (status, body)
+    assert status == 422 and body['reason'].startswith('It leaves too little time') and body['error'].startswith(f"Can't move {code} to Year 3 Winter."), (status, body)
     assert 'ECO 213, ECO 214, ECO 461 (latest allowed term: Year 4 Winter)' in body['reason'], body
     assert body['reason'].endswith('Its current term works.'), body
 for math, code, target in [('basic', 'MAT 101', '4:Fall'), ('basic', 'MAT 101', '4:Winter'), ('basic', 'MAT 113', '4:Fall'), ('calc', 'MAT 121', '4:Fall')]:
     status, body = run_plan('economics-ba', math=math, move_course=code, move_term=target)
-    assert status == 422 and 'no later term offers' in body['reason'] and not body['reason'].startswith('Moving '), (status, body)
+    assert status == 422 and 'No later term offers' in body['reason'] and not body['reason'].startswith('It leaves too little time'), (status, body)
     assert suggested(body['reason']), body
     verify_move(dict(major='economics-ba', math=math), code, suggested(body['reason']))
 print('PASS three chain fallbacks and four specific propagated explanations', flush=True)
@@ -307,7 +307,7 @@ def sweep_move(case):
     if replay:
         try: verify_move(args, code, replay)
         except AssertionError as e: failure.append(f'earliest replay failed: {e}')
-    category = ('not in plan' if "isn't in your plan" in reason else 'chain' if reason.startswith('Moving ') and 'courses that must follow it' in reason else 'specific rule' if any(s in reason for s in ('needs ', 'not offered', 'class-standing', 'end of Year', 'beginning language', 'not in the remaining plan', 'before the next term', 'senior comprehensive exam', 'must come before student teaching', 'same term as student teaching', 'half a unit', 'fixed course sequence')) else 'other')
+    category = ('not in plan' if "isn't in your plan" in reason else 'chain' if reason.startswith('It leaves too little time') and 'courses that must follow it' in reason else 'specific rule' if any(s in reason for s in ('needs ', 'not offered', 'class schedule', 'open only to', 'or later', 'class-standing', 'end of Year', 'Education program', 'Health and Wellness', 'runs only in Spring', 'First-Year Seminar', 'offered only in', 'last two class schedules', 'belongs in Year 2', 'beginning language', 'not in the remaining plan', 'before the next term', 'senior comprehensive exam', 'must come before student teaching', 'same term as student teaching', 'half a unit', 'fixed course sequence')) else 'other')
     return dict(major=args['major'], track=args.get('track'), math=args['math'], course=code, target=target, status=status, reason=reason, category=category, seconds=round(elapsed, 3), failure=failure)
 
 import os

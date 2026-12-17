@@ -1,3 +1,4 @@
+import { createServer } from "node:http";
 // What the student actually receives (Dec 5 2026, ChatGPT review of Batch 1): the ChatGPT tool reply and the form with the
 // advisor notes closed, both produced by the real code (app/api/mcp/route.js and web/planner-widget.js) on the local planner.
 // Judging rule, written before the first run:
@@ -73,7 +74,7 @@ async function tool(args) {
   return data.result;
 }
 const src = readFileSync(new URL("../web/planner-widget.js", import.meta.url), "utf8").split("\n");
-const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v59.html");
+const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v60.html");
 const from = src.findIndex(l => l.startsWith("function esc(")), to = src.findIndex(l => l.startsWith("const app = new App("));
 function formHtml(result, args) {
   const els = {}; const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, classList:{add(){},remove(){}}, addEventListener() {}, querySelectorAll: () => [] });
@@ -289,7 +290,7 @@ try {
   const dated=await rpc('tools/call',{name:'plan_major',arguments:{major:'economics-ba',math_placement:'basic',entry_year:2026}});check(/^[A-Z][a-z]+ \d{1,2}, \d{4}$/.test(dated.structuredContent?.prepared||''),'plan has no printed date');
   const resource=await rpc('resources/read',{uri:form._meta.ui.resourceUri});
   const formHash=createHash('sha256').update(resource.contents[0].text).digest('hex');
-  check(formHash==='5efbcaf774d29292e4438427e455c2cba02574ba04565f5ff0a3ac79675ddb30','resources/read form bytes changed');
+  check(formHash==='ab32828def47d483dad8ccffa8d4d653708423d58165ecdd39ee0053e9c50bd3','resources/read form bytes changed');
   console.log('PASS unchanged resources/read form SHA-256:',formHash);
   const args={major:'economics-ba',entry_year:2026,math_placement:'calc',minors:['business-minor'],strategy:'balanced'};
   const first=await tool(args);check(!first.isError&&first.structuredContent.checked_by_oracle,"chat's first plan failed its checks");
@@ -434,6 +435,25 @@ try {
   if(!h.includes('No Balanced timetable is available to compare')||h.includes('available only when planning from Year 1 or 2'))throw Error('missing timetable misreported as a starting-year restriction');
   console.log('PASS 50-unit form: capacity reason, alternatives and correct Explore explanation before notes');
 }catch(e){console.log('FAIL 50-unit form:',e.message);bad++;}
+// Dec 17, 2026 round: the chat gets the planner's plain reasons, a sentence for every error, and one ranking of every minor.
+try{
+  const call=async(name,args,url=`http://127.0.0.1:${PORT}/api/mcp`)=>{const req=new Request(url,{method:"POST",headers:{"content-type":"application/json",accept:"application/json, text/event-stream"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/call",params:{name,arguments:args}})});const raw=await (await POST(req)).text();const d=raw.split("\n").filter(l=>l.startsWith("data: ")).map(l=>JSON.parse(l.slice(6))).find(x=>x.result||x.error)||JSON.parse(raw);return d.result||{isError:true,content:[{type:"text",text:"protocol error: "+JSON.stringify(d.error)}]};};
+  const said=r=>r.content?.[0]?.text||"";
+  for(const [args,want] of [[{study_abroad_term:"3:Spring"},"Study abroad is a junior-year term: Year 3, Fall or Winter."],[{math_placement:"algebra"},"Math placement must be one of"],[{entry_year:2026.5},"The start year must be a fall such as Fall 2026."],[{hs_language:"lots"},"Years of one language in high school must be"],[{transfer_units:-1},"Other credit can't be less than 0 units."]]){
+    const r=await call("plan_major",{major:"economics-ba",math_placement:"basic",entry_year:2026,...args});
+    if(!r.isError||!said(r).includes(want)||/Input validation error|Invalid arguments/.test(said(r))){console.log(`FAIL  chat value ${JSON.stringify(args)} did not get the planner's reason: ${said(r).slice(0,160)}`);bad++;}
+  }
+  console.log("PASS  chat values outside a list or range get the planner's plain reason");
+  const fake=createServer((q,a)=>{a.writeHead(401,{"content-type":"application/json"});a.end(JSON.stringify({error:{code:"not_authenticated",message:"Authentication Required"}}));});
+  await new Promise(r=>fake.listen(0,"127.0.0.1",r));
+  const locked=await call("plan_major",{major:"economics-ba",math_placement:"basic",entry_year:2026},`http://127.0.0.1:${fake.address().port}/api/mcp`); fake.close();
+  if(typeof said(locked)!=="string"||said(locked)!=="Authentication Required"){console.log("FAIL  an error object did not become a sentence:",JSON.stringify(locked).slice(0,200));bad++;} else console.log("PASS  an error object from the planner becomes a sentence");
+  const rank=await call("compare_programs",{rank:"minors",major:"economics-ba",math_placement:"basic",entry_year:2026}), sc=rank.structuredContent||{};
+  const okRank=!rank.isError&&said(rank).length<=2000&&sc.ranked?.length>=5&&sc.ranked.length+sc.refused.length+sc.not_ranked.length===46&&(!sc.not_ranked.length||/Not ranked, because time ran out/.test(said(rank)))&&sc.refused?.some(o=>o.name==="Economics minor"&&/same discipline/.test(o.reason))&&sc.ranked.every((o,i,a)=>!i||a[i-1].free_courses>=o.free_courses)&&sc.ranked.every(o=>["checked","no fit","not checked"].includes(o.term_plan))&&/Economics minor \(The Economics minor is in the same discipline/.test(said(rank));
+  if(!okRank){console.log("FAIL  compare_programs ranking:",said(rank).slice(0,300));bad++;} else console.log(`PASS  compare_programs ranks ${sc.ranked.length} minors, best first, refuses the Economics minor with its reason, ${said(rank).length} characters`);
+  const two=await call("compare_programs",{rank:"minors",major:"economics-ba",minors:["history-minor","art-history-minor"],math_placement:"basic",entry_year:2026});
+  if(!two.isError||!said(two).startsWith("You already have two minors")){console.log("FAIL  two minors were not stopped:",said(two));bad++;}
+}catch(e){console.log('FAIL Dec 17 chat round:',e.message);bad++;}
 server.kill();
 // Owner rule Dec 17, 2026: notices a student or the chat can see contain no internal codes (field names such as transfer_units, or term codes such as 3:Fall).
 {const fs=await import("node:fs");const bad=[];
@@ -442,6 +462,6 @@ server.kill();
  if(bad.length){console.log("FAIL  internal codes in notices:\n  "+bad.join("\n  "));bad.length&&bad++;process.exitCode=1;}else console.log("PASS  no internal codes in server notices");}
 // The form shows the certificate as one checkbox, which only works while the data has exactly one certificate.
 import("node:fs").then(fs=>{const n=fs.readdirSync(new URL("../data/2026-27/certificates/",import.meta.url)).filter(f=>f.endsWith(".json")).length;if(n!==1){console.log(`FAIL  ${n} certificates in the data; the form's single certificate checkbox needs a list again`);process.exitCode=1;}});
-if (!formVersionOk) { console.log("FAIL  form version is not planner-v59"); bad++; }
+if (!formVersionOk) { console.log("FAIL  form version is not planner-v60"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
 process.exit(bad ? 1 : 0);

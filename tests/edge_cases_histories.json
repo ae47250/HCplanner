@@ -220,7 +220,7 @@
   },
   "expect": {
    "status": 400,
-   "error_contains": "comes to -1 units"
+   "error_contains": "can't be less than 0 units"
   },
   "source": "api/_common.py:226-228",
   "confidence": "certain",
@@ -3791,7 +3791,7 @@
   },
   "expect": {
    "status": 422,
-   "error_contains": "cannot fit"
+   "error_contains": "doesn't fit"
   },
   "source": "data/2026-27/catalogue-2026-27.txt:4393-4395 ('461 (culminating experience)'); api/_common.py:299-300",
   "confidence": "certain",
@@ -3918,7 +3918,7 @@
   },
   "expect": {
    "status": 422,
-   "error_contains": "is planned in Fall or Winter because neither recent schedule offers it in Spring"
+   "error_contains": "kept in Fall or Winter because the last two class schedules didn't offer it in Spring"
   },
   "source": "engine/termsched.py:211-215,252-258",
   "confidence": "certain",
@@ -3943,7 +3943,7 @@
   },
   "expect": {
    "status": 422,
-   "error_contains": "is for seniors"
+   "error_contains": "open only to seniors"
   },
   "source": "data/2026-27/offering-overrides.json ECO 461 standing senior; engine/termsched.py:216",
   "confidence": "certain",
@@ -3968,7 +3968,7 @@
   },
   "expect": {
    "status": 422,
-   "error_contains": "not offered then on the 2026-27 Registrar schedule"
+   "error_contains": "isn't on the 2026-27 class schedule for that term"
   },
   "source": "data/2026-27/rulings.md 2026-12-01 Class schedules; engine/termsched.py:252-258",
   "confidence": "certain",
@@ -3993,7 +3993,7 @@
   },
   "expect": {
    "status": 422,
-   "error_contains": "is planned in Year 3 for Core Health and Wellness"
+   "error_contains": "where the planner uses it for Core Health and Wellness"
   },
   "source": "engine/termsched.py:226 (owner rule Nov 29 2026)",
   "confidence": "certain",

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v59.html";
+const FORM_URI = "ui://hcplanner/planner-v60.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -65,7 +65,8 @@ function matchMinor(minors, raw) {
 
 async function getJson(origin, path, init) {
   const response = await fetch(origin + path, init);
-  const body = await response.json().catch(() => ({ error: "The planner returned an unreadable answer." }));
+  const body = await response.json().catch(() => ({ error: "The planner returned an unreadable answer. Try again in a minute." }));
+  if (!response.ok && typeof body.error !== "string") body.error = typeof body.error?.message === "string" ? body.error.message : "The planner couldn't finish this request and didn't say why. Try again in a minute.";
   return { ok: response.ok, body };
 }
 
@@ -76,7 +77,7 @@ How to work:
 3. For a change by chat (move or replace a course, another plan, a different major or minor), call plan_major again with the arguments of the plan on screen plus the change (edits, avoid_schedules). Take those arguments from the form's latest message, never from memory. After a change, report only what the form's latest message says is on screen. Pass current_schedule from the form's latest message for course moves, replacements and keeps, and for a replan after completed terms. Leave it out for a different major, minor, certificate or strategy. To keep a course where it is while making other changes, include it in edits as a move to the term it is in now. When the student changes a course they moved earlier, replace that earlier edit instead of adding a second one.
 4. Never write a plan, schedule or course list yourself. Answer only from the tool results and the form's messages. For requirement questions, call get_requirements and answer from it with the catalogue page, never from memory. When listing minors for a student, leave out any marked not with their major.
 5. Say the plan is a suggestion to confirm with an advisor and the Registrar. If the card says "At most", the real number is lower.
-6. When the student is choosing between alternatives (major A or B, minor A or B, with or without a second major), never put the alternatives into one call or onto the form together. Ask once for anything from rule 1 that is missing, then call plan_major once per alternative and compare the free-course counts, with the notes each result gives.
+6. When the student is choosing between alternatives (major A or B, minor A or B, with or without a second major), never put the alternatives into one call or onto the form together. Ask once for anything from rule 1 that is missing, then call plan_major once per alternative and compare the free-course counts, with the notes each result gives. For every minor or every second major at once ("which minor adds the fewest courses?"), call compare_programs once instead; its answer is complete as it stands.
 7. Give the planner's numbers and notes, never a pick of your own. If asked which option is best, give each option's free-course count, say the count leaves out interest, career and graduate-school plans, and ask what matters most to the student.
 8. After a change, say what changed from the plan before, from the result's own change text, not only the new total.
 Plain words, short sentences; students are about 18.`;
@@ -136,7 +137,7 @@ async function handle(request) {
       _meta: { ui: { resourceUri: FORM_URI }, "openai/outputTemplate": FORM_URI, "openai/toolInvocation/invoking": "Opening the planner…", "openai/toolInvocation/invoked": "Planner ready." }
     }, async args => {
       const { ok, body } = await getJson(origin, "/api/majors");
-      if (!ok) return text(body.error || "Could not load the majors.", body, true);
+      if (!ok) return text(body.error, body, true);
       const majors = body.majors.map(m => ({ id: m.id, name: m.name, tracks: m.tracks, no_term_plan: m.no_term_plan, track_labels: m.track_labels || {} }));
       const minors = (body.minors || []).map(m => ({ id: m.id, name: m.name, not_with_majors: m.not_with_majors }));
       const certificates = (body.certificates || []).map(c => ({ id: c.id, name: c.name }));
@@ -180,7 +181,7 @@ async function handle(request) {
       inputSchema: z.object({})
     }, async () => {
       const { ok, body } = await getJson(origin, "/api/majors");
-      if (!ok) return text(body.error || "Could not list majors.", body, true);
+      if (!ok) return text(body.error, body, true);
       const lines = body.majors.map(m => `${m.id}: ${m.name}${m.tracks.length ? " | versions: " + m.tracks.join("; ") : ""}${m.fully_modelled ? "" : " | " + m.requirement_lines_not_modelled + " requirement(s) not counted yet"}`);
       const mlines = (body.minors || []).map(m => `${m.id}: ${m.name}${m.not_with_majors?.length ? " | not with: " + m.not_with_majors.join(", ") : ""}`);
       const clines = (body.certificates || []).map(c => `${c.id}: ${c.name}`);
@@ -241,6 +242,89 @@ async function handle(request) {
       else out = body.lines.map(fmt).join("\n");
       return text(out, body);
     });
+    server.registerTool("compare_programs", {
+      title: "Rank every minor or second major",
+      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+      description: "Rank every Hanover minor, or every second Bachelor of Arts major (each concentration separately), for one student, by the classes of the student's own choice each leaves and the units each adds to the student's programs alone. Uses the same student details as plan_major. Counts come first; the top options are then checked with a full term-by-term plan, and each row says whether it was.",
+      inputSchema: z.object({
+        rank: z.string().describe("What to rank: minors or second_majors"),
+        major: z.string().describe("Major id from list_majors, e.g. economics-ba"),
+        track: z.string().optional().describe("Version of the major, exactly as listed by list_majors"),
+        major2: z.string().optional().describe("A second major the student already chose (kept when ranking minors)"),
+        track2: z.string().optional().describe("Version of that second major"),
+        minors: z.array(z.string()).max(2).optional().describe("Minors the student already chose (kept when ranking second majors)"),
+        math_placement: z.string().describe("Math placement: one of basic (default), precalc, calc"),
+        entry_year: z.number().describe("Fall the student started or starts, 2022 to 2030"),
+        hs_language: z.string().optional().describe("One of none (0-1 years), some (2), three_plus (3 or more)"),
+        language: z.string().optional().describe("One of FRE, GER, SPA, LAT, GRE"),
+        language_year: z.number().optional().describe("1 or 2"),
+        study_abroad_term: z.string().optional().describe("One of 3:Fall, 3:Winter"),
+        completed: z.string().max(600).optional().describe("Hanover course codes completed or in progress, comma separated"),
+        transfer_units: z.number().optional().describe("Other accepted credit with no Hanover course number, in units"),
+        transfer_core: z.string().max(200).optional().describe("Hanover Core area codes accepted for transfer credit, comma separated"),
+        transfer_courses: z.string().max(600).optional().describe("Which completed courses were taken at another college"),
+        next_year: z.number().optional().describe("Year (1-4) of the next term to plan, for a student who has started"),
+        next_term: z.string().optional().describe("One of Fall, Winter, Spring: the next term to plan"),
+        hanover_start: z.number().optional().describe("Transfer students: the fall they first enrolled at Hanover"),
+        hanover_start_term: z.string().optional().describe("First term at Hanover, Fall or Winter")
+      })
+    }, async args => {
+      if (!["minors", "second_majors"].includes(args.rank)) return text("Say what to rank: every minor, or every second major.", {}, true);
+      if (args.rank === "minors" && (args.minors || []).length >= 2) return text("You already have two minors, the most a plan allows. Remove one to rank the others.", {}, true);
+      try {  // its own limit, because one ranking starts about 50 planner runs (active once a rule with this id exists in the Vercel dashboard)
+        const { rateLimited } = await checkRateLimit("hcplanner-compare", { request, timeout: 2000 });
+        if (rateLimited) return text("Too many rankings in a short time. Try again in a minute.", {}, true);
+      } catch { /* no rule configured yet */ }
+      const started = Date.now(), budget = 38000;  // the Guide stops waiting after 49 seconds
+      const { ok, body: lists } = await getJson(origin, "/api/majors");
+      if (!ok) return text(lists.error, lists, true);
+      const student = { major: args.major, track: args.track, major2: args.major2 || null, track2: args.track2 || null, minors: args.minors || [], math: args.math_placement, entry_year: args.entry_year, hs_language: args.hs_language, completed: args.completed || null, transfer_units: args.transfer_units || 0, next_year: args.next_year ?? null, next_term: args.next_term ?? null, hanover_start: args.hanover_start ?? null, hanover_start_term: args.hanover_start_term || "Fall", transfer_core: args.transfer_core || null, transfer_courses: args.transfer_courses || null, language: args.language || null, language_year: args.language_year || null, study_abroad_term: args.study_abroad_term };
+      const options = args.rank === "minors"
+        ? lists.minors.filter(m => !student.minors.includes(m.id)).map(m => ({ name: `${m.name} minor`, change: { minors: [...student.minors, m.id] } }))
+        : lists.majors.filter(m => m.id.endsWith("-ba") && m.id !== args.major && !m.no_term_plan).flatMap(m => (m.tracks.length ? m.tracks : [null]).map(t => ({ name: t ? `${m.name}, ${t}` : m.name, change: { major2: m.id, track2: t } })));
+      const run = async (change, schedule) => {
+        const left = budget - (Date.now() - started);
+        if (left < 3000) return { status: "not ranked" };
+        try {
+          const r = await fetch(origin + "/api/plan", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...student, ...change, schedule }), signal: AbortSignal.timeout(Math.min(left, 25000)) });
+          const b = await r.json();
+          return r.ok ? { status: "ok", free: b.free_courses, units: b.units_used, atMost: !!b.free_courses_is_overestimate, noFit: !!b.no_schedule_fit } : { status: "refused", why: String(b.error || "").split(/(?<=\.) /)[0] };
+        } catch { return { status: "not ranked" }; }
+      };
+      const aloneFull = run({}, true);  // does the student's plan without anything added fit a term schedule at all?
+      const alone = await run({}, false);
+      if (alone.status !== "ok") return text(alone.status === "refused" ? alone.why : "The planner didn't answer in time. Try again in a minute.", {}, true);
+      for (let i = 0; i < options.length; i += 16) {
+        const batch = options.slice(i, i + 16);
+        (await Promise.all(batch.map(o => run(o.change, false)))).forEach((r, j) => Object.assign(batch[j], r));
+      }
+      const base = await aloneFull;
+      const ranked = options.filter(o => o.status === "ok").sort((a, b) => b.free - a.free || a.name.localeCompare(b.name));
+      for (let i = 0; base.status === "ok" && !base.noFit && i < ranked.length && ranked.filter(o => o.checked === true).length < 5 && budget - (Date.now() - started) > 14000; i += 5) {
+        const batch = ranked.slice(i, i + 5);
+        (await Promise.all(batch.map(o => run(o.change, true)))).forEach((r, j) => { batch[j].checked = r.status === "ok" ? !r.noFit : undefined; });
+      }
+      const mark = o => (o.atMost ? " (at most)" : "") + (o.checked === true ? " (term plan checked)" : o.checked === false ? " (no term plan fits)" : "");
+      const groups = [];
+      for (const o of ranked) { const g = groups.at(-1); if (g && g.free === o.free) g.rows.push(o); else groups.push({ free: o.free, units: o.units, rows: [o] }); }
+      const kind = args.rank === "minors" ? "minors" : "second majors";
+      const unitsText = u => `${u} unit${u === 1 ? "" : "s"}`;
+      const left = f => f >= 0 ? `${f} classes of your choice left` : `${unitsText(-f)} over the 35 needed, no classes of your choice left`;
+      const lines = []; let shown = 0;
+      for (const g of groups) {
+        const line = `- ${left(g.free)}, ${unitsText(Number((g.units - alone.units).toFixed(2)))} added: ${g.rows.map(o => o.name + mark(o)).join("; ")}`;
+        if (lines.join("\n").length + line.length > 1500 && lines.length) break;  // the Guide keeps 2,000 characters of an answer for later turns
+        lines.push(line); shown += g.rows.length;
+      }
+      if (shown < ranked.length) lines.push(`- ${ranked.length - shown} more ${kind} leave fewer classes of your choice (all rows are in the full result).`);
+      const refused = options.filter(o => o.status === "refused"), missing = options.filter(o => o.status === "not ranked");
+      const noFit = base.status === "ok" && base.noFit;
+      const out = [noFit ? `Your programs alone have no term plan that fits, so these counts can't show which ${kind} would work. Call plan_major to see why.` : `${ranked.length} ${kind} ranked by classes of your own choice left. Your programs alone leave ${alone.free}. Rows not marked "term plan checked" are a course count only; class times are not checked yet.`, ...lines,
+        ...(refused.length ? [`Not possible with your programs: ${refused.map(o => `${o.name} (${o.why})`).join("; ")}`] : []),
+        ...(missing.length ? [`Not ranked, because time ran out: ${missing.length} ${kind}. Ask again for those.`] : []),
+        "These counts leave out interests, career and graduate-school plans. Call plan_major for any one of them to see its full plan."];
+      return text(out.join("\n"), { rank: args.rank, programs_alone_free: alone.free, ranked: ranked.map(o => ({ name: o.name, free_courses: o.free, units_added: Number((o.units - alone.units).toFixed(2)), at_most: o.atMost, term_plan: o.checked === true ? "checked" : o.checked === false ? "no fit" : "not checked" })), refused: refused.map(o => ({ name: o.name, reason: o.why })), not_ranked: missing.map(o => o.name) });
+    });
     server.registerTool("plan_major", {
       title: "Plan one major",
       annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
@@ -251,15 +335,15 @@ async function handle(request) {
         track: z.string().optional().describe("Version of the major, exactly as listed by list_majors; required when the major has versions"),
         major2: z.string().optional().describe("Optional second major id from list_majors; both majors must be Bachelor of Arts majors (ids ending -ba)"),
         track2: z.string().optional().describe("Version of the second major, exactly as listed by list_majors; required when it has versions"),
-        math_placement: z.enum(["basic", "precalc", "calc"]).describe("Math placement: basic (default), precalc or calc"),
+        math_placement: z.string().describe("Math placement: one of basic (default), precalc, calc"),
         major_knowledge_overlap: z.boolean().optional().describe("Whether one course may count toward both the major and a Core Knowledge area (open Registrar question; default true, owner decision Dec 6 2026: the plan names the courses it counts twice and says what the number would be if the answer is no. Pass false only to see the cautious number)"),
-        entry_year: z.number().int().min(2022).max(2030).describe("Fall term the student started or starts: 2022 to 2030. Before 2026 the student has already started: also pass next_year, next_term and completed; the plan then warns that the student's own catalogue year applies"),
-        hs_language: z.enum(["none", "some", "three_plus"]).optional().describe("Years of one language in high school: none (0-1), some (2), three_plus (3 or more)"),
-        language: z.enum(["FRE", "GER", "SPA", "LAT", "GRE"]).optional().describe("Preferred World Language: French, German, Spanish, Latin or Greek. Keep it if timing conflicts and explain the conflict."),
-        study_abroad_term: z.enum(["3:Fall", "3:Winter"]).optional().describe("Junior-year term abroad; Winter abroad also keeps that May free"),
+        entry_year: z.number().describe("Fall term the student started or starts: 2022 to 2030. Before 2026 the student has already started: also pass next_year, next_term and completed; the plan then warns that the student's own catalogue year applies"),
+        hs_language: z.string().optional().describe("Years of one language in high school: one of none (0-1), some (2), three_plus (3 or more)"),
+        language: z.string().optional().describe("Preferred World Language, one of FRE, GER, SPA, LAT, GRE (French, German, Spanish, Latin or Greek). Keep it if timing conflicts and explain the conflict."),
+        study_abroad_term: z.string().optional().describe("Junior-year term abroad, one of 3:Fall, 3:Winter; Winter abroad also keeps that May free"),
         early_graduation: z.boolean().optional().describe("Include a separate one-year-early comparison"),
-        language_year: z.union([z.literal(1), z.literal(2)]).optional().describe("Preferred year for the 100-level language pair"),
-        strategy: z.enum(["balanced", "explore", "early"]).optional().describe("Balanced workload, Explore, or the separate one-year-early option"),
+        language_year: z.number().optional().describe("Preferred year for the 100-level language pair: 1 or 2"),
+        strategy: z.string().optional().describe("One of balanced, explore, early: balanced workload, Explore, or the separate one-year-early option"),
         move_course: z.string().optional().describe("Course code to move in an existing plan"),
         move_term: z.string().optional().describe("Destination such as 2:Fall"),
         replace_course: z.string().optional().describe("Course code to replace in an existing plan"),
@@ -271,11 +355,11 @@ async function handle(request) {
         minors: z.array(z.string()).max(2).optional().describe("Up to two minor ids from list_majors"),
         certificate: z.string().optional().describe("Certificate id from list_majors (optional)"),
         completed: z.string().max(600).optional().describe("Hanover course codes the student has completed or is taking now, comma separated, e.g. \"ECO 113, MAT 121, ENG 176\" (AP, dual or transfer credit only as the Hanover course it was accepted as)"),
-        transfer_units: z.number().min(0).max(18).optional().describe("Other accepted credit with no Hanover course number, in course units (optional)"),
-        next_year: z.number().int().min(1).max(4).optional().describe("Year (1-4) of the next term to plan, for a student who has started"),
-        next_term: z.enum(["Fall", "Winter", "Spring"]).optional().describe("Next term to plan, for a student who has started (Spring = Spring/May term)"),
-        hanover_start_term: z.enum(["Fall", "Winter"]).optional().describe("First term at Hanover; Fall by default. hanover_start remains the fall year of the academic year."),
-        hanover_start: z.number().int().min(2022).max(2030).optional().describe("Transfer students only: the fall they first enrolled at Hanover (sets their catalogue year); entry_year stays the fall they started college"),
+        transfer_units: z.number().optional().describe("Other accepted credit with no Hanover course number, in course units (optional)"),
+        next_year: z.number().optional().describe("Year (1-4) of the next term to plan, for a student who has started"),
+        next_term: z.string().optional().describe("One of Fall, Winter, Spring: the next term to plan, for a student who has started (Spring = Spring/May term)"),
+        hanover_start_term: z.string().optional().describe("First term at Hanover, Fall or Winter; Fall by default. hanover_start remains the fall year of the academic year."),
+        hanover_start: z.number().optional().describe("Transfer students only, 2022 to 2030: the fall they first enrolled at Hanover (sets their catalogue year); entry_year stays the fall they started college"),
         transfer_core: z.string().max(200).optional().describe("Transfer students only: Hanover Core area codes the Registrar accepted their transfer credit for, one per unit, e.g. \"HS, HS, SM, W1\" (codes: LA HS PP RP SM SL WL W1 W2 S CP QL HW)"),
         transfer_courses: z.string().max(600).optional().describe("Transfer students only: which of the completed courses were taken at another college (for the rule that half of a major's or minor's courses must be taken at Hanover)")
       })
@@ -289,7 +373,7 @@ async function handle(request) {
       });
       if (ok) Object.assign(body, { print_url: origin + "/print", prepared: new Date().toLocaleDateString("en-US", { timeZone: "America/Indiana/Indianapolis", year: "numeric", month: "long", day: "numeric" }) });
       if (ok && body.early_plan && !body.early_plan.error) Object.assign(body.early_plan, { print_url: body.print_url, prepared: body.prepared });
-      if (!ok) return text(body.error || "The planner could not run.", body, true);
+      if (!ok) return text(body.error, body, true);
       const upper = body.free_courses_is_overestimate;
       const second = body.requires_second_major ? " This major also requires a second major in a teaching subject, which is not included." : "";
       const why = body.requirement_lines_not_modelled > 0
