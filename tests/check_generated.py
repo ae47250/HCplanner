@@ -235,7 +235,7 @@ def timeline_cases(m):
             if name=='early' and any(t['year']>3 for t in candidate['terms']):bad.append('Early plan includes Year 4')
             reserved={6} if name=='fall' else {7,8} if name=='winter-may' else set()
             if any(t['courses'] for t in candidate['terms'] if term(t) in reserved):bad.append('Hanover course in abroad term')
-            units=sum(t['free']+sum(candidate['course_units'].get(c, .25 if ' (' in c else 1) for c in t['courses']) for t in candidate['terms'])
+            units=sum(t['free']+sum(candidate['course_units'].get(c, candidate['course_units'].get(c.split(' (')[0], 1) if c.split(' (')[0] in CAT else .25) for c in t['courses']) for t in candidate['terms'])
             if units<35:bad.append(f'Only {units} units including abroad')
         if name=='early' and st==baseline_status==200 and b.get('terms')!=baseline.get('terms'):bad.append('Early request changed standard plan')
         record('C3:'+m+':'+name,pp,'source program requirements and 35 units; checked timeline or specific rule refusal',bad,status=st,seconds=round(elapsed,3),message=reason or 'checked plan')

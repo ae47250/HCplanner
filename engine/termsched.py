@@ -181,7 +181,8 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     # EDU 403 placed with student teaching sits on top of that term's 4 units (catalogue; flagged for the Education Department)
     with_st = {c for c in courses if c in SAME_TERM and any(o in courses for o in SAME_TERM[c]["with_any"])}
     def xload(c): return extra_load(c, uni[c]) or c in with_st
-    capacity = sum((1 if terms[t][0] == "Spring/May" else 5.25 if overload else 4) for t in T if t >= start and t not in abroad) + sum(uni[c] for c in courses if xload(c))
+    early_max = 5 if early_graduation and all((2 * uni[c]).is_integer() for c in courses if not xload(c)) else 5.25  # half-unit loads cannot fill a 5.25-unit ceiling
+    capacity = sum((1 if terms[t][0] == "Spring/May" else early_max if overload else 4) for t in T if t >= start and t not in abroad) + sum(uni[c] for c in courses if xload(c))
     abroad_units = sum(CAP[terms[t][0]][1] for t in abroad)
     if early_graduation and overload == "tuition" and max(sum(uni.values()), total_units - done_units - (0.5 if start > 0 else 0) - abroad_units) > capacity + 1e-6:
         return None, [f"SCHEDULE: These courses need {max(35, total_units, sum(uni.values()) + done_units + (0.5 if start > 0 else 0) + abroad_units):g} units, but at most {capacity + done_units + (0.5 if start > 0 else 0) + abroad_units:g} fit by May {entry_year + 3}, even with approved overloads. AP, transfer or summer credit could close the gap; otherwise graduate in May {entry_year + 4}."]
