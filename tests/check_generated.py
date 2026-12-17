@@ -203,6 +203,10 @@ def timeline_edges():
     se,early=run_plan(**{**base,'strategy':'explore','early_graduation':True})
     record('C3:edges:explore-comparison',base,'Explore keeps its standard terms and returns the requested early comparison',
            [] if st==se==200 and early.get('early_plan') and plain['terms']==early['terms'] else ['Explore lost its schedule or early comparison'])
+    # AP or dual credit with no Hanover course number (transfer_units) is not transfer: it counts toward an early plan (Dec 17 2026).
+    sa,ap=run_plan(**{**base,'early_graduation':True,'transfer_units':2})
+    record('C3:edges:ap-credit',{**base,'early_graduation':True,'transfer_units':2},'AP credit keeps One Year Early available',
+           [] if sa==200 and (ap.get('early_plan') or {}).get('terms') and 'transfer students' not in str(ap.get('early_plan')) else [f'{sa}: {(ap.get("early_plan") or {}).get("error") or ap.get("error")}'])
     paid={**base,'strategy':'early','completed':'ECO 113, ECO 114','next_year':1,'next_term':'Fall'}
     sp,plan=run_plan(**paid)
     record('C3:edges:early-tuition',paid,'checked three-year plan with explicit overload and extra-tuition terms',
@@ -213,7 +217,7 @@ def timeline_edges():
         ('past',{'entry_year':2024,'next_year':3,'next_term':'Winter','study_abroad_term':'3:Fall'},400,'before the next term'),
         ('move-abroad',{'study_abroad_term':'3:Fall','move_course':'ECO 113','move_term':'3:Fall'},422,'reserved for Study abroad'),
         ('move-year4',{'strategy':'early','move_course':'ECO 461','move_term':'4:Winter'},422,'after the one-year-early target'),
-        ('transfer',{'early_graduation':True,'transfer_units':1},200,'transfer students'),
+        ('transfer',{'early_graduation':True,'transfer_core':'RP'},200,'transfer students'),
     ]:
         p={**base,**change};st,b=run_plan(**p);message=(b.get('early_plan') or b).get('error','')
         record('C3:edges:'+name,p,words,[] if st==status and words in message else [f'{st}: {message}'],status=st,message=message)
