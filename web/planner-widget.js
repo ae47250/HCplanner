@@ -17,6 +17,7 @@ const css = `
   .pair .radios label { margin-right:10px; }
   .pair fieldset, fieldset.plain { border:0; margin:0; padding:0; }
   .pair legend, fieldset.plain legend { font-weight:600; margin:12px 0 4px; padding:0; }
+  .radios.stack label { display: flex; }
   .radios label { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; margin: 2px 14px 2px 0; }
   button { margin-top: 14px; padding: 9px 16px; font: inherit; font-weight: 600; border: 0; border-radius: 999px; background: #0b6b3a; color: #fff; cursor: pointer; }
   button:disabled { opacity: .5; cursor: default; }
@@ -75,17 +76,11 @@ root.innerHTML = `
   </select>
   <label for="major">Which major are you thinking about?</label>
   <select id="major"><option value="">Loading majors…</option></select>
-  <div id="trackBox" hidden>
-    <label for="track">Which concentration (track)?</label>
-    <select id="track"></select>
-  </div>
+  <fieldset class="plain" id="trackBox" hidden><legend>Which concentration (track)?</legend><div class="radios" id="track"></div></fieldset>
   <div id="major2Box">
     <label for="major2">Second major <span class="hint">(optional; only when both majors are Bachelor of Arts)</span></label>
     <select id="major2"><option value="">No second major</option></select>
-    <div id="track2Box" hidden>
-      <label for="track2">Concentration of the second major</label>
-      <select id="track2"></select>
-    </div>
+    <fieldset class="plain" id="track2Box" hidden><legend>Concentration of the second major</legend><div class="radios" id="track2"></div></fieldset>
   </div>
   <label for="minor1">Minors <span class="hint">(optional, up to two)</span></label>
   <select id="minor1"><option value="">No minor</option></select>
@@ -191,6 +186,11 @@ function fillMajors() {
 
 const generalTrack = (tracks) => tracks.find((t) => /\bno track\b|\(general\)/i.test(t)) || "";
 const trackLabel = (m, t) => (m.track_labels || {})[t] || t.replace(/\(no track\)/i, "(general)");
+function trackButtons(id, m, tracks, chosen) {
+  $(id).innerHTML = tracks.map((t) => `<label><input type="radio" name="${id}" value="${esc(t)}"> ${esc(trackLabel(m, t))}</label>`).join("");
+  $(id).classList[tracks.some((t) => trackLabel(m, t).length > 32) ? "add" : "remove"]("stack");
+  pick(id, chosen);
+}
 function onMajor() {
   timelineChoices();
   const m = majors.find((x) => x.id === $("major").value);
@@ -198,8 +198,7 @@ function onMajor() {
   $("trackBox").hidden = tracks.length === 0;
   // the general version is chosen for the student when the major has one (Business, Communication; owner, Dec 7 2026); otherwise
   // they pick one. A concentration ChatGPT passes (the one the student named) replaces the default
-  $("track").innerHTML = `<option value="">Choose a concentration</option>` + tracks.map((t) => `<option value="${esc(t)}">${esc(trackLabel(m, t))}</option>`).join("");
-  $("track").value = tracks.includes(prefillTrack) ? prefillTrack : prefillTrack === "?" ? "" : generalTrack(tracks);  // "?": a named concentration matched none
+  trackButtons("track", m, tracks, tracks.includes(prefillTrack) ? prefillTrack : prefillTrack === "?" ? "" : generalTrack(tracks));  // "?": a named concentration matched none
   prefillTrack = "";
   fillMajor2();
 }
@@ -217,10 +216,9 @@ function fillMajor2() {
 function onMajor2() {
   const m2 = majors.find((x) => x.id === $("major2").value);
   const tracks = m2 ? m2.tracks || [] : [];
-  const keep2 = prefillTrack2 || $("track2").value;  // changing the first major must not reset a concentration already chosen
+  const keep2 = prefillTrack2 || picked("track2");  // changing the first major must not reset a concentration already chosen
   $("track2Box").hidden = tracks.length === 0;
-  $("track2").innerHTML = `<option value="">Choose a concentration</option>` + tracks.map((t) => `<option value="${esc(t)}">${esc(trackLabel(m2, t))}</option>`).join("");
-  $("track2").value = tracks.includes(keep2) ? keep2 : keep2 === "?" ? "" : generalTrack(tracks);
+  trackButtons("track2", m2, tracks, tracks.includes(keep2) ? keep2 : keep2 === "?" ? "" : generalTrack(tracks));
   prefillTrack2 = "";
   fillMinors();
   checkReady();
@@ -246,7 +244,7 @@ function checkReady() {
   const m = majors.find((x) => x.id === $("major").value);
   const needsTrack = m && (m.tracks || []).length > 0;
   const m2 = majors.find((x) => x.id === $("major2").value);
-  const trackMissing = Boolean((needsTrack && !$("track").value) || (m2 && (m2.tracks || []).length > 0 && !$("track2").value));
+  const trackMissing = Boolean((needsTrack && !picked("track")) || (m2 && (m2.tracks || []).length > 0 && !picked("track2")));
   $("go").disabled = !m || trackMissing;
   $("goHint").hidden = !trackMissing;
 }
@@ -439,7 +437,7 @@ app.ontoolresult = async (result) => {
     const [other,catalogue]=await Promise.allSettled([app.callServerTool({name:"plan_major",arguments:optionRequests[i===0?1:0]}),app.callServerTool({name:"list_majors",arguments:{}})]);
     const catalog=catalogue.status==="fulfilled"?catalogue.value:null;
     if(!catalog?.isError&&Array.isArray(catalog?.structuredContent?.majors)) {
-      for(const id of ["major2","track2","minor1","minor2","done","next","xfer","hstart","tcore","tcourses"])$(id).value="";$("cert").checked=false;
+      for(const id of ["major2","minor1","minor2","done","next","xfer","hstart","tcore","tcourses"])$(id).value="";$("track2").innerHTML="";$("cert").checked=false;
       const names={major:"major",track:"track",major2:"major2",track2:"track2",entry_year:"entry_year",math_placement:"math",language:"language",language_year:"language_year",minors:"minors",certificate:"certificate",completed:"completed",transfer_units:"transfer_units",hanover_start:"hanover_start",hanover_start_term:"hanover_start_term",transfer_core:"transfer_core",transfer_courses:"transfer_courses",study_abroad_term:"study_abroad_term",early_graduation:"early_graduation"};
       const prefills=Object.fromEntries(Object.entries(names).map(([k,v])=>[`prefill_${v}`,a[k]??null]));
       await app.ontoolresult({structuredContent:{...catalog.structuredContent,...prefills,prefill_next:a.next_year&&a.next_term?`${a.next_year}:${a.next_term}`:""}});
@@ -499,8 +497,8 @@ $("go").addEventListener("click", async () => {
     args.major2 = $("major2").value;
     const m2 = majors.find((x) => x.id === args.major2);
     if (m2 && m2.tracks && m2.tracks.length) {
-      if (!$("track2").value) return;  // the second major's concentration must be chosen
-      args.track2 = $("track2").value;
+      if (!picked("track2")) return;  // the second major's concentration must be chosen
+      args.track2 = picked("track2");
     }
   }
   if ($("cert").checked) args.certificate = certList[0].id;
@@ -513,8 +511,8 @@ $("go").addEventListener("click", async () => {
   if ($("tcore").value.trim()) args.transfer_core = $("tcore").value.trim();
   if ($("tcourses").value.trim()) args.transfer_courses = $("tcourses").value.trim();
   if (m && m.tracks && m.tracks.length) {
-    if (!$("track").value) return;  // a concentration must be chosen
-    args.track = $("track").value;
+    if (!picked("track")) return;  // a concentration must be chosen
+    args.track = picked("track");
   }
   $("go").disabled = true; $("go").classList.add("busy");
   $("go").textContent = "Planning…";
