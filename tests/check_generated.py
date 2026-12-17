@@ -203,6 +203,10 @@ def timeline_edges():
     se,early=run_plan(**{**base,'strategy':'explore','early_graduation':True})
     record('C3:edges:explore-comparison',base,'Explore keeps its standard terms and returns the requested early comparison',
            [] if st==se==200 and early.get('early_plan') and plain['terms']==early['terms'] else ['Explore lost its schedule or early comparison'])
+    paid={**base,'strategy':'early','completed':'ECO 113, ECO 114','next_year':1,'next_term':'Fall'}
+    sp,plan=run_plan(**paid)
+    record('C3:edges:early-tuition',paid,'checked three-year plan with explicit overload and extra-tuition terms',
+           [] if sp==200 and plan.get('checked_by_oracle') and plan.get('tuition_terms') and max(t['year'] for t in plan['terms'])==3 and 'no three-year timetable' in plan['plan_text'] else ['Early tuition plan or horizon wording missing'])
     for name,change,status,words in [
         ('junior-only',{'study_abroad_term':'2:Fall'},400,'junior-year'),
         ('winter-only',{'study_abroad_may':True},400,'junior Winter'),
