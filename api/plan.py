@@ -27,6 +27,7 @@ class handler(BaseHTTPRequestHandler):
                                 p.get("completed"), p.get("transfer_units") or 0, p.get("next_year"), p.get("next_term"),
                                 hanover_start=p.get("hanover_start"), hanover_start_term=p.get("hanover_start_term") or "Fall", transfer_core=p.get("transfer_core"), transfer_courses=p.get("transfer_courses"),
                                 major2=p.get("major2"), track2=p.get("track2"), language=p.get("language"), language_year=p.get("language_year"),
+                                study_abroad_term=p.get("study_abroad_term"), study_abroad_may=_bool(p.get("study_abroad_may"), False), early_graduation=_bool(p.get("early_graduation"), False),
                                 strategy=p.get("strategy") or "balanced", move_course=p.get("move_course"), move_term=p.get("move_term"),
                                 replace_course=p.get("replace_course"), with_course=p.get("with_course"), edits=p.get("edits"),
                                 current_schedule=p.get("current_schedule"), avoid_schedules=p.get("avoid_schedules"), same_courses=_bool(p.get("same_courses"), False))

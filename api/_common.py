@@ -46,7 +46,7 @@ def list_majors():
         auto = json.load(open(AUTO[mid]))
         unmodelled = unmodelled_lines(mid)
         out.append({"id": mid, "name": spec.get("name", mid), "tracks": list((spec.get("tracks") or {}).keys()),
-                    "track_labels": ADDITIONS.get(mid, {}).get("track_labels", {}),
+                    "no_term_plan": bool(spec.get("no_term_plan")), "track_labels": ADDITIONS.get(mid, {}).get("track_labels", {}),
                     "requirement_lines_not_modelled": unmodelled, "fully_modelled": unmodelled == 0})
     return out
 
@@ -112,7 +112,7 @@ def add_note(plan_text, heading, text):
 def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, multi_knowledge=False, entry_year=2026, schedule=True, hs_language=None, minors=None, certificate=None,
              completed=None, transfer_units=0, next_year=None, next_term=None, hanover_start=None, transfer_core=None, transfer_courses=None,
              major2=None, track2=None, _inner=False, _t0=None, language=None, language_year=None, strategy="balanced",
-             move_course=None, move_term=None, replace_course=None, with_course=None, edits=None, avoid_schedules=None, same_courses=False, current_schedule=None, _check_move=True, _check_suggestion=True, hanover_start_term="Fall"):
+             move_course=None, move_term=None, replace_course=None, with_course=None, edits=None, avoid_schedules=None, same_courses=False, current_schedule=None, _check_move=True, _check_suggestion=True, hanover_start_term="Fall", study_abroad_term=None, study_abroad_may=False, early_graduation=False):
     """Run the engine for one major (and an optional second major). Returns (http_status, dict). Every input is checked against a fixed list before it reaches the engine."""
     request = dict(locals())
     current = None
@@ -127,8 +127,17 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         track = None
     if math not in MATH:
         return 400, {"error": f"math must be one of {list(MATH)}"}
-    if strategy not in ("balanced", "explore"):
-        return 400, {"error": "strategy must be balanced or explore"}
+    if strategy not in ("balanced", "explore", "early"):
+        return 400, {"error": "strategy must be balanced, explore or early"}
+    if study_abroad_term not in (None, "", "3:Fall", "3:Winter", "3:Spring"):
+        return 400, {"error": "Choose a junior-year study-abroad term in this plan."}
+    if type(study_abroad_may) is not bool or type(early_graduation) is not bool:
+        return 400, {"error": "study_abroad_may and early_graduation must be true or false."}
+    if study_abroad_may and study_abroad_term != "3:Winter":
+        return 400, {"error": "Reserve the following May only with a junior Winter study-abroad term."}
+    abroad = ([6 + ["Fall", "Winter", "Spring"].index(study_abroad_term[2:])] + ([8] if study_abroad_may else [])) if study_abroad_term else []
+    if spec.get("no_term_plan") and (abroad or early_graduation or strategy == "early"):
+        return 422, {"error": f"{spec['name']} follows a fixed course sequence set by the program, so its courses can't be moved here."}
     if language not in (None, "", "FRE", "GER", "SPA", "LAT", "GRE"):
         return 400, {"error": "Choose French, German, Spanish, Latin, Greek, or let the planner choose a language."}
     if language_year not in (None, "", 1, 2, "1", "2"):
@@ -148,6 +157,12 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         return 400, {"error": "Choose a different replacement course."}
     if any(e.get("move_term") and (not isinstance(e["move_term"], str) or not re.fullmatch(r"[1-4]:(Fall|Winter|Spring)", e["move_term"])) for e in edits):
         return 400, {"error": "Choose a term such as 2:Fall, 2:Winter or 2:Spring."}
+    for e in edits:
+        t = e.get("move_term")
+        if t and (int(t[0]) - 1) * 3 + ["Fall", "Winter", "Spring"].index(t[2:]) in abroad:
+            return 422, {"error": f"{t} is reserved for Study abroad; no Hanover course can be moved there. Choose a Hanover term."}
+        if t and strategy == "early" and t.startswith("4:"):
+            return 422, {"error": "Year 4 is after the one-year-early target. Choose a term through Year 3 May."}
     edited_courses = [c for e in edits for c in (e.get("move_course"), e.get("replace_course"), e.get("with_course")) if c]
     catalogue = json.load(open(os.path.join(ROOT, "data/2026-27/catalogue-courses.json")))
     if any(not isinstance(c, str) or not CODE.match(c) or c not in catalogue for c in edited_courses):
@@ -160,7 +175,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         reason = f"{spec['name']} follows a fixed course sequence set by the program, so its courses can't be moved here."
         return 422, {"error": reason, "reason": reason, "earliest_term": None}
     if current_schedule is None and _check_move and not _inner and edits and not avoid_schedules:
-        status, current = run_plan(**{**request, "edits": edits[:-1], "move_course": None, "move_term": None, "replace_course": None, "with_course": None, "_check_move": False})
+        status, current = run_plan(**{**request, "edits": edits[:-1], "move_course": None, "move_term": None, "replace_course": None, "with_course": None, "_check_move": False, "early_graduation": False, "_t0": _t0})
         if status != 200: return status, current
         current_schedule = current["current_schedule"]
     baseline = dict(item.split("@") for item in current_schedule or [])
@@ -281,6 +296,12 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         return 400, {"error": "hanover_start cannot be later than the next term to plan."}
     if strategy == "explore" and int(start.split(":")[0]) >= 3:
         return 422, {"error": "Explore the Major is for a student planning from Year 1 or 2; use Balanced for the remaining years."}
+    start_index = (int(start[0]) - 1) * 3 + ["Fall", "Winter", "Spring"].index(start[2:])
+    if abroad and min(abroad) < start_index:
+        return 400, {"error": f"Study abroad in {study_abroad_term} is before the next term to plan ({start}). Choose a junior-year term still ahead."}
+    early_reason = ("One Year Early is not available to transfer students. This request will use the standard graduation timeline." if transfer_units or tcore or tcourses or hanover_start > entry_year else
+                    "One Year Early is available through junior standing. This senior request will use the standard graduation timeline." if start_index >= 9 else None)
+    if strategy == "early" and early_reason: return 422, {"error": early_reason}
     cmd = [sys.executable, "engine/optimize.py", spec_path(major), f"--math={math}", f"--entry-year={entry_year}"] + [f"--minor={MINORS[m]}" for m in minors]
     if done: cmd.append("--done=" + ",".join(done))
     if transfer_units: cmd.append(f"--transfer-units={transfer_units:g}")
@@ -295,7 +316,9 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if track2: cmd.append(f"--track2={track2}")
     if language: cmd.append(f"--language={language}")
     if language_year: cmd.append(f"--language-year={language_year}")
-    if strategy != "balanced": cmd.append(f"--strategy={strategy}")
+    if strategy == "explore": cmd.append("--strategy=explore")
+    if strategy == "early": cmd.append("--early-graduation")
+    cmd += [f"--abroad={t}" for t in abroad]
     for edit in edits:
         if edit.get("move_course"): cmd += [f"--force-course={edit['move_course']}", f"--move={edit['move_course']}@{edit['move_term']}"]
         if edit.get("replace_course"): cmd += [f"--exclude-course={edit['replace_course']}", f"--force-course={edit['with_course']}"]
@@ -364,6 +387,23 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if oracle_problems:
         return 500, {"error": "The planner made a plan that the independent checker rejects, so it is not shown. Please tell your advisor or try another choice.",
                      "checker_problems": oracle_problems[:10]}
+    if (abroad or strategy == "early") and plan_rec.get("no_schedule_fit"):
+        reason = plan_rec.get("schedule_failure")
+        if abroad and _check_suggestion:
+            status, plain = run_plan(**{**request, "study_abroad_term": None, "study_abroad_may": False, "early_graduation": False, "_t0": _t0, "_inner": True})
+            if status == 200 and not plain.get("no_schedule_fit"):
+                labels = " and ".join(f"{['Fall', 'Winter', 'May'][t % 3]} {entry_year + t // 3 + (t % 3 != 0)}" for t in abroad)
+                reason = f"Study abroad leaves no room for major courses in {labels}. Change your graduation term or study-abroad choice and try again."
+                for term in ("3:Fall", "3:Winter", "3:Spring"):
+                    if term == study_abroad_term or time.time() - _t0 >= 43: continue
+                    st, alternative = run_plan(**{**request, "study_abroad_term": term, "study_abroad_may": False, "early_graduation": False, "_t0": _t0, "_inner": True, "_check_suggestion": False})
+                    if st == 200 and not alternative.get("no_schedule_fit"):
+                        reason += f" Study abroad in Year 3 {term[2:].replace('Spring', 'May')} works."
+                        break
+            elif plain.get("error"): reason = plain["error"]
+            elif plain.get("no_schedule_fit"): reason = plain.get("schedule_failure") or reason
+        if strategy == "early": reason = reason.replace("four-year", "three-year").replace("four years", "three years")
+        return 422, {"error": reason, "reason": reason}
     if avoid_schedules and plan_rec.get("no_schedule_fit"):
         return 422, {"error": "No different valid term plan was found for this option. The plan already shown is unchanged."}
     if (edits or language_year == 2 or language_year == "2") and plan_rec.get("no_schedule_fit"):
@@ -415,7 +455,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     _gap = "If the answer is no, you need other Core courses and have fewer classes left for your own choice."
     if major_knowledge_overlap and not _inner and _gap in plan_text:
         # put the other reading's number in the note itself (Dec 4 2026: the note pointed to "the figure" for that case, which was nowhere)
-        st3, b3 = run_plan(major, track, math, False, multi_knowledge, entry_year, schedule, hs_language, minors, certificate, *_args, _inner=True, _t0=_t0, hanover_start_term=hanover_start_term, language=language, language_year=language_year, strategy=strategy, edits=edits)
+        st3, b3 = run_plan(major, track, math, False, multi_knowledge, entry_year, schedule, hs_language, minors, certificate, *_args, _inner=True, _t0=_t0, hanover_start_term=hanover_start_term, language=language, language_year=language_year, strategy=strategy, edits=edits, study_abroad_term=study_abroad_term, study_abroad_may=study_abroad_may)
         if st3 == 200:
             f3 = b3["free_courses"]
             plan_text = plan_text.replace(_gap, f"If the answer is no, you need other Core courses: this plan would leave "
@@ -426,7 +466,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if (free_now < 0 or over_now > 0) and not major_knowledge_overlap and not _inner:
         # the cautious reading does not fit: also show what happens if the Registrar lets courses count for both
         st2, b2 = run_plan(major, track, math, True, multi_knowledge, entry_year, schedule, hs_language, minors, certificate,
-                           *_args, _inner=True, _t0=_t0, hanover_start_term=hanover_start_term, language=language, language_year=language_year, strategy=strategy, edits=edits)  # same student, only the overlap reading changes
+                           *_args, _inner=True, _t0=_t0, hanover_start_term=hanover_start_term, language=language, language_year=language_year, strategy=strategy, edits=edits, study_abroad_term=study_abroad_term, study_abroad_may=study_abroad_may)  # same student, only the overlap reading changes
         if st2 == 200:
             u2 = b2.get("unplaced") or {"required_units": 0, "required": [], "free_units": 0}
             alt = {"free_courses": b2["free_courses"], "unplaced": b2.get("unplaced"),
@@ -464,7 +504,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         pid = {"M1": major, "M2": major2, "CT": certificate}.get(program["role"]) or next(minor_ids)
         source = json.load(open(({**AUTO, **HAND, **MINORS, **CERTS})[pid]))
         program.update(id=pid, quote=source.get("quote", ""), page=source.get("page"))
-    return 200, {"current_schedule": signature, "also_changed": also_changed, "change_text": " ".join(messages), "free_change": free_change, "major": major, "name": spec.get("name", major), "track": track, "math_placement": math, "if_core_overlap_allowed": alt,
+    result = {"current_schedule": signature, "also_changed": also_changed, "change_text": " ".join(messages), "free_change": free_change, "major": major, "name": spec.get("name", major), "track": track, "math_placement": math, "if_core_overlap_allowed": alt,
                  "units_used": float(m.group(1)), "free_courses": float(m.group(2)),
                  "course_units": plan_rec["course_units"], "programs": plan_rec["programs"], "core_groups": plan_rec["core_groups"],
                  "terms": plan_rec.get("terms") or (plan_rec.get("pathway") or {}).get("terms", []),
@@ -474,7 +514,15 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
                  "free_courses_is_overestimate": unmodelled > 0 or minor_unmodelled > 0 or (major == "education-secondary-ba" and not major2),
                  "titles": titles, "labels": labels, "checked_by_oracle": True, "minors": minors, "minor_names": minor_names,
                  "certificate": certificate, "certificate_name": json.load(open(CERTS[certificate]))["name"] if certificate else None,
-                 "over_four_years": float(over.group(1)) if over else 0, "unplaced": unplaced, "no_schedule_fit": plan_rec.get("no_schedule_fit", False), "approval_terms": approval_terms, "tuition_terms": tuition_terms, "two_theses": thesis_records, "winter_load_note": WINTER_LOAD_NOTE if plan_rec["winter_load_unknown"] else None,
+                 "over_four_years": float(over.group(1)) if over else 0, "unplaced": unplaced, "schedule_failure": plan_rec.get("schedule_failure"), "no_schedule_fit": plan_rec.get("no_schedule_fit", False), "approval_terms": approval_terms, "tuition_terms": tuition_terms, "two_theses": thesis_records, "winter_load_note": WINTER_LOAD_NOTE if plan_rec["winter_load_unknown"] else None,
                  "needs_minor": (not minors) and (not major2) and major in AUTO and major not in HAND and any(u.get("text", "").lower().startswith("minor") and u.get("groupId") not in {sl.get("source") for sl in ((json.load(open(AUTO[major])).get("tracks") or {}).get(track) or [])} for u in json.load(open(AUTO[major])).get("unparsed", [])), "total_units_beyond_35": float(beyond35.group(1)) if beyond35 else None, "hs_language": hs_language if hs_language in LANG_NOTES else None,
                  "completed": done, "transfer_units": transfer_units, "transfer_core": tcore, "transfer_courses": tcourses, "hanover_start": hanover_start, "hanover_start_term": hanover_start_term, "next_term": start, "plan_text": plan_text,
+                 "study_abroad_term": study_abroad_term, "study_abroad_may": study_abroad_may, "early_graduation": strategy == "early",
                  "strategy": strategy, "language": language or next((c.split()[0] for c, a in plan_rec.get("knowledge", []) if a == "WL"), None), "language_year": int(language_year or 1)}
+
+    if early_graduation and strategy != "early" and not _inner:
+        if early_reason: result["early_plan"] = {"error": early_reason}
+        elif time.time() - _t0 >= 44: result["early_plan"] = {"error": "The one-year-early plan reached the 45-second request budget. Keep the standard plan or ask your advisor to check an early plan."}
+        else:
+            _, result["early_plan"] = run_plan(**{**request, "strategy": "early", "early_graduation": False, "_t0": _t0, "edits": [], "current_schedule": None, "move_course": None, "move_term": None, "replace_course": None, "with_course": None, "avoid_schedules": None})
+    return 200, result
