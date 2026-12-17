@@ -588,6 +588,14 @@ def _check(plan, rendered=None):
     for k, cal, th in sorted(set(got)):
         if (k, cal, th) not in want: p.append(f"two theses: the plan says {', '.join(th) or 'no courses'} share {k} {cal}, but that is not what the terms hold (the two or more theses of that term)")
     for k, cal, th in sorted(x for x in set(got) if got.count(x) > 1): p.append(f"two theses: the plan records {', '.join(th)} in {k} {cal} more than once")
+    abroad = set(plan.get("study_abroad", []))
+    final_year = 3 if plan.get("early_graduation") else 4
+    for t in terms:
+        ti = (t["year"] - 1) * 3 + ["Fall", "Winter", "Spring/May"].index(t["kind"])
+        if ti in abroad and (t["courses"] or t["free"] != (1 if t["kind"] == "Spring/May" else 4)):
+            p.append(f"study abroad: {t['kind']} Year {t['year']} must hold only a normal load of approved abroad credit")
+        if plan.get("early_graduation") and t["year"] > 3:
+            p.append(f"early graduation: {t['kind']} Year {t['year']} is after May {plan['entry_year'] + 3}")
     when, piece_terms = {}, {}
     for c in DONE: when[c] = (-1, {"kind": "done", "year": 0, "calendar": 0, "courses": [], "free": 0})  # earlier than any planned term
     for t in terms:
@@ -640,7 +648,7 @@ def _check(plan, rendered=None):
     #   E2 Year 1: neither Fall nor Winter is heavier than the heaviest term of Years 2-4 (the first year is never the heaviest).
     #   E3 every "Major Comprehensive Evaluation" in the final Winter term (2026-27 calendar: senior comprehensive exams
     #      February 13 and March 13, both in the Winter term).
-    fw = [(t["year"] if "year" in t else None, sum(units(c) for c in t["courses"]) + t["free"], t) for t in terms if t["kind"] != "Spring/May"]
+    fw = [(t["year"] if "year" in t else None, sum(units(c) for c in t["courses"]) + t["free"], t) for t in terms if t["kind"] != "Spring/May" and (t["year"] - 1) * 3 + (t["kind"] == "Winter") not in abroad]
     if fw:
         later = [x for x in fw if x[0] >= 2]
         lv = [x[1] for x in later]
@@ -707,14 +715,14 @@ def _check(plan, rendered=None):
             p.append(f"term: {c} is in Spring/May but the catalogue names no term for it and no schedule shows it in May (planner rule: Fall or Winter)")
         if o.get("parity") and t["kind"] == "Spring/May" and (t["calendar"] % 2 == 0) != (o["parity"] == "even"):
             p.append(f"term: {c} runs only in {o['parity']}-numbered years; placed in {t['calendar']}")
-        if o.get("standing") == "senior" and t["year"] < 4: p.append(f"term: {c} needs senior standing; placed in Year {t['year']}")
+        if o.get("standing") == "senior" and t["year"] < final_year: p.append(f"term: {c} needs senior standing; placed in Year {t['year']}")
         if o.get("standing") == "junior" and t["year"] < 3: p.append(f"term: {c} is open only to juniors and seniors; placed in Year {t['year']}")
         if o.get("by_year") and t["year"] > o["by_year"] and not late_ok(c, o["by_year"]): p.append(f"term: {c} must be taken by Year {o['by_year']} (catalogue: '{o.get('text', '').strip()}'); placed in Year {t['year']}")
         for piece in (PRE.get(c) or {}).get("unparsed", []):
             low = piece.strip().lower()
             perm = bool(re.match(r"^(sophomore|junior|senior)\b.*\bor (instructor )?permission", low))  # standing, or permission instead
             if re.search(r"permission|\bor a\b|\bor above or\b|major", low) and low not in ("senior major status", "senior major standing") and not perm: continue
-            for word, yr in (("senior", 4), ("junior", 3), ("sophomore", 2)):
+            for word, yr in (("senior", final_year), ("junior", 3), ("sophomore", 2)):
                 if low.startswith(word) and t["year"] < yr and c not in (plan.get("early_standing") or []):  # allowed only as a flagged last resort
                     if perm: p.append(f"term: {c} needs {word} standing or permission, which the plan must flag; placed in Year {t['year']}")
                     else: p.append(f"term: {c} needs {word} standing; placed in Year {t['year']}")
@@ -730,7 +738,7 @@ def _check(plan, rendered=None):
         if c in NOT_OPEN:
             for y in sorted(NOT_OPEN[c][0]):
                 if ((y in when and when[y][0] < i) or y in DONE) and not (y in DONE and c in (plan.get("closed_flagged") or [])): p.append(f"order: {c} comes after {y}, but the catalogue says it is not open to students with credit in {y}")
-        if re.match(r"Senior ", (CAT.get(c) or {}).get("title", "")) and t["year"] < 4: p.append(f"term: {c} ({CAT[c]['title']}) is placed in Year {t['year']}; a Senior course belongs in Year 4")
+        if re.match(r"Senior ", (CAT.get(c) or {}).get("title", "")) and t["year"] < final_year: p.append(f"term: {c} ({CAT[c]['title']}) is placed in Year {t['year']}; a Senior course belongs in Year {final_year}")
         if plan.get("math") == "calc" and c in ("MAT 101", "MAT 113"): p.append(f"placement: {c} is planned for a student placed into calculus")
         for e in EXCL["before"]:
             if c == e["first"] and e["then"] in when and when[e["then"]][0] <= i: p.append(f"order: {c} may not be taken after {e['then']} (catalogue)")

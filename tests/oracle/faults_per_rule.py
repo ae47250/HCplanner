@@ -318,7 +318,9 @@ def f_clash(d):
 def check_plan_clash(m1, m2): return any(set(a) & set(b) and s1 < e2 and s2 < e1 for a, s1, e1 in m1 for b, s2, e2 in m2)
 def f_extra_section(d): t = t26(d)[0]; t["sections"].append({"course": "ECO 999", "section": "A", "lab": None})
 
-FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
+FAULTS = [
+    ("study abroad:", EC, lambda d: d.update(study_abroad=[next((t["year"]-1)*3+["Fall","Winter","Spring/May"].index(t["kind"]) for t in d["terms"] if t["year"]==3 and t["courses"])])),
+    ("early graduation:", EC, lambda d: d.update(early_graduation=True)),  # (message the oracle must give, base plan, how to break the rule)
     ("major: extra course EDU 221 is missing, shared, outside its departments or restricted", DM, lambda d: d.update(major_extra=["EDU 221"])),
     ("credit: a course waived by completed higher credit is planned again", PH, lambda d: d.update(done=[*d.get("done", []), "MAT 122"])),
     ("a course appears twice in the course list", B, lambda d: d["taken"].append(d["taken"][0])),
@@ -481,7 +483,9 @@ FAULTS = [  # (message the oracle must give, base plan, how to break the rule)
 ]
 
 # Controls (Dec 5 2026, ChatGPT review): plans that must pass. A checker that rejects these is wrong in the other direction.
+EA = plan_for("data/2026-27/majors/economics-ba.json", extra=["--early-graduation", "--done=ECO 113,ECO 114,SPA 115,SPA 116,HIS 215,HIS 216,AST 166,THS 173"])
 CONTROLS = [
+    ("valid early plan with final-Winter senior seminar", EA, lambda d: None),
     ("valid Nursing plan as made", NU, lambda d: None),
     ("Journalism minor with an English extra course (ENG/COM 251 is cross-listed, so English is its own department)", JN, lambda d: None),
     ("English + History with both theses in one term, recorded so the committee note prints (p.15)", EH, lambda d: f_theses_together(d, True)),

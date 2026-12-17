@@ -73,7 +73,7 @@ async function tool(args) {
   return data.result;
 }
 const src = readFileSync(new URL("../web/planner-widget.js", import.meta.url), "utf8").split("\n");
-const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v51.html");
+const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v52.html");
 const from = src.findIndex(l => l.startsWith("function esc(")), to = src.findIndex(l => l.startsWith("const app = new App("));
 function formHtml(result, args) {
   const els = {}; const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, classList:{add(){},remove(){}}, addEventListener() {}, querySelectorAll: () => [] });
@@ -288,7 +288,7 @@ try {
   const dated=await rpc('tools/call',{name:'plan_major',arguments:{major:'economics-ba',math_placement:'basic',entry_year:2026}});check(/^[A-Z][a-z]+ \d{1,2}, \d{4}$/.test(dated.structuredContent?.prepared||''),'plan has no printed date');
   const resource=await rpc('resources/read',{uri:form._meta.ui.resourceUri});
   const formHash=createHash('sha256').update(resource.contents[0].text).digest('hex');
-  check(formHash==='8f22a209ac6baf616e7e9198618d70b3ac6acf11cec32cb274a7b680f5ef1c75','resources/read form bytes changed');
+  check(formHash==='4dcfe58b9f25c9547960c02d9af5124542d89271e23f6dc186f33f292ebc3a0f','resources/read form bytes changed');
   console.log('PASS unchanged resources/read form SHA-256:',formHash);
   const args={major:'economics-ba',entry_year:2026,math_placement:'calc',minors:['business-minor'],strategy:'balanced'};
   const first=await tool(args);check(!first.isError&&first.structuredContent.checked_by_oracle,"chat's first plan failed its checks");
@@ -308,6 +308,14 @@ try {
   vm.runInContext(src.slice(src.findIndex(l=>l.startsWith('let majors ='))).join('\n'),ctx);
   application.ontoolinput({arguments:args});await application.ontoolresult(first);
   const state=()=>vm.runInContext('({options,chosen,baseArgs,optionEdits,optionRequests,exploreError:exploreProblem()})',ctx);
+  el('term').value='2026';el('next').value='';el('abroad').value='3:Winter';vm.runInContext('timelineChoices()',ctx);
+  check(!el('abroadMayBox').hidden&&el('earlyTargets').textContent==='Standard target: May 2030. One-year-early target: May 2029.','EP2 Winter May / targets');
+  el('abroadMay').checked=true;el('abroad').value='3:Fall';vm.runInContext('timelineChoices()',ctx);check(el('abroadMayBox').hidden&&!el('abroadMay').checked,'EP2 May only with Winter');
+  for(const [id,value] of [['xfer','1'],['tcore','HS'],['tcourses','ECO 113'],['hstart','2027'],['next','4:Fall']]){el(id).value=value;vm.runInContext('timelineChoices()',ctx);check(el('earlyBox').hidden,`EP2 early eligibility ${id}`);el(id).value='';}
+  el('next').value='3:Fall';vm.runInContext('timelineChoices()',ctx);check(el('earlyLabel').textContent==='I’d like to graduate next year','EP2 junior wording');el('next').value='';
+  const epArgs={major:'economics-ba',entry_year:2026,math_placement:'basic',study_abroad_term:'3:Winter',study_abroad_may:true,early_graduation:true};
+  const ep=await tool(epArgs);check(!ep.isError&&ep.structuredContent.study_abroad_term==='3:Winter'&&ep.structuredContent.study_abroad_may&&ep.structuredContent.early_plan,'EP2 inputs through real tool');
+  const opened=await rpc('tools/call',{name:'open_planner',arguments:epArgs});check(opened.structuredContent.prefill_study_abroad_term==='3:Winter'&&opened.structuredContent.prefill_study_abroad_may&&opened.structuredContent.prefill_early_graduation,'EP2 open_planner prefills');
   const latest=()=>JSON.parse(messages.at(-1).split('\n').find(l=>l.startsWith('plan_major arguments: ')).slice('plan_major arguments: '.length));
   check(state().chosen===0&&state().options[0]===first.structuredContent,"incoming checked plan was not retained as Balanced");
   const cardCount=plain(els.out.innerHTML).match(/(\d+) courses of your choice/), placed=first.structuredContent.terms.reduce((n,t)=>n+(t.free||0),0);
@@ -399,6 +407,18 @@ try {
   check(messages.at(-1)==="The student reopened the form to change their choices; the plan shown earlier is no longer on screen.","Change your choices left stale chat context");
   await application.ontoolresult({isError:true,structuredContent:{error:'Synthetic course-move conflict'}});
   check(els.out.innerHTML.includes('Synthetic course-move conflict')&&!els.out.innerHTML.includes('Could not load majors'),"chat planning failure was mislabeled as a majors-loading failure");
+  const earlyArgs={major:'economics-ba',entry_year:2026,math_placement:'basic',early_graduation:true,study_abroad_term:'3:Fall',completed:'ECO 113, ECO 114, SPA 115, SPA 116, HIS 215, HIS 216, AST 166, THS 173'};
+  const earlyResult=await tool(earlyArgs);check(earlyResult.structuredContent.early_plan?.checked_by_oracle,'feasible early fixture failed');
+  check(earlyResult.structuredContent.early_plan.print_url?.endsWith('/print'),'early print URL missing');
+  buttons.push({dataset:{option:'2'}});regens.push({dataset:{regen:'2'},classList:{add(){}}});
+  application.ontoolinput({arguments:earlyArgs});await application.ontoolresult(earlyResult);
+  check(state().options.length===3&&els.out.innerHTML.includes('One year early'),'third card missing');
+  await buttons[2].onclick();check(latest().strategy==='early'&&els.out.innerHTML.includes('ONE YEAR EARLY')&&els.out.innerHTML.includes('Study abroad'),'early selection/context/abroad display');
+  const standardTerms=JSON.stringify(state().options[0].terms);calls.length=0;await regens[2].onclick();
+  check(calls.some(c=>c.name==='plan_major'&&c.arguments.strategy==='early'&&c.arguments.study_abroad_term==='3:Fall'),'early regenerate lost choices');
+  check(state().options[2].terms.every(t=>t.year<=3)&&JSON.stringify(state().options[0].terms)===standardTerms,'early regeneration changed standard or grew a Year 4');
+  check(state().options[2].terms.find(t=>t.year===3&&t.kind==='Fall').courses.length===0,'early regeneration placed a Hanover course abroad');
+  console.log('PASS EP2 third card, selection, print URL and regeneration with study abroad');
   console.log(`PASS  chat planning: model-visible tool, Balanced plus Explore, populated form, exact JSON context, and ECO 213 moved from ${termKey(initial)} to ${target}`);
 }catch(e){console.log('FAIL  chat planning:',e.message);bad++;}
 try {
@@ -409,6 +429,6 @@ try {
   console.log('PASS 50-unit form: capacity reason, alternatives and correct Explore explanation before notes');
 }catch(e){console.log('FAIL 50-unit form:',e.message);bad++;}
 server.kill();
-if (!formVersionOk) { console.log("FAIL  form version is not planner-v51"); bad++; }
+if (!formVersionOk) { console.log("FAIL  form version is not planner-v52"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
 process.exit(bad ? 1 : 0);

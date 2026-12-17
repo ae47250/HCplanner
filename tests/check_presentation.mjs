@@ -61,3 +61,16 @@ console.log('PASS shared colours, contrast, document wrapper, Winter field and r
 
 const noFit=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-c',`import json\nfrom api._common import run_plan\ns,d=run_plan(major='education-elementary-ba',track='K-6 licensure + Mild Interventions licence (Teaching Diverse Learners)',major2='biochemistry-ba',math='calc')\nassert s==200,d\nprint(json.dumps(d))`],{encoding:'utf8'}));
 assert.match(renderPlan(noFit),/<p class="warn">no four-year placement[^<]*50 units[^<]*46\.5 units[^<]*Choose one major[^<]*<\/p>/,'specific no-timetable reason must appear before the advisor notes');
+
+// EP2: the actual API result renders the same abroad term on screen and in print.
+for(const choice of [{study_abroad_term:'3:Fall'},{study_abroad_term:'3:Winter',study_abroad_may:true},{study_abroad_term:'3:Spring'}]){
+ const data=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-c',`import json
+from api._common import run_plan
+s,d=run_plan(major='economics-ba',**json.loads('${JSON.stringify(choice)}'))
+assert s==200,d
+print(json.dumps(d))`],{encoding:'utf8'}));
+ const screen=renderPlan(data,{entry_year:2026}),printed=planDocument(data,{entry_year:2026});
+ assert.equal((screen.match(/>Study abroad</g)||[]).length,choice.study_abroad_may?2:1);
+ assert.ok(printed.includes(screen));
+}
+console.log('PASS EP2 Study abroad screen / print identity');

@@ -197,18 +197,57 @@ def move_cases(generate_only=False):
             if ss!=200 or not vv.get('checked_by_oracle'):bad.append('Suggested term failed: '+str(vv.get('error')))
         record(cid,pp,'checked move or specific refusal; every suggested term works',bad,status=s,seconds=round(time.monotonic()-start,3),message=v.get('error'))
 
+def timeline_edges():
+    base=inp('economics-ba')
+    for name,change,status,words in [
+        ('junior-only',{'study_abroad_term':'2:Fall'},400,'junior-year'),
+        ('winter-only',{'study_abroad_may':True},400,'junior Winter'),
+        ('past',{'entry_year':2024,'next_year':3,'next_term':'Winter','study_abroad_term':'3:Fall'},400,'before the next term'),
+        ('move-abroad',{'study_abroad_term':'3:Fall','move_course':'ECO 113','move_term':'3:Fall'},422,'reserved for Study abroad'),
+        ('move-year4',{'strategy':'early','move_course':'ECO 461','move_term':'4:Winter'},422,'after the one-year-early target'),
+        ('transfer',{'early_graduation':True,'transfer_units':1},200,'transfer students'),
+    ]:
+        p={**base,**change};st,b=run_plan(**p);message=(b.get('early_plan') or b).get('error','')
+        record('C3:edges:'+name,p,words,[] if st==status and words in message else [f'{st}: {message}'],status=st,message=message)
+
+def timeline_cases(m):
+    assert m in SPECS and codes(m), 'C3 source expectations must resolve to a program'
+    p=inp(m); baseline_status,baseline=run_plan(**p)
+    for name,choice in [('fall',{'study_abroad_term':'3:Fall'}),('winter-may',{'study_abroad_term':'3:Winter','study_abroad_may':True}),('early',{'early_graduation':True})]:
+        pp={**p,**choice};before=time.monotonic();st,b=run_plan(**pp);elapsed=time.monotonic()-before;bad=[]
+        candidate=b.get('early_plan',{}) if name=='early' and st==200 else b
+        reason=candidate.get('reason') or candidate.get('error') or ''
+        if elapsed>45:bad.append(f'45-second rule: {elapsed:.3f}s')
+        elif elapsed>20:print('TIMING','C3:'+m+':'+name,elapsed,flush=True)
+        if candidate.get('error'):
+            if st not in (200,422) or not reason or not re.search(r'fixed course sequence|(?:units|course|load|prerequisite|offered|standing|Study abroad|request budget)',reason,re.I) or not re.search(r'\d|Fall|Winter|May|term|fixed course sequence',reason):bad.append(f'Non-specific refusal ({st}): {reason}')
+        elif st!=200 or not candidate.get('checked_by_oracle') or not candidate.get('terms') or candidate.get('no_schedule_fit'):bad.append(f'No checked plan or specific refusal ({st}): {reason}')
+        else:
+            if name=='early' and any(t['year']>3 for t in candidate['terms']):bad.append('Early plan includes Year 4')
+            reserved={6} if name=='fall' else {7,8} if name=='winter-may' else set()
+            if any(t['courses'] for t in candidate['terms'] if term(t) in reserved):bad.append('Hanover course in abroad term')
+            units=sum(t['free']+sum(candidate['course_units'].get(c, .25 if ' (' in c else 1) for c in t['courses']) for t in candidate['terms'])
+            if units<35:bad.append(f'Only {units} units including abroad')
+        if name=='early' and st==baseline_status==200 and b.get('terms')!=baseline.get('terms'):bad.append('Early request changed standard plan')
+        record('C3:'+m+':'+name,pp,'source program requirements and 35 units; checked timeline or specific rule refusal',bad,status=st,seconds=round(elapsed,3),message=reason or 'checked plan')
+
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--all',action='store_true');ap.add_argument('--sample',action='store_true');ap.add_argument('--major');ap.add_argument('--moves',action='store_true');ap.add_argument('--generate-only',action='store_true');ap.add_argument('--case',action='append');args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--timeline',action='store_true');ap.add_argument('--all',action='store_true');ap.add_argument('--sample',action='store_true');ap.add_argument('--major');ap.add_argument('--moves',action='store_true');ap.add_argument('--generate-only',action='store_true');ap.add_argument('--case',action='append');args=ap.parse_args()
     (OUT/'results.jsonl').write_text('')
     assert len(SPECS)==49 and all(codes(m) for m in SPECS), 'source data gate'
     assert 'concurrent enrollment in MAT 101' in PRE['MAT 113']['text'] and not prereqs('MAT 113',0,{'MAT 101':0},{'math':'basic'})
+    if (args.all or args.timeline) and not args.generate_only:timeline_edges()
     if args.case and not args.moves:
         assert all(cid in KNOWN and ':pict-' in cid for cid in args.case), 'C1 replay needs a recorded generated combination'
         for cid in args.case:call(cid,KNOWN[cid]['input'],KNOWN[cid]['expected'])
+    elif args.timeline:
+        for m in ([args.major] if args.major else FIXED):timeline_cases(m)
     elif args.moves:move_cases(args.generate_only)
     else:
-        for m in ([args.major] if args.major else sorted(SPECS) if args.all else FIXED):major_cases(m,args.generate_only)
-    if not args.generate_only and not args.sample:
+        for m in ([args.major] if args.major else sorted(SPECS) if args.all else FIXED):
+            major_cases(m,args.generate_only)
+            if args.all and not args.generate_only:timeline_cases(m)
+    if not args.generate_only and not args.sample and not args.timeline:
         relevant={cid for cid in KNOWN if cid.startswith('C2:' if args.moves else 'C1:') and (args.moves or args.all or cid.split(':')[1] in ([args.major] if args.major else FIXED))}
         assert (relevant & set(args.case) if args.case else relevant)<={r['id'] for r in RESULTS}, 'registry contains an ungenerated case'
         assert not args.case or set(args.case)<={r['id'] for r in RESULTS}, 'unknown requested case'

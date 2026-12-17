@@ -979,7 +979,8 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     _total = 35 - EXTRA + sum(units(c_) * (n_ - 1) for c_, n_ in REPEAT.items())
     from termsched import HAS_LAB as _HAS_LAB
     SECS = {}  # 2026-27 terms: the chosen section (and lab) of each course, no two at the same time
-    _edit = dict(current_schedule=BASELINE, strategy=next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--strategy=")), "balanced"), language_year=int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--language-year=")), 1)), moves=[a.split("=", 1)[1] for a in sys.argv if a.startswith("--move=")], dual_core=_dual_core, core=_core_only, major_ids=_major_ids, avoid_schedules=[json.loads(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--avoid-schedule=")])
+    _abroad = [int(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--abroad=")]
+    _edit = dict(abroad=_abroad, early_graduation="--early-graduation" in sys.argv, current_schedule=BASELINE, strategy=next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--strategy=")), "balanced"), language_year=int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--language-year=")), 1)), moves=[a.split("=", 1)[1] for a in sys.argv if a.startswith("--move=")], dual_core=_dual_core, core=_core_only, major_ids=_major_ids, avoid_schedules=[json.loads(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--avoid-schedule=")])
     # Try even pacing with fixed work; standard placement keeps the chosen pace when that work is exhausted.
     _pace_work, _pace_limited = [100], False
     _trials = [(g, load) for load in (False, True, "tuition") for g in ([2, "best", False] if MINORS and START == 0 and not BASELINE and _edit["strategy"] != "explore" and "--no-second-look" not in sys.argv else [None, False])]
@@ -997,7 +998,7 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
         for (kind, yr, cal), here, fr in sched_rows:
             cap = 1.0 if kind == "Spring/May" else 4.0
             u = sum(0.5 if c == "FY 101" else units(c.rsplit(" (", 1)[0]) if c.endswith(")") and c.rsplit(" (", 1)[0] in REPEAT else 0.25 if c.endswith(")") else units(c) for c in here)
-            print(f"  Year {yr + 1} {kind:10} {cal}: {', '.join(here) or '-':58}  {u:g} required + {fr:g} free = {u + fr:g} of {cap:g}"); _TERM_TOTALS.append((u + fr, cap))
+            print(f"  Year {yr + 1} {kind:10} {cal}: {', '.join(here) or '-':58}  {u:g} required + {fr:g} free = {u + fr:g} of {cap:g}" + (" · Study abroad" if yr * 3 + ["Fall", "Winter", "Spring/May"].index(kind) in _abroad else "")); _TERM_TOTALS.append((u + fr, cap))
             if SECS.get((kind, yr, cal)):  # 2026-27: the Registrar's final schedule
                 print("      sections: " + " | ".join(e_["text"] for e_ in SECS[(kind, yr, cal)]))
             else:
@@ -1035,6 +1036,8 @@ if _PJ:
         programs.append(display_program(mn, MM[i_], role, [c for c, v in EXTRA_MINOR[i_].items() if v.value() > .5]))
     if CERT: programs.append(display_program(CERT, CM, "CT"))
     json.dump({
+        "early_graduation": "--early-graduation" in sys.argv,
+        "study_abroad": [int(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--abroad=")],
         "programs": programs,
         "replacement_choices": {c: sorted({n for allocation in [m, *MM, CM] for code, slot in allocation if code == c for (n, sid), v in allocation.items() if sid == slot and v.value() > .5}) for c in BASELINE if c not in taken},
         "course_units": {**{c: units(c) for c in taken}, "FY 101": .5},
