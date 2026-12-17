@@ -140,7 +140,7 @@ let majors = [];
 function timelineChoices() {
   $("abroadMayBox").hidden=$("abroad").value!=="3:Winter";
   if($("abroadMayBox").hidden)$("abroadMay").checked=false;
-  $("earlyBox").hidden=Number($("xfer").value)>0||!!$("tcore").value.trim()||!!$("tcourses").value.trim()||Number($("hstart").value)>Number($("term").value)||$("next").value.startsWith("4:");
+  $("earlyBox").hidden=majors.some(m=>m.id===$("major").value&&m.no_term_plan)||Number($("xfer").value)>0||!!$("tcore").value.trim()||!!$("tcourses").value.trim()||Number($("hstart").value)>Number($("term").value)||$("next").value.startsWith("4:");
   if($("earlyBox").hidden)$("early").checked=false;
   $("earlyLabel").textContent=$("next").value.startsWith("3:")?"I’d like to graduate next year":"Graduate one year early";
   $("earlyTargets").textContent=`Standard target: May ${Number($("term").value)+4}. One-year-early target: May ${Number($("term").value)+3}.`;
@@ -174,6 +174,7 @@ function fillMajors() {
 const generalTrack = (tracks) => tracks.find((t) => /\bno track\b|\(general\)/i.test(t)) || "";
 const trackLabel = (m, t) => (m.track_labels || {})[t] || t.replace(/\(no track\)/i, "(general)");
 function onMajor() {
+  timelineChoices();
   const m = majors.find((x) => x.id === $("major").value);
   const tracks = m ? m.tracks || [] : [];
   $("trackBox").hidden = tracks.length === 0;
@@ -456,8 +457,8 @@ app.ontoolresult = async (result) => {
     if (d.prefill_language) $("language").value=d.prefill_language;
     if (d.prefill_language_year) $("languageYear").value=String(d.prefill_language_year);
     candidates = Array.isArray(d.major_candidates) ? d.major_candidates : [];
-    $("abroad").value=d.prefill_study_abroad_term||"";$("abroadMay").checked=!!d.prefill_study_abroad_may;$("early").checked=!!d.prefill_early_graduation;timelineChoices();
-    fillMajors();
+    $("abroad").value=d.prefill_study_abroad_term||"";$("abroadMay").checked=!!d.prefill_study_abroad_may;$("early").checked=!!d.prefill_early_graduation;
+    fillMajors();timelineChoices();
   }
 };
 

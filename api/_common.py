@@ -46,7 +46,7 @@ def list_majors():
         auto = json.load(open(AUTO[mid]))
         unmodelled = unmodelled_lines(mid)
         out.append({"id": mid, "name": spec.get("name", mid), "tracks": list((spec.get("tracks") or {}).keys()),
-                    "track_labels": ADDITIONS.get(mid, {}).get("track_labels", {}),
+                    "no_term_plan": bool(spec.get("no_term_plan")), "track_labels": ADDITIONS.get(mid, {}).get("track_labels", {}),
                     "requirement_lines_not_modelled": unmodelled, "fully_modelled": unmodelled == 0})
     return out
 

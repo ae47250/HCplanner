@@ -138,7 +138,7 @@ async function handle(request) {
     }, async args => {
       const { ok, body } = await getJson(origin, "/api/majors");
       if (!ok) return text(body.error || "Could not load the majors.", body, true);
-      const majors = body.majors.map(m => ({ id: m.id, name: m.name, tracks: m.tracks, track_labels: m.track_labels || {} }));
+      const majors = body.majors.map(m => ({ id: m.id, name: m.name, tracks: m.tracks, no_term_plan: m.no_term_plan, track_labels: m.track_labels || {} }));
       const minors = (body.minors || []).map(m => ({ id: m.id, name: m.name, not_with_majors: m.not_with_majors }));
       const certificates = (body.certificates || []).map(c => ({ id: c.id, name: c.name }));
       const cq = String(args.certificate || "").toLowerCase().replace(/[^a-z ]+/g, " ").replace(/\b(certificate|program|the|in)\b/g, " ").trim();

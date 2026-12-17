@@ -288,7 +288,7 @@ try {
   const dated=await rpc('tools/call',{name:'plan_major',arguments:{major:'economics-ba',math_placement:'basic',entry_year:2026}});check(/^[A-Z][a-z]+ \d{1,2}, \d{4}$/.test(dated.structuredContent?.prepared||''),'plan has no printed date');
   const resource=await rpc('resources/read',{uri:form._meta.ui.resourceUri});
   const formHash=createHash('sha256').update(resource.contents[0].text).digest('hex');
-  check(formHash==='71c8630ec537ddabe34ff7afbabed4991520062473ed2993ae6d33bd1379c7e5','resources/read form bytes changed');
+  check(formHash==='be33954761d849e109e1af9de5956cb20df7b15b9b428ac88da726f780673320','resources/read form bytes changed');
   console.log('PASS unchanged resources/read form SHA-256:',formHash);
   const args={major:'economics-ba',entry_year:2026,math_placement:'calc',minors:['business-minor'],strategy:'balanced'};
   const first=await tool(args);check(!first.isError&&first.structuredContent.checked_by_oracle,"chat's first plan failed its checks");
@@ -312,6 +312,7 @@ try {
   check(!el('abroadMayBox').hidden&&el('earlyTargets').textContent==='Standard target: May 2030. One-year-early target: May 2029.','EP2 Winter May / targets');
   el('abroadMay').checked=true;el('abroad').value='3:Fall';vm.runInContext('timelineChoices()',ctx);check(el('abroadMayBox').hidden&&!el('abroadMay').checked,'EP2 May only with Winter');
   for(const [id,value] of [['xfer','1'],['tcore','HS'],['tcourses','ECO 113'],['hstart','2027'],['next','4:Fall']]){el(id).value=value;vm.runInContext('timelineChoices()',ctx);check(el('earlyBox').hidden,`EP2 early eligibility ${id}`);el(id).value='';}
+  const previousMajor=el('major').value;el('major').value='nursing-bs';vm.runInContext('timelineChoices()',ctx);check(el('earlyBox').hidden,'EP2 fixed-sequence eligibility');el('major').value=previousMajor;
   el('next').value='3:Fall';vm.runInContext('timelineChoices()',ctx);check(el('earlyLabel').textContent==='I’d like to graduate next year','EP2 junior wording');el('next').value='';
   const epArgs={major:'economics-ba',entry_year:2026,math_placement:'basic',study_abroad_term:'3:Winter',study_abroad_may:true,early_graduation:true};
   const ep=await tool(epArgs);check(!ep.isError&&ep.structuredContent.study_abroad_term==='3:Winter'&&ep.structuredContent.study_abroad_may&&ep.structuredContent.early_plan,'EP2 inputs through real tool');
