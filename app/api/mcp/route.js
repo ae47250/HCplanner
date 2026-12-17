@@ -96,7 +96,7 @@ How to work:
 3. For a change by chat (move or replace a course, another plan, a different major or minor), call plan_major again with the arguments of the plan on screen plus the change (edits, avoid_schedules). Take those arguments from the form's latest message, never from memory. After a change, report only what the form's latest message says is on screen. Pass current_schedule from the form's latest message for course moves, replacements and keeps, and for a replan after completed terms. Leave it out for a different major, minor, certificate or strategy. To keep a course where it is while making other changes, include it in edits as a move to the term it is in now. When the student changes a course they moved earlier, replace that earlier edit instead of adding a second one.
 4. Never write a plan, schedule or course list yourself. Answer only from the tool results and the form's messages. For requirement questions, call get_requirements and answer from it with the catalogue page, never from memory. When listing minors for a student, leave out any marked not with their major.
 5. Say the plan is a suggestion to confirm with an advisor and the Registrar. If the card says "At most", the real number is lower.
-6. When the student is choosing between alternatives (major A or B, minor A or B, with or without a second major), never put the alternatives into one call or onto the form together. Ask once for anything from rule 1 that is missing, then call plan_major once per alternative and compare the free-course counts, with the notes each result gives. For every minor or every second major at once ("which minor adds the fewest courses?"), call compare_programs once instead and give its answer as it stands, including any note that it is not complete.
+6. When the student is choosing between alternatives (major A or B, minor A or B, with or without a second major), never put the alternatives into one call or onto the form together. Ask once for anything from rule 1 that is missing, then call plan_major once per alternative and compare the free-course counts, with the notes each result gives. For every minor or every second major at once ("which minor adds the fewest courses?"), call compare_programs once instead and give its answer as it stands, including any note that it is not complete. To compare switching to every other major ("should I switch from Economics?"), call compare_programs with rank majors.
 7. Give the planner's numbers and notes, never a pick of your own. If asked which option is best, give each option's free-course count, say the count leaves out interest, career and graduate-school plans, and ask what matters most to the student.
 8. After a change, say what changed from the plan before, from the result's own change text, not only the new total.
 Plain words, short sentences; students are about 18.`;
@@ -262,11 +262,11 @@ async function handle(request) {
       return text(out, body);
     });
     server.registerTool("compare_programs", {
-      title: "Rank every minor or second major",
+      title: "Rank every minor, second major or other major",
       annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
-      description: "Rank every Hanover minor, or every second Bachelor of Arts major (each concentration separately), for one student, by the classes of the student's own choice each leaves and the units each adds to the student's programs alone. Uses the same student details as plan_major. Counts come first; the top options are then checked with a full term-by-term plan, and each row says whether it was.",
+      description: "Rank, for one student, every Hanover minor, every second Bachelor of Arts major, or every other major the student could switch to (each concentration separately), by the classes of the student's own choice each leaves. Uses the same student details as plan_major. Counts come first; the top options are then checked with a full term-by-term plan, and each row says whether it was.",
       inputSchema: z.object({
-        rank: z.string().describe("What to rank: minors or second_majors"),
+        rank: z.string().describe("What to rank: minors, second_majors, or majors (every other major the student could switch to, keeping their other choices)"),
         major: z.string().describe("Major id from list_majors, e.g. economics-ba"),
         track: z.string().optional().describe("Version of the major, exactly as listed by list_majors"),
         major2: z.string().optional().describe("A second major the student already chose (kept when ranking minors)"),
@@ -291,7 +291,7 @@ async function handle(request) {
       })
     }, async args => {
       args = asPlanner(args);
-      if (!["minors", "second_majors"].includes(args.rank)) return text("Say what to rank: every minor, or every second major.", {}, true);
+      if (!["minors", "second_majors", "majors"].includes(args.rank)) return text("Say what to rank: every minor, every second major, or every other major.", {}, true);
       if (args.rank === "minors" && (args.minors || []).length >= 2) return text("You already have two minors, the most a plan allows. Remove one to rank the others.", {}, true);
       try {  // its own limit, because one ranking starts about 50 planner runs (active once a rule with this id exists in the Vercel dashboard)
         const { rateLimited } = await checkRateLimit("hcplanner-compare", { request, timeout: 2000 });
@@ -305,7 +305,8 @@ async function handle(request) {
       const student = { certificate: args.certificate || null, major_knowledge_overlap: args.major_knowledge_overlap ?? true, major: args.major, track: args.track, major2: args.major2 || null, track2: args.track2 || null, minors: args.minors || [], math: args.math_placement, entry_year: args.entry_year, hs_language: args.hs_language, completed: args.completed || null, transfer_units: args.transfer_units || 0, next_year: args.next_year ?? null, next_term: args.next_term ?? null, hanover_start: args.hanover_start ?? null, hanover_start_term: args.hanover_start_term || "Fall", transfer_core: args.transfer_core || null, transfer_courses: args.transfer_courses || null, language: args.language || null, language_year: args.language_year || null, study_abroad_term: args.study_abroad_term };
       const options = args.rank === "minors"
         ? lists.minors.filter(m => !student.minors.includes(m.id)).map(m => ({ name: `${m.name} minor`, change: { minors: [...student.minors, m.id] } }))
-        : lists.majors.filter(m => m.id.endsWith("-ba") && m.id !== args.major && !m.no_term_plan).flatMap(m => (m.tracks.length ? m.tracks : [null]).map(t => ({ name: t ? `${m.name}, ${t}` : m.name, change: { major2: m.id, track2: t } })));
+        : args.rank === "second_majors" ? lists.majors.filter(m => m.id.endsWith("-ba") && m.id !== args.major && !m.no_term_plan).flatMap(m => (m.tracks.length ? m.tracks : [null]).map(t => ({ name: t ? `${m.name}, ${t}` : m.name, change: { major2: m.id, track2: t } })))
+        : lists.majors.filter(m => m.id !== args.major && m.id !== args.major2 && !m.no_term_plan).flatMap(m => (m.tracks.length ? m.tracks : [null]).map(t => ({ name: t ? `${m.name}, ${t}` : m.name, change: { major: m.id, track: t } })));  // switching majors: the student keeps every other choice
       const run = async (change, schedule) => {
         const left = budget - (Date.now() - started);
         if (left < 3000) return { status: "not ranked" };
@@ -318,8 +319,8 @@ async function handle(request) {
       const aloneFull = run({}, true);  // does the student's plan without anything added fit a term schedule at all?
       const alone = await run({}, false);
       if (alone.status !== "ok") return text(alone.status === "refused" ? alone.why : "The planner didn't answer in time. Try again in a minute.", {}, true);
-      for (let i = 0; i < options.length; i += 16) {
-        const batch = options.slice(i, i + 16);
+      for (let i = 0; i < options.length; i += 24) {  // 24 at a time: up to 71 options must leave time for the full checks
+        const batch = options.slice(i, i + 24);
         (await Promise.all(batch.map(o => run(o.change, false)))).forEach((r, j) => Object.assign(batch[j], r));
       }
       const base = await aloneFull;
@@ -333,7 +334,7 @@ async function handle(request) {
       const mark = o => o.checked === true ? " (term plan checked)" : o.checked === false ? " (no term plan fits)" : "";
       const groups = [];
       for (const o of ranked) { const g = groups.at(-1); if (g && g.free === o.free) g.rows.push(o); else groups.push({ free: o.free, units: o.units, rows: [o] }); }
-      const kind = args.rank === "minors" ? "minors" : "second majors";
+      const kind = { minors: "minors", second_majors: "second majors", majors: "other majors" }[args.rank], now = own?.name || "your current major";
       const unitsText = u => `${u} unit${u === 1 ? "" : "s"}`;
       const left = f => f >= 0 ? `${f} classes of your choice left` : `${unitsText(-f)} over the 35 needed, no classes of your choice left`;
       const refused = options.filter(o => o.status === "refused"), missing = options.filter(o => o.status === "not ranked");
@@ -341,14 +342,17 @@ async function handle(request) {
       const noFit = base.status === "ok" && base.noFit;
       const head = noFit ? `Your programs alone have no term plan that fits, so these counts can't show which ${kind} would work. Call plan_major to see why.`
         : missing.length ? `Only ${counted.length} of ${options.length} ${kind} could be counted in time, so this is not a full ranking. Your programs alone leave ${alone.free} classes of your choice.`
+        : args.rank === "majors" ? `${ranked.length} ${kind} ranked by classes of your own choice left if you switched from ${now}, which leaves ${alone.free}. Rows not marked "term plan checked" are a course count only; class times are not checked yet.`
         : `${ranked.length} ${kind} ranked by classes of your own choice left. Your programs alone leave ${alone.free}. Rows not marked "term plan checked" are a course count only; class times are not checked yet.`;
       const tail = [
-        ...(upper.length ? [`Upper limits only, because the planner can't check every requirement of these: ${upper.map(o => `${o.name} (at most ${o.free})`).join("; ")}.`] : []),
+        ...(upper.length ? [`Upper limits only, because the planner can't check every requirement of these: ${upper.slice(0, 4).map(o => `${o.name} (${o.free >= 0 ? `at most ${o.free}` : "over the 35 needed"})`).join("; ")}${upper.length > 4 ? ` and ${upper.length - 4} more` : ""}.`] : []),
         ...Object.entries(byReason).map(([why, names]) => `Not possible with your programs: ${names.length > 4 ? `${names.slice(0, 4).join("; ")} and ${names.length - 4} more` : names.join("; ")}. ${why}`),
         "These counts leave out interests, career and graduate-school plans. Call plan_major for any one of them to see its full plan."];
       const lines = []; let shown = 0;
       for (const g of groups) {
-        const line = `- ${left(g.free)}, ${unitsText(Number((g.units - alone.units).toFixed(2)))} added: ${g.rows.map(o => o.name + mark(o)).join("; ")}`;
+        const d = Number((g.free - alone.free).toFixed(2));
+        const line = args.rank === "majors" ? `- ${left(g.free)}, ${d > 0 ? `${d} more than` : d < 0 ? `${-d} fewer than` : "the same as"} ${now}: ${g.rows.map(o => o.name + mark(o)).join("; ")}`
+          : `- ${left(g.free)}, ${unitsText(Number((g.units - alone.units).toFixed(2)))} added: ${g.rows.map(o => o.name + mark(o)).join("; ")}`;
         if ([head, ...lines, line, ...tail].join("\n").length > 1850 && lines.length) break;  // the Guide keeps 2,000 characters of an answer for later turns
         lines.push(line); shown += g.rows.length;
       }
