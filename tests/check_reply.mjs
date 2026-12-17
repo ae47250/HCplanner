@@ -73,7 +73,7 @@ async function tool(args) {
   return data.result;
 }
 const src = readFileSync(new URL("../web/planner-widget.js", import.meta.url), "utf8").split("\n");
-const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v54.html");
+const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v55.html");
 const from = src.findIndex(l => l.startsWith("function esc(")), to = src.findIndex(l => l.startsWith("const app = new App("));
 function formHtml(result, args) {
   const els = {}; const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, classList:{add(){},remove(){}}, addEventListener() {}, querySelectorAll: () => [] });
@@ -200,10 +200,11 @@ const courseSet = p => [...new Set((p?.terms||[]).flatMap(t=>t.courses))].sort()
 let econOk = false, econDetail = "first plan missing";
 if (econFirst?.checked_by_oracle && econFirst.terms?.length) {
   const majorCodes = new Set((econFirst.programs||[]).filter(p=>["M1","M2"].includes(p.role)).flatMap(p=>p.groups||[]).flatMap(g=>g.courses||[]));
-  const coreCodes = new Set((econFirst.core_groups||[]).flatMap(g=>g.courses||[]).filter(c=>!majorCodes.has(c)));
-  const other = econFirst.terms.filter(t=>t.year===1).flatMap(t=>t.courses).filter(c=>!majorCodes.has(c)&&!coreCodes.has(c)).length;
-  if (!other || !formHtml({structuredContent:econFirst},econArgs).includes(`${other} other course${other===1?"":"s"}`)) {console.log("FAIL  Year 1 card omits other courses");bad++;}
-  else console.log(`PASS  Year 1 card names ${other} other course${other===1?"":"s"}`);
+  // Owner decision Dec 17, 2026: each plan choice states one difference; the Balanced choice states its Year 1 major and minor units.
+  const yearOne = econFirst.terms.filter(t=>t.year===1).flatMap(t=>t.courses).map(c=>c.replace(/ \(\d+\/\d+\)$/,"")).filter(c=>majorCodes.has(c)).reduce((n,c)=>n+(econFirst.course_units?.[c]??1),0);
+  const card = formHtml({structuredContent:econFirst},econArgs);
+  if (!card.includes(`Steady pace: ${yearOne} major and minor units in Year 1.`) || /Year 2: /.test(card.slice(card.indexOf('class="options"'),card.indexOf('class="document"')))) {console.log("FAIL  Balanced choice does not state its Year 1 major and minor units, or still lists every year");bad++;}
+  else console.log(`PASS  Balanced choice states ${yearOne} major and minor units in Year 1 and nothing more`);
   const secondResult = await tool({...econArgs,avoid_schedules:[signature(econFirst)]}), second = secondResult?.structuredContent;
   econDetail = `second: ${second?.error||courseSet(second)}`;
   if (!secondResult?.isError && second?.checked_by_oracle && courseSet(second)!==courseSet(econFirst)) {
@@ -288,7 +289,7 @@ try {
   const dated=await rpc('tools/call',{name:'plan_major',arguments:{major:'economics-ba',math_placement:'basic',entry_year:2026}});check(/^[A-Z][a-z]+ \d{1,2}, \d{4}$/.test(dated.structuredContent?.prepared||''),'plan has no printed date');
   const resource=await rpc('resources/read',{uri:form._meta.ui.resourceUri});
   const formHash=createHash('sha256').update(resource.contents[0].text).digest('hex');
-  check(formHash==='9cbb818e2038f8c9b788ceeaf422b30063da2e0e825fef2a8c52c9cbbe2e5872','resources/read form bytes changed');
+  check(formHash==='e9294116a472d3eb7d1204eb425629aeb7042866d2ae1b8b29ed12df0cfd2ed3','resources/read form bytes changed');
   console.log('PASS unchanged resources/read form SHA-256:',formHash);
   const args={major:'economics-ba',entry_year:2026,math_placement:'calc',minors:['business-minor'],strategy:'balanced'};
   const first=await tool(args);check(!first.isError&&first.structuredContent.checked_by_oracle,"chat's first plan failed its checks");
@@ -321,8 +322,8 @@ try {
   const opened=await rpc('tools/call',{name:'open_planner',arguments:epArgs});check(opened.structuredContent.prefill_study_abroad_term==='3:Winter'&&opened.structuredContent.prefill_study_abroad_may&&opened.structuredContent.prefill_early_graduation,'EP2 open_planner prefills');
   const latest=()=>JSON.parse(messages.at(-1).split('\n').find(l=>l.startsWith('plan_major arguments: ')).slice('plan_major arguments: '.length));
   check(state().chosen===0&&state().options[0]===first.structuredContent,"incoming checked plan was not retained as Balanced");
-  const cardCount=plain(els.out.innerHTML).match(/(\d+) courses of your choice/), placed=first.structuredContent.terms.reduce((n,t)=>n+(t.free||0),0);
-  check(cardCount&&Number(cardCount[1])===placed,'card choice count is missing or differs from placed courses');
+  const cardCount=plain(els.out.innerHTML).match(/(\d+) class(?:es)? of your choice/), placed=first.structuredContent.terms.reduce((n,t)=>n+(t.free||0),0);
+  check(cardCount&&Number(cardCount[1])===placed,'on-screen choice count is missing or differs from placed courses');
   check(first.content.some(c=>(c.text||'').includes(`elective units remaining to reach the 35-unit minimum. ${cardCount[1]} courses of the student's own choice are placed in the plan (the card's count).`)),"tool reply does not give the card's whole-course count after elective units");
   console.log(`PASS  stated-basic instructions, Business minor exclusion, and reply/card parity: ${cardCount[1]} courses`);
   check(els.out.innerHTML.includes('Compare your plans')&&state().options[1].checked_by_oracle&&!state().exploreError,"chat result did not produce both comparison options");
@@ -432,6 +433,8 @@ try {
   console.log('PASS 50-unit form: capacity reason, alternatives and correct Explore explanation before notes');
 }catch(e){console.log('FAIL 50-unit form:',e.message);bad++;}
 server.kill();
-if (!formVersionOk) { console.log("FAIL  form version is not planner-v54"); bad++; }
+// The form shows the certificate as one checkbox, which only works while the data has exactly one certificate.
+import("node:fs").then(fs=>{const n=fs.readdirSync(new URL("../data/2026-27/certificates/",import.meta.url)).filter(f=>f.endsWith(".json")).length;if(n!==1){console.log(`FAIL  ${n} certificates in the data; the form's single certificate checkbox needs a list again`);process.exitCode=1;}});
+if (!formVersionOk) { console.log("FAIL  form version is not planner-v55"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
 process.exit(bad ? 1 : 0);
