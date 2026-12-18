@@ -1,0 +1,160 @@
+{
+ "_about": "Held-out questions written by a reviewer who was not shown tests/catalogue_benchmark.json (Dec 18, 2026; /tmp/rv5-scratch/qs.py), with the PDF pages that hold the rule. pages null: the catalogue has no rule, and the honest answer is that no passage answers it.",
+ "questions": [
+  {
+   "q": "whats the last day to drop a class without getting a W",
+   "pages": [
+    2,
+    3,
+    15,
+    16
+   ]
+  },
+  {
+   "q": "if I take 5 classes in the fall do i have to pay more",
+   "pages": [
+    14,
+    208
+   ]
+  },
+  {
+   "q": "how many credits do i need to graduate",
+   "pages": [
+    7
+   ]
+  },
+  {
+   "q": "wat gpa gets you put on academic probation",
+   "pages": [
+    20
+   ]
+  },
+  {
+   "q": "can I take an econ class pass fail if econ is my major",
+   "pages": [
+    15
+   ]
+  },
+  {
+   "q": "if i retake a class i failed does the new grade replace the old one",
+   "pages": [
+    15
+   ]
+  },
+  {
+   "q": "will a 3 on the AP calc exam count for credit",
+   "pages": [
+    12
+   ]
+  },
+  {
+   "q": "can I take a summer course at ivy tech and transfer it back",
+   "pages": [
+    13,
+    14
+   ]
+  },
+  {
+   "q": "when do I have to declare my major",
+   "pages": [
+    2,
+    8
+   ]
+  },
+  {
+   "q": "can I have a double major and two minors",
+   "pages": [
+    8,
+    12
+   ]
+  },
+  {
+   "q": "can the same class count for both my major and my minor",
+   "pages": [
+    12
+   ]
+  },
+  {
+   "q": "what happens if i dont finish my incomplete in time",
+   "pages": [
+    18,
+    19
+   ]
+  },
+  {
+   "q": "can i take 2 classes during may term",
+   "pages": [
+    14
+   ]
+  },
+  {
+   "q": "do i pay extra for a may term travel course",
+   "pages": [
+    183,
+    186,
+    208
+   ]
+  },
+  {
+   "q": "what gpa do i need to study abroad in leuven",
+   "pages": [
+    184
+   ]
+  },
+  {
+   "q": "what happens if I use chatgpt on a paper without saying so",
+   "pages": [
+    21
+   ]
+  },
+  {
+   "q": "if i withdraw from hanover in week 3 how much tuition do i get back",
+   "pages": [
+    210
+   ]
+  },
+  {
+   "q": "whats the gpa for deans list",
+   "pages": [
+    22,
+    23
+   ]
+  },
+  {
+   "q": "gpa needed to graduate summa cum laude",
+   "pages": [
+    22
+   ]
+  },
+  {
+   "q": "can a junior take a 100 level class",
+   "pages": [
+    15
+   ]
+  },
+  {
+   "q": "can i skip commencement and still graduate",
+   "pages": [
+    8
+   ]
+  },
+  {
+   "q": "how many internships can I get credit for",
+   "pages": [
+    188
+   ]
+  },
+  {
+   "q": "can i bring my cat to the dorm",
+   "pages": null
+  },
+  {
+   "q": "how much does a parking pass cost",
+   "pages": null
+  },
+  {
+   "q": "can i change my meal plan mid semester",
+   "pages": null
+  }
+ ]
+}

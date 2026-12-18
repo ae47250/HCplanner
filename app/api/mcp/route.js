@@ -100,7 +100,7 @@ How to work:
 6. When the student is choosing between alternatives (major A or B, minor A or B, with or without a second major), never put the alternatives into one call or onto the form together. Ask once for anything from rule 1 that is missing, then call plan_major once per alternative and compare the free-course counts, with the notes each result gives. For every minor or every second major at once ("which minor adds the fewest courses?"), call compare_programs once instead and give its answer as it stands, including any note that it is not complete. To compare switching to every other major ("should I switch from Economics?"), call compare_programs with rank majors.
 7. Give the planner's numbers and notes, never a pick of your own. If asked which option is best, give each option's free-course count, say the count leaves out interest, career and graduate-school plans, and ask what matters most to the student.
 8. After a change, say what changed from the plan before, from the result's own change text, not only the new total.
-9. For any question about Hanover rules or policies that no other tool covers (pass/fail, withdrawing, repeating a course, course load and overloads, fees, study abroad, grades), call search_catalogue and answer only from the passages it returns, quoting the PDF page. If no passage answers the question, say the catalogue passages found don't answer it and point the student to the Registrar's Office. For a question about the student's own case (will my AP or transfer credit count, can I graduate in three years, am I on probation), give the general rule if a passage has one, then say plainly that the Registrar or the advisor decides it from the student's record.
+9. For any question about Hanover rules or policies that no other tool covers (pass/fail, withdrawing, repeating a course, course load and overloads, fees, study abroad, grades), call search_catalogue. If its best passage does not clearly answer the question, call read_catalogue_page for the page of the most likely heading (and the next page if the rule continues there). Answer only from what you read, quoting the PDF page. If nothing read answers it, say the catalogue does not answer it and point the student to the Registrar's Office. For a question about the student's own case (will my AP or transfer credit count, can I graduate in three years, am I on probation), give the general rule if one is found, then say plainly that the Registrar or the advisor decides it from the student's record.
 10. Pass half_at_hanover only after the student asks to add the Hanover course or courses they need for the rule that half of each major's and minor's courses are taken at Hanover. When a plan says more courses must be taken at Hanover, tell the student and ask whether to add them. When a plan was made with half_at_hanover, start the reply with the courses added at the student's request and how many classes of their own choice that used, as the result's first sentence gives them; never call that plan "no blockers" without saying so.
 Plain words, short sentences; students are about 18.`;
 
@@ -268,13 +268,26 @@ async function handle(request) {
       title: "Search the Hanover catalogue",
       annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
       _meta: { ui: { visibility: ["model"] } },
-      description: "Searches the Hanover College 2026-27 Academic Catalog for the words of a question and returns the best-matching passages (each a paragraph or one numbered rule) with their PDF page numbers. It covers every section: the academic calendar, academic regulations (course load, pass-fail, repeating, auditing, withdrawal, grading, academic standing), transfer credit, off-campus study and fees.",
+      description: "Searches the Hanover College 2026-27 Academic Catalog for the words of a question. Returns the best-matching passage (a paragraph or one numbered rule) with its PDF page, and up to five more matching section headings, each with its page; when no passage clearly matches, only the headings. It covers every section: the academic calendar, academic regulations (course load, pass-fail, repeating, auditing, withdrawal, grading, academic standing), transfer credit, off-campus study and fees. read_catalogue_page gives a page's full text.",
       inputSchema: z.object({ question: z.string().min(2).max(300).describe("The student's question in their own words, e.g. Can I take a course pass/fail?") })
     }, async args => {
       const { ok, body } = await getJson(origin, "/api/catalogue?" + new URLSearchParams({ q: args.question }));
       if (!ok) return text(body.error, body, true);
-      if (!body.passages.length) return text(body.note, body);
-      return text(`2026-27 Academic Catalog passages for "${args.question.slice(0, 120)}":\n\n` + body.passages.map(p => `(PDF page ${p.page}) ${p.text}`).join("\n\n"), body);
+      const list = body.headings.map(h => `- PDF page ${h.page}: ${h.heading}`).join("\n");
+      if (!body.passages.length) return text(body.note + (list ? `\n${list}` : ""), body);
+      const [b] = body.passages;
+      return text(`2026-27 Academic Catalog, best match for "${args.question.slice(0, 120)}":\n\n(PDF page ${b.page}) ${b.text}` + (list ? `\n\nOther matching sections:\n${list}` : ""), body);
+    });
+    server.registerTool("read_catalogue_page", {
+      title: "Read a catalogue page",
+      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+      _meta: { ui: { visibility: ["model"] } },
+      description: "Returns the full text of one PDF page of the Hanover College 2026-27 Academic Catalog (pages 1 to 226), as printed.",
+      inputSchema: z.object({ page: number().describe("PDF page number, e.g. 15, as search_catalogue gives it") })
+    }, async args => {
+      const { ok, body } = await getJson(origin, "/api/catalogue?" + new URLSearchParams({ page: String(args.page) }));
+      if (!ok) return text(body.error, body, true);
+      return text(`2026-27 Academic Catalog, PDF page ${body.page}:\n\n${body.text}`, body);
     });
     server.registerTool("compare_programs", {
       title: "Rank every minor, second major or other major",

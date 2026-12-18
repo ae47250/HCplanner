@@ -538,21 +538,30 @@ try{
     ["What happens if my GPA puts me on academic probation?",20,"Academic Probation. At the end of any given regular enrollment period, a student will automatically be placed on academic probation"]];
   let catOk=true;
   for(const [q,page,rule] of QUESTIONS){
-    const r=await call("search_catalogue",{question:q}), t=said(r), ps=r.structuredContent?.passages||[], hit=ps.find(p=>p.page===page&&flat(p.text).includes(rule));
-    const copied=ps.every(p=>p.text.split(" | ")[0].replace(/ \.\.\.$/,"").split(" ").length<4||pages[p.page].includes(flat(p.text.split(" | ")[0].replace(/ \.\.\.$/,""))));
-    const ok=!r.isError&&hit&&t.includes(`(PDF page ${page}) `)&&t.length<=2000&&pages[page].includes(rule)&&copied;
+    // two steps since the Dec 18 fix round: the rule is in the best passage, or its page is listed and read_catalogue_page gives the rule
+    const r=await call("search_catalogue",{question:q}), t=said(r), ps=r.structuredContent?.passages||[], listed=[...ps,...(r.structuredContent?.headings||[])].some(h=>h.page===page);
+    const inBest=ps.some(p=>p.page===page&&flat(p.text).includes(rule)), read=!inBest&&listed?await call("read_catalogue_page",{page}):null, hit=inBest||(!!read&&!read.isError&&flat(said(read)).includes(rule));
+    const copied=ps.every(p=>pages[p.page].includes(flat(p.text.replace(/ \.\.\.$/,""))));
+    const ok=!r.isError&&hit&&t.includes(`PDF page ${page}`)&&t.length<=1900&&pages[page].includes(rule)&&copied;
     if(!ok)catOk=false;
-    console.log(`${ok?"PASS":"FAIL"}  search_catalogue "${q}": ${hit?`rule found on PDF page ${page}`:"rule NOT found"}, ${ps.length} passages, ${t.length} characters${copied?"":", a passage is not copied from its page"}`);
+    console.log(`${ok?"PASS":"FAIL"}  search_catalogue "${q}": ${inBest?`rule in the best passage, PDF page ${page}`:hit?`page ${page} listed, rule found by read_catalogue_page`:"rule NOT found"}, ${t.length} characters${copied?"":", the passage is not copied from its page"}`);
   }
   const none=await call("search_catalogue",{question:"zyxwv qqqqq"});
-  if(none.isError||said(none)!=="No clear rule found in the 2026-27 catalogue for this question. Ask the Registrar (registrar@hanover.edu)."){console.log("FAIL  search_catalogue with no match:",said(none));catOk=false;}
+  if(none.isError||said(none)!=="No passage in the 2026-27 catalogue shares a word with this question. Ask the Registrar (registrar@hanover.edu)."){console.log("FAIL  search_catalogue with no match:",said(none));catOk=false;}
   const init=await call("",{protocolVersion:"2025-06-18",capabilities:{},clientInfo:{name:"check",version:"1"}},undefined,"initialize");
-  if(!init.instructions?.includes("call search_catalogue and answer only from the passages it returns, quoting the PDF page")||!init.instructions.includes("point the student to the Registrar's Office")){console.log("FAIL  server instructions lack the catalogue-search rule");catOk=false;}
+  if(!init.instructions?.includes("call search_catalogue. If its best passage does not clearly answer the question, call read_catalogue_page")||!init.instructions.includes("Answer only from what you read, quoting the PDF page")||!init.instructions.includes("point the student to the Registrar's Office")){console.log("FAIL  server instructions lack the catalogue-search rule");catOk=false;}
   // every benchmark question through the real tool: the whole reply, heading included, stays within 1,900 characters
   let longest=[0,""];
-  for(const {q} of JSON.parse(readFileSync(new URL("./catalogue_benchmark.json",import.meta.url),"utf8")).questions.concat([{q:"When does each term start and end, with drop/add dates, withdrawal deadlines and grades due?"}])){const n=said(await call("search_catalogue",{question:q})).length;if(n>longest[0])longest=[n,q];}
+  const heldout=JSON.parse(readFileSync(new URL("./catalogue_heldout.json",import.meta.url),"utf8")).questions;
+  for(const {q} of JSON.parse(readFileSync(new URL("./catalogue_benchmark.json",import.meta.url),"utf8")).questions.concat(heldout,[{q:"When does each term start and end, with drop/add dates, withdrawal deadlines and grades due?"}])){const n=said(await call("search_catalogue",{question:q})).length;if(n>longest[0])longest=[n,q];}
   if(longest[0]>1900){console.log(`FAIL  search_catalogue reply of ${longest[0]} characters for "${longest[1]}", over 1,900`);catOk=false;} else console.log(`PASS  longest search_catalogue reply: ${longest[0]} characters ("${longest[1]}")`);
   if(!init.instructions.includes("then say plainly that the Registrar or the advisor decides it from the student's record")){console.log("FAIL  server instructions lack the own-case rule");catOk=false;}
+  // read_catalogue_page: a page's whole text; a page outside the catalogue is refused with the valid range
+  const p15=await call("read_catalogue_page",{page:15}), lens=[];
+  for(const n of [1,15,183,226])lens.push(said(await call("read_catalogue_page",{page:n})).length);
+  const refusals=await Promise.all([0,227,"x"].map(n=>call("read_catalogue_page",{page:n})));
+  if(p15.isError||!flat(said(p15)).includes("Repeating courses. Students may repeat courses provided they obtain the approval of their advisor.")||!refusals.every(r=>r.isError&&/Give a PDF page from 1 to 226\.$/.test(said(r)))){console.log("FAIL  read_catalogue_page text or refusal:",said(refusals[0]));catOk=false;}
+  else console.log(`PASS  read_catalogue_page returns whole pages (${lens.join(", ")} characters for pages 1, 15, 183, 226) and refuses pages 0, 227 and "x" with the valid range`);
   if(catOk)console.log("PASS  search_catalogue: the rule and its page for all 8 questions, a plain no-match answer, and the rule in the server instructions"); else bad++;
   // k: half at Hanover, asked for
   const tcs="ECO 113, ECO 114, ECO 213, ECO 221, MAT 113", ta={major:"psychology-ba",minors:["economics-minor"],math_placement:"precalc",entry_year:2025,hanover_start:2026,completed:tcs,transfer_courses:tcs,transfer_units:4,next_year:2,next_term:"Fall"};
