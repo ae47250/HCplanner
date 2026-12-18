@@ -263,10 +263,10 @@ function showForm(show) {
 }
 
 let options = [], optionEdits = [[],[]], optionRequests=[null,null], keepEdits=[true,true], optionBusy = [false,false], optionHistory=[[],[]], regenRejected=[[],[]], regenMessage=["",""], chosen = 0, baseArgs = null;
-const planContext=()=>`\nplan_major arguments: ${JSON.stringify(optionRequests[chosen]||{...baseArgs,strategy:["balanced","explore","early"][chosen],edits:optionEdits[chosen]},(k,v)=>k==="current_schedule"?undefined:v)}\ncurrent_schedule: ${JSON.stringify(scheduleSignature(options[chosen]))}`;
+const planContext=()=>`\nplan_ref: ${options[chosen]?.plan_ref||"none (this plan cannot be changed by chat; make it again in the form)"}`;
 function includeEarly(plan) {
   if(!plan)return;
-  options[2]=plan;optionRequests[2]={...baseArgs,strategy:"early",early_graduation:true,edits:optionEdits[2]||[]};
+  options[2]=plan;
   optionEdits[2] ||= [];keepEdits[2]=true;optionBusy[2]=false;optionHistory[2]=plan.error?[]:[plan];regenRejected[2]=[];regenMessage[2]="";
 }
 function optionData(result) { return result?.isError ? {...result.structuredContent,error:result.structuredContent?.error||result.content?.[0]?.text||"This option could not be generated."} : (result?.structuredContent||{error:"This option could not be generated."}); }
@@ -333,7 +333,7 @@ function render() {
       const invalid=next.error||costlier(next)||hfaOnly||optionHistory[i].some(p=>JSON.stringify(scheduleSignature(p))===signature)||(wasExploreValid&&exploreProblem(i===1?args.edits:optionEdits[1]));
       if(invalid){options[i]=beforePlan;reject(next);regenMessage[i]="No other plan at the same cost was found. The current plan is unchanged.";}
       else {const list=a=>`${a.slice(0,3).join(", ")}${a.length>3?` and ${a.length-3} more`:""}`;
-        if(!args.edits.length)optionEdits[i]=[];optionRequests[i]=args;
+        if(!args.edits.length)optionEdits[i]=[];
         optionHistory[i].push(next);regenMessage[i]=`Another checked ${i?"Explore":"Balanced"} plan is ready.${added.length||removed.length?` ${added.length?`Added: ${list(added)}. `:""}${removed.length?`Removed: ${list(removed)}.`:""}`:""}`;
       }
     }catch(e){regenMessage[i]=e?.message||"Another plan could not be checked. The current plan is unchanged.";}
@@ -395,7 +395,7 @@ function render() {
         if(chosen===optionIndex)fail(text,change.move_term,next.change_refused?next.reason:"",next.earliest_term,code); else {regenMessage[optionIndex]=text;}
         return; }
       if(chosen===optionIndex)clear();
-      options[optionIndex]=next; optionEdits[optionIndex]=proposal; optionRequests[optionIndex]={...baseArgs,language:optionLanguage(optionIndex),strategy:["balanced","explore","early"][optionIndex],edits:proposal}; keepEdits[optionIndex]=true; optionHistory[optionIndex]=[next]; regenRejected[optionIndex]=[]; regenMessage[optionIndex]=""; render();
+      options[optionIndex]=next; optionEdits[optionIndex]=proposal; keepEdits[optionIndex]=true; optionHistory[optionIndex]=[next]; regenRejected[optionIndex]=[]; regenMessage[optionIndex]=""; render();
       const status=$("moveStatus"); if(status)status.textContent=chosen===optionIndex?(change.move_term?`${code} moved to Year ${change.move_term.replace(":"," ")}. Requirements checked.`:`${code} replaced by ${change.with_course}. Requirements checked.`):`Change saved to ${["Balanced","Explore the major","One year early"][optionIndex]}.`;
       if(status&&next.change_text)status.textContent+=" " + next.change_text;
       await app.updateModelContext({content:[{type:"text",text:screenContext(optionIndex)}]}).catch(()=>{});
@@ -431,7 +431,7 @@ app.ontoolinput = p => { pendingArgs=p.arguments; };
 app.ontoolresult = async (result) => {
   const d = (result && result.structuredContent) || {};
   if (result && result.isError) {
-    if (pendingArgs?.edits?.length && !$("summary").hidden && $("moveError")) {  // a change asked for in the chat failed while its plan is on screen: keep the plan
+    if ((pendingArgs?.plan_ref || pendingArgs?.edits?.length) && !$("summary").hidden && $("moveError")) {  // a change asked for in the chat failed while its plan is on screen: keep the plan
       $("moveError").textContent=d.error||result.content?.find(c=>c.type==="text")?.text||"Couldn't make this change. Your plan hasn't changed."; $("moveError").hidden=false; $("closeMoveError").hidden=false; return;
     }
     if(!pendingArgs.major||pendingArgs.entry_year===undefined||pendingArgs.math_placement===undefined)$("major").innerHTML = `<option value="">Could not load majors</option>`;
@@ -439,12 +439,11 @@ app.ontoolresult = async (result) => {
     return;
   }
   if(Array.isArray(d.terms)) {
-    const a=pendingArgs, i=["balanced","explore","early"].indexOf(a.strategy||"balanced");
+    const a=d.arguments||pendingArgs, i=["balanced","explore","early"].indexOf(a.strategy||"balanced");
     if(!a.major||a.entry_year===undefined||a.math_placement===undefined){$("out").innerHTML='<p class="err">The plan inputs were not received. Open the planner form again.</p>';return;}
-    const {strategy,edits:previous=[],move_course,move_term,replace_course,with_course,avoid_schedules,same_courses,current_schedule,...formArgs}=a;
+    const {strategy,edits:previous=[],move_course,move_term,replace_course,with_course,avoid_schedules,same_courses,current_schedule,plan_ref,...formArgs}=a;
     const edits=[...previous,...(move_course?[{move_course,move_term}]:[]),...(replace_course?[{replace_course,with_course}]:[])];baseArgs=formArgs;
-    optionRequests=["balanced","explore"].map(strategy=>({...formArgs,strategy,edits:[]}));optionRequests[i]={...a,strategy:["balanced","explore","early"][i],edits};
-    for(const key of ["move_course","move_term","replace_course","with_course"])delete optionRequests[i][key];
+    optionRequests=["balanced","explore"].map(strategy=>({...formArgs,strategy,edits:[]}));
     const [other,catalogue]=await Promise.allSettled([app.callServerTool({name:"plan_major",arguments:optionRequests[i===0?1:0]}),app.callServerTool({name:"list_majors",arguments:{}})]);
     const catalog=catalogue.status==="fulfilled"?catalogue.value:null;
     if(!catalog?.isError&&Array.isArray(catalog?.structuredContent?.majors)) {

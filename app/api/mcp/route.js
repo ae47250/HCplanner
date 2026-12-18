@@ -1,9 +1,11 @@
 import { createMcpHandler } from "mcp-handler";
 import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
+import { createHash } from "node:crypto";
+import { deflateRawSync, inflateRawSync } from "node:zlib";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v64.html";
+const FORM_URI = "ui://hcplanner/planner-v65.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -66,6 +68,49 @@ function asPlanner(args) {
   return out;
 }
 const number = () => z.union([z.number(), z.string()]);
+// plan_ref: the student's own form choices, the moves so far, the schedule on screen and the names the change summary needs, so a chat
+// change sends only what changes. Compressed, not encrypted: it holds nothing beyond the student's own choices and is not confidential.
+// The 10-character checksum detects copying errors (a changed or missing character), not tampering; every plan made from it is planned
+// and checked again by the planner and the independent checker. The version is the form version plus the planning-data fingerprint.
+const REF_KEYS = ["major", "track", "major2", "track2", "minors", "certificate", "keep_open", "math_placement", "entry_year", "hanover_start", "hanover_start_term", "completed", "transfer_units", "transfer_courses", "transfer_core", "next_year", "next_term", "hs_language", "language", "language_year", "study_abroad_term", "early_graduation", "strategy", "major_knowledge_overlap", "half_at_hanover", "edits"];
+const REF_VERSION = FORM_URI.match(/planner-v\d+/)[0], UNREADABLE = "This plan reference could not be read (it may have been copied incompletely). Ask again; the plan on screen has not changed.", OUTDATED = "This plan was made before the planner was updated. Make the plan again from the form.";
+const checksum = b => createHash("sha256").update(b).digest("hex").slice(0, 10);
+function sealRef(args, p, data) {
+  const a = Object.fromEntries(REF_KEYS.filter(k => ![undefined, null, "", false].includes(args[k]) && !(Array.isArray(args[k]) && !args[k].length) || k === "major_knowledge_overlap" && args[k] === false).map(k => [k, args[k]]));
+  const b = deflateRawSync(JSON.stringify({ v: `${REF_VERSION}:${data}`, a, s: p.current_schedule, n: [p.name, p.major2_name, p.minor_names, p.certificate_name, p.language, p.free_courses] })).toString("base64url");
+  return b + "." + checksum(b);
+}
+function openRef(ref) { const [b, c] = String(ref).split("."); try { return c === checksum(b) ? JSON.parse(inflateRawSync(Buffer.from(b, "base64url"))) : null; } catch { return null; } }
+// with a plan_ref the three required answers may come from it, and null removes a choice
+const nullable = s => s.extend(Object.fromEntries(["major", "math_placement", "entry_year", "track", "major2", "track2", "minors", "certificate", "keep_open", "completed", "transfer_units", "transfer_courses", "transfer_core", "next_year", "next_term", "hs_language", "language", "language_year", "study_abroad_term", "hanover_start"].map((k, i) => [k, (i < 3 ? s.shape[k].optional() : s.shape[k]).nullable()])));
+// The change summary is written here, from the two sets of choices, so the chat never has to say what changed in its own words.
+const SAY = { math_placement: { basic: "basic (not taken)", precalc: "precalculus", calc: "calculus" }, hs_language: { none: "0-1 years", some: "2 years", three_plus: "3 or more years" }, language: { FRE: "French", GER: "German", SPA: "Spanish", LAT: "Latin", GRE: "Greek" }, strategy: { balanced: "Balanced", explore: "Explore the major", early: "One year early" } };
+function changeSummary(ref, a, p) {
+  const o = ref.a, [name, major2, minors, cert, lang, free] = ref.n, out = [], added = [], removed = [], moved = [];
+  const say = (label, x, y) => { if ((x ?? "none") !== (y ?? "none")) out.push(`${label} ${x ?? "none"} → ${y ?? "none"}.`); };
+  const both = (x, y, show) => { added.push(...y.filter(v => !x.includes(v)).map(show)); removed.push(...x.filter(v => !y.includes(v)).map(show)); };
+  const codes = v => String(v || "").toUpperCase().split(",").map(c => c.trim()).filter(Boolean), id = x => x.replace(/-(ba|bs)$/, m => ` (${m.slice(1).toUpperCase()})`).replace(/-minor$/, " minor").replace(/-/g, " ").replace(/^./, c => c.toUpperCase());
+  const term = (y, t) => `Year ${y || 1} ${t || "Fall"}`, abroad = t => t ? `Year ${t.replace(":", " ")}` : null;
+  say("Major", name, p.name); say("Concentration", o.track, a.track);
+  if (major2 && p.major2_name && major2 !== p.major2_name) say("Second major", major2, p.major2_name); else both([major2].filter(Boolean), [p.major2_name].filter(Boolean), n => n + " second major");
+  say("Second-major concentration", o.track2, a.track2); both(minors || [], p.minor_names || [], n => n + " minor"); both([cert].filter(Boolean), [p.certificate_name].filter(Boolean), n => n);
+  both(o.keep_open || [], a.keep_open || [], n => `keeping ${id(n)} open`); say("Start", `Fall ${o.entry_year}`, `Fall ${a.entry_year}`);
+  for (const k of ["math_placement", "hs_language"]) say(k === "hs_language" ? "High-school language" : "Math placement", SAY[k][o[k]] ?? o[k], SAY[k][a[k]] ?? a[k]);
+  say("Language", SAY.language[lang] ?? lang, SAY.language[p.language] ?? p.language); say("Beginning language in", `Year ${o.language_year || 1}`, `Year ${a.language_year || 1}`);
+  both(codes(o.completed), codes(a.completed), c => `${c} completed`); say("Other accepted credit", `${o.transfer_units || 0} units`, `${a.transfer_units || 0} units`);
+  say("Transfer Core areas", o.transfer_core, a.transfer_core); both(codes(o.transfer_courses), codes(a.transfer_courses), c => `${c} taken at another college`);
+  if (o.hanover_start || a.hanover_start) say("First Hanover term", `${o.hanover_start_term || "Fall"} ${o.hanover_start || o.entry_year}`, `${a.hanover_start_term || "Fall"} ${a.hanover_start || a.entry_year}`);
+  say("Planning from", term(o.next_year, o.next_term), term(a.next_year, a.next_term)); say("Study abroad", abroad(o.study_abroad_term), abroad(a.study_abroad_term));
+  both(o.early_graduation ? ["the one-year-early comparison"] : [], a.early_graduation ? ["the one-year-early comparison"] : [], n => n); say("Plan", SAY.strategy[o.strategy || "balanced"], SAY.strategy[a.strategy || "balanced"]);
+  say("Major courses may also count for the Core:", o.major_knowledge_overlap === false ? "no" : "yes", a.major_knowledge_overlap === false ? "no" : "yes");
+  both(o.half_at_hanover ? ["the Hanover courses for the half-at-Hanover rule"] : [], a.half_at_hanover ? ["the Hanover courses for the half-at-Hanover rule"] : [], n => n);
+  const key = e => JSON.stringify([e.move_course, e.move_term, e.replace_course, e.with_course]), before = (o.edits || []).map(key), now = (a.edits || []).map(key);
+  for (const e of a.edits || []) if (!before.includes(key(e))) e.move_course ? moved.push(`${e.move_course} to ${term(...e.move_term.split(":"))}`) : !(p.change_text || "").includes(" replaces ") && out.push(`Swapped: ${e.replace_course} for ${e.with_course}.`);
+  for (const e of o.edits || []) if (!now.includes(key(e)) && !(a.edits || []).some(x => (x.move_course || x.replace_course) === (e.move_course || e.replace_course))) removed.push(e.move_course ? `the move of ${e.move_course}` : `the swap of ${e.replace_course} for ${e.with_course}`);
+  if (moved.length) out.push(`Moved: ${moved.join(", ")}.`); if (added.length) out.push(`Added: ${added.join(", ")}.`); if (removed.length) out.push(`Removed: ${removed.join(", ")}.`);
+  const freeTxt = free !== p.free_courses && !/\(-?[\d.]+ → /.test(p.change_text || "") ? ` Free classes: ${free} → ${p.free_courses}.` : "";
+  return (out.length ? "Changed from the plan before: " + out.join(" ") : "No choices changed.") + freeTxt;
+}
 const RANKINGS = new Map();  // finished compare_programs answers, kept for 30 minutes while this server instance runs
 
 async function getJson(origin, path, init) {
@@ -79,12 +124,12 @@ const INSTRUCTIONS = `You are HCplanner, for Hanover College students. Only HCpl
 How to work:
 1. Call plan_major only when the student stated the major, start year and math placement in their own words. Never assume Fall 2026 or basic. A student who says they have not taken the math placement test, or are not sure, has stated basic. Get major and minor ids from list_majors first. Call plan_major once (balanced, unless the student asked for Explore or the One Year Early plan); the card shows both options.
 2. If any of the three is missing and a plan is needed, call open_planner with what they gave, so they finish in the form (for a choice between alternatives, follow rule 6 instead). First answer whatever needs no plan (a rule, a requirement, whether something is possible) from get_requirements or search_catalogue. A question about finishing in three years is answered by rule 9 in the chat, not by sending the student to the form. Also use open_planner if the student asks for the form.
-3. For a change by chat (move or replace a course, another plan, a different major or minor, the One Year Early plan as strategy "early", or a side-by-side one-year-early comparison as early_graduation), call plan_major again with the arguments of the plan on screen plus the change (edits, avoid_schedules). Take those arguments from the form's latest message, never from memory. After a change, report only what the form's latest message says is on screen. Pass current_schedule from the form's latest message for course moves, replacements and keeps, and for a replan after completed terms. Leave it out for a different major, minor, certificate or strategy. To keep a course where it is while making other changes, include it in edits as a move to the term it is in now. When the student changes a course they moved earlier, replace that earlier edit instead of adding a second one.
+3. For a change by chat (move or replace a course, another plan, a different major or minor, the One Year Early plan as strategy "early", or a side-by-side one-year-early comparison as early_graduation), call plan_major with the plan_ref of the plan on screen, copied exactly from the form's latest message, and only the arguments that change (a move: move_course and move_term; a swap: replace_course and with_course; another plan: avoid_schedules []; a minor removed: minors without it). Never retype the other choices: the planner keeps them, the earlier moves and the schedule on screen. Use an earlier plan's plan_ref only when the student asks to go back to or compare with an earlier plan. Give the result's change summary as the planner gives it. After a change, report only what the form's latest message says is on screen. To keep a course where it is while making other changes, send it as a move to the term it is in now.
 4. Never write a plan, schedule or course list yourself. Answer only from the tool results and the form's messages. For requirement questions, call get_requirements and answer from it with the catalogue page, never from memory. Never suggest or plan a minor marked not with the student's major; suggest programs only from tool results, never from memory. For a course the student names, call course_info first; if it has no record, say HCplanner has no record of it in the 2026-27 catalogue and ask the student to check the code. Report a department ruling (course_info's "Department ruling" lines) as a department ruling, separate from the catalogue text.
 5. Say the plan is a suggestion to confirm with an advisor and the Registrar. If the card says "At most", the real number is lower.
 6. When the student is choosing between alternatives (major A or B, minor A or B, with or without a second major), never put the alternatives into one call or onto the form together. Ask once for anything from rule 1 that is missing, then call plan_major once per alternative and compare the free-course counts, with the notes each result gives. For every minor or every second major at once ("which minor adds the fewest courses?"), call compare_programs once instead and give its answer as it stands, including any note that it is not complete. To compare switching to every other major ("should I switch from Economics?"), call compare_programs with rank majors.
 7. Give the planner's numbers and notes, never a pick of your own. If asked which option is best, give each option's free-course count, say the count leaves out interest, career and graduate-school plans, and ask what matters most to the student.
-8. After a change, say what changed from the plan before, from the result's own change text, not only the new total.
+8. After a change, say what changed from the plan before, from the result's change summary and change text, not only the new total.
 9. For any question about Hanover rules or policies that no other tool covers (pass/fail, withdrawing, repeating a course, course load and overloads, fees, study abroad, grades), call search_catalogue. If its best passage does not clearly answer the question, call read_catalogue_page for the page of the most likely heading, with both pages of a "pp." citation (e.g. 183-184), and the next page if the rule continues there. A passage that does not mention what was asked does not answer it: read its page with read_catalogue_page. Never say nothing bars something because no rule against it was found. Answer only from what you read, quoting the PDF page. If nothing read answers it, say the catalogue does not answer it and point the student to the Registrar's Office. For a question about the student's own case (will my AP or transfer credit count, am I on probation), give the general rule if one is found, then say plainly that the Registrar or the advisor decides it from the student's record. For the student's own early-graduation question (can I graduate in three years), once rule 1's three details are given, call plan_major with strategy "early" (the One Year Early plan, which is then shown on screen), give its answer as it stands and say the Registrar confirms it; otherwise give the catalogue rule (35 units, p.7) and ask for them. When the student says they have no AP, transfer or other accepted credit, also say that 35 units in three years from Hanover courses alone needs the most load the catalogue allows with the advisor's approval in nearly every term (5.25 units in Fall and in Winter and 1.25 in May, at most 35.25 units in three years; catalogue p.14), that more than 4.50 units in a Fall or 5.50 across a Winter and its May costs extra tuition (p.14; fees p.208), and that it usually also needs summer or other accepted credit; never call it impossible and never give a three-year unit number of your own, because what fits depends on the program and only the plan shows it.
 10. Pass half_at_hanover only after the student asks to add the Hanover course or courses they need for the rule that half of each major's and minor's courses are taken at Hanover. When a plan says more courses must be taken at Hanover, tell the student and ask whether to add them. When a plan was made with half_at_hanover, start the reply with the courses added at the student's request and how many classes of their own choice that used, as the result's first sentence gives them; never call that plan "no blockers" without saying so.
 11. keep_open: the planner keeps at most three programs open; if the student names more, say so and ask which three, even before a plan exists. keep_open favors shared courses for up to three alternatives; it does not guarantee a switch. Explore lightens major and minor work through sophomore Winter (the declaration deadline). strategy "early" shows the One Year Early plan itself; early_graduation only adds the side-by-side one-year-early comparison, which does not include the student's moves or edits. A timeout means the answer is unknown: say so and offer to try again.
@@ -399,7 +444,7 @@ async function handle(request) {
       annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
       _meta: { ui: { visibility: ["model","app"], resourceUri: FORM_URI }, "openai/outputTemplate": FORM_URI, "openai/widgetAccessible": true },
       description: "Plan one Hanover major (and an optional second Bachelor of Arts major), up to two minors and the Hanover Core to finish in 35 units, maximizing the free courses left for the student's own choices. Returns the course list, the free-course count, a term-by-term plan and advisor notes. If free_courses_is_overestimate is true, tell the student some requirement lines are not modelled. When free_courses_is_overestimate is true, say \"at most\" and never present the number as exact. For a student who has started, pass completed (Hanover course codes), transfer_units (other accepted credit with no Hanover course number) and next_year with next_term (the next term to plan); the plan then shows only the courses still to take. Always tell the student to confirm with an advisor and the Registrar. Terms and course order are a suggestion, not a registration plan.",
-      inputSchema: z.object({
+      inputSchema: nullable(z.object({
         major: z.string().describe("Major id from list_majors, e.g. economics-ba, or its name with the degree the student said, e.g. Psychology (BS)"),
         track: z.string().optional().describe("Version of the major, exactly as listed by list_majors; required when the major has versions"),
         major2: z.string().optional().describe("Optional second major, id or name as for major; both majors must be Bachelor of Arts majors (ids ending -ba)"),
@@ -432,11 +477,31 @@ async function handle(request) {
         hanover_start: number().optional().describe("Transfer students only, 2022 to 2030: the fall they first enrolled at Hanover (sets their catalogue year); entry_year stays the fall they started college"),
         transfer_core: z.string().max(200).optional().describe("Transfer students only: Hanover Core area codes the Registrar accepted their transfer credit for, one per unit, e.g. \"HS, HS, SM, W1\" (codes: LA HS PP RP SM SL WL W1 W2 S CP QL HW)"),
         transfer_courses: z.string().max(600).optional().describe("Transfer students only: which of the completed courses were taken at another college (for the rule that half of a major's or minor's courses must be taken at Hanover)"),
-        half_at_hanover: z.boolean().optional().describe("Transfer students only: true adds the Hanover courses needed so that at least half of each major's and minor's courses are taken at Hanover")
-      })
+        half_at_hanover: z.boolean().optional().describe("Transfer students only: true adds the Hanover courses needed so that at least half of each major's and minor's courses are taken at Hanover"),
+        plan_ref: z.string().max(4000).optional().describe("The plan_ref of the plan the change starts from, copied exactly. With it, send only the arguments that change: every other choice, earlier move and the schedule on screen come from the reference; null or an empty list removes a choice, and a new move or swap of a course replaces its earlier one")
+      }))
     }, async args => {
       args = asPlanner(args);
-      if (args.entry_year === undefined || args.math_placement === undefined) {
+      let ref = null;
+      if (args.plan_ref !== undefined) {  // a change to an earlier plan: the reference gives every choice the call leaves out
+        ref = openRef(args.plan_ref);
+        if (!ref) return text(UNREADABLE, { error: UNREADABLE, plan_ref_refused: true }, true);
+        if (!ref.v.startsWith(REF_VERSION + ":")) return text(OUTDATED, { error: OUTDATED, plan_ref_refused: true }, true);
+        const { plan_ref, move_course, move_term, replace_course, with_course, current_schedule, ...change } = args, names = await resolveNames(origin, change);
+        if (names.errors.length) return text(names.errors.join(" "), { error: names.errors.join(" "), choices: names.choices }, true);
+        Object.assign(change, names.ids);  // program names as ids first, so "Economics" is not taken for a change of major
+        const differs = k => k in change && JSON.stringify(change[k]) !== JSON.stringify(ref.a[k]);
+        let edits = change.edits ?? (differs("major") ? [] : ref.a.edits || []);
+        const code = c => c && String(c).toUpperCase().replace(/^([A-Z]+)\s*(\d)/, "$1 $2");
+        for (const e of [move_course && { move_course: code(move_course), move_term }, replace_course && { replace_course: code(replace_course), with_course: code(with_course) }].filter(Boolean)) {  // as the form does: a new edit of a course replaces its earlier one
+          const c = e.move_course || e.replace_course, prior = e.replace_course ? edits.find(x => x.with_course === c) : null;
+          if (prior) e.replace_course = prior.replace_course;
+          edits = [...edits.filter(x => x !== prior && x.move_course !== c && x.replace_course !== c), e];
+        }
+        args = { ...ref.a, ...(differs("major") ? { track: null } : {}), ...(differs("major2") ? { track2: null } : {}), ...change, edits, current_schedule: ["major", "major2", "track", "track2", "minors", "certificate", "strategy", "math_placement"].some(differs) ? undefined : ref.s, ...(change.avoid_schedules ? { avoid_schedules: [...change.avoid_schedules, ref.s].filter(Boolean) } : {}) };
+      }
+      if (!args.major) return text("Do not plan yet. Ask the student which major to plan, or send the plan_ref of the plan on screen to change it.", { needs: ["major"] });
+      if (args.entry_year == null || args.math_placement == null) {
         return text("Do not plan yet. Ask the student two things, in plain words: 1) Which fall did you or will you start? (Fall 2022 to Fall 2030; if before Fall 2026, also ask which courses are done and the next term) 2) What level did you get on the math placement test? (I haven't taken it = basic; Precalculus; Calculus). Then call plan_major again with entry_year and math_placement set to their answers.", { needs: ["entry_year", "math_placement"] });
       }
       const named = await resolveNames(origin, args);
@@ -447,8 +512,13 @@ async function handle(request) {
       const without = request.half_at_hanover && request.transfer_courses ? getJson(origin, "/api/plan", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...request, half_at_hanover: false, schedule: false, numbers_only: true }) }).catch(() => ({ body: {} })) : null;
       const { ok, body } = await getJson(origin, "/api/plan", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(request) });
       if (ok) Object.assign(body, { print_url: origin + "/print", prepared: new Date().toLocaleDateString("en-US", { timeZone: "America/Indiana/Indianapolis", year: "numeric", month: "long", day: "numeric" }) });
-      if (ok && body.early_plan && !body.early_plan.error) Object.assign(body.early_plan, { print_url: body.print_url, prepared: body.prepared });
+      if (ok && body.early_plan && !body.early_plan.error) Object.assign(body.early_plan, { print_url: body.print_url, prepared: body.prepared, plan_ref: sealRef({ ...args, strategy: "early", edits: [] }, body.early_plan, body.data_version) });
       if (!ok) return text(body.error, body, true);
+      if (ref && ref.v !== `${REF_VERSION}:${body.data_version}`) return text(OUTDATED, { error: OUTDATED, plan_ref_refused: true }, true);
+      // the choices this plan was made from, for the form (the chat may have sent only the change); a single move or swap joins the edits
+      const { current_schedule, plan_ref, move_course, move_term, replace_course, with_course, avoid_schedules, same_courses, ...used } = args;
+      used.edits = [...(args.edits || []), ...(move_course ? [{ move_course, move_term }] : []), ...(replace_course ? [{ replace_course, with_course }] : [])];
+      Object.assign(body, { arguments: used, plan_ref: sealRef(used, body, body.data_version) }, ref ? { change_summary: changeSummary(ref, used, body) } : {});
       const upper = body.free_courses_is_overestimate;
       const asked = [...(body.plan_text || "").matchAll(/Hanover courses added at your request: this plan counts (.*?courses at Hanover \(.*?\))/g)].map(x => x[1]);
       let halfTxt = "";
@@ -497,7 +567,7 @@ async function handle(request) {
       const overlap = ovNote ? "\n\nOne advisor note asks the Registrar whether a course may count twice; this number assumes yes." : "";
       // unnamed courses are shown by name, never by a made-up number such as INS 901 (Dec 4 2026)
       const shown = Object.entries(body.labels || {}).reduce((t, [c, l]) => t.replace(new RegExp(`\\b${c}\\b`, "g"), l), body.plan_text || "");
-      return text(`${headline}${body.change_text ? "\n\n" + body.change_text : ""}\n\n${shown}${overlap}`, body);
+      return text(`${body.change_summary ? body.change_summary + "\n\n" : ""}${headline}${body.change_text ? "\n\n" + body.change_text : ""}\n\n${shown}${overlap}`, body);
     });
   }, { serverInfo: { name: "hcplanner", version: "0.1.0" }, instructions: INSTRUCTIONS });
   return handler(request);

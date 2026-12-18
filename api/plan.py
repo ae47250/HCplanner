@@ -1,9 +1,11 @@
 """POST /api/plan  {major, track?, math?, major_knowledge_overlap?, multi_knowledge?, entry_year?, hs_language? ("none"|"some"|"three_plus"), minors? (up to two minor ids), certificate? (certificate id), completed? (course codes already done or in progress), transfer_units?, next_year? (1-4), next_term? (Fall|Winter|Spring), hanover_start? (fall of first Hanover term), transfer_core? (Core area codes, one per transfer unit), half_at_hanover? (true: add the Hanover courses a transfer student needs for the 50 percent rule), transfer_courses? (completed courses taken elsewhere), numbers_only? (true: free courses, units and fit only; the advisor note's other-reading number is left out)}  (GET with the same names as query parameters also works)."""
 from http.server import BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
-import json, os, sys
+import glob, hashlib, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _common import run_plan
+from _common import ROOT, run_plan
+# a fingerprint of the planning data (the catalogue text files are left out: they are not deployed), so a plan_ref made before a data change is refused
+DATA_VERSION = hashlib.sha256(b"".join(open(f, "rb").read() for f in sorted(glob.glob(os.path.join(ROOT, "data/**/*.*"), recursive=True)) if "catalogue-2026-27." not in f)).hexdigest()[:8]
 
 
 def _bool(v, default):
@@ -32,6 +34,7 @@ class handler(BaseHTTPRequestHandler):
                                 replace_course=p.get("replace_course"), with_course=p.get("with_course"), edits=p.get("edits"),
                                 current_schedule=p.get("current_schedule"), avoid_schedules=p.get("avoid_schedules"), same_courses=_bool(p.get("same_courses"), False), keep_open=p.get("keep_open"),
                                 _inner=_bool(p.get("numbers_only"), False) and _bool(p.get("major_knowledge_overlap"), True))  # numbers_only (rankings): skip the cautious-reading run that only words an advisor note
+        if status == 200: body["data_version"] = DATA_VERSION
         self._send(status, body)
 
     def do_GET(self):

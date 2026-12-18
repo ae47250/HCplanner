@@ -24,6 +24,7 @@ import { readFileSync } from "node:fs";
 import { spawn, execFileSync } from "node:child_process";
 import vm from "node:vm";
 import { createHash } from "node:crypto";
+import { inflateRawSync } from "node:zlib";
 import {renderPlan} from "../web/plan-view.js";
 
 const PORT = 8765 + Math.floor(Math.random() * 1000);
@@ -75,7 +76,7 @@ async function tool(args) {
   return data.result;
 }
 const src = readFileSync(new URL("../web/planner-widget.js", import.meta.url), "utf8").split("\n");
-const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v64.html");
+const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v65.html");
 const from = src.findIndex(l => l.startsWith("function esc(")), to = src.findIndex(l => l.startsWith("const app = new App("));
 function formHtml(result, args) {
   const els = {}; const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, classList:{add(){},remove(){}}, addEventListener() {}, querySelectorAll: () => [] });
@@ -302,7 +303,7 @@ try {
   const dated=await rpc('tools/call',{name:'plan_major',arguments:{major:'economics-ba',math_placement:'basic',entry_year:2026}});check(/^[A-Z][a-z]+ \d{1,2}, \d{4}$/.test(dated.structuredContent?.prepared||''),'plan has no printed date');
   const resource=await rpc('resources/read',{uri:form._meta.ui.resourceUri});
   const formHash=createHash('sha256').update(resource.contents[0].text).digest('hex');
-  check(formHash==='6a973ff22477e96ea6dad2ee481466e814db133be90ee9b578030bd41242f674','resources/read form bytes changed');
+  check(formHash==='499fbb73050464a9ab65fc38bc807938690e672aea7ec0fa75eeea5d91467e7c','resources/read form bytes changed');
   console.log('PASS unchanged resources/read form SHA-256:',formHash);
   const args={major:'economics-ba',entry_year:2026,math_placement:'calc',minors:['business-minor'],strategy:'balanced'};
   const first=await tool(args);check(!first.isError&&first.structuredContent.checked_by_oracle,"chat's first plan failed its checks");
@@ -335,7 +336,8 @@ try {
   const epArgs={major:'economics-ba',entry_year:2026,math_placement:'basic',study_abroad_term:'3:Winter',early_graduation:true};
   const ep=await tool(epArgs);check(!ep.isError&&ep.structuredContent.study_abroad_term==='3:Winter'&&ep.structuredContent.study_abroad_may&&ep.structuredContent.early_plan,'EP2 inputs through real tool');
   const opened=await rpc('tools/call',{name:'open_planner',arguments:epArgs});check(opened.structuredContent.prefill_study_abroad_term==='3:Winter'&&opened.structuredContent.prefill_early_graduation,'EP2 open_planner prefills');
-  const latest=()=>JSON.parse(messages.at(-1).split('\n').find(l=>l.startsWith('plan_major arguments: ')).slice('plan_major arguments: '.length));
+  // Dec 18 2026 (plan_ref): the context carries the plan on screen as a plan_ref; its sealed choices replace the arguments line
+  const sealed=()=>JSON.parse(inflateRawSync(Buffer.from(messages.at(-1).match(/^plan_ref: (\S+)/m)[1].split('.')[0],'base64url'))), latest=()=>({...sealed().a,edits:sealed().a.edits||[]}), sorted=o=>JSON.stringify(Object.fromEntries(Object.entries(o).sort()));
   check(state().chosen===0&&state().options[0]===first.structuredContent,"incoming checked plan was not retained as Balanced");
   const cardCount=plain(els.out.innerHTML).match(/(\d+) class(?:es)? of your choice/), placed=first.structuredContent.terms.reduce((n,t)=>n+(t.free||0),0);
   check(cardCount&&Number(cardCount[1])===placed,'on-screen choice count is missing or differs from placed courses');
@@ -343,7 +345,7 @@ try {
   console.log(`PASS  stated-basic instructions, Business minor exclusion, and reply/card parity: ${cardCount[1]} courses`);
   check(els.out.innerHTML.includes('Compare your plans')&&state().options[1].checked_by_oracle&&!state().exploreError,"chat result did not produce both comparison options");
   check(calls.filter(c=>c.name==='plan_major').length===1&&calls.find(c=>c.name==='plan_major').arguments.strategy==='explore'&&calls.filter(c=>c.name==='list_majors').length===1,"widget repeated Balanced or did not load the catalogue and companion option exactly once");
-  check(JSON.stringify(latest())===JSON.stringify({...args,edits:[]}),"first context message does not contain the exact plan arguments");
+  check(sorted(latest())===sorted({...args,edits:[]}),"first context message does not contain the exact plan arguments");
   check(els.major.value==='economics-ba'&&els.term.value==='2026'&&els.minor1.value==='business-minor'&&els['input[name="math"][value="calc"]'].checked&&els['language input[value=""]'].checked,"Change your choices did not retain the student's supplied answers");
   const termKey=t=>`${t.year}:${t.kind==='Spring/May'?'Spring':t.kind}`, initial=first.structuredContent.terms.find(t=>t.courses.includes('ECO 213'));
   check(initial,"initial plan does not contain ECO 213");
@@ -409,7 +411,7 @@ try {
   check(sent?.length===2&&sent.some(e=>e.move_course==='ECO 213'&&e.move_term==='2:Winter')&&sent.some(e=>e.move_course==='ECO 161'&&e.move_term==='1:Winter'),'second form move discarded the first move in the tool call');
   checkScreen();
   check(state().options[1].terms.some(t=>t.year===1&&t.kind==='Winter'&&t.courses.includes('ECO 161')),'second moved course is missing from its checked term');
-  const onScreen=JSON.parse(messages.at(-1).split('\n').find(l=>l.startsWith('current_schedule: ')).slice('current_schedule: '.length));
+  const onScreen=sealed().s;
   check(JSON.stringify(onScreen)===JSON.stringify(signature(state().options[state().chosen])),'context current_schedule differs from the displayed plan');
   check(calls.find(c=>c.name==='plan_major').arguments.current_schedule?.length>0,'form edit omitted its displayed baseline');
   check(!('current_schedule' in state().baseArgs),'displayed baseline leaked into base choices');
@@ -630,6 +632,6 @@ server.kill();
  if(bad.length){console.log("FAIL  internal codes in notices:\n  "+bad.join("\n  "));bad.length&&bad++;process.exitCode=1;}else console.log("PASS  no internal codes in server notices");}
 // The form shows the certificate as one checkbox, which only works while the data has exactly one certificate.
 import("node:fs").then(fs=>{const n=fs.readdirSync(new URL("../data/2026-27/certificates/",import.meta.url)).filter(f=>f.endsWith(".json")).length;if(n!==1){console.log(`FAIL  ${n} certificates in the data; the form's single certificate checkbox needs a list again`);process.exitCode=1;}});
-if (!formVersionOk) { console.log("FAIL  form version is not planner-v64"); bad++; }
+if (!formVersionOk) { console.log("FAIL  form version is not planner-v65"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
 process.exit(bad ? 1 : 0);
