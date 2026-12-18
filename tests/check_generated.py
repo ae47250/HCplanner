@@ -89,6 +89,10 @@ def call(cid,p,expected='checked plan',refusal=None):
     if refusal:
         msg=b.get('reason') or b.get('error','')
         if st not in (400,422) or not any(w.lower() in msg.lower() for w in refusal):bad.append(f'Expected {refusal}; status {st}: {msg}')
+    elif p.get('strategy')=='explore' and st==422 and re.fullmatch(r"Explore (isn't shown: .*(tuition|approval|may not run|prerequisites leave no plan|nothing to make lighter).*\. Use Balanced\.|the Major is for a student planning from Year 1 or 2\. For your remaining years, use Balanced\.)",str(b.get('error') or b.get('reason') or ''),re.S):
+        # Dec 18, 2026 owner rule: Explore is refused, with its reason, when a lighter start would cost tuition, an approval or an offering risk; Balanced must then work.
+        sb,bb=run_plan(**{**p,'strategy':'balanced'})
+        if sb!=200 or not bb.get('checked_by_oracle'):bad.append(f'Explore refused and Balanced failed too: status {sb}')
     elif st!=200 or not b.get('checked_by_oracle'):bad.append(f'Status {st}: '+str(b.get('error') or b.get('checker_problems')))
     record(cid,p,expected,bad,status=st,seconds=elapsed,free=b.get('free_courses'),message=b.get('reason') or b.get('error'))
     return st,b

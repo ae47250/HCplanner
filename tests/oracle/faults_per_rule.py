@@ -96,6 +96,10 @@ def f_past_term(d):  # put a remaining course into Year 1 Winter, before the fir
         if c in t["courses"]: t["courses"].remove(c)
     d["terms"].insert(0, {"kind": "Winter", "year": 1, "calendar": 2027, "courses": [c], "free": 3})
 def f_done_again(d): d["terms"][0]["courses"].append("ECO 113")
+CH = plan_for("data/2026-27/majors-auto/chemistry-ba.json")  # culminating CHE 471/472 (Dec 18 2026)
+def f_capstone_early(d):  # move the culminating course into Year 3, swapped with a course from a Year 3 term of the same kind
+    c = next(x for x in ("CHE 471", "CHE 472") if any(x in t["courses"] for t in d["terms"])); i = ti(d, c); j = yr(d, 3, d["terms"][i]["kind"])
+    o = d["terms"][j]["courses"][0]; d["terms"][i]["courses"].remove(c); d["terms"][j]["courses"].remove(o); d["terms"][j]["courses"].append(c); d["terms"][i]["courses"].append(o)
 def f_done_missing(d): d["done"] = d["done"] + ["ART 111"]  # a completed course the plan's course list leaves out
 def f_late_not_allowed(d):  # a Year 2 deadline broken while planning starts in Year 2 (window still open): not excusable
     move(d, "ECO 114", yr(d, 3, "Fall")); d["late"] = {"ECO 114": "fake"}
@@ -377,6 +381,8 @@ FAULTS = [
     ("somewhere in the plan", EV, f_no_field),
     ("before the first term to plan", ST, f_past_term),
     ("already completed", ST, f_done_again),
+    ("but the catalogue does not say it may be repeated", ST, lambda d: d.update(done_times={"ECO 113": 2})),  # Dec 18 2026: a completed course counted twice
+    ("senior culminating experience", CH, f_capstone_early),  # Dec 18 2026: capstone before the final year
     ("is completed but not in the course list", ST, f_done_missing),
     ("should be done by the end of Year 2", ST, f_late_not_allowed),
     ("used for no minor", HM, f_share_major),

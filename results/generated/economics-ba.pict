@@ -1,0 +1,11 @@
+second: none, business-ba, education-elementary-ba, classical-studies-ba
+minor1: none, business-minor, communication-minor
+minor2: none, business-minor, communication-minor
+math: basic, precalc, calc
+pacing: balanced, explore
+entry: 2026, 2027
+language: SPA, FRE
+IF [second] = "business-ba" THEN [minor1] <> "business-minor";
+IF [second] = "business-ba" THEN [minor2] <> "business-minor";
+IF [minor1] = "business-minor" THEN [minor2] <> "business-minor";
+IF [minor1] = "communication-minor" THEN [minor2] <> "communication-minor";
