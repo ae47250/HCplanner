@@ -275,9 +275,9 @@ function screenContext(requested) {
   const positions=courses.map(c=>{const t=(p.terms||[]).find(t=>(t.courses||[]).includes(c));return t?` ${c} is in ${t.kind} Year ${t.year}.`:` ${c} is not in a term.`;}).join("");
   return `${chosen!==requested?`Not shown: ${(exploreProblem(optionEdits[1])||"The requested option is not selected").replace(/\.$/,"")}. `:""}On screen: ${["Balanced","Explore","One year early"][chosen]}.${positions}\n${p.change_text||""}\n${p.plan_text||""}${planContext()}`;
 }
-function programUnits(p,year) {
+function programUnits(p,year,upto) {  // one year's major and minor units, or (with upto) those in the terms before term index upto (Year 1 Fall = 0)
   const codes=new Set((p.programs||[]).filter(pr=>pr.role.startsWith("M")).flatMap(pr=>pr.groups||[]).flatMap(g=>g.courses||[]));
-  return (p.terms||[]).filter(t=>t.year===year).flatMap(t=>t.courses||[]).reduce((sum,c)=>{const base=c.replace(/ \(\d+\/\d+\)$/,""), pieces=c.match(/ \(\d+\/(\d+)\)$/);return sum+(codes.has(base)?(p.course_units?.[base]??1)/(pieces&&/ 9\d\d$/.test(base)?Number(pieces[1]):1):0);},0);
+  return (p.terms||[]).filter(t=>upto===undefined?t.year===year:(t.year-1)*3+["Fall","Winter","Spring/May"].indexOf(t.kind)<upto).flatMap(t=>t.courses||[]).reduce((sum,c)=>{const base=c.replace(/ \(\d+\/\d+\)$/,""), pieces=c.match(/ \(\d+\/(\d+)\)$/);return sum+(codes.has(base)?(p.course_units?.[base]??1)/(pieces&&/ 9\d\d$/.test(base)?Number(pieces[1]):1):0);},0);
 }
 function exploreProblem(edits=[]) {
   const [balanced,explore]=options;
@@ -286,9 +286,8 @@ function exploreProblem(edits=[]) {
   const first=Math.min(...years);
   if(!Number.isFinite(first))return "No Balanced timetable is available to compare. Choose fewer programs, or review the scheduling limits below with your advisor.";
   if(first>=3)return "Explore the Major is available only when planning from Year 1 or 2.";
-  const count=p=>programUnits(p,first);
-  if(!edits.length&&count(explore)>=count(balanced))return "No valid option with fewer major and minor units in the first planned year was found.";
-  if(!edits.length&&JSON.stringify(balanced.terms)===JSON.stringify(explore.terms))return "No distinct Explore plan was found.";
+  const count=p=>programUnits(p,0,5);  // through Year 2 Winter, the declaration deadline
+  if(!edits.length&&count(explore)>=count(balanced))return "No plan with fewer major and minor units before the declaration deadline (Year 2 Winter) was found. Use Balanced.";
   return null;
 }
 function render() {
@@ -305,8 +304,8 @@ function render() {
   const line=i=>{
     if(i===2)return `Finish May ${finish(options[2])} instead of May ${options[0].terms?.length?finish(options[0]):Number(baseArgs.entry_year)+4}.`;
     if(!Number.isFinite(first))return "";
-    const u=programUnits(options[i],first), b=programUnits(options[0],first);
-    return i===0?`Steady pace: ${fmt(u)} major and minor units in Year ${first}.`:u<b?`Lighter start: ${fmt(u)} major and minor units in Year ${first} instead of ${fmt(b)}.`:`Your changes put as many major and minor units in Year ${first} as Balanced.`;
+    const u=programUnits(options[i],0,5), b=programUnits(options[0],0,5);
+    return i===0?`Steady pace: ${fmt(u)} major and minor units by Year 2 Winter.`:u<b?`Lighter start: ${fmt(u)} major and minor units by Year 2 Winter instead of ${fmt(b)}.`:`Your changes put as many major and minor units by Year 2 Winter as Balanced.`;
   };
   const cards=options.map((p,i)=>{const error=p.error||(i===1&&exploreError);return `<button class="option ${i===chosen?"active":""}" data-option="${i}" role="radio" aria-checked="${i===chosen}" ${error?"disabled":""}><strong>${labels[i]}</strong><span>${esc(error||line(i))}</span></button>`;}).join("");
   const i=chosen, regenOff=!scheduleSignature(d).length||optionBusy[i]||optionHistory[i].length+regenRejected[i].length>=12;

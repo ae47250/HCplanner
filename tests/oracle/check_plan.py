@@ -59,6 +59,7 @@ def load(name): return json.load(open(os.path.join(D, name)))
 
 CORE = load("core-map.json")["courses"]
 CAT = load("catalogue-courses.json")
+DESC = load("course-descriptions.json")  # course entries ("May be repeated once for credit")
 PRE = load("prerequisites.json")
 for code, o in load("prerequisite-overrides.json").items():
     if code.startswith("_"): continue
@@ -447,14 +448,18 @@ def _check(plan, rendered=None):
         waived = plan.get("start_index",0)>0 and arrived > (plan["entry_year"], False)
         if plan.get("fy_units",.5) != (0 if waived else .5): p.append("First-Year Seminar: waiver disagrees with the first Hanover term (catalogue p.28)")
     # --- units ---
-    used = sum(units(c) for c in taken) + plan.get("fy_units", 0.5) + plan.get("extra_units", 0) + plan.get("transfer_units", 0)
-    if abs(used - plan["units_used"]) > 1e-6: p.append(f"units: oracle counts {used:g}, plan says {plan['units_used']:g}")
     # repeated courses, from the program data: a one-course line carrying more units than the course itself
     repeats = {}
     for sl in program_slots(major_spec, plan.get("track")) + (program_slots(m2_spec, m2.get("track")) if m2 else []) + [s for mn in minors for s in json.load(open(os.path.join(ROOT, mn["spec"]))).get("slots", [])]:
         if sl.get("total_units") and len(sl.get("courses") or []) == 1 and sl["courses"][0] in tset:
             c = sl["courses"][0]; repeats[c] = max(repeats.get(c, 1), round(sl["total_units"] / units(c)))
     rep_extra = sum(units(c) * (n - 1) for c, n in repeats.items())
+    # a completed course counted more often than the program requires: only a course the catalogue says "may be repeated" (BUSN 305)
+    again = {c: dn(c) - repeats.get(c, 1) for c in DONE if c not in PLACEHOLDERS and dn(c) > repeats.get(c, 1)}
+    for c in again:
+        if "may be repeated" not in ((DESC.get(c) or {}).get("description") or "").lower(): p.append(f"units: {c} is counted {dn(c)} times, but the catalogue does not say it may be repeated")
+    used = sum(units(c) for c in taken) + plan.get("fy_units", 0.5) + plan.get("extra_units", 0) + plan.get("transfer_units", 0) + sum(units(c) * n for c, n in again.items())
+    if abs(used - plan["units_used"]) > 1e-6: p.append(f"units: oracle counts {used:g}, plan says {plan['units_used']:g}")
     if abs(plan.get("extra_units", 0) - rep_extra - major_spec.get("extra_units", 0)) > 1e-6:
         p.append(f"units: the plan adds {plan.get('extra_units', 0):g} extra units; the program data gives {rep_extra + major_spec.get('extra_units', 0):g} (repeated courses plus the program's own extra units)")
 
@@ -686,13 +691,16 @@ def _check(plan, rendered=None):
         p.append(f"term plan: courses plus free units add to {free_total + placed_units:g}, less than {target:g}")
     if "FY 101" in when and when["FY 101"][0] != 0: p.append("term plan: First-Year Seminar is not in the first Fall")
     names = {"FALL": "Fall", "WINTER": "Winter", "MAY": "Spring/May"}
-    def late_ok(c, D):  # a "by Year D" rule broken only because its window closed before the first planned term (and flagged)
-        return c in LATE and start_year > D
-    def fy_closed(c):  # no Year 1 term left offers a first-year-only course (2026-27 schedule or stated terms); flagged LATE
+    # catalogue line 386: "All majors must, during their senior year, complete a senior culminating experience"
+    culm = lambda s_: s_.get("id") == "culminating" or "culminating experience" in (s_.get("label") or "").lower()
+    CAPSTONE = {c for sp_, tr_, as_ in [(major_spec, plan.get("track"), m_assign)] + ([(m2_spec, m2.get("track"), m2_assign)] if m2 else []) for s_ in program_slots(sp_, tr_) if culm(s_) for c, sid in as_.items() if sid == s_["id"] and c not in DONE}
+    def late_ok(c, D):  # a "by Year D" rule broken only because its window closed before the first planned term, or no term left in it offers the course (and flagged)
+        return c in LATE and (start_year > D or closed(c, D))
+    def closed(c, D=1):  # no term left in Years 1..D offers the course (2026-27 schedule or stated terms)
         nm = {"FALL": "Fall", "WINTER": "Winter", "MAY": "Spring/May"}
-        for i in range(START, 3):
-            kind = ("Fall", "Winter", "Spring/May")[i]
-            if plan.get("entry_year", 2026) == 2026: ok = kind in {nm[x] for x in S26.get(c, [])}
+        for i in range(START, 3 * D):
+            kind = ("Fall", "Winter", "Spring/May")[i % 3]
+            if plan.get("entry_year", 2026) + i // 3 == 2026: ok = kind in {nm[x] for x in S26.get(c, [])}
             else:
                 lim = (OFF.get(c) or {}).get("terms")
                 ok = kind in {nm[x] for x in lim} if lim else kind != "Spring/May"
@@ -733,12 +741,13 @@ def _check(plan, rendered=None):
             if opts and not any(when[o2][0] < i or (o2 in conc and when[o2][0] == i) for o2 in opts):
                 p.append(f"prerequisite order: {c} ({t['kind']} {t['calendar']}) comes before or with its prerequisite {opts}")
         if c.startswith("HFA ") and c not in m_assign and t["year"] != 3 and not late_ok(c, 3): p.append(f"owner rule: Core HFA course {c} should be in Year 3, is in Year {t['year']}")
-        if c in kn and "WL" in kn[c] and level(c) == 100 and t["year"] > 2 and not late_ok(c, 2): p.append(f"owner rule: language course {c} should be in Years 1-2, is in Year {t['year']}")
-        if c in {e["course"] for e in EXCL["first_year"]} and t["year"] != 1 and not late_ok(c, 1) and not (c in LATE and START < 3 and fy_closed(c) and t["year"] == 2): p.append(f"term: {c} is open only to first-year students; placed in Year {t['year']}")
+        if c in kn and "WL" in kn[c] and level(c) == 100 and t["year"] > 2 and not late_ok(c, 2) and c not in (plan.get("language_late") or []): p.append(f"owner rule: language course {c} should be in Years 1-2, is in Year {t['year']}")
+        if c in {e["course"] for e in EXCL["first_year"]} and t["year"] != 1 and not late_ok(c, 1) and not (c in LATE and START < 3 and closed(c) and t["year"] == 2): p.append(f"term: {c} is open only to first-year students; placed in Year {t['year']}")
         if c in NOT_OPEN:
             for y in sorted(NOT_OPEN[c][0]):
                 if ((y in when and when[y][0] < i) or y in DONE) and not (y in DONE and c in (plan.get("closed_flagged") or [])): p.append(f"order: {c} comes after {y}, but the catalogue says it is not open to students with credit in {y}")
         if re.match(r"Senior ", (CAT.get(c) or {}).get("title", "")) and t["year"] < final_year: p.append(f"term: {c} ({CAT[c]['title']}) is placed in Year {t['year']}; a Senior course belongs in Year {final_year}")
+        if c in CAPSTONE and t["year"] < final_year: p.append(f"term: {c} is the major's senior culminating experience (catalogue: 'during their senior year'); placed in Year {t['year']}")
         if plan.get("math") == "calc" and c in ("MAT 101", "MAT 113"): p.append(f"placement: {c} is planned for a student placed into calculus")
         for e in EXCL["before"]:
             if c == e["first"] and e["then"] in when and when[e["then"]][0] <= i: p.append(f"order: {c} may not be taken after {e['then']} (catalogue)")
@@ -752,7 +761,7 @@ def _check(plan, rendered=None):
                     if k_ < nd["n"]: p.append(f"prerequisite count: {c} needs {nd['n']} earlier {'/'.join(nd['departments'])} courses, has {k_} ({r_['catalogue'][:50]})")
         if c == "PSY 220" and t["year"] > 2 and not late_ok(c, 2): p.append("term: PSY 220 should be completed before junior year (catalogue)")
         for r_ in ORDER_RULES.get("major_deadlines", []):
-            if c in r_["courses"] and ({plan["major_id"]} | ({plan["major2"]["id"]} if plan.get("major2") else set())) & set(r_["majors"]) and t["year"] > r_["by_year"] and not late_ok(c, r_["by_year"]):
+            if c in r_["courses"] and ({plan["major_id"]} | ({plan["major2"]["id"]} if plan.get("major2") else set()) | PROGS_IN_PLAN) & set(r_["majors"]) and t["year"] > r_["by_year"] and not late_ok(c, r_["by_year"]):
                 p.append(f"term: {c} must be done by the end of Year {r_['by_year']} for this major ({r_['catalogue'][:60]})")
         if c in ("ECO 113", "ECO 114") and t["year"] > 2 and not late_ok(c, 2): p.append(f"term: {c} should be done by the end of Year 2 (catalogue: 'highly recommended by the end of sophomore year')")
         if c == "EDU 221" and t["year"] > 1 and not late_ok(c, 1): p.append("term: EDU 221 (Education gateway) should be in Year 1")

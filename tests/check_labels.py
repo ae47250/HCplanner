@@ -7,7 +7,7 @@ assert label_of('Capstone Seminar (remark: not a thesis): KIP 463.') == 'Capston
 assert label_of(' Electives (choose 4) (remark): courses. ') == 'Electives (choose 4)'
 assert label_of('Options (any 2): courses.') == 'Options (any 2)'
 assert label_of('word '*17 + 'unbrokenword '*4) == ('word '*17).strip() + '…'
-complete48 = {('geology-bs', '66'), ('education-secondary-ba', '63'), ('education-studies-ba', '60'), ('geology-ba', '67')}
+complete48 = {('geology-bs', '66'), ('education-secondary-ba', '63'), ('education-studies-ba', '60'), ('geology-ba', '67'), ('chemistry-ba', '67')}
 ellipses = {'Two 300-level courses in Greek and/or Latin. The catalogue prints no list of specific courses for this requirement.'}
 checked = 0
 for folder in ['majors-auto', 'majors', 'minors', 'certificates']:

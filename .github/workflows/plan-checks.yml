@@ -111,6 +111,7 @@ jobs:
               python3 tests/check_editing.py
               python3 tests/check_trust.py
               python3 tests/check_catalogue_search.py
+              python3 tests/check_engine_round.py
           - name: Reviewer edge cases and known failures
             run: python3 tests/check_edge_cases.py
           - name: Form build, ChatGPT reply and plan export (Node)
