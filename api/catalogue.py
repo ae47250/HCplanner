@@ -58,20 +58,25 @@ SPLIT = r"\n\s*\n|\n(?=\s*(?:\d{1,2}|[A-H])\.\s+[A-Z])"  # a paragraph or one nu
 def page_blocks():
     """Each page's blocks. A page that ends inside a sentence (its last line runs to the margin with no full stop) passes the
     next page's first block back to that sentence, so the fragment ("Registrar.") is not read as the heading of the next rule.
-    Not joined: a next block that is a numbered rule or a course entry, a fee row ending in a dollar amount, a list line."""
-    pages = [[b for b in re.split(SPLIT, p["raw_text"]) if b.strip()] for p in PAGES]
-    for prev, nxt in zip(pages, pages[1:]):
+    Not joined: a next block that is a numbered rule or a course entry (unless a list of codes runs on after a comma), a fee row
+    ending in a dollar amount, a staff line ("Title: Name") followed by a capital. Returns the blocks and the indexes of the pages
+    whose last block runs on to the next page."""
+    pages, joined = [[b for b in re.split(SPLIT, p["raw_text"]) if b.strip()] for p in PAGES], set()
+    for i, (prev, nxt) in enumerate(zip(pages, pages[1:])):
         last = prev[-1].rstrip() if prev else ""
-        if (nxt and len(last.split("\n")[-1].strip()) >= 76 and not re.search(r"[.?!:;]$|\$[\d,.]+$", last)  # a full prose line, not a sentence end or a fee row
-                and not re.match(r"\s*(?:(?:\d{1,2}|[A-H])\.\s|[A-Z]{2,4} \d{3})", nxt[0])  # nor a numbered rule or a course next
-                and not (re.search(r"\b[A-Z]\S*$", last) and re.match(r"\s*[A-Z]", nxt[0]))):  # nor a name ending a line and a capital starting the next (a staff list)
-            prev[-1] = last + " " + nxt.pop(0)
-    return pages
+        line = last.split("\n")[-1]
+        if (nxt and len(line.strip()) >= 76 and not re.search(r"[.?!:;]$|\$[\d,.]+$", last)  # a full prose line, not a sentence end or a fee row
+                and not re.match(r"\s*(?:\d{1,2}|[A-H])\.\s", nxt[0])  # nor a numbered rule next
+                and not (re.match(r"\s*[A-Z]{2,4} \d{3}", nxt[0]) and not last.endswith(","))  # nor a course entry next
+                and not (":" in line and re.search(r"\b[A-Z]\S*$", last) and re.match(r"\s*[A-Z]", nxt[0]))):  # nor a staff line and a capital next
+            prev[-1] = last + " " + nxt.pop(0); joined.add(i)
+    return pages, joined
 def passages():
     out, section = [], ""
-    for p, blocks in zip(PAGES, page_blocks()):
+    pages, joined = page_blocks()
+    for i, (p, blocks) in enumerate(zip(PAGES, pages)):
         head = ""
-        for block in blocks:
+        for j, block in enumerate(blocks):
             text = (head + " " + re.sub(r"\s+", " ", block)).strip()
             if len(text) <= 60: head = text; continue  # a short heading stays with the paragraph below it
             head = ""
@@ -79,7 +84,7 @@ def passages():
             if not item: section = text[:200]  # a numbered rule is also found by the words of the lead-in above its list
             words = [stem(w) for w in re.findall(r"[a-z0-9]+|\$", (((section + " ") if item else "") + text).lower())]
             title = re.findall(r"[a-z0-9]+", (name(section) + " " if item else "") + name(text))  # the rule's own name and its list's heading
-            out.append({"page": p["pdf_page"], "text": text, "words": Counter(words), "length": len(words), "title": {stem(w) for w in title},
+            out.append({"page": p["pdf_page"], "end": p["pdf_page"] + (i in joined and j == len(blocks) - 1), "text": text, "words": Counter(words), "length": len(words), "title": {stem(w) for w in title},
                         "heading": ((label(section, 8) + ": ") if item and label(section, 8) else "") + label(text)})
     return out
 
@@ -88,6 +93,8 @@ DF, AVG = {}, sum(x["length"] for x in PASSAGES) / len(PASSAGES)
 for x in PASSAGES:
     for w in x["words"]: DF[w] = DF.get(w, 0) + 1
 
+span = lambda x: set(range(x["page"], x["end"] + 1))  # the PDF pages a passage runs over (two when it crosses a page break)
+cite = lambda x: f"pp. {x['page']}-{x['end']}" if x["end"] > x["page"] else f"p. {x['page']}"
 def search(q):
     want = concepts(q or "")
     if not want: return {"error": "Ask a question in words, such as \"Can I take a course pass/fail?\"."}
@@ -99,28 +106,33 @@ def search(q):
     def bm25(x):
         norm = k1 * (1 - b + b * x["length"] / AVG)
         return sum(max([idf(w) * (x["words"][w] * (k1 + 1) / (x["words"][w] + norm) + (w in x["title"])) for w in c if w in x["words"]], default=0) for c in want)
-    scored = [(s * (1.5 if x["page"] in RULE_PAGES else 1), x) for x in PASSAGES for s in [bm25(x)] if s]
+    scored = [(s * (1.5 if RULE_PAGES & span(x) else 1), x) for x in PASSAGES for s in [bm25(x)] if s]
     scored.sort(key=lambda t: -t[0])
     if not scored: return {"question": q, "passages": [], "headings": [], "note": "No passage in the 2026-27 catalogue shares a word with this question. Ask the Registrar (registrar@hanover.edu)."}
     # clear match: the best passage covers at least a third of the question's word weight; otherwise only the headings are given
     weight = sum(max([idf(w) for w in c if w in DF], default=0) for c in want)
     clear = sum(max([idf(w) for w in c if w in scored[0][1]["words"]], default=0) for c in want) >= weight / 3
     best = scored[0][1]
-    passage = [{"page": best["page"], "text": best["text"] if len(best["text"]) <= 1000 else best["text"][:1000].rsplit(" ", 1)[0] + " ..."}] if clear else []
-    headings, pages = [], {best["page"]} if clear else set()
-    for _, x in scored:  # the next best passages, one per page, so a model can read the page that holds the rule
+    passage = [{"page": best["page"], "cite": cite(best), "text": best["text"] if len(best["text"]) <= 1000 else best["text"][:1000].rsplit(" ", 1)[0] + " ..."}] if clear else []
+    headings, pages = [], span(best) if clear else set()
+    for _, x in scored:  # the next best passages, one per page or page span, so a model can read the page that holds the rule
         if len(headings) == (5 if clear else 6): break
-        if x["page"] not in pages: pages.add(x["page"]); headings.append({"page": x["page"], "heading": x["heading"][:110]})
+        if not span(x) <= pages: pages |= span(x); headings.append({"page": x["page"], "cite": cite(x), "heading": x["heading"][:110]})
     out = {"question": q, "passages": passage, "headings": headings, "catalogue": "Hanover College Academic Catalog 2026-27"}
     if not clear: out["note"] = "No passage clearly answers this question; these sections share some of its words."
     return out
 
 def page_text(n):
-    """One PDF page of the catalogue, its layout spaces collapsed."""
-    if not re.fullmatch(r"\d{1,3}", str(n)) or not 1 <= int(n) <= len(PAGES):
+    """One PDF page of the catalogue, or two in a row ("183-184", as search_catalogue cites a passage that runs over a page
+    break), its layout spaces collapsed."""
+    m = re.fullmatch(r"(\d{1,3})(?: ?[-–] ?(\d{1,3}))?", str(n).strip())
+    if not m or not 1 <= int(m[1]) <= len(PAGES):
         return {"error": f"Page {n} is not in the 2026-27 catalogue. Give a PDF page from 1 to {len(PAGES)}."}
-    p = PAGES[int(n) - 1]
-    return {"page": p["pdf_page"], "text": "\n".join(re.sub(r"[ \t]+", " ", l).strip() for l in p["raw_text"].split("\n")).strip()}
+    a, b = int(m[1]), int(m[2] or m[1])
+    if b not in (a, a + 1) or b > len(PAGES):
+        return {"error": f"Pages {n} are not two pages in a row of the 2026-27 catalogue. Give one page, or two in a row such as 183-184."}
+    one = lambda p: "\n".join(re.sub(r"[ \t]+", " ", l).strip() for l in p["raw_text"].split("\n")).strip()
+    return {"page": a, "end": b, "text": one(PAGES[a - 1]) if a == b else f"PDF page {a}:\n{one(PAGES[a - 1])}\n\nPDF page {b}:\n{one(PAGES[b - 1])}"}
 
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):

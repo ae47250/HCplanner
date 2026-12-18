@@ -150,5 +150,34 @@ check("no 'Declare minors' note without a minor", "Declare each minor" not in b0
 st, b = run_plan("economics-ba", math="precalc", minors=["art-minor"])
 check("'Declare minors' note with a minor", st == 200 and "Declare each minor" in b["plan_text"])
 
+# final round (Dec 18, 2026): a May-only course is not left to the final May (no second chance if it does not run) when an earlier May fits
+for m, math in (("sustainability-studies-ba", "basic"), ("economics-ba", "precalc")):
+    st, b = run_plan(m, math=math)
+    check(f"{m} ({math}): ECO 224 (runs in May only) in an earlier May, not Year 4 May", st == 200 and b["checked_by_oracle"] and len(where(b, "ECO 224")) == 1 and where(b, "ECO 224")[0] in ("1:Spring/May", "2:Spring/May", "3:Spring/May"), where(b, "ECO 224"))
+st, b = run_plan("sustainability-studies-ba", math="basic", strategy="early", transfer_units=4)
+check("One Year Early Sustainability Studies: ECO 224 in May of Year 1 or 2, not the final May", st == 200 and where(b, "ECO 224") and where(b, "ECO 224")[0] in ("1:Spring/May", "2:Spring/May"), (st, where(b, "ECO 224"), b.get("error")))
+
+# final round: the heavier-load retry gets only what is left of the 45 seconds, so one request never passes Vercel's 60; when that
+# is too little (the retry is skipped or times out), the first run's own answer stands, never a time-out (reviewer, final round)
+import _common, types, subprocess
+real_run, real_time, clock, calls = _common.subprocess.run, _common.time.time, [0.0], []
+FIRST = "first run: no term plan fits (its own reason)"
+def fake_run(cmd, **k):  # the first engine run is real, "takes" `jump` seconds and finds no term plan; its retry times out
+    if "--no-major-knowledge-overlap" in cmd: return real_run(cmd, **k)  # the cautious-reading note's own run
+    calls.append((k.get("timeout"), float(next(x for x in cmd if x.startswith("--budget="))[9:])))
+    if len(calls) > 1: raise subprocess.TimeoutExpired(cmd, k.get("timeout"))
+    r = real_run(cmd, **k); clock[0] += jump
+    pj = next(x for x in cmd if x.startswith("--plan-json="))[12:]
+    json.dump({**json.load(open(pj)), "no_schedule_fit": True, "schedule_failure": FIRST}, open(pj, "w"))
+    return types.SimpleNamespace(returncode=r.returncode, stderr=r.stderr + "\nOVERLOAD-ROOM-RETRY", stdout=r.stdout)
+try:
+    _common.subprocess.run, _common.time.time = fake_run, lambda: clock[0]
+    jump = 40; st1, b1 = run_plan("economics-ba", math="precalc"); retry1 = list(calls)
+    calls.clear(); jump = 46; st2, b2 = run_plan("economics-ba", math="precalc"); retry2 = list(calls)
+finally: _common.subprocess.run, _common.time.time = real_run, real_time
+check("the retry after 40 seconds gets at most the 5 seconds left", len(retry1) == 2 and retry1[1][0] <= 5 and retry1[1][1] <= 4.5, retry1)
+check("the retry times out: the first run's own answer, not a time-out", st1 == 200 and b1.get("schedule_failure") == FIRST, (st1, b1.get("error"), b1.get("schedule_failure")))
+check("no retry once the 45 seconds are used: the first run's own answer, not a time-out", len(retry2) == 1 and st2 == 200 and b2.get("schedule_failure") == FIRST, (retry2, st2, b2.get("error")))
+
 print(f"\n{'PASS' if not bad else 'FAIL'}: engine round, {bad} failure(s)")
 sys.exit(1 if bad else 0)

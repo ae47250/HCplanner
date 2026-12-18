@@ -417,7 +417,9 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
                 P += z[c, t] == 0  # Explore adds no new "may not run then" warning to Balanced's plan
             if par is not None and acad_year(terms[t]) % 2 != par: est.append((40.0 if (OFFER.get(b) or {}).get("pattern") == "alternate_years" else 30.0) * z[c, t])
             if seen and not stated and terms[t][0] not in seen: est.append(40.0 * z[c, t])
-            if b in MAJOR_SET and terms[t][1] == years - 1 and evidence_notes(b, *terms[t][::2], acad_year(terms[t])): est.append(5.0 * z[c, t])  # a required course that may not run then: not in the last year when an earlier term fits
+            if terms[t][1] == years - 1 and (b in MAJOR_SET and evidence_notes(b, *terms[t][::2], acad_year(terms[t]))  # a required course that may not run then, or
+                    or terms[t][0] == "Spring/May" and {NAMES[x] for x in (stated or [])} | (set() if stated else seen) == {"Spring/May"}):  # a May-only course (ECO 224): its final May leaves no second chance
+                est.append(5.0 * z[c, t])  # not in the last year when an earlier term fits
     # free courses: whatever is left of the 35 units after the required courses, spread over the terms
     free_total = total_units - sum(uni.values()) - done_units - (0.5 if start > 0 else 0)  # done courses and the First-Year Seminar already count
     # Ordinary elective courses occupy one full unit, including the last fractional gap to 35.

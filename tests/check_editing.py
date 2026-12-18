@@ -83,25 +83,29 @@ term_key = lambda t: f"{t['year']}:{t['kind'].replace('/May', '')}"
 load = lambda plan, t: sum(plan["course_units"][c] for c in t["courses"])
 capacity = lambda t: 1 if t["kind"] == "Spring/May" else 4
 
-def pick_move(plan, destinations, courses):
+def pick_move(plan, destinations, courses, args=repair_args):
     pos = positions(plan)
     assert destinations and courses, "No courses/terms for the requested move scenario"
     for destination in destinations:
         for course in courses:
             if pos[course] == term_key(destination): continue
-            st, result = run_plan(**repair_args, current_schedule=signature(plan), move_course=course, move_term=term_key(destination))
+            st, result = run_plan(**args, current_schedule=signature(plan), move_course=course, move_term=term_key(destination))
             assert st in (200, 422), (course, destination, st, result)
             if st == 200: return course, term_key(destination), result
     raise AssertionError("No accepted move for the requested scenario in the generated plan")
 
-springs = [t for t in original["terms"] if t["kind"] == "Spring/May" and load(original, t) == capacity(t)]
-spring_courses = [c for t in springs for c in t["courses"] if original["course_units"][c] == 1]
-swap_code, swap_target, swapped = pick_move(original, springs, spring_courses)
+# two full Mays swap their courses. Final round (Dec 18, 2026): the Economics plan no longer has two full Mays, because ECO 224
+# (May only) left the final May on purpose; Sociology (calc) has two, so the same swap is checked on that plan
+swap_args = dict(major="sociology-ba", math="calc", entry_year=2026)
+st, swap_plan = run_plan(**swap_args); swap_pos = positions(swap_plan)
+springs = [t for t in swap_plan["terms"] if t["kind"] == "Spring/May" and load(swap_plan, t) == capacity(t)]
+spring_courses = [c for t in springs for c in t["courses"] if swap_plan["course_units"][c] == 1]
+swap_code, swap_target, swapped = pick_move(swap_plan, springs, spring_courses, swap_args)
 assert swapped["checked_by_oracle"] and positions(swapped)[swap_code] == swap_target, swapped
 assert len(swapped["also_changed"]) == 1, swapped["also_changed"]
 displaced = swapped["also_changed"][0]
-assert displaced["from"] == [swap_target] and displaced["to"] == [original_pos[swap_code]], displaced
-assert swapped["change_text"] == f"To make room, {displaced['course']} moved from Year {swap_target.replace(':', ' ')} to Year {original_pos[swap_code].replace(':', ' ')}.", swapped["change_text"]
+assert displaced["from"] == [swap_target] and displaced["to"] == [swap_pos[swap_code]], displaced
+assert swapped["change_text"] == f"To make room, {displaced['course']} moved from Year {swap_target.replace(':', ' ')} to Year {swap_pos[swap_code].replace(':', ' ')}.", swapped["change_text"]
 
 # Evaluate the actual solver expression: one swap earns one discount, even with a shared origin.
 import ast, pulp
@@ -114,17 +118,21 @@ for old, swapped_back, expected in [(1, 0, 0), (0, 1, .9), (0, 0, 1)]:
     inputs = dict(pulp=pulp, z={(displaced_code, 1):old, (displaced_code, 0):swapped_back}, baseline={first:0, second:0, displaced_code:1}, move_targets={first:1, second:1}, courses=set(score_codes), start=0, done=set())
     assert abs(pulp.value(eval(compile(ast.Expression(score), "production preservation objective", "eval"), inputs)) - expected) < 1e-9
 from itertools import combinations
+# final round (Dec 18, 2026): the Economics basic plan has no Fall or Winter term with 3 units in Years 2-4 since ECO 224 left the
+# final May on purpose; the same shared-origin move is checked on the Economics precalc plan, which has them
+so_args = dict(repair_args, math="precalc")
+st, so_plan = run_plan(**so_args); so_pos = positions(so_plan)
 shared_origin = None
-for source in original["terms"]:
+for source in so_plan["terms"]:
     if source["year"] < 2 or source["kind"] == "Spring/May": continue
     origin = f"{source['year']}:{source['kind']}"
-    for destination in original["terms"]:
+    for destination in so_plan["terms"]:
         target = f"{destination['year']}:{destination['kind']}"
         if destination["year"] != source["year"] or destination["kind"] == "Spring/May" or target == origin: continue
-        if sum(original["course_units"][c] for c in destination["courses"]) != 3: continue
-        for pair in combinations(sorted(c for c in source["courses"] if original["course_units"][c] == 1), 2):
-            assert all(original_pos[c] == origin for c in pair)
-            st, candidate = run_plan(**repair_args, current_schedule=signature(original), edits=[{"move_course":c, "move_term":target} for c in pair])
+        if sum(so_plan["course_units"][c] for c in destination["courses"]) != 3: continue
+        for pair in combinations(sorted(c for c in source["courses"] if so_plan["course_units"][c] == 1), 2):
+            assert all(so_pos[c] == origin for c in pair)
+            st, candidate = run_plan(**so_args, current_schedule=signature(so_plan), edits=[{"move_course":c, "move_term":target} for c in pair])
             assert st in (200, 422), (pair, origin, target, st, candidate)
             if st == 200: shared_origin = candidate; break
         if shared_origin: break
@@ -185,7 +193,11 @@ st, duplicate = run_plan(**repair_args, current_schedule=signature(original), ed
 assert st == 422 and "moved twice" in duplicate["reason"], (st, duplicate)
 prerequisites = json.loads(Path("data/2026-27/prerequisites.json").read_text())
 term_order = {term_key(t): i for i, t in enumerate(original["terms"])}
-conflict = next(((c, group[0], term_key(t)) for c in sorted(original_pos) for group in prerequisites.get(c, {}).get("all_of", []) if len(group) == 1 and group[0] in original_pos for t in original["terms"] if term_order[term_key(t)] < term_order[original_pos[group[0]]]), None)
+# the target is a term the dependent course runs in (2026-27 schedule for 2026-27, either recent schedule later), so the only
+# thing against the move is the kept prerequisite (final round: the first term picked used to be refused for its schedule instead)
+sched = json.loads(Path("data/2026-27/schedule.json").read_text())["terms"]
+runs = lambda c, t: {"Fall": "FALL", "Winter": "WINTER", "Spring/May": "MAY"}[t["kind"]] in (sched["2026-27"].get(c, []) if t["year"] == 1 else sched["2025-26"].get(c, []) + sched["2026-27"].get(c, []))
+conflict = next(((c, group[0], term_key(t)) for c in sorted(original_pos) for group in prerequisites.get(c, {}).get("all_of", []) if len(group) == 1 and group[0] in original_pos for t in original["terms"] if term_order[term_key(t)] < term_order[original_pos[group[0]]] and runs(c, t)), None)
 assert conflict, "No planned prerequisite with an earlier term for the conflict test"
 dependent, prerequisite, conflict_target = conflict
 st, kept_conflict = run_plan(**repair_args, current_schedule=signature(original), edits=[{"move_course":dependent, "move_term":conflict_target}, {"move_course":prerequisite, "move_term":original_pos[prerequisite]}])

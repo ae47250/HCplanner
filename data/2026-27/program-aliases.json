@@ -1,0 +1,10 @@
+{"_about": "Common student nicknames for Hanover programs (Dec 18, 2026). A nickname matches only the whole name a student gives, after the degree (BA, BS) and the words major and minor are taken off, so 'bio' is Biology and never Biochemistry. Each nickname stands for the program names listed (the name without the degree, as in the 2026-27 majors and minors); api/_common.py resolve_program then applies its usual degree and major/minor rules. A nickname with several names makes the student say which.",
+ "aliases": {
+  "poli sci": ["Political Science"], "polisci": ["Political Science"], "poly sci": ["Political Science"],
+  "comp sci": ["Computer Science"], "compsci": ["Computer Science"], "cs": ["Computer Science"],
+  "econ": ["Economics"], "psych": ["Psychology"], "bio": ["Biology"], "chem": ["Chemistry"],
+  "kin": ["Kinesiology and Integrative Physiology"], "kinesiology": ["Kinesiology and Integrative Physiology"], "kip": ["Kinesiology and Integrative Physiology"],
+  "env sci": ["Environmental Science"], "enviro sci": ["Environmental Science"], "stats": ["Statistics"], "theater": ["Theatre"],
+  "math": ["Mathematics"], "maths": ["Mathematics"], "anthro": ["Anthropology"], "soc": ["Sociology"], "phil": ["Philosophy"], "comm": ["Communication"], "comms": ["Communication"], "communications": ["Communication"],
+  "ed": ["Elementary Education", "Secondary Education", "Education Studies", "Education"], "education": ["Elementary Education", "Secondary Education", "Education Studies", "Education"]
+ }}

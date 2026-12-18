@@ -351,7 +351,7 @@ try {
   let changed,moved;
   for(const destination of candidates){
     const request={...latest(),edits:[{move_course:'ECO 213',move_term:termKey(destination)}]}, result=await tool(request);
-    if(!result.isError&&result.structuredContent?.checked_by_oracle){ctx.__candidate=result.structuredContent;if(vm.runInContext('programUnits(__candidate,1)>programUnits(options[1],1)',ctx)){changed=request;moved=result;break;}}
+    if(!result.isError&&result.structuredContent?.checked_by_oracle){ctx.__candidate=result.structuredContent;if(vm.runInContext('programUnits(__candidate,0,5)>programUnits(options[1],0,5)',ctx)){changed=request;moved=result;break;}}
   }
   check(moved,"no different term accepts a checked ECO 213 move");
   const target=changed.edits[0].move_term;
@@ -503,10 +503,12 @@ try{
   const hv=await call("plan_major",heavy), hb=hv.structuredContent||{};
   if(hv.isError||hb.no_schedule_fit!==true||(hb.terms||[]).length||/term loads and the 35-unit total/.test(said(hv))||!/no term-by-term schedule, so prerequisite order, term offerings, class standing and term loads were not checked/.test(said(hv))){console.log("FAIL  a plan with no term plan still claims timing checks:",said(hv).slice(0,300));bad++;} else console.log("PASS  a plan with no term plan says only the course list was checked");
   const strictForm=(result,args)=>{const els={},mk=()=>({innerHTML:"",hidden:false,value:"",textContent:"",onclick:null,classList:{add(){},remove(){}},addEventListener(){},querySelectorAll:()=>[]});
-    const el=id=>["cancelSelection","closeMoveError","moveInstead","moveError","moveStatus","replaceBox","replaceWith","replaceCourse","selectedCourseText"].includes(id)&&!(els.out?.innerHTML||"").includes(`id="${id}"`)?null:(els[id]??=mk());
+    const el=id=>["cancelSelection","closeMoveError","moveInstead","moveError","moveStatus","replaceBox","replaceWith","replaceCourse","selectedCourseText","export-plan"].includes(id)&&!(els.out?.innerHTML||"").includes(`id="${id}"`)?null:(els[id]??=mk());
     const ctx={root:{querySelectorAll:()=>[],querySelector:q=>el(q.slice(1))},majors:[],document:{},renderPlan};ctx.$=id=>el(id);vm.createContext(ctx);
     vm.runInContext(src.slice(from,to).join("\n")+"\noptions=[__r.structuredContent,__r.structuredContent]; baseArgs=__a; render();",Object.assign(ctx,{__r:result,__a:args}));return els;};
-  let printOk=false,printWhy="";try{const e=strictForm(hv,heavy);printOk=typeof e["export-plan"]?.onclick==="function"&&!e.out.innerHTML.includes('id="cancelSelection"');}catch(e){printWhy=e.message;}
+  // every button the form shows on this plan must be in its HTML (final round: a fake element used to stand in for a deleted button)
+  const FORM_BUTTONS=['data-option="0"','data-option="1"','data-regen="0"','id="export-plan"'];
+  let printOk=false,printWhy="";try{const e=strictForm(hv,heavy),gone=FORM_BUTTONS.filter(b=>!new RegExp(`<button[^>]*${b}`).test(e.out.innerHTML));printOk=!gone.length&&typeof e["export-plan"]?.onclick==="function"&&!e.out.innerHTML.includes('id="cancelSelection"');if(gone.length)printWhy="buttons missing: "+gone.join(", ");}catch(e){printWhy=e.message;}
   if(!printOk){console.log("FAIL  the Print button is not connected on a plan with no term plan:",printWhy);bad++;} else console.log("PASS  the Print button works on a plan with no term plan");
   // Term headers: bold units, flagged only when the advisor's approval or extra tuition applies (catalogue p.14).
   const ec=await call("plan_major",{major:"economics-ba",math_placement:"basic",entry_year:2026}), eh=formHtml(ec,{major:"economics-ba",math_placement:"basic",entry_year:2026});
@@ -553,10 +555,15 @@ try{
     const r=await call("search_catalogue",{question:q}), t=said(r), ps=r.structuredContent?.passages||[], listed=[...ps,...(r.structuredContent?.headings||[])].some(h=>h.page===page);
     const inBest=ps.some(p=>p.page===page&&flat(p.text).includes(rule)), read=!inBest&&listed?await call("read_catalogue_page",{page}):null, hit=inBest||(!!read&&!read.isError&&flat(said(read)).includes(rule));
     const copied=ps.every(p=>pages[p.page].includes(flat(p.text.replace(/ \.\.\.$/,""))));
-    const ok=!r.isError&&hit&&t.includes(`PDF page ${page}`)&&t.length<=1900&&pages[page].includes(rule)&&copied;
+    const ok=!r.isError&&hit&&new RegExp(`PDF (p\\. ${page}(?!\\d)|pp\\. ${page}-\\d|pp\\. \\d+-${page}(?!\\d))`).test(t)&&t.length<=1900&&pages[page].includes(rule)&&copied;
     if(!ok)catOk=false;
     console.log(`${ok?"PASS":"FAIL"}  search_catalogue "${q}": ${inBest?`rule in the best passage, PDF page ${page}`:hit?`page ${page} listed, rule found by read_catalogue_page`:"rule NOT found"}, ${t.length} characters${copied?"":", the passage is not copied from its page"}`);
   }
+  // a passage that runs over a page break is cited with both pages (final round: the Leuven GPA sentence is on p.184, its heading on p.183)
+  const leuven=said(await call("search_catalogue",{question:"What GPA do I need to study at Leuven?"}));
+  if(!leuven.includes("(PDF pp. 183-184) A. The Program in European Culture and Society")){console.log("FAIL  the Leuven passage is not cited as pp. 183-184:",leuven.slice(0,200));catOk=false;}
+  const span=said(await call("read_catalogue_page",{page:"183-184"}));  // a "pp." citation is read as both pages
+  if(!span.startsWith("2026-27 Academic Catalog, PDF pages 183-184:")||!flat(span).includes("cumulative grade point average of 3.0")){console.log("FAIL  read_catalogue_page 183-184 does not give both pages:",span.slice(0,120));catOk=false;}
   const none=await call("search_catalogue",{question:"zyxwv qqqqq"});
   if(none.isError||said(none)!=="No passage in the 2026-27 catalogue shares a word with this question. Ask the Registrar (registrar@hanover.edu)."){console.log("FAIL  search_catalogue with no match:",said(none));catOk=false;}
   const init=await call("",{protocolVersion:"2025-06-18",capabilities:{},clientInfo:{name:"check",version:"1"}},undefined,"initialize");
@@ -596,9 +603,9 @@ try{
   if(!Object.values(nconds).every(Boolean)){console.log("FAIL  One Year Early in the reply text, failed checks:",Object.keys(nconds).filter(k=>!nconds[k]).join(", "),"|",head1.slice(-400),"|",head2.slice(-300));bad++;}
   else console.log(`PASS  One Year Early is in the reply text: "${head1.match(/One year early:.*?left\./)[0]}" and "${head2.match(/One year early: not possible\..*?(?= This plan passed|$)/)[0]}"`);
   // l and m: canned planner answers, counted; the clock can be moved forward to reach the ranking's time limit
-  let hits=0, jump=null;
+  let hits=0, jump=null, half=0;
   const canned=createServer(async(q,a)=>{let body="";for await(const c of q)body+=c;const j=body?JSON.parse(body):{};
-    if(q.url==="/api/plan"){hits++;if(jump&&(j.minors||[]).length)jump();a.writeHead(200,{"content-type":"application/json"});a.end(JSON.stringify({free_courses:(j.minors||[]).length?11.75:13.75,units_used:25,no_schedule_fit:false}));return;}
+    if(q.url==="/api/plan"){hits++;half+=j.half_at_hanover===true;if(jump&&(j.minors||[]).length)jump();a.writeHead(200,{"content-type":"application/json"});a.end(JSON.stringify({free_courses:(j.minors||[]).length?11.75:13.75,units_used:25,no_schedule_fit:false}));return;}
     const r=await fetch(`http://127.0.0.1:${PORT}${q.url}`);a.writeHead(r.status,{"content-type":"application/json"});a.end(await r.text());});
   await new Promise(r=>canned.listen(0,"127.0.0.1",r));
   const url=`http://127.0.0.1:${canned.address().port}/api/mcp`, student={rank:"minors",major:"economics-ba",math_placement:"basic",entry_year:2026};
@@ -606,9 +613,12 @@ try{
   const r3=await call("compare_programs",{...student,math_placement:"calc"},url), n3=hits-n1-n2;
   const realNow=Date.now; jump=()=>{Date.now=()=>realNow()+36000;jump=null;};  // from the first minor's count on, the ranking has 2 seconds left
   let r4; try{r4=await call("compare_programs",{...student,entry_year:2027},url);}finally{Date.now=realNow;}
-  const r5n=hits; await call("compare_programs",{...student,entry_year:2027},url); const n5=hits-r5n; canned.close();
+  const r5n=hits; await call("compare_programs",{...student,entry_year:2027},url); const n5=hits-r5n;
+  // a transfer student's ranking uses the half-at-Hanover rule of their plan, and is not the cached ranking made without it (final round)
+  const r6n=hits; await call("compare_programs",{...student,half_at_hanover:true},url); const n6=hits-r6n, half6=half;
+  const r7n=hits; await call("compare_programs",{...student,half_at_hanover:true},url); const n7=hits-r7n; canned.close();
   const mconds={first:!r1.isError&&n1>40,noCalls:n2===0,same:said(r2)===said(r1),other:n3>40,timeSaid:/could be counted in time, so this is not a full ranking\. /.test(said(r4))&&!/did not answer/.test(said(r4))&&(r4.structuredContent?.not_ranked||[]).length>0&&!(r4.structuredContent?.not_ranked_no_answer||[]).length,
-    partialNotKept:n5>0};
+    partialNotKept:n5>0, halfPassed:n6>40&&half6===n6, halfKept:n7===0};  // half6===n6: every planner call of that ranking, and none before it, had half_at_hanover
   if(!Object.values(mconds).every(Boolean)){console.log("FAIL  ranking cache and time wording, failed checks:",Object.keys(mconds).filter(k=>!mconds[k]).join(", "),"|",{n1,n2,n3,n5},said(r4).slice(0,200));bad++;}
   else console.log(`PASS  a repeated ranking makes 0 planner calls (first ${n1}, another student ${n3}); a ranking stopped by the time limit says "in time" and is not kept (${n5} calls when asked again)`);
 }catch(e){console.log('FAIL Dec 18 chat round:',e.message);bad++;}
