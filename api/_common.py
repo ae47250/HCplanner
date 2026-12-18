@@ -102,7 +102,7 @@ def resolve_program(raw, want=None):
         if len(fit) == 1: return {"kind": "minor" if fit[0][3] is None else "major", "id": fit[0][0]}
         names = [r[1] + ("" if r[3] else " minor") for r in (fit or [r for r in majors + minors if _words(r[2]) in alias])]
         other = [r[2] for r in (minors if kind == "major" else majors if kind == "minor" else []) if _words(r[2]) == base]  # "Education major": only a minor has that name
-        lead = f"There is no {other[0]} {kind}. Hanover has a{'n' if other[0][0] in 'AEIOU' else ''} {other[0]} {'minor' if kind == 'major' else 'major'}. {other[0]} {kind}s: " if other else f"'{s}' can mean "
+        lead = f"No {kind} is called just {other[0]}. Hanover's {other[0].lower()} {kind}s are " if other else f"'{s}' can mean "
         return {"error": (f"{lead}{_either(names)}. Say which." if fit else f"'{s}' can mean {_either(names)}, and none of them is a {' '.join(x for x in (deg, kind) if x)}. Give one of these."), "choices": [r[0] for r in fit]}
     base = alias[0] if alias else base
     same = lambda rows: [r for r in rows if base in (_words(r[2]), _words(re.sub(r"-(ba|bs|minor)$", "", r[0])))]
@@ -508,9 +508,10 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         return search_timeout()
     if r.returncode == 0 and "OVERLOAD-ROOM-RETRY" in r.stderr and os.path.exists(plan_json) and json.load(open(plan_json)).get("no_schedule_fit"):
         left = 45 - (time.time() - _t0)  # the retry gets only what is left of the same 45 seconds, so one request stays inside Vercel's 60
-        if left < 1: return search_timeout()
-        try: r = subprocess.run([x for x in cmd if not x.startswith("--budget=")] + [f"--budget={max(.1, left - .5)}", "--no-overload-retry"], cwd=ROOT, capture_output=True, text=True, timeout=left, env={**os.environ, "PYTHONHASHSEED": "0"})  # the heavier load found no term plan either: give the plain refusal
-        except subprocess.TimeoutExpired: return search_timeout()
+        try: retry = subprocess.run([x for x in cmd if not x.startswith(("--budget=", "--plan-json="))] + [f"--budget={max(.1, left - .5)}", f"--plan-json={plan_json}.retry", "--no-overload-retry"], cwd=ROOT, capture_output=True, text=True, timeout=left, env={**os.environ, "PYTHONHASHSEED": "0"}) if left >= 1 else None  # the heavier load found no term plan either: give the plain refusal
+        except subprocess.TimeoutExpired: retry = None
+        if retry and retry.returncode != 124 and "HC_SEARCH_LIMIT:" not in retry.stderr and os.path.exists(plan_json + ".retry"): r = retry; os.replace(plan_json + ".retry", plan_json)
+        elif os.path.exists(plan_json + ".retry"): os.remove(plan_json + ".retry")  # out of time for the retry: the first run's own answer (its reason why no plan fits) stands, not a time-out
     if r.returncode == 124 or "HC_SEARCH_LIMIT:" in r.stderr: return search_timeout(r.stdout)
     if "HighsModelStatus.kSolutionLimit" in r.stderr: return search_timeout(r.stdout, work_limit=True)
     m = re.search(r"units used = ([\d.]+).*FREE COURSES = ([\d.-]+)", r.stdout)

@@ -123,11 +123,16 @@ def search(q):
     return out
 
 def page_text(n):
-    """One PDF page of the catalogue, its layout spaces collapsed."""
-    if not re.fullmatch(r"\d{1,3}", str(n)) or not 1 <= int(n) <= len(PAGES):
+    """One PDF page of the catalogue, or two in a row ("183-184", as search_catalogue cites a passage that runs over a page
+    break), its layout spaces collapsed."""
+    m = re.fullmatch(r"(\d{1,3})(?: ?[-–] ?(\d{1,3}))?", str(n).strip())
+    if not m or not 1 <= int(m[1]) <= len(PAGES):
         return {"error": f"Page {n} is not in the 2026-27 catalogue. Give a PDF page from 1 to {len(PAGES)}."}
-    p = PAGES[int(n) - 1]
-    return {"page": p["pdf_page"], "text": "\n".join(re.sub(r"[ \t]+", " ", l).strip() for l in p["raw_text"].split("\n")).strip()}
+    a, b = int(m[1]), int(m[2] or m[1])
+    if b not in (a, a + 1) or b > len(PAGES):
+        return {"error": f"Pages {n} are not two pages in a row of the 2026-27 catalogue. Give one page, or two in a row such as 183-184."}
+    one = lambda p: "\n".join(re.sub(r"[ \t]+", " ", l).strip() for l in p["raw_text"].split("\n")).strip()
+    return {"page": a, "end": b, "text": one(PAGES[a - 1]) if a == b else f"PDF page {a}:\n{one(PAGES[a - 1])}\n\nPDF page {b}:\n{one(PAGES[b - 1])}"}
 
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):

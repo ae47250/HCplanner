@@ -562,6 +562,8 @@ try{
   // a passage that runs over a page break is cited with both pages (final round: the Leuven GPA sentence is on p.184, its heading on p.183)
   const leuven=said(await call("search_catalogue",{question:"What GPA do I need to study at Leuven?"}));
   if(!leuven.includes("(PDF pp. 183-184) A. The Program in European Culture and Society")){console.log("FAIL  the Leuven passage is not cited as pp. 183-184:",leuven.slice(0,200));catOk=false;}
+  const span=said(await call("read_catalogue_page",{page:"183-184"}));  // a "pp." citation is read as both pages
+  if(!span.startsWith("2026-27 Academic Catalog, PDF pages 183-184:")||!flat(span).includes("cumulative grade point average of 3.0")){console.log("FAIL  read_catalogue_page 183-184 does not give both pages:",span.slice(0,120));catOk=false;}
   const none=await call("search_catalogue",{question:"zyxwv qqqqq"});
   if(none.isError||said(none)!=="No passage in the 2026-27 catalogue shares a word with this question. Ask the Registrar (registrar@hanover.edu)."){console.log("FAIL  search_catalogue with no match:",said(none));catOk=false;}
   const init=await call("",{protocolVersion:"2025-06-18",capabilities:{},clientInfo:{name:"check",version:"1"}},undefined,"initialize");

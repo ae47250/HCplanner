@@ -26,6 +26,7 @@ def check(ok, what):
 
 # A. program names
 MAJ, MIN = list_majors(), list_minors()
+AL = json.load(open("data/2026-27/program-aliases.json"))["aliases"]  # program nicknames (final round)
 base = lambda m: m["name"].split(" (")[0]
 minor_names = {m["name"] for m in MIN}
 by_base = {}
@@ -60,7 +61,8 @@ for m in MIN:
     check(r.get("kind") == "minor" and r.get("id") == m["id"], f"A: get_requirements '{m['name']} minor' gave {r.get('id') or r.get('error')}")
     if m["name"] not in by_base:
         r = resolve_program(f"{m['name']} major", None)
-        check("id" not in r and r["error"].startswith(f"There is no {m['name']} major. Hanover has a"), f"A: '{m['name']} major' gave {r}")
+        lead = f"No major is called just {m['name']}. Hanover's {m['name'].lower()} majors are " if len(AL.get(m["name"].lower(), [])) > 1 else f"There is no {m['name']} major. Hanover has a"  # final round: "Education" names several majors
+        check("id" not in r and r["error"].startswith(lead), f"A: '{m['name']} major' gave {r}")
         r2 = resolve_program(m["name"], "major")
         check("id" not in r2 and r2["error"] == r["error"], f"A: '{m['name']}' in a major field gave {r2}")
 # the examples from the live server, word for word
@@ -76,7 +78,6 @@ for q in ["Environmental"]:
     check("id" not in r and "Say which" in r["error"] and any(c.endswith("-minor") for c in r["choices"]) and any(not c.endswith("-minor") for c in r["choices"]), f"A: '{q}' should list majors and minors, gave {r}")
 # nicknames (data/2026-27/program-aliases.json, final round Dec 18, 2026): "Bio" and "Kinesiology" are nicknames now (they listed
 # Biochemistry and the minors before); each nickname gives exactly what its full name gives, in every field and with every degree
-AL = json.load(open("data/2026-27/program-aliases.json"))["aliases"]
 names = {m["name"].split(" (")[0] for m in MAJ} | minor_names
 check(all(n in names for v in AL.values() for n in v), f"A: a nickname names a program not in data/2026-27: {[n for v in AL.values() for n in v if n not in names]}")
 for nick, full in [*AL.items(), ("Bio", ["Biology"]), ("Kinesiology", ["Kinesiology and Integrative Physiology"]), ("POLI SCI", ["Political Science"])]:
@@ -173,7 +174,7 @@ for phrase in ["(balanced, unless the student asked for Explore or the One Year 
                "say HCplanner has no record of it in the 2026-27 catalogue and ask the student to check the code",
                # final round (Dec 18, 2026): "graduate a year early with no AP credit" gets the 35-unit rule and what it takes, in the chat, then the plan
                "A question about finishing in three years is answered by rule 9 in the chat, not by sending the student to the form",
-               "When the student says they have no AP, transfer or other accepted credit, also say that 35 units in three years from Hanover courses alone needs overloads in most terms and usually summer or other accepted credit",
+               "When the student says they have no AP, transfer or other accepted credit, also say that 35 units in three years from Hanover courses alone needs the most load the catalogue allows with the advisor's approval in nearly every term (5.25 units in Fall and in Winter and 1.25 in May, at most 35.25 units in three years; catalogue p.14), that more than 4.50 units in a Fall or 5.50 across a Winter and its May costs extra tuition (p.14; fees p.208)",
                "never call it impossible and never give a three-year unit number of your own", "give its answer as it stands and say the Registrar confirms it"]:
     check(phrase in route, f"G: server instructions lack: {phrase}")
 

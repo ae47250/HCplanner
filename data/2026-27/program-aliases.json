@@ -5,6 +5,6 @@
   "econ": ["Economics"], "psych": ["Psychology"], "bio": ["Biology"], "chem": ["Chemistry"],
   "kin": ["Kinesiology and Integrative Physiology"], "kinesiology": ["Kinesiology and Integrative Physiology"], "kip": ["Kinesiology and Integrative Physiology"],
   "env sci": ["Environmental Science"], "enviro sci": ["Environmental Science"], "stats": ["Statistics"], "theater": ["Theatre"],
-  "math": ["Mathematics"], "maths": ["Mathematics"], "anthro": ["Anthropology"], "soc": ["Sociology"], "phil": ["Philosophy"], "comm": ["Communication"], "comms": ["Communication"],
+  "math": ["Mathematics"], "maths": ["Mathematics"], "anthro": ["Anthropology"], "soc": ["Sociology"], "phil": ["Philosophy"], "comm": ["Communication"], "comms": ["Communication"], "communications": ["Communication"],
   "ed": ["Elementary Education", "Secondary Education", "Education Studies", "Education"], "education": ["Elementary Education", "Secondary Education", "Education Studies", "Education"]
  }}

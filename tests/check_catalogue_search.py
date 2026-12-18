@@ -23,13 +23,17 @@ print(f"page joins: {len(joined)}; wrong or missing: {join_bad} (bar: none)")
 cites = {"What GPA do I need to study at Leuven?": "pp. 183-184", "Which course covers Flannery O'Connor and Zora Neale Hurston?": "pp. 104-105",
          "Tudor and Stuart England course": "pp. 128-129", "What history cognate does the Elementary Education major need?": "pp. 92-93"}
 cite_bad = [(q, r["passages"][0]["cite"] if r["passages"] else None) for q, want in cites.items() for r in [catalogue.search(q)] if not r["passages"] or r["passages"][0]["cite"] != want]
+# a heading cited "pp. 183-184" is read as both pages: the PECS GPA rule (p.184) reaches the chat for this question (reviewer, final round)
+r = catalogue.search("what gpa do i need to study abroad in leuven")
+span = next((h["cite"].split()[-1] for h in r["headings"] if h["cite"] == "pp. 183-184"), None)
+if not span or "cumulative grade point average of 3.0" not in flat(catalogue.page_text(span)["text"]): cite_bad.append(("Leuven study abroad GPA: pp. 183-184 not listed or not read as both pages", span))
 print(f"two-page citations wrong: {cite_bad} (bar: none)")
 total = passed = false_none = old_passed = passage_bad = 0
 for f in ("catalogue_benchmark.json", "catalogue_heldout.json"):
     n = ok_n = first_n = 0
     for x in json.load(open(os.path.join(ROOT, "tests", f)))["questions"]:
         r = catalogue.search(x["q"]); best = [p["page"] for p in r["passages"]]
-        listed = [n for h in r["passages"] + r["headings"] for n in range(h["page"], int(h["cite"].split("-")[-1].split()[-1]) + 1)]  # every page of each span
+        listed = [h["cite"].split()[-1] for h in r["passages"] + r["headings"]]  # what read_catalogue_page gives for each citation: one page, or both pages of a "pp." span
         if x["pages"] is None: ok = "note" in r; first = ok
         else:
             holds = lambda t: any(s in flat(t) for s in x["rule"])

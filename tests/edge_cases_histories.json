@@ -3041,30 +3041,30 @@
  },
  {
   "id": "ED02",
-  "why": "Move PHI 165 from Year 2 Winter to Year 3 Fall (room: 3 free units there): only PHI 165 should move",
+  "why": "Move PHI 165 from Year 2 Winter to Year 2 Fall (room: 1 free unit there, Economics BA precalc): only PHI 165 should move",
   "steps": [
    {
     "major": "economics-ba",
-    "math": "basic"
+    "math": "precalc"
    },
    {
     "major": "economics-ba",
-    "math": "basic",
+    "math": "precalc",
     "move_course": "PHI 165",
-    "move_term": "3:Fall",
+    "move_term": "2:Fall",
     "_current_from_step": 0
    }
   ],
   "expect": {
    "status": 200,
    "plan_must_include": [
-    "PHI 165@3:Fall"
+    "PHI 165@2:Fall"
    ],
    "unchanged_except": [
     "PHI 165"
    ]
   },
-  "source": "base plan Year 3 Fall has 1 course + 3 free (final round, Dec 18, 2026: Year 2 Fall is full since ECO 224 left the final May)",
+  "source": "base plan Year 2 Fall has 3 courses + 1 free (final round, Dec 18, 2026: the precalc plan, because the basic plan's Year 2 Fall is full since ECO 224 left the final May)",
   "confidence": "inferred",
   "actual": {
    "status": 200,
