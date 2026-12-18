@@ -8,6 +8,10 @@
     3,
     15,
     16
+   ],
+   "rule": [
+    "by the end of the eighth week of a Fall or Winter Term",
+    "Discretionary withdrawal from class deadline"
    ]
   },
   {
@@ -15,36 +19,55 @@
    "pages": [
     14,
     208
+   ],
+   "rule": [
+    "Programs in excess of 4.50 units",
+    "Those taking more than 4 1/2 units in the Fall term"
    ]
   },
   {
    "q": "how many credits do i need to graduate",
    "pages": [
     7
+   ],
+   "rule": [
+    "minimum of 35 course units"
    ]
   },
   {
    "q": "wat gpa gets you put on academic probation",
    "pages": [
     20
+   ],
+   "rule": [
+    "will automatically be placed on academic probation"
    ]
   },
   {
    "q": "can I take an econ class pass fail if econ is my major",
    "pages": [
     15
+   ],
+   "rule": [
+    "Juniors and seniors may select up to one elective course unit"
    ]
   },
   {
    "q": "if i retake a class i failed does the new grade replace the old one",
    "pages": [
     15
+   ],
+   "rule": [
+    "the grade for the most recent attempt will replace the earlier grade"
    ]
   },
   {
    "q": "will a 3 on the AP calc exam count for credit",
    "pages": [
     12
+   ],
+   "rule": [
+    "If a student has earned a 3 in an Advanced Placement course, the decision as to acceptance for credit will lie with the department"
    ]
   },
   {
@@ -52,6 +75,9 @@
    "pages": [
     13,
     14
+   ],
+   "rule": [
+    "should secure approval from their faculty advisor and the Registrar before taking the course"
    ]
   },
   {
@@ -59,6 +85,10 @@
    "pages": [
     2,
     8
+   ],
+   "rule": [
+    "The first major must be declared no later than the Friday before Winter Term Break of the sophomore year",
+    "Last date for sophomores to declare a major"
    ]
   },
   {
@@ -66,12 +96,18 @@
    "pages": [
     8,
     12
+   ],
+   "rule": [
+    "as well as up to two minors"
    ]
   },
   {
    "q": "can the same class count for both my major and my minor",
    "pages": [
     12
+   ],
+   "rule": [
+    "At least 7 courses for a major and 3 courses for a minor must be unique"
    ]
   },
   {
@@ -79,12 +115,18 @@
    "pages": [
     18,
     19
+   ],
+   "rule": [
+    "At the end of the time specified for completion of the work"
    ]
   },
   {
    "q": "can i take 2 classes during may term",
    "pages": [
     14
+   ],
+   "rule": [
+    "up to 1.25 units during the Spring Term"
    ]
   },
   {
@@ -93,24 +135,38 @@
     183,
     186,
     208
+   ],
+   "rule": [
+    "There are additional fees associated with enrollment in these courses",
+    "additional travel expenses which are not included by the regular tuition cost",
+    "Travel expenses incurred in off-campus study opportunities during the four-week Spring term are the responsibility of the student"
    ]
   },
   {
    "q": "what gpa do i need to study abroad in leuven",
    "pages": [
     184
+   ],
+   "rule": [
+    "cumulative grade point average of 3.0 or higher"
    ]
   },
   {
    "q": "what happens if I use chatgpt on a paper without saying so",
    "pages": [
     21
+   ],
+   "rule": [
+    "material produced by generative artificial intelligence"
    ]
   },
   {
    "q": "if i withdraw from hanover in week 3 how much tuition do i get back",
    "pages": [
     210
+   ],
+   "rule": [
+    "Week three 60%"
    ]
   },
   {
@@ -118,30 +174,45 @@
    "pages": [
     22,
     23
+   ],
+   "rule": [
+    "must earn a grade point average of 3.50 or higher"
    ]
   },
   {
    "q": "gpa needed to graduate summa cum laude",
    "pages": [
     22
+   ],
+   "rule": [
+    "3.90 cumulative grade point average"
    ]
   },
   {
    "q": "can a junior take a 100 level class",
    "pages": [
     15
+   ],
+   "rule": [
+    "Junior and senior students may enroll in freshman-level courses"
    ]
   },
   {
    "q": "can i skip commencement and still graduate",
    "pages": [
     8
+   ],
+   "rule": [
+    "Attendance in academic attire at Commencement exercises"
    ]
   },
   {
    "q": "how many internships can I get credit for",
    "pages": [
     188
+   ],
+   "rule": [
+    "Students may complete a total of two academic internships"
    ]
   },
   {

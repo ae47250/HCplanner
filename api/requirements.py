@@ -3,7 +3,9 @@ Returns the program's requirements from data/2026-27/requirements-map.json: each
 planner reads it, the catalogue page and its status (counted / approximated / unnamed / not counted)."""
 from http.server import BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
-import json, os, re
+import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _common import resolve_program, course_code
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAP = json.load(open(os.path.join(ROOT, "data/2026-27/requirements-map.json")))
@@ -28,14 +30,9 @@ def find(program, track):
         if program == c["id"] or q in (norm(c["name"]), norm(c["id"].replace("-", " ")), "sjlp", "social justice leadership", "social justice leadership program"):
             return {"kind": "certificate", "id": c["id"], "name": c["name"], "page": c["page"], "catalogue_text": c["quote"],
                     "lines": cert_lines(c), "notes": c.get("notes", []), "catalogue": MAP["catalogue"]}
-    want_minor = "minor" in str(program).lower()
-    pools = ([("minor", m) for m in MAP["minors"]] + [("major", m) for m in MAP["majors"]]) if want_minor else ([("major", m) for m in MAP["majors"]] + [("minor", m) for m in MAP["minors"]])
-    hits = [(k, m) for k, m in pools if m["id"] == program or norm(m["name"]) == q or norm(m["id"].replace("-", " ")) == q]
-    if not hits: hits = [(k, m) for k, m in pools if norm(m["name"]).startswith(q) or q in norm(m["name"])]
-    if not hits: return {"error": f"No major or minor matches '{program}'.", "majors": [m["name"] for m in MAP["majors"]], "minors": [m["name"] for m in MAP["minors"]]}
-    if len({m["id"] for _, m in hits}) > 1 and not any(norm(m["name"]) == q for _, m in hits):
-        return {"error": f"'{program}' matches several programs; say which.", "matches": [f"{m['name']} ({k})" for k, m in hits][:8]}
-    kind, m = hits[0]
+    r = resolve_program(program)  # the same rule as every other place a student names a program (api/_common.py)
+    if "error" in r: return {"error": r["error"], "matches": r["choices"]}
+    kind = r["kind"]; m = next(x for x in MAP[kind + "s"] if x["id"] == r["id"])
     if kind == "minor": return {"kind": "minor", **m, "catalogue": MAP["catalogue"]}
     trs = m["tracks"]
     if track:
@@ -55,7 +52,7 @@ def core_lookup(area=None, course=None):
     if (area is None) == (course is None) or not str(area if area is not None else course).strip():
         return {"error": "Ask about one Core area (such as RP) or one course (such as THS 173), not both."}
     core, catalogue = load("core-map"), load("catalogue-courses")
-    courses = core["courses"]; course = re.sub(r"\s+", " ", course.strip().upper()) if course is not None else None
+    courses = core["courses"]; course = course_code(course) if course is not None else None
     valid = "; ".join(f"{k} {v}" for k, v in CORE_NAMES.items())
     if course is not None:
         if course not in catalogue: return {"error": f"{course} is not in the 2026-27 catalogue. Use a catalogue course code such as THS 173, or look up a Core area such as RP."}
@@ -91,10 +88,22 @@ def core_lookup(area=None, course=None):
 # catalogue text files (vercel.json excludeFiles), so it reads this small file instead.
 DESCRIPTIONS = load("course-descriptions")
 
+def rulings():
+    """Department rulings on a course, kept apart from the catalogue text: {course code: [ruling, ...]}. They are the dated table at the
+    top of rulings.md and the dated sections whose heading names a course ("## 2026-11-21 - ECO 161 counts as ..." with a "Ruling" line)."""
+    text = open(os.path.join(ROOT, "data/2026-27/rulings.md")).read()
+    out, top = {}, text.split("\n## ")[0]
+    sections = [(d, t, re.sub(r"^Ruling \([^)]*\): ", "", r).split(" Applied in ")[0].split(" Source: ")[0])
+                for d, t, r in re.findall(r"^## (\d{4}-\d\d-\d\d) - ([^\n]*\b[A-Z]{2,5} \d{3}\b[^\n]*)\n(Ruling[^\n]*)", text, re.M)]
+    for row in re.findall(r"^\| (\d{4}-\d\d-\d\d) \| (.+?) \| (.+?) \| .+? \|$", top, re.M) + sections:
+        for code in dict.fromkeys(re.findall(r"\b[A-Z]{2,5} \d{3}\b", row[1])): out.setdefault(code, []).append(f"{row[1]}: {row[2]} (department ruling, {row[0]})")
+    return out
+RULINGS = rulings()
+
 def course_facts(codes):
     """Catalogue title, description and page, and who teaches each section and when: 2026-27 sections with days and times, and
     2025-26 sections (data/2026-27/instructors.json, from the Registrar's schedules)."""
-    codes = [re.sub(r"\s+", " ", c.strip().upper()) for c in codes.split(",") if c.strip()]
+    codes = [course_code(c) for c in codes.split(",") if c.strip()]
     if not codes or len(codes) > 10: return {"error": "Give one to ten course codes separated by commas, such as ECO 213,PSY 217."}
     catalogue, sched, teach = load("catalogue-courses"), load("schedule"), load("instructors")
     rows = []
@@ -103,7 +112,7 @@ def course_facts(codes):
             rows.append({"code": code, "known": False}); continue
         d = DESCRIPTIONS.get(code, {})
         rows.append({"code": code, "known": True, "title": catalogue[code]["title"], "units": catalogue[code].get("units"),
-                     "description": d.get("description"), "catalogue_page": d.get("page"),
+                     "description": d.get("description"), "catalogue_page": d.get("page"), "department_rulings": RULINGS.get(code, []),
                      "terms_2026_27": terms(sched["terms"]["2026-27"].get(code)),
                      "sections_2026_27": [{**x, "instructors": next((r["instructors"] for r in teach["2026-27"].get(code, []) if (r["term"], r["section"]) == (x["term"], x["section"])), [])} for x in sections(sched, code)],
                      "sections_2025_26": teach["2025-26"].get(code, [])})

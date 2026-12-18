@@ -75,7 +75,7 @@ async function tool(args) {
   return data.result;
 }
 const src = readFileSync(new URL("../web/planner-widget.js", import.meta.url), "utf8").split("\n");
-const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v63.html");
+const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v64.html");
 const from = src.findIndex(l => l.startsWith("function esc(")), to = src.findIndex(l => l.startsWith("const app = new App("));
 function formHtml(result, args) {
   const els = {}; const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, classList:{add(){},remove(){}}, addEventListener() {}, querySelectorAll: () => [] });
@@ -268,7 +268,7 @@ try {
   }
   const init=await rpc('initialize',{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'synthetic regression',version:'1'}});
   check(init.instructions.includes('A student who says they have not taken the math placement test, or are not sure, has stated basic.'),'server instructions omit the stated-basic rule');
-  check(init.instructions.includes('When listing minors for a student, leave out any marked not with their major.'),'server instructions omit the minor restriction rule');
+  check(init.instructions.includes("Never suggest or plan a minor marked not with the student's major; suggest programs only from tool results, never from memory."),'server instructions omit the minor restriction rule');
   const catalogue=await rpc('tools/call',{name:'list_majors',arguments:{}});
   check(catalogue.structuredContent.minors.find(m=>m.id==='business-minor')?.not_with_majors.includes('business-ba'),'Business minor restriction is missing from source data');
   check(catalogue.content.some(c=>/^business-minor: Business \| not with: business-ba$/m.test(c.text||'')),"list_majors text does not mark Business minor as not with business-ba");
@@ -288,10 +288,21 @@ try {
   check(infoText.includes('PSY 217 Statistical Analysis')&&infoText.includes('2026-27: Fall A: Saczawa, Mary (MWF 12:00-13:10)'),'course_info PSY 217 section');
   check(infoText.includes('COM 260 Special Topics\nThe 2026-27 catalogue gives no description for this course.')&&infoText.includes('ECO 999: HCplanner has no record of this course. Check the code, for example ECO 321.'),'course_info missing description or unknown code');
   check((await rpc('tools/call',{name:'course_info',arguments:{courses:[]}})).isError,'course_info accepts an empty list');
+  // Accuracy round (Dec 18 2026): a typed code, a department ruling apart from the catalogue text, program names with their degree and kind
+  const e461=(await rpc('tools/call',{name:'course_info',arguments:{courses:['eco461','Bio-165']}})).content[0].text;
+  check(e461.includes('ECO 461 Senior Seminar\nApplication of econometric procedures')&&e461.includes('\nDepartment ruling, not catalogue text: PSY 217 for ECO 461: Economics department accepts PSY 217')&&e461.includes('BIO 165 '),'course_info eco461: typed code, title split or department ruling');
+  const named=await rpc('tools/call',{name:'open_planner',arguments:{major:'Psychology (BS)',minors:['Statistics','Nursing']}});
+  check(named.structuredContent.prefill_major==='psychology-bs'&&JSON.stringify(named.structuredContent.prefill_minors)==='["statistics-minor"]'&&named.content[0].text.includes('Hanover has no Nursing minor. Nursing is offered as a major, Nursing (BS).'),'open_planner program names: '+named.content[0].text.slice(-200));
+  const nm=await tool({major:'Nursing minor',math_placement:'basic',entry_year:2026});
+  check(nm.isError&&nm.content[0].text.includes("'Nursing minor' names a minor. Give it as a minor, not as a major."),'plan_major Nursing minor as the major: '+nm.content[0].text);
+  const sm=await tool({major:'Economics B.A.',minors:['Statistics major'],math_placement:'basic',entry_year:2026});
+  check(sm.isError&&sm.content[0].text.includes("'Statistics major' names a major. Give it as a major, not as a minor."),'plan_major Statistics major as a minor: '+sm.content[0].text);
+  const ea=await tool({major:'Economics B.A.',math_placement:'basic',entry_year:2026,early_graduation:true,edits:[{move_course:'eco213',move_term:'2:Fall'}]});
+  check(!ea.isError&&ea.structuredContent.major==='economics-ba'&&ea.content[0].text.includes("This comparison does not include the student's moves or swaps")&&!ea.content[0].text.includes('One year early: not known'),'plan_major early comparison with a move: '+ea.content[0].text.slice(0,300));
   const dated=await rpc('tools/call',{name:'plan_major',arguments:{major:'economics-ba',math_placement:'basic',entry_year:2026}});check(/^[A-Z][a-z]+ \d{1,2}, \d{4}$/.test(dated.structuredContent?.prepared||''),'plan has no printed date');
   const resource=await rpc('resources/read',{uri:form._meta.ui.resourceUri});
   const formHash=createHash('sha256').update(resource.contents[0].text).digest('hex');
-  check(formHash==='90217c1c160afa34782da792e7ed6a2335fc15446c9d9f6fea9ee6ad19638ba5','resources/read form bytes changed');
+  check(formHash==='6a973ff22477e96ea6dad2ee481466e814db133be90ee9b578030bd41242f674','resources/read form bytes changed');
   console.log('PASS unchanged resources/read form SHA-256:',formHash);
   const args={major:'economics-ba',entry_year:2026,math_placement:'calc',minors:['business-minor'],strategy:'balanced'};
   const first=await tool(args);check(!first.isError&&first.structuredContent.checked_by_oracle,"chat's first plan failed its checks");
@@ -609,6 +620,6 @@ server.kill();
  if(bad.length){console.log("FAIL  internal codes in notices:\n  "+bad.join("\n  "));bad.length&&bad++;process.exitCode=1;}else console.log("PASS  no internal codes in server notices");}
 // The form shows the certificate as one checkbox, which only works while the data has exactly one certificate.
 import("node:fs").then(fs=>{const n=fs.readdirSync(new URL("../data/2026-27/certificates/",import.meta.url)).filter(f=>f.endsWith(".json")).length;if(n!==1){console.log(`FAIL  ${n} certificates in the data; the form's single certificate checkbox needs a list again`);process.exitCode=1;}});
-if (!formVersionOk) { console.log("FAIL  form version is not planner-v63"); bad++; }
+if (!formVersionOk) { console.log("FAIL  form version is not planner-v64"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
 process.exit(bad ? 1 : 0);
