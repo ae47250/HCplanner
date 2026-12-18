@@ -12,6 +12,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "api"))
 import catalogue
 flat = lambda t: re.sub(r"\s+", " ", t)
+# a page that ends mid-sentence gives its next page's first block back to it, but never a course entry, a fee row or a staff list
+raw = [[b for b in re.split(catalogue.SPLIT, p["raw_text"]) if b.strip()] for p in catalogue.PAGES]
+joined = [catalogue.PAGES[i]["pdf_page"] for i, blocks in enumerate(catalogue.page_blocks()[1:]) if len(blocks) < len(raw[i + 1])]
+join_bad = [p for p in (14, 15, 183) if p not in joined] + [p for p in (39, 161, 206, 207, 218, 219, 225) if p in joined]
+print(f"page joins: {len(joined)}; wrong or missing: {join_bad} (bar: none)")
 total = passed = false_none = old_passed = passage_bad = 0
 for f in ("catalogue_benchmark.json", "catalogue_heldout.json"):
     n = ok_n = first_n = 0
@@ -29,5 +34,5 @@ for f in ("catalogue_benchmark.json", "catalogue_heldout.json"):
     print(f"{f}: rule sentence in the best passage {first_n} of {n}; in the best passage or a page it points to {ok_n} of {n}")
     total += n; passed += ok_n
 print(f"all: {passed} of {total}; the first 55: {old_passed} (bar 50); 'passage' questions missed: {passage_bad} (bar 0); a question with a rule answered with no passage and no right page: {false_none} (bar 0)")
-ok = old_passed >= 50 and passage_bad == 0 and false_none == 0
+ok = old_passed >= 50 and passage_bad == 0 and false_none == 0 and not join_bad
 print("RESULT:", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)

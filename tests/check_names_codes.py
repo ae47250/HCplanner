@@ -69,6 +69,13 @@ for q, want in [("Nursing minor", "Hanover has no Nursing minor. Nursing is offe
                 ("Economics (BS)", "Hanover has no Economics (BS). Economics is offered only as Economics (BA).")]:
     check(resolve_program(q).get("error") == want, f"A: '{q}' gave {resolve_program(q)}")
 check(resolve_program("Psychology (BS)").get("id") == "psychology-bs", "A: Psychology (BS)")
+# reviewer fixes (Dec 18, 2026): a part of a name that fits majors and minors asks which; close names start with the same letters;
+# a name that fits only without the degree says what exists
+for q in ["Environmental", "Bio", "Kinesiology"]:
+    r = resolve_program(q)
+    check("id" not in r and "Say which" in r["error"] and any(c.endswith("-minor") for c in r["choices"]) and any(not c.endswith("-minor") for c in r["choices"]), f"A: '{q}' should list majors and minors, gave {r}")
+check("Theological Studies (BA)" in resolve_program("Theology").get("error", ""), f"A: Theology gave {resolve_program('Theology')}")
+check(resolve_program("Math BS").get("error") == "Hanover has no Mathematics (BS). Mathematics is offered only as Mathematics (BA).", f"A: Math BS gave {resolve_program('Math BS')}")
 check("Close names: Economics (BA)" in resolve_program("Econmics", "major").get("error", ""), "A: a misspelling lists no close choices")
 # /api/majors?resolve= gives the same answers (the route turns names into ids with it)
 class Fake(majors_api.handler):
@@ -107,13 +114,16 @@ check(D["ECO 461"]["description"].startswith("Application of econometric procedu
 for code, start in [("EDU 455", "Supervised student teaching"), ("HMS 325", "An exploration"), ("PHI 164", "Study of central"), ("THS 326", "A study of many")]:
     check(D[code]["description"].startswith(start), f"B: {code} begins with part of its title")
 
-# C. department rulings, apart from the catalogue text
+check(course_code("ECO 113L") == "ECO 113L", "D: a suffix letter written onto the number is kept")
+# C. department rulings, apart from the catalogue text (the table and the dated sections that name a course)
+check(any("ECO 161 counts as a 100-level Economics elective" in r for r in requirements.course_facts("eco161")["courses"][0]["department_rulings"]), "C: the ECO 161 ruling section is not shown")
 e = requirements.course_facts("ECO 461")["courses"][0]
 check(any("PSY 217" in r and "department ruling" in r for r in e["department_rulings"]) and "PSY 217" not in e["description"], f"C: ECO 461 rulings {e['department_rulings']}")
 
 # D. course codes, every catalogue code in every typed form
 CAT = json.load(open("data/2026-27/catalogue-courses.json"))
-forms = lambda c: [c.replace(" ", ""), c.lower(), c.title().replace(" ", "-"), c.replace(" ", "  "), c.lower().replace(" ", "_"), " " + c.lower().replace(" ", "") + " "]
+forms = lambda c: [c.replace(" ", ""), c.lower(), c.title().replace(" ", "-"), c.replace(" ", "  "), c.lower().replace(" ", "_"), " " + c.lower().replace(" ", "") + " ",
+                   c.lower() + ".", c + " lab", c.lower() + " a", c.replace(" ", "") + " LAB,"]
 for c in CAT:
     for f_ in forms(c): check(course_code(f_) == c, f"D: '{f_}' read as '{course_code(f_)}', expected {c}")
 check(parse_courses("eco113, MAT-121; bio165\nKip 215") == ["ECO 113", "MAT 121", "BIO 165", "KIP 215"], "D: completed courses")
@@ -137,6 +147,11 @@ ep = b.get("early_plan", {})
 check(st == 200 and ep.get("unknown") is True and "not known" in ep.get("error", "") and "not possible" not in ep.get("error", ""), f"E: a time-out gave {ep}")
 route = open("app/api/mcp/route.js").read()
 check('ep.unknown ? ` One year early: not known. ' in route, "E: the chat reply still says 'not possible' for a time-out")
+for phrase in ["(balanced, unless the student asked for Explore or the One Year Early plan)", "once rule 1's three details are given, call plan_major with strategy \"early\"",
+               "otherwise give the catalogue rule (35 units, p.7) and ask for them", "the One Year Early plan as strategy \"early\", or a side-by-side one-year-early comparison as early_graduation",
+               "strategy \"early\" shows the One Year Early plan itself; early_graduation only adds the side-by-side one-year-early comparison",
+               "say HCplanner has no record of it in the 2026-27 catalogue and ask the student to check the code"]:
+    check(phrase in route, f"G: server instructions lack: {phrase}")
 
 for x in bad[:60]: print("FAIL", x)
 print(f"{len(bad)} problems" + (f" (first 60 shown)" if len(bad) > 60 else ""))

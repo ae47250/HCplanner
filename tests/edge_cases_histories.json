@@ -4660,15 +4660,14 @@
   "source": "api/_common.py course_code (one rule for every typed course code)",
   "confidence": "certain",
   "actual": {
-   "status": 400,
+   "status": 200,
    "step_statuses": [
-    400
+    200
    ],
-   "seconds": 0.0,
-   "error": "Use a listed Hanover course code such as ECO 113 for an edit."
+   "terms_checked": "ECO 221 in 3:Winter"
   },
   "result": "agree",
-  "note": "Expectation corrected after the first run (was: accept lower case, 200). No source requires lower case in edits, and the refusal says what works; left as a minor inconsistency with the completed list."
+  "note": "Dec 18, 2026 (accuracy round): edits now read typed codes with the same course_code rule as the completed list, so 'eco 221' is moved to Year 3 Winter. Earlier this case expected a refusal (400)."
  },
  {
   "id": "ED32",

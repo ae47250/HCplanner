@@ -89,9 +89,13 @@ def core_lookup(area=None, course=None):
 DESCRIPTIONS = load("course-descriptions")
 
 def rulings():
-    """Department rulings on a course (the dated table at the top of rulings.md): {course code: [ruling, ...]}, kept apart from the catalogue text."""
-    out, top = {}, open(os.path.join(ROOT, "data/2026-27/rulings.md")).read().split("\n## ")[0]
-    for row in re.findall(r"^\| (\d{4}-\d\d-\d\d) \| (.+?) \| (.+?) \| .+? \|$", top, re.M):
+    """Department rulings on a course, kept apart from the catalogue text: {course code: [ruling, ...]}. They are the dated table at the
+    top of rulings.md and the dated sections whose heading names a course ("## 2026-11-21 - ECO 161 counts as ..." with a "Ruling" line)."""
+    text = open(os.path.join(ROOT, "data/2026-27/rulings.md")).read()
+    out, top = {}, text.split("\n## ")[0]
+    sections = [(d, t, re.sub(r"^Ruling \([^)]*\): ", "", r).split(" Applied in ")[0].split(" Source: ")[0])
+                for d, t, r in re.findall(r"^## (\d{4}-\d\d-\d\d) - ([^\n]*\b[A-Z]{2,5} \d{3}\b[^\n]*)\n(Ruling[^\n]*)", text, re.M)]
+    for row in re.findall(r"^\| (\d{4}-\d\d-\d\d) \| (.+?) \| (.+?) \| .+? \|$", top, re.M) + sections:
         for code in dict.fromkeys(re.findall(r"\b[A-Z]{2,5} \d{3}\b", row[1])): out.setdefault(code, []).append(f"{row[1]}: {row[2]} (department ruling, {row[0]})")
     return out
 RULINGS = rulings()

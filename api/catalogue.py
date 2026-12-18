@@ -57,11 +57,14 @@ PAGES = json.load(open(os.path.join(ROOT, "data/2026-27/catalogue-2026-27.json")
 SPLIT = r"\n\s*\n|\n(?=\s*(?:\d{1,2}|[A-H])\.\s+[A-Z])"  # a paragraph or one numbered rule
 def page_blocks():
     """Each page's blocks. A page that ends inside a sentence (its last line runs to the margin with no full stop) passes the
-    next page's first block back to that sentence, so the fragment ("Registrar.") is not read as the heading of the next rule."""
+    next page's first block back to that sentence, so the fragment ("Registrar.") is not read as the heading of the next rule.
+    Not joined: a next block that is a numbered rule or a course entry, a fee row ending in a dollar amount, a list line."""
     pages = [[b for b in re.split(SPLIT, p["raw_text"]) if b.strip()] for p in PAGES]
     for prev, nxt in zip(pages, pages[1:]):
         last = prev[-1].rstrip() if prev else ""
-        if nxt and len(last.split("\n")[-1].strip()) >= 50 and not re.search(r"[.?!:;]$", last) and not re.match(r"\s*(?:\d{1,2}|[A-H])\.\s", nxt[0]):
+        if (nxt and len(last.split("\n")[-1].strip()) >= 76 and not re.search(r"[.?!:;]$|\$[\d,.]+$", last)  # a full prose line, not a sentence end or a fee row
+                and not re.match(r"\s*(?:(?:\d{1,2}|[A-H])\.\s|[A-Z]{2,4} \d{3})", nxt[0])  # nor a numbered rule or a course next
+                and not (re.search(r"\b[A-Z]\S*$", last) and re.match(r"\s*[A-Z]", nxt[0]))):  # nor a name ending a line and a capital starting the next (a staff list)
             prev[-1] = last + " " + nxt.pop(0)
     return pages
 def passages():

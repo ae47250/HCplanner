@@ -112,13 +112,18 @@ def resolve_program(raw, want=None):
         return {"error": f"There is no {N[0][2]} major. Hanover has a{'n' if N[0][2][0] in 'AEIOU' else ''} {N[0][2]} minor." + (f" Majors with a similar name: {', '.join(also)}." if also else ""), "choices": [N[0][0]]}
     pool = [r for r in (minors if kind == "minor" else majors) if deg in (None, r[3])] + (minors if kind is None else [])
     hits = [r for r in pool if f" {base}" in " " + _words(r[1])]  # the words start a word of the name: "econ", "comp sci" does not match
-    hits = [r for r in hits if r[3] is not None] or hits if kind is None else hits  # either kind: a major before a minor
+    if not hits and deg:  # "Math BS": the name matches, the degree does not
+        other = [r for r in majors if f" {base}" in " " + _words(r[1])]
+        if other and len({r[2] for r in other}) == 1:
+            return {"error": f"Hanover has no {other[0][2]} ({deg}). {other[0][2]} is offered only as {_either([r[1] for r in other])}.", "choices": [r[0] for r in other]}
+        if other: return {"error": f"No {deg} major matches '{s}'. Without the degree it matches {', '.join(r[1] for r in other[:8])}. Say which.", "choices": [r[0] for r in other[:8]]}
     if len(hits) == 1: return {"kind": "minor" if hits[0][3] is None else "major", "id": hits[0][0]}
     if hits: return {"error": f"'{s}' matches several programs: {', '.join(r[1] + ('' if r[3] else ' minor') for r in hits[:8])}. Say which.", "choices": [r[0] for r in hits[:8]]}
     import difflib
     names = {}
     for r in pool: names.setdefault(_words(r[2]), []).append(r)
-    close = [r for n in difflib.get_close_matches(base, list(names), n=3, cutoff=0.75) for r in names[n] if r[3] or len(names[n]) == 1]  # a major before the minor of the same name
+    near = [n for n in names if any(w.startswith(base[:4]) for w in n.split())] + difflib.get_close_matches(base, list(names), n=3, cutoff=0.75)  # "Theology": Theological Studies
+    close = [r for n in dict.fromkeys(near) for r in names[n] if r[3] or len(names[n]) == 1][:6]  # a major before the minor of the same name
     what = {"major": "major", "minor": "minor"}.get(kind, "major or minor")
     return {"error": f"Hanover has no {what} called '{s}'." + (f" Close names: {', '.join(r[1] + ('' if r[3] else ' minor') for r in close)}." if close else " Ask for the list of majors and minors to see every program."), "choices": [r[0] for r in close]}
 
@@ -130,8 +135,16 @@ CODE = re.compile(r"^[A-Z]{2,5} \d{3}[A-Z]?$")
 def course_code(s):
     """A course code as a student types it (BIO165, bio 165, Bio-165, ECO  213) in the catalogue's form (BIO 165). Every course code
     that comes in goes through this one function; anything that is not letters then digits comes back cleaned up but unchanged."""
-    t = re.sub(r"[\s_-]+", " ", str(s).strip().upper())
-    return re.sub(r"^([A-Z]{2,5}) ?(\d{3}[A-Z]?)$", r"\1 \2", t)
+    t = re.sub(r"[\s_-]+", " ", re.sub(r"[.,;:!?]+$", "", str(s).strip().upper())).strip()
+    t = re.sub(r"^([A-Z]{2,5}) ?(\d{3}[A-Z]?)(?: LAB)?$", r"\1 \2", t)  # "ECO 213 lab" is ECO 213
+    m = re.fullmatch(r"([A-Z]{2,5}) ?(\d{3}) ([A-Z])", t)  # "eco 213 a": a section letter, unless the catalogue has that suffix code
+    return t if not m else f"{m[1]} {m[2]}{m[3]}" if f"{m[1]} {m[2]}{m[3]}" in _catalogue_codes() else f"{m[1]} {m[2]}"
+
+_CODES = None
+def _catalogue_codes():
+    global _CODES
+    if _CODES is None: _CODES = set(json.load(open(os.path.join(ROOT, "data/2026-27/catalogue-courses.json"))))
+    return _CODES
 
 
 def parse_courses(v):
