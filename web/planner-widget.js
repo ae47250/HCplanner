@@ -171,6 +171,8 @@ let certList = [];
 let prefillCert = "";
 let candidates = [];
 
+// a typed course code in the planner's form (the same rule as api/_common.py course_code): BIO165, bio 165, Bio-165 -> BIO 165
+const courseCode=s=>String(s).trim().toUpperCase().replace(/[\s_-]+/g," ").replace(/^([A-Z]{2,5}) ?(\d{3}[A-Z]?)$/,"$1 $2");
 function esc(s) {
   return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 }
@@ -381,7 +383,7 @@ function render() {
     const optionIndex=chosen;
     if(optionBusy[optionIndex])return;
     const code=change.move_course||change.replace_course;
-    if(change.with_course&&!/^[A-Z]{2,5} \d{3}[A-Z]?$/.test(change.with_course)) {fail("Enter a Hanover course code such as FRE 115.");return;}
+    if(change.replace_course&&!change.with_course) {fail("Enter a Hanover course code such as FRE 115.");return;}
     const prior=change.with_course?optionEdits[optionIndex].find(e=>e.with_course===code):null;
     if(prior)change.replace_course=prior.replace_course;
     const proposal=[...optionEdits[optionIndex].filter(e=>e!==prior&&e.move_course!==code&&e.replace_course!==code),change];
@@ -414,7 +416,7 @@ function render() {
     cell.ondrop=e=>{e.preventDefault();cell.classList.remove("drop-hover");if(selected&&e.dataTransfer.getData("text/plain")===selected)checkEdit({move_course:selected,move_term:cell.dataset.target});};
   });
   plan.querySelectorAll("button.drop-target").forEach(button=>button.onclick=()=>{if(selected)checkEdit({move_course:selected,move_term:button.dataset.target});});
-  if($("replaceCourse")) $("replaceCourse").onclick=()=>{if(selected)checkEdit({replace_course:selected,with_course:$("replaceWith").value.trim().toUpperCase()});};
+  if($("replaceCourse")) $("replaceCourse").onclick=()=>{if(selected)checkEdit({replace_course:selected,with_course:courseCode($("replaceWith").value)});};
   $("export-plan").onclick=async()=>{
     try {
       const out=await app.openLink({url:d.print_url+"#"+encodeURIComponent(JSON.stringify({plan:d,args:{...baseArgs,strategy:["balanced","explore","early"][chosen]}}))});

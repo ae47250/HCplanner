@@ -54,11 +54,21 @@ def label(text, short=12):
     return (num or "") + first
 
 PAGES = json.load(open(os.path.join(ROOT, "data/2026-27/catalogue-2026-27.json")))["pages"]
+SPLIT = r"\n\s*\n|\n(?=\s*(?:\d{1,2}|[A-H])\.\s+[A-Z])"  # a paragraph or one numbered rule
+def page_blocks():
+    """Each page's blocks. A page that ends inside a sentence (its last line runs to the margin with no full stop) passes the
+    next page's first block back to that sentence, so the fragment ("Registrar.") is not read as the heading of the next rule."""
+    pages = [[b for b in re.split(SPLIT, p["raw_text"]) if b.strip()] for p in PAGES]
+    for prev, nxt in zip(pages, pages[1:]):
+        last = prev[-1].rstrip() if prev else ""
+        if nxt and len(last.split("\n")[-1].strip()) >= 50 and not re.search(r"[.?!:;]$", last) and not re.match(r"\s*(?:\d{1,2}|[A-H])\.\s", nxt[0]):
+            prev[-1] = last + " " + nxt.pop(0)
+    return pages
 def passages():
     out, section = [], ""
-    for p in PAGES:
+    for p, blocks in zip(PAGES, page_blocks()):
         head = ""
-        for block in re.split(r"\n\s*\n|\n(?=\s*(?:\d{1,2}|[A-H])\.\s+[A-Z])", p["raw_text"]):  # a paragraph or one numbered rule
+        for block in blocks:
             text = (head + " " + re.sub(r"\s+", " ", block)).strip()
             if len(text) <= 60: head = text; continue  # a short heading stays with the paragraph below it
             head = ""

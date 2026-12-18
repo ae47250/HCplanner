@@ -70,20 +70,75 @@ def list_certificates():
     return [{"id": cid, "name": json.load(open(f))["name"], "source": json.load(open(f)).get("source")} for cid, f in sorted(CERTS.items())]
 
 
+_STOP = {"and", "the", "a", "an", "in", "of", "degree", "program", "programs"}
+_DEGREES = {"BA": r"\bb\.? ?a\b\.?|\bbachelor of arts\b", "BS": r"\bb\.? ?s\b\.?|\bbachelor of science\b"}
+def _words(s): return " ".join(w for w in re.sub(r"[^a-z0-9]+", " ", str(s).lower()).split() if w not in _STOP)
+def _programs():
+    majors = [(m["id"], m["name"], m["name"].split(" (")[0], m["id"][-2:].upper()) for m in list_majors()]
+    return majors, [(m["id"], m["name"], m["name"], None) for m in list_minors()]
+def _either(names): return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " or " + names[-1]
+
+def resolve_program(raw, want=None):
+    """One rule for every program name a student gives ("Psychology (BS)", "Economics B.A.", "Nursing minor", "statistics-minor"):
+    the degree (BA or BS) and the kind (major or minor) the student said are kept and never swapped for another. want is the kind
+    the field takes (major or minor, None for either). Returns {"kind", "id"} or {"error", "choices"}; the error says what exists."""
+    s = str(raw or "").strip()
+    if s in AUTO: return {"kind": "major", "id": s}
+    if s in MINORS: return {"kind": "minor", "id": s}
+    low = s.lower().replace("(", " ").replace(")", " ")
+    deg = next((d for d, p in _DEGREES.items() if re.search(p, low)), None)
+    said = "minor" if re.search(r"\bminors?\b", low) else "major" if re.search(r"\bmajors?\b", low) else None
+    for p in [*_DEGREES.values(), r"\bminors?\b", r"\bmajors?\b"]: low = re.sub(p, " ", low)
+    base = _words(low)
+    if not base: return {"error": "Name a major or minor, such as Economics (BA) or the Statistics minor.", "choices": []}
+    if said and want and said != want:
+        return {"error": f"'{s}' names a {said}. Give it as a {said}, not as a {want}.", "choices": []}
+    kind = said or want or ("major" if deg else None)
+    majors, minors = _programs()
+    same = lambda rows: [r for r in rows if base in (_words(r[2]), _words(re.sub(r"-(ba|bs|minor)$", "", r[0])))]
+    M, N = same(majors), same(minors)
+    like = lambda rows, skip: [r[1] for r in rows if r not in skip and re.search(rf"\b{re.escape(base)}\b", _words(r[1]))]
+    if kind == "minor" or (kind is None and N and not M):
+        if N: return {"kind": "minor", "id": N[0][0]}
+        if M: return {"error": f"Hanover has no {M[0][2]} minor. {M[0][2]} is offered as a major, {_either([r[1] for r in M])}.", "choices": [r[0] for r in M]}
+    elif M or N:
+        Md = [r for r in M if deg in (None, r[3])]
+        if len(Md) == 1: return {"kind": "major", "id": Md[0][0]}
+        if Md: return {"error": f"{Md[0][2]} is offered as {' and '.join(r[1] for r in Md)}. Say which.", "choices": [r[0] for r in Md]}
+        if M:
+            also = [n for n in like(majors, M) if n.endswith(f"({deg})")]
+            return {"error": f"Hanover has no {M[0][2]} ({deg}). {M[0][2]} is offered only as {_either([r[1] for r in M])}." + (f" {deg} majors with a similar name: {', '.join(also)}." if also else ""), "choices": [r[0] for r in M]}
+        also = like(majors, [])
+        return {"error": f"There is no {N[0][2]} major. Hanover has a{'n' if N[0][2][0] in 'AEIOU' else ''} {N[0][2]} minor." + (f" Majors with a similar name: {', '.join(also)}." if also else ""), "choices": [N[0][0]]}
+    pool = [r for r in (minors if kind == "minor" else majors) if deg in (None, r[3])] + (minors if kind is None else [])
+    hits = [r for r in pool if f" {base}" in " " + _words(r[1])]  # the words start a word of the name: "econ", "comp sci" does not match
+    hits = [r for r in hits if r[3] is not None] or hits if kind is None else hits  # either kind: a major before a minor
+    if len(hits) == 1: return {"kind": "minor" if hits[0][3] is None else "major", "id": hits[0][0]}
+    if hits: return {"error": f"'{s}' matches several programs: {', '.join(r[1] + ('' if r[3] else ' minor') for r in hits[:8])}. Say which.", "choices": [r[0] for r in hits[:8]]}
+    import difflib
+    names = {}
+    for r in pool: names.setdefault(_words(r[2]), []).append(r)
+    close = [r for n in difflib.get_close_matches(base, list(names), n=3, cutoff=0.75) for r in names[n] if r[3] or len(names[n]) == 1]  # a major before the minor of the same name
+    what = {"major": "major", "minor": "minor"}.get(kind, "major or minor")
+    return {"error": f"Hanover has no {what} called '{s}'." + (f" Close names: {', '.join(r[1] + ('' if r[3] else ' minor') for r in close)}." if close else " Ask for the list of majors and minors to see every program."), "choices": [r[0] for r in close]}
+
+
 TERMS = {"fall": "Fall", "winter": "Winter", "spring": "Spring", "spring/may": "Spring", "may": "Spring"}
 CODE = re.compile(r"^[A-Z]{2,5} \d{3}[A-Z]?$")
+
+
+def course_code(s):
+    """A course code as a student types it (BIO165, bio 165, Bio-165, ECO  213) in the catalogue's form (BIO 165). Every course code
+    that comes in goes through this one function; anything that is not letters then digits comes back cleaned up but unchanged."""
+    t = re.sub(r"[\s_-]+", " ", str(s).strip().upper())
+    return re.sub(r"^([A-Z]{2,5}) ?(\d{3}[A-Z]?)$", r"\1 \2", t)
 
 
 def parse_courses(v):
     """A list of Hanover course codes from a list or a comma/semicolon/newline-separated string ("eco113, MAT-121")."""
     if v is None: return []
     items = v if isinstance(v, list) else re.split(r"[,;\n]+", str(v))
-    out = []
-    for it in items:
-        t = re.sub(r"\s+", " ", re.sub(r"[-_]", " ", str(it).strip().upper()))
-        t = re.sub(r"^([A-Z]{2,5}) ?(\d{3}[A-Z]?)$", r"\1 \2", t)
-        if t: out.append(t)
-    return out
+    return [t for t in map(course_code, items) if t]
 
 
 CORE_CODES = {"LA", "HS", "PP", "RP", "SM", "SL", "WL", "W1", "W2", "S", "CP", "QL", "HW"}  # catalogue PDF p.28
@@ -202,6 +257,8 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     edits = list(edits or []) + ([{"move_course": move_course, "move_term": move_term}] if move_course else []) + ([{"replace_course": replace_course, "with_course": with_course}] if replace_course else [])
     if len(edits) > 20 or any(not isinstance(e, dict) for e in edits):
         return 400, {"error": "Send up to 20 course edits."}
+    edits = [{k: course_code(v) if k in ("move_course", "replace_course", "with_course") and isinstance(v, str) else v for k, v in e.items()} for e in edits]
+    move_course, replace_course, with_course = (course_code(c) if isinstance(c, str) else c for c in (move_course, replace_course, with_course))
     if any((bool(e.get("move_course")) == bool(e.get("move_term")) and bool(e.get("replace_course")) == bool(e.get("with_course"))) is False for e in edits):
         return 400, {"error": "Each edit needs a course and its new term, or a course and its replacement."}
     if any(bool(e.get("move_course")) == bool(e.get("replace_course")) for e in edits):
@@ -218,8 +275,9 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
             return 422, {"error": "Year 4 is after the one-year-early target. Choose a term through Year 3 May."}
     edited_courses = [c for e in edits for c in (e.get("move_course"), e.get("replace_course"), e.get("with_course")) if c]
     catalogue = json.load(open(os.path.join(ROOT, "data/2026-27/catalogue-courses.json")))
-    if any(not isinstance(c, str) or not CODE.match(c) or c not in catalogue for c in edited_courses):
-        return 400, {"error": "Use a listed Hanover course code such as ECO 113 for an edit."}
+    unknown = next((c for c in edited_courses if not isinstance(c, str) or c not in catalogue), None)
+    if unknown is not None:
+        return 400, {"error": f"{unknown} is not a course in Hanover's 2026-27 catalogue. Use a listed Hanover course code such as ECO 113 for an edit."}
     avoid_schedules = [] if avoid_schedules is None else avoid_schedules
     if not isinstance(avoid_schedules, list) or len(avoid_schedules) > 12 or any(not isinstance(row, list) or not 1 <= len(row) <= 80 or any(not isinstance(item, str) or not re.fullmatch(r"[A-Z]{2,5} \d{3}[A-Z]?(?: \(\d+/\d+\))?@[1-4]:(Fall|Winter|Spring)", item) for item in row) for row in [*avoid_schedules, *([] if current_schedule is None else [current_schedule])]):
         return 400, {"error": "Send up to 12 prior schedules and the current schedule, each as a list of courses with their terms."}
@@ -620,7 +678,9 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
 
     if early_graduation and strategy != "early" and not _inner:
         if early_reason: result["early_plan"] = {"error": early_reason}
-        elif time.time() - _t0 >= 44: result["early_plan"] = {"error": "The one-year-early plan reached the 45-second request budget. Keep the standard plan or ask your advisor to check an early plan."}
-        else:
-            _, result["early_plan"] = run_plan(**{**request, "strategy": "early", "early_graduation": False, "_t0": _t0, "edits": [], "current_schedule": None, "move_course": None, "move_term": None, "replace_course": None, "with_course": None, "avoid_schedules": None})
+        else:  # the comparison is the plain One Year Early plan; the student's moves and swaps are tested in that plan itself (strategy early)
+            st_e, result["early_plan"] = (504, {}) if time.time() - _t0 >= 44 else run_plan(**{**request, "strategy": "early", "early_graduation": False, "_t0": _t0, "edits": [], "current_schedule": None, "move_course": None, "move_term": None, "replace_course": None, "with_course": None, "avoid_schedules": None})
+            if st_e == 504 or st_e >= 500:  # out of time or a planner failure: the answer is unknown, not "not possible"
+                result["early_plan"] = {"error": "The one-year-early comparison could not finish in the time the planner has for one request, so whether you can finish a year early is not known yet. Ask again for the One Year Early plan on its own.", "unknown": True}
+            if edits: result["early_plan"]["edits_not_included"] = True
     return 200, result

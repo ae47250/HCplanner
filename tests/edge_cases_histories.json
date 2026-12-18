@@ -4644,7 +4644,7 @@
  },
  {
   "id": "ED31",
-  "why": "Lower-case course code in an edit ('eco 221'): refused with a message that says what works (the completed list, unlike edits, accepts lower case; the form and chat send upper case)",
+  "why": "Lower-case course code in an edit ('eco 221'): read as ECO 221 and moved, like every typed course code (owner rule Dec 18, 2026: one course-code rule everywhere; before, edits refused lower case)",
   "input": {
    "major": "economics-ba",
    "math": "basic",
@@ -4652,10 +4652,12 @@
    "move_term": "3:Winter"
   },
   "expect": {
-   "status": 400,
-   "error_contains": "Use a listed Hanover course code"
+   "status": 200,
+   "plan_must_include": [
+    "ECO 221@3:Winter"
+   ]
   },
-  "source": "api/_common.py:77-86 (completed is normalised) vs api/_common.py:149-152 (edits are not)",
+  "source": "api/_common.py course_code (one rule for every typed course code)",
   "confidence": "certain",
   "actual": {
    "status": 400,
