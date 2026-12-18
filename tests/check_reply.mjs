@@ -545,9 +545,14 @@ try{
     console.log(`${ok?"PASS":"FAIL"}  search_catalogue "${q}": ${hit?`rule found on PDF page ${page}`:"rule NOT found"}, ${ps.length} passages, ${t.length} characters${copied?"":", a passage is not copied from its page"}`);
   }
   const none=await call("search_catalogue",{question:"zyxwv qqqqq"});
-  if(none.isError||!/^No passage in the 2026-27 catalogue matches "zyxwv qqqqq"\. The Registrar's Office can answer it\.$/.test(said(none))){console.log("FAIL  search_catalogue with no match:",said(none));catOk=false;}
+  if(none.isError||said(none)!=="No clear rule found in the 2026-27 catalogue for this question. Ask the Registrar (registrar@hanover.edu)."){console.log("FAIL  search_catalogue with no match:",said(none));catOk=false;}
   const init=await call("",{protocolVersion:"2025-06-18",capabilities:{},clientInfo:{name:"check",version:"1"}},undefined,"initialize");
   if(!init.instructions?.includes("call search_catalogue and answer only from the passages it returns, quoting the PDF page")||!init.instructions.includes("point the student to the Registrar's Office")){console.log("FAIL  server instructions lack the catalogue-search rule");catOk=false;}
+  // every benchmark question through the real tool: the whole reply, heading included, stays within 1,900 characters
+  let longest=[0,""];
+  for(const {q} of JSON.parse(readFileSync(new URL("./catalogue_benchmark.json",import.meta.url),"utf8")).questions.concat([{q:"When does each term start and end, with drop/add dates, withdrawal deadlines and grades due?"}])){const n=said(await call("search_catalogue",{question:q})).length;if(n>longest[0])longest=[n,q];}
+  if(longest[0]>1900){console.log(`FAIL  search_catalogue reply of ${longest[0]} characters for "${longest[1]}", over 1,900`);catOk=false;} else console.log(`PASS  longest search_catalogue reply: ${longest[0]} characters ("${longest[1]}")`);
+  if(!init.instructions.includes("then say plainly that the Registrar or the advisor decides it from the student's record")){console.log("FAIL  server instructions lack the own-case rule");catOk=false;}
   if(catOk)console.log("PASS  search_catalogue: the rule and its page for all 8 questions, a plain no-match answer, and the rule in the server instructions"); else bad++;
   // k: half at Hanover, asked for
   const tcs="ECO 113, ECO 114, ECO 213, ECO 221, MAT 113", ta={major:"psychology-ba",minors:["economics-minor"],math_placement:"precalc",entry_year:2025,hanover_start:2026,completed:tcs,transfer_courses:tcs,transfer_units:4,next_year:2,next_term:"Fall"};
@@ -556,6 +561,20 @@ try{
   const kconds={plans:!h0.isError&&!h1.isError,names:first.startsWith("At the student's request, this plan adds ECO 234 at Hanover"),count:used===1&&first.includes("that uses 1 class of the student's own choice"),
     plain:!/At the student's request/.test(said(h0)),rule:init.instructions.includes("Pass half_at_hanover only after the student asks to add the Hanover course or courses they need")};
   if(!Object.values(kconds).every(Boolean)){console.log("FAIL  half-at-Hanover first sentence, failed checks:",Object.keys(kconds).filter(k=>!kconds[k]).join(", "),"|",first);bad++;} else console.log(`PASS  the first sentence names the added course and what it used: ${first}`);
+  // k2: a transfer student whose plan already meets the 50 percent rule: no course was added, and the reply says so (Dec 18 review)
+  const tb={major:"economics-ba",math_placement:"basic",entry_year:2025,hanover_start:2026,completed:"ECO 113, MAT 113",transfer_courses:"ECO 113, MAT 113",transfer_units:3,next_year:2,next_term:"Fall"};
+  const [g0,g1]=[await call("plan_major",tb),await call("plan_major",{...tb,half_at_hanover:true})], gfirst=said(g1).split(/(?<=\.) /)[0];
+  if(g0.isError||g1.isError||g0.structuredContent.free_courses!==g1.structuredContent.free_courses||gfirst!=="No Hanover course had to be added: this plan already meets the rule that half of each major's and minor's courses are taken at Hanover."||/could not count|this plan adds/.test(said(g1))){console.log("FAIL  half-at-Hanover with nothing to add:",gfirst);bad++;} else console.log(`PASS  nothing had to be added, and the reply says so (${g1.structuredContent.free_courses} elective units either way)`);
+  // n: the One Year Early result is in the reply text, which is all the Guide's chat sees (Dec 18 owner request)
+  const early=async extra=>{const r=await call("plan_major",{major:"economics-ba",math_placement:"precalc",entry_year:2026,early_graduation:true,...extra});return [r,said(r),r.structuredContent?.early_plan];};
+  const [e1,e1t,e1p]=await early({transfer_units:8}), [e2,e2t,e2p]=await early({});
+  const head1=e1t.slice(0,e1t.indexOf("\n\n")), head2=e2t.slice(0,e2t.indexOf("\n\n")), lastTerm=e1p?.terms?.at(-1);
+  const nconds={possible:!e1.isError&&!!e1p&&!e1p.error&&head1.includes(`One year early: possible, finishing ${lastTerm?.kind==="Spring/May"?"May":lastTerm?.kind} ${lastTerm?.calendar}`),
+    approval:(e1p?.approval_terms||[]).every(x=>head1.includes(x))&&head1.includes((e1p?.approval_terms||[]).length?"the advisor's approval for a heavier load":"no term needs the advisor's approval"),
+    tuition:(e1p?.tuition_terms||[]).length?(e1p.tuition_terms.every(x=>head1.includes(x))&&head1.includes("extra tuition in")):head1.includes("no extra tuition"),
+    refused:!e2.isError&&!!e2p?.error&&head2.includes(`One year early: not possible. ${e2p.error}`)};
+  if(!Object.values(nconds).every(Boolean)){console.log("FAIL  One Year Early in the reply text, failed checks:",Object.keys(nconds).filter(k=>!nconds[k]).join(", "),"|",head1.slice(-400),"|",head2.slice(-300));bad++;}
+  else console.log(`PASS  One Year Early is in the reply text: "${head1.match(/One year early:.*?left\./)[0]}" and "${head2.match(/One year early: not possible\..*?(?= This plan passed|$)/)[0]}"`);
   // l and m: canned planner answers, counted; the clock can be moved forward to reach the ranking's time limit
   let hits=0, jump=null;
   const canned=createServer(async(q,a)=>{let body="";for await(const c of q)body+=c;const j=body?JSON.parse(body):{};
