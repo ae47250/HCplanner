@@ -510,7 +510,9 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         left = 45 - (time.time() - _t0)  # the retry gets only what is left of the same 45 seconds, so one request stays inside Vercel's 60
         try: retry = subprocess.run([x for x in cmd if not x.startswith(("--budget=", "--plan-json="))] + [f"--budget={max(.1, left - .5)}", f"--plan-json={plan_json}.retry", "--no-overload-retry"], cwd=ROOT, capture_output=True, text=True, timeout=left, env={**os.environ, "PYTHONHASHSEED": "0"}) if left >= 1 else None  # the heavier load found no term plan either: give the plain refusal
         except subprocess.TimeoutExpired: retry = None
-        if retry and retry.returncode != 124 and "HC_SEARCH_LIMIT:" not in retry.stderr and os.path.exists(plan_json + ".retry"): r = retry; os.replace(plan_json + ".retry", plan_json)
+        if retry and retry.returncode != 124 and "HC_SEARCH_LIMIT:" not in retry.stderr:  # the retry finished: its answer (a plan, or the plain refusal) replaces the first run's
+            r = retry
+            if os.path.exists(plan_json + ".retry"): os.replace(plan_json + ".retry", plan_json)
         elif os.path.exists(plan_json + ".retry"): os.remove(plan_json + ".retry")  # out of time for the retry: the first run's own answer (its reason why no plan fits) stands, not a time-out
     if r.returncode == 124 or "HC_SEARCH_LIMIT:" in r.stderr: return search_timeout(r.stdout)
     if "HighsModelStatus.kSolutionLimit" in r.stderr: return search_timeout(r.stdout, work_limit=True)
