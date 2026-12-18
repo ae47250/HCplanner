@@ -290,7 +290,7 @@ try {
   const dated=await rpc('tools/call',{name:'plan_major',arguments:{major:'economics-ba',math_placement:'basic',entry_year:2026}});check(/^[A-Z][a-z]+ \d{1,2}, \d{4}$/.test(dated.structuredContent?.prepared||''),'plan has no printed date');
   const resource=await rpc('resources/read',{uri:form._meta.ui.resourceUri});
   const formHash=createHash('sha256').update(resource.contents[0].text).digest('hex');
-  check(formHash==='8e237d3d61f609e4c55cc621f0ebebcd2ca2a3308447d343d1f66d7bab292d37','resources/read form bytes changed');
+  check(formHash==='4304f2331e61976794f651ff2975971e88729cd285b3e1dabc5d4813a79a8b27','resources/read form bytes changed');
   console.log('PASS unchanged resources/read form SHA-256:',formHash);
   const args={major:'economics-ba',entry_year:2026,math_placement:'calc',minors:['business-minor'],strategy:'balanced'};
   const first=await tool(args);check(!first.isError&&first.structuredContent.checked_by_oracle,"chat's first plan failed its checks");
@@ -500,9 +500,9 @@ try{
   const ec=await call("plan_major",{major:"economics-ba",math_placement:"basic",entry_year:2026}), eh=formHtml(ec,{major:"economics-ba",math_placement:"basic",entry_year:2026});
   const sr=await call("plan_major",{major:"economics-ba",math_placement:"calc",entry_year:2023,next_year:4,next_term:"Winter",transfer_units:9.25,completed:"ECO 113, ECO 114, ECO 213, ECO 214, ECO 224, ECO 234, MAT 121, ENG 172, SPA 115, SPA 116, PHI 167, THS 173, HIS 167, ENG 186, COM 164, DSCI 110, MAT 217, KIP 161, ARTD 126, FY 101, HFA 096"}), sh=sr.isError?"":formHtml(sr,{major:"economics-ba",entry_year:2023});
   const hconds={plain:/<div class="term-units"><b>4 units<\/b><\/div>/.test(eh),noOf4:!/of 4 units|\(overload\)/.test(eh+sh),seniorPlanned:!sr.isError&&(sr.structuredContent.approval_terms||[]).length>0,
-    approvalFlag:/<div class="term-units"><b>[\d.]+ units<\/b> · needs advisor approval(, extra tuition)?<\/div>/.test(sh),
-    flagsMatch:(sh.match(/· needs advisor approval/g)||[]).length===(sr.structuredContent?.approval_terms||[]).length&&(sh.match(/extra tuition<\/div>/g)||[]).length===(sr.structuredContent?.tuition_terms||[]).length,
-    noFlagsOnPlain:!/needs advisor approval|extra tuition<\/div>/.test(eh)&&(ec.structuredContent.approval_terms||[]).length===0,mayPlain:/<td data-term="May"[^>]*><div class="term-units"><b>1 unit<\/b><\/div>/.test(eh)};
+    approvalFlag:/<div class="term-units"><b>[\d.]+ units<\/b><span class="flag"> · needs advisor approval(, extra tuition)?<\/span><\/div>/.test(sh),
+    flagsMatch:(sh.match(/· needs advisor approval/g)||[]).length===(sr.structuredContent?.approval_terms||[]).length&&(sh.match(/extra tuition<\/span><\/div>/g)||[]).length===(sr.structuredContent?.tuition_terms||[]).length,
+    noFlagsOnPlain:!/class="flag"/.test(eh)&&(ec.structuredContent.approval_terms||[]).length===0,mayPlain:/<td data-term="May"[^>]*><div class="term-units"><b>1 unit<\/b><\/div>/.test(eh)};
   if(!Object.values(hconds).every(Boolean)){console.log("FAIL  term headers, failed checks:",Object.keys(hconds).filter(k=>!hconds[k]).join(", "),"|",(sh.match(/<div class="term-units">.*?<\/div>/g)||[]).join(" "));bad++;} else console.log("PASS  term headers show bold units, and name advisor approval and extra tuition only where they apply");
   // Half at Hanover: the chat, the card and the print view all come from the same plan text and carry the same headline and note.
   const tcs="ECO 113, ECO 114, ECO 213, ECO 221, MAT 113", ta={major:"psychology-ba",minors:["economics-minor"],math_placement:"precalc",entry_year:2025,hanover_start:2026,completed:tcs,transfer_courses:tcs,transfer_units:4,next_year:2,next_term:"Fall"};
