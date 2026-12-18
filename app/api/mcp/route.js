@@ -81,6 +81,7 @@ function asPlanner(args) {
   return out;
 }
 const number = () => z.union([z.number(), z.string()]);
+const RANKINGS = new Map();  // finished compare_programs answers, kept for 30 minutes while this server instance runs
 
 async function getJson(origin, path, init) {
   const response = await fetch(origin + path, init);
@@ -99,6 +100,8 @@ How to work:
 6. When the student is choosing between alternatives (major A or B, minor A or B, with or without a second major), never put the alternatives into one call or onto the form together. Ask once for anything from rule 1 that is missing, then call plan_major once per alternative and compare the free-course counts, with the notes each result gives. For every minor or every second major at once ("which minor adds the fewest courses?"), call compare_programs once instead and give its answer as it stands, including any note that it is not complete. To compare switching to every other major ("should I switch from Economics?"), call compare_programs with rank majors.
 7. Give the planner's numbers and notes, never a pick of your own. If asked which option is best, give each option's free-course count, say the count leaves out interest, career and graduate-school plans, and ask what matters most to the student.
 8. After a change, say what changed from the plan before, from the result's own change text, not only the new total.
+9. For any question about Hanover rules or policies that no other tool covers (pass/fail, withdrawing, repeating a course, course load and overloads, fees, study abroad, grades), call search_catalogue and answer only from the passages it returns, quoting the PDF page. If no passage answers the question, say the catalogue passages found don't answer it and point the student to the Registrar's Office.
+10. Pass half_at_hanover only after the student asks to add the Hanover course or courses they need for the rule that half of each major's and minor's courses are taken at Hanover. When a plan says more courses must be taken at Hanover, tell the student and ask whether to add them. When a plan was made with half_at_hanover, start the reply with the courses added at the student's request and how many classes of their own choice that used, as the result's first sentence gives them; never call that plan "no blockers" without saying so.
 Plain words, short sentences; students are about 18.`;
 
 async function handle(request) {
@@ -261,6 +264,18 @@ async function handle(request) {
       else out = body.lines.map(fmt).join("\n");
       return text(out, body);
     });
+    server.registerTool("search_catalogue", {
+      title: "Search the Hanover catalogue",
+      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+      _meta: { ui: { visibility: ["model"] } },
+      description: "Searches the Hanover College 2026-27 Academic Catalog for the words of a question and returns the best-matching passages (each a paragraph or one numbered rule) with their PDF page numbers. It covers every section: the academic calendar, academic regulations (course load, pass-fail, repeating, auditing, withdrawal, grading, academic standing), transfer credit, off-campus study and fees.",
+      inputSchema: z.object({ question: z.string().min(2).max(300).describe("The student's question in their own words, e.g. Can I take a course pass/fail?") })
+    }, async args => {
+      const { ok, body } = await getJson(origin, "/api/catalogue?" + new URLSearchParams({ q: args.question }));
+      if (!ok) return text(body.error, body, true);
+      if (!body.passages.length) return text(`No passage in the 2026-27 catalogue matches "${args.question}". The Registrar's Office can answer it.`, body);
+      return text(`2026-27 Academic Catalog passages for "${args.question.slice(0, 120)}":\n\n` + body.passages.map(p => `(PDF page ${p.page}) ${p.text}`).join("\n\n"), body);
+    });
     server.registerTool("compare_programs", {
       title: "Rank every minor, second major or other major",
       annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
@@ -294,6 +309,8 @@ async function handle(request) {
       args.rank = { minor: "minors", second_major: "second_majors", major: "majors" }[String(args.rank || "").toLowerCase().replace(/ /g, "_")] || String(args.rank || "").toLowerCase().replace(/ /g, "_");
       if (!["minors", "second_majors", "majors"].includes(args.rank)) return text("Say what to rank, using one of these words: minors, second_majors, or majors.", {}, true);
       if (args.rank === "minors" && (args.minors || []).length >= 2) return text("You already have two minors, the most a plan allows. Remove one to rank the others.", {}, true);
+      const key = JSON.stringify([origin, args]), kept = RANKINGS.get(key);  // the same ranking for the same student within 30 minutes: no planner runs
+      if (kept && Date.now() - kept.at < 30 * 60000) return kept.result;
       try {  // its own limit, because one ranking starts about 50 planner runs (active once a rule with this id exists in the Vercel dashboard)
         const { rateLimited } = await checkRateLimit("hcplanner-compare", { request, timeout: 2000 });
         if (rateLimited) return text("Too many rankings in a short time. Try again in a minute.", {}, true);
@@ -310,16 +327,17 @@ async function handle(request) {
         : lists.majors.filter(m => m.id !== args.major2).flatMap(m => (m.tracks.length ? m.tracks : [null]).filter(t => !(m.id === args.major && (t || null) === (args.track || null))).map(t => ({ name: t ? `${m.name}, ${t}` : m.name, change: { major: m.id, track: t }, noPlan: !!m.no_term_plan })));  // switching majors: the student keeps every other choice; the current major's other concentrations count as switches
       const run = async (change, schedule) => {
         const left = budget - (Date.now() - started);
-        if (left < 3000) return { status: "not ranked" };
-        try {
-          const r = await fetch(origin + "/api/plan", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...student, ...change, schedule }), signal: AbortSignal.timeout(Math.min(left, 25000)) });
+        if (left < 3000) return { status: "not ranked", miss: "time" };
+        try {  // numbers_only: the planner skips the second, cautious-reading plan it runs only to word an advisor note
+          const r = await fetch(origin + "/api/plan", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...student, ...change, schedule, numbers_only: true }), signal: AbortSignal.timeout(Math.min(left, 25000)) });
           const b = await r.json();
-          return r.ok ? { status: "ok", free: b.free_courses, units: b.units_used, atMost: !!b.free_courses_is_overestimate, noFit: !!b.no_schedule_fit } : r.status === 400 || r.status === 422 ? { status: "refused", why: String(b.error || "").split(/(?<=\.) /)[0] } : { status: "not ranked" };  // only 400 and 422 are the planner's refusals; a 5xx is a failure, not a reason
-        } catch { return { status: "not ranked" }; }
+          return r.ok ? { status: "ok", free: b.free_courses, units: b.units_used, atMost: !!b.free_courses_is_overestimate, noFit: !!b.no_schedule_fit } : r.status === 400 || r.status === 422 ? { status: "refused", why: String(b.error || "").split(/(?<=\.) /)[0] } : { status: "not ranked", miss: "failed" };  // only 400 and 422 are the planner's refusals; a 5xx is a failure, not a reason
+        } catch (e) { return { status: "not ranked", miss: e?.name === "TimeoutError" ? "time" : "failed" }; }
       };
-      const aloneFull = run({}, true);  // does the student's plan without anything added fit a term schedule at all?
-      const alone = await run({}, false);
-      if (alone.status !== "ok") return text(alone.status === "refused" ? alone.why : "The planner didn't answer in time. Try again in a minute.", {}, true);
+      // one run of the student's own plan with its term check gives both its count and whether it fits; the count alone only if that check fails
+      let base = await run({}, true), alone = base;
+      if (base.status !== "ok") alone = await run({}, false);
+      if (alone.status !== "ok") return text(alone.status === "refused" ? alone.why : alone.miss === "time" ? "The planner didn't answer in time. Try again in a minute." : "The planner did not answer for your own plan, so nothing could be ranked. Ask again in a minute.", {}, true);
       for (let i = 0; i < options.length; i += 24) {  // 24 at a time: up to 71 options must leave time for the full checks
         const batch = options.slice(i, i + 24);
         (await Promise.all(batch.map(o => run(o.change, false)))).forEach((r, j) => Object.assign(batch[j], r));
@@ -328,10 +346,9 @@ async function handle(request) {
         const minorName = id => (lists.minors.find(m => m.id === id)?.name || id) + " minor";
         const drops = [...student.minors.map(id => ({ label: `if you drop the ${minorName(id)}`, change: { minors: student.minors.filter(x => x !== id) } })), ...(student.major2 ? [{ label: "if you drop your second major", change: { major2: null, track2: null } }] : [])];
         await Promise.all(options.filter(o => o.status === "refused").map(async o => {
-          for (const d of drops) { const r = await run({ ...d.change, ...o.change }, false); if (r.status === "ok") { Object.assign(o, r, { name: `${o.name} (${d.label})`, change: { ...d.change, ...o.change } }); return; } if (r.status === "not ranked") { o.status = "not ranked"; return; } }
+          for (const d of drops) { const r = await run({ ...d.change, ...o.change }, false); if (r.status === "ok") { Object.assign(o, r, { name: `${o.name} (${d.label})`, change: { ...d.change, ...o.change } }); return; } if (r.status === "not ranked") { Object.assign(o, r); return; } }
         }));
       }
-      const base = await aloneFull;
       const counted = options.filter(o => o.status === "ok");
       const ranked = counted.filter(o => !o.atMost).sort((a, b) => b.free - a.free || a.name.localeCompare(b.name));
       const upper = counted.filter(o => o.atMost).sort((a, b) => b.free - a.free || a.name.localeCompare(b.name));  // the planner can't check every requirement: the real count is lower
@@ -345,11 +362,11 @@ async function handle(request) {
       const kind = { minors: "minors", second_majors: "second majors", majors: "other majors" }[args.rank], now = own ? own.name + (args.track ? `, ${args.track}` : "") : "your current major";
       const unitsText = u => `${u} unit${u === 1 ? "" : "s"}`;
       const left = f => f >= 0 ? `${f} classes of your choice left` : `${unitsText(-f)} over the 35 needed, no classes of your choice left`;
-      const refused = options.filter(o => o.status === "refused"), missing = options.filter(o => o.status === "not ranked");
+      const refused = options.filter(o => o.status === "refused"), missing = options.filter(o => o.status === "not ranked"), failed = missing.filter(o => o.miss === "failed");
       const byReason = {}; for (const o of refused) (byReason[o.why] ??= []).push(o.name);
       const noFit = args.rank !== "majors" && base.status === "ok" && base.noFit;  // when switching, how the current major fits doesn't matter
       const head = noFit ? `Your programs alone have no term plan that fits, so these counts can't show which ${kind} would work. Call plan_major to see why.`
-        : missing.length ? `Only ${counted.length} of ${options.length} ${kind} could be counted in time, so this is not a full ranking. Your programs alone leave ${alone.free} classes of your choice.`
+        : missing.length ? `Only ${counted.length} of ${options.length} ${kind} could be counted${failed.length ? "" : " in time"}, so this is not a full ranking${!failed.length ? "" : `: ${failed.length < missing.length ? `${missing.length - failed.length} could not be counted in time, and ` : ""}${failed.length} could not be counted (the planner did not answer for them); ask again to count the rest`}. Your programs alone leave ${alone.free} classes of your choice.`
         : args.rank === "majors" ? `${ranked.length} ${kind} ranked by classes of your own choice left if you switched from ${now}, which leaves ${alone.free}. Rows not marked "term plan checked" are a course count only; class times are not checked yet.`
         : `${ranked.length} ${kind} ranked by classes of your own choice left. Your programs alone leave ${alone.free}. Rows not marked "term plan checked" are a course count only; class times are not checked yet.`;
       const tail = [
@@ -366,7 +383,12 @@ async function handle(request) {
       }
       if (shown < ranked.length) lines.push(`- ${ranked.length - shown} more ${kind} leave ${ranked[shown].free} or fewer classes of your choice (all rows are in the full result).`);  // a number, so "fewer" isn't read as fewer than the current major
       const out = [head, ...lines, ...tail];
-      return text(out.join("\n"), { rank: args.rank, programs_alone_free: alone.free, ranked: [...ranked, ...upper].map(o => ({ name: o.name, free_courses: o.free, units_added: Number((o.units - alone.units).toFixed(2)), at_most: o.atMost, term_plan: o.checked === true ? "checked" : o.checked === false ? "no fit" : "not checked" })), refused: refused.map(o => ({ name: o.name, reason: o.why })), not_ranked: missing.map(o => o.name) });
+      const result = text(out.join("\n"), { rank: args.rank, programs_alone_free: alone.free, ranked: [...ranked, ...upper].map(o => ({ name: o.name, free_courses: o.free, units_added: Number((o.units - alone.units).toFixed(2)), at_most: o.atMost, term_plan: o.checked === true ? "checked" : o.checked === false ? "no fit" : "not checked" })), refused: refused.map(o => ({ name: o.name, reason: o.why })), not_ranked: missing.map(o => o.name), not_ranked_no_answer: failed.map(o => o.name) });
+      if (!missing.length) {  // a ranking with gaps is not kept, so asking again counts the rest
+        for (const [k, v] of RANKINGS) if (Date.now() - v.at >= 30 * 60000 || RANKINGS.size >= 100) RANKINGS.delete(k);
+        RANKINGS.set(key, { at: Date.now(), result });
+      }
+      return result;
     });
     server.registerTool("plan_major", {
       title: "Plan one major",
@@ -412,14 +434,23 @@ async function handle(request) {
       if (args.entry_year === undefined || args.math_placement === undefined) {
         return text("Do not plan yet. Ask the student two things, in plain words: 1) Which fall did you or will you start? (Fall 2022 to Fall 2030; if before Fall 2026, also ask which courses are done and the next term) 2) What level did you get on the math placement test? (I haven't taken it = basic; Precalculus; Calculus). Then call plan_major again with entry_year and math_placement set to their answers.", { needs: ["entry_year", "math_placement"] });
       }
-      const { ok, body } = await getJson(origin, "/api/plan", {
-        method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ major: args.major, track: args.track, major2: args.major2 || null, track2: args.track2 || null, math: args.math_placement, major_knowledge_overlap: args.major_knowledge_overlap ?? true, entry_year: args.entry_year, hs_language: args.hs_language, minors: args.minors || [], certificate: args.certificate || null, completed: args.completed || null, transfer_units: args.transfer_units || 0, next_year: args.next_year ?? null, next_term: args.next_term ?? null, hanover_start: args.hanover_start ?? null, hanover_start_term: args.hanover_start_term || "Fall", transfer_core: args.transfer_core || null, transfer_courses: args.transfer_courses || null, half_at_hanover: args.half_at_hanover || false, language: args.language || null, language_year: args.language_year || null, study_abroad_term: args.study_abroad_term, early_graduation: args.early_graduation || false, strategy: args.strategy || "balanced", move_course: args.move_course || null, move_term: args.move_term || null, replace_course: args.replace_course || null, with_course: args.with_course || null, edits: args.edits || [], current_schedule: args.current_schedule, avoid_schedules: args.avoid_schedules || [], same_courses: args.same_courses || false })
-      });
+      const request = { major: args.major, track: args.track, major2: args.major2 || null, track2: args.track2 || null, math: args.math_placement, major_knowledge_overlap: args.major_knowledge_overlap ?? true, entry_year: args.entry_year, hs_language: args.hs_language, minors: args.minors || [], certificate: args.certificate || null, completed: args.completed || null, transfer_units: args.transfer_units || 0, next_year: args.next_year ?? null, next_term: args.next_term ?? null, hanover_start: args.hanover_start ?? null, hanover_start_term: args.hanover_start_term || "Fall", transfer_core: args.transfer_core || null, transfer_courses: args.transfer_courses || null, half_at_hanover: args.half_at_hanover || false, language: args.language || null, language_year: args.language_year || null, study_abroad_term: args.study_abroad_term, early_graduation: args.early_graduation || false, strategy: args.strategy || "balanced", move_course: args.move_course || null, move_term: args.move_term || null, replace_course: args.replace_course || null, with_course: args.with_course || null, edits: args.edits || [], current_schedule: args.current_schedule, avoid_schedules: args.avoid_schedules || [], same_courses: args.same_courses || false };
+      // asked-for Hanover courses: the same plan without them, counted in parallel, shows which were added and what they used
+      const without = request.half_at_hanover && request.transfer_courses ? getJson(origin, "/api/plan", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...request, half_at_hanover: false, schedule: false, numbers_only: true }) }).catch(() => ({ body: {} })) : null;
+      const { ok, body } = await getJson(origin, "/api/plan", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(request) });
       if (ok) Object.assign(body, { print_url: origin + "/print", prepared: new Date().toLocaleDateString("en-US", { timeZone: "America/Indiana/Indianapolis", year: "numeric", month: "long", day: "numeric" }) });
       if (ok && body.early_plan && !body.early_plan.error) Object.assign(body.early_plan, { print_url: body.print_url, prepared: body.prepared });
       if (!ok) return text(body.error, body, true);
       const upper = body.free_courses_is_overestimate;
+      const asked = [...(body.plan_text || "").matchAll(/Hanover courses added at your request: this plan counts (.*?courses at Hanover \(.*?\))/g)].map(x => x[1]);
+      let halfTxt = "";
+      if (asked.length) {
+        const w = without && (await without).body, inProgram = b => new Set((b.programs || []).flatMap(p => p.groups.flatMap(g => g.courses)));
+        const before = w && w.free_courses !== undefined ? inProgram(w) : null, added = before ? [...inProgram(body)].filter(c => !before.has(c)).sort() : [];
+        const used = before ? Number((w.free_courses - body.free_courses).toFixed(2)) : null;
+        halfTxt = added.length ? `At the student's request, this plan adds ${added.join(", ")} at Hanover so that at least half of each major's and minor's courses are taken at Hanover; that uses ${used} class${used === 1 ? "" : "es"} of the student's own choice (${w.free_courses} elective units without ${added.length > 1 ? "them" : "it"}, ${body.free_courses} with ${added.length > 1 ? "them" : "it"}). `
+          : `At the student's request, this plan adds Hanover courses so that at least half of each major's and minor's courses are taken at Hanover: it counts ${asked.join("; ")}. The planner could not count the plan without them just now, so it can't say how many classes of the student's own choice they used. `;
+      }
       const second = body.requires_second_major ? " This major also requires a second major in a teaching subject, which is not included." : "";
       const why = body.requirement_lines_not_modelled > 0
         ? `${body.requirement_lines_not_modelled} requirement(s) of this major are not counted yet`
@@ -447,7 +478,7 @@ async function handle(request) {
       const lateTxt = /^\s*\d+\. Planned late: /m.test(body.plan_text || "") ? " Some courses are planned later than the catalogue expects (see the 'Planned late' notes); the student should ask the advisor." : "";
       const choiceCountText = body.free_courses >= 0 && body.terms?.length ? ` ${body.terms.reduce((n,t)=>n+(t.free||0),0)} courses of the student's own choice are placed in the plan (the card's count).` : "";
       const checkedText = body.checked_by_oracle !== true ? "" : body.terms?.length ? " This plan passed an independent check of every major, minor and Core requirement, prerequisites in earlier terms, term offerings, class standing, term loads and the 35-unit total." : " The course list passed an independent check of every major, minor and Core requirement and the unit count. There is no term-by-term schedule, so prerequisite order, term offerings, class standing and term loads were not checked.";
-      const headline = (over ? over : upper
+      const headline = halfTxt + (over ? over : upper
         ? `${body.name}${body.track ? " - " + body.track : ""}: AT MOST ${body.free_courses} elective units remaining to reach the 35-unit minimum.${choiceCountText} This is an upper limit, not an estimate: ${why}, so the real number is lower (see the notes below).${second}`
         : `${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} elective units remaining to reach the 35-unit minimum.${choiceCountText}`).replace(`${body.name}${body.track ? " - " + body.track : ""}:`, `${body.name}${body.track ? " - " + body.track : ""}${mins}:`) + started + thesisTxt + loadTxt + fewTxt + unplacedTxt + lateTxt + tooMuch + altTxt + certTxt + checkedText;
       const ovNote = ((body.plan_text || "").match(/^\s*\d+\. (Ask the Registrar: may one course count for both[^\n]*)/m) || [])[1];  // said only when this plan really counts a course twice (Dec 6 2026)
