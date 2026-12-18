@@ -106,6 +106,7 @@ def major_cases(m,generate_only=False):
     bs=next(x for x in SPECS if x.endswith('-bs') and x!=m)
     call(prefix+'forbidden-bs',{**p,'major2':bs,'track2':track(bs)},'BS double-major refusal',['Bachelor of Arts','BS major'])
     if st!=200:return
+    record(prefix+'base-has-term-plan',p,'a single major with no minor has a term plan, unless the program has none by design',[] if b.get('terms') or SPECS[m].get('no_term_plan') else ['the base plan has no terms'])  # Dec 17, 2026: an empty schedule used to pass
     pos=positions(b);bad=[f'{c} at {label(t)} lacks {prereqs(c,t,pos,p)}' for c,t in pos.items() if prereqs(c,t,pos,p)]
     record(prefix+'independent-prerequisites',p,'every source prerequisite earlier, or concurrent when explicitly allowed',bad)
     for name,change,relation in [('repeat',{},lambda v:v.get('current_schedule')==b.get('current_schedule')),('explore',{'strategy':'explore'},lambda v:v['free_courses']==b['free_courses']),('higher-math',{'math':'calc'},lambda v:v['free_courses']>=b['free_courses']),('add-minor',{'minors':[next(n for n in factors['minor1'] if n!='none')]},lambda v:v['free_courses']<=b['free_courses'])]:

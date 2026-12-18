@@ -401,8 +401,8 @@ function render() {
     } catch {const text="Couldn't check this change. The planner didn't respond. Your plan hasn't changed. Try again."; if(chosen===optionIndex)fail(text,change.move_term); else {regenMessage[optionIndex]=text;}}
     finally {optionBusy[optionIndex]=false; const cancel=$("cancelSelection"); if(cancel)cancel.disabled=false; $("moveStatus")?.classList.remove("busy");}
   };
-  $("cancelSelection").onclick=()=>clear(true);
-  $("closeMoveError").onclick=()=>clear();
+  if($("cancelSelection")) $("cancelSelection").onclick=()=>clear(true);  // a plan with no term plan has no move controls, and Print must still work
+  if($("closeMoveError")) $("closeMoveError").onclick=()=>clear();
   plan.addEventListener("keydown",e=>{if(e.key==="Escape"&&selected){e.preventDefault();clear(true);}});
   plan.querySelectorAll("[data-course]").forEach(card=>{
     card.onclick=()=>pick(card);
