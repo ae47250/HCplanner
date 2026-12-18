@@ -188,7 +188,8 @@ from collections import Counter as _Counter
 TC = _Counter(TCORE)
 TRANSFER += len(TCORE)
 # completed courses taken elsewhere (for the catalogue rule: at least half of a major's or minor's courses at Hanover)
-TCOURSES = {c.strip().upper() for a_ in sys.argv if a_.startswith("--transfer-courses=") for c in a_.split("=", 1)[1].split(",") if c.strip()}
+T_TIMES = _Counter(c.strip().upper() for a_ in sys.argv if a_.startswith("--transfer-courses=") for c in a_.split("=", 1)[1].split(",") if c.strip())  # times each was listed
+TCOURSES = set(T_TIMES)
 HSTART = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--hanover-start=")), 0) or 0)  # fall of first Hanover term
 HSTART_TERM = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--hanover-start-term=")), "Fall")
 _st = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--start=")), "1:Fall")
@@ -489,6 +490,13 @@ for a, b in CROSS:  # the same course under two numbers can be taken only once
         P += x[a] + x[b] <= 1
 in_major = {c: pulp.lpSum(v for (cc, _), v in m.items() if cc == c) for c in universe}
 in_minor = [{c: pulp.lpSum(v for (cc, _), v in mm.items() if cc == c) for c in universe} for mm in MM]
+HALF = "--half-at-hanover" in sys.argv  # on the student's request: count at least half of each major's and minor's courses at Hanover (catalogue p.8, p.11)
+if HALF:
+    for _pg in [in_major, *in_minor]: P += 2 * pulp.lpSum(_pg[c] for c in universe if c in TCOURSES) <= pulp.lpSum(_pg[c] for c in universe)
+    for _sl, _mm in [(s_, m) for s_ in major["slots"]] + [(s_, mm) for mn, mm in zip(MINORS, MM) for s_ in mn["slots"]]:
+        if _sl.get("type") == "choose" and _sl.get("n", 1) == 1 and set(_sl.get("courses") or []) & TCOURSES & DONE_SET and any("tatist" in (CATALOGUE_COURSES.get(c) or {}).get("title", "") for c in _sl["courses"]):  # never a second statistics course for a student who transferred one
+            for c in _sl["courses"]:
+                if c not in DONE_SET and (c, _sl["id"]) in _mm: P += _mm[(c, _sl["id"])] == 0
 in_cert = {c: pulp.lpSum(v for (cc, _), v in CM.items() if cc == c) for c in universe}
 # Completing Multiple Programs (catalogue p.12): at least 3 courses of each minor are used for no other program
 _major_required = {c for s_ in major["slots"] if s_["type"] == "all" for c in s_["courses"]}
@@ -599,6 +607,7 @@ if not major.get("no_term_plan") and _left and all(_ENTRY0 + t_ // 3 == 2026 for
             _con(x[c] <= pulp.lpSum(x[o] for o in ok), f"sched_pre_{universe.index(c)}_{gi}")
     # (3) room: courses offered only in some of the terms left must fit in those terms (4 units a Fall/Winter, 1 a Spring/May)
     _cap = {k_: (1.0 if k_ == "MAY" else 4.0) * sum(1 for t_ in _left if _KN[t_ % 3] == k_) for k_ in _kinds}
+    _cap_over = {k_: v_ * (1.25 if k_ == "MAY" else 5.25 / 4) for k_, v_ in _cap.items()}  # with the advisor's approval (catalogue p.14)
     from itertools import combinations as _comb
     for n_ in range(1, len(_kinds)):
         for S_ in _comb(sorted(_kinds), n_):
@@ -802,6 +811,11 @@ if pulp.LpStatus[P.status] != "Optimal" and DROPPED and "--keep-hard" not in sys
     # plan again with them allowed; they are then flagged in the notes
     import os as _os
     _os.execv(sys.executable, [sys.executable] + sys.argv + ["--keep-hard"])
+if pulp.LpStatus[P.status] != "Optimal" and SCHED_CONS and "--no-overload-retry" not in sys.argv:  # no room at normal loads: allow the approved overload (catalogue p.14: 5.25 Fall/Winter, 1.25 Spring) before refusing
+    for n_ in SCHED_CONS:
+        if n_.startswith("sched_room_"): P.constraints[n_].changeRHS(sum(_cap_over[k_] for k_ in n_[len("sched_room_"):].split("_")))
+    P.solve(pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=1000000))
+    print("OVERLOAD-ROOM-RETRY", file=sys.stderr)  # api/_common.py plans again without this step if no term plan follows
 if pulp.LpStatus[P.status] != "Optimal" and SCHED_CONS:  # the 2026-27 schedule made it impossible: find out why, and say so
     for n_ in SCHED_CONS: del P.constraints[n_]
     P.setObjective(P.objective + 100 * pulp.lpSum(x[c] for c in SCHED_WHY))  # use a blocked course only when nothing else can fill its place
@@ -813,7 +827,7 @@ if pulp.LpStatus[P.status] != "Optimal" and SCHED_CONS:  # the 2026-27 schedule 
             only = [c for c in universe if x[c].value() > 0.5 and c not in DONE_SET and c not in SCHED_WHY and units(c) >= 1 and not c.startswith("HFA ")
                     and {_KN[t_ % 3] for t_ in _avail(c)} <= set(ks)]
             if sum(units(c) for c in only) > sum(_cap[k_] for k_ in ks) + 1e-9:
-                why_.append(f"{', '.join(only)} (offered only in {' and '.join(_KNAME[k_] for k_ in ks)}: {sum(units(c) for c in only):g} units, room for {sum(_cap[k_] for k_ in ks):g})")
+                why_.append(f"{', '.join(only)} (offered only in {' and '.join(_KNAME[k_] for k_ in ks)}: {sum(units(c) for c in only):g} units, room for {sum(_cap[k_] for k_ in ks):g}, or {sum(_cap_over[k_] for k_ in ks):g} with the advisor's approval)")
         print("SCHEDULE-BLOCKED: these programs need " + "; ".join(why_ or ["courses the 2026-27 schedule does not fit"]) + ", which the final 2026-27 schedule cannot fit in the terms left. Infeasible", file=sys.stderr)
         sys.exit(1)
 assert pulp.LpStatus[P.status] == "Optimal", pulp.LpStatus[P.status]
@@ -1124,9 +1138,14 @@ _progs = [("major", major["name"], {c for c in universe if pulp.value(in_major[c
 _progs += [(_kind(mn), mn["name"], {c for c in universe if pulp.value(im[c]) and pulp.value(im[c]) > 0.5}) for mn, im in zip(MINORS, in_minor)]
 for kind_, name_, cs_ in _progs:
     tr_ = sorted(cs_ & TCOURSES)
-    if cs_ and 2 * len(tr_) > len(cs_):
-        notes.append(f"AT LEAST HALF AT HANOVER: {len(tr_)} of the {len(cs_)} courses counted toward the {name_} {kind_} were taken elsewhere ({', '.join(tr_)}). "
-                     f"The catalogue (PDF p.{8 if kind_ == 'major' else 11}) requires at least 50 percent of a {kind_}'s courses to be taken at Hanover College. Ask the Registrar and the department which courses to take at Hanover instead.")
+    need_ = -(-len(cs_) // 2); here_ = len(cs_) - len(tr_)
+    if cs_ and here_ < need_:
+        notes.append(f"AT LEAST HALF AT HANOVER: the {name_} {kind_} needs at least {need_} of its {len(cs_)} courses taken at Hanover (catalogue p.{8 if kind_ == 'major' else 11}: at least 50 percent). "
+                     f"This plan has {here_}, because {len(tr_)} were taken elsewhere ({', '.join(tr_)}). At least {need_ - here_} more must be taken at Hanover in place of {'a transferred one' if need_ - here_ == 1 else 'transferred ones'}. "
+                     f"Ask the Registrar and the department which, or ask the chat to add the Hanover course{'s' if need_ - here_ > 1 else ''} you need and see how many classes of your own choice that uses up.")
+    elif HALF and tr_:
+        notes.append(f"HANOVER COURSES ADDED: this plan counts {here_} of the {len(cs_)} {name_} {kind_} courses at Hanover ({', '.join(sorted(cs_ - TCOURSES))}), which meets the catalogue's 50 percent rule (p.{8 if kind_ == 'major' else 11}). "
+                     f"A transferred course that no longer counts toward the {kind_} still counts toward the 35 units needed to graduate. Confirm the choice of courses with the Registrar and the department.")
 if DONE or TRANSFER or START:
     _T = ["Fall", "Winter", "Spring/May"]
     _counts = {c: (ms or ks) for c, u, ms, ks, sk, conf in rows}
@@ -1292,7 +1311,7 @@ if sched_rows is None and HEAVY_MSG and not major.get("no_term_plan"):
 if any(tot_ > cap_ + 1e-9 for tot_, cap_ in _TERM_TOTALS) and not any(n.startswith(("OVERLOAD", "EXTRA TUITION")) for n in notes):
     notes.append("TERM TOTALS: a term can show more than 4 units (or more than 1 in Spring/May) because activity courses (0.25) and music lessons or ensembles (0.25) are taken on top of the normal load (catalogue p.14). The First-Year Seminar counts toward the 4.")
 if FY_U == 0: notes.append("SEMINAR WAIVED: the catalogue waives the First-Year Seminar for a transfer student who finished at least one full-time college term with C- or above (catalogue p.28), so this plan counts no seminar unit. If that does not describe you, ask the Registrar.")
-_here = max(used, 35) - TRANSFER + sum(1 for c in _unknown if c not in TCOURSES) - sum(units(c) for c in TCOURSES if c in DONE_SET)  # unknown courses already sit in TRANSFER
+_here = max(used, 35) - TRANSFER + sum(1 for c in _unknown if c not in TCOURSES) - sum(units(c) * min(T_TIMES[c], max(1, _done_times(c))) for c in TCOURSES if c in DONE_SET)  # unknown courses already sit in TRANSFER
 if _here < 17 - 1e-9: notes.append(f"AT LEAST 17 AT HANOVER: this plan has {_here:g} units earned at Hanover, {17 - _here:g} short of the 17 of 35 the catalogue requires (p.7). Ask the Registrar which credit counts before you register.")
 for r_ in TWO_THESES:
     from plan_text import thesis_text
@@ -1396,6 +1415,7 @@ _KIND = {  # In reader order: (group, existing reader label).
     "TIME NOT PUBLISHED": (1, "Class time not published yet"),
     "LANGUAGE GAP": (1, "Language courses apart"),
     "AT LEAST HALF AT HANOVER": (1, "At least half at Hanover"),
+    "HANOVER COURSES ADDED": (3, "Hanover courses added at your request"),
     "AT LEAST 17 AT HANOVER": (1, "At least 17 units at Hanover"),
     "SEMINAR WAIVED": (1, "First-Year Seminar"),
     "VARSITY SPORT": (1, "If you play a varsity sport"),
@@ -1551,7 +1571,7 @@ for n in _merged:
     _sections[_H[_KIND[lab_][0]] if lab_ in _KIND else _H[3]].append((list(_KIND).index(lab_) if lab_ in _KIND else 999, lab_, _reader(n, lab_)))
     if lab_ not in _KIND: print("UNMAPPED NOTE: " + n, file=sys.stderr)
 for h_ in _H: _sections[h_] = sorted(_sections[h_], key=lambda x_: x_[0])  # within a heading, the order of the table above
-_RISK = {"EXTRA TUITION": "extra tuition", "AT LEAST 17 AT HANOVER": "fewer than 17 units at Hanover", "TWO THESES": "two theses in one term (needs committee permission)", "THREE THESES": "three or more theses in one term (ask the Registrar)", "BEFORE CLASS STANDING": "a course before its class standing", "OVERLOAD": "terms above the normal load", "MORE THAN 35 UNITS": "more than 35 units", "PATHWAY ROOM": "courses that do not fit", "PATHWAY FREE UNITS": "units of your own choice with no term",
+_RISK = {"EXTRA TUITION": "extra tuition", "AT LEAST HALF AT HANOVER": "more than half of a major's or minor's courses taken elsewhere", "AT LEAST 17 AT HANOVER": "fewer than 17 units at Hanover", "TWO THESES": "two theses in one term (needs committee permission)", "THREE THESES": "three or more theses in one term (ask the Registrar)", "BEFORE CLASS STANDING": "a course before its class standing", "OVERLOAD": "terms above the normal load", "MORE THAN 35 UNITS": "more than 35 units", "PATHWAY ROOM": "courses that do not fit", "PATHWAY FREE UNITS": "units of your own choice with no term",
          "NO ROOM TO SLIP": "no term to spare", "100-LEVEL IN YEAR 3-4": "100-level courses in Years 3-4", "HEAVY TERMS": "heavy math and science terms", "LATE": "courses planned late", "SECOND MAJOR REQUIRED": "a second major is missing", "NOT ON RECENT SCHEDULES": "a required course on neither recent schedule",
          "MAJOR REQUIREMENT NOT MODELLED": "a requirement this plan leaves out", "MINOR REQUIREMENT NOT MODELLED": "a requirement this plan leaves out", "CERTIFICATE REQUIREMENT NOT MODELLED": "a requirement this plan leaves out"}
 _why = [w_ for k_, w_ in _RISK.items() if k_ in _kinds]

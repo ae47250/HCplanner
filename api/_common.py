@@ -128,7 +128,7 @@ def _term_words(term):
 def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, multi_knowledge=False, entry_year=2026, schedule=True, hs_language=None, minors=None, certificate=None,
              completed=None, transfer_units=0, next_year=None, next_term=None, hanover_start=None, transfer_core=None, transfer_courses=None,
              major2=None, track2=None, _inner=False, _t0=None, language=None, language_year=None, strategy="balanced",
-             move_course=None, move_term=None, replace_course=None, with_course=None, edits=None, avoid_schedules=None, same_courses=False, current_schedule=None, _check_move=True, _check_suggestion=True, hanover_start_term="Fall", study_abroad_term=None, early_graduation=False):
+             move_course=None, move_term=None, replace_course=None, with_course=None, edits=None, avoid_schedules=None, same_courses=False, current_schedule=None, _check_move=True, _check_suggestion=True, hanover_start_term="Fall", study_abroad_term=None, early_graduation=False, half_at_hanover=False):
     """Run the engine for one major (and an optional second major). Returns (http_status, dict). Every input is checked against a fixed list before it reaches the engine."""
     request = dict(locals())
     current = None
@@ -281,14 +281,15 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     badc = [a for a in tcore if a not in CORE_CODES]
     if badc:
         return 400, {"error": f"These are not Hanover Core area codes: {', '.join(badc)}. Use {', '.join(sorted(CORE_CODES))} (catalogue PDF p.28), one per unit of transferred credit."}
-    tcourses = list(dict.fromkeys(parse_courses(transfer_courses)))
+    _cu = json.load(open(os.path.join(ROOT, "data/2026-27/catalogue-courses.json")))
+    given = parse_courses(transfer_courses)  # a part-unit course (a practicum, 0.25) counts each time it was taken elsewhere; a full course counts once (catalogue p.15)
+    tcourses = [c for i, c in enumerate(given) if given[:i].count(c) < (done.count(c) if (_cu.get(c) or {}).get("units", 1.0) < 1 else 1)]
     if [c for c in tcourses if c not in done]:
         return 400, {"error": f"These transferred courses must also be in the list of completed courses (enter each as the Hanover course it was accepted as): {', '.join(c for c in tcourses if c not in done)}."}
     # named courses taken elsewhere count too (Dec 5 2026, ChatGPT review: 12 units plus 8 named courses left 15.25 at Hanover)
-    _cu = json.load(open(os.path.join(ROOT, "data/2026-27/catalogue-courses.json")))
     away = transfer_units + len(tcore) + sum((_cu.get(c) or {}).get("units", 1.0) for c in tcourses)
     if not 0 <= away <= 18:
-        return 400, {"error": f"Credit from other schools comes to {away:g} units (other credit, transferred Core areas and transferred courses together); at most 18 can count, because Hanover requires at least 17 of the 35 units to be earned at Hanover (catalogue p.7)"}
+        return 400, {"error": f"Credit from other schools comes to {away:g} units (other credit, transferred Core areas and transferred courses together); at most 18 can count, because Hanover requires at least 17 of the 35 units to be earned at Hanover (catalogue p.7). Ask the Registrar which 18 units will count, then plan again with that number."}
     if not _whole(hanover_start): return 400, {"error": "The first fall at Hanover must be a year such as 2026."}
     try:
         hanover_start = int(hanover_start) if hanover_start not in (None, "") else entry_year
@@ -329,6 +330,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if transfer_units: cmd.append(f"--transfer-units={transfer_units:g}")
     if tcore: cmd.append("--transfer-core=" + ",".join(tcore))
     if tcourses: cmd.append("--transfer-courses=" + ",".join(tcourses))
+    if half_at_hanover and tcourses: cmd.append("--half-at-hanover")
     if hanover_start != entry_year or hanover_start_term == "Winter": cmd.append(f"--hanover-start={hanover_start}")
     cmd.append(f"--hanover-start-term={hanover_start_term}")
     if start != "1:Fall": cmd.append(f"--start={start}")
@@ -366,6 +368,8 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=max(1, min(45, 45 - (time.time() - _t0))), env={**os.environ, "PYTHONHASHSEED": "0"})  # same inputs -> same plan every time
     except subprocess.TimeoutExpired:
         return search_timeout()
+    if r.returncode == 0 and "OVERLOAD-ROOM-RETRY" in r.stderr and os.path.exists(plan_json) and json.load(open(plan_json)).get("no_schedule_fit"):
+        r = subprocess.run(cmd + ["--no-overload-retry"], cwd=ROOT, capture_output=True, text=True, timeout=45, env={**os.environ, "PYTHONHASHSEED": "0"})  # the heavier load found no term plan either: give the plain refusal
     if r.returncode == 124 or "HC_SEARCH_LIMIT:" in r.stderr: return search_timeout(r.stdout)
     if "HighsModelStatus.kSolutionLimit" in r.stderr: return search_timeout(r.stdout, work_limit=True)
     m = re.search(r"units used = ([\d.]+).*FREE COURSES = ([\d.-]+)", r.stdout)
@@ -385,6 +389,8 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
             return 422, {"error": f"Every term left is in 2026-27, and with the Registrar's final 2026-27 schedule this program cannot be finished by the end "
                                   f"of 2026-27. The courses that do not fit: {sb.group(1)}. Ask the advisor and the department about a substitute, "
                                   "a course elsewhere, or a later graduation term."}
+        if half_at_hanover and tcourses and "Infeasible" in r.stderr:
+            return 422, {"error": "The planner can't get half of each major's and minor's courses to Hanover by adding courses. Too many of the courses taken elsewhere are required by name, and the planner won't plan a second statistics course for a student who transferred one. Ask the Registrar and the department how the 50 percent rule applies to you."}
         if major2 and "Infeasible" in r.stderr and not (done or transfer_units):  # the solver proved these two majors cannot both be met
             return 422, {"error": "The planner finds no way to complete both of these majors together: each must have at least 7 courses that count for no other "
                                   "program (catalogue p.12), and these two share too much or use courses that cannot both count. Choose a different second major, or ask the advisor."}
@@ -395,7 +401,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         if edits:
             why = "That change doesn't fit with your required courses, prerequisites and terms. Ask your advisor whether another course can count instead."
             return 422, {"error": f"{_opening(edits, baseline)} {why} Your plan hasn't changed.", "reason": why, "change_refused": True, "detail": r.stderr.strip().split("\n")[-1][:200]}
-        if language:
+        if language and ("Infeasible" in r.stderr or "LANGUAGE-BLOCKED" in r.stderr):  # only when the solver proved it; any other stop is a failure, not a reason
             return 422, {"error": "The planner finds no plan that fits your required courses, prerequisites and terms with these choices. Try another language or minor, or ask your advisor.", "detail": r.stderr.strip().split("\n")[-1][:200]}
         return 500, {"error": "The planner could not solve this major.", "detail": r.stderr.strip().split("\n")[-1][:200]}
     # independent oracle (tests/oracle/check_plan.py): every plan is re-checked from the data before a student sees it
@@ -484,7 +490,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     _gap = "If the answer is no, you need other Core courses and have fewer classes left for your own choice."
     if major_knowledge_overlap and not _inner and _gap in plan_text:
         # put the other reading's number in the note itself (Dec 4 2026: the note pointed to "the figure" for that case, which was nowhere)
-        st3, b3 = run_plan(major, track, math, False, multi_knowledge, entry_year, schedule, hs_language, minors, certificate, *_args, _inner=True, _t0=_t0, hanover_start_term=hanover_start_term, language=language, language_year=language_year, strategy=strategy, edits=edits, study_abroad_term=study_abroad_term)
+        st3, b3 = run_plan(major, track, math, False, multi_knowledge, entry_year, schedule, hs_language, minors, certificate, *_args, _inner=True, _t0=_t0, hanover_start_term=hanover_start_term, language=language, language_year=language_year, strategy=strategy, edits=edits, study_abroad_term=study_abroad_term, half_at_hanover=half_at_hanover)
         if st3 == 200:
             f3 = b3["free_courses"]
             plan_text = plan_text.replace(_gap, f"If the answer is no, you need other Core courses: this plan would leave "
@@ -495,11 +501,11 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if (free_now < 0 or over_now > 0) and not major_knowledge_overlap and not _inner:
         # the cautious reading does not fit: also show what happens if the Registrar lets courses count for both
         st2, b2 = run_plan(major, track, math, True, multi_knowledge, entry_year, schedule, hs_language, minors, certificate,
-                           *_args, _inner=True, _t0=_t0, hanover_start_term=hanover_start_term, language=language, language_year=language_year, strategy=strategy, edits=edits, study_abroad_term=study_abroad_term)  # same student, only the overlap reading changes
+                           *_args, _inner=True, _t0=_t0, hanover_start_term=hanover_start_term, language=language, language_year=language_year, strategy=strategy, edits=edits, study_abroad_term=study_abroad_term, half_at_hanover=half_at_hanover)  # same student, only the overlap reading changes
         if st2 == 200:
             u2 = b2.get("unplaced") or {"required_units": 0, "required": [], "free_units": 0}
             alt = {"free_courses": b2["free_courses"], "unplaced": b2.get("unplaced"),
-                   "fits_four_years": b2["over_four_years"] == 0 and b2["free_courses"] >= 0 and u2["required_units"] == 0 and u2["free_units"] == 0}
+                   "fits_four_years": not b2.get("no_schedule_fit") and b2["over_four_years"] == 0 and b2["free_courses"] >= 0 and u2["required_units"] == 0 and u2["free_units"] == 0}
     terms = plan_rec.get("terms") or (plan_rec.get("pathway") or {}).get("terms") or []
     signature = [f"{c}@{t['year']}:{t['kind'].replace('/May', '')}" for t in terms for c in t["courses"]]
     def positions(items):

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkRateLimit } from "@vercel/firewall";
 import { WIDGET_HTML } from "./widget-html.js";
 
-const FORM_URI = "ui://hcplanner/planner-v60.html";
+const FORM_URI = "ui://hcplanner/planner-v61.html";
 const FORM_MIME = "text/html;profile=mcp-app";
 
 export const runtime = "nodejs";
@@ -314,7 +314,7 @@ async function handle(request) {
         try {
           const r = await fetch(origin + "/api/plan", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...student, ...change, schedule }), signal: AbortSignal.timeout(Math.min(left, 25000)) });
           const b = await r.json();
-          return r.ok ? { status: "ok", free: b.free_courses, units: b.units_used, atMost: !!b.free_courses_is_overestimate, noFit: !!b.no_schedule_fit } : { status: "refused", why: String(b.error || "").split(/(?<=\.) /)[0] };
+          return r.ok ? { status: "ok", free: b.free_courses, units: b.units_used, atMost: !!b.free_courses_is_overestimate, noFit: !!b.no_schedule_fit } : r.status === 400 || r.status === 422 ? { status: "refused", why: String(b.error || "").split(/(?<=\.) /)[0] } : { status: "not ranked" };  // only 400 and 422 are the planner's refusals; a 5xx is a failure, not a reason
         } catch { return { status: "not ranked" }; }
       };
       const aloneFull = run({}, true);  // does the student's plan without anything added fit a term schedule at all?
@@ -404,7 +404,8 @@ async function handle(request) {
         hanover_start_term: z.string().optional().describe("First term at Hanover, Fall or Winter; Fall by default. hanover_start remains the fall year of the academic year."),
         hanover_start: number().optional().describe("Transfer students only, 2022 to 2030: the fall they first enrolled at Hanover (sets their catalogue year); entry_year stays the fall they started college"),
         transfer_core: z.string().max(200).optional().describe("Transfer students only: Hanover Core area codes the Registrar accepted their transfer credit for, one per unit, e.g. \"HS, HS, SM, W1\" (codes: LA HS PP RP SM SL WL W1 W2 S CP QL HW)"),
-        transfer_courses: z.string().max(600).optional().describe("Transfer students only: which of the completed courses were taken at another college (for the rule that half of a major's or minor's courses must be taken at Hanover)")
+        transfer_courses: z.string().max(600).optional().describe("Transfer students only: which of the completed courses were taken at another college (for the rule that half of a major's or minor's courses must be taken at Hanover)"),
+        half_at_hanover: z.boolean().optional().describe("Transfer students only: true adds the Hanover courses needed so that at least half of each major's and minor's courses are taken at Hanover")
       })
     }, async args => {
       args = asPlanner(args);
@@ -413,7 +414,7 @@ async function handle(request) {
       }
       const { ok, body } = await getJson(origin, "/api/plan", {
         method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ major: args.major, track: args.track, major2: args.major2 || null, track2: args.track2 || null, math: args.math_placement, major_knowledge_overlap: args.major_knowledge_overlap ?? true, entry_year: args.entry_year, hs_language: args.hs_language, minors: args.minors || [], certificate: args.certificate || null, completed: args.completed || null, transfer_units: args.transfer_units || 0, next_year: args.next_year ?? null, next_term: args.next_term ?? null, hanover_start: args.hanover_start ?? null, hanover_start_term: args.hanover_start_term || "Fall", transfer_core: args.transfer_core || null, transfer_courses: args.transfer_courses || null, language: args.language || null, language_year: args.language_year || null, study_abroad_term: args.study_abroad_term, early_graduation: args.early_graduation || false, strategy: args.strategy || "balanced", move_course: args.move_course || null, move_term: args.move_term || null, replace_course: args.replace_course || null, with_course: args.with_course || null, edits: args.edits || [], current_schedule: args.current_schedule, avoid_schedules: args.avoid_schedules || [], same_courses: args.same_courses || false })
+        body: JSON.stringify({ major: args.major, track: args.track, major2: args.major2 || null, track2: args.track2 || null, math: args.math_placement, major_knowledge_overlap: args.major_knowledge_overlap ?? true, entry_year: args.entry_year, hs_language: args.hs_language, minors: args.minors || [], certificate: args.certificate || null, completed: args.completed || null, transfer_units: args.transfer_units || 0, next_year: args.next_year ?? null, next_term: args.next_term ?? null, hanover_start: args.hanover_start ?? null, hanover_start_term: args.hanover_start_term || "Fall", transfer_core: args.transfer_core || null, transfer_courses: args.transfer_courses || null, half_at_hanover: args.half_at_hanover || false, language: args.language || null, language_year: args.language_year || null, study_abroad_term: args.study_abroad_term, early_graduation: args.early_graduation || false, strategy: args.strategy || "balanced", move_course: args.move_course || null, move_term: args.move_term || null, replace_course: args.replace_course || null, with_course: args.with_course || null, edits: args.edits || [], current_schedule: args.current_schedule, avoid_schedules: args.avoid_schedules || [], same_courses: args.same_courses || false })
       });
       if (ok) Object.assign(body, { print_url: origin + "/print", prepared: new Date().toLocaleDateString("en-US", { timeZone: "America/Indiana/Indianapolis", year: "numeric", month: "long", day: "numeric" }) });
       if (ok && body.early_plan && !body.early_plan.error) Object.assign(body.early_plan, { print_url: body.print_url, prepared: body.prepared });
@@ -445,7 +446,7 @@ async function handle(request) {
       const unplacedTxt = up && (up.required_units || up.free_units) ? ` Not yet in a term: ${[up.required_units ? `${up.required_units} required unit(s) (${up.required.join(", ")})` : "", up.free_units ? `${up.free_units} unit(s) of the student's own choice` : ""].filter(Boolean).join(" and ")}; Core and language courses there are examples (another course meeting the same requirement works); the student should ask the Nursing director how to fit them (a summer course, transferable Ivy Tech credit, or a heavier term with the advisor's approval).` : "";
       const lateTxt = /^\s*\d+\. Planned late: /m.test(body.plan_text || "") ? " Some courses are planned later than the catalogue expects (see the 'Planned late' notes); the student should ask the advisor." : "";
       const choiceCountText = body.free_courses >= 0 && body.terms?.length ? ` ${body.terms.reduce((n,t)=>n+(t.free||0),0)} courses of the student's own choice are placed in the plan (the card's count).` : "";
-      const checkedText = body.checked_by_oracle === true ? " This plan passed an independent check of every major, minor and Core requirement, prerequisites in earlier terms, term offerings, class standing, term loads and the 35-unit total." : "";
+      const checkedText = body.checked_by_oracle !== true ? "" : body.terms?.length ? " This plan passed an independent check of every major, minor and Core requirement, prerequisites in earlier terms, term offerings, class standing, term loads and the 35-unit total." : " The course list passed an independent check of every major, minor and Core requirement and the unit count. There is no term-by-term schedule, so prerequisite order, term offerings, class standing and term loads were not checked.";
       const headline = (over ? over : upper
         ? `${body.name}${body.track ? " - " + body.track : ""}: AT MOST ${body.free_courses} elective units remaining to reach the 35-unit minimum.${choiceCountText} This is an upper limit, not an estimate: ${why}, so the real number is lower (see the notes below).${second}`
         : `${body.name}${body.track ? " - " + body.track : ""}: ${body.free_courses} elective units remaining to reach the 35-unit minimum.${choiceCountText}`).replace(`${body.name}${body.track ? " - " + body.track : ""}:`, `${body.name}${body.track ? " - " + body.track : ""}${mins}:`) + started + thesisTxt + loadTxt + fewTxt + unplacedTxt + lateTxt + tooMuch + altTxt + certTxt + checkedText;

@@ -74,7 +74,7 @@ async function tool(args) {
   return data.result;
 }
 const src = readFileSync(new URL("../web/planner-widget.js", import.meta.url), "utf8").split("\n");
-const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v60.html");
+const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v61.html");
 const from = src.findIndex(l => l.startsWith("function esc(")), to = src.findIndex(l => l.startsWith("const app = new App("));
 function formHtml(result, args) {
   const els = {}; const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, classList:{add(){},remove(){}}, addEventListener() {}, querySelectorAll: () => [] });
@@ -290,7 +290,7 @@ try {
   const dated=await rpc('tools/call',{name:'plan_major',arguments:{major:'economics-ba',math_placement:'basic',entry_year:2026}});check(/^[A-Z][a-z]+ \d{1,2}, \d{4}$/.test(dated.structuredContent?.prepared||''),'plan has no printed date');
   const resource=await rpc('resources/read',{uri:form._meta.ui.resourceUri});
   const formHash=createHash('sha256').update(resource.contents[0].text).digest('hex');
-  check(formHash==='ab32828def47d483dad8ccffa8d4d653708423d58165ecdd39ee0053e9c50bd3','resources/read form bytes changed');
+  check(formHash==='8e237d3d61f609e4c55cc621f0ebebcd2ca2a3308447d343d1f66d7bab292d37','resources/read form bytes changed');
   console.log('PASS unchanged resources/read form SHA-256:',formHash);
   const args={major:'economics-ba',entry_year:2026,math_placement:'calc',minors:['business-minor'],strategy:'balanced'};
   const first=await tool(args);check(!first.isError&&first.structuredContent.checked_by_oracle,"chat's first plan failed its checks");
@@ -473,6 +473,42 @@ try{
     historyDropped:hist?hist.name.includes("if you drop the History minor"):(ss.not_ranked||[]).some(n=>n.startsWith("History (BA)")),restNumbered:!/leave fewer classes/.test(swt)&&(!/more other majors leave/.test(swt)||/more other majors leave -?[\d.]+ or fewer classes of your choice/.test(swt)),noHistoryRefusal:!(ss.refused||[]).some(o=>o.name.startsWith("History (BA)")),
     arithmetic:rows.length>0&&rows.every(m=>{const d=Number((Number(m[1])-alone).toFixed(2));return m[2]===undefined?d===0:(m[3]==="more"?d:-d)===Number(m[2]);})};
   if(!Object.values(sconds).every(Boolean)){console.log("FAIL  switch-majors ranking, failed checks:",Object.keys(sconds).filter(k=>!sconds[k]).join(", "),"|",swt.slice(0,300));bad++;} else console.log(`PASS  switch-majors ranking accounts for all ${expected} other majors and concentrations, drops the blocking minor by name, ${swt.length} characters`);
+  // Trust round Dec 17, 2026 (ChatGPT's test report): a planner breakdown is never reported as a refusal or as a reason to drop a minor; a real conflict still is.
+  const flaky=createServer(async(q,a)=>{let body="";for await(const c of q)body+=c;const j=body?JSON.parse(body):{};
+    if(q.url==="/api/plan"&&(j.major==="psychology-ba"||j.major==="business-ba")&&(j.minors||[]).includes("history-minor")){a.writeHead(j.major==="business-ba"?504:500,{"content-type":"application/json"});a.end(JSON.stringify({error:"The planner could not solve this major."}));return;}
+    if(q.url==="/api/plan"&&j.major==="history-ba"&&(j.minors||[]).includes("history-minor")){a.writeHead(400,{"content-type":"application/json"});a.end(JSON.stringify({error:"The History minor is in the same discipline as this major."}));return;}
+    if(q.url==="/api/plan"){a.writeHead(200,{"content-type":"application/json"});a.end(JSON.stringify({free_courses:j.major==="economics-ba"?9.75:11.75,units_used:25,no_schedule_fit:false}));return;}  // canned answers: the ranking's time limit can't hide a wrong row
+    const r=await fetch(`http://127.0.0.1:${PORT}${q.url}`,{method:q.method,headers:{"content-type":"application/json"},body:body||undefined});a.writeHead(r.status,{"content-type":"application/json"});a.end(await r.text());});
+  await new Promise(r=>flaky.listen(0,"127.0.0.1",r));
+  const fl=await call("compare_programs",{rank:"majors",major:"economics-ba",minors:["history-minor"],math_placement:"basic",entry_year:2026},`http://127.0.0.1:${flaky.address().port}/api/mcp`), fs_=fl.structuredContent||{}; flaky.close();
+  const flNames=(fs_.ranked||[]).map(o=>o.name), histRow=flNames.find(n=>n.startsWith("History (BA)"));
+  const fconds={notError:!fl.isError,noFalseDrop:!flNames.some(n=>/^(Psychology|Business) \(BA\).*if you drop/.test(n)),psychNotRanked:(fs_.not_ranked||[]).some(n=>n.startsWith("Psychology (BA)")),businessNotRanked:(fs_.not_ranked||[]).some(n=>n.startsWith("Business (BA)")),
+    notRefused:!(fs_.refused||[]).some(o=>/^(Psychology|Business) \(BA\)/.test(o.name)),saidPartial:/could be counted in time, so this is not a full ranking/.test(said(fl)),
+    realConflictKept:!!histRow&&histRow.includes("if you drop the History minor"),onlyTheFailuresMissing:(fs_.not_ranked||[]).every(n=>/^(Psychology|Business) \(BA\)/.test(n))&&(fs_.ranked||[]).length>50};
+  if(!Object.values(fconds).every(Boolean)){console.log("FAIL  ranking with planner breakdowns, failed checks:",Object.keys(fconds).filter(k=>!fconds[k]).join(", "),"|",said(fl).slice(0,300));bad++;} else console.log("PASS  a planner breakdown (500, 504) is 'not counted', never 'not possible' or 'drop the minor'; the real History conflict still says to drop the minor");
+  // A plan with a course list but no term plan: the chat says what was and was not checked, the form's Print button works.
+  const heavy={major:"education-elementary-ba",track:"K-6 licensure + Mild Interventions licence (Teaching Diverse Learners)",major2:"biochemistry-ba",math_placement:"calc",entry_year:2026};
+  const hv=await call("plan_major",heavy), hb=hv.structuredContent||{};
+  if(hv.isError||hb.no_schedule_fit!==true||(hb.terms||[]).length||/term loads and the 35-unit total/.test(said(hv))||!/no term-by-term schedule, so prerequisite order, term offerings, class standing and term loads were not checked/.test(said(hv))){console.log("FAIL  a plan with no term plan still claims timing checks:",said(hv).slice(0,300));bad++;} else console.log("PASS  a plan with no term plan says only the course list was checked");
+  const strictForm=(result,args)=>{const els={},mk=()=>({innerHTML:"",hidden:false,value:"",textContent:"",onclick:null,classList:{add(){},remove(){}},addEventListener(){},querySelectorAll:()=>[]});
+    const el=id=>["cancelSelection","closeMoveError","moveInstead","moveError","moveStatus","replaceBox","replaceWith","replaceCourse","selectedCourseText"].includes(id)&&!(els.out?.innerHTML||"").includes(`id="${id}"`)?null:(els[id]??=mk());
+    const ctx={root:{querySelectorAll:()=>[],querySelector:q=>el(q.slice(1))},majors:[],document:{},renderPlan};ctx.$=id=>el(id);vm.createContext(ctx);
+    vm.runInContext(src.slice(from,to).join("\n")+"\noptions=[__r.structuredContent,__r.structuredContent]; baseArgs=__a; render();",Object.assign(ctx,{__r:result,__a:args}));return els;};
+  let printOk=false,printWhy="";try{const e=strictForm(hv,heavy);printOk=typeof e["export-plan"]?.onclick==="function"&&!e.out.innerHTML.includes('id="cancelSelection"');}catch(e){printWhy=e.message;}
+  if(!printOk){console.log("FAIL  the Print button is not connected on a plan with no term plan:",printWhy);bad++;} else console.log("PASS  the Print button works on a plan with no term plan");
+  // Term headers: bold units, flagged only when the advisor's approval or extra tuition applies (catalogue p.14).
+  const ec=await call("plan_major",{major:"economics-ba",math_placement:"basic",entry_year:2026}), eh=formHtml(ec,{major:"economics-ba",math_placement:"basic",entry_year:2026});
+  const sr=await call("plan_major",{major:"economics-ba",math_placement:"calc",entry_year:2023,next_year:4,next_term:"Winter",transfer_units:9.25,completed:"ECO 113, ECO 114, ECO 213, ECO 214, ECO 224, ECO 234, MAT 121, ENG 172, SPA 115, SPA 116, PHI 167, THS 173, HIS 167, ENG 186, COM 164, DSCI 110, MAT 217, KIP 161, ARTD 126, FY 101, HFA 096"}), sh=sr.isError?"":formHtml(sr,{major:"economics-ba",entry_year:2023});
+  const hconds={plain:/<div class="term-units"><b>4 units<\/b><\/div>/.test(eh),noOf4:!/of 4 units|\(overload\)/.test(eh+sh),seniorPlanned:!sr.isError&&(sr.structuredContent.approval_terms||[]).length>0,
+    approvalFlag:/<div class="term-units"><b>[\d.]+ units<\/b> · needs advisor approval(, extra tuition)?<\/div>/.test(sh),
+    flagsMatch:(sh.match(/· needs advisor approval/g)||[]).length===(sr.structuredContent?.approval_terms||[]).length&&(sh.match(/extra tuition<\/div>/g)||[]).length===(sr.structuredContent?.tuition_terms||[]).length,
+    noFlagsOnPlain:!/needs advisor approval|extra tuition<\/div>/.test(eh)&&(ec.structuredContent.approval_terms||[]).length===0,mayPlain:/<td data-term="May"[^>]*><div class="term-units"><b>1 unit<\/b><\/div>/.test(eh)};
+  if(!Object.values(hconds).every(Boolean)){console.log("FAIL  term headers, failed checks:",Object.keys(hconds).filter(k=>!hconds[k]).join(", "),"|",(sh.match(/<div class="term-units">.*?<\/div>/g)||[]).join(" "));bad++;} else console.log("PASS  term headers show bold units, and name advisor approval and extra tuition only where they apply");
+  // Half at Hanover: the chat, the card and the print view all come from the same plan text and carry the same headline and note.
+  const tcs="ECO 113, ECO 114, ECO 213, ECO 221, MAT 113", ta={major:"psychology-ba",minors:["economics-minor"],math_placement:"precalc",entry_year:2025,hanover_start:2026,completed:tcs,transfer_courses:tcs,transfer_units:4,next_year:2,next_term:"Fall"};
+  const tr=await call("plan_major",ta), tf=tr.isError?"":plain(formHtml(tr,ta)), risk="more than half of a major's or minor's courses taken elsewhere", need="needs at least 3 of its 6 courses taken at Hanover";
+  const tr2=await call("plan_major",{...ta,half_at_hanover:true});
+  if(tr.isError||![said(tr),tf].every(t=>t.includes(risk)&&t.includes(need))||/Nothing blocks/.test(said(tr))||tr2.isError||said(tr2).includes(risk)||!/Hanover courses added at your request/.test(said(tr2))||tr2.structuredContent.free_courses!==tr.structuredContent.free_courses-1){console.log("FAIL  half-at-Hanover warning differs between chat and card, or the on-request option failed:",said(tr).slice(0,200));bad++;} else console.log("PASS  the half-at-Hanover warning reads the same in the chat and on the card; on request the course is added");
   const nb=await call("compare_programs",{rank:"second_majors",major:"nursing-bs",math_placement:"basic",entry_year:2026});
   if(!nb.isError||!said(nb).startsWith("A second major is possible only with a Bachelor of Arts major")){console.log("FAIL  second majors for a BS major:",said(nb).slice(0,160));bad++;}
   const dbl=await call("compare_programs",{rank:"minors",major:"economics-ba",major2:"history-ba",math_placement:"basic",entry_year:2026});
@@ -488,6 +524,6 @@ server.kill();
  if(bad.length){console.log("FAIL  internal codes in notices:\n  "+bad.join("\n  "));bad.length&&bad++;process.exitCode=1;}else console.log("PASS  no internal codes in server notices");}
 // The form shows the certificate as one checkbox, which only works while the data has exactly one certificate.
 import("node:fs").then(fs=>{const n=fs.readdirSync(new URL("../data/2026-27/certificates/",import.meta.url)).filter(f=>f.endsWith(".json")).length;if(n!==1){console.log(`FAIL  ${n} certificates in the data; the form's single certificate checkbox needs a list again`);process.exitCode=1;}});
-if (!formVersionOk) { console.log("FAIL  form version is not planner-v60"); bad++; }
+if (!formVersionOk) { console.log("FAIL  form version is not planner-v61"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
 process.exit(bad ? 1 : 0);

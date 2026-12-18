@@ -1,4 +1,4 @@
-"""POST /api/plan  {major, track?, math?, major_knowledge_overlap?, multi_knowledge?, entry_year?, hs_language? ("none"|"some"|"three_plus"), minors? (up to two minor ids), certificate? (certificate id), completed? (course codes already done or in progress), transfer_units?, next_year? (1-4), next_term? (Fall|Winter|Spring), hanover_start? (fall of first Hanover term), transfer_core? (Core area codes, one per transfer unit), transfer_courses? (completed courses taken elsewhere)}  (GET with the same names as query parameters also works)."""
+"""POST /api/plan  {major, track?, math?, major_knowledge_overlap?, multi_knowledge?, entry_year?, hs_language? ("none"|"some"|"three_plus"), minors? (up to two minor ids), certificate? (certificate id), completed? (course codes already done or in progress), transfer_units?, next_year? (1-4), next_term? (Fall|Winter|Spring), hanover_start? (fall of first Hanover term), transfer_core? (Core area codes, one per transfer unit), half_at_hanover? (true: add the Hanover courses a transfer student needs for the 50 percent rule), transfer_courses? (completed courses taken elsewhere)}  (GET with the same names as query parameters also works)."""
 from http.server import BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 import json, os, sys
@@ -27,7 +27,7 @@ class handler(BaseHTTPRequestHandler):
                                 p.get("completed"), p.get("transfer_units") or 0, p.get("next_year"), p.get("next_term"),
                                 hanover_start=p.get("hanover_start"), hanover_start_term=p.get("hanover_start_term") or "Fall", transfer_core=p.get("transfer_core"), transfer_courses=p.get("transfer_courses"),
                                 major2=p.get("major2"), track2=p.get("track2"), language=p.get("language"), language_year=p.get("language_year"),
-                                study_abroad_term=p.get("study_abroad_term"), early_graduation=_bool(p.get("early_graduation"), False),
+                                study_abroad_term=p.get("study_abroad_term"), early_graduation=_bool(p.get("early_graduation"), False), half_at_hanover=_bool(p.get("half_at_hanover"), False),
                                 strategy=p.get("strategy") or "balanced", move_course=p.get("move_course"), move_term=p.get("move_term"),
                                 replace_course=p.get("replace_course"), with_course=p.get("with_course"), edits=p.get("edits"),
                                 current_schedule=p.get("current_schedule"), avoid_schedules=p.get("avoid_schedules"), same_courses=_bool(p.get("same_courses"), False))
