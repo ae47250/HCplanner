@@ -3,6 +3,13 @@
 Moved here from docs/todo.md on Dec 16, 2026, word for word. docs/todo.md now holds only what is open.
 Line numbers in the old text below may have moved since; search for the function or text instead.
 
+## Finished Dec 18, 2026 (chat round, branch claude/chat-round, pull request not yet merged)
+
+- Catalogue search: new read-only endpoint api/catalogue.py and chat tool search_catalogue. It returns the best few catalogue passages, each with its PDF page, for any rule question (pass/fail, withdrawal, repeats, overload tuition, study abroad and so on); the server instructions say to answer only from those passages and to point to the Registrar when none answers.
+- No unasked Hanover course: the server instructions say to pass half_at_hanover only after the student asks. A plan made with it now opens with the courses added at the student's request and how many classes of their own choice that used (found in the Dec 17 demo: a transfer student was told "no blockers" without being told a course had been added).
+- TR2 (8), last part: a ranking cut short because the planner did not answer now says so and asks to count the rest; "in time" is kept only for the time limit.
+- CPU, first part: see the CPU row in docs/todo.md for what is left.
+
 ## Finished Dec 17, 2026
 
 - PR #82 (form v60): a refused move or swap names the course and the term ("Can't move X to Year N Term."), gives the reason in a plain sentence, keeps the plan and has a close button (item NC: chat values outside a list now get the planner's own reason, and an error from the planner always becomes a sentence). compare_programs ranks every minor, every second major, or every other major for a student thinking of switching (item RM): best first, a minor or second major that blocks a switch is dropped and named, upper limits listed apart, partial rankings said to be partial. Attack-reviewed twice. HanoverGuide PR #28: the Guide chat calls it once instead of planning each option. Vercel firewall rule "HCplanner rankings cap": 10 rankings a minute per source.

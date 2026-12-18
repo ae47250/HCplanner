@@ -57,10 +57,11 @@ const CASES = [
 const server = spawn(process.env.PYTHON || "python3", ["-c", `
 import sys; sys.path.insert(0, "api")
 from http.server import ThreadingHTTPServer
-import plan, majors, requirements
+import plan, majors, requirements, catalogue
 class R(plan.handler):
     def do_GET(self):
         if self.path.startswith("/api/requirements"): return requirements.handler.do_GET(self)
+        if self.path.startswith("/api/catalogue"): return catalogue.handler.do_GET(self)
         return majors.handler.do_GET(self) if self.path.startswith("/api/majors") else plan.handler.do_GET(self)
 ThreadingHTTPServer(("127.0.0.1", ${PORT}), R).serve_forever()`], { env: { ...process.env, PYTHONHASHSEED: "0" }, stdio: "ignore" });
 for (let i = 0; i < 50; i++) { try { await fetch(`http://127.0.0.1:${PORT}/api/majors`); break; } catch { await new Promise(r => setTimeout(r, 200)); } }
@@ -455,7 +456,7 @@ try{
   if(typeof said(locked)!=="string"||said(locked)!=="Authentication Required"){console.log("FAIL  an error object did not become a sentence:",JSON.stringify(locked).slice(0,200));bad++;} else console.log("PASS  an error object from the planner becomes a sentence");
   const rank=await call("compare_programs",{rank:"minors",major:"economics-ba",math_placement:"basic",entry_year:2026}), sc=rank.structuredContent||{};
   const conds={notError:!rank.isError,short:said(rank).length<=2000,fiveRanked:sc.ranked?.length>=5,all46:(sc.ranked?.length+sc.refused?.length+sc.not_ranked?.length)===46,
-    partialSaid:!sc.not_ranked?.length||/could be counted in time, so this is not a full ranking/.test(said(rank)),econRefused:!!sc.refused?.some(o=>o.name==="Economics minor"&&/same discipline/.test(o.reason)),
+    partialSaid:!sc.not_ranked?.length||(sc.not_ranked_no_answer?.length?/could not be counted \(the planner did not answer for them\); ask again to count the rest/:/could be counted in time, so this is not a full ranking/).test(said(rank)),econRefused:!!sc.refused?.some(o=>o.name==="Economics minor"&&/same discipline/.test(o.reason)),
     bestFirst:!!sc.ranked?.filter(o=>!o.at_most).every((o,i,a)=>!i||a[i-1].free_courses>=o.free_courses),upperLast:((n)=>n<0||sc.ranked.slice(n).every(o=>o.at_most))(sc.ranked?.findIndex(o=>o.at_most)??-1),
     termPlan:!!sc.ranked?.every(o=>["checked","no fit","not checked"].includes(o.term_plan)),reasonShown:/Economics minor\. The Economics minor is in the same discipline/.test(said(rank))};
   const okRank=Object.values(conds).every(Boolean);
@@ -469,7 +470,7 @@ try{
   const hist=(ss.ranked||[]).find(o=>o.name.startsWith("History (BA)"));
   const alone=ss.programs_alone_free, rows=[...swt.matchAll(/^- (-?[\d.]+) classes of your choice left, (?:([\d.]+) (more|fewer) than|the same as) Business \(BA\), Finance:/gm)];
   const sconds={notError:!sw.isError,short:swt.length<=2000,all:names.length===expected,ownTracks:names.includes("Business (BA), Analytics")&&!names.some(n=>n.startsWith("Business (BA), Finance")),nursing:names.some(n=>n.startsWith("Nursing")),
-    header:ss.not_ranked?.length?/could be counted in time, so this is not a full ranking/.test(swt):/if you switched from Business \(BA\), Finance, which leaves/.test(swt),
+    header:ss.not_ranked?.length?(ss.not_ranked_no_answer?.length?/could not be counted \(the planner did not answer for them\); ask again to count the rest/:/could be counted in time, so this is not a full ranking/).test(swt):/if you switched from Business \(BA\), Finance, which leaves/.test(swt),
     historyDropped:hist?hist.name.includes("if you drop the History minor"):(ss.not_ranked||[]).some(n=>n.startsWith("History (BA)")),restNumbered:!/leave fewer classes/.test(swt)&&(!/more other majors leave/.test(swt)||/more other majors leave -?[\d.]+ or fewer classes of your choice/.test(swt)),noHistoryRefusal:!(ss.refused||[]).some(o=>o.name.startsWith("History (BA)")),
     arithmetic:rows.length>0&&rows.every(m=>{const d=Number((Number(m[1])-alone).toFixed(2));return m[2]===undefined?d===0:(m[3]==="more"?d:-d)===Number(m[2]);})};
   if(!Object.values(sconds).every(Boolean)){console.log("FAIL  switch-majors ranking, failed checks:",Object.keys(sconds).filter(k=>!sconds[k]).join(", "),"|",swt.slice(0,300));bad++;} else console.log(`PASS  switch-majors ranking accounts for all ${expected} other majors and concentrations, drops the blocking minor by name, ${swt.length} characters`);
@@ -483,7 +484,7 @@ try{
   const fl=await call("compare_programs",{rank:"majors",major:"economics-ba",minors:["history-minor"],math_placement:"basic",entry_year:2026},`http://127.0.0.1:${flaky.address().port}/api/mcp`), fs_=fl.structuredContent||{}; flaky.close();
   const flNames=(fs_.ranked||[]).map(o=>o.name), histRow=flNames.find(n=>n.startsWith("History (BA)"));
   const fconds={notError:!fl.isError,noFalseDrop:!flNames.some(n=>/^(Psychology|Business) \(BA\).*if you drop/.test(n)),psychNotRanked:(fs_.not_ranked||[]).some(n=>n.startsWith("Psychology (BA)")),businessNotRanked:(fs_.not_ranked||[]).some(n=>n.startsWith("Business (BA)")),
-    notRefused:!(fs_.refused||[]).some(o=>/^(Psychology|Business) \(BA\)/.test(o.name)),saidPartial:/could be counted in time, so this is not a full ranking/.test(said(fl)),
+    notRefused:!(fs_.refused||[]).some(o=>/^(Psychology|Business) \(BA\)/.test(o.name)),saidPartial:/could be counted, so this is not a full ranking: \d+ could not be counted \(the planner did not answer for them\); ask again to count the rest\./.test(said(fl))&&!/in time/.test(said(fl)),
     realConflictKept:!!histRow&&histRow.includes("if you drop the History minor"),onlyTheFailuresMissing:(fs_.not_ranked||[]).every(n=>/^(Psychology|Business) \(BA\)/.test(n))&&(fs_.ranked||[]).length>50};
   if(!Object.values(fconds).every(Boolean)){console.log("FAIL  ranking with planner breakdowns, failed checks:",Object.keys(fconds).filter(k=>!fconds[k]).join(", "),"|",said(fl).slice(0,300));bad++;} else console.log("PASS  a planner breakdown (500, 504) is 'not counted', never 'not possible' or 'drop the minor'; the real History conflict still says to drop the minor");
   // A plan with a course list but no term plan: the chat says what was and was not checked, the form's Print button works.
@@ -516,10 +517,94 @@ try{
   const two=await call("compare_programs",{rank:"minors",major:"economics-ba",minors:["history-minor","art-history-minor"],math_placement:"basic",entry_year:2026});
   if(!two.isError||!said(two).startsWith("You already have two minors")){console.log("FAIL  two minors were not stopped:",said(two));bad++;}
 }catch(e){console.log('FAIL Dec 17 chat round:',e.message);bad++;}
+// Dec 18, 2026 chat round. Judging rules, written before the first run:
+//   j. search_catalogue returns, for each question, a passage holding the catalogue's own rule sentence with the PDF page that prints it,
+//      the passage text is copied from that page, and the whole reply is at most 2,000 characters; a question with no match says so;
+//   k. a plan made with half_at_hanover names the added Hanover course and the classes of the student's own choice it used in the reply's
+//      first sentence, and the server instructions hold the rule that the chat sets half_at_hanover only when the student asks;
+//   l. a ranking cut short by the time limit says "in time" and nothing about the planner not answering; one cut short by failures is case 3b above;
+//   m. a second identical ranking makes no planner call and gives the same answer; a different student's ranking does call the planner.
+try{
+  const call=async(name,args,url=`http://127.0.0.1:${PORT}/api/mcp`,method="tools/call")=>{const req=new Request(url,{method:"POST",headers:{"content-type":"application/json",accept:"application/json, text/event-stream"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params:method==="tools/call"?{name,arguments:args}:args})});const raw=await (await POST(req)).text();const d=raw.split("\n").filter(l=>l.startsWith("data: ")).map(l=>JSON.parse(l.slice(6))).find(x=>x.result||x.error)||JSON.parse(raw);return d.result||{isError:true,content:[{type:"text",text:"protocol error: "+JSON.stringify(d.error)}]};};
+  const said=r=>r.content?.[0]?.text||"", flat=x=>String(x).replace(/\s+/g," ");
+  const pages=Object.fromEntries(JSON.parse(readFileSync(new URL("../data/2026-27/catalogue-2026-27.json",import.meta.url),"utf8")).pages.map(p=>[p.pdf_page,flat(p.raw_text)]));
+  const QUESTIONS=[["Can I take a course pass/fail?",15,"Pass-fail option. Juniors and seniors may select up to one elective course unit in the Fall and Winter Terms"],
+    ["What's the deadline to withdraw?",15,"Withdrawal from one course. Students wishing to withdraw from a single course may do so without academic penalty"],
+    ["Can I repeat a course?",15,"Repeating courses. Students may repeat courses provided they obtain the approval of their advisor."],
+    ["How much is an overload?",208,"will be charged at a rate $5,137 per unit for the additional units."],
+    ["What are the study-abroad rules?",183,"Study abroad programs are coordinated through the Study Abroad Office"],
+    ["Can I audit a course?",15,"Auditing courses. AA course which is audited receives no credit"],
+    ["How do semester hours from another college convert to Hanover units?",14,"3, 4, or 5 semester hours course = 1 Hanover unit"],
+    ["What happens if my GPA puts me on academic probation?",20,"Academic Probation. At the end of any given regular enrollment period, a student will automatically be placed on academic probation"]];
+  let catOk=true;
+  for(const [q,page,rule] of QUESTIONS){
+    // two steps since the Dec 18 fix round: the rule is in the best passage, or its page is listed and read_catalogue_page gives the rule
+    const r=await call("search_catalogue",{question:q}), t=said(r), ps=r.structuredContent?.passages||[], listed=[...ps,...(r.structuredContent?.headings||[])].some(h=>h.page===page);
+    const inBest=ps.some(p=>p.page===page&&flat(p.text).includes(rule)), read=!inBest&&listed?await call("read_catalogue_page",{page}):null, hit=inBest||(!!read&&!read.isError&&flat(said(read)).includes(rule));
+    const copied=ps.every(p=>pages[p.page].includes(flat(p.text.replace(/ \.\.\.$/,""))));
+    const ok=!r.isError&&hit&&t.includes(`PDF page ${page}`)&&t.length<=1900&&pages[page].includes(rule)&&copied;
+    if(!ok)catOk=false;
+    console.log(`${ok?"PASS":"FAIL"}  search_catalogue "${q}": ${inBest?`rule in the best passage, PDF page ${page}`:hit?`page ${page} listed, rule found by read_catalogue_page`:"rule NOT found"}, ${t.length} characters${copied?"":", the passage is not copied from its page"}`);
+  }
+  const none=await call("search_catalogue",{question:"zyxwv qqqqq"});
+  if(none.isError||said(none)!=="No passage in the 2026-27 catalogue shares a word with this question. Ask the Registrar (registrar@hanover.edu)."){console.log("FAIL  search_catalogue with no match:",said(none));catOk=false;}
+  const init=await call("",{protocolVersion:"2025-06-18",capabilities:{},clientInfo:{name:"check",version:"1"}},undefined,"initialize");
+  if(!init.instructions?.includes("call search_catalogue. If its best passage does not clearly answer the question, call read_catalogue_page")||!init.instructions.includes("Answer only from what you read, quoting the PDF page")||!init.instructions.includes("point the student to the Registrar's Office")){console.log("FAIL  server instructions lack the catalogue-search rule");catOk=false;}
+  // every benchmark question through the real tool: the whole reply, heading included, stays within 1,900 characters
+  let longest=[0,""];
+  const heldout=JSON.parse(readFileSync(new URL("./catalogue_heldout.json",import.meta.url),"utf8")).questions;
+  for(const {q} of JSON.parse(readFileSync(new URL("./catalogue_benchmark.json",import.meta.url),"utf8")).questions.concat(heldout,[{q:"When does each term start and end, with drop/add dates, withdrawal deadlines and grades due?"}])){const n=said(await call("search_catalogue",{question:q})).length;if(n>longest[0])longest=[n,q];}
+  if(longest[0]>1900){console.log(`FAIL  search_catalogue reply of ${longest[0]} characters for "${longest[1]}", over 1,900`);catOk=false;} else console.log(`PASS  longest search_catalogue reply: ${longest[0]} characters ("${longest[1]}")`);
+  if(!init.instructions.includes("then say plainly that the Registrar or the advisor decides it from the student's record")){console.log("FAIL  server instructions lack the own-case rule");catOk=false;}
+  // read_catalogue_page: a page's whole text; a page outside the catalogue is refused with the valid range
+  const p15=await call("read_catalogue_page",{page:15}), lens=[];
+  for(const n of [1,15,183,226])lens.push(said(await call("read_catalogue_page",{page:n})).length);
+  const refusals=await Promise.all([0,227,"x"].map(n=>call("read_catalogue_page",{page:n})));
+  if(p15.isError||!flat(said(p15)).includes("Repeating courses. Students may repeat courses provided they obtain the approval of their advisor.")||!refusals.every(r=>r.isError&&/Give a PDF page from 1 to 226\.$/.test(said(r)))){console.log("FAIL  read_catalogue_page text or refusal:",said(refusals[0]));catOk=false;}
+  else console.log(`PASS  read_catalogue_page returns whole pages (${lens.join(", ")} characters for pages 1, 15, 183, 226) and refuses pages 0, 227 and "x" with the valid range`);
+  if(catOk)console.log("PASS  search_catalogue: the rule and its page for all 8 questions, a plain no-match answer, and the rule in the server instructions"); else bad++;
+  // k: half at Hanover, asked for
+  const tcs="ECO 113, ECO 114, ECO 213, ECO 221, MAT 113", ta={major:"psychology-ba",minors:["economics-minor"],math_placement:"precalc",entry_year:2025,hanover_start:2026,completed:tcs,transfer_courses:tcs,transfer_units:4,next_year:2,next_term:"Fall"};
+  const [h0,h1]=[await call("plan_major",ta),await call("plan_major",{...ta,half_at_hanover:true})], first=said(h1).split(/(?<=\.) /)[0];
+  const used=h0.structuredContent?.free_courses-h1.structuredContent?.free_courses;
+  const kconds={plans:!h0.isError&&!h1.isError,names:first.startsWith("At the student's request, this plan adds ECO 234 at Hanover"),count:used===1&&first.includes("that uses 1 class of the student's own choice"),
+    plain:!/At the student's request/.test(said(h0)),rule:init.instructions.includes("Pass half_at_hanover only after the student asks to add the Hanover course or courses they need")};
+  if(!Object.values(kconds).every(Boolean)){console.log("FAIL  half-at-Hanover first sentence, failed checks:",Object.keys(kconds).filter(k=>!kconds[k]).join(", "),"|",first);bad++;} else console.log(`PASS  the first sentence names the added course and what it used: ${first}`);
+  // k2: a transfer student whose plan already meets the 50 percent rule: no course was added, and the reply says so (Dec 18 review)
+  const tb={major:"economics-ba",math_placement:"basic",entry_year:2025,hanover_start:2026,completed:"ECO 113, MAT 113",transfer_courses:"ECO 113, MAT 113",transfer_units:3,next_year:2,next_term:"Fall"};
+  const [g0,g1]=[await call("plan_major",tb),await call("plan_major",{...tb,half_at_hanover:true})], gfirst=said(g1).split(/(?<=\.) /)[0];
+  if(g0.isError||g1.isError||g0.structuredContent.free_courses!==g1.structuredContent.free_courses||gfirst!=="No Hanover course had to be added: this plan already meets the rule that half of each major's and minor's courses are taken at Hanover."||/could not count|this plan adds/.test(said(g1))){console.log("FAIL  half-at-Hanover with nothing to add:",gfirst);bad++;} else console.log(`PASS  nothing had to be added, and the reply says so (${g1.structuredContent.free_courses} elective units either way)`);
+  // n: the One Year Early result is in the reply text, which is all the Guide's chat sees (Dec 18 owner request)
+  const early=async extra=>{const r=await call("plan_major",{major:"economics-ba",math_placement:"precalc",entry_year:2026,early_graduation:true,...extra});return [r,said(r),r.structuredContent?.early_plan];};
+  const [e1,e1t,e1p]=await early({transfer_units:8}), [e2,e2t,e2p]=await early({});
+  const head1=e1t.slice(0,e1t.indexOf("\n\n")), head2=e2t.slice(0,e2t.indexOf("\n\n")), lastTerm=e1p?.terms?.at(-1);
+  const nconds={possible:!e1.isError&&!!e1p&&!e1p.error&&head1.includes(`One year early: possible, finishing ${lastTerm?.kind==="Spring/May"?"May":lastTerm?.kind} ${lastTerm?.calendar}`),
+    approval:(e1p?.approval_terms||[]).every(x=>head1.includes(x))&&head1.includes((e1p?.approval_terms||[]).length?"the advisor's approval for a heavier load":"no term needs the advisor's approval"),
+    tuition:(e1p?.tuition_terms||[]).length?(e1p.tuition_terms.every(x=>head1.includes(x))&&head1.includes("extra tuition in")):head1.includes("no extra tuition"),
+    refused:!e2.isError&&!!e2p?.error&&head2.includes(`One year early: not possible. ${e2p.error}`)};
+  if(!Object.values(nconds).every(Boolean)){console.log("FAIL  One Year Early in the reply text, failed checks:",Object.keys(nconds).filter(k=>!nconds[k]).join(", "),"|",head1.slice(-400),"|",head2.slice(-300));bad++;}
+  else console.log(`PASS  One Year Early is in the reply text: "${head1.match(/One year early:.*?left\./)[0]}" and "${head2.match(/One year early: not possible\..*?(?= This plan passed|$)/)[0]}"`);
+  // l and m: canned planner answers, counted; the clock can be moved forward to reach the ranking's time limit
+  let hits=0, jump=null;
+  const canned=createServer(async(q,a)=>{let body="";for await(const c of q)body+=c;const j=body?JSON.parse(body):{};
+    if(q.url==="/api/plan"){hits++;if(jump&&(j.minors||[]).length)jump();a.writeHead(200,{"content-type":"application/json"});a.end(JSON.stringify({free_courses:(j.minors||[]).length?11.75:13.75,units_used:25,no_schedule_fit:false}));return;}
+    const r=await fetch(`http://127.0.0.1:${PORT}${q.url}`);a.writeHead(r.status,{"content-type":"application/json"});a.end(await r.text());});
+  await new Promise(r=>canned.listen(0,"127.0.0.1",r));
+  const url=`http://127.0.0.1:${canned.address().port}/api/mcp`, student={rank:"minors",major:"economics-ba",math_placement:"basic",entry_year:2026};
+  const r1=await call("compare_programs",student,url), n1=hits; const r2=await call("compare_programs",student,url), n2=hits-n1;
+  const r3=await call("compare_programs",{...student,math_placement:"calc"},url), n3=hits-n1-n2;
+  const realNow=Date.now; jump=()=>{Date.now=()=>realNow()+36000;jump=null;};  // from the first minor's count on, the ranking has 2 seconds left
+  let r4; try{r4=await call("compare_programs",{...student,entry_year:2027},url);}finally{Date.now=realNow;}
+  const r5n=hits; await call("compare_programs",{...student,entry_year:2027},url); const n5=hits-r5n; canned.close();
+  const mconds={first:!r1.isError&&n1>40,noCalls:n2===0,same:said(r2)===said(r1),other:n3>40,timeSaid:/could be counted in time, so this is not a full ranking\. /.test(said(r4))&&!/did not answer/.test(said(r4))&&(r4.structuredContent?.not_ranked||[]).length>0&&!(r4.structuredContent?.not_ranked_no_answer||[]).length,
+    partialNotKept:n5>0};
+  if(!Object.values(mconds).every(Boolean)){console.log("FAIL  ranking cache and time wording, failed checks:",Object.keys(mconds).filter(k=>!mconds[k]).join(", "),"|",{n1,n2,n3,n5},said(r4).slice(0,200));bad++;}
+  else console.log(`PASS  a repeated ranking makes 0 planner calls (first ${n1}, another student ${n3}); a ranking stopped by the time limit says "in time" and is not kept (${n5} calls when asked again)`);
+}catch(e){console.log('FAIL Dec 18 chat round:',e.message);bad++;}
 server.kill();
 // Owner rule Dec 17, 2026: notices a student or the chat can see contain no internal codes (field names such as transfer_units, or term codes such as 3:Fall).
 {const fs=await import("node:fs");const bad=[];
- for(const f of ["api/_common.py","api/plan.py","api/requirements.py"])for(const m of fs.readFileSync(new URL("../"+f,import.meta.url),"utf8").matchAll(/"error":\s*f?"([^"]*)"/g))
+ for(const f of ["api/_common.py","api/plan.py","api/requirements.py","api/catalogue.py"])for(const m of fs.readFileSync(new URL("../"+f,import.meta.url),"utf8").matchAll(/"error":\s*f?"([^"]*)"/g))
   if(/\b[a-z]+_[a-z_]+\b|\b\d:(?:Fall|Winter|Spring)\b/.test(m[1].replace(/\{[^}]*\}/g,"")))bad.push(`${f}: ${m[1].slice(0,80)}`);
  if(bad.length){console.log("FAIL  internal codes in notices:\n  "+bad.join("\n  "));bad.length&&bad++;process.exitCode=1;}else console.log("PASS  no internal codes in server notices");}
 // The form shows the certificate as one checkbox, which only works while the data has exactly one certificate.

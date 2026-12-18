@@ -1,4 +1,4 @@
-"""POST /api/plan  {major, track?, math?, major_knowledge_overlap?, multi_knowledge?, entry_year?, hs_language? ("none"|"some"|"three_plus"), minors? (up to two minor ids), certificate? (certificate id), completed? (course codes already done or in progress), transfer_units?, next_year? (1-4), next_term? (Fall|Winter|Spring), hanover_start? (fall of first Hanover term), transfer_core? (Core area codes, one per transfer unit), half_at_hanover? (true: add the Hanover courses a transfer student needs for the 50 percent rule), transfer_courses? (completed courses taken elsewhere)}  (GET with the same names as query parameters also works)."""
+"""POST /api/plan  {major, track?, math?, major_knowledge_overlap?, multi_knowledge?, entry_year?, hs_language? ("none"|"some"|"three_plus"), minors? (up to two minor ids), certificate? (certificate id), completed? (course codes already done or in progress), transfer_units?, next_year? (1-4), next_term? (Fall|Winter|Spring), hanover_start? (fall of first Hanover term), transfer_core? (Core area codes, one per transfer unit), half_at_hanover? (true: add the Hanover courses a transfer student needs for the 50 percent rule), transfer_courses? (completed courses taken elsewhere), numbers_only? (true: free courses, units and fit only; the advisor note's other-reading number is left out)}  (GET with the same names as query parameters also works)."""
 from http.server import BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 import json, os, sys
@@ -30,7 +30,8 @@ class handler(BaseHTTPRequestHandler):
                                 study_abroad_term=p.get("study_abroad_term"), early_graduation=_bool(p.get("early_graduation"), False), half_at_hanover=_bool(p.get("half_at_hanover"), False),
                                 strategy=p.get("strategy") or "balanced", move_course=p.get("move_course"), move_term=p.get("move_term"),
                                 replace_course=p.get("replace_course"), with_course=p.get("with_course"), edits=p.get("edits"),
-                                current_schedule=p.get("current_schedule"), avoid_schedules=p.get("avoid_schedules"), same_courses=_bool(p.get("same_courses"), False))
+                                current_schedule=p.get("current_schedule"), avoid_schedules=p.get("avoid_schedules"), same_courses=_bool(p.get("same_courses"), False),
+                                _inner=_bool(p.get("numbers_only"), False) and _bool(p.get("major_knowledge_overlap"), True))  # numbers_only (rankings): skip the cautious-reading run that only words an advisor note
         self._send(status, body)
 
     def do_GET(self):
