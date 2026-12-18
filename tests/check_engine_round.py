@@ -150,5 +150,28 @@ check("no 'Declare minors' note without a minor", "Declare each minor" not in b0
 st, b = run_plan("economics-ba", math="precalc", minors=["art-minor"])
 check("'Declare minors' note with a minor", st == 200 and "Declare each minor" in b["plan_text"])
 
+# final round (Dec 18, 2026): a May-only course is not left to the final May (no second chance if it does not run) when an earlier May fits
+for m, math in (("sustainability-studies-ba", "basic"), ("economics-ba", "precalc")):
+    st, b = run_plan(m, math=math)
+    check(f"{m} ({math}): ECO 224 (runs in May only) in an earlier May, not Year 4 May", st == 200 and b["checked_by_oracle"] and len(where(b, "ECO 224")) == 1 and where(b, "ECO 224")[0] in ("1:Spring/May", "2:Spring/May", "3:Spring/May"), where(b, "ECO 224"))
+st, b = run_plan("sustainability-studies-ba", math="basic", strategy="early", transfer_units=4)
+check("One Year Early Sustainability Studies: ECO 224 in May of Year 1 or 2, not the final May", st == 200 and where(b, "ECO 224") and where(b, "ECO 224")[0] in ("1:Spring/May", "2:Spring/May"), (st, where(b, "ECO 224"), b.get("error")))
+
+# final round: the heavier-load retry gets only what is left of the 45 seconds, so one request never passes Vercel's 60
+import _common, types
+real_run, real_time, clock, calls = _common.subprocess.run, _common.time.time, [0.0], []
+def fake_run(cmd, **k):  # each engine run "takes" 40 seconds and asks for the retry
+    calls.append((k.get("timeout"), float(next(x for x in cmd if x.startswith("--budget="))[9:])))
+    json.dump({"no_schedule_fit": True}, open(next(x for x in cmd if x.startswith("--plan-json="))[12:], "w"))
+    clock[0] += jump
+    return types.SimpleNamespace(returncode=0, stderr="OVERLOAD-ROOM-RETRY", stdout="")
+try:
+    _common.subprocess.run, _common.time.time = fake_run, lambda: clock[0]
+    jump = 40; st1, b1 = run_plan("economics-ba", math="precalc"); retry1 = list(calls)
+    calls.clear(); jump = 46; st2, b2 = run_plan("economics-ba", math="precalc"); retry2 = list(calls)
+finally: _common.subprocess.run, _common.time.time = real_run, real_time
+check("the retry after 40 seconds gets at most the 5 seconds left", len(retry1) == 2 and retry1[1][0] <= 5 and retry1[1][1] <= 4.5, retry1)
+check("no retry once the 45 seconds are used: the planner's time-out text", len(retry2) == 1 and st2 == 504 and "45-second request budget" in b2["error"], (retry2, st2, b2.get("error")))
+
 print(f"\n{'PASS' if not bad else 'FAIL'}: engine round, {bad} failure(s)")
 sys.exit(1 if bad else 0)

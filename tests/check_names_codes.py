@@ -71,9 +71,29 @@ for q, want in [("Nursing minor", "Hanover has no Nursing minor. Nursing is offe
 check(resolve_program("Psychology (BS)").get("id") == "psychology-bs", "A: Psychology (BS)")
 # reviewer fixes (Dec 18, 2026): a part of a name that fits majors and minors asks which; close names start with the same letters;
 # a name that fits only without the degree says what exists
-for q in ["Environmental", "Bio", "Kinesiology"]:
+for q in ["Environmental"]:
     r = resolve_program(q)
     check("id" not in r and "Say which" in r["error"] and any(c.endswith("-minor") for c in r["choices"]) and any(not c.endswith("-minor") for c in r["choices"]), f"A: '{q}' should list majors and minors, gave {r}")
+# nicknames (data/2026-27/program-aliases.json, final round Dec 18, 2026): "Bio" and "Kinesiology" are nicknames now (they listed
+# Biochemistry and the minors before); each nickname gives exactly what its full name gives, in every field and with every degree
+AL = json.load(open("data/2026-27/program-aliases.json"))["aliases"]
+names = {m["name"].split(" (")[0] for m in MAJ} | minor_names
+check(all(n in names for v in AL.values() for n in v), f"A: a nickname names a program not in data/2026-27: {[n for v in AL.values() for n in v if n not in names]}")
+for nick, full in [*AL.items(), ("Bio", ["Biology"]), ("Kinesiology", ["Kinesiology and Integrative Physiology"]), ("POLI SCI", ["Political Science"])]:
+    if len(full) > 1: continue
+    for suffix, want in [("", None), ("", "major"), ("", "minor"), (" major", None), (" minor", None), (" BA", None), (" (BS)", None)]:
+        a, b = resolve_program(nick + suffix, want), resolve_program(full[0] + suffix, want)
+        check(a.get("id") == b.get("id") and a.get("choices") == b.get("choices"), f"A: nickname '{nick}{suffix}' ({want}) gave {a}, '{full[0]}{suffix}' gives {b}")
+check("Biochemistry" not in resolve_program("bio")["error"] and resolve_program("bio", "minor").get("id") == "biology-minor", f"A: 'bio' gave {resolve_program('bio')}")
+check(resolve_program("comp sci")["choices"] == ["computer-science-ba", "computer-science-bs"] and "Say which" in resolve_program("comp sci")["error"], f"A: 'comp sci' gave {resolve_program('comp sci')}")
+check(resolve_program("poli sci").get("id") == "political-science-ba", f"A: 'poli sci' gave {resolve_program('poli sci')}")
+check(resolve_program("stats major")["error"] == "There is no Statistics major. Hanover has a Statistics minor.", f"A: 'stats major' gave {resolve_program('stats major')}")
+edu = ["education-elementary-ba", "education-secondary-ba", "education-studies-ba", "education-minor"]
+for q, want, ids in [("ed", None, edu), ("education", None, edu), ("ed major", None, edu[:3]), ("Education", "major", edu[:3])]:
+    r = resolve_program(q, want)
+    check("id" not in r and r["choices"] == ids and "Say which" in r["error"], f"A: '{q}' ({want}) should list {ids}, gave {r}")
+check(resolve_program("ed minor").get("id") == "education-minor" and resolve_program("education", "minor").get("id") == "education-minor", "A: 'ed minor' is not the Education minor")
+check("none of them is a BS" in resolve_program("ed BS")["error"], f"A: 'ed BS' gave {resolve_program('ed BS')}")
 check("Theological Studies (BA)" in resolve_program("Theology").get("error", ""), f"A: Theology gave {resolve_program('Theology')}")
 check(resolve_program("Math BS").get("error") == "Hanover has no Mathematics (BS). Mathematics is offered only as Mathematics (BA).", f"A: Math BS gave {resolve_program('Math BS')}")
 check("Close names: Economics (BA)" in resolve_program("Econmics", "major").get("error", ""), "A: a misspelling lists no close choices")
@@ -150,7 +170,11 @@ check('ep.unknown ? ` One year early: not known. ' in route, "E: the chat reply 
 for phrase in ["(balanced, unless the student asked for Explore or the One Year Early plan)", "once rule 1's three details are given, call plan_major with strategy \"early\"",
                "otherwise give the catalogue rule (35 units, p.7) and ask for them", "the One Year Early plan as strategy \"early\", or a side-by-side one-year-early comparison as early_graduation",
                "strategy \"early\" shows the One Year Early plan itself; early_graduation only adds the side-by-side one-year-early comparison",
-               "say HCplanner has no record of it in the 2026-27 catalogue and ask the student to check the code"]:
+               "say HCplanner has no record of it in the 2026-27 catalogue and ask the student to check the code",
+               # final round (Dec 18, 2026): "graduate a year early with no AP credit" gets the 35-unit rule and what it takes, in the chat, then the plan
+               "A question about finishing in three years is answered by rule 9 in the chat, not by sending the student to the form",
+               "When the student says they have no AP, transfer or other accepted credit, also say that 35 units in three years from Hanover courses alone needs overloads in most terms and usually summer or other accepted credit",
+               "never call it impossible and never give a three-year unit number of your own", "give its answer as it stands and say the Registrar confirms it"]:
     check(phrase in route, f"G: server instructions lack: {phrase}")
 
 for x in bad[:60]: print("FAIL", x)
