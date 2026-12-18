@@ -75,7 +75,7 @@ async function tool(args) {
   return data.result;
 }
 const src = readFileSync(new URL("../web/planner-widget.js", import.meta.url), "utf8").split("\n");
-const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v61.html");
+const formVersionOk = readFileSync(new URL("../app/api/mcp/route.js", import.meta.url), "utf8").includes("planner-v63.html");
 const from = src.findIndex(l => l.startsWith("function esc(")), to = src.findIndex(l => l.startsWith("const app = new App("));
 function formHtml(result, args) {
   const els = {}; const el = id => (els[id] ??= { innerHTML: "", hidden: false, value: "", onclick: null, classList:{add(){},remove(){}}, addEventListener() {}, querySelectorAll: () => [] });
@@ -203,10 +203,10 @@ let econOk = false, econDetail = "first plan missing";
 if (econFirst?.checked_by_oracle && econFirst.terms?.length) {
   const majorCodes = new Set((econFirst.programs||[]).filter(p=>["M1","M2"].includes(p.role)).flatMap(p=>p.groups||[]).flatMap(g=>g.courses||[]));
   // Owner decision Dec 17, 2026: each plan choice states one difference; the Balanced choice states its Year 1 major and minor units.
-  const yearOne = econFirst.terms.filter(t=>t.year===1).flatMap(t=>t.courses).map(c=>c.replace(/ \(\d+\/\d+\)$/,"")).filter(c=>majorCodes.has(c)).reduce((n,c)=>n+(econFirst.course_units?.[c]??1),0);
+  const yearOne = econFirst.terms.filter(t=>t.year===1||(t.year===2&&t.kind!=="Spring/May")).flatMap(t=>t.courses).map(c=>c.replace(/ \(\d+\/\d+\)$/,"")).filter(c=>majorCodes.has(c)).reduce((n,c)=>n+(econFirst.course_units?.[c]??1),0);
   const card = formHtml({structuredContent:econFirst},econArgs);
-  if (!card.includes(`Steady pace: ${yearOne} major and minor units in Year 1.`) || /Year 2: /.test(card.slice(card.indexOf('class="options"'),card.indexOf('class="document"')))) {console.log("FAIL  Balanced choice does not state its Year 1 major and minor units, or still lists every year");bad++;}
-  else console.log(`PASS  Balanced choice states ${yearOne} major and minor units in Year 1 and nothing more`);
+  if (!card.includes(`Steady pace: ${yearOne} major and minor units by Year 2 Winter.`) || /Year 2: /.test(card.slice(card.indexOf('class="options"'),card.indexOf('class="document"')))) {console.log("FAIL  Balanced choice does not state its major and minor units by Year 2 Winter, or still lists every year");bad++;}
+  else console.log(`PASS  Balanced choice states ${yearOne} major and minor units by Year 2 Winter and nothing more`);
   const secondResult = await tool({...econArgs,avoid_schedules:[signature(econFirst)]}), second = secondResult?.structuredContent;
   econDetail = `second: ${second?.error||courseSet(second)}`;
   if (!secondResult?.isError && second?.checked_by_oracle && courseSet(second)!==courseSet(econFirst)) {
@@ -291,7 +291,7 @@ try {
   const dated=await rpc('tools/call',{name:'plan_major',arguments:{major:'economics-ba',math_placement:'basic',entry_year:2026}});check(/^[A-Z][a-z]+ \d{1,2}, \d{4}$/.test(dated.structuredContent?.prepared||''),'plan has no printed date');
   const resource=await rpc('resources/read',{uri:form._meta.ui.resourceUri});
   const formHash=createHash('sha256').update(resource.contents[0].text).digest('hex');
-  check(formHash==='4304f2331e61976794f651ff2975971e88729cd285b3e1dabc5d4813a79a8b27','resources/read form bytes changed');
+  check(formHash==='90217c1c160afa34782da792e7ed6a2335fc15446c9d9f6fea9ee6ad19638ba5','resources/read form bytes changed');
   console.log('PASS unchanged resources/read form SHA-256:',formHash);
   const args={major:'economics-ba',entry_year:2026,math_placement:'calc',minors:['business-minor'],strategy:'balanced'};
   const first=await tool(args);check(!first.isError&&first.structuredContent.checked_by_oracle,"chat's first plan failed its checks");
@@ -365,7 +365,7 @@ try {
   checkScreen();
   // Equal-count boundary: use identical checked plans so the display rule must not hide the edited option.
   vm.runInContext('globalThis.originalBalanced=options[0];options[0]=options[1];render();',ctx);
-  check(state().chosen===1&&els.out.innerHTML.includes('Your changes put as many major and minor units in Year 1 as Balanced.'),'equal-count edited Explore was hidden or its explanation is missing');
+  check(state().chosen===1&&els.out.innerHTML.includes('Your changes put as many major and minor units by Year 2 Winter as Balanced.'),'equal-count edited Explore was hidden or its explanation is missing');
   vm.runInContext('options[0]=originalBalanced;render();',ctx);
   const language=p=>(p.core_groups||[]).filter(g=>g.area==='WL').flatMap(g=>g.courses).map(c=>c.split(' ')[0]).find(c=>['FRE','GER','SPA'].includes(c));
   const originalLanguage=language(state().options[1]);
@@ -408,7 +408,7 @@ try {
   // An unedited duplicate is still rejected, and context describes Balanced after render switches.
   vm.runInContext('options[0]=options[1];optionEdits=[[],[]];chosen=1;render();',ctx);
   check(state().chosen===0,'unedited duplicate Explore was accepted');
-  check(vm.runInContext('screenContext(1)',ctx).startsWith('Not shown: No valid option with fewer major and minor units in the first planned year was found. On screen: Balanced.'),'fallback context does not identify the displayed Balanced plan');
+  check(vm.runInContext('screenContext(1)',ctx).startsWith('Not shown: No plan with fewer major and minor units before the declaration deadline (Year 2 Winter) was found. Use Balanced. On screen: Balanced.'),'fallback context does not identify the displayed Balanced plan');
   console.log(`PASS  Explore chat move: ECO 213 shown in Winter Year 2, exact screen context, explanation, and ${originalLanguage} retained through two regenerations`);
   let prevented=false;await els.edit.onclick({preventDefault(){prevented=true;}});
   check(prevented&&els.summary.hidden,"Change your choices did not reopen the form");
@@ -609,6 +609,6 @@ server.kill();
  if(bad.length){console.log("FAIL  internal codes in notices:\n  "+bad.join("\n  "));bad.length&&bad++;process.exitCode=1;}else console.log("PASS  no internal codes in server notices");}
 // The form shows the certificate as one checkbox, which only works while the data has exactly one certificate.
 import("node:fs").then(fs=>{const n=fs.readdirSync(new URL("../data/2026-27/certificates/",import.meta.url)).filter(f=>f.endsWith(".json")).length;if(n!==1){console.log(`FAIL  ${n} certificates in the data; the form's single certificate checkbox needs a list again`);process.exitCode=1;}});
-if (!formVersionOk) { console.log("FAIL  form version is not planner-v61"); bad++; }
+if (!formVersionOk) { console.log("FAIL  form version is not planner-v63"); bad++; }
 console.log(`RESULT: ${bad ? `FAIL (${bad} of ${CASES.length})` : `PASS (${CASES.length} cases)`}`);
 process.exit(bad ? 1 : 0);

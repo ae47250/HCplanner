@@ -183,5 +183,11 @@ From the requirement review of Dec 2, 2026 (`docs/slot-review-2026-12-02.md`). E
 
 55. **Nursing with Kinesiology and Integrative Physiology minor**: the KIP 162 and KIP 186 entries say they are not open to students with prior credit in KIP 215 or KIP 230 (exclusions.json). Is this only an order rule, or can both courses never count? Pending clarification, the planner refuses a combination that requires the conflicting pair and names the rule.
 
+56. **Culminating experience for Kinesiology BS and Sports Management BA** (for the two departments; owner decision Dec 18, 2026):
+    the catalogue says every major completes a senior culminating experience in the senior year (line ~386), but these two
+    requirement sentences do not name it. Kinesiology and Integrative Physiology BS: is it KIP 462 or KIP 471? Sports Management BA:
+    is it SMGT 412 (Sports Management Seminar) or SMGT 357? HCplanner: neither is held to the senior year until the department answers;
+    the other majors' culminating courses are planned in the final year only.
+
 Already listed above and still open: Medieval-Renaissance list (19), Latin repeats and LAT 320 (34), Environmental
 Studies divisions (40), Social Justice SJ 402/403 (16).

@@ -46,7 +46,7 @@ if "--inner" not in sys.argv:
         years = [float(v) for v in spread.group(1).split(" / ")] if spread else [0]
         free = re.search(r"FREE COURSES = (-?[\d.]+)", out)
         placements = {c.strip(): f"{y}:{k.replace('/May', '')}" for y, k, cs in re.findall(r"^  Year (\d) (\S+) +\d+: (.*?) +[\d.]+ required", out, re.M) for c in cs.split(", ")}
-        return {"first_year": years[0], "spread": max(years) - min(years), "changed": sum(placements.get(c) != t for c, t in BASELINE.items()), "late": len(late.group(1).split(", ")) if late else 0, "free": free.group(1) if free else None,
+        return {"spread": max(years) - min(years), "changed": sum(placements.get(c) != t for c, t in BASELINE.items()), "late": len(late.group(1).split(", ")) if late else 0, "free": free.group(1) if free else None,
                 "plan": bool(re.search(r"^  Year \d ", out, re.M)),
                 "worse": [len(re.findall(pat, out)) for pat in (r"TERM ESTIMATE:", r"which is not the expected year", r"OVERLOAD", r"EXTRA TUITION",
                           r"CATALOGUE CONFLICT", r"MORE THAN 35 UNITS", r"check prereq", r"not on the 2025-26 or 2026-27 schedule")]}
@@ -65,7 +65,7 @@ if "--inner" not in sys.argv:
             _tmp = tempfile.mktemp(suffix=".json") if _pj else None
             _r2 = _run(extra, _tmp)
             _s2 = _score(_r2) if _r2.returncode == 0 else None
-            if _s2 and _s2["plan"] and _s2["free"] == _first["free"] and ("--strategy=explore" not in sys.argv or _s2["first_year"] <= _s["first_year"]) and (_s2["spread"] < _s["spread"] or _s2["spread"] == _s["spread"] and _cost(_s2) < _cost(_s)) and _s2["changed"] <= _s["changed"]:
+            if _s2 and _s2["plan"] and _s2["free"] == _first["free"] and (_s2["spread"] < _s["spread"] or _s2["spread"] == _s["spread"] and _cost(_s2) < _cost(_s)) and _s2["changed"] <= _s["changed"]:
                 if _tmp: shutil.move(_tmp, _pj)
                 _r, _s, _best_extra = _r2, _s2, extra
             elif _tmp and os.path.exists(_tmp): os.remove(_tmp)
@@ -298,8 +298,18 @@ P.setObjective(P.objective + 0.0002 * pulp.lpSum((level(c) // 100 - 1) * x[c] fo
 # a student planning from Year 2 or later will take most remaining Core courses as a junior or senior: the catalogue (Enrollment in 100-level courses, PDF p.15)
 # lets juniors and seniors take 100-level courses only when no 200/300-level option is possible, so for a free choice
 # (a Core area, not a course a program names) prefer a 200/300-level option of the same cost
-if START >= 3 or (MINORS and "--strategy=explore" not in sys.argv):  # combinations need early room for all programs; equally costly 200-level Core choices can also start in Year 1
+if START >= 3 or MINORS:  # combinations need early room for all programs; equally costly 200-level Core choices can also start in Year 1
     P.setObjective(P.objective + 0.004 * pulp.lpSum(x[c] for c in universe if c not in _named_all and c not in PH and c not in DONE_SET and level(c) < 200 and c != "FY 101"))
+# keep_open (up to three programs the student wants to keep open): among plans with the same units, prefer Core and own-choice
+# courses those programs also name. 0.005 a course: even twenty such courses (0.1) stay below the smallest unit step (0.25).
+def _named(prog):  # course -> the program's versions (tracks) that name it; an empty set: every version
+    out, tr_ = {}, prog.get("tracks") or {}
+    for t_, sls in [(None, prog.get("common") or prog.get("slots") or [])] + list(tr_.items()):
+        for sl in sls:
+            for c in (sl.get("courses") or []) + [c for g in sl.get("groups", []) for o in g for c in o]:
+                out[c] = set() if t_ is None or out.get(c) == set() else out.get(c, set()) | {t_}
+    return {c: (set() if len(v) == len(tr_) else v) for c, v in out.items()}
+KEEP = [(p_, _named(p_)) for p_ in (json.load(open(a.split("=", 1)[1])) for a in sys.argv if a.startswith("--keep-open="))]
 # tie-break: a course a program names but that is restricted, or missing from the 2026-27 catalogue, is used only when no
 # same-cost alternative exists (e.g. a Film Studies minor prefers a course taught in English over FRE 312)
 P.setObjective(P.objective + 0.0005 * pulp.lpSum(x[c] for c in universe if c in _named_all and (c in RESTRICTED or (c not in CATALOGUE_COURSES and c not in PH))))
@@ -324,6 +334,10 @@ if START >= 1:
     P.setObjective(P.objective + 0.003 * pulp.lpSum(x[c] for c in _FYO if c in x and c not in DONE_SET))
 if MATH == "calc":
     P.setObjective(P.objective + 0.003 * pulp.lpSum(x[c] for c in ("MAT 101", "MAT 113") if c in x and c not in DONE_SET))
+# keep_open bonus (above): never for a course that would bring a warning (a 100-level course for a junior or senior, a restricted,
+# closed, first-year-only or permission course, or one below a course already done)
+_quiet = lambda c: not (START >= 3 and level(c) < 200) and c not in RESTRICTED and c not in BELOW_DONE and c not in CLOSED and not (START >= 1 and c in _FYO) and not any(_COND.search(u_) for u_ in (PREREQ.get(c) or {}).get("unparsed", []))
+if KEEP: P.setObjective(P.objective - 0.005 * pulp.lpSum(x[c] for c in universe if c not in _named_all and _quiet(c) and any(c in n_ for _, n_ in KEEP)))
 
 # BIO 161 is "For prospective pre-health-profession students and natural science majors" (catalogue p.66): it is not
 # picked to fill a Core area unless a program names it; it can still be taken as a prerequisite (e.g. for BIO 221)
@@ -868,12 +882,17 @@ EXTRA += major.get("extra_units", 0)
 # times each such course is taken (the term plan places each time in its own term)
 REPEAT = {}
 def _quarters(c): return round(PH[c]["units"] / 0.25) if c in PH and c.startswith("MUS ") and "0.25" in PH[c]["label"] and PH[c]["units"] > 0.25 else 0  # lesson/ensemble terms
-def _done_times(c): return min(DONE_TIMES.get(c, 0), _quarters(c) or REPEAT.get(c, 1))  # times done that count (more than required counts once)
+_DESC = json.load(open("data/2026-27/course-descriptions.json"))
+def _repeatable(c):  # times a course counts for credit, from its catalogue entry ("May be repeated once for credit": BUSN 305 counts twice)
+    t = ((_DESC.get(c) or {}).get("description") or "").lower()
+    up = re.search(r"may be repeated for up to ([\d.]+) (?:unit|credit)", t)
+    return 2 if re.search(r"may be repeated (?:once|one time)", t) else round(float(up[1]) / units(c)) if up else DONE_TIMES.get(c, 1) if "may be repeated" in t else 1
+def _done_times(c): return min(DONE_TIMES.get(c, 0), _quarters(c) or max(REPEAT.get(c, 1), _repeatable(c)))  # times done that count (more than the catalogue allows counts once)
 def _done_units(): return sum((0.25 if _quarters(c_) else units(c_)) * _done_times(c_) for c_ in DONE_SET)  # one listed lesson term = 0.25 unit
 for sl in ALL_SLOTS:
     if sl.get("total_units") and len(sl.get("courses") or []) == 1 and sl["courses"][0] in taken:
         REPEAT[sl["courses"][0]] = max(REPEAT.get(sl["courses"][0], 1), round(sl["total_units"] / units(sl["courses"][0])))
-used = sum(units(c) for c in taken) + FY_U + EXTRA + TRANSFER
+used = sum(units(c) for c in taken) + FY_U + EXTRA + TRANSFER + sum(units(c) * (_done_times(c) - REPEAT.get(c, 1)) for c in DONE_SET if not _quarters(c) and _done_times(c) > REPEAT.get(c, 1))  # a completed course repeated for credit (BUSN 305 twice)
 LABEL = {sl["id"]: sl.get("label", sl["id"]) for sl in major["slots"]}
 rows = []
 from termsched import standing_floor as _standing_floor
@@ -964,7 +983,7 @@ if PATHWAY:
         if not here and not fr: continue
         cal = _ENTRY0 + t_ // 3 + (0 if t_ % 3 == 0 else 1)
         PW_ROWS.append({"kind": _KL[_KN[t_ % 3]], "year": t_ // 3 + 1, "calendar": cal, "courses": here, "free": fr, "sections": [{k_: e_[k_] for k_ in ("course", "section", "lab")} for e_ in _sx], "_sx": _sx})
-        print(f"  Year {t_ // 3 + 1} {_KL[_KN[t_ % 3]]:10} {cal}: {', '.join(here) or '-':58}  {u:g} required + {fr:g} free = {u + fr:g} of {cap:g}"); _TERM_TOTALS.append((u + fr, cap))
+        print(f"  Year {t_ // 3 + 1} {_KL[_KN[t_ % 3]]:10} {cal}: {', '.join(here) or '-':58}  {u:g} required + {fr:g} free = {u + fr:g} units" + (f" (normal load is {cap:g})" if u + fr > cap + 1e-9 else "")); _TERM_TOTALS.append((u + fr, cap))
         if _sx: print("      sections: " + " | ".join(e_["text"] for e_ in _sx))
     PW_FREE_NOTERM = _fleft
     print(f"PATHWAY UNPLACED: {sum(units(c) for c in PW_LEFT):g} required units ({', '.join(PW_LEFT)}); {PW_FREE_NOTERM:g} free units")
@@ -975,7 +994,7 @@ if PATHWAY:
     if PW_LEFT: print(f"  Not placed in a Hanover term: {', '.join(PW_LEFT)} (see 'Courses that do not fit yet' in ADVISOR NOTES)")
 elif major.get("no_term_plan"): print("\n(No term plan: this pathway has its own sequence; see ADVISOR NOTES.)")
 if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
-    from termsched import schedule as _schedule
+    from termsched import schedule as _schedule, LANG_LATE as _LANG_LATE
     ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
     _major_set = [c for c in taken if sum(v.value() for (cc, _), v in list(m.items()) + [item for alloc in MM for item in alloc.items()] if cc == c) > 0.5 or c in PH and PH[c]["program"] in {major["id"], *(mn["id"] for mn in MINORS)} or any(c in ex and ex[c].value() > .5 for ex in [*EXTRA_MINOR, EXTRA_MAJOR])]  # all major and minor courses, including extras
     _dual_core = [c for c, u, ms, ks, sk, conf in rows if c in _major_set and (ks or sk)]  # actual selected major + Core roles, not merely catalogue eligibility
@@ -994,10 +1013,13 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     from termsched import HAS_LAB as _HAS_LAB
     SECS = {}  # 2026-27 terms: the chosen section (and lab) of each course, no two at the same time
     _abroad = [int(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--abroad=")]
-    _edit = dict(abroad=_abroad, early_graduation="--early-graduation" in sys.argv, current_schedule=BASELINE, strategy=next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--strategy=")), "balanced"), language_year=int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--language-year=")), 1)), moves=[a.split("=", 1)[1] for a in sys.argv if a.startswith("--move=")], dual_core=_dual_core, core=_core_only, major_ids=_major_ids, avoid_schedules=[json.loads(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--avoid-schedule=")])
+    # catalogue line 386: "All majors must, during their senior year, complete a senior culminating experience" -> Year 4 only
+    _culm = lambda sl: sl.get("id") == "culminating" or "culminating experience" in (sl.get("label") or "").lower()
+    _capstones = {cc for prog, alloc in [(major, m)] + [(mn, MM[i_]) for i_, mn in enumerate(MINORS) if mn.get("is_major")] for sl in prog["slots"] if _culm(sl) for (cc, sid), v in alloc.items() if sid == sl["id"] and v.value() > .5}
+    _edit = dict(capstones=_capstones, abroad=_abroad, early_graduation="--early-graduation" in sys.argv, current_schedule=BASELINE, explore_cap=json.loads(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--explore-cap=")), "null")), language_year=int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--language-year=")), 1)), moves=[a.split("=", 1)[1] for a in sys.argv if a.startswith("--move=")], dual_core=_dual_core, core=_core_only, major_ids=_major_ids, avoid_schedules=[json.loads(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--avoid-schedule=")])
     # Try even pacing with fixed work; standard placement keeps the chosen pace when that work is exhausted.
     _pace_work, _pace_limited = [100], False
-    _trials = [(g, load) for load in (False, True, "tuition") for g in ([2, "best", False] if MINORS and START == 0 and not BASELINE and _edit["strategy"] != "explore" and "--no-second-look" not in sys.argv else [None, False])]
+    _trials = [(g, load) for load in (False, True, "tuition") for g in ([2, "best", False] if MINORS and START == 0 and not BASELINE and "--no-second-look" not in sys.argv else [None, False])]
     for _goal, _load in _trials:
         if _pace_limited and _goal is not False: continue
         SECS = {}
@@ -1012,7 +1034,7 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
         for (kind, yr, cal), here, fr in sched_rows:
             cap = 1.0 if kind == "Spring/May" else 4.0
             u = sum(0.5 if c == "FY 101" else units(c.rsplit(" (", 1)[0]) if c.endswith(")") and c.rsplit(" (", 1)[0] in REPEAT else 0.25 if c.endswith(")") else units(c) for c in here)
-            print(f"  Year {yr + 1} {kind:10} {cal}: {', '.join(here) or '-':58}  {u:g} required + {fr:g} free = {u + fr:g} of {cap:g}" + (" · Study abroad" if yr * 3 + ["Fall", "Winter", "Spring/May"].index(kind) in _abroad else "")); _TERM_TOTALS.append((u + fr, cap))
+            print(f"  Year {yr + 1} {kind:10} {cal}: {', '.join(here) or '-':58}  {u:g} required + {fr:g} free = {u + fr:g} units" + (f" (normal load is {cap:g})" if u + fr > cap + 1e-9 else "") + (" · Study abroad" if yr * 3 + ["Fall", "Winter", "Spring/May"].index(kind) in _abroad else "")); _TERM_TOTALS.append((u + fr, cap))
             if SECS.get((kind, yr, cal)):  # 2026-27: the Registrar's final schedule
                 print("      sections: " + " | ".join(e_["text"] for e_ in SECS[(kind, yr, cal)]))
             else:
@@ -1085,7 +1107,7 @@ if _PJ:
         "schedule_failure": next((n_.split(": ",1)[1] for n_ in sched_notes if n_.startswith(("MOVE: ","SCHEDULE: "))), "") if sched_rows is None else "",
         "hanover_start": HSTART or _FY_ENTRY, "hanover_start_term": HSTART_TERM,
         "transfer_core": TCORE, "done": DONE, "done_times": {c_: _done_times(c_) for c_ in DONE if _done_times(c_) > 1}, "transfer_units": TRANSFER, "start_index": START, "fy_units": FY_U,
-        "late": LATE,
+        "late": LATE, "language_late": [c for c, w in LATE.items() if w == _LANG_LATE],
         "early_standing": [n_.split(": ", 1)[1].split(" is planned in ")[0] for n_ in (sched_notes or []) if n_.startswith("BEFORE CLASS STANDING: ")],  # placed before the class standing, flagged (last resort)
     }, open(_PJ, "w"), indent=1)
 
@@ -1126,7 +1148,7 @@ if LOWMATH:
 ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
 _CY = HSTART or ENTRY  # the catalogue year is the year of the first term AT HANOVER (a transfer student's later)
 if _CY < 2026:
-    notes.append(f"CATALOGUE YEAR: the student first enrolled at Hanover in Fall {_CY}. The catalogue says the Hanover Core and degree requirements that apply are those of the catalogue for the year the student first enrolled ({_CY}-{str(_CY + 1)[2:]}), and the major's requirements are those of the catalogue in effect when the major was declared (catalogue p.1). This plan uses the 2026-27 catalogue only; check every difference with the advisor or the Registrar.")
+    notes.append(f"CATALOGUE YEAR: you first enrolled at Hanover in Fall {_CY}. The catalogue says the Hanover Core and degree requirements that apply to you are those of the catalogue for the year you first enrolled ({_CY}-{str(_CY + 1)[2:]}), and the major's requirements are those of the catalogue in effect when the major was declared (catalogue p.1). This plan uses the 2026-27 catalogue only. Check every difference with your advisor or the Registrar.")
 for c_ in sorted(c for c in CLOSED if x[c].value() > 0.5):
     _r = json.load(open("data/2026-27/not-open.json"))["rules"][c_]
     notes.append(f"CATALOGUE CONFLICT: {c_} is planned because these programs require it, but the catalogue says \"{_r['catalogue']}\" and the student has done {', '.join(sorted(_NOT_OPEN[c_] & DONE_SET))}. Ask the department whether the completed course counts in its place or whether {c_} may be taken.")
@@ -1312,6 +1334,11 @@ if any(tot_ > cap_ + 1e-9 for tot_, cap_ in _TERM_TOTALS) and not any(n.startswi
     notes.append("TERM TOTALS: a term can show more than 4 units (or more than 1 in Spring/May) because activity courses (0.25) and music lessons or ensembles (0.25) are taken on top of the normal load (catalogue p.14). The First-Year Seminar counts toward the 4.")
 if FY_U == 0: notes.append("SEMINAR WAIVED: the catalogue waives the First-Year Seminar for a transfer student who finished at least one full-time college term with C- or above (catalogue p.28), so this plan counts no seminar unit. If that does not describe you, ask the Registrar.")
 _here = max(used, 35) - TRANSFER + sum(1 for c in _unknown if c not in TCOURSES) - sum(units(c) * min(T_TIMES[c], max(1, _done_times(c))) for c in TCOURSES if c in DONE_SET)  # unknown courses already sit in TRANSFER
+_base = lambda c_: re.sub(r" \(\d+/\d+\)$", "", c_)
+_risky = sorted({_base(c_) for (k_, yr_, cal_), h_, f_ in (sched_rows or []) if yr_ == max(r_[0][1] for r_ in sched_rows) for c_ in h_ if _base(c_) in _major_set
+                 and any(n_.split(": ", 1)[-1].startswith(_base(c_) + " ") for n_ in sched_notes if n_.startswith(("TERM ESTIMATE", "YEAR ESTIMATE", "NOT ON RECENT SCHEDULES", "ALTERNATE YEARS", "CONFIRM YEAR", "RARELY OFFERED")))})
+if _risky: notes.append(f"LAST YEAR RISK: {', '.join(_risky)} {'is' if len(_risky) == 1 else 'are'} required and planned in your last year, in a term or year {'it' if len(_risky) == 1 else 'they'} may not run. If {'it does' if len(_risky) == 1 else 'they do'} not run then, your graduation could slip. Ask the department when {'it runs' if len(_risky) == 1 else 'they run'} next.")
+if abs(TRANSFER + sum(units(c) * T_TIMES[c] for c in TCOURSES) - 18) < 1e-9: notes.append("TRANSFER LIMIT: You're at the limit: 18 of your 35 units come from other schools, the most that can count, because at least 17 must be earned at Hanover (catalogue p.7). Credit from another school, including a summer course there, would not count toward the 35. Hanover's own summer courses do.")
 if _here < 17 - 1e-9: notes.append(f"AT LEAST 17 AT HANOVER: this plan has {_here:g} units earned at Hanover, {17 - _here:g} short of the 17 of 35 the catalogue requires (p.7). Ask the Registrar which credit counts before you register.")
 for r_ in TWO_THESES:
     from plan_text import thesis_text
@@ -1326,15 +1353,16 @@ if _untimed: notes.append(f"TIME NOT PUBLISHED: {', '.join(_untimed)} {'has' if 
 import datetime as _dt
 _CAL = json.load(open("data/2026-27/calendar.json"))
 _today = _dt.date.today()
-_win = next((w_ for w_ in _CAL["registration"] if _dt.date.fromisoformat(w_["ends"]) >= _today), None)
 _trows = [(k_, cal_, here_) for (k_, yr_, cal_), here_, fr_ in (sched_rows or [])] + [(r_["kind"], r_["calendar"], r_["courses"]) for r_ in PW_ROWS]
+from plan_text import next_registration
+_first, _win, _late_reg = next_registration(_trows, _today, _CAL)
 if _win:
     _then = list(dict.fromkeys(re.sub(r" \(\d+/\d+\)$", "", c_) for k_, cal_, here_ in _trows if [k_, cal_] in _win["terms"] for c_ in here_ if c_ != "FY 101"))
     _todo = [f"{c_}: {pu_.strip().rstrip('.')}" for c_ in _then for pu_ in (PREREQ.get(c_) or {}).get("unparsed", [])
              if re.search(r"(?i)permission|consent|admission", pu_) and not _met_by_plan(pu_, c_ in _named_all)]
     _decl = _CAL["declare_by"] if ENTRY == 2025 and _today <= _dt.date.fromisoformat(_CAL["declare_by"]["date"]) else None
     if _then:
-        notes.append(f"NEXT REGISTRATION: register for {_win['for']}. Online registration is {_win['online']}; see your advisor in the advising period, {_win['advising']} (catalogue calendar, p.{_win['page']}). "
+        notes.append(f"NEXT REGISTRATION: register for {_win['for']}. " + (f"The regular online registration for it ({_win['online']}) is over, so ask your advisor or the Registrar how to register now. " if _late_reg else f"Online registration is {_win['online']}; see your advisor in the advising period, {_win['advising']} (catalogue calendar, p.{_win['page']}). ") +
                      f"Take {', '.join(_then[:-1]) + ' and ' + _then[-1] if len(_then) > 1 else _then[0]}."
                      + (f" Before you register, arrange: {'; '.join(_todo)}." if _todo else "")
                      + (f" Sophomores must declare a major by {_decl['text']} (calendar, p.{_decl['page']})." if _decl else ""))
@@ -1348,7 +1376,19 @@ for _p in [major] + ([MAJOR2] if MAJOR2 else []):
         notes.append(f"BEFORE DECLARING: to declare the {_p['name']} major the student must {_DECL[_p['id']]['text']} (catalogue).")
 
 notes.append("PROGRAM GRADES: Each major and minor needs a GPA of at least 2.0, with no more than two courses in the D range (Registrar's Major/Minor Declaration page). This plan cannot check grades.")
-notes.append("DECLARE MINORS: Declare each minor with the Registrar before you graduate (Registrar's Major/Minor Declaration page).")
+if any(not mn.get("is_major") for mn in MINORS): notes.append("DECLARE MINORS: Declare each minor with the Registrar before you graduate (Registrar's Major/Minor Declaration page).")
+_own_core = {a_ for c, u, ms, ks, sk, conf in rows if not ms for a_ in ks}  # Core areas filled by courses that count for none of your programs
+_area = lambda a_: AREA_NAME["SM" if a_ == "SMSL" else a_].split(" (")[0]
+_mine_for = lambda c: [f"your {p_['name'].split(' (')[0].split(' - ')[0]} {'major' if p_ is major or p_.get('is_major') else 'minor'}" for p_, al_ in [(major, m)] + list(zip(MINORS, MM)) if any(v.value() > .5 for (cc, _), v in al_.items() if cc == c)]
+for prog, named_ in KEEP:
+    _nm = prog["name"].split(" (")[0]
+    _trk = lambda c: f" ({' and '.join(sorted(named_[c]))} track{'s' if len(named_[c]) > 1 else ''} only)" if named_[c] else ""
+    shared = [f"{c} counts for {_nm}{_trk(c)}" + "".join(f" and {w_}" for w_ in _mine_for(c) + [f"your {_area(a_)} Core" for a_ in ks]) for c, u, ms, ks, sk, conf in rows if c in named_]
+    _need = (_own_core - {"SMSL"}) | ({"SM", "SL"} if "SMSL" in _own_core else set())
+    more = sorted((c for c in named_ if c not in taken and c in x and _quiet(c) and set(areas(c)) & _need), key=lambda c: (level(c), c))[:2]
+    notes.append(f"KEEP OPEN: {_nm}: " + (". ".join(shared) + "." if shared else f"none of your planned courses also counts for {_nm}.")
+                 + "".join(f" {c}{_trk(c)} would also count for {_nm}, in place of the course that now fills your {_area(sorted(set(areas(c)) & _need)[0])} Core." for c in more)
+                 + (f" {'Each' if len(more) > 1 else 'It'} may cost one class of your own choice. You can ask to swap {'one' if len(more) > 1 else 'it'} in to see." if more else ""))
 if MAJOR2 and {major['id'], MAJOR2['id']} == {'business-ba', 'economics-ba'} and 'Finance' in (track, MAJOR2.get('track')) and 'MAT 113' in taken:
     notes.append("ECONOMICS UNIQUE COURSES: This plan counts the MAT 113 math cognate toward the 7 unique Economics courses; the catalogue lists it separately from the 11 major courses (p.89). Ask the Registrar whether it counts. If it does not, this plan needs one additional unique Economics course, reducing your free units by one.")
 
@@ -1416,7 +1456,10 @@ _KIND = {  # In reader order: (group, existing reader label).
     "LANGUAGE GAP": (1, "Language courses apart"),
     "AT LEAST HALF AT HANOVER": (1, "At least half at Hanover"),
     "HANOVER COURSES ADDED": (3, "Hanover courses added at your request"),
+    "KEEP OPEN": (0, "Keeping other fields open"),
     "AT LEAST 17 AT HANOVER": (1, "At least 17 units at Hanover"),
+    "TRANSFER LIMIT": (1, "Transfer credit"),
+    "LAST YEAR RISK": (1, "Required course in your last year"),
     "SEMINAR WAIVED": (1, "First-Year Seminar"),
     "VARSITY SPORT": (1, "If you play a varsity sport"),
     "RARELY OFFERED": (2, "Rarely offered"),
@@ -1571,7 +1614,7 @@ for n in _merged:
     _sections[_H[_KIND[lab_][0]] if lab_ in _KIND else _H[3]].append((list(_KIND).index(lab_) if lab_ in _KIND else 999, lab_, _reader(n, lab_)))
     if lab_ not in _KIND: print("UNMAPPED NOTE: " + n, file=sys.stderr)
 for h_ in _H: _sections[h_] = sorted(_sections[h_], key=lambda x_: x_[0])  # within a heading, the order of the table above
-_RISK = {"EXTRA TUITION": "extra tuition", "AT LEAST HALF AT HANOVER": "more than half of a major's or minor's courses taken elsewhere", "AT LEAST 17 AT HANOVER": "fewer than 17 units at Hanover", "TWO THESES": "two theses in one term (needs committee permission)", "THREE THESES": "three or more theses in one term (ask the Registrar)", "BEFORE CLASS STANDING": "a course before its class standing", "OVERLOAD": "terms above the normal load", "MORE THAN 35 UNITS": "more than 35 units", "PATHWAY ROOM": "courses that do not fit", "PATHWAY FREE UNITS": "units of your own choice with no term",
+_RISK = {"LAST YEAR RISK": "a required course in your last year may not run that year", "EXTRA TUITION": "extra tuition", "AT LEAST HALF AT HANOVER": "more than half of a major's or minor's courses taken elsewhere", "AT LEAST 17 AT HANOVER": "fewer than 17 units at Hanover", "TWO THESES": "two theses in one term (needs committee permission)", "THREE THESES": "three or more theses in one term (ask the Registrar)", "BEFORE CLASS STANDING": "a course before its class standing", "OVERLOAD": "terms above the normal load", "MORE THAN 35 UNITS": "more than 35 units", "PATHWAY ROOM": "courses that do not fit", "PATHWAY FREE UNITS": "units of your own choice with no term",
          "NO ROOM TO SLIP": "no term to spare", "100-LEVEL IN YEAR 3-4": "100-level courses in Years 3-4", "HEAVY TERMS": "heavy math and science terms", "LATE": "courses planned late", "SECOND MAJOR REQUIRED": "a second major is missing", "NOT ON RECENT SCHEDULES": "a required course on neither recent schedule",
          "MAJOR REQUIREMENT NOT MODELLED": "a requirement this plan leaves out", "MINOR REQUIREMENT NOT MODELLED": "a requirement this plan leaves out", "CERTIFICATE REQUIREMENT NOT MODELLED": "a requirement this plan leaves out"}
 _why = [w_ for k_, w_ in _RISK.items() if k_ in _kinds]

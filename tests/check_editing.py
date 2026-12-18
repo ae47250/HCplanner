@@ -23,8 +23,11 @@ for strategy in ("balanced", "explore"):
 assert [(t["courses"], t["free"]) for t in plans[0]["terms"]] != [(t["courses"], t["free"]) for t in plans[1]["terms"]]
 major_codes = {c for p in plans for pr in p["programs"] if pr["role"] == "M1" for g in pr["groups"] for c in g["courses"]}
 first_year = lambda p: sum(c in major_codes for t in p["terms"] if t["year"] == 1 for c in t["courses"])
-assert first_year(plans[1]) < first_year(plans[0]), (first_year(plans[0]), first_year(plans[1]))
-assert sum(t["free"] for t in plans[1]["terms"] if t["year"] <= 2) > sum(t["free"] for t in plans[0]["terms"] if t["year"] <= 2)
+# Owner decision Dec 18 2026: Explore keeps Balanced's courses; fewer major units through Year 2 Winter (the declaration deadline), Year 1 no heavier
+by_deadline = lambda p: sum(c in major_codes for t in p["terms"] if t["year"] == 1 or (t["year"] == 2 and t["kind"] != "Spring/May") for c in t["courses"])
+assert by_deadline(plans[1]) < by_deadline(plans[0]) and first_year(plans[1]) <= first_year(plans[0]), (by_deadline(plans[0]), by_deadline(plans[1]), first_year(plans[0]), first_year(plans[1]))
+assert sorted(c for t in plans[1]["terms"] for c in t["courses"]) == sorted(c for t in plans[0]["terms"] for c in t["courses"])
+assert sum(t["free"] for t in plans[1]["terms"] if t["year"] == 1 or (t["year"] == 2 and t["kind"] != "Spring/May")) > sum(t["free"] for t in plans[0]["terms"] if t["year"] == 1 or (t["year"] == 2 and t["kind"] != "Spring/May"))
 
 def signature(plan):
     return [f"{c}@{t['year']}:{'Spring' if t['kind'] == 'Spring/May' else t['kind']}" for t in plan["terms"] for c in t["courses"]]
@@ -43,7 +46,9 @@ for strategy in ("balanced", "explore"):
     else:
         hcodes = {c for g in history["programs"][0]["groups"] for c in g["courses"]}
         count = lambda p: sum(c in hcodes for t in p["terms"] if t["year"] == 1 for c in t["courses"])
-        assert count(history) < count(history_balanced), (count(history_balanced), count(history))
+        through_w2 = lambda p: sum(c in hcodes for t in p["terms"] if t["year"] == 1 or (t["year"] == 2 and t["kind"] != "Spring/May") for c in t["courses"])
+        # Owner decision Dec 18 2026 (as for Economics above): fewer through Year 2 Winter, Year 1 no heavier
+        assert through_w2(history) < through_w2(history_balanced) and count(history) <= count(history_balanced), (through_w2(history_balanced), through_w2(history), count(history_balanced), count(history))
 
 status, moved = run_plan(**base, move_course="ECO 213", move_term="2:Fall")
 assert status == 200 and moved["checked_by_oracle"], (status, moved)

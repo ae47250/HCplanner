@@ -30,7 +30,7 @@ class handler(BaseHTTPRequestHandler):
                                 study_abroad_term=p.get("study_abroad_term"), early_graduation=_bool(p.get("early_graduation"), False), half_at_hanover=_bool(p.get("half_at_hanover"), False),
                                 strategy=p.get("strategy") or "balanced", move_course=p.get("move_course"), move_term=p.get("move_term"),
                                 replace_course=p.get("replace_course"), with_course=p.get("with_course"), edits=p.get("edits"),
-                                current_schedule=p.get("current_schedule"), avoid_schedules=p.get("avoid_schedules"), same_courses=_bool(p.get("same_courses"), False),
+                                current_schedule=p.get("current_schedule"), avoid_schedules=p.get("avoid_schedules"), same_courses=_bool(p.get("same_courses"), False), keep_open=p.get("keep_open"),
                                 _inner=_bool(p.get("numbers_only"), False) and _bool(p.get("major_knowledge_overlap"), True))  # numbers_only (rankings): skip the cautious-reading run that only words an advisor note
         self._send(status, body)
 

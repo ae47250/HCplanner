@@ -729,9 +729,9 @@
     ],
     "tuition_terms": [
      "Fall 2027",
-     "Winter+Spring 2028",
+     "Winter and Spring 2028",
      "Fall 2028",
-     "Winter+Spring 2029"
+     "Winter and Spring 2029"
     ],
     "approval_terms": [
      "Winter 2027",
@@ -1340,7 +1340,7 @@
     ],
     "notes": [
      "Each of those terms needs your advisor's approval",
-     "At risk: terms above the normal load"
+     "At risk: a required course in your last year may not run that year; terms above the normal load"
     ],
     "never_in_terms": [
      "ENGR 408",

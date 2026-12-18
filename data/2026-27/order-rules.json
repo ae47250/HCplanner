@@ -91,6 +91,12 @@
    ],
    "by_year": 3,
    "catalogue": "p.156: 'PSY 220 and one of 231, 233, 234, 244 or 247 before the end of the junior year' (GPT audit Dec 1 2026: the elective's deadline was not checked)"
+  },
+  {
+   "majors": ["economics-minor"],
+   "courses": ["ECO 113", "ECO 114"],
+   "by_year": 2,
+   "catalogue": "the Economics minor requires 113 and 114 'by end of sophomore year' (catalogue p.89). Ask the Economics department whether you can still complete the minor"
   }
  ],
  "count_before": [

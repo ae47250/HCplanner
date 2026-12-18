@@ -67,7 +67,7 @@
     ],
     "id": "61",
     "source": "english-ba:61",
-    "label": "Senior seminar or senior thesis (choose 1)"
+    "label": "Culminating experience: senior seminar or senior thesis (choose 1)"
    }
   ],
   "Creative Writing": [
@@ -118,7 +118,7 @@
     ],
     "id": "71",
     "source": "english-ba:71",
-    "label": "Senior thesis"
+    "label": "Culminating experience: senior thesis"
    },
    {
     "type": "choose",
