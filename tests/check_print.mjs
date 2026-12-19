@@ -58,6 +58,7 @@ for(const [name,args] of cases.filter(([n])=>!requested.length||requested.includ
  assert.equal(layout.plain,true,name+': course list has colour');assert.equal(layout.fits,'true',name+': grid exceeds page 1');assert.ok(+layout.pitch>=13&&+layout.pitch<=20);
  for(const p of d.programs)for(const g of p.groups)if(g.need&&!/\(choose \d/i.test(g.label||''))assert.ok(dom.includes('· '+g.need),name+': missing requirement size '+g.label);
  assert.ok(!/planned \d+ of \d+/i.test(dom),name+': tautological requirement count');
+ for(const m of dom.matchAll(/(Fall|Winter|May) (\d{4}): a lab is required/g))assert.ok(['Fall 2026','Winter 2027','May 2027'].includes(m[1]+' '+m[2]),name+': lab note outside the 2026-27 schedule: '+m[0]);
  writeFileSync(resolve(out,name+'-screen.html'),dom);
  const text=execFileSync('pdftotext',['-layout',pdf,'-'],{encoding:'utf8'}), pages=text.split('\f').filter(p=>p.trim());
  const norm=s=>s.replace(/-\s+/g,'-').replace(/\s+/g,' ').trim();
