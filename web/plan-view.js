@@ -130,7 +130,7 @@ body { margin:0; color:#19232d; background:#f4f6f8; font:16px/1.5 system-ui,-app
 .document .warn { font-size:9pt; margin:5pt 0; padding:5pt 7pt; }
 .document .sections ul { font-size:9pt; columns:2; padding-left:18pt; margin:3pt 0; }
 .document h2,.document h3,.document h4,.document .sections .muted { break-after:avoid; }
-.document .group,.document .warn { break-inside:avoid; }
+.document .group,.document .warn,.document .sections { break-inside:avoid; }
 @media screen { .document-page { width:8.5in; padding:.3in .3in .55in; } }
 @media screen and (max-width:650px) {
  .document-page,.document { width:100%; } .document .program-columns,.document .core-groups { columns:1; } .document .program-columns.dual { columns:1; display:block; }
@@ -249,7 +249,7 @@ function noteGroups(planText) {
  </section>
  <section class="sections">${rows.some(t=>Object.keys(t.detail.sections).length)?`<h2>Published section options · 2026–27 schedule</h2><p class="muted">Suggested sections, not registrations. Check availability before registering.</p>`:""}
  ${rows.filter(t=>Object.keys(t.detail.sections).length).map(t=>`<h3>${t.term} ${t.calendar}</h3><ul>${Object.entries(t.detail.sections).map(([c,sec])=>`<li><b>${esc(shown(c))}</b> · section ${esc(sec)}</li>`).join("")}</ul>`).join("")}
- ${rows.flatMap(t=>[...t.detail.labs].filter(c=>!t.detail.sections[c]).map(c=>`<p class="muted">${esc(shown(c))} · ${t.term} ${t.calendar}: a lab is required; its section and time are not yet published in the available schedule.</p>`)).join("")}
+ ${rows.filter(t=>Object.keys(t.detail.sections).length).flatMap(t=>[...t.detail.labs].filter(c=>!t.detail.sections[c]).map(c=>`<p class="muted">${esc(shown(c))} · ${t.term} ${t.calendar}: a lab is required; its section and time are not yet published in the available schedule.</p>`)).join("")}
  </section></article>`;
 }
 // One sizing rule, run when the document opens, never when printing.
