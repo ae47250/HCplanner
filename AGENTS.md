@@ -55,6 +55,9 @@ The Hanover Guide shows the form exactly as this repository sends it, with no fi
 
 Do not edit the Guide repository.
 
+## Leave the folder clean
+Before finishing: delete test output you created that the repository does not track (most of results/ is not tracked), remove working copies (worktrees) you created once their pull request is merged, and run `git status` in the main folder. Report its output. It must show no changes from you.
+
 ## Report
 Short, plain English. Sections:
 - what changed;
@@ -62,4 +65,5 @@ Short, plain English. Sections:
 - Decisions I made;
 - Not done;
 - test changes;
-- line counts.
+- line counts;
+- `git status` output.
