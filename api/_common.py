@@ -562,6 +562,8 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
     if oracle_problems:
         return 500, {"error": "The planner made a plan that the independent checker rejects, so it is not shown. Please tell your advisor or try another choice.",
                      "checker_problems": oracle_problems[:10]}
+    if plan_rec.get("no_schedule_fit") and plan_rec.get("schedule_failure", "").startswith("These courses cannot be finished"):
+        return 422, {"error": plan_rec["schedule_failure"]}
     if (abroad or strategy == "early") and plan_rec.get("no_schedule_fit") and not edits:  # a refused change is explained below, with its checked earliest term
         reason = plan_rec.get("schedule_failure")
         if abroad and _check_suggestion:
