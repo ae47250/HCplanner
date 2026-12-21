@@ -40,5 +40,8 @@ for _i, _l in enumerate(_lines):
     _code = f"{_m.group(1)} {_m.group(2)}"
     if _code in out or not any(abs(_j - _i) <= 12 for _j in _desc.get(_m.group(1), [])): continue
     out[_code] = {"title": _m.group(3).strip().rstrip(":"), "units": 0.5 if _m.group(2) == "307" else 1.0, "title_only": True}
+# FY 101 is planned by its own rule (engine/optimize.py, FY_U: 0.5 unit in Year 1 Fall, waived or assumed done for a
+# started student), not as an ordinary catalogue course; listing it changes plans, so it stays out until PC1 A1/A2
+out.pop("FY 101", None)
 json.dump(out, open(sys.argv[2], "w"), indent=1)
 print(len(out), "courses;", sum(v["units"] != 1 for v in out.values()), "with units other than 1")
