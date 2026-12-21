@@ -166,7 +166,7 @@ available as "others", so the 100-level courses appear in both pools. A planner 
 PLS 359 *"Identical to SOC 359"* (p.156), PLS 235 *"Identical to Phi 338"* (p.155), PLS 236 *"Identical to
 PHI 236"* (p.155). Whether a student who registered SOC 315 or PHI 338 has satisfied the PLS requirement is not
 stated. **Judged: cannot be decided from the text.** This matters most for PLS 235, which is a **required**
-- **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** (Ambiguity 6, cross-listed courses.) The catalogue calls these the same course ('Identical to'). The doubt rests on the writer's assumption that the prefix a student registered under matters. No catalogue words say so. Evidence: 'PLS 235 History of Political Thought ... Identical to Phi 338.' (p.155); 'Identical with SOC 315' (p.155) [Q140]
+- **Registrar to confirm (rechecked Dec 21, 2026):** (Ambiguity 6, cross-listed courses.) The catalogue calls these the same course ('Identical to'), but it does not say how the degree audit treats the prefix a student registered under. The planner counts either prefix; the Registrar should confirm. [V-Q140] Evidence: 'PLS 235 History of Political Thought ... Identical to Phi 338.' (p.155); 'Identical with SOC 315' (p.155) [Q140]
 
 ### expected_planner_output
 

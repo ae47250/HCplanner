@@ -425,7 +425,7 @@ stated total **"8.25 major courses"**. 1 + 1 + 1 + 1 + 4 = 8, + 0.25 = 8.25 ✓;
 
 **Ambiguity 2 (line 7) — GEO 496's unit value.** Same two readings as BA ambiguity 3. **I judge 0.25
 correct**, derived from the residue in "8.25", because the catalogue states no unit for GEO 496 and
-- **Settled by the catalogue (checked Dec 21, 2026):** GEO 496 is worth 0.25 unit. Eight full courses plus GEO 496 make the stated 8.25. Evidence: 'Comprehensive evaluation (GEO 496) with grade of C- or higher. Total of 8.25 major courses' (p.115); 'GEO 496 Major Comprehensive Evaluation' with no unit (p.118) [Q072]
+- **Settled by the catalogue (checked Dec 21, 2026):** GEO 496 is worth 0.25 unit by implication: eight full courses plus GEO 496 make the stated 8.25. Its own entry states no unit, so the p.54 one-unit default would otherwise apply; the department should confirm. [V-Q072] Evidence: 'Comprehensive evaluation (GEO 496) with grade of C- or higher. Total of 8.25 major courses' (p.115); 'GEO 496 Major Comprehensive Evaluation' with no unit (p.118) [Q072]
 
 **Ambiguity 3 (line 13) — whether the PHY pairs are sequences or free choices.**
 
