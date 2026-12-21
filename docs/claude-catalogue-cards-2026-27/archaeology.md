@@ -35,7 +35,7 @@ minor
 ### requirements
 
 1. `all of: CLA 228` — unit_value 1 — status **exact** on the code, but see note 1: the course is described in the catalogue under the **ANTH 228** heading, not under CLA
-2. `1 of: GEO 167, GEO 168` — unit_value 1 — status **external** (neither code is described anywhere in my assigned material, and neither appears in any Hanover Core course list; see ambiguity 1)
+2. `1 of: GEO 167, GEO 168` — unit_value 1 — status **exact** (both are described in the Geology section: GEO 167 Our Dynamic Planet and GEO 168 Exploring the Geo of National Parks, p. 116; each is "Not open to students with prior credit in a 16X course", so a student takes one, not both) [D01]
 3. `all of: ANTH 162` — unit_value 1 — status **exact**
 4. `1 of: <300-level archaeology elective>` — unit_value 1 — status **unnamed / open**: the catalogue gives an illustrative list prefixed "include but are not limited to", so the admissible set is not closed
 5. `1 of: <archaeology elective, any level>` — unit_value 1 — status **unnamed / open**: same open list
@@ -44,10 +44,10 @@ minor
 ### alternatives
 
 **Line 2 — the geology requirement (2 alternatives, both enumerated):**
-1. GEO 167 — no description in my assigned files; type: closed as written
-2. GEO 168 — no description in my assigned files; type: closed as written
+1. GEO 167 Our Dynamic Planet (p. 116) — no prerequisite; satisfies SL Knowledge; type: closed [D01]
+2. GEO 168 Exploring the Geo of National Parks (p. 116) — prerequisite permission of the instructor; Spring Term alternate years; satisfies SL Knowledge; type: closed [D01]
 
-Neither code can be confirmed to exist from the material I am permitted to read. The Hanover Core course lists name GEO 161 Physical Geology and GEO 162 Geology of National Parks and Monuments under SL (p. 39), GEO 236, GEO 239 and GEO 262 (p. 39), and GEO 221 Introduction to Geographic Information Science (p. 51) — **no GEO 167 and no GEO 168**. See ambiguity 1.
+Both codes exist: the Geology section describes GEO 167 and GEO 168 (p. 116). The Hanover Core lists still print the older numbers GEO 161 and GEO 162 (p. 39), which is why the Core lists alone did not show them. See ambiguity 1. [D01]
 
 **Lines 4 and 5 — electives. The catalogue's named candidates (8), fully enumerated:**
 1. ARTH 210 Arts & Culture of China — 200-level; prereq "Sophomore standing or above" (described p. 62)
@@ -70,8 +70,8 @@ Neither code can be confirmed to exist from the material I am permitted to read.
 **Ambiguity 1 — do GEO 167 and GEO 168 exist, and is this the intended pair?**
 - Reading A: The codes are correct and the Geology section describes GEO 167 and GEO 168.
 - Reading B: The codes are stale or mistyped, and the intended courses are the introductory geology courses the Core lists as **GEO 161 Physical Geology** and **GEO 162 Geology of National Parks and Monuments** (p. 39).
-- **I cannot adjudicate this from my assigned files, and I will not guess.** What the evidence I am allowed to see does establish: the Hanover Core course lists enumerate GEO 161, 162, 221, 236, 239 and 262 (pp. 39, 51) and contain **no GEO 167 or GEO 168**; the Core lists are not exhaustive of a department's offerings, so their silence is suggestive, not decisive. The deciding words would have to come from the Geology section's own course descriptions, which are outside my assignment.
-- **A registrar would have to confirm** that GEO 167 and GEO 168 are live course codes in 2026-27. If they are not, line 2 of this minor is unsatisfiable as written and every plan a tool generates for this minor is wrong. I rate this the highest-severity open item in my whole assignment.
+- **Reading A is correct.** The Geology section's own course descriptions list "GEO 167 Our Dynamic Planet" and "GEO 168 Exploring the Geo of National Parks" (p. 116). [D01]
+- **Nothing for a registrar to confirm.** Line 2 is satisfiable with either course (p. 116). [D01]
 
 **Ambiguity 2 — what does "no more than one of these courses" range over?**
 - Reading A: "these courses" means the elective courses just listed (the eight named plus any accepted substitute). The restriction binds only the two elective slots, so a student could share at most one elective with another program, while CLA 228, the GEO course and ANTH 162 are unrestricted.
@@ -126,9 +126,10 @@ Because every course is a cognate, the college's cognate-GPA rule bites directly
 - ARTH 335 (p. 63) — satisfies CP Skills; satisfies the CP ACE
 - ARTH 225 (= CLA 225) (p. 63) — partially satisfies LA Knowledge; partially satisfies HS Knowledge; partially satisfies the LA CCR; partially satisfies the HS CCR
 - ARTH 339 — **unknown**: no description. The Core LA list does include "ARTH 339 Ancient Art and Architecture" (p. 29), which is the only place in my material the course has a title.
-- CLA 345, GEO 167, GEO 168, GEO 222, GEO 240, GEO 337 — not described in my assigned files; CLA 345 appears in the Core HS list (p. 33) and GEO 337 appears in no Core list I can see.
+- GEO 167 and GEO 168 — each "Satisfies SL Knowledge in the Hanover Core" and partially satisfies SM Knowledge (p. 116) [D01]
+- CLA 345, GEO 222, GEO 240, GEO 337 — not described in my assigned files; CLA 345 appears in the Core HS list (p. 33) and GEO 337 appears in no Core list I can see.
 
-**free_electives:** 35 − 5 = **30**, an **upper bound**. The local sharing rule makes this tighter than it looks for a double-programme student: at most one of these five courses may also count toward a major or another minor (p. 58), so the five are close to five units of genuinely additional work. Against that, three of the five are naturally Core-bearing (ANTH 162 carries HS/W1/CP; the GEO course is very likely an SL course given that every GEO introductory course in the Core list is SL, p. 39 — though the catalogue does not state this for 167/168), so some of the 30 is reclaimed. Flagged as an upper bound.
+**free_electives:** 35 − 5 = **30**, an **upper bound**. The local sharing rule makes this tighter than it looks for a double-programme student: at most one of these five courses may also count toward a major or another minor (p. 58), so the five are close to five units of genuinely additional work. Against that, three of the five are naturally Core-bearing (ANTH 162 carries HS/W1/CP; the GEO course is very likely an SL course given that every GEO introductory course in the Core list is SL, p. 39 — and the Geology section states it for both 167 and 168, p. 116), so some of the 30 is reclaimed. [D01] Flagged as an upper bound.
 
 **blocking_conditions:**
 - ARTH 210 — "Prerequisite: Sophomore standing or above" (p. 62). Year-standing rule.
@@ -142,7 +143,7 @@ Because every course is a cognate, the college's cognate-GPA rule bites directly
 
 ### notes_for_reviewer
 
-1. **GEO 167 and GEO 168 cannot be confirmed to exist.** They appear nowhere in the Hanover Core course lists, which do enumerate GEO 161, 162, 221, 236, 239 and 262 (pp. 39, 51). If the codes are stale, one of five required slots in this minor is unsatisfiable and every generated plan is wrong. This needs checking against the Geology section before any planner ships this minor. **Highest-severity item I found.**
+1. **GEO 167 and GEO 168 both exist** (Geology section, p. 116). The Core lists print the older numbers GEO 161 and 162 (p. 39), so a planner must take course codes from the department section, not the Core lists. Each is closed to students with prior credit in a 16X course, so only one counts. [D01]
 2. **ARTH 339 is named by four separate programs and described by none.** It appears in this minor's elective list (p. 57), in the Art and Design major's Western Art History list (p. 58), in the Art History major's elective list (p. 61), and in the Hanover Core LA course list as "ARTH 339 Ancient Art and Architecture" (p. 29) — but the Art History course descriptions on pp. 62–64 skip from ARTH 335 to ARTH 343. A planner that offers ARTH 339 cannot tell a student its prerequisites, its term, or whether it is taught at all.
 3. **The required course is named by a code the catalogue never describes.** The minor requires "CLA 228" (p. 57); the catalogue describes the course only as "ANTH 228 Archaeological Methods and Theory ... Identical to CLA 228" (p. 55). A planner matching on code alone will either fail to find the requirement's course or fail to credit a student who took ANTH 228.
 4. **This minor's double-counting rule is stricter than the college-wide rule and must override it.** Local: at most one course shared, with a carve-out for courses required by the student's major (p. 58). College-wide: up to 2 of 5 minor courses may be shared (p. 12). A planner applying only p. 12 will approve plans this minor forbids.

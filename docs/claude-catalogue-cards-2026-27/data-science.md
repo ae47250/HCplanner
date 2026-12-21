@@ -44,7 +44,7 @@ Rationale for BA: no BS option is stated, and "If a major listed in the Catalog 
 
 **Line 2 — 2 alternatives, closed:**
 - a. DSCI 452 TDM Corporate Partners II — requires "Permission of instructor" and is "Second part of a two-course sequence, with DSCI 451" (p. 88). See Ambiguity A1.
-- b. DSCI 471 Senior Thesis — no stated prerequisite, no stated unit value, no description beyond the title.
+- b. DSCI 471 Senior Thesis — no stated prerequisite and no description beyond the title; no unit stated, so 1 unit by the p. 54 default. [D09]
 
 **Line 4 — 2 alternatives, mutually exclusive by their own descriptions:**
 - a. CS 229 Data Wrangling and Management (prereq CS 220; "Not open to students with prior credit in 328", p. 85)
@@ -67,7 +67,7 @@ Rationale for BA: no BS option is stated, and "If a major listed in the Catalog 
 - Reading 1: DSCI 451 is a de facto prerequisite of DSCI 452, and the major is consistent only because **DSCI 451 is also one of the five line-7 electives**. A student taking the 451/452 route spends the elective slot on 451 and still totals 13. This reading makes the elective list's inclusion of DSCI 451 purposeful rather than incidental.
 - Reading 2: DSCI 451 is not a prerequisite. The stated prerequisite of DSCI 452 is only "Permission of instructor" (p. 88) — 451 is nowhere listed as a prerequisite. A student could in principle be admitted straight to 452, and 451 remains a free elective choice.
 - Reading 3: a student may take 452 *and* a different line-7 elective, taking 451 as a 14th course outside the major.
-- **Judged correct: Reading 1.** The decisive words are "**Second part of a two-course sequence**" together with the structural fact that DSCI 451 — a course with no other role in the major — is placed in the elective list. A two-course sequence whose second part is a degree requirement and whose first part is an elective option is a coherent design; the alternative readings leave DSCI 451's presence in the elective list unexplained.
+- **Not settled: DEFENSIBLE-BOTH.** The catalogue states no DSCI 451 prerequisite for DSCI 452, only "Permission of instructor" (p. 88), so Reading 2 is as well supported as Reading 1; "Second part of a two-course sequence" describes the pairing without making 451 a prerequisite. [D08]
 - **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** Reading A: DSCI 452 requires DSCI 451 first, so a 452 student uses the elective slot on 451 (still 13 courses). Reading B: the only stated prerequisite is instructor permission, so 451 is optional. Evidence: DSCI 452 "Second part of a two-course sequence, withDSCI 451." (p.88); DSCI 452 "Prerequisite: Permission of instructor." (p.88); elective list includes "DSCI 451" (p.88) [Q011]
 
 **A2 — Is DSCI 471 the senior culminating experience, and is DSCI 452 an acceptable substitute for it?**
@@ -78,7 +78,7 @@ Rationale for BA: no BS option is stated, and "If a major listed in the Catalog 
 - **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** The catalogue offers "452 or 471" with no limit, and the college rule allows a specific course or a thesis. No catalogue words suggest that only 471 counts. Evidence: "Data Science courses: 110; 452 or 471." (p.88); "A senior thesis, an internship, or a specific course fulfills this requirement, depending on the major." (p.8) [Q012]
 
 **A3 — Does DSCI 471 carry one unit?**
-DSCI 471 has a title and nothing else — no description, no prerequisite, no unit value (p. 88). Other senior theses in the catalogue vary: ENGR 471 is a full unit implied by the engineering core arithmetic, while CS 408/409 and ENGR 408/409 are 0.50 each. The "Total of 13 courses" works only if DSCI 471 is 1.00.
+DSCI 471 has a title and nothing else — no description, no prerequisite, no unit value (p. 88). Other senior theses in the catalogue vary: ENGR 471 is a full unit implied by the engineering core arithmetic, while CS 408/409 and ENGR 408/409 are 0.50 each. No unit is stated, so DSCI 471 carries 1 unit by the p. 54 rule "Unless otherwise stated, courses listed carry one unit of credit", which is also what the "Total of 13 courses" needs. [D09]
 - **Department question (checked Dec 21, 2026):** What unit value does DSCI 471 carry? The major total counts courses (13), so the unit value does not change which courses a plan needs. Evidence: "DSCI 471 Senior Thesis" (no description or unit, p.88); "Total of 13 courses." (p.88) [Q013]
 
 ### expected_planner_output
@@ -103,7 +103,7 @@ DSCI 471 has a title and nothing else — no description, no prerequisite, no un
 2 + 4 + 6 + 1 = **13 courses**, treating every item as 1.00 unit.
 
 **total_matches**
-**Yes, on the face of it**, and only under Ambiguity A1 Reading 1. Under Reading 3 — a student who takes DSCI 452 plus a non-451 elective plus DSCI 451 as a prerequisite — the real requirement is **14 courses** against a stated 13. Arithmetic: 13 + 1 (DSCI 451 as an unavoidable prerequisite not covered by the elective slot) = 14.
+**Yes, on the face of it**, under Ambiguity A1 Reading 1 or Reading 2 (both give 13). [D08] Under Reading 3 — a student who takes DSCI 452 plus a non-451 elective plus DSCI 451 as a prerequisite — the real requirement is **14 courses** against a stated 13. Arithmetic: 13 + 1 (DSCI 451 as an unavoidable prerequisite not covered by the elective slot) = 14.
 A second route to a mismatch: choosing **CS 315** at line 7 requires "one of Mat 243 or Mat 220" (p. 85), neither of which the major requires, giving 13 + 1 = **14 courses**. The catalogue admits this obliquely by calling MAT 243 "recommended" (p. 88).
 
 **cognates**
@@ -147,8 +147,8 @@ It is an upper bound because DSCI 110 (SM + QL), CS 220/223 (SM) and MAT 121/122
 3. **CS 229 and CS 328 cannot both count** (pp. 85-86). The choice at line 4 also determines the prerequisite chain: CS 229 needs only CS 220, while CS 328 needs CS 223.
 4. **Only two of thirteen units are DSCI courses.** A planner keyed on prefix will badly misreport progress.
 5. **No SL course is required**, yet the degree requires one (p. 38). Flag this on every Data Science plan.
-6. **DSCI 471 has no description, prerequisite or unit value** (p. 88). See Ambiguity A3.
+6. **DSCI 471 has no description or prerequisite** (p. 88); with no unit stated it carries 1 unit by the p. 54 default. See Ambiguity A3. [D09]
 7. **No Data Science minor exists.** The minor list on pp. 11-12 omits data science, and a "statistics" minor is listed there instead (p. 12) — defined in the Mathematics section, not here. A student asking for a "data science minor" must be told the catalogue has none and pointed at statistics or computer science.
-8. **The Computer Science minor is effectively blocked for a Data Science major.** The major already requires CS 220, CS 223, one of CS 229/328 and CS 362; the CS minor is CS 220, CS 223 plus three more (p. 84); and p. 11 requires "At least 3 courses for a minor must be unique". A DS major would have at most one unique CS course and cannot reach three without substantial extra work.
-9. **"Total of 13 courses"** is stated in courses, not units (p. 88), and every item is assumed 1.00. Two of the thirteen (DSCI 452, DSCI 471) have no stated unit value at all.
+8. **The Computer Science minor is open to a Data Science major.** The minor is CS 220, CS 223 plus three more CS units at 200 level or above (p. 84); p. 12 requires "At least ... 3 courses for a minor must be unique". The DS major shares CS 220 and 223, and the other three can be CS 231, 315, 321 or similar, which the major does not use. [D07]
+9. **"Total of 13 courses"** is stated in courses, not units (p. 88), and every item is assumed 1.00. Two of the thirteen (DSCI 452, DSCI 471) state no unit, so each is 1 unit by the p. 54 default. [D09]
 10. **The narrative lists five professional skills** ("Writing computer code...", "Being curious and creative problem solvers", "Being effective collaborators", "Facing down challenges", "Communicating results in writing, in visuals, and in spoken form", pp. 87-88). These are aspirational programme outcomes, not requirements, and are tied to **no** course or assessment in the catalogue. A planner should not surface them as outcomes it can verify.

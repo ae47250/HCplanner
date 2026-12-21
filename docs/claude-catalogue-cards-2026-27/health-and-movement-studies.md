@@ -80,8 +80,8 @@ Lines 1–7 and 10 (the KIP/HMS part) = 9 units. Lines 8–9 (PSY) = 2 units. Li
 
 **Ambiguity A — line 2, what the KIP 162+186 branch costs and whether it is reachable.**
 - Reading 1: the branch is a free student choice between two equivalent two-course anatomy/physiology sequences.
-- Reading 2: the branch is reserved in practice for nursing-track students, because KIP 162 carries "Prerequisite: Permission from Director of Nursing Program" (p. 134), and taking it closes off KIP 215 and KIP 230 — both courses are "Not open to students with prior credit in KIP 215 or KIP 230" (pp. 134, 134).
-- **I judge Reading 2 correct.** The deciding words are "Permission from Director of Nursing Program" and "Not open to students with prior credit in KIP 215 or KIP 230" (p. 134). The catalogue's major text offers the branch without qualification, but the course text makes it gated and one-directional.
+- Reading 2: the branch is reserved in practice for nursing-track students, because KIP 162 carries "Prerequisite: Permission from Director of Nursing Program" (p. 134), and the bar runs one way: KIP 162 and KIP 186 are "Not open to students with prior credit in KIP 215 or KIP 230" (p. 134), while KIP 230 has no exclusion for 162/186 holders (p. 135). [D19]
+- **I judge Reading 2 correct on the gate.** The deciding words are "Permission from Director of Nursing Program" (p. 134). The branch is reachable: a 162+186 student can still take KIP 230 (p. 135). Open question: whether 162+186 satisfies KIP 345's "Prerequisite: KIP 230" or the student must add KIP 230. [D19]
 - **Department question (checked Dec 21, 2026):** Does KIP 162 + KIP 186 satisfy the KIP 230 prerequisite for KIP 345, or must those students also take KIP 230? (The writer misread the bar: KIP 162 is closed to students who already have 215/230, not the other way round.) Evidence: 'either KIP 162 and 186 or KIP 215 and 230; KIP 225; KIP 345' (p.125); KIP 345 'Prerequisite: KIP 230.' (p.136); KIP 162 'Not open to students with prior credit in KIP 215 or KIP 230.' (p.134) [Q074]
 
 **Ambiguity B — line 7, the bare numbers "457, 461 or 471".**
@@ -142,8 +142,8 @@ Unlike the KIP major, these are counted *inside* the stated total of 12, not add
 **blocking_conditions**:
 - KIP 215 Human Anatomy — "Not recommended for first-year students. Prerequisite: Bio 165, 185 or KIP 161." (p. 135). Note that if line 1 is satisfied with KIP 327 rather than KIP 161, the student must still take BIO 165 or BIO 185 (neither of which is a requirement of this major) to open KIP 215 — a hidden extra unit on the 215+230 branch.
 - KIP 230 Physiology — "Prerequisite: BIO 165, 185 or KIP 161." (p. 135). Same hidden extra unit.
-- KIP 345 Exercise Testing and Prescription — "Prerequisite: KIP 230." (p. 136). Unsatisfiable on the KIP 162+186 branch; see Ambiguity A.
-- KIP 327 Physiology of Exercise — "Prerequisite: KIP 230." (p. 135). Unsatisfiable on the KIP 162+186 branch as the line-1 choice.
+- KIP 345 Exercise Testing and Prescription — "Prerequisite: KIP 230." (p. 136). On the KIP 162+186 branch the student may need KIP 230 as an extra course (KIP 230 is open to them, p. 135); see Ambiguity A. [D19]
+- KIP 327 Physiology of Exercise — "Prerequisite: KIP 230." (p. 135). On the KIP 162+186 branch, choosing it for line 1 needs KIP 230 as an extra course. [D19]
 - KIP 162 — "Prerequisite: Permission from Director of Nursing Program. Not open to students with prior credit in KIP 215 or KIP 230." (p. 134). An approval the catalogue does not resolve, plus a one-way door.
 - KIP 186 — "Prerequisite: KIP 162. Not open to students with prior credit in KIP 215 or KIP 230." (p. 134).
 - HMS 325 Care & Prevention – Athletic Injury — "Prerequisite: KIP 215." (p. 125). Relevant to line 10: this 300-level HMS course is closed to a student on the 162+186 branch.
@@ -157,7 +157,7 @@ Unlike the KIP major, these are counted *inside* the stated total of 12, not add
 - The catalogue states no alternate-year offering for any HMS or KIP course required by this major.
 
 ### notes_for_reviewer
-1. **The KIP 162+186 branch appears to make the major unsatisfiable without a waiver.** KIP 345 is a flat requirement with "Prerequisite: KIP 230" (p. 136), and a student with credit in KIP 162/186 is barred from KIP 230 ("Not open to students with prior credit in KIP 215 or KIP 230", p. 134 — the bar runs both ways as written, and KIP 230's own text, p. 135, does not exclude 162/186 holders, so the barrier is in the 162/186 descriptions). A planner that offers the 162+186 branch as a clean choice will hand a student an unbuildable plan. This is the single most consequential finding in this section.
+1. **The KIP 162+186 branch is satisfiable but may cost an extra course.** KIP 345 is a flat requirement with "Prerequisite: KIP 230" (p. 136). KIP 230 has no exclusion for 162/186 holders (p. 135); the bar is the other way, on 162/186 for students with prior credit in 215/230 (p. 134). Open question for the department: does 162+186 meet the KIP 230 prerequisite, or must these students add KIP 230? [D19]
 2. **Hidden non-major prerequisite.** Both KIP 215 and KIP 230 accept "Bio 165, 185 or KIP 161" (p. 135). A student who satisfies line 1 with KIP 327 and line 2 with 215+230 needs BIO 165 or BIO 185 as well — a unit the major text never mentions, and which is not counted in the 12.
 3. **Bare course numbers.** "457, 461 or 471" (p. 125) carries no prefix. Resolve to HMS; see Ambiguity B.
 4. **Two external culminating-experience substitutions, with unequal conditions.** The Valparaiso Nur 480 substitution is restricted to students "following the 3+ BA+BSN option" and replaces HMS 461 specifically; the Northern Kentucky NRS 465 acceptance is stated with no eligibility condition and against the requirement generally (p. 125). A planner must not treat them as interchangeable.
@@ -215,7 +215,7 @@ minor
 - Reading 1: "KIP 161;" at the head of the list is a typographical duplication, and the requirement is the single item "KIP 161 or KIP 327".
 - Reading 2: KIP 161 is required outright, *and* a further item "KIP 161 or KIP 327" must be met — which, if a course may not count twice, forces KIP 327 as well.
 - Reading 3: KIP 161 is required outright and the following "KIP 161 or KIP 327" is satisfied vacuously by the same KIP 161.
-- **I judge Reading 1 correct, and the arithmetic decides it.** Under Reading 1: 1 + 2 + 1 + 1 + 1 = **6**, matching "Total of 6 minor courses." (p. 125). Under Reading 2: 1 + 1 + 2 + 1 + 1 + 1 = **7**, contradicting the stated total. Under Reading 3 the count is 6 but the clause is meaningless, and it also makes the minor's first item stricter than the major's parallel item "KIP 161 or KIP 327" (p. 125) for no stated reason. The deciding words are "Total of 6 minor courses".
+- **The arithmetic does not decide it.** "Total of 6 minor courses" (p. 125) rules out Reading 2 (7 courses), but Reading 1 and Reading 3 both give 6; they differ on whether KIP 161 is required outright or KIP 327 may replace it. This needs the department. [D20]
 - **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** Either the leading 'KIP 161;' is a duplicate (6 courses, matches total) or the minor needs KIP 161 and KIP 327 (7 courses, contradicts total). Evidence: 'Minor: KIP 161; KIP 161 or KIP 327; either KIP 162 and 186 or KIP 215 and 230; KIP 345; HMS 231; ... Total of 6 minor courses.' (p.125) [Q078]
 
 **Ambiguity F — line 5, "any 300-level KIP or HMS course".**
@@ -254,7 +254,7 @@ minor
 **blocking_conditions**: identical to Program 1 for every shared course —
 - KIP 215: "Not recommended for first-year students. Prerequisite: Bio 165, 185 or KIP 161." (p. 135)
 - KIP 230: "Prerequisite: BIO 165, 185 or KIP 161." (p. 135)
-- KIP 345: "Prerequisite: KIP 230." (p. 136) — again unsatisfiable on the 162+186 branch.
+- KIP 345: "Prerequisite: KIP 230." (p. 136) — on the 162+186 branch the student may need KIP 230 as an extra course (open to them, p. 135). [D19]
 - KIP 162: "Prerequisite: Permission from Director of Nursing Program. Not open to students with prior credit in KIP 215 or KIP 230." (p. 134)
 - KIP 186: "Prerequisite: KIP 162…" (p. 134)
 - HMS 325: "Prerequisite: KIP 215." (p. 125); KIP 322: "Prerequisite: KIP 215." (p. 135); KIP 323/324/328: "Prerequisite: KIP 230" (p. 135); KIP 330: "Prerequisite: Junior or Senior standing." (p. 135) — all bearing on line 5.
@@ -263,7 +263,7 @@ minor
 
 ### notes_for_reviewer
 1. **"KIP 161; KIP 161 or KIP 327" is a printed duplication** (p. 125). It is the clearest textual defect in this section and the stated total of 6 is what resolves it. A planner that parses the line literally will demand 7 courses and will tell students they are a course short.
-2. **The KIP 162+186 branch is as broken here as in the major** — KIP 345 is required and needs KIP 230 (p. 136), which 162/186 holders are barred from (p. 134).
+2. **The KIP 162+186 branch has the same open question as in the major** — KIP 345 is required and needs KIP 230 (p. 136); KIP 230 is open to 162/186 holders (p. 135), so the branch may cost an extra course. [D19]
 3. **This minor has no culminating experience and no HMS 324**, unlike the major; a planner must not reuse the major's template.
 - **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** The catalogue lists HMS and KIP as separate majors and minors; the 'one discipline' worry rests only on the shared faculty roster, which no rule mentions. Evidence: 'A student may not elect a minor in the discipline in which he or she is majoring.' (p.12); 'health and movement studies' and 'kinesiology and integrative physiology' listed separately (p.9, p.11) [Q079]
 5. **Minimum units can fall below 6** if a 0.50-unit 307 directed study fills line 5 (pp. 125, 135).

@@ -38,9 +38,9 @@ major-BA
 ### requirements
 
 1. `N units from PREFIX` — **4 units from LAT, 300 level or higher**. unit_value: 4.0. status: **ambiguous** (see Ambiguity A1: LAT 307 Directed Study is a 300-numbered LAT course but carries 0.50 unit, so "four 300-level LAT courses" can be four courses that sum to 3.5 units).
-2. `all of: CLA 100, CLA 225, CLA 252, CLA 401`. unit_value: 4.0. status: **external** — these are cognate courses outside the LAT prefix; their unit values and prerequisites are not stated anywhere in this section, so a planner cannot confirm from this section that each is 1.0 unit (the p. 54 default of one unit is the only basis).
+2. `all of: CLA 100, CLA 225, CLA 252, CLA 401`. unit_value: 3.5 (CLA 401 is "0.50 unit", p. 79; the other three are 1 unit by the p. 54 default). status: **external** — cognate courses outside the LAT prefix, described in the Classical Studies section. [D21]
 3. `all of: LAT 471`. unit_value: 1.0. status: exact. This is the named culminating experience.
-4. `all of: LAT 499` with a passing grade. unit_value: **0.5 (derived, not stated)**. status: **ambiguous** (see Ambiguity A2). LAT 499 appears nowhere in the LAT course list on pp. 137–138; no unit value, no description, no prerequisite.
+4. `all of: LAT 499` with a passing grade. unit_value: **1.0 (p. 54 default; no unit stated)**. status: **ambiguous** (see Ambiguity A2). [D21] LAT 499 appears nowhere in the LAT course list on pp. 137–138; no unit value, no description, no prerequisite.
 
 ### alternatives
 
@@ -68,7 +68,7 @@ Because LAT 321 and LAT 324 are each expressly repeatable ("Course can be repeat
 
 - Reading 1: four registrations, whatever their unit values. On this reading a student may satisfy it with LAT 307 (0.50 unit) + three 1-unit courses = 3.5 units.
 - Reading 2: 4.0 units of 300-level LAT work, so LAT 307 can only be half of one slot.
-- Judgement: **Reading 2 is correct**, because the catalogue's own total is given in units with a fraction — "Total of 9.5 major courses" (p. 137) — and 9.5 is only reachable if the four 300-level courses contribute exactly 4.0 (4.0 + 4.0 CLA + 1.0 LAT 471 = 9.0, leaving 0.5 for LAT 499). Under Reading 1 with LAT 307 included the total would be 9.0, which contradicts the printed total. The deciding words are "Total of 9.5".
+- Judgement: **Reading 2 is correct**, because the catalogue's own total is given in units with a fraction — "Total of 9.5 major courses" (p. 137) — and 9.5 is only reachable if the four 300-level courses contribute exactly 4.0 (4.0 + 3.5 CLA + 1.0 LAT 471 + 1.0 LAT 499 = 9.5) [D21]. Under Reading 1 with LAT 307 included the total would be 9.0, which contradicts the printed total. The deciding words are "Total of 9.5".
 - **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** The 0.50-unit value for LAT 307 is assumed; the Latin section gives it no unit value, and it is literally a 300-level LAT course. The writer's 9.5 arithmetic also treats CLA 401 as 1 unit, but CLA 401 is 0.50 unit. Evidence: "LAT 307 Directed Study" (p.137, no unit stated); "Four 300-level LAT courses" (p.137); "CLA 401 Seminar for Majors ... 0.50 unit" (p.79) [Q109]
 
 **A2. What unit value does LAT 499 carry, and is it a course?**
@@ -76,7 +76,7 @@ Because LAT 321 and LAT 324 are each expressly repeatable ("Course can be repeat
 - Reading 1: LAT 499 carries 0.5 unit. This is the only value that reconciles the itemised requirements (9.0 units) with "Total of 9.5 major courses" (p. 137).
 - Reading 2: LAT 499 carries 0 units (a non-credit comprehensive evaluation requirement), and the 0.5 residual belongs somewhere else — e.g. one of CLA 100/225/252/401 is a 0.5-unit course, or one of the four 300-level courses is LAT 307.
 - Reading 3: LAT 499 carries 0.25 unit, by analogy with "MAT 496 Major Comprehensive Evaluation. … 0.25 unit." (p. 141), leaving 0.25 unaccounted for.
-- Judgement: **Reading 1**, on arithmetic alone. But the evidence is weak: LAT 499 has no entry in the course list, so nothing in the catalogue states its unit value. The decisive text is negative — the absence of any LAT 499 entry on pp. 137–138 — which is why I record this as ambiguous rather than exact.
+- Judgement: **LAT 499 carries 1.0 unit, not 0.5.** CLA 401 is "0.50 unit" (p. 79), so the listed items other than LAT 499 sum to 8.5, and LAT 499 at the p. 54 default of 1 unit gives the printed 9.5. [D21]
 - **Department question (checked Dec 21, 2026):** What unit value does LAT 499 carry, and when is it taken? (Listed items sum to 8.5 units because CLA 401 is 0.50 unit, so 9.5 only reconciles if LAT 499 is 1 unit.) Evidence: "LAT 499 with passing grade. Total of 9.5 major courses." (p.137); "CLA 401 ... 0.50 unit" (p.79); "CLA 499 Major Comprehensive Evaluation" (p.79, no unit stated) [Q110]
 
 **A3. Does "Four 300-level LAT courses" permit the same course twice?**
@@ -88,7 +88,7 @@ Because LAT 321 and LAT 324 are each expressly repeatable ("Course can be repeat
 
 **A4. Are CLA 100, 225, 252 and 401 counted inside the 9.5 total or outside it?**
 
-- Reading 1: inside. 4.0 (300-level LAT) + 4.0 (CLA) + 1.0 (471) + 0.5 (499) = 9.5, matching the printed total.
+- Reading 1: inside. 4.0 (300-level LAT) + 3.5 (CLA, with CLA 401 at 0.50) + 1.0 (471) + 1.0 (499) = 9.5, matching the printed total. [D21]
 - Reading 2: outside, as the Mathematics entry does on the next page ("Total of 11.25 major courses, plus 1 cognate = 12.25", p. 138).
 - Judgement: **Reading 1**. The Latin entry does not use the word "cognate" at all and its total is only reachable with the CLA courses included. The deciding evidence is the arithmetic plus the contrast with the explicit "plus 1 cognate" phrasing used one page later.
 - **Settled by the catalogue (checked Dec 21, 2026):** The CLA courses are listed in the Major line itself, so they are major courses and count in the major GPA. Evidence: "Major: Four 300-level LAT courses, CLA 100, 225, 252, 401, LAT 471 (culminating experience)" (p.137); "minimum grade point average of 2.0 in their major courses" (p.8) [Q112]
@@ -103,22 +103,22 @@ Because LAT 321 and LAT 324 are each expressly repeatable ("Course can be repeat
 | 2 | CLA 100 | 1.00 |
 | 3 | CLA 225 | 1.00 |
 | 4 | CLA 252 | 1.00 |
-| 5 | CLA 401 | 1.00 |
+| 5 | CLA 401 | 0.50 (p. 79) [D21] |
 | 6 | LAT 471 (culminating experience) | 1.00 |
-| 7 | LAT 499 (passing grade) | 0.50 (derived) |
+| 7 | LAT 499 (passing grade) | 1.00 (p. 54 default) [D21] |
 | | **Total** | **9.50** |
 
 **catalogue_total**: "Total of 9.5 major courses." (p. 137)
 
-**derived_total**: 9.50, but only after assigning LAT 499 a value of 0.50 that the catalogue never states. Without LAT 499 the lines sum to 9.00.
+**derived_total**: 9.50 (4.0 + 1.0 + 1.0 + 1.0 + 0.5 + 1.0 + 1.0). Without LAT 499 the lines sum to 8.50. [D21]
 
-**total_matches**: Yes, conditionally. 4.0 + 1.0 + 1.0 + 1.0 + 1.0 + 1.0 = 9.00; 9.50 − 9.00 = 0.50, which I attribute to LAT 499 because no other line can absorb it. The discrepancy is not in the total but in the *provenance* of 0.50 of it: the catalogue prints a total that cannot be reconstructed from any printed course unit value.
+**total_matches**: Yes. CLA 401 is 0.50 unit (p. 79) and LAT 499 is 1 unit by the p. 54 default, so the lines sum to the printed 9.5. [D21]
 
 **cognates** (required courses outside the LAT prefix):
 - CLA 100 (p. 137) — unit value not printed in this section
 - CLA 225 (p. 137) — unit value not printed in this section
 - CLA 252 (p. 137) — unit value not printed in this section; note the Medieval-Renaissance entry on p. 141 calls this course "CLA/HIS 252", i.e. it is cross-listed with History
-- CLA 401 (p. 137) — unit value not printed in this section
+- CLA 401 (p. 137) — 0.50 unit (p. 79) [D21]
 
 Unlike Mathematics (p. 138), the Latin entry does not label these as cognates and appears to count them inside the 9.5 total.
 
@@ -154,7 +154,7 @@ Consequence a planner must show: the Hanover Core WL requirement is "a 2-course 
 
 ### notes_for_reviewer
 
-1. **LAT 499 does not exist in the course list.** pp. 137–138 list LAT 115, 116, 217, 218, 307, 320, 321, 324, 360, 370 — and nothing numbered 499. The major nonetheless requires "LAT 499 with passing grade" (p. 137). A planner that validates course codes against the catalogue's own course list will reject a required course. Compare MUS 499 (p. 144) and MAT 496 (p. 141), which *are* listed; MAT 496 carries 0.25 unit and MUS 499 carries no stated unit. There is no basis in the catalogue for LAT 499's unit value.
+1. **LAT 499 does not exist in the course list.** pp. 137–138 list LAT 115, 116, 217, 218, 307, 320, 321, 324, 360, 370 — and nothing numbered 499. The major nonetheless requires "LAT 499 with passing grade" (p. 137). A planner that validates course codes against the catalogue's own course list will reject a required course. Compare MUS 499 (p. 144) and MAT 496 (p. 141), which *are* listed; MAT 496 carries 0.25 unit and MUS 499 carries no stated unit. With no unit stated, LAT 499 is 1 unit by the p. 54 default, which is what the 9.5 total needs. [D21]
 2. **The 9.5 total silently excludes the 4-unit language sequence.** A planner that reports "9.5 units" to a student who has never taken Latin understates the real cost by 4 units, because LAT 321 and LAT 324 require LAT 218, which requires 217, which requires 116, which requires 115. The major text never mentions 115–218.
 3. **The minor's exclusion clause appears to contradict the college rule against same-discipline minors.** The minor says "With the exception of courses specifically required for a student's major, no other Latin course may be counted both toward this minor and toward the student's major itself" (p. 137). But p. 12 states "A student may not elect a minor in the discipline in which he or she is majoring." If "the student's major" means the Latin major, the clause describes a combination p. 12 forbids. The sensible reading is that it addresses a student majoring in a *neighbouring* discipline (Classical Studies, Education) whose major requires Latin courses — but the catalogue does not say so.
 4. **CLA 252 is cross-listed.** p. 141 writes it as "CLA/HIS 252". A planner that treats CLA 252 and HIS 252 as different courses will either double-count it or fail to match a transcript that records the HIS side.

@@ -164,7 +164,7 @@ major-BA / track
 ### requirements
 1. `all of: ENG 252, ENG 355` — unit_value 2 — status **exact** (p.103)
 2. `2 of: ENG 243, ENG 244, ENG 245, ENG 246, ENG 247` — unit_value 2 — status **exact** (p.103)
-3. `2 of: COM 246, ENG 251 (= COM 251), ENG 253, ENG 343 (= THR 343), ENG 358, THR 345, THR 346` — unit_value 2 — status **ambiguous** (see B1 — COM 246, THR 345, THR 346 are not described in this section) (p.103)
+3. `2 of: COM 246, ENG 251 (= COM 251), ENG 253, ENG 343 (= THR 343), ENG 358, THR 345, THR 346` — unit_value 2 — status **ambiguous** (see B1 — COM 246, THR 345, THR 346 are described in the Communication (p.81) and Theatre (p.176) sections, 1 unit each by the p.54 default) (p.103) [D13]
 4. `1 of: ENG 321, ENG 322, ENG 336` — unit_value 1 — status **exact** (p.103)
 5. `all of: ENG 471` — unit_value 1 — status **external** (p.103; "Prerequisite: senior major status" and chair approval of the proposal before Winter Term registration of junior year, p.108)
 6. `2 units from ENG` ("two other English courses"), filter: not already counted above; no more than one 100-level ENG course may count toward the major in total — unit_value 2 — status **ambiguous** (see B2) (p.103)
@@ -228,7 +228,7 @@ Reading 1: They are courses in other departments, cited by code only, and the tr
 
 Reading 2: They are cross-listed with ENG equivalents not printed in this section, so all ten remain English courses.
 
-Judgement: **Reading 1 is correct.** The deciding contrast is within the catalogue's own two sentences on the same page: the Literary Studies track reads "Ten English courses ... Total of 10 English courses", while the Creative Writing track reads "Ten courses ... Total of 10 courses" (p.103) — the word "English" is dropped exactly where non-ENG codes appear in the list. A second decider is line 6's wording, "two other English courses", which would be redundant if everything in the list were already English. A registrar would have to confirm the titles and unit values of COM 246, THR 345 and THR 346, none of which appear in the assigned sections, and confirm whether a line-3 non-ENG course also counts toward the 50%-at-Hanover and D-grade caps as a "course in the department of the major" (college-rules.txt, p.8).
+Judgement: **Reading 1 is correct.** The deciding contrast is within the catalogue's own two sentences on the same page: the Literary Studies track reads "Ten English courses ... Total of 10 English courses", while the Creative Writing track reads "Ten courses ... Total of 10 courses" (p.103) — the word "English" is dropped exactly where non-ENG codes appear in the list. A second decider is line 6's wording, "two other English courses", which would be redundant if everything in the list were already English. COM 246 Writing for PR and Advertising (p.81), THR 345 Playwriting and THR 346 Advanced Playwriting (p.176, prerequisite THR 345) exist, with no unit stated, so 1 unit each (p.54) [D13]; a registrar would only have to confirm whether a line-3 non-ENG course also counts toward the 50%-at-Hanover and D-grade caps as a "course in the department of the major" (college-rules.txt, p.8).
 
 **B2 — Does "two other English courses" exclude the non-ENG line-3 choices from counting again, and may a 100-level course fill one of them?**
 
@@ -269,13 +269,13 @@ Judgement: **Reading 1 is correct.** The requirement text on p.103 is the operat
   - ENG 355 "Prerequisite: ENG 252 or ENG 352." (p.107) — line 1 is internally ordered: 252 before 355.
   - ENG 252 "Not open to students with prior credit in ENG 352." (p.106) — see notes; a hard conflict for some students.
   - ENG 471 "Prerequisite: senior major status" and proposal due to the Chair "before Winter Term registration of junior year" (p.108). Because 471 is the **only** culminating option in this track, missing that deadline has no fallback inside the track.
-  - "Com/PSY 250 has prerequisite of COM 212 or COM 242 or PSY 111." — not applicable here, but note the catalogue states prerequisites for outside-department courses elsewhere (Film Studies, p.111) and states none for COM 246, THR 345, THR 346.
+  - "Com/PSY 250 has prerequisite of COM 212 or COM 242 or PSY 111." — not applicable here, but note the catalogue states prerequisites for outside-department courses elsewhere (Film Studies, p.111) and states none for COM 246 or THR 345; THR 346 has "Prerequisite: THR 345" (p.176), so a student choosing THR 346 needs THR 345 first. [D13]
   - ENG 336 "Offered alternate years" (p.107) — one of only three line-4 options; ENG 321 and 322 carry no stated offering frequency.
   - Shared-frame rules: 2.0 major GPA; at most two D-range courses in the major; 50% of major courses at Hanover (college-rules.txt, p.8); no Pass-Fail on major courses (p.15).
 
 ### notes_for_reviewer
 - **Hard contradiction affecting a real student path.** ENG 252 is "Not open to students with prior credit in ENG 352" (p.106), but ENG 252 is *required* by this track and ENG 355's prerequisite explicitly accepts "ENG 252 or ENG 352" (p.107). A student who already holds ENG 352 credit is barred from the one course the track mandates, with no stated substitution. The catalogue nowhere describes ENG 352 or states that 352 substitutes for 252 in the major. **Remedy a planner must surface:** flag the student to the department for a written substitution of ENG 352 for ENG 252; do not silently accept 352.
-- **Three codes in line 3 are unverifiable from the catalogue text assigned here.** COM 246, THR 345 and THR 346 have no description, no title, no unit value and no prerequisite in any assigned section. A planner that assumes 1.0 unit each is making an inference, not reading a rule. This is the single largest gap in this track.
+- **The three non-ENG codes in line 3 exist:** COM 246 Writing for PR and Advertising (p.81), THR 345 Playwriting and THR 346 Advanced Playwriting (p.176; THR 346 requires THR 345). No unit is stated, so each is 1 unit by the p.54 default. [D13]
 - **"ENG/COM 251" and "ENG/ THR 343" are written as joint codes in the requirement line** (p.103, including the stray space in "ENG/ THR 343"). A planner matching on exact strings will miss these; it must normalise to ENG 251/COM 251 and ENG 343/THR 343.
 - **ENG 471 is the sole culminating experience, with a junior-year proposal deadline.** This is the most schedule-fragile requirement in the English section and the one most likely to strand a late declarer. Literary Studies has ENG 461 as a fallback; Creative Writing has none.
 - **The 100-level cap is stated for "the major" generally** (p.103), so it binds both tracks, but in Creative Writing no line can be filled by a 100-level course except line 6 — the cap is nearly inert here.

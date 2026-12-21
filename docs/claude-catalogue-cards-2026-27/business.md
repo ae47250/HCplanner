@@ -618,8 +618,8 @@ Recorded as a naming matter rather than an ambiguity: the heading contains the w
 **Ambiguity K — whether BUSN 411 can be reached by a minor (pp.69, 72).**
 - Reading 1: yes. BUSN 411's prerequisite is "BUSN 327 and senior standing" (p.72), both reachable by a minor.
 - Reading 2: no, or not reliably. BUSN 411 is described throughout in terms of "Scholars" — "An integrated capstone course requiring Scholars to demonstrate..." (p.72) — and the Business Program prose speaks of "Business Majors" and "Business Scholars" when describing the internship, workshops and networking (p.69). If "Scholars" denotes an admitted cohort rather than any enrolled student, a minor may not be in it.
-- **Judgement: Reading 1 is correct on the stated prerequisites, but the "Scholars" language is unresolved.** The deciding words are BUSN 411's own prerequisite line — "Prerequisite: BUSN 327 and senior standing" (p.72) — which names no cohort membership, no major, and no application. Where the catalogue wants to restrict a course to majors it says so plainly, as BIO 462 does ("Prerequisite: Biology major and senior standing", p.68). BUSN 411 does not.
-- A registrar would have to confirm: whether "Business Scholars" is a selective program with its own admission, and if so whether a business *minor* may enrol in BUSN 411 and BUSN 357. The whole minor turns on it — BUSN 411 is required and BUSN 357 is one of five line-2 options. This is the most consequential unresolved question about the minor.
+- **Judgement: Reading 1 is correct, and no doubt remains: the catalogue lists 411 in the minor itself ("Minor: Business courses – 211; 325; 327; 357 or one of 323, 326, 329, or 351; 411", p. 69).** [D03] The deciding words are BUSN 411's own prerequisite line — "Prerequisite: BUSN 327 and senior standing" (p.72) — which names no cohort membership, no major, and no application. Where the catalogue wants to restrict a course to majors it says so plainly, as BIO 462 does ("Prerequisite: Biology major and senior standing", p.68). BUSN 411 does not.
+- Nothing for a registrar to confirm on BUSN 411: its only prerequisite is "BUSN 327 and senior standing" (p. 72) and the minor requires it (p. 69). [D03]
 
 Ambiguity A (internship GPA) applies as stated under Program 1.
 
@@ -651,7 +651,7 @@ Ambiguity A (internship GPA) applies as stated under Program 1.
 1. **The business minor cannot be completed by a student who declares it in the junior year** (pp.69, 71, 72): BUSN 211 requires sophomore standing, 411 requires senior standing, and the 211 → 325 → 327 → 411 chain needs four terms. The college sets no declaration deadline for minors (p.12). A planner must refuse or warn, not schedule.
 2. **This is the only program in the six assigned sections with no stated total** (p.69). The derived figure is 7 units. Nothing in the catalogue cross-checks it.
 3. **BUSN 215 is required by all seven major tracks but not by the minor** (p.69). A planner deriving the minor from the major will wrongly add it.
-4. **The "Business Scholars" question is unresolved and the minor depends on it** (pp.69, 72). See Ambiguity K. If BUSN 411 and BUSN 357 are restricted to an admitted Scholars cohort, the minor as written is not completable by an ordinary student, and the catalogue gives no way to tell.
+4. **BUSN 411 is open to a minor.** The minor lists it (p. 69) and its prerequisite is only "BUSN 327 and senior standing" (p. 72); the "Scholars" wording in its description sets no extra gate. See Ambiguity K. [D03]
 5. **Choosing BUSN 351 at line 2 adds an uncounted statistics unit** (p.72), because the minor requires no statistics course. The minor's real cost becomes 8 units.
 6. **BUSN 257 is barred from the minor as well as the major** (p.70) — easy to miss, since the bar is stated in the course description, not in the minor's requirement line.
 

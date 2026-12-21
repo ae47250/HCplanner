@@ -42,7 +42,7 @@ major-BA
 3. `1 of: MAT 217, PLS 239, PSY 217, BIO 462` — unit_value 1 — status **exact**. (p.172) The catalogue gives this list no category name; by its membership it is a quantitative-methods/statistics requirement, but the catalogue does not say so.
 4. `1 of: SUST 457, SUST 471` — unit_value 1 — status **unnamed**. (p.172) Designated "(Culminating Experience)". Marked unnamed because the SUST prefix has **no course descriptions anywhere in this section** — neither SUST 457 nor SUST 471 is described, so their content, prerequisites, unit value and availability are unstated. (By p.54 any department may offer 471 Senior Thesis; 457 follows the catalogue's internship numbering, but this section never says so for SUST.)
 5. `4 of: <electives list, from at least two different disciplines>` — unit_value 4 — status **ambiguous**. (pp.172–173) Closed list of 22 courses plus an open SAAC petition. The discipline-spread condition is what makes this ambiguous — see `ambiguities` reading set A.
-6. `1 of: BIO 312, BIO 315, ECO 337, GEO 334, PLS 321, PLS 359, SOC 338` — unit_value 0 (a constraint on line 5, not an additional unit) — status **ambiguous**. (pp.172–173) "One of those electives must be a 300-level course... from the sequences list." The seven 300-level endpoints of the sequence list are the closed set. Ambiguous because GEO 334 is not on the electives list at all — see `ambiguities` reading set B.
+6. `1 of: BIO 312, BIO 315, ECO 337, GEO 334, PLS 321, PLS 359, SOC 338` — unit_value 0 (a constraint on line 5, not an additional unit) — status **ambiguous**. (pp.172–173) "One of those electives must be a 300-level course... from the sequences list." The seven 300-level endpoints of the sequence list are the closed set. The Geology section's Geomorphology is GEO 335 (p.117, "Not open to students with credit in GEO 334"); neither printed number 334 nor 336 is a current course — see `ambiguities` reading set B. [D25]
 7. `all of: <prerequisite courses of the chosen 300-level sequence>` — unit_value 1 or 2 depending on sequence chosen — status **external**. (p.173) The sequence list names 1 or 2 prerequisite courses ahead of each 300-level endpoint; two of them are wildcards ("GEO 16X", "PLS 1XX (except PLS 160)") that the catalogue does not resolve to specific course numbers in this section.
 
 Sum of unit values for lines 1–6: **11**. With line 7: **12 or 13**.
@@ -75,7 +75,7 @@ Sum of unit values for lines 1–6: **11**. With line 7: **12 or 13**.
 7. ECO 221 Environmental Economics (p.172)
 8. ECO 337 Economic Development (p.172)
 9. GEO 222 Fundamentals of Geospatial Science (p.172)
-10. GEO 336 Geomorphology (p.172)
+10. GEO 336 Geomorphology (p.172) — the live course is GEO 335 (p.117) [D25]
 11. HIS 225 The History of the American Midwest (p.172)
 12. INS 161 Modern Africa (p.172)
 13. PLS 213 Introduction to Public Policy (p.172)
@@ -98,7 +98,7 @@ Disciplines represented on the closed list, for the "at least two different disc
 1. BIO 312 Conservation Biology, via BIO 185 → BIO 231 → BIO 312
 2. BIO 315 Ecology, via BIO 185 → BIO 231 → BIO 315
 3. ECO 337 Economic Development, via (ECO 113 **or** ECO 114) → ECO 337
-4. GEO 334 Geomorphology, via GEO 16X → GEO 334
+4. GEO 334 Geomorphology, via GEO 16X → GEO 334 (the live course is GEO 335, p.117) [D25]
 5. PLS 321 Natural Resources Policy, via PLS 1XX (any 100-level PLS **except** PLS 160) → PLS 321
 6. PLS 359 Social Movements, via PLS 1XX (any 100-level PLS **except** PLS 160) → PLS 359
 7. SOC 338 Social Class and Inequality, via SOC 164 → SOC 338
@@ -132,9 +132,9 @@ The electives list says "GEO 336. Geomorphology" (p.172). The sequences list say
 - *Reading B2:* GEO 334 is the real number and "GEO 336" on p.172 is the error.
 - *Reading B3:* both exist as distinct courses, in which case GEO 334 satisfies line 6 but is **not** on the electives list, so taking it would satisfy the 300-level condition with a course that does not count as one of the four electives — making the requirement self-defeating.
 
-**Which I judge correct: B1 or B2 (a single course, mis-numbered on one of the two pages) — and I cannot choose between them from this section's text.** The words that decide that it is one course, not two, are the identical title "Geomorphology" on both pages, and the structure of the sequence list, whose every other row ends in a course that **is** on the electives list (BIO 312 ✓, BIO 315 ✓, ECO 337 ✓, PLS 321 ✓, PLS 359 ✓, SOC 338 ✓). GEO is the sole row whose endpoint does not match the electives list, which points to a typo rather than to a deliberate design. B3 is defeated by that pattern: on B3 the GEO row alone would be structurally different from the other six. But nothing in this section says which number is correct.
+**Which I judge correct: B1 or B2 (a single course, mis-numbered on one of the two pages) — and I cannot choose between them from this section's text.** The words that decide that it is one course, not two, are the identical title "Geomorphology" on both pages, and the structure of the sequence list, whose every other row ends in a course that **is** on the electives list (BIO 312 ✓, BIO 315 ✓, ECO 337 ✓, PLS 321 ✓, PLS 359 ✓, SOC 338 ✓). GEO is the sole row whose endpoint does not match the electives list, which points to a typo rather than to a deliberate design. B3 is defeated by that pattern: on B3 the GEO row alone would be structurally different from the other six. The Geology section settles the number: Geomorphology is "GEO 335 ... Prerequisite: a 16X course. Not open to students with credit in GEO 334" (p.117), so both printed numbers are stale and the planner uses GEO 335. [D25]
 
-**What a registrar would have to confirm:** the actual catalogue number of Geomorphology. Until then, a planner must accept **either** GEO 334 **or** GEO 336 as satisfying both line 5 and line 6, and must not reject a student plan that uses the other number.
+**Nothing for a registrar to confirm on the number:** a planner schedules GEO 335 (p.117) for both line 5 and line 6; GEO 334 cannot be scheduled. [D25]
 
 **Reading set C — line 6, whether the sequence prerequisites count toward the major total.**
 
@@ -163,7 +163,7 @@ Fixed core (7 units):
 Electives (4 units):
 | # | Requirement | Units |
 |---|---|---|
-| 8–11 | four electives from the 22-course list, spanning at least two disciplines, **one of which must be a 300-level endpoint of a sequence** (BIO 312, BIO 315, ECO 337, GEO 334/336, PLS 321 or PLS 359, SOC 338) | 4 |
+| 8–11 | four electives from the 22-course list, spanning at least two disciplines, **one of which must be a 300-level endpoint of a sequence** (BIO 312, BIO 315, ECO 337, GEO 335 [printed 334/336; D25], PLS 321 or PLS 359, SOC 338) | 4 |
 
 Sequence prerequisites (1–2 units, implied not listed):
 | # | Requirement | Units |
@@ -203,7 +203,7 @@ The catalogue does **not** count these outside the major total — "Total of 12-
 
 **blocking_conditions:**
 1. "Due to the number of courses needing prerequisites, students are strongly encouraged to examine course descriptions and choices and speak with Sustainability faculty when planning a course of study." (p.172) — the catalogue itself warns that this major's sequencing is the binding constraint.
-2. The chosen 300-level sequence imposes a **two- or three-term chain**: BIO 185 → BIO 231 → BIO 312/315 is three courses deep and cannot be compressed; ECO 113/114 → ECO 337, GEO 16X → GEO 334/336, PLS 1XX → PLS 321/359 and SOC 164 → SOC 338 are each two deep. (p.173) A plan that places the 300-level elective before its prerequisites is invalid.
+2. The chosen 300-level sequence imposes a **two- or three-term chain**: BIO 185 → BIO 231 → BIO 312/315 is three courses deep and cannot be compressed; ECO 113/114 → ECO 337, GEO 16X → GEO 335 (printed 334/336) [D25], PLS 1XX → PLS 321/359 and SOC 164 → SOC 338 are each two deep. (p.173) A plan that places the 300-level elective before its prerequisites is invalid.
 3. SJ 161 "Prerequisite: permission of instructor" (p.167). A required course of this major is gated by instructor consent, which the catalogue does not resolve.
 4. SUST 457 / SUST 471: no prerequisite stated because no description exists. If SUST 471 follows the catalogue's general rule for Senior Thesis courses (p.54) and the pattern of every other 471 in the assigned sections, it will require senior standing — but this section does not say so, and a planner must not assert it.
 5. Double-major constraint with Environmental Science: "at least seven uniquely different, full credit courses (not including the culminating experience) in both majors, and the courses do not overlap with a concentration of electives within the Sustainability Studies major (e.g., a student cannot use a concentration of electives from the Biology major within their Sustainability Studies major and major in the Environmental Biology track)" (p.172). Note this is **stricter** than the college rule at p.12 ("At least 7 courses for a major... must be unique"), because it excludes the culminating experience from the count and additionally bars elective concentrations from overlapping.
@@ -214,7 +214,7 @@ The catalogue does **not** count these outside the major total — "Total of 12-
 
 - **Department question (checked Dec 21, 2026):** Can students declare the Sustainability Studies major in 2026-27? It is missing from the p.9 list of majors. Evidence: 'Majors are offered in:' list (p.9) has no sustainability studies; 'The Sustainability Studies major is an interdisciplinary program' (p.172) [Q143]
 2. **The 15-unit upper total is not derivable.** See `total_matches`. The arithmetic tops out at 13. A planner that promises a student "12 to 15 units" cannot show them which 15.
-3. **GEO 334 vs GEO 336.** The same course, "Geomorphology", is numbered 336 in the electives list (p.172) and 334 in the sequences list (p.173). On any reading one of the two pages is wrong. A planner that checks a student's 300-level sequence elective against the sequences list will reject a correctly chosen GEO 336, and one that checks against the electives list will reject a correctly chosen GEO 334.
+3. **GEO 334 vs GEO 336.** The same course, "Geomorphology", is numbered 336 in the electives list (p.172) and 334 in the sequences list (p.173). Both pages are stale: the Geology section numbers it GEO 335 (p.117). A planner must map both printed numbers to GEO 335. [D25]
 4. **The SUST prefix has no courses in the catalogue section.** SUST 457 and SUST 471 are required (one of the two) and described nowhere. A planner cannot show the student a prerequisite, a term, or even a unit value for its own culminating experience. The requirement sentence also writes them without a space — "SUST457 or SUST471" — which a code parser will mis-tokenise.
 5. **Two wildcard course codes that no planner can expand from this section:** "GEO 16X" and "PLS 1XX (except PLS 160)" (p.173). A planner must either enumerate these from elsewhere in the catalogue or present them to the student as an unresolved choice. Note the exclusion is specific — PLS 160 (a Special Topics number, per p.54) does not count.
 6. **Cross-listed electives can be double-counted or mis-attributed.** SOC 235/THS 235 and SOC 236/THS 236 appear once each as a single elective, but under two prefixes. Combined with the "at least two different disciplines" test (ambiguity A) and the uniqueness rule at p.12, a planner that treats SOC 235 and THS 235 as two courses will both overstate elective progress and wrongly satisfy the discipline-spread test.

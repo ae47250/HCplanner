@@ -17,7 +17,7 @@ Shared frame used: `college-rules.txt` (35 course units, p.7; major rules, p.8; 
 **Core courses shared by all four tracks (p.109).**
 Verbatim: "ENV 201 (must be taken in the freshman or sophomore year); ENV 265; ENV 401 (must be taken in the senior year); and either ENV 408-409*, ENV 457 or ENV 471 (culminating experience), are core courses required of all Environmental Science majors. [* The ENV 408-409 option is only available to majors in the Environmental Geochemistry or Environmental Geophysics tracks.]" (p.109)
 
-Unit values from the course descriptions: ENV 201 = "0.25 unit" (p.110); ENV 401 = "0.25 unit" (p.110); ENV 408 = "0.50 unit" and ENV 409 = "0.50 unit" (p.110); ENV 265 and ENV 457 and ENV 471 carry no stated unit value, so 1.0 each by the catalogue's default. Sum: 0.25 + 1 + 0.25 + 1 = **2.5 ENV units**, which matches the "2.5 Environmental Science courses" stated in all four track totals (p.109). The ENV 408+409 pairing also sums to 1.0, so the core block is 2.5 on every route.
+Unit values from the course descriptions: ENV 201 = "0.25 unit" (p.110); ENV 401 = "0.25 unit" (p.110); ENV 408 = "0.50 unit" and ENV 409 = "0.50 unit" (p.110); ENV 265 is stated as "A one credit foundation course" (p.108); ENV 457 and ENV 471 carry no stated unit value, so 1.0 each by the catalogue's default. [D14] Sum: 0.25 + 1 + 0.25 + 1 = **2.5 ENV units**, which matches the "2.5 Environmental Science courses" stated in all four track totals (p.109). The ENV 408+409 pairing also sums to 1.0, so the core block is 2.5 on every route.
 
 ---
 
@@ -100,7 +100,7 @@ Reading 1: Yes. 0.25 (ENV 201) + 1.0 (ENV 265) + 0.25 (ENV 401) + 1.0 (ENV 457 o
 
 Reading 2: No; the 2.5 is 201 + 265 + 401 + something else, and the culminating experience sits outside.
 
-Judgement: **Reading 1 is correct**, and Reading 2 is arithmetically impossible: 0.25 + 1 + 0.25 = 1.5, leaving a 1.0 gap that only the culminating experience fills. The unit values on p.110 ("0.25 unit" twice, "0.50 unit" twice for 408/409) are what decide it. Cross-check: the double-major rule on p.108 says "at least seven uniquely different, full credit courses (not including the culminating experience)", which shows the catalogue does treat the culminating experience as part of the major while excluding it from a separate uniqueness count — confirming it is inside the major but handled specially. A registrar need only confirm that ENV 265 is 1.0 unit, which the catalogue never states outright.
+Judgement: **Reading 1 is correct**, and Reading 2 is arithmetically impossible: 0.25 + 1 + 0.25 = 1.5, leaving a 1.0 gap that only the culminating experience fills. The unit values on p.110 ("0.25 unit" twice, "0.50 unit" twice for 408/409) are what decide it. Cross-check: the double-major rule on p.108 says "at least seven uniquely different, full credit courses (not including the culminating experience)", which shows the catalogue does treat the culminating experience as part of the major while excluding it from a separate uniqueness count — confirming it is inside the major but handled specially. ENV 265's 1.0 unit is stated: "A one credit foundation course, ENV 265" (p.108). [D14]
 
 **A3 — "two of which must be at the 300 level": at least two, or exactly two?**
 
@@ -544,7 +544,7 @@ Derived count: 0.25 + 1 + 0.25 + 4 = **5.5 units**.
 
 Indirect evidence of which disciplines count, drawn from this section only: the four tracks require courses with the prefixes BIO, CHE, GEO, PHY and AST, and the double-major prose names "Biology, Biochemistry, Geology, Chemistry or Physics" as the natural-science disciplines (p.108). That is the best-supported reading of the category, and it is an inference, not a list.
 
-**Line 5 — the 16X cap.** "no more than two 16X courses from the natural science disciplines may be counted toward the minor" (p.109). The 16X families are not enumerated; evidenced members across the assigned sections are GEO 167, GEO 168 (pp.110–111), BIO 161/165 are *not* 16X by number, and AST 166 (p.109). Type `open`.
+**Line 5 — the 16X cap.** "no more than two 16X courses from the natural science disciplines may be counted toward the minor" (p.109). The 16X families are not enumerated; evidenced members across the assigned sections are GEO 167, GEO 168 (pp.110–111), BIO 161 and BIO 165 (in the 160s, so 16X), and AST 166 (p.109). [D15] Type `open`.
 
 **No culminating-experience alternative.** Unlike the major, the minor's culminating experience is ENV 401 itself — "the culminating experience for seniors as they complete the Environmental Science Minor or Major" (p.110). ENV 457, ENV 471 and ENV 408-409 are **not** required of minors, and the minor's requirement sentence does not list them.
 

@@ -53,7 +53,7 @@ major-BA
 9. `all of: EDU 172` — unit_value 1 — status **exact**
 10. `all of: PSY 111` — unit_value 1 — status **exact**
 11. `1 of: PSY 244, PSY 247` — unit_value 1 — status **exact**
-12. `all of: HF 101, HF 105` — unit_value unknown (see A1) — status **ambiguous**
+12. `all of: HF 101, HF 105` — unit_value 1.0 (HF 101 ".5 credit", HF 105 "0.50 unit", p. 124) — status **exact** [D10]
 13. `1 of: BIO 165, BIO 161` — unit_value 1 — status **exact**
 14. `1 of: HIS 225, HIS 226, HIS 227, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337, or other U.S. history course by petition` — unit_value 1 — status **external** (the petition branch is open-ended) — cognate, counted outside the stated 15
 15. `external: admission to the Educator Preparation Program before the major may be declared` — unit_value 0 — status **external**
@@ -80,7 +80,7 @@ major-BA
 - Reading 1: HF 101 and HF 105 are 0.25 each, giving a major of exactly **15.0** — matching "15 units in major" — and a grand total of **16.0**, not 16.5. The "= 16.5" is then wrong by 0.5. Supporting evidence: the Health and Wellness Core list states "HF 105 Essential Movement for Elementary Children (**Counts as 0.25 credit** toward the AF CCR)" (p. 53).
 - Reading 2: HF 101 and HF 105 are 0.50 each, giving a major of **15.5** and a grand total of exactly **16.5** — matching the "= 16.5" and making "15 units in major" wrong by 0.5.
 - Reading 3: one of the EDU courses listed without a unit value is in fact 1.5 units, or an item is missing from the list. No evidence for this.
-- **Judged: the two stated figures are mutually inconsistent and at least one is wrong.** I do not pick a reading, because the decisive fact is that **no assignment of unit values to HF 101 and HF 105 satisfies both "15 units in major" and "= 16.5 units"** — the difference between the two stated numbers is 1.5, while only one cognate unit separates them. That is an internal contradiction in a single sentence, not an ambiguity about HF.
+- **Judged: Reading 2 is correct.** HF 101 is ".5 credit" and HF 105 is "0.50 unit" (p. 124), so the lines sum to 10.5 (EDU) + 1 + 1 + 1 + 1 + 0.5 + 0.5 = 15.5, and + 1 cognate = 16.5 exactly, matching the stated total. [D10]
 - **Settled by the catalogue (checked Dec 21, 2026):** HF 101 and HF 105 are 0.5 unit each. Summing the listed courses (computed, with courses that show no unit counted as 1) gives 15.5 units + 1 cognate = 16.5, which matches "= 16.5". The "15 units" figure is 0.5 off. The course list a plan needs is the same either way. Evidence: "Total of 15 units in major plus 1 cognate courses = 16.5 units for the major." (p.93); HF 101 "... .5 credit." (p.124); HF 105 "... 0.50 unit." (p.124); EDU 203, 308, 403 each "0.50 unit" (pp.94,96,98) [Q020]
 
 **A2 — Is EDU 461 the senior culminating experience for this major?**
@@ -121,21 +121,21 @@ major-BA
 | 9 | EDU 172 | 1 |
 | 10 | PSY 111 | 1 |
 | 11 | PSY 244 or PSY 247 | 1 |
-| 12 | HF 101 + HF 105 | **0.5 or 1.0 — unresolved** |
+| 12 | HF 101 + HF 105 | 1.0 (0.5 each, p. 124) [D10] |
 | 13 | BIO 165 or BIO 161 | 1 |
 | — | **major subtotal** | **15.0 or 15.5** |
 | 14 | cognate: one U.S. history course | 1 |
-| — | **total** | **16.0 or 16.5** |
+| — | **total** | **16.5** [D10] |
 | 16 | required additional minor (outside the total) | 5-6 |
 
 **catalogue_total**
 "Total of 15 units in major plus 1 cognate courses = 16.5 units for the major." (p. 93)
 
 **derived_total**
-**15.0 + 1 = 16.0** if HF 101 and HF 105 are 0.25 each; **15.5 + 1 = 16.5** if they are 0.50 each.
+**15.5 + 1 = 16.5**: HF 101 and HF 105 are 0.50 each (p. 124). [D10]
 
 **total_matches**
-**No.** The catalogue's own two figures are inconsistent: 15 + 1 = 16, not 16.5. Arithmetic shown in Ambiguity A1. The discrepancy is **0.5 unit**, and it cannot be closed by any value of HF 101 and HF 105, because those courses are inside the 15 on both readings. **Named discrepancy: the stated grand total exceeds the stated major subtotal plus the stated cognate count by 0.5 unit.**
+**Yes on the grand total.** The listed courses sum to 15.5 + 1 cognate = 16.5, matching "= 16.5 units" (p. 93); only the printed subtotal "15 units in major" is 0.5 low. [D10]
 
 **cognates**
 - One U.S. history course from the 13 named HIS courses, or another by petition — 1 unit, stated to be outside the 15.
@@ -155,7 +155,7 @@ major-BA
 - **Note the SM gap:** BIO 161/165 are **SL** courses, which count within the SM/SL group, but SM requires 3 units across different disciplines. The major supplies one. MAT 212, required only for certification, is an SM course (p. 39) — so a non-certifying Elementary Education major has a larger Core bill than a certifying one.
 
 **free_electives**
-35 − 16.5 = **18.5 units** (or 19.0 on the other reading), and this must be shown as an **upper bound that the required minor immediately consumes**: subtracting the 5-6 course minor leaves **12.5-13.5 units**, against roughly 8-10 units of uncovered Core. Realistically **3-5 genuinely free units**. Flag as an upper bound because (i) the total itself is unresolved by 0.5, (ii) the minor's 5-6 courses may partly double-count with the major and the Core, and (iii) Core double-counting is undetermined.
+35 − 16.5 = **18.5 units** [D10], and this must be shown as an **upper bound that the required minor immediately consumes**: subtracting the 5-6 course minor leaves **12.5-13.5 units**, against roughly 8-10 units of uncovered Core. Realistically **3-5 genuinely free units**. Flag as an upper bound because (i) [D10] (ii) the minor's 5-6 courses may partly double-count with the major and the Core, and (iii) Core double-counting is undetermined.
 **For a student also seeking K-6 certification, add 7 units (Program 2) and the free-elective figure goes negative or near zero — see Program 2.**
 
 **blocking_conditions**
@@ -175,12 +175,12 @@ major-BA
 
 ### notes_for_reviewer
 
-1. **The stated total is internally contradictory: 15 + 1 = 16, but the catalogue writes 16.5** (p. 93). No value of HF 101/HF 105 reconciles it. This is the single most important defect in the Education section.
+1. **The stated total 16.5 is right; the subtotal "15 units in major" is 0.5 low** (p. 93). With HF 101 and HF 105 at 0.5 each (p. 124) the listed courses sum to 15.5, + 1 cognate = 16.5. [D10]
 2. **EDU 403 is required for the major but can only be taken "in conjunction with student teaching (EDU 455, 456, 458, 459)" (p. 98)**, and student teaching is listed only as a certification add-on (pp. 91, 93). A student who completes the Elementary Education major **without** certification therefore has a required course with an unsatisfiable co-requisite. A planner must either treat certification as compulsory in practice or flag EDU 403 as blocked.
 3. **"MAT 213 Elementary Math Concepts" (p. 93) does not exist under that prefix.** The catalogue defines "**EDU 213** Elementary Math Concepts ... Prerequisite Mat 212. Does not count towards a major or minor in math." (p. 95). A planner searching for MAT 213 will find nothing.
 4. **Three sentences on page 92 give three different accounts of what pre-admission students may take:** (a) "may take any 100 and 200 level courses with the exception of EDU 206 and EDU 207"; (b) "Formal admission to the program is required for enrolling in 300 and 400 level courses" (p. 91); (c) "All other Educator Preparation Program courses, activities and field experiences require EDU 221 and admittance into the Educator Preparation Program." Sentence (c) read literally contradicts (a). A planner needs a single rule.
 5. **The HIS cognate list skips numbers** (no 228, 232, 233) and ends with an open petition branch (p. 93). Do not interpolate.
-6. **HF 101 is defined nowhere** in the assigned sections and appears in no Core list, while HF 105 appears only in the HW list with a "0.25 credit toward the AF CCR" note (p. 53). The HW Core list is otherwise entirely **HFA**-prefixed activity courses; HF 105 is the single HF entry. A planner cannot assign HF 101 a unit value from the catalogue.
+6. **HF 101 and HF 105 are both defined in the Health and Fitness section** (p. 124): HF 101 Lifetime Health and Fitness, ".5 credit"; HF 105 Essential Movement for Elementary Children, "0.50 unit" (counting 0.25 toward the AF CCR). [D10]
 7. **The required additional minor is unenumerated** — "an additional approved liberal arts area" (p. 93) with no list. `unnamed`.
 8. **EDU 240 Children's Literature is "Recommended for those in elementary education or English majors pursuing secondary education certification" (p. 95)** — it is a *requirement* of this major, not a recommendation; the course description's softer wording should not be allowed to downgrade it.
 9. **EDU 440 Advanced Reading Interventions has prerequisite "EDU 340" (p. 98), and EDU 340 does not exist.** The catalogue defines EDU 341 Phonics and Phonological Awareness (p. 97) and EDU 338 (p. 97) but no 340. EDU 440 is not required by any program here, but it is unenterable as printed.
@@ -221,7 +221,7 @@ certificate
 
 **Line 6 — 2 alternatives, from p. 91:**
 - a. "a minor in a content area" — `unnamed`, no list given
-- b. "completion of the Mild Interventions program" — Program 6, six courses totalling 4.0 units
+- b. "completion of the Mild Interventions program" — Program 6, six courses totalling 5.0 units [D11]
 Page 93 adds a third: "except for students who complete **a second major**" — so the full set is three alternatives, and the two pages again differ.
 
 ### ambiguities
@@ -247,7 +247,7 @@ Page 93 adds a third: "except for students who complete **a second major**" — 
 
 | # | Requirement | Units |
 |---|---|---|
-| 1 | Elementary Education major | 16.5 (as stated; 16.0 derived) |
+| 1 | Elementary Education major | 16.5 (as stated and derived) [D10] |
 | 2 | EDU 310 | 1 |
 | 3 | EDU 456 | 4 |
 | 4 | MAT 212 | 1 |
@@ -259,7 +259,7 @@ Page 93 adds a third: "except for students who complete **a second major**" — 
 None stated for the certification pathway as a whole. The only totals in the section are the major's ("= 16.5 units for the major", p. 93) and the component unit values (EDU 456 "4 units", p. 93/98).
 
 **derived_total**
-16.5 + 1 + 4 + 1 + 1 = **23.5 units** before the line-6 requirement; **28.5 to 29.5** with a 5-6 course minor; **27.5** with the Mild Interventions route (23.5 + 4.0).
+16.5 + 1 + 4 + 1 + 1 = **23.5 units** before the line-6 requirement; **28.5 to 29.5** with a 5-6 course minor; **28.5** with the Mild Interventions route (23.5 + 5.0). [D11]
 
 **total_matches**
 No comparison possible — no catalogue total exists for the pathway. Flag as derived.
@@ -660,7 +660,7 @@ certificate
 
 ### requirements
 
-1. `all of: EDU 206, EDU 207, EDU 252, EDU 254, EDU 255, EDU 256` — unit_value 4.0 — status **ambiguous** (the catalogue says "Five courses" and lists six — see A12)
+1. `all of: EDU 206, EDU 207, EDU 252, EDU 254, EDU 255, EDU 256` — unit_value 5.0 — status **exact** ("Five courses" = five course units: the six courses total 5.0 — see A12) [D11]
 2. `all of: EDU 458` — unit_value 4 — status **exact** — replaces EDU 455 / 456 / 459, so it is a substitution, not an addition, for a candidate already in a certification pathway
 3. `all of: a base preparation — Elementary Education (K-6), Secondary Education (5-12), or All Grade (P-12)` — unit_value 16.5-18 — status **external** (Programs 1-5)
 4. `all of: an approved content area major` — unit_value unknown — status **external/unnamed** (stated on p. 91 for all candidates; p. 92 requires only a base preparation)
@@ -669,7 +669,7 @@ certificate
 
 ### alternatives
 
-**Line 1 — no alternatives; all six are named.** Unit values from the catalogue: EDU 206 "0.50 unit" (p. 94); EDU 207 "0.50 unit" (p. 95); EDU 252, EDU 254, EDU 255, EDU 256 — 1 unit each (no fractional value stated, pp. 95-96). **Total 4.0 units across six courses.**
+**Line 1 — no alternatives; all six are named.** Unit values from the catalogue: EDU 206 "0.50 unit" (p. 94); EDU 207 "0.50 unit" (p. 95); EDU 252, EDU 254, EDU 255, EDU 256 — 1 unit each (no fractional value stated, pp. 95-96). **Total 5.0 units across six courses.** [D11]
 
 **Line 2 — no alternatives.** EDU 458 is mandatory for licensure; the student may decline it and forgo the licence (see line 7 below).
 
@@ -682,8 +682,8 @@ certificate
 **A12 — "Five courses are required ... : EDU 206, 207, 252, 254, 255 and 256" names six courses.**
 - Reading 1: the count is wrong and six courses are required. The list is explicit, itemised and uses "and" before the sixth, which is the form of a complete list.
 - Reading 2: the count is right and one of the six is not really additional. The best candidate is **EDU 252 and EDU 255**, both of which are already inside the Secondary Education major (p. 93) — so for a Secondary base preparation only four of the six are genuinely new, which makes "five" too high rather than too low.
-- Reading 3: "five" counts **units**, not courses: EDU 206 (0.5) + EDU 207 (0.5) + 252 (1) + 254 (1) + 255 (1) + 256 (1) = **4.0 units**, not 5. This reading also fails.
-- **Judged correct: Reading 1 — six courses are required, and the word "Five" is an error.** The decisive evidence is the itemised list itself, which no reading can reduce to five members, and the fact that neither a unit count (4.0) nor a net-new count for a Secondary base (4) produces five either. **No reading makes "Five" correct.**
+- Reading 3: "five" counts **units**, not courses: EDU 206 (0.5) + EDU 207 (0.5) + 252 (1) + 254 (1) + 255 (1) + 256 (1) = **5.0 units**. This reading fits exactly: "five courses" means five course units, the way the catalogue counts totals elsewhere. [D11]
+- **Judged correct: Reading 3.** The six listed courses add to exactly 5.0 units (EDU 206 and 207 are 0.50 each, pp.94-95; the other four are 1 unit each by the default rule, "Unless otherwise stated, courses listed carry one unit of credit", p.54). So "Five courses" is the unit total, not a miscount. [D11]
 - **Settled by the catalogue (checked Dec 21, 2026):** Six courses: EDU 206, 207, 252, 254, 255 and 256. The word "Five" is a miscount; the same six are listed again on p.93. Evidence: p.92: "Five courses are required in addition to an Elementary or a Secondary base preparation: EDU 206, 207, 252, 254, 255 and 256."; p.93: "Mild Intervention courses: EDU 206; 207; 252; 254; 255; 256." [Q032]
 
 **A13 — "the science of reading courses" is unnamed.**
@@ -700,22 +700,22 @@ certificate
 
 | # | Requirement | Units |
 |---|---|---|
-| 1 | EDU 206 (0.5), 207 (0.5), 252, 254, 255, 256 | 4.0 |
+| 1 | EDU 206 (0.5), 207 (0.5), 252, 254, 255, 256 | 5.0 | [D11]
 | 2 | EDU 458 (replaces EDU 455/456/459) | 4 (net 0 if the base pathway already required a 4-unit student teaching course) |
 | 3 | base preparation (Program 1, 3, or 5) | 16.5-18 |
 | 4 | content-area major (p. 91) | unknown |
 | 5 | science of reading courses + literacy endorsement, Secondary candidates only | **unknown — unnamed** |
 | — | **net add-on to a Secondary base** | **2.0 units** (EDU 206, 207, 254, 256; 252 and 255 already required) **plus line 5** |
-| — | **net add-on to an Elementary base** | **4.0 units** (all six) **minus** the 5-6 course minor it replaces |
+| — | **net add-on to an Elementary base** | **5.0 units** (all six) **minus** the 5-6 course minor it replaces | [D11]
 
 **catalogue_total**
-"Five courses are required in addition to an Elementary or a Secondary base preparation" (p. 92) — a course count, not a unit total, and it is wrong (see A12).
+"Five courses are required in addition to an Elementary or a Secondary base preparation" (p. 92) — five course units, matching the six listed courses (0.5 + 0.5 + 1 + 1 + 1 + 1 = 5.0; see A12). [D11]
 
 **derived_total**
-**Six courses, 4.0 units**, plus EDU 458 as a substitution rather than an addition, plus the unnamed science-of-reading requirement for Secondary candidates.
+**Six courses, 5.0 units**, plus EDU 458 as a substitution rather than an addition, plus the unnamed science-of-reading requirement for Secondary candidates. [D11]
 
 **total_matches**
-**No.** The catalogue says five courses and lists six. Arithmetic: the list has members 206, 207, 252, 254, 255, 256 — count them: 6. **Named discrepancy: the stated course count is one lower than the stated list.** Under no reading of unit values does the figure five emerge (units total 4.0).
+**Yes.** The six listed courses total 5.0 units, which matches "Five courses" read as five course units (see A12). [D11]
 
 **cognates**
 None named. All six courses carry the EDU prefix. **The content-area major required by p. 91 is the large uncounted obligation**, and p. 92 does not mention it — p. 92 requires only pairing with a base preparation.
@@ -726,7 +726,7 @@ None named. All six courses carry the EDU prefix. **The content-area major requi
 - Net Core value of the program: **one S unit**, and only for a candidate whose base pathway did not already supply it. For a Secondary base, EDU 252 is already inside the major, so the add-on contributes **nothing** to the Core.
 
 **free_electives**
-For an **Elementary** base: the program **replaces** the required 5-6 course minor (p. 91: "This program waives the requirement of a minor for Elementary Education majors"), so it **frees** 1 to 2 units (5-6 minor courses out, 4.0 units in). Net effect on free electives: **+1 to +2 units**.
+For an **Elementary** base: the program **replaces** the required 5-6 course minor (p. 91: "This program waives the requirement of a minor for Elementary Education majors"), so its net effect is 0 to +1 unit (5-6 minor courses out, 5.0 units in). [D11]
 For a **Secondary** base: it **adds** 2.0 net units plus an unknown science-of-reading cost, so free electives **fall by at least 2**.
 Both figures are upper bounds, since the base pathway's own feasibility is already tight (Programs 2, 4, 5).
 
@@ -741,7 +741,7 @@ Both figures are upper bounds, since the base pathway's own feasibility is alrea
 - All base-pathway conditions, including the EPP Decision Points and the 3.0 major GPA.
 
 ### notes_for_reviewer
-1. **"Five courses are required" followed by six course numbers** (p. 92). See Ambiguity A12. This is a plain counting error on the face of one sentence.
+1. **"Five courses are required" followed by six course numbers** (p. 92). Not an error: the six add to 5.0 course units (see A12). [D11]
 2. **"the science of reading courses" names no courses** (p. 92) and applies to every Secondary mild-interventions candidate from a date already past. See Ambiguity A13. A planner cannot cost it.
 3. **The add-on's size depends on the base pathway and the catalogue gives one figure.** For a Secondary base, EDU 252 and EDU 255 are already in the major; for an Elementary base, neither is. A planner must compute the net, not add six courses blindly.
 4. **"an extended student teaching assignment" (p. 91) is unquantified.** EDU 458 is fourteen weeks and 4 units, identical to EDU 455/456/459 (p. 98), so nothing in the course descriptions is "extended". Either EDU 458's description or p. 91 is wrong.
@@ -773,7 +773,7 @@ track
 4. `1 of: EDU 332, EDU 333, EDU 334, EDU 335, EDU 336, EDU 337, EDU 338` — unit_value 1 — status **ambiguous** (the "33X" wildcard again; see Program 3 Ambiguity A7)
 5. `all of: PSY 111` — unit_value 1 — status **exact**
 6. `all of: PSY 244` — unit_value 1 — status **exact** — **note: no PSY 247 alternative here, unlike the Secondary Education major (p. 93)**
-7. `all of: EDU 206, EDU 207, EDU 252, EDU 254, EDU 255, EDU 256` — unit_value 4.0 — status **exact**
+7. `all of: EDU 206, EDU 207, EDU 252, EDU 254, EDU 255, EDU 256` — unit_value 5.0 — status **exact** [D11]
 8. `all of: EDU 458` — unit_value 4 — status **exact**
 9. `all of: an approved content-area major` — unit_value unknown — status **external** (implied by "Secondary Education Certification"; not restated here)
 10. `external: admission to the EPP; Decision Points 1-3; Praxis content and special education exams; literacy endorsement` — unit_value 0 — status **external**
@@ -795,7 +795,7 @@ track
 - Reading 1: this list **replaces** the Secondary major's list. It is headed "Education courses:" in exactly the same form as the major sentences and ends with its own additional-elective clause, which is the format of a complete, self-contained requirement statement. On this reading a Dual License candidate takes 11.5 units of EDU/PSY plus EDU 458.
 - Reading 2: it is an **addendum** to the Secondary Education major, naming only the courses relevant to the dual licence and assuming the major's full list. On this reading EDU 226, 241, 403 and 461 are still required, and the real total is the major's 13 plus the Mild Intervention courses.
 - Reading 3: it is a **third, independent pathway** — neither the Secondary major nor an addendum — and a student on it earns a licence without the Secondary Education major.
-- **Judged correct: Reading 1, with low confidence, and the gap it creates is itself the finding.** The decisive formal evidence is the sentence's structure: "Admission to the Educator Preparation Program required. Education courses: ...", word for word the opening of both the Elementary (p. 92) and Secondary (p. 93) major sentences, which are complete statements. But Reading 1 produces a pathway with **no senior culminating experience**, which graduation requirement 5 (p. 8) makes compulsory for every major — so Reading 1 cannot be right for a *major*, only for a *certification overlay*.
+- **Judged correct: Reading 2 (additive).** The p. 92 sentence "Five courses are required in addition to an Elementary or a Secondary base preparation" and "This is not a 'stand-alone' program but accompanies one of the other teacher preparation programs" (p. 92) put the Mild Intervention courses on top of the full Secondary major. Reading 1 would also leave the pathway with no senior culminating experience, which p. 8 makes compulsory. [D12]
 - **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** Reading A: the Dual License list is the full Secondary requirement (no EDU 226, 241, 403, 461). Reading B: the six Mild Intervention courses are added on top of a full Secondary base preparation, so 226, 241, 403, 461 stay required. Evidence: p.93: "Dual License option ... Education courses: 203; 221; 231; 314; 315; 33X; PSY 111; PSY 244 plus Mild Intervention courses"; p.92: "Five courses are required in addition to an Elementary or a Secondary base preparation"; p.92: "This is not a 'stand-alone' program but accompanies one of the other teacher preparation programs." [Q034]
 
 **A15 — Why does this list require PSY 244 with no PSY 247 alternative?**
@@ -807,7 +807,7 @@ track
 
 ### expected_planner_output
 
-**exact set of course units required, counted** (under Ambiguity A14 Reading 1)
+**exact set of course units required, counted** (table shows Ambiguity A14 Reading 1; the supported Reading 2 adds the rows below it) [D12]
 
 | # | Requirement | Units |
 |---|---|---|
@@ -822,13 +822,13 @@ track
 | — | **total** | **15.5** |
 | 9 | content-area major (outside) | unknown |
 
-Under Reading 2 (addendum to the Secondary major), add EDU 226 (1), EDU 241 (1), EDU 403 (0.5) and EDU 461 (1) = **18.5 units**.
+Under Reading 2 (addendum to the Secondary major, the supported reading), add EDU 226 (1), EDU 241 (1), EDU 403 (0.5) and EDU 461 (1) = **18.5 units**. [D12]
 
 **catalogue_total**
 **None stated.** Like the Engineering BS, this program gives no total.
 
 **derived_total**
-**15.5 units** under Reading 1; **18.5 units** under Reading 2.
+**18.5 units** under Reading 2 (supported); 15.5 units under Reading 1. [D12]
 
 **total_matches**
 No comparison possible. **The 3.0-unit spread between the two readings is the largest unresolved quantity in the Education section.**
@@ -847,7 +847,7 @@ PSY 111 and PSY 244 — 2 units, not labelled cognates here (unlike the Secondar
 - Under Reading 1 the pathway supplies both HS units (EDU 221 + PSY 111), W2, and S — and **nothing** toward LA (2), PP, RP, WL (2), SM/SL (3), W1, CP, QL or HW: about eleven units, to be met by the content major and electives.
 
 **free_electives**
-35 − 15.5 = **19.5 units** under Reading 1; 35 − 18.5 = **16.5** under Reading 2. Both are **upper bounds before the content-area major**, which is required and unquantified. With a typical 11-13 unit content major, free electives fall to **3.5-8.5 units** against roughly eleven units of uncovered Core. **Likely does not fit in 35 units** without Core double-counting.
+35 − 18.5 = **16.5 units** under Reading 2 (supported); 19.5 under Reading 1. [D12] Both are **upper bounds before the content-area major**, which is required and unquantified. With a typical 11-13 unit content major, free electives fall to **3.5-8.5 units** against roughly eleven units of uncovered Core. **Likely does not fit in 35 units** without Core double-counting.
 
 **blocking_conditions**
 - Admission to the EPP required (p. 93).
@@ -860,8 +860,8 @@ PSY 111 and PSY 244 — 2 units, not labelled cognates here (unlike the Secondar
 - Two-major limit (p. 8) and the BS prohibition (p. 8) apply via the content-area major.
 
 ### notes_for_reviewer
-1. **It is unclear whether this list replaces or supplements the Secondary Education major's list.** The difference is EDU 226, EDU 241, EDU 403 and EDU 461 — 3.0 units — and includes the **senior culminating experience**. See Ambiguity A14. This is the thing a reviewer should check first in this program.
-2. **Under Reading 1 the pathway has no culminating experience**, which graduation requirement 5 (p. 8) makes compulsory. That alone suggests Reading 2, yet the sentence is drafted as a complete requirement statement.
+1. **This list supplements the Secondary Education major's list** ("in addition to ... a Secondary base preparation", p. 92), so EDU 226, EDU 241, EDU 403 and EDU 461 — 3.0 units, including the **senior culminating experience** — stay required. See Ambiguity A14. [D12]
+2. **Under Reading 1 the pathway would have no culminating experience**, which graduation requirement 5 (p. 8) makes compulsory; this agrees with the p. 92 wording that the additive Reading 2 is right. [D12]
 3. **Under Reading 1 the pathway drops EDU 241 The Science of Reading**, the course a secondary mild-interventions candidate most plainly needs for the literacy endorsement (p. 92). Internal tension.
 4. **PSY 247 is not offered as an alternative here** but is everywhere else. See Ambiguity A15.
 5. **No total is stated.** Compare every major in the section except the Engineering BS.
@@ -1120,7 +1120,7 @@ None labelled. But **three of the six courses are outside the EDU prefix** (PSY 
 
 ## Section-level notes for the reviewer
 
-1. **Three of the nine Education programs state no total** (Programs 2, 4, 5, 6 and 7 — five, in fact, state no unit total; only Programs 1, 3, 8 and 9 do). Of the four that state one, **Program 1's is internally inconsistent** (15 + 1 ≠ 16.5) and the other three reconcile.
+1. **Three of the nine Education programs state no total** (Programs 2, 4, 5, 6 and 7 — five, in fact, state no unit total; only Programs 1, 3, 8 and 9 do). Of the four that state one, all reconcile on the grand total; **Program 1's subtotal "15 units in major" is 0.5 low** (the courses sum to 15.5, + 1 = 16.5). [D10]
 2. **Three distinct course codes are cited that do not exist:** "MAT 213" (p. 93; the course is EDU 213, p. 95), "EDU 340" (p. 98, as EDU 440's prerequisite), and "PSY 11" (p. 94; the course is PSY 111). A fourth, "33X" (pp. 93, 94), is a deliberate wildcard rather than an error.
 3. **EDU 471 Senior Thesis (p. 98) is listed in no program's requirements.** It exists with a title and nothing else.
 4. **EDU 338, EDU 440, EDU 457 and EDU 499 are likewise absent from every requirement list except, for EDU 499, p. 92's certification paragraph** — and EDU 338 is one of the seven courses the "33X" wildcard must denote.

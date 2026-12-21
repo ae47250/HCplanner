@@ -132,9 +132,9 @@ Sum of unit values for requirements 1–3: **8**.
 
 *Sociology (p.167):* SOC/THS 235 Confronting Addiction in Indiana; SOC/THS 236 Social Justice in the Internet Age; SOC 237 Social Justice & Mass Incarceration; SOC 238 Society and Social Movements; SOC 241 Sociology of Appalachia — 5 courses (the first two cross-listed, printed as "SOC/THS 235" and "SOC/THS 236"; the last printed as "SOC 241." with a period)
 
-*Theological Studies (p.167):* THS 111 The Theology and Ethics of MLK, Jr.; **TTHS 239** Sorry, Not Sorry (printed with a doubled prefix — read as THS 239); THS 325 Contemporary Theology — 3 courses
+*Theological Studies (p.167):* THS 111 The Theology and Ethics of MLK, Jr.; THS 222 Medical Ethics; **TTHS 239** Sorry, Not Sorry (printed with a doubled prefix — read as THS 239); THS 325 Contemporary Theology — 4 courses [D27]
 
-**Total: 24 courses across 11 department headings.**
+**Total: 25 courses across 11 department headings.** [D27]
 
 **Requirement 4 — the structure of each 2-unit elective block (choose 1 of 3 patterns, per block):**
 1. two courses from two different departments
@@ -195,7 +195,7 @@ SOC/THS 235 and SOC/THS 236 appear in the Addressing list under the Sociology he
 | 3 | SJ 402 | 1 | **no such course in the catalogue** |
 | 4 | SJ 403 | 1 | **no such course in the catalogue** |
 | 5–6 | two Defining Social Problems electives (two different departments, or one department + one SJ, or two SJ) | 2 | 54 courses listed |
-| 7–8 | two Addressing Social Problems electives (same three patterns) | 2 | 24 courses listed |
+| 7–8 | two Addressing Social Problems electives (same three patterns) | 2 | 25 courses listed [D27] |
 | — | SJLP co-curricular components | 0 | unnamed |
 | — | a liberal arts major | 0 | external; not counted here |
 | — | a paid internship | 0 or 1 | external; presumably SJ 257 |
@@ -210,7 +210,7 @@ SOC/THS 235 and SOC/THS 236 appear in the Addressing list under the Sociology he
 - Reading A2 (402/403 = 412): 1 + 1 + 1 + 2 + 2 = **7**
 - 402/403 dropped: 1 + 1 + 2 + 2 = **6**
 
-**cognates:** All four elective units are cognates — they come from the 17 departments of the Defining list and the 11 of the Addressing list, and **not one of the 78 listed elective courses carries the SJ prefix**. The catalogue does not count them outside any total, because it states no total. Only the SJ 161/257 (and 402/403 or 412) core is SJ-prefixed, so the certificate is between 2 and 4 units of its own prefix plus 4 units of other departments' courses.
+**cognates:** All four elective units are cognates — they come from the 17 departments of the Defining list and the 11 of the Addressing list, and **not one of the 79 listed elective courses (54 + 25) carries the SJ prefix** [D27]. The catalogue does not count them outside any total, because it states no total. Only the SJ 161/257 (and 402/403 or 412) core is SJ-prefixed, so the certificate is between 2 and 4 units of its own prefix plus 4 units of other departments' courses.
 
 **core_overlap:** Stated in the catalogue for the following, from course descriptions inside my assigned sections. For the other elective courses the descriptions lie outside my sections and this document states nothing.
 - SJ 161 — "Satisfies the S ACE." (p.167). Also printed in the Hanover Core course lists under Speaking (S), p.45. **Note the inconsistency:** SJ 161's own description gives only the old-system "S ACE" designation and does *not* say "Satisfies the S Skills in the Hanover Core", whereas the Core list on p.45 includes it under Speaking in the new Hanover Core. Most course descriptions in neighbouring sections give both forms (e.g. THR 353, p.176: "Satisfies the S Skills in the Hanover Core. Satisfies the S ACE."). SJ 161 gives only one. See `notes_for_reviewer` item 5.
@@ -235,13 +235,13 @@ What a planner can say with certainty: **SJ 161 covers the Speaking requirement*
 4. **SJ 412's cohort structure:** "Each year's cohort will focus on two to three campus projects" (p.167) — a cohort-based course, so availability is tied to a cohort year, not to a student's own schedule.
 5. **SJ 257 is an internship** requiring placement "with a non-profit and/or political campaign" (p.167), and the program requires it to be **paid** (p.163) — an external placement the catalogue does not guarantee.
 6. **Co-curricular workshops** (p.163) are attendance obligations spread "throughout their Hanover career" (p.163) with no schedule stated.
-7. Prerequisites of the 78 elective courses are **not stated in this section** (their descriptions are elsewhere in the catalogue), except SPA 219, which requires "SPA 217 or placement into 219" (p.168) — i.e. the Spanish elective sits three courses deep in a language sequence. ANTH 311, ANTH 325, ANTH 336, SOC 318, SOC 328, SOC 336, SOC 338, SOC 348, HIS 348, HIS 349, HIS 361, GER 341, GER 344, GER 345, EDU 310, EDU 312, ANTH 334, COM 350 and PHI 264 are all 300-level courses whose prerequisite chains a planner cannot see from here. **This is a silent under-report, not a visible gap.**
+7. Prerequisites of the 79 elective courses [D27] are **not stated in this section** (their descriptions are elsewhere in the catalogue), except SPA 219, which requires "SPA 217 or placement into 219" (p.168) — i.e. the Spanish elective sits three courses deep in a language sequence. ANTH 311, ANTH 325, ANTH 336, SOC 318, SOC 328, SOC 336, SOC 338, SOC 348, HIS 348, HIS 349, HIS 361, GER 341, GER 344, GER 345, EDU 310, EDU 312, ANTH 334, COM 350 and PHI 264 are all 300-level courses whose prerequisite chains a planner cannot see from here. **This is a silent under-report, not a visible gap.**
 8. No alternate-year offering is stated for any SJ course. THS 325 (an Addressing elective) is "Offered alternate years" (p.181).
 
 ### notes_for_reviewer
 
 1. **Two required courses do not exist, and an existing course that matches the program's own description is not required.** The requirement sentence demands "SJ 161, 257, 402 and 403" (p.163). The catalogue describes SJ 161, SJ 257 and **SJ 412** (p.167) — there is no SJ 402 and no SJ 403 anywhere. SJ 412 Project Implementation teaches, almost phrase for phrase, the skills the program prose promises on p.163. **Half of this certificate's required core cannot be registered for, and the course that looks like its capstone is not in the requirement list.** A planner cannot audit this certificate at all until a registrar resolves it, and it cannot even tell a student the total number of courses. **This is the single worst defect in my six sections.**
-2. **Two of the three elective patterns appear unfulfillable.** Patterns 2 and 3 of requirement 4 depend on "the SJ Category" / "the SJ prefix", but **neither elective list contains a single SJ-prefixed course** across 78 entries and 17 department headings, and the only SJ courses in the catalogue are already required by requirement 1 or absent from the lists. A planner implementing the three patterns literally will offer a student two routes that cannot be taken. See ambiguity B.
+2. **Two of the three elective patterns appear unfulfillable.** Patterns 2 and 3 of requirement 4 depend on "the SJ Category" / "the SJ prefix", but **neither elective list contains a single SJ-prefixed course** across 79 entries [D27] and 17 department headings, and the only SJ courses in the catalogue are already required by requirement 1 or absent from the lists. A planner implementing the three patterns literally will offer a student two routes that cannot be taken. See ambiguity B.
 - **Department question (checked Dec 21, 2026):** Can any student apply to the Social Justice Leadership Program, or only students named Social Justice Leadership Scholars? Evidence: 'certificate program for students interested in social justice skills. After acceptance into the program' (p.163); 'certificate program for Social Justice Leadership Scholars with a dedication to social justice education' (p.163) [Q141]
 4. **No total of any kind is stated** (see `total_matches`). This is the only program in my sections with requirements but no total. A planner has nothing to reconcile against and cannot verify its own extraction.
 5. **SJ 161's Core designation is stated in only one of the two systems.** Its description says "Satisfies the S ACE." (p.167) — the pre-Fall-2026 system — with no corresponding "Satisfies the S Skills in the Hanover Core" clause, yet the Hanover Core Speaking list on p.45 includes "SJ 161 Introduction to Social Justice". Since CCR/ACE "still apply to current students who entered the College prior to Fall 2026" while the Hanover Core governs students new from Fall 2026 (p.53), a planner that reads only the course description will tell a Fall-2026 entrant that SJ 161 does **not** satisfy their Speaking requirement, when p.45 says it does. SJ 161 is a required course of this certificate *and* of the Sustainability Studies major, so the error would propagate.
@@ -292,7 +292,7 @@ Sum of unit values: 1 + 1 + 1 + 1 + 1 + 1 + 1 + 2 = **9**.
 ### alternatives
 
 **Line 1 — conversation course (choose 1 of 2):**
-1. SPA 227 — **cited but never described; see ambiguity E**
+1. SPA 227 — no description in the Spanish section; listed in the Core list as "Off-Campus Spanish Conversation and Culture" (p.41), the title of SPA 229 (p.169); see ambiguity E [D26]
 2. SPA 228 On-Campus Convers.:Contemp Context (p.168)
 
 Note a third course, SPA 229 Off-Campus Spanish Conv. & Culture (p.169), is plainly the off-campus counterpart of SPA 228 ("An immersion experience in a Spanish-speaking country... oral expression") and is **not** offered as an alternative for this line. Given that the department "encourage[s]" off-campus study (p.168), a planner should flag that SPA 229 does not substitute for line 1 on the text.
@@ -350,7 +350,7 @@ SPA 160 Special Topics (p.168); SPA 217 (p.168); SPA 219 (p.168); SPA 228 (p.168
 - *E1:* SPA 227 exists and the catalogue omitted its description.
 - *E2:* SPA 227 was discontinued and every reference to it is stale text; only SPA 228 is live.
 
-**Which I judge correct: E1 — SPA 227 exists and its description is missing.** The deciding evidence is the density and consistency of the cross-references: SPA 227 is named as a prerequisite in four separate course descriptions (SPA 230, SPA 231, SPA 319, SPA 320, pp.169), is named in the major requirement sentence (p.168), and is named in SPA 219's exclusion clause "Not open to students with prior credit in SPA 227 or 228" (p.168). Stale text does not normally survive in six places across four pages while the course description alone is dropped; a missing description does. The pairing with SPA 228 "On-Campus Convers." also implies SPA 227 is the companion conversation course.
+**Which I judge correct: DEFENSIBLE-BOTH, not E1.** The Hanover Core list prints "SPA 227 Off-Campus Spanish Conversation and Culture" (p.41), the same title as SPA 229 "Off-Campus Spanish Conv. & Culture" (p.169), so a reading that SPA 227 was renumbered as SPA 229 is as well supported as E1. [D26] The deciding evidence is the density and consistency of the cross-references: SPA 227 is named as a prerequisite in four separate course descriptions (SPA 230, SPA 231, SPA 319, SPA 320, pp.169), is named in the major requirement sentence (p.168), and is named in SPA 219's exclusion clause "Not open to students with prior credit in SPA 227 or 228" (p.168). Stale text does not normally survive in six places across four pages while the course description alone is dropped; a missing description does. The pairing with SPA 228 "On-Campus Convers." also implies SPA 227 is the companion conversation course.
 
 **What a registrar would have to confirm:** whether SPA 227 is currently offered, and its title, prerequisite and term. **A planner must list SPA 227 as an option for line 1 (the catalogue requires it as an alternative) while telling the student that no description exists** — it must not silently drop it, because dropping it makes SPA 228 mandatory when the catalogue says it is a choice.
 
@@ -441,7 +441,7 @@ What a planner must tell a Spanish major:
 
 ### notes_for_reviewer
 
-1. **SPA 227 does not exist in the catalogue but is cited six times**, including as one of only two options for a required line. See ambiguity E. A planner must present it as an option while saying no description exists; dropping it silently converts a choice into a requirement.
+1. **SPA 227 has no course description but is cited six times, and the Core list (p.41) gives it the title of SPA 229 (p.169)** [D26], including as one of only two options for a required line. See ambiguity E. A planner must present it as an option while saying no description exists; dropping it silently converts a choice into a requirement.
 2. **A planner will under-count this major unless it treats lines 5, 6 and 7 as three distinct courses.** SPA 457 and SPA 471 qualify for all three. The stated total of 9 is the only thing that forces distinctness (ambiguity F) — there is no wording to that effect.
 3. **The prerequisite chain is the deepest in my six sections** — up to eight courses from SPA 115 to SPA 430 — and the major requires a 400-level course. A student who begins at SPA 115 in the first year has effectively no slack. **Combined with SPA 230 being offered only in alternate years and SPA 229 only in spring term, a four-year plan for a late-starting Spanish major is tightly constrained and a planner that ignores term and parity will produce invalid plans.**
 4. **Three mutual-exclusion pairs (330/430, 331/431, 336/436)** plus the 219-vs-227/228 exclusion. These are stated as "Not open to students with prior credit in..." rather than as prerequisites, so a planner keyed on prerequisite fields will miss all four.

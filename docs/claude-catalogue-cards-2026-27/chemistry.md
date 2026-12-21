@@ -56,7 +56,7 @@ Scope note: the section file closes on p.75 with the opening heading of Classica
 13. CHE 372 Communication in Chemistry — 300-level, not excluded; exists per the W2 list, p.46, though not described in this section
 14. `open` — "any 300-level elective" bounded only by four exclusions, so future Special Topics offerings and any 300-level course the department adds qualify (p.54: "any department may offer Special Topics courses (260 and 360)"). Type `open`.
    - Barred: CHE 307, 308, 309, 357. **CHE 409 is 300-level? No — 409 is 400-level and therefore not eligible at line 4.** CHE 471 and 472 are likewise 400-level.
-**Line 5 (2 alternatives):** CHE 471 Senior Thesis (literature based); CHE 472 Senior Thesis (laboratory research based) — but see Ambiguity B: choosing 472 adds 1.5 units the major does not list.
+**Line 5 (2 alternatives):** CHE 471 Senior Thesis (literature based); CHE 472 Senior Thesis (laboratory research based) — but see Ambiguity B: choosing 472 adds 1.0 unit (CHE 409 0.50 + 0.50 of CHE 308/309) the major does not list. [D04]
 **Line 7 (2):** PHY 161 General Physics I; PHY 162 Introductory Mechanics.
 **Line 8 (2):** PHY 185 General Physics II; PHY 186 Introductory Electromagnetism.
 Combined physics alternatives, fully expanded (4): PHY 161+185; PHY 161+186; PHY 162+185; PHY 162+186. The two "or" clauses are independent; the catalogue does not require matching sequences.
@@ -72,10 +72,10 @@ Combined physics alternatives, fully expanded (4): PHY 161+185; PHY 161+186; PHY
 
 **Ambiguity B — line 5, whether a BA student may choose CHE 472 (pp.73, 75).**
 - Reading 1: yes, freely — the BA requirement says "471 or 472" with no qualification.
-- Reading 2: yes, but at a hidden cost of 1.5 unlisted units. CHE 472's prerequisite is "CHE 409, senior standing, and consent of project advisor" (p.75); CHE 409's prerequisite is "0.50 unit of either 308 or 309, senior standing, and consent of project advisor" (p.75). So a BA student electing 472 must also take CHE 409 (0.50 unit) **and** 0.50 unit of CHE 308 or 309 — and CHE 308 and 309 are **explicitly excluded** from the BA's elective slots (p.73), so neither can be absorbed into the major's 13 units. The BA becomes 14.5 units.
+- Reading 2: yes, but at a hidden cost of 1.0 unlisted unit. [D04] CHE 472's prerequisite is "CHE 409, senior standing, and consent of project advisor" (p.75); CHE 409's prerequisite is "0.50 unit of either 308 or 309, senior standing, and consent of project advisor" (p.75). So a BA student electing 472 must also take CHE 409 (0.50 unit) **and** 0.50 unit of CHE 308 or 309 — and CHE 308 and 309 are **explicitly excluded** from the BA's elective slots (p.73), so neither can be absorbed into the major's 13 units. The BA becomes 14.0 units (13 + 0.50 + 0.50). [D04]
 - Reading 3: no — the pairing of 471/472 is a drafting artefact copied from the BS, and the BA is meant to use 471 (literature based), which the BS does not offer.
 - **Judgement: Reading 2 is correct.** The deciding words are CHE 472's own prerequisite line, "Prerequisite: CHE 409, senior standing, and consent of project advisor" (p.75), which is unconditional and makes no exception for BA students. Reading 1 ignores it; Reading 3 reads intent the text does not state. The practical effect is that CHE 471 is the only route to the BA culminating experience that fits inside the stated 13 units.
-- A registrar would have to confirm: whether a BA student who wants a laboratory thesis is expected to carry 14.5 units, or whether CHE 409 and the research half-unit are quietly counted toward the BA's "two additional electives" notwithstanding the exclusion. **This is the most consequential unresolved question in the section** — it determines whether the BA's stated total of 13 is correct for every student or only for those choosing 471.
+- A registrar would have to confirm: whether a BA student who wants a laboratory thesis is expected to carry 14.0 units [D04], or whether CHE 409 and the research half-unit are quietly counted toward the BA's "two additional electives" notwithstanding the exclusion. **This is the most consequential unresolved question in the section** — it determines whether the BA's stated total of 13 is correct for every student or only for those choosing 471.
 
 **Ambiguity C — the cognate typo "MMAT 121" (p.73).**
 This appears in the **BS** cognate line, not the BA's: "Cognate courses: MMAT 121; MAT 122; PHY 161 or 162; PHY 185 or 186." (p.73). Recorded here because a planner reading both degree blocks together must resolve it.
@@ -86,11 +86,11 @@ This appears in the **BS** cognate line, not the BA's: "Cognate courses: MMAT 12
 
 ### expected_planner_output
 
-- **Exact set of course units required, counted: 13** (on the CHE 471 route; **14.5** on the CHE 472 route — see Ambiguity B).
+- **Exact set of course units required, counted: 13** (on the CHE 471 route; **14.0** on the CHE 472 route — see Ambiguity B). [D04]
   CHE 161, 185, 221, 222, 225; one of 311/312; one of 314/323; two further 300-level CHE electives; one of 471/472; MAT 121; one of PHY 161/162; one of PHY 185/186.
 - `catalogue_total`: "Total of 10 major courses, plus 3 cognates = 13." (p.73)
 - `derived_total`: 5 + 1 + 1 + 2 + 1 = 10 major; 1 + 1 + 1 = 3 cognates; **13 units** — on the CHE 471 route.
-- `total_matches`: **yes on the 471 route; no on the 472 route.** Arithmetic of the discrepancy: CHE 472 requires CHE 409 (0.50 unit, p.75), which requires 0.50 unit of CHE 308 or 309 (p.75), and CHE 308/309 are barred from the BA's elective slots (p.73). 13 + 0.50 + 0.50 = **14.5 units**, a 1.5-unit discrepancy the catalogue does not acknowledge. **Named discrepancy: the BA's stated total holds only for students who choose the literature-based thesis.**
+- `total_matches`: **yes on the 471 route; no on the 472 route.** Arithmetic of the discrepancy: CHE 472 requires CHE 409 (0.50 unit, p.75), which requires 0.50 unit of CHE 308 or 309 (p.75), and CHE 308/309 are barred from the BA's elective slots (p.73). 13 + 0.50 + 0.50 = **14.0 units**, a 1.0-unit discrepancy the catalogue does not acknowledge. [D04] **Named discrepancy: the BA's stated total holds only for students who choose the literature-based thesis.**
 - `cognates`: MAT 121; one of PHY 161/162; one of PHY 185/186 — 3 units, counted separately from the 10 "major courses" but inside the major GPA (p.8).
 - `core_overlap` (only where the catalogue says so):
   - CHE 161 — "Partially satisfies SM Knowledge in the Hanover Core. Satisfies SL Knowledge in the Hanover Core. Partially satisfies the SM CCR. Satisfies the SL CCR." (p.73); SM/SL list, p.39.
@@ -101,7 +101,7 @@ This appears in the **BS** cognate line, not the BA's: "Cognate courses: MMAT 12
   - If CHE 344 is chosen at line 4 — "Satisfies CP Skills in the Hanover Core. Satisfies the CP ACE." (p.75); CP list, p.49. If CHE 372 is chosen — W2 list, p.46.
   - SM/SL (p.38) requires "3 units in different disciplines, at least 1 SL". The BA supplies CHE (SL via 161), MAT and PHY — **all three disciplines, SL included, from within the major.**
   - No LA, HS, PP, RP, WL, W1, S or HW slot is satisfied by any required course.
-- `free_electives`: **35 − 13 = 22**, stated as an **upper bound** (20.5 on the 472 route). The major closes SM/SL (3), QL and W2, leaving LA (2), HS (2), PP (1), RP (1), WL (2), W1 (1), S (1), CP (1 — unless CHE 344 is elected), HW (1) and the 0.5-unit First-Year Seminar (p.27) — up to 12.5 further units. Realistic free electives: **about 9.5**. Double-counting with Core is undetermined from the catalogue text.
+- `free_electives`: **35 − 13 = 22**, stated as an **upper bound** (21 on the 472 route). [D04] The major closes SM/SL (3), QL and W2, leaving LA (2), HS (2), PP (1), RP (1), WL (2), W1 (1), S (1), CP (1 — unless CHE 344 is elected), HW (1) and the 0.5-unit First-Year Seminar (p.27) — up to 12.5 further units. Realistic free electives: **about 9.5**. Double-counting with Core is undetermined from the catalogue text.
 - `blocking_conditions`:
   - **Serial prerequisite chain, four terms:** CHE 185 prereq 161 (p.73); CHE 221 prereq CHE 185 (p.74); CHE 222 prereq CHE 221 (p.74). CHE 225 prereq CHE 185 (p.74) — parallel to 221.
   - **CHE 311 and CHE 312 are both "Offered alternate years"** (p.74) and line 2 requires one of them. Each has "Prerequisites: CHE 185, PHY 185, MAT 121" (p.74), so **both physics and the calculus cognate must precede it**. If 311 and 312 alternate with each other, one is available each year; if they alternate with other courses, a student could face a year with neither. The catalogue does not say which. A planner must treat line 2 as year-dependent.
@@ -114,7 +114,7 @@ This appears in the **BS** cognate line, not the BA's: "Cognate courses: MMAT 12
 
 ### notes_for_reviewer
 
-1. **The BA's stated 13-unit total is only correct for students who choose CHE 471.** Choosing CHE 472 forces CHE 409 and 0.50 unit of CHE 308/309 (p.75), neither of which can be absorbed into the BA's elective slots because 308 and 309 are explicitly excluded (p.73) and 409 is 400-level. The BA becomes 14.5 units. See Ambiguity B. A planner that offers "471 or 472" as an even choice will understate the 472 route by 1.5 units.
+1. **The BA's stated 13-unit total is only correct for students who choose CHE 471.** Choosing CHE 472 forces CHE 409 and 0.50 unit of CHE 308/309 (p.75), neither of which can be absorbed into the BA's elective slots because 308 and 309 are explicitly excluded (p.73) and 409 is 400-level. The BA becomes 14.0 units. See Ambiguity B. A planner that offers "471 or 472" as an even choice will understate the 472 route by 1.0 unit. [D04]
 2. **CHE 341 reaches into biology and hits the BIO 161 first-year-only gate** (pp.66, 75). A chemistry BA student who elects CHE 341 as a 300-level elective after the first year cannot satisfy its BIO 185 prerequisite by the stated route. The same applies to CHE 342 and CHE 344, which sit downstream of 341.
 3. **Line 2 (CHE 311 or 312) is the hardest scheduling constraint in the major**: both are alternate-year offerings (p.74) and both require PHY 185 and MAT 121 first (p.74). A student must have the physics and calculus cognates done before the year in which the available one is offered. A planner that schedules cognates late will produce an infeasible plan.
 4. **"MMAT 121" in the BS cognate line (p.73) is a typo for MAT 121.** See Ambiguity C. Any planner that matches course codes literally will fail to resolve it.

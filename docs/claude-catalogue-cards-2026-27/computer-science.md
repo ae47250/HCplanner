@@ -106,7 +106,7 @@ Type `open`: none stated — the catalogue gives no petition clause for CS elect
 - Reading 1: CS 461 Senior Seminar, whose description is the capstone project course and which requires "senior standing; computer science major" (p. 87).
 - Reading 2: CS 497 Major Comprehensive Evaluation, the "Comprehensive evaluation ... with passing grade" (p. 84).
 - Reading 3: CS 471 / CS 408+409 Senior Thesis.
-- **Judged correct: Reading 1**, because graduation requirement 5 (p. 8) says the culminating experience "requires the integration or application of knowledge gained in courses related to the major" and that "A senior thesis, an internship, or a specific course fulfills this requirement" — CS 461 is the specific course and is compulsory, whereas 471 is not.
+- **Not settled: DEFENSIBLE-BOTH.** The catalogue does not say which course is the culminating experience (p. 84). Reading 1 (CS 461) is plausible because 461 is compulsory and p. 8 allows "a specific course", but Reading 2 (CS 497) fits the text equally well. [D05]
 - **Department question (checked Dec 21, 2026):** Which CS course does the degree audit record as the senior culminating experience (461, 497 or 471)? Both 461 and 497 are required, so plans are unchanged. Evidence: The BA list names "461" and "Comprehensive evaluation (CS 497)" with no culminating-experience label (p.84); "A senior thesis, an internship, or a specific course fulfills this requirement, depending on the major." (p.8) [Q004]
 
 ### expected_planner_output
@@ -265,7 +265,7 @@ MAT 224+320, 224+327, 224+343, 320+327, 320+343, 327+343. (Course titles are not
 - **Judged correct: Reading 1**, on the arithmetic, identical to BA Ambiguity A3.
 
 **A7 — Does GEO 163 exist?**
-The catalogue code GEO 163 is cited only in the cognate list. It cannot be verified from the sections assigned here. Flagged as `external` / unverifiable rather than resolved. Same for GEO 224, 323, 327, 328, 334, CHE 185, KIP 215, MAT 224, MAT 320, MAT 327, MAT 343, PHY 162, PHY 186.
+No. The Geology section (pp. 115–117) has no GEO 163 entry, and also no GEO 161, 162, 224, 323, 327 or 334 entries; of the printed GEO codes only GEO 328 is described. The Geology section's current numbers are GEO 167/168 (16X), GEO 225 (not open to holders of 224), GEO 321 (of 327), GEO 324 (of 323) and GEO 335 (of 334). [D06]
 
 ### expected_planner_output
 
@@ -322,7 +322,7 @@ Additional unlisted cognate exposure: CS 231's mathematics-placement prerequisit
 1. **The BS forbids a second major** (p. 8). A planner offering CS-BS plus any other major is wrong, and this matters most for Secondary Education, whose own major text says "A dual major in a liberal arts teaching content is required" (p. 93) — so **CS BS plus Secondary Education is impossible**, even though Computer Science is not on the secondary-certification list anyway.
 2. **CS 229 / CS 328 cannot both count** (pp. 85-86), which removes the obvious candidate for the single line-4 elective.
 3. **CS 307 (0.50 unit) cannot by itself satisfy line 4**, which asks for "one additional computer science credit".
-4. **GEO 163 cannot be verified** from the catalogue text available here; GEO 161 and GEO 162 are confirmed in the SL list (p. 39) but GEO 163 appears in no Core list. If GEO 163 does not exist, the GEO option has 10 combinations, not 15.
+4. **GEO 163 does not exist**: the Geology section (pp. 115–117) has no GEO 163, and no GEO 161, 162, 224, 323, 327 or 334 either; only GEO 328 of the printed codes is described. The printed GEO pair codes are stale and the current equivalents are GEO 167/168, 225, 321, 324 and 335 (p. 116–117). See A7. [D06]
 5. **The BS and BA share the CS 112 exclusion** (p. 84).
 6. **"Total of 12.5 major courses plus 7 cognates = 19.5 units.." ends with a double period** (p. 84) — cosmetic, flagged only so a reviewer matching strings is not surprised.
 7. **The note about ENGR students starting with CS 220** (p. 84) is advice to a different major and should not be attached to a CS plan; it is relevant to the Engineering core, which requires CS 220 (p. 99).
@@ -419,11 +419,11 @@ Hidden prerequisite exposure: CS 231 (an eligible elective) needs a mathematics 
 - Alternate-year offerings: CS 233, 326, 340, 345 (pp. 85-86).
 - "A student may not elect a minor in the discipline in which he or she is majoring." (p. 12) — bars CS majors; also relevant to Data Science and Engineering students, who take CS 220/223 anyway (see note 2).
 - Minimum 2.00 GPA in the minor including cognates (p. 12); 50% at Hanover (p. 11); minor must be declared before graduation (p. 12).
-- Overlap: "At least ... 3 courses for a minor must be unique" (p. 11) — with 5 courses, at most 2 may be shared with another program.
+- Overlap: "At least ... 3 courses for a minor must be unique" (p. 12) — with 5 courses, at most 2 may be shared with another program. [D07]
 
 ### notes_for_reviewer
 
-1. **The CS minor is largely pre-paid by the Data Science major and the Engineering BS.** Data Science requires CS 220, 223, one of 229/328, and 362 (p. 88) — four of the five minor courses. Engineering BS allows "CS 223, CS 231, CS 315, CS 340, CS 345, CS 362" as major units and requires CS 220 in the core (p. 99). The p. 11 uniqueness rule — "At least 3 courses for a minor must be unique" — therefore **blocks** the CS minor for a Data Science major outright (only one unique course would remain) and constrains it heavily for Engineering. A planner that offers a DS major the CS minor as a cheap add-on is giving wrong advice.
+1. **The CS minor is largely pre-paid by the Data Science major and the Engineering BS.** Data Science requires CS 220, 223, one of 229/328, and 362 (p. 88) — four of the five minor courses. Engineering BS allows "CS 223, CS 231, CS 315, CS 340, CS 345, CS 362" as major units and requires CS 220 in the core (p. 99). The p. 12 uniqueness rule — "At least ... 3 courses for a minor must be unique" — does **not** block the CS minor for a Data Science major: the minor shares CS 220 and 223, and its other three courses can be CS 231, 315, 321 or other 200-level-plus CS courses the major does not use, giving three unique courses. It does mean the DS major cannot count 229/328 or 362 toward the minor as well. [D07]
 2. **CS 461 and CS 497 are unreachable for a minor** (CS 461 requires "computer science major", p. 87). See Ambiguity A9.
 3. **CS 112 is barred** (p. 84) — the one CS course a non-major would most naturally take first.
 4. **GEO 221 as a substitute has no CS content** and is the only non-mathematics substitute. Its Core value (QL, p. 52) may make it attractive for reasons unrelated to the minor.
