@@ -56,7 +56,7 @@ assert.ok(widget.includes('<h2>HC - Planner</h2>')&&widget.includes('args.hanove
 const real=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-c',`import json\nfrom api._common import run_plan\ns,d=run_plan(major='business-ba',track='Finance',major2='economics-ba')\nassert s==200,d\nprint(json.dumps(d))`],{encoding:'utf8'}));
 for(const words of ['Each major and minor needs a GPA of at least 2.0','MAT 113 math cognate','one additional unique Economics course'])assert.ok(real.plan_text.includes(words),words);
 assert.ok(!real.plan_text.includes('Declare each minor'),'minor note on a plan without a minor');
-const filler=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-c',`import json\nfrom api._common import run_plan\ns,d=run_plan(major='history-ba',major2='philosophy-ba',minors=['classics-minor'])\nassert s==200,d\nprint(json.dumps(d))`],{encoding:'utf8'}));
+const filler=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-c',`import json\nfrom api._common import run_plan\ns,d=run_plan(major='business-ba',track='Finance',minors=['economics-minor'])\nassert s==200,d\nprint(json.dumps(d))`],{encoding:'utf8'}));
 assert.ok(renderPlan(filler).includes('extra course'),'real filler chip');
 assert.ok(filler.plan_text.includes('Declare each minor with the Registrar'),'minor note on a plan with a minor');
 console.log('PASS shared colours, contrast, document wrapper, Winter field and real advisor notes / filler');
