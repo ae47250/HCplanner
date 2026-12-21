@@ -1,5 +1,10 @@
 {
  "_note": "Hand additions that model major requirement lines the converter left unmodelled. Each names the card line it covers ('covers'), its catalogue page, and any approximation. Read by engine/optimize.py and tests/oracle/check_plan.py. A slot with pool_only: true lists eligible courses without making them 'named' (so other department lines may still use them). track_labels: the name the form shows for a track (the data key stays the same). A slot with replaces: '<id>' takes the place of that card line for its tracks (e.g. a culminating line with an option only some tracks have).",
+ "gender-studies-ba": {"max_shared": 1, "source": "catalogue p.114"},
+ "education-studies-ba": {"covers": ["education-studies-ba:59"], "source": "catalogue p.94", "approximations": ["The catalogue prints PSY 11; the planner reads it as PSY 111. Confirm with the Education department."], "slots": [{"id": "psy-cognate", "type": "all", "courses": ["PSY 111"], "label": "Psychology cognate", "source": "education-studies-ba:59"}]},
+ "physics-ba": {"source": "catalogue p.151", "approximations": ["PHY 499 has no course entry in the catalogue. Ask the Physics department."]},
+ "latin-ba": {"source": "catalogue pp.137-138", "slots": [{"id": "latin-upper", "replaces": ["55a", "55b"], "type": "choose", "n": 4, "courses": ["LAT 320", "LAT 321", "LAT 324"], "repeat_max": {"LAT 321": 2, "LAT 324": 2}, "label": "four 300-level Latin units", "source": "latin-ba:55"}]},
+ "theological-studies-ba": {"source": "catalogue pp.177, 182", "slots": [{"id": "ths-electives", "replaces": "54", "type": "choose", "n": 4, "departments": ["THS"], "include": ["THS 471"], "max_100_level": 2, "label": "Electives", "source": "theological-studies-ba:54"}]},
  "anthropology-ba": {
   "covers": [
    "anthropology-ba:53"
@@ -118,7 +123,7 @@
   ],
   "source": "catalogue (Engineering BS)",
   "approximations": [
-   "The requirement sentence says eleven additional units; the next sentence calls them 'those twelve additional units'. Planned as eleven; ask the Engineering Department which number is right. Up to four may be Math and Basic Science electives instead; not modelled.",
+   "The requirement sentence says eleven additional units; the next sentence calls them 'those twelve additional units'. Planned as eleven; ask the Engineering Department which number is right. Up to four may be Math and Basic Science electives instead.",
    "Without counting major courses toward the Core, this major needs more than 35 units; ask the Registrar whether major courses may also count for the Core."
   ],
   "slots": [
@@ -159,8 +164,10 @@
      "CS 315",
      "CS 340",
      "CS 345",
-     "CS 362"
+     "CS 362",
+     "BIO 161", "BIO 185", "CHE 185", "CHE 221", "CHE 222", "CHE 225", "GEO 167", "GEO 324", "MAT 221", "MAT 243", "PHY 225", "PHY 320", "PHY 331", "PHY 332", "PHY 340", "PHY 341", "PHY 432"
     ],
+    "max_from": {"courses": ["BIO 161", "BIO 185", "CHE 185", "CHE 221", "CHE 222", "CHE 225", "GEO 167", "GEO 324", "MAT 221", "MAT 243", "PHY 225", "PHY 320", "PHY 331", "PHY 332", "PHY 340", "PHY 341", "PHY 432"], "n": 4},
     "label": "eleven more Engineering units (or the listed CS courses)",
     "source": "engineering-bs:69"
    }
@@ -337,6 +344,7 @@
   "approximations": [
    "'Any two of the following: PSY 231, 300-level KIP course, 300-level HMS course' (p.125) is planned as any two from that pool, so two KIP or two HMS courses can be chosen; the wording may mean two different items. Confirm with the advisor (Registrar question 38).",
    "\"Any two of the following: PSY 231, 300-level KIP course, 300-level HMS course\" (catalogue p.125): the plan picks regular courses. A 300-level internship (KIP 357, HMS 357), special topics or directed study course may also count; the plan does not schedule those, so ask the department (blind slot review, Dec 2 2026)."
+   ,"Valparaiso NUR 480 may replace HMS 461 in the 3+ BA+BSN route. Northern Kentucky University NRS 465 counts as the culminating experience (catalogue p.125)."
   ],
   "slots": [
    {
@@ -374,6 +382,7 @@
    "'A course with an emphasis in international economics' is read as ECO 333 or ECO 337; the four focus courses are unnamed, chosen with the department."
   ],
   "slots": [
+   {"id": "area-studies", "replaces": "59", "type": "choose", "n": 1, "courses": ["ANTH 223", "ANTH 233", "ANTH 238", "ANTH 242", "ANTH 243"], "label": "(3) Area studies course", "source": "international-studies-ba:59"},
    {
     "id": "add-intl-econ",
     "type": "choose",
