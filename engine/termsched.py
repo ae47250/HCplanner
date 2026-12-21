@@ -147,7 +147,7 @@ def evidence_notes(c, kind, cal, ay):
         notes.append(f"NOT ON RECENT SCHEDULES: {c} is on neither the 2025-26 nor the 2026-27 Registrar schedule; this plan places it in {lab}. Confirm with the department that it will run.")
     return notes
 
-def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None, major_id=None, programs=(), done=(), start=0, done_units=0.0, late_out=None, done_times=None, sections_out=None, relax_standing=False, load_out=None, language_year=1, moves=(), dual_core=(), core=(), major_ids=(), avoid_schedules=(), current_schedule=None, program_spread=None, pace_work=None, normal_first_year=True, abroad=(), early_graduation=False, capstones=(), relax_language=False, explore_cap=None):
+def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35, major=(), recommended=(), wl=(), w1=(), overload=False, spread=None, major_lessons=(), repeat=None, major_id=None, programs=(), done=(), start=0, done_units=0.0, late_out=None, done_times=None, sections_out=None, relax_standing=False, load_out=None, language_year=1, moves=(), dual_core=(), core=(), major_ids=(), avoid_schedules=(), current_schedule=None, program_spread=None, pace_work=None, normal_first_year=True, abroad=(), early_graduation=False, capstones=(), relax_language=False, explore_cap=None, few_courses_entered=False):
     """taken: list of course codes; returns (rows, notes) or (None, notes) when no schedule exists.
     spread: {placeholder code: n} for unnamed items that are n terms of 0.25 unit (applied lessons, ensembles; catalogue p.142);
     each is split into n pieces "CODE (k/n)" placed in n different Fall/Winter terms, in order, from Year 1.
@@ -189,7 +189,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     capacity = sum((1 if terms[t][0] == "Spring/May" else early_max if overload else 4) for t in T if t >= start and t not in abroad) + sum(uni[c] for c in courses if xload(c))
     abroad_units = sum(CAP[terms[t][0]][1] for t in abroad)
     if start > 0 and not early_graduation and overload == "tuition":
-        needed = max(sum(uni.values()), total_units - done_units - (0.5 if start > 0 else 0) - abroad_units)
+        needed = sum(uni.values()) if few_courses_entered else max(sum(uni.values()), total_units - done_units - (0.5 if start > 0 else 0) - abroad_units)
         approved_room = sum(1.25 if terms[t][0] == "Spring/May" else 5.25 for t in T if t >= start and t not in abroad) + sum(uni[c] for c in courses if xload(c))
         if needed > approved_room + 1e-6:
             return None, [f"SCHEDULE: These courses cannot be finished by the end of Year 4: {needed:g} units remain, but at most {approved_room:g} fit in the terms left even with approved overloads. Add any completed electives or other credit not listed, or ask your advisor about summer courses or a later graduation term."]

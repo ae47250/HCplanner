@@ -258,6 +258,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         words = lambda t: f"Year {t[0]} {'May' if t[2:] == 'Spring' else t[2:]}"
         was, now = dict(c.split("@") for c in bal["current_schedule"]), dict(c.split("@") for c in exp["current_schedule"])
         moves = [f"{c} from {words(was[c])} to {words(now[c])}" for c in now if c in was and was[c] != now[c]]
+        if not moves: return 422, {"error": "Explore isn't shown: it leaves every course in the same term, so there is no lighter schedule to show. Use Balanced."}
         exp["plan_text"] = add_note(exp["plan_text"], "What to do, and by when", "Explore moves " + (", ".join(moves[:-1]) + " and " if len(moves) > 1 else "") + moves[-1] + f". That leaves {_program_units(exp, 5):g} major and minor units through Year 2 Winter, against {by_deadline:g} in Balanced.")
         return st, exp
     if study_abroad_term not in (None, "", "3:Fall", "3:Winter"):
