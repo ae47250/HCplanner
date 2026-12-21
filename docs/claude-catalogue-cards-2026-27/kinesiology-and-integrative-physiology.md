@@ -88,7 +88,7 @@ major-BA
 - Reading 1: KIP 463 Capstone Seminar is it.
 - Reading 2: KIP 471 Senior Thesis is it, and 463 is an ordinary requirement.
 - Reading 3: the BA has none specified and the student must arrange one.
-- **Department question (checked Dec 21, 2026):** Which course is the KIP Bachelor of Arts senior culminating experience (KIP 463 or another)? Evidence: BA line has no marker: "KIP 161; 215; 225; 230; 326; 327; 463; and two additional units" (p.134); "A senior thesis, an internship, or a specific course fulfills this requirement, depending on the major." (p.8) [Q105]
+- **Answered (rechecked Dec 21, 2026):** KIP 463 "Capstone Seminar" (p.136) is the BA culminating experience; the owner named it on Dec 18, 2026 (docs/todo.md, row AE). The BA list itself does not mark it. Earlier question: Which course is the KIP Bachelor of Arts senior culminating experience (KIP 463 or another)? [V-Q105] Evidence: BA line has no marker: "KIP 161; 215; 225; 230; 326; 327; 463; and two additional units" (p.134); "A senior thesis, an internship, or a specific course fulfills this requirement, depending on the major." (p.8) [Q105]
 
 ### expected_planner_output
 

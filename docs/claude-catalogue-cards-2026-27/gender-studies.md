@@ -174,7 +174,7 @@ that are *resolved* but worth recording so a reviewer can see the reasoning:
     PSY 111 or GNDS 111 (p.158); PSY 336 needs "PSY 220 or other research methods course" (p.159), and PSY 220
     itself needs PSY 111 and MAT 217 (p.157); SOC 228 needs SOC 164 or GNDS 111 (p.161); SOC 348 needs SOC 164
     (p.162); THS 326 needs "One previous THS course and sophomore standing" (p.181); PHI 211 is offered alternate
-    years (p.148). The others print no prerequisite in their own entries. [G40]
+    years (p.148). HIS 255, SPA 329, SPA 429 and SOC 225 are on the list but have no course entry, so their prerequisites are unknown; the remaining courses print no prerequisite in their own entries. [G40] [V-G40]
   - SPA 329 and SPA 429 are Spanish-language courses by title ("Women and Gender in Spain",
     "Adv. Women and Gender in Spain"); the catalogue does not state here whether Spanish language
     prerequisites apply. Unresolved from this section.
@@ -367,7 +367,7 @@ set has only SOC and THS among the electives = 2, invalid.
     PSY 111 or GNDS 111 (p.158); PSY 336 needs "PSY 220 or other research methods course" (p.159), and PSY 220
     itself needs PSY 111 and MAT 217 (p.157); SOC 228 needs SOC 164 or GNDS 111 (p.161); SOC 348 needs SOC 164
     (p.162); THS 326 needs "One previous THS course and sophomore standing" (p.181); PHI 211 is offered alternate
-    years (p.148). The others print no prerequisite in their own entries. [G40]
+    years (p.148). HIS 255, SPA 329, SPA 429 and SOC 225 are on the list but have no course entry, so their prerequisites are unknown; the remaining courses print no prerequisite in their own entries. [G40] [V-G40]
 
 ### notes_for_reviewer
 

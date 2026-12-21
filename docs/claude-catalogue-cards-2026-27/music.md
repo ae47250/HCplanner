@@ -131,7 +131,7 @@ Term count: 6, 7 or 8 — all three admissible.
 - Reading 1: MUS 471, whose content is "Full Senior Recital in the major applied area" (p. 144). The thesis and the recital are the same requirement.
 - Reading 2: a written senior thesis plus a separate recital.
 - Judgement: **Reading 1.** The deciding words are the course description itself, which replaces the usual thesis content with "Full Senior Recital in the major applied area" — the recital *is* the senior thesis in this department. A planner must not require a written thesis in addition.
-- **Settled by the catalogue (checked Dec 21, 2026):** MUS 471 is the Senior Recital. No separate written thesis is required. Evidence: '471 (culminating experience)' (p.142); 'MUS 471 Senior Thesis - Full Senior Recital in the major applied area.' (p.144) [Q131]
+- **Settled by the catalogue (checked Dec 21, 2026):** MUS 471 is the Senior Recital; the catalogue names no written thesis for it. Whether a recital student must file anything with the Duggan Library under the Senior Thesis rules (pp.187-188: application with the Registrar, copy filed with the library) is a department question. [V-Q131] Evidence: '471 (culminating experience)' (p.142); 'MUS 471 Senior Thesis - Full Senior Recital in the major applied area.' (p.144) [Q131]
 
 **A5. Is MUS 112 excluded from the major, or merely unmentioned?**
 

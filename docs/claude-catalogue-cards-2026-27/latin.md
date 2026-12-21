@@ -38,7 +38,7 @@ major-BA
 ### requirements
 
 1. `N units from PREFIX` — **4 units from LAT, 300 level or higher**. unit_value: 4.0. status: **ambiguous** (see Ambiguity A1: LAT 307 Directed Study is a 300-numbered LAT course but carries 0.50 unit, so "four 300-level LAT courses" can be four courses that sum to 3.5 units).
-2. `all of: CLA 100, CLA 225, CLA 252, CLA 401`. unit_value: 3.5 (CLA 401 is "0.50 unit", p. 79; the other three are 1 unit by the p. 54 default). status: **external** — cognate courses outside the LAT prefix, described in the Classical Studies section. [D21]
+2. `all of: CLA 100, CLA 225, CLA 252, CLA 401`. unit_value: 3.5 (CLA 401 is "0.50 unit", p. 79; the other three are 1 unit by the p. 54 default). status: **external** — courses outside the LAT prefix that the Latin major names directly (the catalogue does not call them cognates), described in the Classical Studies section. [D21] [V-D21]
 3. `all of: LAT 471`. unit_value: 1.0. status: exact. This is the named culminating experience.
 4. `all of: LAT 499` with a passing grade. unit_value: **1.0 (p. 54 default; no unit stated)**. status: **ambiguous** (see Ambiguity A2). [D21] LAT 499 appears nowhere in the LAT course list on pp. 137–138; no unit value, no description, no prerequisite.
 
@@ -69,7 +69,7 @@ Because LAT 321 and LAT 324 are each expressly repeatable ("Course can be repeat
 - Reading 1: four registrations, whatever their unit values. On this reading a student may satisfy it with LAT 307 (0.50 unit) + three 1-unit courses = 3.5 units.
 - Reading 2: 4.0 units of 300-level LAT work, so LAT 307 can only be half of one slot.
 - Judgement: **Reading 2 is correct**, because the catalogue's own total is given in units with a fraction — "Total of 9.5 major courses" (p. 137) — and 9.5 is only reachable if the four 300-level courses contribute exactly 4.0 (4.0 + 3.5 CLA + 1.0 LAT 471 + 1.0 LAT 499 = 9.5) [D21]. Under Reading 1 with LAT 307 included the total would be 9.0, which contradicts the printed total. The deciding words are "Total of 9.5".
-- **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** The 0.50-unit value for LAT 307 is assumed; the Latin section gives it no unit value, and it is literally a 300-level LAT course. The writer's 9.5 arithmetic also treats CLA 401 as 1 unit, but CLA 401 is 0.50 unit. Evidence: "LAT 307 Directed Study" (p.137, no unit stated); "Four 300-level LAT courses" (p.137); "CLA 401 Seminar for Majors ... 0.50 unit" (p.79) [Q109]
+- **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** LAT 307 is 0.50 unit by the college rule "Directed Study courses (307, 1/2 unit; 370, one unit)" (p.54), and it is literally a 300-level LAT course; the 9.5 total still requires the four 300-level courses to make 4.0 units. [V-Q109] The writer's 9.5 arithmetic also treats CLA 401 as 1 unit, but CLA 401 is 0.50 unit. Evidence: "LAT 307 Directed Study" (p.137, no unit stated); "Four 300-level LAT courses" (p.137); "CLA 401 Seminar for Majors ... 0.50 unit" (p.79) [Q109]
 
 **A2. What unit value does LAT 499 carry, and is it a course?**
 
@@ -224,7 +224,7 @@ Enumerating the 126 four-element subsets of a nine-element set is not informativ
 - Reading 1: four registrations. LAT 307 (0.50 unit) would then be a full slot and the minor could be completed with 3.5 units.
 - Reading 2: 4.0 units.
 - Judgement: **Reading 1 is the literal reading; Reading 2 is the defensible one, and I cannot resolve it from the text.** The words "Any four courses in Latin" and "Total of 4 minor courses" (p. 137) both count *courses*, not units, and unlike the major there is no fractional total to force a unit reading. This is a genuine ambiguity, and it bites: a student using LAT 307 plus three 1-unit courses completes "four courses" at 3.5 units.
-- **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** The Latin section gives no 0.50-unit course (LAT 307 has no unit value printed), so the courses-versus-units worry has nothing to bite on. Evidence: "Any four courses in Latin beyond LAT 115" ... "Total of 4 minor courses." (p.137); "LAT 307 Directed Study" (p.137, no unit stated) [Q114]
+- **Registrar question, the catalogue reads two ways (rechecked Dec 21, 2026):** LAT 307 is 0.50 unit by the college rule "Directed Study courses (307, 1/2 unit ...)" (p.54), so the worry stands: Reading A, LAT 307 fills one of the "four courses" (3.5 units); Reading B, the minor needs 4.0 units. [V-Q114] Evidence: "Any four courses in Latin beyond LAT 115" ... "Total of 4 minor courses." (p.137); "LAT 307 Directed Study" (p.137, no unit stated) [Q114]
 
 **B3. Whose major does the exclusivity clause govern?**
 

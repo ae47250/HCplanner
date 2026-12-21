@@ -37,7 +37,7 @@ Every BIO course whose description appears in this section, with its page: 160 S
 
 **Line 3 — "five others" (closed pool, every member listed).** After the stated exclusions and the four named required courses, the eligible pool is exactly:
 1. BIO 160 Special Topics
-2. BIO 165 Concepts of Biology — allowed only if taken before BIO 161: "Not open to students with prior credit in Bio 161 or equivalent" (p.66) bars 165 after 161, not 161 after 165. Since BIO 161 is first-year only, BIO 165 must come earlier in the first year. [G02]
+2. BIO 165 Concepts of Biology — allowed only if taken before BIO 161: "Not open to students with prior credit in Bio 161 or equivalent" (p.66) bars 165 after 161, not 161 after 165. BIO 165 may be taken before BIO 161 or, as far as the text says, in the same term: the bar is on prior credit only, and it also applies after an equivalent of 161. [G02] [V-G02]
 3. BIO 214 Tropical Biology
 4. BIO 223 General Microbiology
 5. BIO 225 Entomology
@@ -119,7 +119,7 @@ No other BA requirement admits an alternative.
 
 ### notes_for_reviewer
 
-1. **BIO 165 counts as one of the "five others" only if taken before BIO 161.** "Not open to students with prior credit in Bio 161 or equivalent" (p.66) bars 165 after 161 only. Because BIO 161 is first-year only, a planner must place BIO 165 earlier in the first year than BIO 161, or not offer it. The same applies to the BS and the minor. [G02] [G03]
+1. **BIO 165 counts as one of the "five others" only if taken before BIO 161.** "Not open to students with prior credit in Bio 161 or equivalent" (p.66) bars 165 after 161 only. A planner must not place BIO 165 after BIO 161 or after an equivalent of 161 (the minor says "161 or equivalent", p.66); the catalogue does not address taking both in the same term. The same applies to the BS and the minor. [G02] [G03] [V-G03]
 2. **BIO 301 and BIO 302 are named in exclusion lists but are not courses in this catalogue.** The BS excludes "301, 307, 308, 309, 357, 370 or 380" (p.65) and the minor excludes "301, 302, 307, 308, 309, 370, or 380" (p.66), yet no BIO 301 or BIO 302 description appears anywhere on pp.66-68. Either they were removed from the curriculum and the exclusion lists were not updated, or they exist and their descriptions are missing. A planner cannot resolve this from the catalogue; a reviewer should check the live course inventory.
 3. **The three exclusion lists are mutually inconsistent** and a planner must not share one set across the three programs:
    - BA "five others": 307, 308, 309, 357, 370, 380 (p.65) — no 301.

@@ -91,7 +91,7 @@ default on p. 10 makes it a BA.)
 1. `1 of: GER 457, GER 471` — unit_value 1.0 — status **ambiguous** (see ambiguities 1 and 2) — p. 119. Culminating experience, explicitly so labelled.
 2. `5 units from GER, courses in German, excluding GER 115, GER 116, GER 201` — unit_value 5.0 — status **ambiguous** (the catalogue never defines "in German"; see ambiguity 3) — p. 119.
 3. `3 of: GER 222, GER 243, HIS 327, HIS 349, HIS 354, HIS 355, MUS 232, PHI 163, PHI 224, PHI 246, PHI 325, <other courses by petition>` — unit_value up to 3.0, **capped not required** ("Up to 3 courses **may** be taken") — status **external** (petition branch) — p. 119.
-4. `2 of: <the counted courses numbered 300 or above>` — unit_value 0 (a filter on lines 2 and 3) — status **exact** (any two of the eight counted courses, German or English-list; see ambiguity 4) [G22] — p. 119.
+4. `2 of: <the counted courses numbered 300 or above>` — unit_value 0 (a filter on lines 2 and 3) — status **exact** (any two of the eight counted courses, German or English-list; the catalogue says "at least 2 at the 300-level", so count courses numbered 300-399; whether a 400-level course counts is a department question; see ambiguity 4) [G22] [V-G22] — p. 119.
 5. `all of: <placement test administered by the Department of Modern Languages and Culture>` — unit_value 0 — status **external** — p. 118.
 
 Lines 2 and 3 together supply the "8 courses" — 5 in German plus up to 3 in English — and line 1 is
@@ -512,7 +512,7 @@ make three English courses against a cap of two.
     minor to the major.
   - GER 222 / GER 322 mutual exclusion (p. 120).
   - GER 201 cannot count (p. 119).
-  - English-list prerequisites, from those courses' own entries: MUS 232 "Prerequisite: 231." (Music, p. 143); PHI 224 and PHI 246 "Prerequisite: Sophomore standing or 100-level philosophy course." (Philosophy, pp. 149-150); HIS 349 "Offered alternate years." (p. 131). HIS 354, HIS 355, PHI 163 and PHI 325 print no prerequisite; HIS 327 has no course entry and cannot be planned. [G42]
+  - English-list prerequisites, from those courses' own entries: MUS 232 "Prerequisite: 231." (Music, p. 143); PHI 224 and PHI 246 "Prerequisite: Sophomore standing or 100-level philosophy course." (Philosophy, pp. 149-150); HIS 349 "Offered alternate years." (p. 131). HIS 354, HIS 355, PHI 163 and PHI 325 print no prerequisite; HIS 327 is listed (History course list and here) but has no course description; ask the department whether it is offered before planning it. [G42] [V-G42]
   - GER 226 and GER 326 "Offered spring term" (p. 119, p. 121).
   - A student may not elect a minor in the discipline of their major (college-rules p. 12). Whether
     German and German Studies are the same discipline for this purpose is not stated.

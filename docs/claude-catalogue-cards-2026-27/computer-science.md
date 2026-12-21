@@ -106,7 +106,7 @@ Type `open`: none stated — the catalogue gives no petition clause for CS elect
 - Reading 1: CS 461 Senior Seminar, whose description is the capstone project course and which requires "senior standing; computer science major" (p. 87).
 - Reading 2: CS 497 Major Comprehensive Evaluation, the "Comprehensive evaluation ... with passing grade" (p. 84).
 - Reading 3: CS 471 / CS 408+409 Senior Thesis.
-- **Not settled: DEFENSIBLE-BOTH.** The catalogue does not say which course is the culminating experience (p. 84). Reading 1 (CS 461) is plausible because 461 is compulsory and p. 8 allows "a specific course", but Reading 2 (CS 497) fits the text equally well. [D05]
+- **Not settled: DEFENSIBLE-BOTH.** The catalogue does not say which course is the culminating experience (p. 84). Reading 1 (CS 461) is the more likely: 461 is compulsory, p. 8 allows "a specific course", and elsewhere the catalogue lists a culminating course and a comprehensive evaluation as two separate items (Classics: "CLA 471 (culminating experience) ... Comprehensive evaluation (CLA 499)", p.76), so CS 497 reads as the evaluation, not the culminating experience. Reading 2 (CS 497) is not excluded by any words. [D05] [V-D05]
 - **Department question (checked Dec 21, 2026):** Which CS course does the degree audit record as the senior culminating experience (461, 497 or 471)? Both 461 and 497 are required, so plans are unchanged. Evidence: The BA list names "461" and "Comprehensive evaluation (CS 497)" with no culminating-experience label (p.84); "A senior thesis, an internship, or a specific course fulfills this requirement, depending on the major." (p.8) [Q004]
 
 ### expected_planner_output
