@@ -530,6 +530,8 @@ if HALF:
 in_cert = {c: pulp.lpSum(v for (cc, _), v in CM.items() if cc == c) for c in universe}
 # Completing Multiple Programs (catalogue p.12): at least 3 courses of each minor are used for no other program
 _major_required = {c for s_ in major["slots"] if s_["type"] == "all" for c in s_["courses"]}
+_required_by = lambda p_: {c for s_ in p_["slots"] if s_["type"] == "all" for c in s_["courses"]}
+_MAJ_VECS = [(in_major, _major_required)] + [(in_minor[j], _required_by(mn_)) for j, mn_ in enumerate(MINORS) if mn_.get("is_major")]  # every major the student has
 EXTRA_MINOR = []  # per minor: extra courses added only to meet the 3-unique rule
 _twin_depts = lambda c: {dept(c)} | {dept(o) for p in CROSS if c in p for o in p}  # one course under two codes is in both departments
 for i, mn in enumerate([*MINORS, {**major, "is_major": True}] if MINORS else []):
@@ -557,28 +559,35 @@ for i, mn in enumerate([*MINORS, {**major, "is_major": True}] if MINORS else [])
     EXTRA_MINOR.append(ex)
     count = pulp.lpSum(uq.values()) + pulp.lpSum(ex.values()) + sum(1 for ph in PH.values() if ph["program"] == mn["id"])
     P += count >= (7 if mn.get("is_major") else 3)
-    if mn.get("max_shared") is not None:  # a program's own limit; a major cap also applies to its courses shared with minors
+    if mn.get("max_shared") is not None:  # a program's own limit on courses it shares (Gender Studies, Latin, Greek, ... minors; Gender Studies major)
+        # A major's cap counts its courses shared with each minor; a minor's cap counts its courses shared with EACH major (first and
+        # second: "the student's major" is either one) and, unless the cap is on the major only, with the other minors. A course that
+        # major requires is exempt from that major's pair where the minor says so ("With the exception of courses specifically
+        # required for a student's major", Latin and Greek minors).
         sh = []
         for c in mine:
-            if not mn.get("is_major") and c in _major_required and mn.get("shared_limit_exempts_major_required", True): continue
-            v_ = pulp.LpVariable(f"sh_{i}_{universe.index(c)}", cat="Binary")
             if mn.get("is_major"):
-                for im in in_minor: P += v_ >= in_major[c] + im[c] - 1
-            else: P += v_ >= in_minor[i][c] + in_major[c] - 1
-            if not mn.get("is_major") and mn.get("max_shared_with") != "major":
-                for j in range(len(MINORS)):
-                    if j != i: P += v_ >= in_minor[i][c] + in_minor[j][c] - 1
+                pairs = [im for j, im in enumerate(in_minor) if not MINORS[j].get("is_major")]
+            else:
+                pairs = [vec for vec, req in _MAJ_VECS if not (c in req and mn.get("shared_limit_exempts_major_required", True))]
+                if mn.get("max_shared_with") != "major":
+                    pairs += [in_minor[j] for j in range(len(MINORS)) if j != i and not MINORS[j].get("is_major")]
+            if not pairs: continue
+            v_ = pulp.LpVariable(f"sh_{i}_{universe.index(c)}", cat="Binary")
+            for vec in pairs: P += v_ >= own[c] + vec[c] - 1
             sh.append(v_)
         P += pulp.lpSum(sh) <= mn["max_shared"]
 EXTRA_MAJOR = EXTRA_MINOR.pop() if MINORS else {}
 # Tie-breaks among equally good choices (tiny weights: they never change the number of units used):
 #  - prefer courses the major's catalogue entry lists as "Recommended" (data/2026-27/major-recommended.json);
 #  - avoid filling a major slot with a course offered only in the one-course May term (advisor preference, Nov 2026).
-_REC = json.load(open("data/2026-27/major-recommended.json")).get(major.get("id", ""), {}).get("courses", [])
+_REC_ALL = json.load(open("data/2026-27/major-recommended.json"))
+_REC = _REC_ALL.get(major.get("id", ""), {}).get("courses", [])
+_REC_BOTH = sorted(set(_REC) | set(_REC_ALL.get((MAJOR2 or {}).get("id", ""), {}).get("courses", [])))  # both majors' "Recommended" courses
 _OFF = json.load(open("data/2026-27/offerings.json"))
 _OFF.update({kk_: vv_ for kk_, vv_ in json.load(open("data/2026-27/offering-overrides.json")).items() if not kk_.startswith("_")})
 _may_only = {c for c, o in _OFF.items() if isinstance(o, dict) and (o.get("terms") or []) == ["MAY"]}
-P.setObjective(P.objective - 0.0004 * pulp.lpSum(x[c] for c in _REC if c in x) + 0.0003 * pulp.lpSum(v for (cc, _), v in m.items() if cc in _may_only))
+P.setObjective(P.objective - 0.0004 * pulp.lpSum(x[c] for c in _REC_BOTH if c in x) + 0.0003 * pulp.lpSum(v for alloc in [m] + [MM[i_] for i_, mn_ in enumerate(MINORS) if mn_.get("is_major")] for (cc, _), v in alloc.items() if cc in _may_only))
 # Two theses (catalogue p.15: two Senior Thesis courses in one term need the Student Academic Assistance Committee): when the
 # student has another thesis, prefer a one-term thesis option (ENGR 471) to a two-part one (ENGR 408 + 409), which takes a
 # term on each side and can land beside the other thesis (Dec 5 2026, ChatGPT review: Geology + Engineering Science put
@@ -939,7 +948,7 @@ for c in taken:
     if CERT:
         lab_ = {sl["id"]: sl.get("label", sl["id"]) for sl in CERT["slots"]}
         ms += [f"certificate {CERT['name']}: {lab_.get(s, s)}" for (cc, s), v in CM.items() if cc == c and v.value() > 0.5]
-    if c in PH: ms.append(("minor " if PH[c]["program"] != major.get("id") else "") + f"{PH[c]['program']}: {PH[c]['label']}")
+    if c in PH: ms.append(("" if PH[c]["program"] == major.get("id") else "major " if MAJOR2 and PH[c]["program"] == MAJOR2.get("id") else "minor ") + f"{PH[c]['program']}: {PH[c]['label']}")
     ks = [a for (cc, a), v in k.items() if cc == c and v.value() > 0.5]
     sk = [s for s in ["W1", "W2", "S", "CP", "QL", "HW"] if s in areas(c)]
     conf = (CORE.get(c) or {}).get("catalogue_conflict", [])
@@ -949,8 +958,9 @@ for c in taken:
 HEAVY_MSG = None
 if OVER is not None and OVER.value() and OVER.value() > 1e-6:
     HEAVY_MSG = f"HEAVY: these programs need about {OVER.value():g} more Fall/Winter units than fit in " + ("four years" if START == 0 else "the terms left before the end of Year 4") + " at the normal load of 4 units a term."
-if major.get("unparsed"):
-    print(f"WARNING: {len(major['unparsed'])} requirement line(s) of this major are NOT modelled, so the free-course figure below is an UPPER LIMIT, not an estimate. Details under ADVISOR NOTES.")
+_NM2 = len((MAJOR2 or {}).get("unparsed", []))  # the second major's own lines count too (they are listed under ADVISOR NOTES)
+if major.get("unparsed") or _NM2:
+    print(f"WARNING: {len(major.get('unparsed', [])) + _NM2} requirement line(s) of {'your majors' if _NM2 else 'this major'} are NOT modelled, so the free-course figure below is an UPPER LIMIT, not an estimate. Details under ADVISOR NOTES.")
 if major.get("id") == "education-secondary-ba" and not MAJOR2:
     print("WARNING: the catalogue requires a second major in a liberal arts teaching subject for Secondary Education. That second major is NOT included, so the free-course figure below is an UPPER LIMIT for the education courses alone (a second major of about 10 courses would reduce it, less any overlap).")
 print(f"MAJOR: {major['name']}   a major course may also count for a Core Knowledge area: {'yes (open Registrar question)' if A1 else 'no'}   math placement = {MATH}")
@@ -961,8 +971,8 @@ print("(Knowledge and Skills columns use the catalogue's Hanover Core area codes
 print(f"{'course':10} {'units':5} {'counts toward (major or minor)':36} Knowledge  Skills            conflict")
 for c, u, ms, ks, sk, conf in sorted(rows, key=lambda r: (not r[2], r[0])):
     print(f"{c:10} {u:<5} {','.join(ms)[:35]:36} {','.join('SM/SL' if k_ == 'SMSL' else k_ for k_ in ks):10} {','.join(sk):17} {','.join(conf)}")
-NOTMOD = len(major.get("unparsed", []))
-print(f"units used = {used:g}" + (" (incl. First-Year Seminar 0.5)" if FY_U else " (First-Year Seminar waived)") + f"   FREE COURSES = {35 - used:g}" + (f"  (AT MOST: {NOTMOD} requirement line(s) of this major are NOT modelled - see ADVISOR NOTES)" if NOTMOD else ""), flush=True)
+NOTMOD = len(major.get("unparsed", [])) + _NM2
+print(f"units used = {used:g}" + (" (incl. First-Year Seminar 0.5)" if FY_U else " (First-Year Seminar waived)") + f"   FREE COURSES = {35 - used:g}" + (f"  (AT MOST: {NOTMOD} requirement line(s) of {'your majors' if _NM2 else 'this major'} are NOT modelled - see ADVISOR NOTES)" if NOTMOD else ""), flush=True)
 
 _TERM_TOTALS = []  # (units shown, normal load) of each printed term
 LOAD_OUT = {}  # the terms that need the advisor's approval and the terms that cost extra tuition, written by the pass that found the plan
@@ -1145,15 +1155,18 @@ AREA_NAME = {"LA": "Literary and Artistic Perspectives (LA)", "HS": "Historical 
              "WL": "World Languages (WL)", "W1": "first-level Writing (W1)", "W2": "second-level Writing (W2)", "S": "Speaking (S)",
              "CP": "Cultural Perspectives (CP)", "QL": "Quantitative Literacy (QL)", "HW": "Health and Wellness (HW)"}  # catalogue PDF p.28 Core list
 notes = []
-if major.get("id") == "economics-ba" and "PSY 217" in taken and any(c == "PSY 217" and v.value() > .5 for (c, _), v in m.items()):
-    notes.append("OTHER CONDITIONS: PSY 217 counts for the statistics requirement, but ECO 461 needs ECO 257 or MAT 217. Ask the Economics department before you choose PSY 217.")
+_ALLOC = [(major, m)] + [(mn, MM[i_]) for i_, mn in enumerate(MINORS) if mn.get("is_major")]  # each major with its own allocation (first and second)
+if any(p_.get("id") == "economics-ba" and any(c == "PSY 217" and v.value() > .5 for (c, _), v in a_.items()) for p_, a_ in _ALLOC):
+    # rulings.md 2026-11-21 (Agust, Economics faculty): the department accepts PSY 217 as the statistics prerequisite for ECO 461
+    notes.append("OTHER CONDITIONS: PSY 217 counts for the statistics requirement. The ECO 461 entry lists ECO 257 or MAT 217, but the Economics department accepts PSY 217 as its statistics prerequisite (department ruling, Nov 21, 2026).")
 _PETITION = {"german-ba", "german-studies-ba", "gender-studies-ba", "gender-studies-minor", "film-studies-minor", "environmental-studies-minor", "race-and-ethnic-studies-minor", "world-religions-minor", "sustainability-studies-ba"}
 for prog in [major, *MINORS]:
     if prog.get("id") in _PETITION: notes.append(f"OTHER CONDITIONS: {prog['name']}. Other courses by petition are not planned.")
-if major.get("id") == "theological-studies-ba":
-    for sl in major["slots"]:
+for _ths in (p_ for p_ in (major, MAJOR2) if p_ and p_.get("id") == "theological-studies-ba"):  # first or second major (Codex, PR 94)
+    for sl in _ths["slots"]:
         if sl["id"] in {"49", "50", "51", "52"}: notes.append(f"OTHER CONDITIONS: {sl['label']}. Special Topics courses THS 260 and 360 may fill this area if the department designates them (catalogue p.177). Ask the department.")
-    if "THS 471" in taken: notes.append("OTHER CONDITIONS: The THS 471 course entry says it is required of majors, but the major's list does not name it. Ask the department.")
+    # THS 471 is required: its entry says "Required of majors" (p.182); it is one of the major's "four others" (p.177), so the total stays 9
+    notes.append("OTHER CONDITIONS: THS 471 Senior Thesis is planned because its course entry says it is required of majors (catalogue p.182). It counts as one of the major's four other courses, so the major is still 9 courses.")
 for codes, subject in [({"BIO 308", "BIO 309", "BIO 380"}, "BIO 308, 309 and 380"), ({"CHE 308", "CHE 309"}, "CHE 308 and 309")]:
     if codes & set(taken): notes.append(f"OTHER CONDITIONS: No more than 1 unit in total from {subject} counts toward graduation (catalogue). Ask your advisor before adding more.")
 _BYPASS = [("CHE 185", "CHE 161", 73), ("CS 223", "CS 220", 84), ("FRE 218", "FRE 217", 112), ("GER 218", "GER 217", 118), ("SPA 219", "SPA 217", 168), ("MAT 122", "MAT 121", 139), ("PHY 185", "PHY 161", 151), ("PHY 186", "PHY 162", 151)]
@@ -1161,7 +1174,7 @@ _required_codes = {c for prog in [major, *MINORS] for sl in prog["slots"] for c 
 for higher, lower, page in _BYPASS:
     if lower in _required_codes: notes.append(f"BY-PASS CREDIT: if you place directly into {higher} and earn a B or better, you can get credit for {lower} from the Registrar (catalogue p.{page}). Enter it as a completed course.")
 if "GER 218" in _required_codes: notes.append("BY-PASS CREDIT: if you place directly into a German course above GER 218 and earn a B or better, you can get credit for GER 218 from the Registrar (catalogue p.118). Enter it as a completed course.")
-if major.get("id") in {"engineering-bs", "engineering-science-ba"} and {"PHY 161", "PHY 185"} & DONE_SET:
+if {major.get("id"), (MAJOR2 or {}).get("id")} & {"engineering-bs", "engineering-science-ba"} and {"PHY 161", "PHY 185"} & DONE_SET:
     notes.append("OTHER CONDITIONS: Late-entry Engineering students can petition SAAC to substitute PHY 161 and PHY 185 for PHY 162 and PHY 186 (catalogue p.99). This plan does not assume the petition is approved.")
 if used > 35: notes.append(f"MORE THAN 35 UNITS: Your selected programs need {used:g} units, {used-35:g} more than the 35-unit degree minimum. {'Remove a minor' if N_MINORS else 'Choose one major' if MAJOR2 else 'Review the required courses with your advisor'} to reduce the required units, or ask your advisor about overload approval, summer courses or a later graduation term.")
 if START % 3 == 2:
@@ -1307,7 +1320,7 @@ if MINOR_TO_CHOOSE:
 for u in major.get("unparsed", []):
     notes.append(f"MAJOR REQUIREMENT NOT MODELLED: {u['text']} (reason: {u['reason']}). Free-course figure is an OVERESTIMATE until this is added.")
 # Educator Preparation Program checkpoints (catalogue pp.91-94), printed in every Elementary and Secondary Education plan
-if major.get("id") in ("education-elementary-ba", "education-secondary-ba"):
+if {major.get("id"), (MAJOR2 or {}).get("id")} & {"education-elementary-ba", "education-secondary-ba"}:  # first or second major
     notes += [  # catalogue pp.91 and 93, as three steps in the order they happen (Dec 5 2026: one long paragraph before)
         "EDUCATION STEP: 1 of 3, admission to the Educator Preparation Program. Apply from Winter of Year 1; the deadline is October 1 of Year 2 (p.91). "
         "You need it before you declare the major and before any 300- or 400-level EDU course. It asks for a GPA of at least 2.67, EDU 221 completed with "
@@ -1317,7 +1330,7 @@ if major.get("id") in ("education-elementary-ba", "education-secondary-ba"):
         "at level two (80% effectiveness), an interview with Clinical Educators, and passing scores on the Praxis tests for your teaching subject (p.93).",
         "EDUCATION STEP: 3 of 3, licence. Student teaching completed, an interview, the major completed, and the Praxis pedagogy test 'Principles of Learning and Teaching' (p.93). "
         "The licence also needs CPR and suicide prevention training certificates (p.94)."]
-if major.get("id") == "education-elementary-ba" and N_MINORS:
+if major.get("id") == "education-elementary-ba" and N_MINORS and not MAJOR2:  # "except for students who complete a second major" (catalogue-2026-27.txt line 4598)
     notes.append("APPROVED MINOR: the catalogue requires an approved content-area minor for this major (pp.91, 93); the approved list is on the program's advising sheets, not in the catalogue. Confirm the " + " and ".join(mn["name"] for mn in MINORS) + " minor with the Education Department.")
 for n_ in (CERT or {}).get("notes", []):
     notes.append(f"CERTIFICATE {n_}")

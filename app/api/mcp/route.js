@@ -462,8 +462,8 @@ async function handle(request) {
       }
       const second = body.requires_second_major ? " This major also requires a second major in a teaching subject, which is not included." : "";
       const why = body.requirement_lines_not_modelled > 0
-        ? `${body.requirement_lines_not_modelled} requirement(s) of this major are not counted yet`
-        : body.minor_lines_not_modelled > 0 ? `${body.minor_lines_not_modelled} requirement(s) of the chosen minor are not checked by the planner (see the advisor notes)`
+        ? `${body.requirement_lines_not_modelled} requirement(s) of ${body.major2 ? "your majors" : "this major"} are not counted yet`
+        : body.minor_lines_not_modelled > 0 ? `${body.minor_lines_not_modelled} requirement(s) of the chosen minor${(body.minors || []).length > 1 ? "s" : ""} are not checked by the planner (see the advisor notes)`
         : "part of what this major requires is not in the plan";
       const over = body.free_courses < 0 ? `${body.name}${body.track ? " - " + body.track : ""}: this plan counts ${body.units_used} units, ${-body.free_courses} more than the 35 needed to graduate, so no classes are left for the student's own choice. The advisor notes explain what is counted; the student should ask the advisor how this fits.` : "";
       const mins = (body.major2_name ? ` and ${body.major2_name}${body.track2 ? " - " + body.track2 : ""} (two majors)` : "") + ((body.minor_names || []).length ? ` with the ${body.minor_names.join(" and ")} minor${body.minor_names.length > 1 ? "s" : ""}` : "") + (body.certificate_name ? `${(body.minor_names || []).length ? " and" : " with"} the ${body.certificate_name.replace(" (certificate)", "")} certificate` : "");
