@@ -120,6 +120,7 @@ jobs:
             run: |
               npm ci && npm run build:widget && git diff --exit-code app/api/mcp/widget-html.js app/print/print-html.js
               node tests/check_reply.mjs
+              node tests/check_form_version.mjs
               node tests/check_presentation.mjs
               node tests/check_moves.mjs
               python3 tests/check_note_groups.py

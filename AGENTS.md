@@ -50,6 +50,7 @@ Running tests:
 ## The form
 The Hanover Guide shows the form exactly as this repository sends it, with no fingerprint check, so a form change reaches the Guide by itself. When the form changes (web/planner-widget.js, web/plan-view.js):
 - bump FORM_URI in app/api/mcp/route.js, because ChatGPT keeps saved copies of the form by that address;
+- then add the new address and fingerprint as the last line of app/api/mcp/form-versions.json (`node tests/check_form_version.mjs` prints the line and fails if the form changed without a bump);
 - keep exactly one <head> tag in the form, because the Guide refuses a form without one;
 - report frame height only with the standard ui/notifications/size-changed message.
 
