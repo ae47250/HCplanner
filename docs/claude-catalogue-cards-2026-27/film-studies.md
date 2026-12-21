@@ -76,7 +76,7 @@ Reading 2: Five is a floor and a student may count more, with "Total of 5" meani
 
 Judgement: **Reading 1 is correct.** The deciding words are the closing "Total of 5 courses." — the same formula used to fix the size of the English minor ("Total of 5 minor courses.", p.103), the French minor ("Total of 5 minor courses.", p.112) and the Environmental Science minor ("Total of 5.5 courses.", p.109), in each case as the authoritative size rather than a floor. The opening "At least five course units" is the drafter's way of saying the five are drawn from a list rather than named individually, exactly as the Environmental Science minor writes "take at least four other courses in the natural sciences" and then closes at a fixed total.
 
-**What a registrar must confirm:** whether a sixth film course can be recorded toward the minor — which matters only for the 3-unique-courses rule (college-rules.txt, p.12), where an extra course would give a student more room to pair this minor with a Communication, Theatre or Modern Languages program.
+- **Settled by the catalogue (checked Dec 21, 2026):** Five is the minimum; a plan needs five courses from the list. Extra courses are allowed by 'at least'. Evidence: 'Minor: At least five course units from among the following' ... 'Total of 5 courses.' (p.111) [Q061]
 
 **A2 — Is slot 3 one course under two codes, or two courses of which one may be chosen?**
 
@@ -86,7 +86,7 @@ Reading 2: One cross-listed course, like ENG 343 / THR 343.
 
 Judgement: **Reading 1 is correct as to the "or", and the question of cross-listing is unresolved.** Two observations decide the "or": the catalogue writes "COM 250 Rhetoric of Film or PSY 250 Psychology of Film" with distinct titles — unlike every genuine cross-listing in the assigned sections, which shares a title and says so explicitly ("Identical to Com 251", p.106; "Identical to THR 343", p.107; "Identical to THR 348", p.107). Different titles plus "or" means a choice, not an identity. But the later shorthand "Com/PSY 250" (p.111) treats them as one for prerequisites, and the shared number 250 is suggestive.
 
-**What a registrar must confirm:** whether a student may count **both** COM 250 and PSY 250 toward the five. The "or" says no; nothing says the two cannot both be taken for credit (contrast FRE 222/312, where the bar on double credit is explicit, p.113). A planner should enforce the "or" and flag it, because the difference changes the pool from 12 slots to 13.
+- **Settled by the catalogue (checked Dec 21, 2026):** COM 250 and PSY 250 are one cross-listed course. A student cannot count both. The writer's claim that they are distinct courses is wrong. Evidence: 'COM 250 The Rhetoric of Film ... Identical to Psy 250.' (p.81); 'PSY 250 The Psychology of Film ... Identical to COM 250.' (p.158); 'Com/PSY 250 has prerequisite of COM 212 or COM 242 or PSY 111' (p.111) [Q062]
 
 **A3 — Does the FRE 222 / FRE 312 exclusion bind the Film Studies minor?**
 
@@ -96,7 +96,7 @@ Reading 2: No. The Film Studies sentence lists both as separate options and stat
 
 Judgement: **Reading 1 is correct.** The exclusion is stated twice, once in each course's own description (p.113), and it is a rule about *receiving credit*, not about counting toward French. The same descriptions separately state the French-specific rule — "Does not count toward French major or minor" appears only under FRE 222 — showing the drafter distinguished program-counting rules from credit rules and attached this one to credit. Reading 2 would let a student hold five units from a pool in which two units cannot both exist.
 
-**What a registrar must confirm:** nothing on the policy; but the Film Studies requirement sentence does not carry the exclusion, so a planner built only from p.111 will offer an impossible plan. This is a cross-page dependency a reviewer should verify is present in any requirements map.
+- **Settled by the catalogue (checked Dec 21, 2026):** A plan cannot hold both FRE 222 and FRE 312. Only one can count toward Film Studies. Evidence: 'Students cannot receive credit for both 222 and 312.' (p.113, under both FRE 222 and FRE 312) [Q063]
 
 **A4 — Does the minor require any particular course, or any breadth across departments?**
 

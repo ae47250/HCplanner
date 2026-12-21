@@ -69,7 +69,7 @@ Because LAT 321 and LAT 324 are each expressly repeatable ("Course can be repeat
 - Reading 1: four registrations, whatever their unit values. On this reading a student may satisfy it with LAT 307 (0.50 unit) + three 1-unit courses = 3.5 units.
 - Reading 2: 4.0 units of 300-level LAT work, so LAT 307 can only be half of one slot.
 - Judgement: **Reading 2 is correct**, because the catalogue's own total is given in units with a fraction — "Total of 9.5 major courses" (p. 137) — and 9.5 is only reachable if the four 300-level courses contribute exactly 4.0 (4.0 + 4.0 CLA + 1.0 LAT 471 = 9.0, leaving 0.5 for LAT 499). Under Reading 1 with LAT 307 included the total would be 9.0, which contradicts the printed total. The deciding words are "Total of 9.5".
-- Registrar must confirm: whether LAT 307 may be used toward the four 300-level courses at all, and if so whether a fifth course is then required.
+- **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** The 0.50-unit value for LAT 307 is assumed; the Latin section gives it no unit value, and it is literally a 300-level LAT course. The writer's 9.5 arithmetic also treats CLA 401 as 1 unit, but CLA 401 is 0.50 unit. Evidence: "LAT 307 Directed Study" (p.137, no unit stated); "Four 300-level LAT courses" (p.137); "CLA 401 Seminar for Majors ... 0.50 unit" (p.79) [Q109]
 
 **A2. What unit value does LAT 499 carry, and is it a course?**
 
@@ -77,21 +77,21 @@ Because LAT 321 and LAT 324 are each expressly repeatable ("Course can be repeat
 - Reading 2: LAT 499 carries 0 units (a non-credit comprehensive evaluation requirement), and the 0.5 residual belongs somewhere else — e.g. one of CLA 100/225/252/401 is a 0.5-unit course, or one of the four 300-level courses is LAT 307.
 - Reading 3: LAT 499 carries 0.25 unit, by analogy with "MAT 496 Major Comprehensive Evaluation. … 0.25 unit." (p. 141), leaving 0.25 unaccounted for.
 - Judgement: **Reading 1**, on arithmetic alone. But the evidence is weak: LAT 499 has no entry in the course list, so nothing in the catalogue states its unit value. The decisive text is negative — the absence of any LAT 499 entry on pp. 137–138 — which is why I record this as ambiguous rather than exact.
-- Registrar must confirm: the unit value of LAT 499, whether it is graded or pass/fail (the text says only "with passing grade"), and in which term it is taken.
+- **Department question (checked Dec 21, 2026):** What unit value does LAT 499 carry, and when is it taken? (Listed items sum to 8.5 units because CLA 401 is 0.50 unit, so 9.5 only reconciles if LAT 499 is 1 unit.) Evidence: "LAT 499 with passing grade. Total of 9.5 major courses." (p.137); "CLA 401 ... 0.50 unit" (p.79); "CLA 499 Major Comprehensive Evaluation" (p.79, no unit stated) [Q110]
 
 **A3. Does "Four 300-level LAT courses" permit the same course twice?**
 
 - Reading 1: yes — LAT 321 and LAT 324 each say "Course can be repeated for credit" (pp. 137, 138), and nothing in the major text forbids it.
 - Reading 2: no — "Four 300-level LAT courses" implies four different courses.
 - Judgement: **Reading 1 is the literal reading and I judge it correct**, because the repeatability sentences are printed in the course descriptions of courses that are themselves the only reliably-offered 300-level LAT content courses (320 is offered every third year). The words that decide it are "Course can be repeated for credit", which would have no function in a department whose only 300-level requirement forbade repeats.
-- Registrar must confirm: whether a repeated LAT 321 counts as a second of the four.
+- **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** Reading 1: a repeat of LAT 321 or 324 earns new credit and counts as another of the four. Reading 2: the college repeat rule caps all attempts at one unit, so it counts once. Evidence: LAT 321: "Course can be repeated for credit." (p.137); LAT 324: "Course can be repeated for credit." (p.138); "A maximum of one course unit will be used for all attempts" (p.15) [Q111]
 
 **A4. Are CLA 100, 225, 252 and 401 counted inside the 9.5 total or outside it?**
 
 - Reading 1: inside. 4.0 (300-level LAT) + 4.0 (CLA) + 1.0 (471) + 0.5 (499) = 9.5, matching the printed total.
 - Reading 2: outside, as the Mathematics entry does on the next page ("Total of 11.25 major courses, plus 1 cognate = 12.25", p. 138).
 - Judgement: **Reading 1**. The Latin entry does not use the word "cognate" at all and its total is only reachable with the CLA courses included. The deciding evidence is the arithmetic plus the contrast with the explicit "plus 1 cognate" phrasing used one page later.
-- Registrar must confirm: whether the CLA courses count in the major GPA (p. 10 counts "any required cognate courses" in the major GPA regardless).
+- **Settled by the catalogue (checked Dec 21, 2026):** The CLA courses are listed in the Major line itself, so they are major courses and count in the major GPA. Evidence: "Major: Four 300-level LAT courses, CLA 100, 225, 252, 401, LAT 471 (culminating experience)" (p.137); "minimum grade point average of 2.0 in their major courses" (p.8) [Q112]
 
 ### expected_planner_output
 
@@ -217,21 +217,21 @@ Enumerating the 126 four-element subsets of a nine-element set is not informativ
 - Reading 2: taken after LAT 115 has been completed or placed out of — i.e. LAT 115 is a prerequisite to the minor, and the four counted courses come after it.
 - Reading 3: beyond the *level* of LAT 115, i.e. only courses above the introductory level, which could be read to exclude LAT 116 as well since both are titled "Introduction to Classical Latin".
 - Judgement: **Readings 1 and 2 coincide in practice and I judge them correct together.** The deciding words are "or its equivalent": that phrase attaches to a course a student might have *satisfied elsewhere*, which only makes sense if LAT 115 is a threshold to be cleared, not a course to be counted. Reading 3 fails because LAT 116's own prerequisite is "LAT 115" (p. 137), so the catalogue treats 116 as the next step beyond 115 rather than as part of it.
-- Registrar must confirm: whether a student who places directly into LAT 217 needs four courses from 217 upward (total 4 units) or whether LAT 116 remains available to them.
+- **Settled by the catalogue (checked Dec 21, 2026):** Any Latin course numbered beyond LAT 115 counts, LAT 116 included, whatever the student's starting point; the catalogue has no Latin placement rule. Evidence: "Any four courses in Latin beyond LAT 115 or its equivalent." (p.137); LAT 116 "Prerequisite: LAT 115." (p.137) [Q113]
 
 **B2. Four courses or 4.0 units?**
 
 - Reading 1: four registrations. LAT 307 (0.50 unit) would then be a full slot and the minor could be completed with 3.5 units.
 - Reading 2: 4.0 units.
 - Judgement: **Reading 1 is the literal reading; Reading 2 is the defensible one, and I cannot resolve it from the text.** The words "Any four courses in Latin" and "Total of 4 minor courses" (p. 137) both count *courses*, not units, and unlike the major there is no fractional total to force a unit reading. This is a genuine ambiguity, and it bites: a student using LAT 307 plus three 1-unit courses completes "four courses" at 3.5 units.
-- Registrar must confirm: whether 0.50-unit LAT courses (307) count as one of the four, and whether 4.0 units is the operative floor.
+- **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** The Latin section gives no 0.50-unit course (LAT 307 has no unit value printed), so the courses-versus-units worry has nothing to bite on. Evidence: "Any four courses in Latin beyond LAT 115" ... "Total of 4 minor courses." (p.137); "LAT 307 Directed Study" (p.137, no unit stated) [Q114]
 
 **B3. Whose major does the exclusivity clause govern?**
 
 - Reading 1: a student majoring in Latin. Then the clause is dead letter, because p. 12 says "A student may not elect a minor in the discipline in which he or she is majoring."
 - Reading 2: a student majoring in another discipline whose major requires Latin courses — Classical Studies, or the secondary-education Latin licensure path. Then "courses specifically required for a student's major" are the Latin courses that major names, and those alone may double-count.
 - Judgement: **Reading 2 is correct.** The deciding words are "the exception of courses specifically required for a student's major": a Latin major's Latin courses are *all* specifically required, so under Reading 1 the exception would swallow the rule and the sentence would say nothing. Reading 2 gives the sentence work to do.
-- Registrar must confirm: which majors are intended (the catalogue names none here), and how this clause interacts with the college-wide rule that "At least 7 courses for a major and 3 courses for a minor must be unique" (p. 12), which is a stricter and differently-shaped constraint.
+- **Settled by the catalogue (checked Dec 21, 2026):** The clause applies to whatever the student's major is: Latin courses that major names may double-count, no other Latin course may. The college 3-unique rule applies on top. Evidence: "With the exception of courses specifically required for a student's major, no other Latin course may be counted both toward this minor and toward the student's major itself." (p.137); "3 courses for a minor must be unique" (p.12) [Q115]
 
 ### expected_planner_output
 

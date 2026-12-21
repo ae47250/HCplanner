@@ -68,18 +68,18 @@ Rationale for BA: no BS option is stated, and "If a major listed in the Catalog 
 - Reading 2: DSCI 451 is not a prerequisite. The stated prerequisite of DSCI 452 is only "Permission of instructor" (p. 88) — 451 is nowhere listed as a prerequisite. A student could in principle be admitted straight to 452, and 451 remains a free elective choice.
 - Reading 3: a student may take 452 *and* a different line-7 elective, taking 451 as a 14th course outside the major.
 - **Judged correct: Reading 1.** The decisive words are "**Second part of a two-course sequence**" together with the structural fact that DSCI 451 — a course with no other role in the major — is placed in the elective list. A two-course sequence whose second part is a degree requirement and whose first part is an elective option is a coherent design; the alternative readings leave DSCI 451's presence in the elective list unexplained.
-- **Registrar must confirm:** whether DSCI 451 is in fact required before DSCI 452, and whether a student choosing DSCI 452 is required to use the elective slot on DSCI 451 or is free to choose another elective. **This determines whether the major is 13 or 14 courses for that pathway, and a planner cannot guess it.**
+- **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** Reading A: DSCI 452 requires DSCI 451 first, so a 452 student uses the elective slot on 451 (still 13 courses). Reading B: the only stated prerequisite is instructor permission, so 451 is optional. Evidence: DSCI 452 "Second part of a two-course sequence, withDSCI 451." (p.88); DSCI 452 "Prerequisite: Permission of instructor." (p.88); elective list includes "DSCI 451" (p.88) [Q011]
 
 **A2 — Is DSCI 471 the senior culminating experience, and is DSCI 452 an acceptable substitute for it?**
 - Graduation requirement 5 (p. 8) demands "a senior culminating experience in the major", and "A senior thesis, an internship, or a specific course fulfills this requirement, depending on the major."
 - Reading 1: line 2 **is** the culminating experience — DSCI 471 is a senior thesis, DSCI 452 is a corporate project course, and both fit the three permitted forms.
 - Reading 2: the Data Science major has no stated culminating experience at all. Unlike Economics ("461 (culminating experience)", p. 89) and Engineering ("408-409 or 471 (culminating experience)", p. 99), the Data Science sentence applies **no label**, and a planner that infers one is adding text.
 - **Judged correct: Reading 1 as the only workable construction**, but with a real gap. The decisive consideration is that no other Data Science course could discharge the requirement and the major would otherwise fail graduation requirement 5 for every student.
-- **Registrar must confirm:** which of DSCI 452 and DSCI 471 is recorded as the culminating experience in the degree audit, and whether both qualify. If only 471 does, "452 or 471" is not a genuine choice.
+- **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** The catalogue offers "452 or 471" with no limit, and the college rule allows a specific course or a thesis. No catalogue words suggest that only 471 counts. Evidence: "Data Science courses: 110; 452 or 471." (p.88); "A senior thesis, an internship, or a specific course fulfills this requirement, depending on the major." (p.8) [Q012]
 
 **A3 — Does DSCI 471 carry one unit?**
 DSCI 471 has a title and nothing else — no description, no prerequisite, no unit value (p. 88). Other senior theses in the catalogue vary: ENGR 471 is a full unit implied by the engineering core arithmetic, while CS 408/409 and ENGR 408/409 are 0.50 each. The "Total of 13 courses" works only if DSCI 471 is 1.00.
-- **Judged: 1.00 unit, inferred from the stated total of 13.** Marked `ambiguous`; a registrar must confirm.
+- **Department question (checked Dec 21, 2026):** What unit value does DSCI 471 carry? The major total counts courses (13), so the unit value does not change which courses a plan needs. Evidence: "DSCI 471 Senior Thesis" (no description or unit, p.88); "Total of 13 courses." (p.88) [Q013]
 
 ### expected_planner_output
 

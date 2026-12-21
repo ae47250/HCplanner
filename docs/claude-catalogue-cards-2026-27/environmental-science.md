@@ -92,7 +92,7 @@ Reading 1: A wildcard for any 100-level GEO course in the 160s, i.e. the departm
 
 Reading 2: A literal course code "GEO 16X" that the planner should match exactly.
 
-Judgement: **Reading 1 is correct.** The catalogue uses the same construction four more times in this section — "a Geo16x course", "a Geo16X course", "a GEO 16X course" (p.109) — and in the minor rule writes "no more than two 16X courses from the natural science disciplines may be counted toward the minor" (p.109), which only makes sense if 16X denotes a family. A registrar must confirm the exact membership of the GEO 16X family, because the field-course rule in three other tracks turns on whether GEO 168 is inside it. The assigned sections do not enumerate it.
+- **Settled by the catalogue (checked Dec 21, 2026):** GEO 16X means a 160-level GEO course; the catalogue's GEO 160s are GEO 160 Special Topics, GEO 167 and GEO 168, so GEO 168 is inside it. Evidence: p.109: "one of GEO 16X, GEO 222, or GEO 235"; geology section: "GEO 160 Special Topics", "GEO 167 Our Dynamic Planet", "GEO 168 Exploring the Geo of National Parks" [Q051]
 
 **A2 — Does the ENV core's culminating experience count inside the "2.5 Environmental Science courses"?**
 
@@ -232,7 +232,7 @@ Reading 3: The 0.25 belongs to some fractional Geology course on the list (e.g. 
 
 Judgement: **Reading 1 is correct.** Two things decide it. First, the catalogue defines exactly one 496: "ENV 496 Major Comprehensive Evaluation ... only required in the Environmental Geology track." (p.110) — an ENV code, and its stated scope is precisely this track, so the bare "(496)" on p.109 is that course. Second, the grand total is the same under Readings 1 and 2 (both reach 11.75), which means the only thing at stake is the column label — and the column label on p.109 contradicts the course's own prefix on p.110. Reading 3 fails because no fractional GEO course is evidenced anywhere.
 
-**However, ENV 496's unit value is nowhere stated.** The 0.25 is derived purely from "7.25 ... = 11.75" (p.109). A registrar must confirm (a) that ENV 496 carries 0.25 unit, and (b) which column it sits in for audit purposes. If ENV 496 carries 0 units, the stated total of 11.75 is unreachable from the listed courses and the correct figure is 11.5.
+- **Settled by the catalogue (checked Dec 21, 2026):** ENV 496 is required in this track, and the stated totals fix it at 0.25 unit (16X + 235 + five others = 7 Geology; ENV is 2.5; 7.25 + 2.5 + 2 = 11.75). Which column it sits in does not change the plan. Evidence: p.109: "Comprehensive evaluation (496) with a grade of C- or better. Total of 7.25 Geology courses, 2.5 Environmental Science courses, plus 2 cognates = 11.75."; p.110: "ENV 496 Major Comprehensive Evaluation ... only required in the Environmental Geology track." [Q052]
 
 **B3 — Does "at least two of which must be at the 300 or 400 level" make the all-200-level route impossible?**
 
@@ -351,7 +351,7 @@ Reading 1: Yes, by two of the three routes. GEO 168 may be the GEO 16X choice (l
 
 Reading 2: It is an independent requirement adding a unit in all cases.
 
-Judgement: **Reading 1 is correct**, again on arithmetic: the stated Geology count is 4 and lines 7–9 already supply 4, leaving no room for an added field course within the stated total of 12.5. A registrar must confirm that electing GEO 240 (the one unreachable option) pushes the student to 13.5 units, or whether GEO 240 may substitute for one of the two line-9 electives — the catalogue says neither.
+- **Settled by the catalogue (checked Dec 21, 2026):** The field course must be GEO 168, 240 or 337. GEO 240 is not on the elective list, so choosing it adds a course beyond the stated total; GEO 168 (as the 16X) or GEO 337 (as an elective) fits inside it. Evidence: p.109: "two additional courses from the following list, at least one of which must be 300 level: GEO 235, 321, 328, 335, or 337. Students must complete at least one field course (GEO 168, GEO 240, or GEO 337)." [Q053]
 
 **C3 — Does this track have cognates?**
 
@@ -463,7 +463,7 @@ Reading 1: Yes by count, no by prefix. The catalogue's own total is "5 Physics c
 
 Reading 2: AST 166 sits outside the five and is an unlisted sixth course or a cognate.
 
-Judgement: **Reading 1 is correct.** The arithmetic decides it: 5 Physics + 4 Geology + 2.5 ENV + 1 cognate = 12.5 (p.109), and the four Geology units are fully accounted for by GEO 16X + GEO 324 + two electives, while the one cognate is MAT 121. There is no column left for AST 166 except the Physics five. A registrar must confirm that AST 166 counts toward the major-GPA computation as "a course in the department of the major" (college-rules.txt, p.8) despite its Astronomy prefix, and whether the Physics department treats AST as its own prefix.
+- **Settled by the catalogue (checked Dec 21, 2026):** AST 166 is a listed course in the track, so when chosen it is a major course and counts in the major GPA like any other. Evidence: p.109: "one of AST 166, PHY 332, PHY 341"; p.8: "Students must earn a minimum grade point average of 2.0 in their major courses, including all courses in the department of the major" [Q054]
 
 **D2 — Is the field-course requirement reachable without an extra course?**
 
@@ -471,7 +471,7 @@ Reading 1: Yes, but only via GEO 168 (as the GEO 16X) or GEO 337 (as a line-11 e
 
 Reading 2: It adds a unit in all cases.
 
-Judgement: **Reading 1 is correct**, on the same arithmetic as the Geochemistry track: the stated "4 Geology courses" is exhausted by lines 9–11, so no added field course fits inside 12.5. A registrar must confirm (a) that a student electing GEO 240 goes to 13.5 units, and (b) the practical consequence recorded above — that a student not taking GEO 168 as their 16X is forced into GEO 337, collapsing the line-11 choice from three pairs to two. The catalogue states neither.
+- **Settled by the catalogue (checked Dec 21, 2026):** Same rule as Geochemistry: GEO 240 is not on the elective list, so it adds a course; a student who does not take GEO 168 as the 16X (and skips 240) must take GEO 337 as one elective. Evidence: p.109: "two additional courses from the following list, at least one of which must be 300 level: GEO 328, 335 or337. Students must complete at least one field course (GEO 168, GEO 240, or GEO 337)" [Q055]
 
 **D3 — Does "PHY 185 or 186" imply these are full units?**
 
@@ -564,7 +564,7 @@ Reading 1: Exactly four, because the stated total is 5.5 and four is what closes
 
 Reading 2: Four is a floor and a student may count more natural-science courses toward the minor.
 
-Judgement: **Reading 1 is correct for audit purposes**, on the words "Total of 5.5 courses." (p.109) — a stated total overrides an "at least" floor in the enumeration, exactly as it does in the Film Studies minor ("At least five course units ... Total of 5 courses.", p.111). But the tension is genuine and is the catalogue's own drafting habit, not a one-off. A registrar must confirm whether a fifth natural-science course can be counted toward the minor for the purpose of the 3-unique-courses rule (college-rules.txt, p.12), which is where the difference would matter.
+- **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** Reading A: exactly four natural-science courses (total 5.5). Reading B: four is a floor and extra courses may count. Matters only for the 3-unique-courses check of a student with two programs; the minimum plan is the same. Evidence: p.109: "take at least four other courses in the natural sciences"; p.109: "Total of 5.5 courses."; p.12: "3 courses for a minor must be unique" [Q056]
 
 **E3 — What counts as "the natural sciences", and does Environmental Science itself count?**
 
@@ -572,7 +572,7 @@ Reading 1: The four courses must be in disciplines other than ENV — the word "
 
 Reading 2: "other" means merely "additional", and further ENV courses qualify.
 
-Judgement: **Reading 1 is better supported but not decisive.** The supporting words are "take at least four other courses in the natural sciences" immediately after three ENV courses, together with the restriction "must focus coursework for the minor in natural science disciplines other than the major discipline" (p.109), which uses "disciplines" in the plural-of-departments sense. Reading 2 cannot be excluded from the text: ENV 260/307/360/370 are not forbidden. **A registrar must confirm whether ENV 260, ENV 307, ENV 360 and ENV 370 may fill the four slots** — if they may, a student could complete the minor almost entirely inside the ENV prefix, which would defeat the "strong foundation in a natural science discipline" aim stated on p.108.
+- **Department question (checked Dec 21, 2026):** May ENV special-topics or directed-study courses (ENV 260, 307, 360, 370) count as natural-science courses for the Environmental Science minor? Evidence: p.109: "take at least four other courses in the natural sciences"; p.109-110 list ENV 260, 360 Special Topics and ENV 307, 370 Directed Study with no statement either way [Q057]
 
 **E4 — Who is bound by the "other than the major discipline" rule, and how far does it reach?**
 
@@ -580,7 +580,7 @@ Reading 1: Only students majoring in a natural science discipline are bound; suc
 
 Reading 2: It also bars, say, a Biology major from counting any Biology course, including ones already counted toward the major — i.e. it is a no-double-count rule.
 
-Judgement: **Reading 1 is the plain reading**; the sentence restricts the *discipline* of the minor coursework, not the double-counting of individual courses. The college's own uniqueness rule handles double-counting separately: "At least 7 courses for a major and 3 courses for a minor must be unique." (college-rules.txt, p.12). A registrar must confirm which majors count as "a natural science discipline" for this rule — the catalogue names Biology, Biochemistry, Geology, Chemistry and Physics in a different context (p.108) but never defines the set for the minor.
+- **Department question (checked Dec 21, 2026):** Which majors count as "a natural science discipline" for the Environmental Science minor rule (e.g. is Psychology, Kinesiology or Mathematics one)? Evidence: p.109: "Students ... who are majoring in a natural science discipline must focus coursework for the minor in natural science disciplines other than the major discipline." (set not defined; p.108 names Biology, Biochemistry, Geology, Chemistry, Physics only in the double-major rule) [Q058]
 
 ### expected_planner_output
 

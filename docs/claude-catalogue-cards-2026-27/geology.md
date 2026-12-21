@@ -421,11 +421,11 @@ member-by-member: the catalogue's "either ... and ..., or ... and ..." structure
 **Ambiguity 1 (line 6) — field course inside or on top of the four additional GEO courses.** Same two
 readings as BA ambiguity 2. **I judge "inside the four" correct**, on the same deciding evidence: the
 stated total **"8.25 major courses"**. 1 + 1 + 1 + 1 + 4 = 8, + 0.25 = 8.25 ✓; adding a ninth course
-gives 9.25 ✗. Registrar must confirm.
+- **Settled by the catalogue (checked Dec 21, 2026):** The field course (337 or 240) is one of the four additional courses, not an extra one; the stated total only adds up that way. Evidence: 'any four additional courses. Students must complete at least one field course (337 or 240).' ... 'Total of 8.25 major courses' (p.115) [Q071]
 
 **Ambiguity 2 (line 7) — GEO 496's unit value.** Same two readings as BA ambiguity 3. **I judge 0.25
 correct**, derived from the residue in "8.25", because the catalogue states no unit for GEO 496 and
-the p. 54 default of 1.0 contradicts the stated total. Registrar must confirm.
+- **Settled by the catalogue (checked Dec 21, 2026):** GEO 496 is worth 0.25 unit. Eight full courses plus GEO 496 make the stated 8.25. Evidence: 'Comprehensive evaluation (GEO 496) with grade of C- or higher. Total of 8.25 major courses' (p.115); 'GEO 496 Major Comprehensive Evaluation' with no unit (p.118) [Q072]
 
 **Ambiguity 3 (line 13) — whether the PHY pairs are sequences or free choices.**
 

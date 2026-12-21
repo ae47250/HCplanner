@@ -82,26 +82,26 @@ Lines 1–7 and 10 (the KIP/HMS part) = 9 units. Lines 8–9 (PSY) = 2 units. Li
 - Reading 1: the branch is a free student choice between two equivalent two-course anatomy/physiology sequences.
 - Reading 2: the branch is reserved in practice for nursing-track students, because KIP 162 carries "Prerequisite: Permission from Director of Nursing Program" (p. 134), and taking it closes off KIP 215 and KIP 230 — both courses are "Not open to students with prior credit in KIP 215 or KIP 230" (pp. 134, 134).
 - **I judge Reading 2 correct.** The deciding words are "Permission from Director of Nursing Program" and "Not open to students with prior credit in KIP 215 or KIP 230" (p. 134). The catalogue's major text offers the branch without qualification, but the course text makes it gated and one-directional.
-- **Consequence a registrar must confirm:** under Reading 2 the 162+186 branch makes the rest of the major unsatisfiable as written. KIP 345 — a flat requirement of the major — states "Prerequisite: KIP 230" (p. 136), and KIP 327 (the alternative in line 1) also states "Prerequisite: KIP 230" (p. 135). A student on the 162+186 branch has no KIP 230 and, by the exclusion above, cannot take it. So the branch requires either a prerequisite waiver for KIP 345 or a reading in which KIP 162+186 is treated as satisfying the KIP 230 prerequisite. The catalogue says neither. A registrar must confirm which.
+- **Department question (checked Dec 21, 2026):** Does KIP 162 + KIP 186 satisfy the KIP 230 prerequisite for KIP 345, or must those students also take KIP 230? (The writer misread the bar: KIP 162 is closed to students who already have 215/230, not the other way round.) Evidence: 'either KIP 162 and 186 or KIP 215 and 230; KIP 225; KIP 345' (p.125); KIP 345 'Prerequisite: KIP 230.' (p.136); KIP 162 'Not open to students with prior credit in KIP 215 or KIP 230.' (p.134) [Q074]
 
 **Ambiguity B — line 7, the bare numbers "457, 461 or 471".**
 - Reading 1: HMS 457, HMS 461, HMS 471.
 - Reading 2: the numbers carry the prefix of the immediately preceding item, HMS 324, i.e. also HMS — same result.
 - Reading 3: the numbers are prefix-free and any department's 457/461/471 would do.
 - **I judge Reading 1 correct.** Two things decide it: the catalogue's own footnote to this clause says "may replace **HMS 461** with Valparaiso's Nur 480" (p. 125), naming the prefix; and the HMS course list on the same page contains exactly HMS 457, HMS 461 and HMS 471 (p. 125). Reading 3 also fails because KIP, the other prefix in this major, has no 457 and no 461 (pp. 134–136).
-- A registrar must confirm nothing here; this is a formatting omission, not a substantive one. It is listed because a planner that parses the line literally will produce a course with no prefix.
+- **Settled by the catalogue (checked Dec 21, 2026):** The numbers are HMS 457, HMS 461, HMS 471. Evidence: '457, 461 or 471 (culminating experience*)' and footnote 'may replace HMS 461 with Valparaiso's Nur 480' (p.125) [Q075]
 
 **Ambiguity C — line 10, "any two of the following: PSY 231, 300-level KIP course, 300-level HMS course".**
 - Reading 1: the two must come from two *different* items on the list — so PSY 231 plus one 300-level course, or one 300-level KIP plus one 300-level HMS, but never two KIP or two HMS.
 - Reading 2: "any two of the following" counts course slots, so two 300-level KIP courses (or two 300-level HMS courses) is allowed.
 - **I judge Reading 2 correct, with low confidence.** The deciding words are "any two of the following", which govern a selection of two things, not two *kinds*; the catalogue elsewhere writes an explicit distinctness condition when it wants one (Core: "2 units, different disciplines", p. 28). But "300-level KIP course" is written as a singular item, which is what pulls toward Reading 1.
-- **Second open question in the same line:** whether a 300-level course already counted elsewhere in the major may be counted again here. KIP 327 can satisfy line 1 and is a 300-level KIP course; HMS 324 satisfies line 6 and is a 300-level HMS course; HMS 457/461/471 satisfy line 7 and are 300/400-level. If reuse were allowed the stated "Total of 12 major courses" could not be reached, so reuse must be barred — the total is the evidence. A registrar must confirm both points.
+- **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** Unclear whether two courses from one item (e.g. two 300-level KIP) are allowed. Reuse of a course already counted elsewhere is ruled out by the total of 12. Evidence: 'any two of the following: PSY 231, 300-level KIP course, 300-level HMS course. Total of 12 major courses.' (p.125) [Q076]
 
 **Ambiguity D — whether 0.50-unit courses may fill line 10.**
 - HMS 307 Directed Study is "0.50 unit" (p. 125) and KIP 307 Directed Study is "0.50 unit" (p. 135). Both are 300-level courses in those prefixes and so appear to qualify literally.
 - Reading 1: they qualify, and the major can be completed with as little as 11 units of coursework for its 12 "courses".
 - Reading 2: the stated unit of account is a course, not a unit, so a 0.50-unit course fills a slot without closing the unit gap.
-- **I judge Reading 1 to be what the text says and Reading 2 to be what the text means.** The deciding word is "courses" in "Total of 12 major courses" (p. 125) — the catalogue counts courses here, while the degree rule counts units: "a minimum of 35 course units" (p. 7). A registrar must confirm whether 307 directed studies count toward the major's 12 and, if so, whether the major is 12 courses but only 11 units.
+- **Department question (checked Dec 21, 2026):** Does a 0.50-unit Directed Study (HMS 307 or KIP 307) count as one of the 12 major courses? Evidence: 'Total of 12 major courses.' (p.125); 'HMS 307 Directed Study - 0.50 unit.' (p.125); 'KIP 307 Directed Study - 0.50 unit.' (p.135) [Q077]
 
 ### expected_planner_output
 
@@ -216,7 +216,7 @@ minor
 - Reading 2: KIP 161 is required outright, *and* a further item "KIP 161 or KIP 327" must be met — which, if a course may not count twice, forces KIP 327 as well.
 - Reading 3: KIP 161 is required outright and the following "KIP 161 or KIP 327" is satisfied vacuously by the same KIP 161.
 - **I judge Reading 1 correct, and the arithmetic decides it.** Under Reading 1: 1 + 2 + 1 + 1 + 1 = **6**, matching "Total of 6 minor courses." (p. 125). Under Reading 2: 1 + 1 + 2 + 1 + 1 + 1 = **7**, contradicting the stated total. Under Reading 3 the count is 6 but the clause is meaningless, and it also makes the minor's first item stricter than the major's parallel item "KIP 161 or KIP 327" (p. 125) for no stated reason. The deciding words are "Total of 6 minor courses".
-- **A registrar must confirm** that the leading "KIP 161;" is an error in the 2026-27 catalogue and that the minor's first requirement is the choice, not KIP 161 outright. Until confirmed, a planner should surface both and not silently drop the duplicate.
+- **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** Either the leading 'KIP 161;' is a duplicate (6 courses, matches total) or the minor needs KIP 161 and KIP 327 (7 courses, contradicts total). Evidence: 'Minor: KIP 161; KIP 161 or KIP 327; either KIP 162 and 186 or KIP 215 and 230; KIP 345; HMS 231; ... Total of 6 minor courses.' (p.125) [Q078]
 
 **Ambiguity F — line 5, "any 300-level KIP or HMS course".**
 - Reading 1: "300-level" attaches to both prefixes — any KIP course numbered 300–399 or any HMS course numbered 300–399.
@@ -265,5 +265,5 @@ minor
 1. **"KIP 161; KIP 161 or KIP 327" is a printed duplication** (p. 125). It is the clearest textual defect in this section and the stated total of 6 is what resolves it. A planner that parses the line literally will demand 7 courses and will tell students they are a course short.
 2. **The KIP 162+186 branch is as broken here as in the major** — KIP 345 is required and needs KIP 230 (p. 136), which 162/186 holders are barred from (p. 134).
 3. **This minor has no culminating experience and no HMS 324**, unlike the major; a planner must not reuse the major's template.
-4. **The minor is 6 courses of which 5 are KIP-prefixed.** Combined with "A student may not elect a minor in the discipline in which he or she is majoring" (p. 12) and the 3-unique-courses rule (p. 12), a KIP major cannot realistically hold this minor. A registrar must confirm whether KIP and HMS count as one discipline or two for p. 12 — the catalogue lists them as separate majors (p. 9) and separate minors (p. 11), which argues two, but they share one faculty roster ("Faculty: Newman, Thompson, Via, Winke", pp. 124 and 134), which argues one.
+- **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** The catalogue lists HMS and KIP as separate majors and minors; the 'one discipline' worry rests only on the shared faculty roster, which no rule mentions. Evidence: 'A student may not elect a minor in the discipline in which he or she is majoring.' (p.12); 'health and movement studies' and 'kinesiology and integrative physiology' listed separately (p.9, p.11) [Q079]
 5. **Minimum units can fall below 6** if a 0.50-unit 307 directed study fills line 5 (pp. 125, 135).

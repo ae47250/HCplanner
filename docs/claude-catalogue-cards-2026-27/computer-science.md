@@ -87,19 +87,19 @@ Type `open`: none stated — the catalogue gives no petition clause for CS elect
 - Reading 2: CS 335 is a real course that was dropped from the catalogue's course list but left in the requirement sentence.
 - Reading 3: read the clause as satisfied by CS 327 alone, treating "or 335" as inert.
 - **Judged correct: Reading 3 for planning purposes, Reading 1 as the likely drafting history.** The decisive consideration is that no student can enrol in a course the catalogue does not list, so on the catalogue as written the requirement reduces to **CS 327**. The words that decide it are the absence of any "CS 335" entry in the course list on pp. 84-87.
-- **Registrar must confirm:** what CS 335 is, or was. Until then a planner must require CS 327 and must not offer a second option.
+- **Department question (checked Dec 21, 2026):** Does a course CS 335 exist or will it be offered, or is '327 or 335' a misprint? (Until answered, CS 327 satisfies the line either way.) Evidence: "327 or 335" (p.84); the CS course list runs CS 327, CS 328, CS 340 with no CS 335 (pp.86-87). [Q001]
 
 **A2 — "three additional computer science credits ... with at least two at or above the 300 level": credits or courses?**
 - Reading 1: three course **units**. The word used is "credits", and the overall total is given in **units** ("= 12.5 units"). Under this reading CS 307 (0.50 unit) counts as half of one of the three, and CS 408 + CS 409 together count as one.
 - Reading 2: three **courses** regardless of unit value, matching the sentence's own closing phrase "Total of 11.5 major **courses**".
 - **Judged correct: Reading 1.** The decisive words are "**credits**" in the requirement itself and "**= 12.5 units**" in the total. The sentence's use of "courses" for a figure of 11.5 is itself proof that the drafter was adding units, not counting courses — no one completes half a course.
-- **Registrar must confirm:** whether three half-unit directed studies (CS 307 taken repeatedly, if permitted) could ever satisfy this line, and whether CS 320's "May be repeated for credit" (p. 85) lets a repeat count a second time toward the three.
+- **Settled by the catalogue (checked Dec 21, 2026):** The three additional credits total three units: 8 named courses + 3 + CS 497 (0.5) = 11.5. Half-unit courses count as half. CS 320 may be repeated for credit. Nothing says CS 307 may be repeated, so the three-times-307 worry has no text behind it. Evidence: "three additional computer science credits at or above the 200 level" (p.84); "Total of 11.5 major courses plus 1 cognate = 12.5 units" (p.84); "CS 307 Directed Study - 0.50 units." (p.85); CS 320 "May be repeated for credit with permission of the instructor." (p.85) [Q002]
 
 **A3 — Does CS 497 fall inside "Computer Science courses" or outside?**
 - Reading 1: inside. The arithmetic only closes if it is: 5 + 1 + 1 + 1 + 3 = 11 courses, and 11 + 0.5 = **11.5**, exactly the stated major figure. CS 497 is the only 0.50-unit item that must be taken.
 - Reading 2: outside, as a separate graduation hurdle like the senior culminating experience, with the 0.5 coming from somewhere else.
 - **Judged correct: Reading 1**, on the arithmetic. The decisive number is "11.5", which is unreachable from the enumerated courses without CS 497.
-- **Registrar must confirm:** nothing material.
+- **Settled by the catalogue (checked Dec 21, 2026):** CS 497 is inside the 11.5: it is the only 0.5-unit required item, and the arithmetic needs it. Evidence: "Comprehensive evaluation (CS 497), with passing grade. Total of 11.5 major courses" (p.84); "CS 497 Major Comprehensive Evaluation - Prerequisite: 461. 0.50 unit." (p.87) [Q003]
 
 **A4 — Which course is the senior culminating experience?**
 - The BA sentence marks nothing as the culminating experience, unlike Economics ("461 (culminating experience)", p. 89) and Engineering ("408-409 or 471 (culminating experience)", p. 99).
@@ -107,7 +107,7 @@ Type `open`: none stated — the catalogue gives no petition clause for CS elect
 - Reading 2: CS 497 Major Comprehensive Evaluation, the "Comprehensive evaluation ... with passing grade" (p. 84).
 - Reading 3: CS 471 / CS 408+409 Senior Thesis.
 - **Judged correct: Reading 1**, because graduation requirement 5 (p. 8) says the culminating experience "requires the integration or application of knowledge gained in courses related to the major" and that "A senior thesis, an internship, or a specific course fulfills this requirement" — CS 461 is the specific course and is compulsory, whereas 471 is not.
-- **Registrar must confirm:** whether CS 497 as well as CS 461 is required to discharge graduation requirement 5. Both are compulsory for the major, so nothing is at stake in planning, but the audit label matters.
+- **Department question (checked Dec 21, 2026):** Which CS course does the degree audit record as the senior culminating experience (461, 497 or 471)? Both 461 and 497 are required, so plans are unchanged. Evidence: The BA list names "461" and "Comprehensive evaluation (CS 497)" with no culminating-experience label (p.84); "A senior thesis, an internship, or a specific course fulfills this requirement, depending on the major." (p.8) [Q004]
 
 ### expected_planner_output
 
@@ -257,7 +257,7 @@ MAT 224+320, 224+327, 224+343, 320+327, 320+343, 327+343. (Course titles are not
 - Reading 2: **eight options**, taking every semicolon as a separator, so that "One of GEO 161, 162, 163" is a complete option on its own — which would make it a single course, not a pair, contradicting "one pair".
 - Reading 3: the GEO and BIO/KIP entries are each a *two-pair* requirement (four courses), which would break the stated 7-cognate total.
 - **Judged correct: Reading 1.** The decisive words are "**one pair**" and the conjunction "**and**" inside each of the two long options. Reading 2 produces options of one course, and Reading 3 produces 8 or 9 cognates against the stated 7.
-- **Registrar must confirm:** nothing in the count, but note that under Reading 1, option d permits **BIO 185 + KIP 215**, and BIO 185 also appears in option a. A student could not use BIO 185 twice.
+- **Settled by the catalogue (checked Dec 21, 2026):** Six two-course options; each GEO and BIO/KIP entry is one pair. The cognate count confirms it: MAT 121, 122, 243 + two MAT + one pair = 7. Only one pair is chosen, so BIO 185 cannot be used twice. Evidence: "one pair from the following: ... One of GEO 161, 162, 163; and one of GEO 224, 323, 327, 328, 334" (p.84); "Total of 12.5 major courses plus 7 cognates = 19.5 units" (p.84) [Q005]
 
 **A6 — "Total of 12.5 major courses" counts CS 497, which is not inside the "Computer Science courses –" list.**
 - Reading 1: CS 497 is included, as in the BA. 9 + 1 + 1 + 1 = 12 courses + 0.5 = 12.5. Confirmed by arithmetic.
@@ -371,14 +371,14 @@ minor
 - Reading 1: no. The minor sentence says only "200 level or above", with no 300-level floor. All three may be 200-level.
 - Reading 2: by parallel with the BA's "with at least two at or above the 300 level".
 - **Judged correct: Reading 1.** The BA sentence states the 300-level condition and the minor sentence does not; a condition stated in one place and omitted in another is a difference.
-- **Registrar must confirm:** nothing. But note that only four CS courses exist at the 200 level beyond 220/223 (229, 233, 260, 263), and one of those (260 Special Topics) has no stated unit value, so an all-200-level minor is nearly but not quite impossible to schedule.
+- **Settled by the catalogue (checked Dec 21, 2026):** No 300-level floor in the minor. All three may be at the 200 level. Evidence: Minor: "three additional computer science units at the 200 level or above" (p.84); the floor appears only in the BA: "with at least two at or above the 300 level" (p.84) [Q006]
 
 **A9 — Can CS 461 or CS 497 count toward the minor?**
 - CS 461's prerequisite is "senior standing; **computer science major**; and 321" (p. 87). A minor is by definition not a major, and "A student may not elect a minor in the discipline in which he or she is majoring" (p. 12). So CS 461 — and therefore CS 497, whose prerequisite is 461 — is **structurally unreachable for a minor**, even though both are CS courses at the 200 level or above.
 - Reading 1: they are formally eligible but practically barred by the enrolment restriction.
 - Reading 2: the "computer science major" prerequisite is enforced as stated and they are simply ineligible.
 - **Judged correct: Reading 2 for planning.** The decisive words are "**computer science major**" in the CS 461 prerequisite.
-- **Registrar must confirm:** nothing; but a planner must exclude CS 461, CS 497 and (by the same logic) any course gated on major status from the minor's elective pool.
+- **Settled by the catalogue (checked Dec 21, 2026):** CS 461 requires being a CS major, and a minor cannot be in the major's discipline, so CS 461 and CS 497 (prereq 461) are not available to minors. Evidence: CS 461 "Prerequisite: senior standing; computer science major; and 321." (p.87); "CS 497 ... Prerequisite: 461." (p.87); "A student may not elect a minor in the discipline in which he or she is majoring." (p.12) [Q007]
 
 ### expected_planner_output
 

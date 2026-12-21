@@ -7,4 +7,5 @@ Each card has: the catalogue's exact wording, the required courses, the allowed 
 Status:
 - Used on Dec 21, 2026 to check HCplanner's program data against the catalogue. That check produced the 20 fixes in round CAT (docs/todo.md).
 - Not yet corrected: the check found 27 places where these cards misread the catalogue. They are listed as DERIVATION-ERROR in the review document and its companion spreadsheet.
+- Checked Dec 21, 2026: all 150 "Registrar must confirm" items were checked against the catalogue text. 59 are answered by the catalogue, 24 were the writer's guesses and are closed, 45 are department questions and 22 read two ways. The verdict is written where each question was, tagged Q001-Q150. Open ones: docs/claude-card-open-questions-2026-27.md.
 - Not yet used to check actual plans. That is the next step after CAT, once the 27 errors are corrected.

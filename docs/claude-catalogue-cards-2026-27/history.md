@@ -64,13 +64,13 @@ HIS 215, HIS 216, HIS 217, HIS 219, HIS 223, HIS 224, HIS 225, HIS 226, HIS 229,
 - Reading 1: only courses carrying the HIS prefix count. A student who enrols under CLA 251 has a Classical Studies course, not a History course.
 - Reading 2: the courses are "Identical to" each other (pp. 129, 131, 132), so either enrolment satisfies the major.
 - Reading 3: they count, but only from the HIS side, and the registrar records whichever prefix the student enrolled under.
-- **I judge Reading 3 correct.** The deciding words are the requirement's own phrasing, "History **courses** – Nine" (p. 126) — a prefix-scoped count — read against "Identical to CLA 251" (p. 129), which asserts content identity, not registration identity. Content identity does not change which department's count a registration falls into; if it did, the phrase "History courses" would do no work. **A registrar must confirm** whether a student who took CLA 251 may count it among the nine, since the practical answer determines whether six of the department's courses are reachable under two different codes.
+- **Department question (checked Dec 21, 2026):** If a student took a cross-listed course under its CLA code (e.g. CLA 251), does it count as one of the nine History courses? Evidence: 'History courses – Nine' (p.126); 'Identical to CLA 251.' (p.129) [Q080]
 - Consequence for a planner: it must know which prefix the student enrolled under, not merely which course, and must not present CLA 251/252/253/351/353/366 as History-major courses without that confirmation.
 
 **Ambiguity B — does "Nine" count courses or units?**
 - Reading 1: nine courses. HIS 307 at "0.50 unit" (p. 130) fills one of the nine, so the major can be nine courses but only 8.5 units.
 - Reading 2: nine units, so HIS 307 fills half a slot.
-- **I judge Reading 1 to be what the text says.** The deciding word is "courses" in "History courses – Nine" (p. 126); the catalogue uses "units" when it means units, as in the KIP major on p. 134 ("Total of 9 units in the major"). **A registrar must confirm** whether HIS 307 counts as one of the nine, because under Reading 1 a History major is 8.5 units while p. 7 counts the degree in units ("a minimum of 35 course units"). The gap is small but real, and the same question arises for a second 307 if a student takes two.
+- **Department question (checked Dec 21, 2026):** Does a 0.50-unit HIS 307 Directed Study count as one of the nine History major courses? Evidence: 'History courses – Nine' (p.126); 'HIS 307 Directed Study - 0.50 unit.' (p.130) [Q081]
 
 **Ambiguity C — what counts as a "100 level course" for the exclusion.**
 - Reading 1: HIS courses numbered 100–199, i.e. HIS 160, 161, 162, 167, 171, 172, 173.
@@ -178,10 +178,10 @@ That is the entire minor. There is no required course, no level floor, no level 
 **Ambiguity E — does the minor exclude 100-level courses?**
 - Reading 1: no. The minor sentence is "History courses – Five." (p. 126) with no qualifier, and the major sentence in the line immediately above it carries the qualifier explicitly — "but not including 100 level courses" (p. 126). A restriction stated for one and omitted for the other, in adjacent sentences, is omitted deliberately.
 - Reading 2: yes, the exclusion is a departmental norm that the minor sentence leaves implicit.
-- **I judge Reading 1 correct, and with high confidence.** The deciding evidence is the adjacency: the two requirement sentences sit one after the other on the same page, and the qualifier appears in one and not the other. A registrar must confirm it only because the consequence is large — under Reading 1 a student can complete the entire History minor with five 100-level courses (HIS 160, 161, 162, 167, 171, 172, 173 give seven to choose from, pp. 126–127), which no other program in the assigned set permits.
-- **Related, and also open:** whether HIS 471 Senior Thesis may count toward the minor. Nothing excludes it, but p. 8 ties the culminating experience to the major, and a minor has no culminating experience. A registrar must confirm whether a non-major may enrol in HIS 471 at all — the course description says only "To be arranged with faculty director" (p. 132).
+- **Settled by the catalogue (checked Dec 21, 2026):** The minor has no 100-level exclusion; five History courses at any level count. Only the major excludes 100-level. Evidence: 'Major: History courses – Nine, ... but not including 100 level courses.' 'Minor: History courses – Five.' (p.126) [Q082]
+- **Department question (checked Dec 21, 2026):** Can a History minor (not a major) enrol in HIS 471 Senior Thesis? Evidence: 'history majors are to pursue a Senior Thesis (471)' (p.126); 'HIS 471 Senior Thesis - To be arranged with faculty director' (p.132) [Q083]
 
-**Ambiguity F — courses or units, again.** HIS 307 is 0.50 unit (p. 130), so "Five" History courses can be 4.5 units. Same two readings and same adjudication as Ambiguity B of Program 1: the text says courses. A registrar must confirm whether a 307 counts as one of the five.
+- **Department question (checked Dec 21, 2026):** Does a 0.50-unit HIS 307 Directed Study count as one of the five History minor courses? Evidence: 'Minor: History courses – Five.' (p.126); 'HIS 307 Directed Study - 0.50 unit.' (p.130) [Q084]
 
 ### expected_planner_output
 

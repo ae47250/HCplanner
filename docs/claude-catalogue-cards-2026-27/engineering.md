@@ -126,26 +126,26 @@ Plus the six named Computer Science courses, closed:
 - Reading 2: "eleven" is the error and the requirement is twelve additional units. Total would then be 26.5.
 - Reading 3: "twelve" is the error and the requirement is eleven additional units, of which up to four may be replaced. Total 25.5, substitution pool 11.
 - **Judged correct: Reading 1.** The decisive word is "**those**", a back-reference. A back-reference to a set of eleven cannot produce "twelve" by mistake as easily as it can by counting an adjacent requirement, and line 4 is the only adjacent one-unit engineering requirement. Reading 1 also leaves both numerals standing, which the other readings do not.
-- **Registrar must confirm:** (i) whether the additional-unit requirement is 11 or 12, and (ii) whether the line-4 choice from ENGR 315/321/347/414/418/422 may be replaced by a Math & Basic Science elective. Under Reading 1 it may; under Reading 3 it may not. **This changes the degree total by a full unit and changes whether a required engineering-depth course can be swapped for a science course.**
+- **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** Reading A: 11 additional units, and "those twelve" = the one-unit ENGR 315/321/... choice + the 11, so that choice may also be swapped. Reading B: the requirement is 12 (or the 4-unit swap pool is only the 11). Changes total units by one and what may be swapped. Evidence: p.99: "one unit from ENGR 315, 321, 347, 414, 418 or 422; two units from the Math & Basic Science Electives listed below; and eleven additional units from Engineering courses or CS 223..."; p.99: "Up to four of those twelve additional units can be replaced" [Q041]
 
 **A2 — No total is stated for the BS, and the section never says so.**
 - Reading 1: the omission is an oversight; the total is the sum of the stated parts.
 - Reading 2: the BS total is deliberately open because the "up to four replaced" clause makes it variable — but replacement does not change the count, only the source, so this reading fails.
 - **Judged correct: Reading 1.** The decisive evidence is that every other major in the assigned sections states a total ("Total of 16 units" for the BA on the same page, p. 99; "Total of 13 courses" p. 88; "Total of 11 major courses" p. 89; "Total of 11.5 major courses" p. 84). The BS is the only one that does not.
-- **Registrar must confirm:** the official BS total. A planner must show a derived figure and label it derived.
+- **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** A missing total creates no doubt by itself: every part of the BS is listed. The only open point is the 11-vs-12 question (Q041). Evidence: p.99: "Major: Bachelor of Science - Engineering: completion of the Engineering Core (10 units); ENGR 311; 401; one unit from ...; and eleven additional units" (no total stated) [Q042]
 
 **A3 — Does "Engineering courses" at line 6 mean ENGR-prefix only?**
 - Reading 1: yes. The sentence then names six CS courses separately as an exception, which would be unnecessary if "Engineering courses" were broader.
 - Reading 2: it includes anything taught by the Department of Engineering.
 - **Judged correct: Reading 1.** The decisive construction is "from Engineering courses **or** CS 223, CS 231, ...": the explicit naming of CS courses proves "Engineering courses" excludes them, hence excludes other prefixes too.
-- **Registrar must confirm:** whether ENGR 101 (0.50 unit, a 100-level exploratory course) counts toward the eleven, and whether ENGR 263 — cross-listed as CS 263 and PHI 263 — counts when taken under a non-ENGR code.
+- **Department question (checked Dec 21, 2026):** Does ENGR 263 count toward the BS additional units when a student registers for it under its CS 263 or PHI 263 code? (ENGR 101 counting is a writer's guess: no words exclude it.) Evidence: p.99: "eleven additional units from Engineering courses or CS 223, CS 231, CS 315, CS 340, CS 345, CS 362"; p.100: ENGR 263 "Identical to ENGR 263 and PHI 263."; p.99: ENGR 101 "0.50 unit" (no exclusion stated) [Q043]
 
 **A4 — Prerequisite chains reference a course that does not exist.**
 "ENGR 325 Embedded Microcomputer Systems ... Prerequisites: **305**, 316." (p. 101). The catalogue defines no ENGR 305. The defined ENGR codes are 101, 190, 207, 208, 225, 226, 250, 260, 263, 302, 307, 311, 315, 316, 317, 321, 323, 325, 328, 330, 334, 336, 339, 342, 347, 350, 352, 357, 360, 370, 401, 408, 409, 414, 418, 422, 471.
 - Reading 1: ENGR 305 is a typographic error, most plausibly for ENGR 302 Mechanical Engineering Tools (the only 30x course) or ENGR 315.
 - Reading 2: ENGR 305 is a withdrawn course whose number was left in the prerequisite line.
 - **Judged: unresolvable from the text.** Both readings leave ENGR 325 unenterable as printed. `external`.
-- **Registrar must confirm:** what ENGR 325's first prerequisite is. A planner must not promise ENGR 325 as an available elective.
+- **Department question (checked Dec 21, 2026):** What is ENGR 325's first prerequisite, given that the catalogue lists no ENGR 305? Evidence: p.101: ENGR 325 "Prerequisites: 305, 316. Strongly recommended: 311."; no ENGR 305 entry in pp.99-103 [Q044]
 
 ### expected_planner_output
 
@@ -276,17 +276,17 @@ major-BA
 - Reading 1: ENGR prefix only. The BS sentence spells out "from Engineering courses **or** CS 223, CS 231, CS 315, CS 340, CS 345, CS 362" (p. 99); the BA sentence says only "five additional **engineering** units". A list stated in one place and omitted in the parallel place is a difference.
 - Reading 2: the CS courses are available to both, the BA sentence simply being briefer.
 - **Judged correct: Reading 1.** The decisive evidence is that the two sentences sit in consecutive paragraphs on the same page and only one carries the CS list. The BA is described as "multidisciplinary studies, tailored around a **compact engineering core**" (p. 99), which would be served by a wider pool — so the reading cuts against the programme's own rationale, but the text is the text.
-- **Registrar must confirm:** whether an Engineering Science major may count CS 223, CS 231, CS 315, CS 340, CS 345 or CS 362 among the five additional engineering units. **This is a real planning question**: a student advised toward "engineering management" may well want CS courses, and the catalogue appears to deny them while granting them to the more technical BS.
+- **Settled by the catalogue (checked Dec 21, 2026):** For the BA, the five units must be engineering (ENGR) units; the CS list is attached only to the BS sentence. Evidence: p.99 BA: "one unit from the Math & Basic Science electives listed below; and five additional engineering units."; p.99 BS: "eleven additional units from Engineering courses or CS 223, CS 231, CS 315, CS 340, CS 345, CS 362" [Q045]
 
 **A6 — "A total of four of the six elective units must be at the 300 level or above": which six?**
 - Reading 1 (adopted): the six are line 2 (1 unit of Math & Basic Science) + line 3 (5 additional engineering units) = 6 elective units, of which 4 must be 300+. This is arithmetically exact and is the only grouping in the sentence that sums to six.
 - Reading 2: the six are the five engineering units plus the capstone.
 - Reading 3: the six are the five engineering units plus ENGR 401 — but ENGR 401 is not a BA requirement.
 - **Judged correct: Reading 1.** The decisive words are "**the six elective units**" placed immediately after a sentence that has just named one elective unit and five additional units. 1 + 5 = 6.
-- **Registrar must confirm:** whether a 300-level Math & Basic Science elective (PHY 320, PHY 331, PHY 332, PHY 340, PHY 341, GEO 324) counts toward the four. Under Reading 1 it must, since it is one of the six. **If it does, a student can satisfy the 300-level condition with only three 300-level ENGR courses; if not, with four.** A planner cannot resolve this and the difference is one course.
+- **Settled by the catalogue (checked Dec 21, 2026):** Yes. The six elective units are the one Math & Basic Science unit plus the five engineering units, so a 300-level science elective counts toward the four. Evidence: p.99: "one unit from the Math & Basic Science electives listed below; and five additional engineering units. A total of four of the six elective units must be at the 300 level or above." [Q046]
 
 **A7 — Does ENGR 101 count, and can half-units satisfy the five?**
-ENGR 101 is 0.50 unit (p. 99) and is at the 100 level, so it can only occupy part of the two non-300-level elective units. ENGR 401 is also 0.50 unit and is 400-level. Taking both gives 1.00 unit from two courses. The requirement is stated in **units**, so this is permissible on the text, but it means "five additional engineering units" can be as many as seven or eight courses. Marked `ambiguous`; a registrar must confirm whether ENGR 101 may be counted toward a major at all, given that it is explicitly pitched at "students who are intrigued by engineering ... or who are considering a career in this broad field" (p. 99).
+- **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** Nothing in the BA sentence excludes ENGR 101 or half-unit courses; the doubt rests on the writer reading the course description as a restriction. Evidence: p.99: "five additional engineering units"; p.99: ENGR 101 "For students who are intrigued by engineering ... 0.50 unit." (no restriction stated) [Q047]
 
 ### expected_planner_output
 

@@ -65,7 +65,7 @@ Number of distinct 4-course selections from this closed list of 10: **210**. No 
 - Reading 2: four is a floor and a student may take **five** from the list, so long as line 1 is also satisfied — giving six courses, which contradicts "Total of five courses".
 - Reading 3: "at least four" allows all five courses to come from the line-2 list if one of ENG 321/322/336 happens to be among them — it is not; the two lists are disjoint, so this reading collapses.
 - **Judged correct: Reading 1.** The decisive words are "**Total of five courses**", which closes the arithmetic: 1 + 4 = 5. "At least four" can only be a floor that the total simultaneously makes a ceiling.
-- **Registrar must confirm:** whether a fifth workshop course taken beyond the four counts toward the minor (harmless) or is simply a free elective. Nothing in the plan changes either way, so this is low-stakes.
+- **Settled by the catalogue (checked Dec 21, 2026):** The minimum is one literature course + four from the list = five courses. Extra courses do no harm. Evidence: "At least four course units from the following" (p.87); "Total of five courses." (p.87) [Q008]
 
 **A2 — Does the minor's own double-counting rule replace or sit alongside the college-wide uniqueness rule?**
 - The minor says: "No more than one course may be counted toward both a major and a minor or towards any two minors." (p. 87)
@@ -73,7 +73,7 @@ Number of distinct 4-course selections from this closed list of 10: **210**. No 
 - Reading 1: both apply, and the minor's rule is **stricter**. The college rule would permit 2 of the 5 minor courses to be shared (5 − 3 unique = 2); the minor's own rule permits only 1. The stricter rule governs.
 - Reading 2: the minor's sentence is a restatement of the college rule and the drafter miscounted; the college rule's "3 unique" governs and 2 may be shared.
 - **Judged correct: Reading 1.** The decisive words are "**No more than one course**" — an explicit numeral in the program's own text, which a general rule elsewhere does not override. A program may be stricter than the college floor; it may not be laxer.
-- **Registrar must confirm:** whether the degree audit enforces 1 shared course or 2 for this minor. **This matters enormously in practice**: see note 2.
+- **Settled by the catalogue (checked Dec 21, 2026):** At most one course may be shared with a major or another minor. The college rule sets a floor of 3 unique courses, and the minor's own rule is stricter, so both are met only when no more than one course is shared. Evidence: "No more than one course may be counted toward both a major and a minor or towards any two minors." (p.87); "At least 7 courses for a major and 3 courses for a minor must be unique." (p.12) [Q009]
 
 **A3 — Which department is "the discipline" for the purpose of the no-minor-in-your-major rule?**
 - "A student may not elect a minor in the discipline in which he or she is majoring." (p. 12)
@@ -81,7 +81,7 @@ Number of distinct 4-course selections from this closed list of 10: **210**. No 
 - Reading 1: an English major **may** elect the Creative Writing minor, because Creative Writing is a separate named minor and not the English discipline.
 - Reading 2: an English major may not, because the minor is substantially an English minor by another name — 7 of its 13 named courses carry an ENG number.
 - **Judged correct: Reading 1 on the plain text.** The decisive word is "**discipline**", and the catalogue lists "creative writing" and "English" as separate minors (p. 11), implying they are separate things.
-- **Registrar must confirm:** whether an English major may take the Creative Writing minor at all, and if so how Ambiguity A2's one-shared-course cap interacts with the English Creative Writing **Track**, which requires five of the same courses (see note 1). This is the single question a planner most needs answered for this program.
+- **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** Reading A: an English major may take the Creative Writing minor, because creative writing is listed as its own minor discipline. Reading B: an English major on the Creative Writing track is majoring in that discipline, so the minor is barred. Evidence: "A student may not elect a minor in the discipline in which he or she is majoring." (p.12); minors list names "creative writing" and "English" separately (p.11); "Students must select either the Literary Studies or Creative Writing track." (p.103) [Q010]
 
 ### expected_planner_output
 

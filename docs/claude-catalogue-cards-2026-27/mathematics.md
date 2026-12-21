@@ -263,28 +263,28 @@ Fully expanded pair enumeration (the admissible unordered pairs, with the "at le
 - Reading 1: yes — it is a MAT course, it is not on the exclusion list, and it is at the 300 level, so it satisfies both stated conditions of requirement 11. The major would then total 10.75 units.
 - Reading 2: no, or it counts as only half of one of the two — because the printed total "Total of 11.25 major courses" (p. 138) is only reachable if the two others contribute exactly 2.00 units.
 - Judgement: **Reading 2 is correct.** The deciding words are "Total of 11.25 major courses, plus 1 cognate = 12.25" (p. 138). The arithmetic is exact and unambiguous on every other line: 8 × 1.00 (lines 1–8) + 1.00 (line 9) + 0.25 (MAT 496) = 9.25, so the two others must contribute 2.00 to reach 11.25. Admitting MAT 307 as a whole slot would make the printed total unreachable.
-- Registrar must confirm: whether MAT 307 may be used at all toward the two others, and whether two half-unit Directed Studies (307 twice) could together fill one slot.
+- **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** Reading 1: "two others" counts courses, so 0.50-unit MAT 307 fills one (major = 10.75 units). Reading 2: the 11.25 total requires the two others to add 2.00 units, so MAT 307 fills only half a slot. Evidence: "two others, not including 101, 113, 210, 212, 217, or 243 and including at least one at the 300 level" ... "Total of 11.25 major courses" (p.138); "MAT 307 Directed Study - 0.50 unit." (p.140) [Q116]
 
 **A2. Does "including at least one at the 300 level or higher" allow MAT 461 to be counted twice — once as the culminating experience and once as an elective?**
 
 - Reading 1: yes. MAT 461 "May be repeated for credit" (p. 141), so a second registration is a distinct unit of credit and nothing in the major text forbids it.
 - Reading 2: no. A course named as the culminating experience is spent; the "two others" must be *other* than everything already named.
 - Judgement: **Reading 1 is the literal reading and I judge it correct**, because the word "others" most naturally means other *courses taken*, and the catalogue goes out of its way to say 461 is repeatable in the same sentence that makes it a culminating-experience option. If the department meant otherwise the repeatability clause would have to be read down. But this is genuinely contestable: "two others" could mean two other course numbers.
-- Registrar must confirm: whether a repeated MAT 461 counts toward the two others, and whether the repeat rule on p. 15 ("A maximum of one course unit will be used for all attempts") overrides the departmental repeatability clause. Those two sentences appear to conflict: p. 15 governs *repeating* a course for a better grade, while p. 141 governs a variable-content seminar. A planner must not apply the p. 15 cap to MAT 461.
+- **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** Reading 1: MAT 461 may be repeated for credit, so a second 461 counts as one of the two others. Reading 2: the college cap of one unit for all attempts (or "others" meaning other course numbers) means it does not. Evidence: MAT 461: "Content varies. ... May be repeated for credit." (p.141); "two others" (p.138); "A maximum of one course unit will be used for all attempts" (p.15) [Q117]
 
 **A3. Is MAT 337 reachable inside the major?**
 
 - Reading 1: yes, via MAT 327, which the major requires (line 7). MAT 337's prerequisite is "MAT 217 or MAT 327" (p. 140).
 - Reading 2: a student might satisfy it via MAT 217 — but MAT 217 is excluded from the major by name (p. 138) and says of itself "Does not count toward major" (p. 139).
 - Judgement: **Reading 1 is correct and this is not really an ambiguity about the requirement, but about the path.** The deciding words are "Prerequisite: MAT 217 or MAT 327" read against "not including … 217". A student may still *take* MAT 217 (it just does not count toward the major), so both paths to MAT 337 remain open; only one of them counts.
-- Registrar must confirm: nothing, but a planner must not conclude that MAT 217 is unavailable — it is merely uncounted. See note 3.
+- **Settled by the catalogue (checked Dec 21, 2026):** MAT 337 is reachable through MAT 327, which the major requires; MAT 217 may be taken but does not count toward the major. Evidence: MAT 337: "Prerequisite: MAT 217 or MAT 327." (p.140); major line includes "327; 337" and excludes "217" (p.138); MAT 217: "Does not count toward major." (p.139) [Q118]
 
 **A4. Does "121 or equivalent" mean the unit is earned or merely the prerequisite is cleared?**
 
 - Reading 1: the student must hold 1.00 unit of credit for 121 or its transfer/AP equivalent; the major's 11.25 includes that unit.
 - Reading 2: the student must only be *placed beyond* 121, in which case a student placed into 122 holds no unit for 121 and the major totals 10.25 unless another course is substituted.
 - Judgement: **Reading 1 is correct.** The deciding evidence is the bypass sentence on p. 139: "Students who are placed directly into 122 … will receive credit for 121 … upon request." The catalogue provides a mechanism for *earning the unit*, which would be pointless if placement alone sufficed. But note the bypass requires a grade of B or above in 122 and must be requested; a student placed into 122 who earns a C holds no 121 credit and, on Reading 1, is 1.00 unit short of the major total with no stated remedy.
-- Registrar must confirm: what a student placed beyond 121 who does not qualify for bypass credit substitutes.
+- **Department question (checked Dec 21, 2026):** If a student is placed into MAT 122 and does not earn bypass credit for 121, does the major still need a replacement unit, and which course? Evidence: "121 or equivalent" (p.138); "placed directly into 122 ... and who receive a grade of B or above therein, will receive credit for 121 ... upon request." (p.139) [Q119]
 
 ### expected_planner_output
 
@@ -442,21 +442,21 @@ So exactly three alternatives exist for this sub-rule: (i) MAT 220 counts, MAT 2
 - Reading 1: yes — it is a MAT course at the 300 level, which is "at the 200 level or above", and it is not on the exclusion list. The minor would then total 4.50 units.
 - Reading 2: no, or it counts half — because "Total of 5 minor courses" (p. 138) implies 5.00.
 - Judgement: **I judge Reading 2 correct but with less confidence than in the major**, because the minor's total is a whole number (5) and so does not *force* a unit reading the way the major's 11.25 does. The deciding consideration is consistency within the same paragraph: the Mathematics entry states the major total as 11.25 — a unit figure — so "Total of 5 minor courses" two lines later is most reasonably read in the same currency.
-- Registrar must confirm: whether 0.50-unit MAT courses count as full slots in the minor. Note the Statistics minor has no such exposure because all five of its courses are 1.00 unit.
+- **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** The minor counts courses ("three others", "Total of 5 minor courses"); reading it as 5.00 units is the writer's inference, so MAT 307 is literally one of the three. Evidence: "three others at the 200 level or above, not to include 210, 212, 217 or 337" ... "Total of 5 minor courses." (p.138); "MAT 307 Directed Study - 0.50 unit." (p.140) [Q120]
 
 **B2. Can MAT 496 or MAT 471 be one of the three others?**
 
 - Reading 1: yes. Both are numerically at or above 200, neither is on the exclusion list ("not to include 210, 212, 217 or 337", p. 138), and MAT 471 has no stated prerequisite at all.
 - Reading 2: no. MAT 496 is the "Major Comprehensive Evaluation" (p. 141) — by its own title an instrument of the *major* — and MAT 471 Senior Thesis is a culminating experience, which p. 10 attaches to majors ("All majors must, during their senior year, complete a senior culminating experience"). Neither is coherent as minor coursework.
 - Judgement: **Reading 2 is correct.** The deciding words are MAT 496's own title and description, "Major Comprehensive Evaluation" (p. 141), repeated twice; and for MAT 471, p. 10's framing of the culminating experience as a major requirement. But the catalogue never says so in the minor text, and MAT 496 at 0.25 unit would in any case break the 5.00 total (4.25), which is independent corroboration.
-- Registrar must confirm: whether 471 and 496 are formally barred from the minor; a planner should block both by default and say why.
+- **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** The minor rule admits any MAT course at 200+ except 210, 212, 217, 337; nothing in the minor text bars 471 or 496. The doubt comes from the writer reading 'Major' in 496's title as a ban. If anything, ask the department whether non-majors may enrol in MAT 496. Evidence: 'three others at the 200 level or above, not to include 210, 212, 217 or 337' (p.138); 'MAT 496 Major Comprehensive Evaluation. ... 0.25 unit.' (p.141) [Q121]
 
 **B3. Does the exclusion of MAT 337 mean a Mathematics minor cannot take statistical modelling at all?**
 
 - Reading 1: MAT 337 simply does not count toward this minor; the student may still take it.
 - Reading 2: it is barred.
 - Judgement: **Reading 1.** The deciding words are "not to include", which is the same formula the major uses for MAT 217 — and MAT 217 is plainly still takeable, since the Statistics minor requires it (p. 138). "Not to include" governs counting, not enrolment.
-- Registrar must confirm: nothing, but note the design intent this reveals — MAT 337 and MAT 217 are excluded from the Mathematics minor precisely because they are the backbone of the separate **Statistics** minor.
+- **Settled by the catalogue (checked Dec 21, 2026):** MAT 337 just does not count toward the Mathematics minor. Students can still take it, and the Statistics minor requires it. Evidence: 'not to include 210, 212, 217 or 337' (p.138); 'Statistics minor: Mathematics courses – 121 or equivalent; 122; 217; 327; 337.' (p.138) [Q122]
 
 ### expected_planner_output
 

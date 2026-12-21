@@ -236,7 +236,7 @@ Reading 1: "other" means not already counted; the two slots are ENG-prefixed by 
 
 Reading 2: "other English courses" means any two ENG courses including ones already listed in the track, allowing e.g. a third survey from 243–247 to fill a slot.
 
-Judgement: **Reading 1 is correct on "other"** — a requirement list that permitted re-counting the same course against two lines would make the stated total of ten unreachable in units. On the 100-level question, Reading 1 is also correct: "No more than one 100-level course may count toward the major" (p.103) is the only constraint, and nothing forbids it occupying a line-6 slot. What stays genuinely open is whether a *third* survey from 243–247 may fill a line-6 slot: the words "two other English courses" do not exclude it, and unlike the minor there is no cap of two on the survey block in this track. A registrar must confirm whether the audit permits 243–247 beyond the required two.
+- **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** "Two other English courses" sets no cap, so a third survey from 243-247 may fill one; only the minor carries a two-survey cap. Evidence: p.103: "two from the following: 243, 244, 245, 246, 247; ... 471; two other English courses. Total of 10 courses."; p.103 (minor only): "No more than two courses may be from 243, 244, 245, 246 and 247." [Q048]
 
 **B3 — Is ENG 240 required of Creative Writing majors?**
 
@@ -332,7 +332,7 @@ Reading 1: Yes. They are English courses and the minor imposes only a count and 
 
 Reading 2: No. ENG 457 requires "Senior major status and consent of advisor" (p.108) and ENG 471 requires "senior major status" (p.108); a minor is not a major, so these are closed to minors in practice.
 
-Judgement: **Reading 2 is correct for ENG 457 and ENG 471**, and **Reading 1 for ENG 461.** The deciding words are the prerequisites themselves: "Senior major status" (pp.108) excludes a student who is not an English major, which is exactly the population declaring a minor (college-rules.txt, p.12: "A student may not elect a minor in the discipline in which he or she is majoring."). ENG 461 Senior Seminar states no prerequisite (p.108) and is therefore not excluded by its own text. A registrar must confirm whether ENG 461 is in practice restricted to majors despite the silence, and whether a double-major in another field may take 471 as a minor course.
+- **Department question (checked Dec 21, 2026):** Is ENG 461 Senior Seminar open to English minors, given that its description states no prerequisite? Evidence: p.108: "ENG 461 Senior Seminar - Analysis and discussion of basic principles of literary study." (no prerequisite); p.108: ENG 471 "Prerequisite: senior major status." [Q049]
 
 **C3 — Do the junior-seminar courses 353/354/356 admit minors?**
 
@@ -340,7 +340,7 @@ Reading 1: Yes with permission. "Prerequisites: junior major status or permissio
 
 Reading 2: No; "junior major status" excludes minors.
 
-Judgement: **Reading 1 is correct.** The repeat clause "including additional credit toward the major or minor in English" (p.107) would be meaningless if minors could not enrol. A registrar must confirm the permission mechanism, which the catalogue does not describe.
+- **Department question (checked Dec 21, 2026):** How does a non-major get the "permission" to enrol in ENG 353, 354 or 356 (instructor or chair)? Evidence: p.107: "Prerequisites: junior major status or permission. May be repeated for additional credit, including additional credit toward the major or minor in English" [Q050]
 
 ### expected_planner_output
 

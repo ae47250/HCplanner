@@ -108,21 +108,21 @@ Pairs that the rule **excludes** (same language), listed so a planner can reject
 - Reading 2: language = the language of the primary texts read. On this reading ENG 347 (Chaucer — Middle English) and ENG 327 (Arthurian literature, which may be read in translation from Latin, French and Middle English) could be "different languages" even though both carry the ENG prefix, and conversely a Spanish-prefix course read partly in translation might not count as Spanish.
 - Reading 3: language = the language of instruction. FRE 423, SPA 336 and SPA 436 are presumably taught in the target language and LAT 320 involves translation from Latin; all four ENG courses are taught in English. This collapses to Reading 1.
 - Judgement: **Reading 1 is correct.** The deciding words are the construction itself — "any two of the following, in two different languages" immediately followed by a list organised by prefix, with four prefixes represented. A rule that required the registrar to adjudicate the text-language of each ENG course would not be mechanically checkable, and the catalogue gives no text-language information for any of the eight courses. Reading 3 produces the same answer as Reading 1 and so does not need separate treatment.
-- Registrar must confirm: whether ENG/THR 348, being cross-listed, counts as English for this rule, and whether a student may satisfy both requirement 4 and requirement 6 from the same list.
+- **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** ENG/THR 348 sits on the language list and is taught in English. No catalogue words make a cross-listing change its language. The second half of the question (requirement 4 vs 6) is the missing-list problem in Q125. Evidence: 'any two of the following, in two different languages, ENG 327, ENG 334, ENG 347, ENG/THR 348, FRE 423, LAT 320' (p.141) [Q123]
 
 **A2. Does "471 (culminating experience)" mean MRS 471?**
 
 - Reading 1: yes — MRS 471 Senior Thesis, the only course the entry defines, and the only 471 it could sensibly mean. Every other requirement in the line carries an explicit prefix (PHI, HIS, ENG, FRE, LAT, SPA), so the bare "471" is the department's own.
 - Reading 2: any departmental 471, since p. 54 states "any department may offer … Senior Thesis courses (471)". On this reading an MRS major could write a thesis under ENG 471 or HIS 471.
 - Judgement: **Reading 1 is correct.** The deciding evidence is MRS 471's own description, which is written specifically for this major: "Must be approved by the Medieval-Renaissance Studies Committee and involve faculty advisors from at least two departments" (p. 141). A generic departmental 471 would not carry the two-department requirement. The prefix-dropping convention is also used identically by Mathematics ("461 or 471", p. 138) and Music ("471 (culminating experience)", p. 142), where the bare number plainly means the department's own.
-- Registrar must confirm: nothing on the reading, but a planner must map bare "471" to MRS 471 and must not offer other departments' 471 courses.
+- **Settled by the catalogue (checked Dec 21, 2026):** '471' means MRS 471. That is the only 471 printed in this program's entry. Evidence: '471 (culminating experience)' (p.141); 'MRS 471 Senior Thesis - Must be approved by the Medieval-Renaissance Studies Committee' (p.141) [Q124]
 
 **A3. Can the 18 courses named in requirements 1, 3 and 4 also serve as the "five other courses"?**
 
 - Reading 1: no. The word "other" in "five other courses" means other than those already counted, so a student who takes three ENG courses from the requirement-4 list may count only two of them there and the third must come from the (missing) list.
 - Reading 2: yes, for the unused ones. The requirement-4 list names eight courses and only two are consumed; the remaining six, and the seven unused HIS options, are plainly "substantially related to medieval or renaissance … literature" and would be on any sensible list.
 - Judgement: **I cannot resolve this, and it is the ambiguity with the largest practical consequence.** Reading 1 is the stronger reading of the word "other", and it is what I would apply. But because the list is missing, Reading 1 leaves 5 of 11 units completely undetermined, whereas Reading 2 at least yields a workable pool of 13 unused named courses. The deciding words would be the list itself, which does not exist.
-- Registrar must confirm: the content of "the list below", and whether unused courses from requirements 3 and 4 count toward requirement 6.
+- **Department question (checked Dec 21, 2026):** Which courses are on the 'list below' for the MRS major's five other courses, and can unused courses from the named lists count there? (The catalogue prints no such list.) Evidence: 'five other courses drawn from the list below.' (p.141). The entry goes straight on to 'MRS 471 Senior Thesis' and then 'Modern Languages and Cultures' (p.141). No list is printed. [Q125]
 
 **A4. Is requirement 2 ("HIS 215") separable from requirement 3, or is it one two-course requirement?**
 
@@ -244,14 +244,14 @@ Note what is **absent** relative to the major: the minor's version of this list 
 - Reading 1: no. MRS 471 is a Senior Thesis requiring committee approval and two-department advising (p. 141), and p. 10 attaches the culminating experience to majors ("All majors must, during their senior year, complete a senior culminating experience").
 - Reading 2: yes on the face of the text — the minor imposes no exclusion, and MRS 471 is the only course the entry actually prints, which makes it the only candidate a planner can see for "the list below".
 - Judgement: **Reading 1 is correct.** The deciding evidence is MRS 471's own description, which conditions it on approval by the Medieval-Renaissance Studies Committee of a thesis involving "faculty advisors from at least two departments" (p. 141) — an apparatus built for a major's capstone, not a minor's elective. A planner should block it by default and say why.
-- Registrar must confirm: whether a minor may enrol in MRS 471 at all.
+- **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** No catalogue words link MRS 471 to the minor. The minor's 'three others' come from the missing list (Q125/Q127), not from MRS 471. Evidence: 'and three others drawn from the list below. Total of five minor courses.' (p.141); 'MRS 471 ... Must be approved by the Medieval-Renaissance Studies Committee' (p.141) [Q126]
 
 **B2. Does the SAAC petition clause extend to the minor?**
 
 - Reading 1: yes. The clause sits between the major and minor paragraphs and speaks generally of "students", not "majors"; and the minor's "list below" is the same missing list, so the same relief must apply.
 - Reading 2: no. The clause is printed inside the major's paragraph, before the "Total of 11 major courses" sentence that closes it, and refers to "other courses" in the context of a major program the Committee approves.
 - Judgement: **Reading 1 is correct.** The deciding words are "We encourage students to petition SAAC" — "students", not "majors" — and the fact that the minor depends on the identical missing list. But I flag it because the placement of the sentence genuinely favours Reading 2 on a strict typographic reading, and a planner that denies minors the petition route leaves them with 3 of 5 units unsatisfiable by any means.
-- Registrar must confirm: whether minors may petition SAAC for substitutions in requirement 3.
+- **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** The petition sentence says 'students', but it sits inside the major paragraph, before the major's total. The minor depends on the same missing list, so if minors cannot petition, they may have no way to fill 3 of their 5 courses. Evidence: 'We encourage students to petition SAAC with other courses' (p.141), printed before 'Total of 11 major courses.' (p.141); minor: 'three others drawn from the list below' (p.141) [Q127]
 
 **B3. Can requirement 2's unused seven courses serve as the "three others"?** Same shape as Ambiguity A3 in the major; the same reasoning and the same non-resolution apply. Here the stakes are proportionally higher: 3 of 5 units (60 percent) are undetermined.
 

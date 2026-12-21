@@ -71,13 +71,13 @@ Rationale for BA: the catalogue states no BS option for Economics, and page 10 o
 - Reading 1: four additional **ECO-prefix** courses. The clause sits inside the sentence that begins "Economics courses –", and every semicolon-separated item up to that point has been an ECO number or an explicitly prefixed exception ("MAT 217", "PSY 217", "BUSN 323"). The decisive words are the list header **"Economics courses –"**: unprefixed numbers in this sentence are ECO numbers, so "others" without a prefix means other Economics courses.
 - Reading 2: four other courses drawn from anything that could count toward the major, including the non-ECO alternatives named earlier.
 - **Judged correct: Reading 1.** The sentence never introduces a second prefix set for the "others", and the minor sentence on the same page confirms the convention by naming the exception explicitly ("any three others **excluding 257 and MAT 217**"), which would be pointless if "others" already meant ECO-only — see A2.
-- **Registrar must confirm:** whether a cross-listed course taken under a non-ECO code (notably **PHI 234**, which the catalogue says is "Identical to" ECO 234, p. 90) counts as one of the four. The catalogue does not say.
+- **Settled by the catalogue (checked Dec 21, 2026):** "Any four others" means four other ECO courses. The sentence is headed "Economics courses", and each non-ECO option carries its own prefix. ECO 234 is "Identical to PHI 234", so PHI 234 is the same course. Evidence: "Major: Economics courses – 113 and 114 ... 257 or MAT 217 or PSY 217; 321 or BUSN 323; ... any four others" (p.89); ECO 234 "Identical to PHI 234." (p.90) [Q014]
 
 **A2 — The minor's phrase "excluding 257 and MAT 217" implies "others" may include MAT 217; the major's "any four others" has no such exclusion.**
 - Reading 1: the minor's exclusion is defensive drafting, naming MAT 217 only because the parallel major sentence makes it salient. "Others" is still ECO-only in both.
 - Reading 2: "others" admits the listed non-ECO alternatives (MAT 217, PSY 217, BUSN 323) in both major and minor, and the minor removes two of them while the major does not. Under Reading 2 a major could count **both** MAT 217 (line 4) and PSY 217 (as an "other").
 - **Judged correct: Reading 1**, for the reason in A1. But the decisive words cut the other way for the minor: by naming "**MAT 217**" inside a list described as "Economics courses", the minor sentence does treat at least one non-ECO code as an eligible "other". This is a genuine drafting inconsistency, not a reading error.
-- **Registrar must confirm:** whether a second statistics course (e.g. PSY 217 after MAT 217) may be counted as one of the four others.
+- **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** Reading A: "others" means ECO courses only, so a second statistics course such as PSY 217 cannot count. Reading B: the minor's explicit exclusion of MAT 217 implies that non-ECO courses could otherwise count as "others", so PSY 217 could count. Evidence: Major: "any four others, only one of which can be at the 100-level" (p.89); Minor: "any three others excluding 257 and MAT 217" (p.89) [Q015]
 
 **A3 — "only one of which can be at the 100-level": what remains available?**
 - ECO 113 and ECO 114 are already required by line 1, so the only 100-level ECO courses still available as "others" are **ECO 160 Special Topics** and **ECO 161 Foundations of Economics**.
@@ -91,7 +91,7 @@ The sentence opens "(highly recommended by the end of sophomore year;" and never
 - Reading 1: the parenthetical covers only "113 and 114"; the close-paren was dropped before "213". The minor sentence on the same page writes the same idea with the parenthesis closed — "113 and 114 (by end of sophomore year), 213 or 214" (p. 89) — which fixes the intended scope.
 - Reading 2: "highly recommended by the end of sophomore year" governs the whole enumeration, making the entire major advisory.
 - **Judged correct: Reading 1.** The decisive words are the parallel minor sentence, where the same clause closes after "114".
-- **Registrar must confirm:** nothing material; the timing is advisory ("highly recommended") either way, not a hard deadline.
+- **Settled by the catalogue (checked Dec 21, 2026):** The parenthesis covers only 113 and 114, as the parallel minor sentence shows. The wording is advisory either way. Evidence: Major: "113 and 114 (highly recommended by the end of sophomore year; 213; 214" (p.89); Minor: "113 and 114 (by end of sophomore year), 213 or 214" (p.89) [Q016]
 
 ### expected_planner_output
 
@@ -211,19 +211,19 @@ minor
 - Reading 1: yes by implication — the exclusion of ECO 257 and MAT 217 is plainly aimed at introductory statistics, and PSY 217 Statistical Analysis is the third member of that set in the major sentence directly above.
 - Reading 2: no — the catalogue names exactly two exclusions and PSY 217 is not one of them.
 - **Judged correct: Reading 2 on the plain text.** The decisive words are "**excluding 257 and MAT 217**": a closed, named list. A registrar cannot read a third name into it.
-- **Registrar must confirm:** whether PSY 217 was meant to be excluded. If "others" is ECO-only (Ambiguity A1), PSY 217 is unavailable anyway and the question is moot — which is itself evidence that the drafters did not intend "others" to be ECO-only.
+- **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** The exclusion list names only two courses. The worry that PSY 217 was meant to be excluded is a suspected drafting slip, with no catalogue words behind it. Whether PSY 217 can count at all is the Q015 question. Evidence: "any three others excluding 257 and MAT 217" (p.89) [Q017]
 
 **A6 — Does the "only one of which can be at the 100-level" cap apply to the minor?**
 - Reading 1: no. The cap is written only in the major sentence. The minor sentence says "any three others" with no level restriction, so a student could count ECO 160 *and* ECO 161 as two of the three.
 - Reading 2: yes, by parallel construction with the major sentence immediately above.
 - **Judged correct: Reading 1 on the plain text.** The two sentences are drafted separately and the minor's omission of a clause the major states is a difference, not an ellipsis.
-- **Registrar must confirm:** whether a minor may count two 100-level ECO courses beyond 113 and 114.
+- **Settled by the catalogue (checked Dec 21, 2026):** No 100-level cap in the minor. The cap is written only in the major sentence. Evidence: Major: "any four others, only one of which can be at the 100-level" (p.89); Minor: "any three others excluding 257 and MAT 217. Total of 6 minor courses." (p.89) [Q018]
 
 **A7 — Is "by end of sophomore year" binding for the minor?**
 - Reading 1: binding. Unlike the major sentence, which says "**highly recommended** by the end of sophomore year" (p. 89), the minor sentence says flatly "113 and 114 (**by end of sophomore year**)".
 - Reading 2: both are the same advisory statement, written loosely in the minor.
 - **Judged correct: Reading 1 on the plain text** — the words "highly recommended" appear in one sentence and not the other, and that is the only difference between them.
-- **Registrar must confirm:** whether a junior who has not taken ECO 113/114 may still declare the minor. A minor need only be "formally declared prior to the student's graduation" (p. 12), which cuts against a binding sophomore-year deadline.
+- **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** Reading A: a binding deadline, because the minor drops "highly recommended". Reading B: the same advisory timing as the major; a minor need only be declared before graduation. Evidence: Minor: "113 and 114 (by end of sophomore year)" (p.89); Major: "(highly recommended by the end of sophomore year" (p.89); "A minor must be formally declared prior to the student's graduation." (p.12) [Q019]
 
 ### expected_planner_output
 

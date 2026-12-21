@@ -106,7 +106,7 @@ Reading 1: A 9th. The requirement reads "8 French courses, not including 115, 11
 
 Reading 2: One of the 8, with the 9th being something unstated.
 
-Judgement: **Reading 1 is correct**, decided by the closing tally "Total of 9 major courses." (p.112) against the "8 French courses" in the same sentence. The semicolon before "457 or 471" separates it as a distinct item, and Reading 2 leaves a ninth course unaccounted for. Note this is the **opposite** convention from the English Literary Studies track, where the culminating experience ("either 461 or 471") is explicitly *inside* the "Ten English courses" (p.103). The two sections on adjacent pages use the same grammar for different arithmetic. **A registrar must confirm that the French audit shows 9, not 8, and that a student cannot use FRE 471 to fill one of the eight.**
+- **Settled by the catalogue (checked Dec 21, 2026):** Nine courses: eight French courses plus FRE 457 or 471 as a ninth. Evidence: '8 French courses, not including 115, 116, or 222 ...; 457 or 471 (culminating experience). Total of 9 major courses.' (p.112) [Q066]
 
 **A2 — Does the culminating course count toward "at least 3 ... at or above the 300 level"?**
 
@@ -116,7 +116,7 @@ Reading 2: Yes. FRE 457 and FRE 471 are 400-level, hence "at or above the 300 le
 
 Judgement: **Reading 1 is correct.** The deciding words are "of which", whose antecedent is unambiguously "8 French courses"; the culminating experience is introduced after a semicolon and is grammatically outside that set. Reading 2 also conflicts with A1: if the culminating course is not one of the eight, it cannot be one of "3 of which".
 
-**What a registrar must confirm:** that the audit requires three 300+ courses *excluding* the culminating experience. This is a material difference — Reading 1 yields a minimum of 4 units at or above the 300 level, Reading 2 yields 3 — and it changes which plans validate. **It is the most consequential ambiguity in the French section.**
+- **Settled by the catalogue (checked Dec 21, 2026):** Three of the eight (not counting the culminating course) must be 300-level or above. Evidence: '8 French courses ... at least 3 of which must be at or above the 300 level; 457 or 471 (culminating experience).' (p.112) [Q067]
 
 **A3 — Is FRE 161 countable toward the major, and is there a cap on 100-level courses?**
 
@@ -134,7 +134,7 @@ Reading 2: No, because FRE 312 is also "Taught in English" (p.113) and the secti
 
 Judgement: **Reading 1 is correct.** The decisive contrast is the presence of "Does not count toward French major or minor" under FRE 222 and its absence under FRE 312 (both p.113); the two descriptions are otherwise almost word-for-word identical ("Taught in English, a survey course examining French cinema from its 19th century pioneers to the innovative New Wave directors of the 1950s to contemporary filmmakers"), differing in that FRE 312 adds "Students will write papers in French." That added clause is the stated reason 312 counts and 222 does not. Reading 2 confuses two different rules: the WL **CCR** rule governs Core credit, not major credit, and the section applies it to the CCR only.
 
-**What a registrar must confirm:** that FRE 312 counts toward the major while not satisfying the WL CCR — a course that is simultaneously inside the major and outside the World Language Core. A planner must show both facts about the same course or it will mislead.
+- **Settled by the catalogue (checked Dec 21, 2026):** FRE 312 counts toward the major. Only 115, 116 and 222 are excluded. Evidence: '8 French courses, not including 115, 116, or 222' (p.112); FRE 222 alone says 'Does not count toward French major or minor.' (p.113) [Q068]
 
 **A5 — Does FRE 227's permitted repeat count twice toward the major?**
 
@@ -144,7 +144,7 @@ Reading 2: No. The college's general rule is "A maximum of one course unit will 
 
 Judgement: **Reading 2 is correct, and the tension is real.** The college-level repeat rule (college-rules.txt, p.15) is about *repeating* a course — retaking the same content, where only one unit counts — whereas FRE 227 is an off-campus conversation course whose content differs by destination and term, which is why the catalogue grants a single repeat "for credit". The English section shows the drafter knows how to say a repeat counts toward a program ("May be repeated for additional credit, including additional credit toward the major or minor in English", p.107); the French section says no such thing about FRE 227. On the text as written, the safer reading is that the second FRE 227 earns credit toward the 35 but its status toward the 8 is unstated.
 
-**What a registrar must confirm:** whether a second FRE 227 fills one of the eight major slots. **This is unresolved on the catalogue text and a planner must not assume either way.**
+- **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** Department rule says a second FRE 227 earns credit; college rule says repeats count one unit in total. The catalogue does not say which wins. Evidence: 'Fre 227 may be repeated once for credit.' (p.113) vs 'A maximum of one course unit will be used for all attempts' (p.15) [Q069]
 
 ### expected_planner_output
 
@@ -230,7 +230,7 @@ Reading 2: No. FRE 457 is "Academic internship as the culminating experience" an
 
 Judgement: **Reading 1 is correct on the text, and this is a genuine gap.** The minor sentence excludes exactly three courses and nothing else; unlike English — where ENG 457 and ENG 471 are self-excluding because they require "senior major status" (p.108) — **neither FRE 457 nor FRE 471 states any prerequisite at all** (p.114). So the French section provides no mechanism that keeps a minor out of them.
 
-**What a registrar must confirm:** whether FRE 457 and FRE 471 are open to minors. The contrast with the English section is stark — English states "Senior major status and consent of advisor" for ENG 457 and "Prerequisite: senior major status" for ENG 471 (p.108), while French states nothing for either. **A planner should flag these two as unresolved for minors rather than offering them.**
+- **Department question (checked Dec 21, 2026):** May a French minor take FRE 457 or FRE 471 and count it toward the minor? Evidence: Minor: '5 French courses, not including 115, 116, or 222.' (p.112); 'FRE 457 Internship - Academic internship as the culminating experience.' (p.114) [Q070]
 
 **A7 — "5 French courses": is there a level requirement?**
 

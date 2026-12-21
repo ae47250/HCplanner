@@ -325,7 +325,7 @@ courses must remain unique.
    department that has been accepted by that department ... as covering the essential content of the
    original course" defines a repeat by *content*, so distinct content is not a repeat) — but the
    catalogue does not say this, and **a planner that counts GRE 323 twice toward the five is relying
-   on an inference.** Registrar must confirm. This is the second most consequential unresolved point
+- **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** Department says GRE 323/324 can be repeated for credit; college rule caps all attempts at one unit. The catalogue does not say whether a second topic counts again toward the five. Evidence: 'Course can be repeated for credit.' (p.122, p.123) vs 'A maximum of one course unit will be used for all attempts' (p.15) [Q073]
    in the section, because for a student who cannot reach five courses any other way, repeating
    GRE 323 or GRE 324 is the obvious move.
 9. **No culminating experience and no comprehensive evaluation**, correctly — minors do not require

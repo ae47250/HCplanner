@@ -76,19 +76,19 @@ major-BA
 **Ambiguity B — line 2, "two additional units at or above the 300-level in either KIP or HMS".**
 - Reading 1: two units may be drawn from KIP, from HMS, or one from each — "either … or" is inclusive here.
 - Reading 2: "either KIP or HMS" forces both units into the same prefix.
-- **I judge Reading 1 correct.** The deciding word is "additional **units** … in either KIP or HMS" — the constraint is stated on the level (300+) and on the prefix set, not on prefix uniformity, and the catalogue writes an explicit distinctness condition where it wants one (Core: "2 units, different disciplines", p. 28). A registrar must confirm whether a one-from-each split is accepted, since Reading 2 is grammatically available.
+- **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** "In either KIP or HMS" names the allowed prefixes; no words require both units to share one prefix. Evidence: "two additional units at or above the 300-level in either KIP or HMS" (p.134) [Q103]
 - **Second open question:** whether KIP 462, KIP 471 or HMS 457/461/471 may fill line 2. All are at or above the 300 level in those prefixes and so qualify literally, but KIP 471 states "Prerequisite: KIP 462 and senior major status" (p. 136) and KIP 462 is not required in the BA — so a BA student reaching for KIP 471 must add KIP 462 as well. See notes.
 
 **Ambiguity C — line 3, how many items the cognate list has.**
 - Reading 1: the list has five items — BIO 161, BIO 185, CHE 161, CHE 185, and "MAT 217 or PSY 217" as a single item — so "choose three" picks three of five, and at most one statistics course can be counted.
 - Reading 2: the list has six items (MAT 217 and PSY 217 separately), so a student could count both MAT 217 and PSY 217 toward the three.
-- **I judge Reading 1 correct.** The deciding words are the conjunction "and" before the pair and the disjunction inside it — "CHE 185; **and** MAT 217 **or** PSY 217" (p. 134) — which binds the two statistics courses into one slot; the BS cognate list on the same page uses the identical construction "MAT 217 or PSY 217" in a context where it is unambiguously one slot (the BS counts 7 cognate units from four BIO/CHE courses, that pair, and a two-course sequence — the arithmetic only reaches 7 if the pair is one slot). A registrar must confirm whether a student who has both MAT 217 and PSY 217 may count them as two of the three.
+- **Settled by the catalogue (checked Dec 21, 2026):** MAT 217 and PSY 217 are one choice; only one of them counts toward the three cognates. Evidence: "choose three of the following courses BIO 161; BIO 185; CHE 161; CHE 185; and MAT 217 or PSY 217." (p.134) [Q104]
 
 **Ambiguity D — which course is the BA's senior culminating experience.**
 - Reading 1: KIP 463 Capstone Seminar is it.
 - Reading 2: KIP 471 Senior Thesis is it, and 463 is an ordinary requirement.
 - Reading 3: the BA has none specified and the student must arrange one.
-- **I judge Reading 1 correct but the catalogue does not say so.** Unlike the HMS major, which marks its culminating experience in the requirement line itself — "457, 461 or 471 (culminating experience*)" (p. 125) — and International Studies, which marks "INS 461 (culminating experience)" (p. 133), the KIP BA line carries **no such marker** (p. 134). The supporting words for Reading 1 are the course's own title and description: "KIP 463 Capstone Seminar - This course explores the principles of evidence-based practice utilizing peer-reviewed literature to address career-related research questions" (p. 136), against p. 8's definition of a culminating experience as "the integration or application of knowledge gained in courses related to the major". Reading 2 fails because KIP 471 is not required by the BA at all. **A registrar must confirm that KIP 463 is the BA's registered culminating experience**, because p. 8 makes it a graduation condition — "The successful completion of a senior culminating experience in the major" (p. 8) — and a planner that cannot name it cannot certify the degree.
+- **Department question (checked Dec 21, 2026):** Which course is the KIP Bachelor of Arts senior culminating experience (KIP 463 or another)? Evidence: BA line has no marker: "KIP 161; 215; 225; 230; 326; 327; 463; and two additional units" (p.134); "A senior thesis, an internship, or a specific course fulfills this requirement, depending on the major." (p.8) [Q105]
 
 ### expected_planner_output
 
@@ -199,14 +199,14 @@ major-BS
 **Ambiguity E — "Total of 10 major courses, plus 7 cognates = 17 units" mixes its units of account.**
 - Reading 1: the major side is counted in courses (10) and the whole in units (17), with the two treated as equal because every course is assumed to be one unit.
 - Reading 2: the major side is 10 units, and "courses" is loose wording — which is how the BA line on the same page is written ("9 units in the major").
-- **I judge Reading 2 correct.** The deciding evidence is the parallel BA sentence immediately above it: "Total of 9 units in the major plus 3 cognate units = 12 units" (p. 134). The BS sentence sums to 17 only if its 10 and its 7 are both unit counts. But the BS requirement line itself says "three additional **units** at or above the 300-level" (p. 134), so the department does say units where it matters. A registrar must confirm whether a BS student may fill part of line 2 with 0.50-unit 307 directed studies, which would satisfy "10 courses" while falling short of 17 units.
+- **Settled by the catalogue (checked Dec 21, 2026):** Line 2 is counted in units, so a 0.50-unit KIP 307 supplies half of one of the three units. Evidence: "three additional units at or above the 300-level in either KIP or HMS" (p.134); "KIP 307 Directed Study - 0.50 unit." (p.135) [Q106]
 
 **Ambiguity F — line 2, prefix and reuse.** Identical to Ambiguity B of the BA: whether the three units may be split across KIP and HMS, and which 300-level courses are foreclosed by line 1. Same adjudication: a split is allowed ("additional units … in either KIP or HMS"), and KIP 326/327/462 are foreclosed because otherwise the stated 10 cannot be reached.
 
 **Ambiguity G — which course is the BS's culminating experience.**
 - Reading 1: KIP 462 Research Methods and Data Analysis.
 - Reading 2: KIP 471 Senior Thesis, taken under line 2.
-- **I judge Reading 1 the more likely and the catalogue does not say.** As with the BA, the BS requirement line carries no "(culminating experience)" marker (p. 134), in contrast to HMS (p. 125) and International Studies (p. 133). KIP 462's description — "preparation of a written research proposal and scientific presentations. Critical evaluation of peer-reviewed literature and effective written and oral communication skills are emphasized" (p. 136) — matches p. 8's "integration or application of knowledge gained in courses related to the major". But KIP 462 has no senior-standing requirement, whereas p. 8 says the culminating experience is completed "during their senior year", and KIP 471 does carry "senior major status" (p. 136). **A registrar must confirm which course is registered as the BS culminating experience**; it is a graduation condition (p. 8).
+- **Department question (checked Dec 21, 2026):** Which course is the KIP Bachelor of Science senior culminating experience (KIP 462, KIP 471 or another)? Evidence: BS line has no marker: "KIP 161; 215; 225; 230; 326; 327; 462; and three additional units" (p.134); "A senior thesis, an internship, or a specific course fulfills this requirement, depending on the major." (p.8) [Q107]
 
 ### expected_planner_output
 
@@ -294,7 +294,7 @@ minor
 - Reading 2: one KIP **or HMS** unit at 200 or above, matching the two majors' "in either KIP or HMS" phrasing (p. 134).
 - Reading 3: any course in the college at 200 or above.
 - **I judge Reading 1 correct.** Two things decide it. First, every other item in the same sentence is a KIP course and the sentence opens "Minor: KIP 161; 215; 230; 327" (p. 134) — the prefix set in force is KIP. Second, and more telling, both majors on the same page say "in either KIP or HMS" **explicitly** when they mean the pair (p. 134, twice); the minor's omission of that phrase, in a sentence written by the same department on the same page, is the strongest available evidence that the pair is not intended here. Reading 3 would make the minor satisfiable with a course having no connection to the discipline, which conflicts with p. 12's requirement of "a minimum cumulative grade-point average of 2.00 in the minor, including all courses in the department of the minor".
-- **A registrar must confirm the prefix.** This is the one requirement in this section whose satisfying set is genuinely undetermined by the text, and the three readings differ by roughly an order of magnitude in how many courses qualify.
+- **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** Reading 1: the fifth minor unit must be KIP (the bare numbers in the line carry the KIP prefix). Reading 2: any unit at 200 or above (or KIP/HMS) qualifies, since no prefix is stated. Department must say which. Evidence: "Minor: KIP 161; 215; 230; 327; and one unit at or above the 200-level." (p.134); compare majors: "at or above the 300-level in either KIP or HMS" (p.134) [Q108]
 - **Also open:** whether a 0.50-unit course (KIP 307, p. 135) can satisfy a requirement stated as "one **unit**". Here the catalogue's wording favours a clean answer — it says unit, so KIP 307 alone would be half a requirement. A planner should enforce the unit, not the course.
 
 ### expected_planner_output

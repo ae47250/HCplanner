@@ -81,14 +81,14 @@ major-BA
 - Reading 2: HF 101 and HF 105 are 0.50 each, giving a major of **15.5** and a grand total of exactly **16.5** — matching the "= 16.5" and making "15 units in major" wrong by 0.5.
 - Reading 3: one of the EDU courses listed without a unit value is in fact 1.5 units, or an item is missing from the list. No evidence for this.
 - **Judged: the two stated figures are mutually inconsistent and at least one is wrong.** I do not pick a reading, because the decisive fact is that **no assignment of unit values to HF 101 and HF 105 satisfies both "15 units in major" and "= 16.5 units"** — the difference between the two stated numbers is 1.5, while only one cognate unit separates them. That is an internal contradiction in a single sentence, not an ambiguity about HF.
-- **Registrar must confirm:** the unit values of HF 101 and HF 105, and which of "15" and "16.5" is correct. **A planner cannot state this major's size without that answer.** Note that HF 105's 0.25 figure on p. 53 is stated as credit "toward the AF CCR", which is a Core-requirement weighting, not necessarily the course's unit value — so even that number does not settle it. HF 101 appears in **no** Core list and is defined in no section assigned here.
+- **Settled by the catalogue (checked Dec 21, 2026):** HF 101 and HF 105 are 0.5 unit each. Summing the listed courses (computed, with courses that show no unit counted as 1) gives 15.5 units + 1 cognate = 16.5, which matches "= 16.5". The "15 units" figure is 0.5 off. The course list a plan needs is the same either way. Evidence: "Total of 15 units in major plus 1 cognate courses = 16.5 units for the major." (p.93); HF 101 "... .5 credit." (p.124); HF 105 "... 0.50 unit." (p.124); EDU 203, 308, 403 each "0.50 unit" (pp.94,96,98) [Q020]
 
 **A2 — Is EDU 461 the senior culminating experience for this major?**
 - EDU 461's description: "A comprehensive analysis of advanced reading methods and diagnostic strategies for assessing reading at the elementary level. **Senior culminating experience.** Prerequisite: senior major status." (p. 98)
 - Reading 1: yes, and it is well matched — the course is explicitly elementary-focused.
 - Reading 2: the label is generic and EDU 499 Major Comprehensive Evaluation (p. 98) is also needed.
 - **Judged correct: Reading 1.** The decisive words are "**Senior culminating experience**" in the course's own description. EDU 499 is not in the Elementary Education major list.
-- **Registrar must confirm:** nothing for this major. But see Program 3 — EDU 499 *is* named as a certification requirement for Secondary Education on p. 92 and omitted from the Secondary major list on p. 93.
+- **Settled by the catalogue (checked Dec 21, 2026):** EDU 461 is the senior culminating experience. EDU 499 is not in the Elementary major list. Evidence: EDU 461 "Senior culminating experience. Prerequisite: senior major status." (p.98) [Q021]
 
 **A3 — Is the additional minor part of the major, and does it count toward 35 units?**
 - The text: "Minor in an additional approved liberal arts area is also **required** (5-6 courses depending on area selected) except for students who complete a second major or the Teaching Diverse Learners Program." (p. 93)
@@ -96,13 +96,13 @@ major-BA
 - Reading 2: it is a requirement for **certification**, not for the major, and a student who takes the major without seeking a licence need not do it. The paragraph sits immediately after the major's total and before the certification paragraph, so its placement is genuinely ambiguous.
 - Reading 3: the escape clauses show it is a flexible content-depth requirement that any of three routes satisfies.
 - **Judged correct: Reading 1.** The decisive word is "**required**", and the sentence names the major, not certification, as its subject by position. The narrative on p. 91 agrees: "Elementary education candidates must complete either an approved content area minor or complete the mild interventions coursework through the Teaching Diverse Learners Program."
-- **Registrar must confirm:** which areas are "approved", and whether the minor's courses may double-count with the major's. Note that p. 11 requires "At least 3 courses for a minor must be unique" and the college rule that "A student may not elect a minor in the discipline in which he or she is majoring" (p. 12) does **not** bar an education major from, say, a history minor — which is convenient, since the major already requires a U.S. history cognate.
+- **Department question (checked Dec 21, 2026):** Which minors count as an "approved liberal arts area" for the Elementary Education major? (The minor is required unless the student has a second major or completes Teaching Diverse Learners.) Evidence: "Minor in an additional approved liberal arts area is also required (5-6 courses depending on area selected)" (p.93); "requires either a minor in a content area or completion of the Mild Interventions program" (p.91) [Q022]
 
 **A4 — "may take any 100 and 200 level courses with the exception of EDU 206 and EDU 207" versus "Formal admission ... required for enrolling in 300 and 400 level courses".**
 - Reading 1: before admission a student may take EDU 100- and 200-level courses freely except 206 and 207; after admission, everything. The two sentences are a single consistent rule.
 - Reading 2: the exception for 206/207 is redundant, since both courses' own descriptions require "203 and admission to the EPP" (pp. 94-95) anyway.
 - **Judged correct: Reading 1**, with Reading 2's observation noted as corroboration. The decisive words are "**with the exception of**".
-- **Registrar must confirm:** nothing. But a third sentence complicates it: "All other Educator Preparation Program courses, activities and field experiences require EDU 221 **and** admittance into the Educator Preparation Program." (p. 92) — on its face this gates every EDU course beyond 221, including 200-level ones. See note 4.
+- **Settled by the catalogue (checked Dec 21, 2026):** Before admission a student may take 100- and 200-level EDU courses except 206 and 207. Courses at the 300 and 400 level, and 206 and 207, need EDU 221 and admission. Evidence: "may take any 100 and 200 level courses with the exception of EDU 206 and EDU 207." (p.92); "All other Educator Preparation Program courses ... require EDU 221 and admittance" (p.92); "Formal admission to the program is required for enrolling in 300 and 400 level courses." (p.91) [Q023]
 
 ### expected_planner_output
 
@@ -232,14 +232,14 @@ Page 93 adds a third: "except for students who complete **a second major**" — 
 - Reading 1: page 93 is the operative text, being the one inside the requirements block rather than the introductory narrative, and page 91 omitted the fourth course. Certification costs **7 units** (1 + 4 + 1 + 1).
 - Reading 2: page 91 is correct and page 93 added a course in error. Certification costs **6 units**.
 - **Judged correct: Reading 1.** The decisive consideration is placement: p. 93's sentence follows the major's total and the minor rule, in the position where requirements are stated, and it supplies the unit value for EDU 456 ("4 units") that p. 91 omits — the mark of the more carefully drafted sentence. It is also corroborated by EDU 213's own prerequisite, "Prerequisite Mat 212" (p. 95): the two courses form a sequence, and requiring the first without the second would be odd.
-- **Registrar must confirm:** whether EDU 213 is required for K-6 licensure. **The answer changes a student's load by a full unit and changes whether the degree fits in 35 units.**
+- **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** Reading A (p.93): K-6 licensure also requires EDU 213 (printed as "MAT 213"). Reading B (p.91): only EDU 310, 456 and MAT 212 are required. Evidence: p.91: "the electives EDU 310 Elementary Urban Teaching, EDU 456 ... and MAT 212 Mathematics for Elementary School Teachers."; p.93: "MAT 212 Mathematics for Elementary School Teachers and MAT 213 Elementary Math Concepts will be required"; course is "EDU 213 Elementary Math Concepts" (p.95) [Q024]
 
 **A6 — Are the certification courses inside or outside the major's 16.5 units?**
 - Both pages call them "**electives**" — "the electives EDU 310 ... will be required" (p. 93).
 - Reading 1: outside. The major's total is stated as 16.5 before these are mentioned, and calling them "electives" marks them as drawn from the student's elective allowance rather than from the major.
 - Reading 2: inside, with the major total understated.
 - **Judged correct: Reading 1.** The decisive placement is that p. 93's certification sentence comes **after** "Total of 15 units in major plus 1 cognate courses = 16.5 units for the major", so the total excludes them.
-- **Registrar must confirm:** nothing in the count, but note the word "electives" is being used for compulsory courses, which will confuse any student reading the catalogue.
+- **Settled by the catalogue (checked Dec 21, 2026):** Outside the 16.5. They are required in addition to the major. Evidence: "will be required along with completion of the elementary education major." (p.93) [Q025]
 
 ### expected_planner_output
 
@@ -353,7 +353,7 @@ major-BA
 - Reading 1: it denotes "the EDU secondary-methods course for your content area", i.e. one of EDU 332-338. The decisive evidence is that EDU 332 through EDU 338 are all titled "Secondary Methods: <subject>" (pp. 97-98) and all but one require EDU 315, which line 4 already requires.
 - Reading 2: it denotes any EDU course in the 330s, which would wrongly admit EDU 330 Developmental Inquiry.
 - **Judged correct: Reading 1.** The decisive words are the shared title stem "**Secondary Methods**" across 332-338 and the shared prerequisite EDU 315.
-- **Registrar must confirm:** which methods course pairs with which content-area major. **The catalogue nowhere states the mapping**, and there are only seven methods courses for twelve listed certification areas (see A8), so some areas have no obvious methods course.
+- **Department question (checked Dec 21, 2026):** Which EDU 33X methods course does each certification area take, especially Psychology, Economics, Sociology, Government and Historical Perspectives? Evidence: Secondary major: "315; 33X; 403; 461" (p.93); methods courses EDU 332 Art, 333 Language Arts, 334 World Languages, 335 Mathematics, 336 Phys Edu & Health, 337 Science, 338 Social Studies (p.97) [Q026]
 
 **A8 — Four of the twelve "programs leading to secondary teacher certification" are not majors.**
 - The list (p. 93) includes **Earth/Space Science, Social Studies, Historical Perspectives, Government**. The catalogue's list of majors (p. 9) contains none of these. It contains biology, chemistry, English, mathematics, physics, psychology, economics, sociology and history — but not "Earth/Space Science", "Social Studies", "Historical Perspectives" or "Government".
@@ -361,7 +361,7 @@ major-BA
 - Reading 2: they are informal names for existing majors — "Historical Perspectives" for history, "Government" for political science, "Earth/Space Science" for geology, "Social Studies" for an interdisciplinary cluster.
 - Reading 3: the list is simply out of date.
 - **Judged correct: Reading 1**, because p. 92 distinguishes "approved **majors** and **supporting areas**" and the sentence that introduces the list says "**Programs** leading to secondary teacher certification", not "majors".
-- **Registrar must confirm:** the actual mapping from each of the twelve to a declarable major. **A planner cannot let a student declare "Social Studies" or "Government" as a major, because neither exists.**
+- **Department question (checked Dec 21, 2026):** Which declarable majors lead to the Earth/Space Science, Social Studies, Historical Perspectives and Government certification areas? The catalogue promises a list "later in this catalog", but it does not appear in the Education section. Evidence: "Programs leading to secondary teacher certification include: ... Earth/Space Science, ... Social Studies, Historical Perspectives, Government" (p.93); "A list of approved majors and supporting areas ... is available later in this catalog." (p.92) [Q027]
 
 **A9 — Which courses does certification add, and which does the major already contain?**
 - Page 92: certification requires "an approved program content area major, plus the Secondary Education major, along with certification requirements, including **PSY 111, PSY 244**, and the elective **EDU 312** ..., as well as either **EDU 455** ... or **EDU 459** ..., as well as **EDU 226, 252, 255, 461 and EDU 499**."
@@ -370,7 +370,7 @@ major-BA
 - Reading 2: p. 92 is operative and EDU 499 is required for certification. Page 93 omitted it.
 - Reading 3: EDU 499 belongs to the major and was dropped from the p. 93 major list.
 - **Judged: EDU 499 is required for certification but is stated on only one of the two pages.** The decisive evidence is that EDU 499 Major Comprehensive Evaluation (p. 98) appears in no requirement list anywhere in the section except p. 92, and the Elementary pathway uses EDU 461 alone. I favour Reading 1 — p. 93 governs the course count and p. 92 adds EDU 499 — but the two pages cannot both be right.
-- **Registrar must confirm:** whether EDU 499 is required, and whether EDU 459 is an alternative to EDU 455 for 5-12 (as opposed to P-12) certification. **Page 93 offers only EDU 455 for 5-12 and routes EDU 459 to P-12 students; page 92 offers "either EDU 455 ... or EDU 459" for secondary certification generally.**
+- **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** Reading A (p.92): EDU 499 is required for secondary certification. Reading B (p.93): certification adds only EDU 312 and EDU 455. The 455/459 part is settled: EDU 459 is the P-12 route (p.92, p.93). Evidence: p.92: "as well as EDU 226, 252, 255, 461 and EDU 499."; p.93: "the electives EDU 312 (Secondary Urban Experience) and EDU 455 (Secondary Student Teaching - 4 units) will also be required."; p.92: All Grade "candidates would complete EDU 459" [Q028]
 
 ### expected_planner_output
 
@@ -487,7 +487,7 @@ See Program 3, Ambiguity A9 — the whole of this program's content is the dispu
 - **Reading 1:** certification adds EDU 312 (1) + EDU 455 or 459 (4) + EDU 499 (0 to 1) = **5 to 6 units** on top of the 13-unit major, with PSY 111, PSY 244, EDU 226, 252, 255 and 461 already inside the major.
 - **Reading 2:** p. 93 governs and certification adds EDU 312 (1) + EDU 455 (4) = **5 units**, with no EDU 499.
 - **Judged correct: Reading 1 with EDU 499 included**, because EDU 499 appears in no other requirement list and would otherwise be a course with no purpose. Its unit value is unstated, so its cost cannot be given.
-- **Registrar must confirm:** EDU 499's existence as a requirement and its unit value.
+- **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** This is the same conflict as Q028. Reading A: EDU 499 is required (p.92). Reading B: it is not (p.93). EDU 499's unit value is not stated. Evidence: p.92: "as well as EDU 226, 252, 255, 461 and EDU 499."; p.93: "the electives EDU 312 ... and EDU 455 ... will also be required."; "EDU 499 Major Comprehensive Evaluation - Major Comprehensive Exams" (p.98) [Q029]
 
 ### expected_planner_output
 
@@ -584,13 +584,13 @@ certificate
 - Reading 1: all three lists denote the same four areas and the differences are stylistic. "Visual Arts" = the art and design major; "Physical Education & Health" = health and movement studies; "Theatre Arts" = theatre; "World Languages" = French, German or Spanish.
 - Reading 2: the differences are substantive — "Art" (p. 91) could include art history, while "Visual Arts" (pp. 92-93) may not.
 - **Judged correct: Reading 1**, because p. 91's own parenthesis "(French, German, Spanish)" is repeated verbatim on p. 93, showing the three lists are the same list rewritten.
-- **Registrar must confirm:** the exact major each P-12 area maps to, and in particular whether art history, or kinesiology and integrative physiology, qualify. **A planner must not resolve "Visual Arts" to a major by string match, because no major is called that.**
+- **Department question (checked Dec 21, 2026):** Which major qualifies for each P-12 area: Art History or Art & Design for Visual Arts, and Health & Movement Studies or Kinesiology for PE/Health? Evidence: p.91: "Art, PE/ Health, Theatre, and World Languages (French, German, Spanish)"; p.92: "Health/Physical Education, Theatre Arts, Visual Arts, and World Languages"; p.93: "Physical Education & Health, Theatre Arts, Visual Arts, and World Languages" [Q030]
 
 **A11 — Does "otherwise is the same as the Secondary Education certification requirements" import the Secondary Education major too, or only the certification add-ons?**
 - Reading 1: both. P-12 candidates complete the Secondary Education major, the content major, EDU 312, EDU 499 and EDU 459 in place of EDU 455. This is the only reading under which "the same as" has content, since Secondary certification is defined as major + content major + add-ons (p. 92).
 - Reading 2: only the add-ons, and a P-12 candidate need not take the Secondary Education major.
 - **Judged correct: Reading 1.** The decisive words are "**otherwise is the same**", with the only stated difference being the student-teaching course. Corroborated by p. 92's "Students in all Secondary **or All Grade** Educator Preparation Programs have a liberal arts major advisor well as an Education Department advisor", which treats the two as one family.
-- **Registrar must confirm:** nothing material, but note that EDU 336 Secondary Methods: Phys Edu & Health and EDU 332 Secondary Methods: Art and EDU 334 Secondary Methods: World Languages exist (pp. 97-98) and are plainly the "33X" courses for three of the four P-12 areas — **there is no secondary methods course for Theatre**, which leaves one of the four P-12 areas without a methods course.
+- **Department question (checked Dec 21, 2026):** Which EDU 33X secondary methods course does a Theatre Arts P-12 candidate take, since the catalogue lists methods courses for Art (332), World Languages (334) and PE/Health (336) but none for Theatre? Evidence: p.92: P-12 "is the same as the Secondary Education certification requirements"; p.93 Secondary major lists "33X"; p.97 lists EDU 332-338 (Language Arts, World Languages, Mathematics, PE & Health, Science, Social Studies), none for Theatre [Q031]
 
 ### expected_planner_output
 
@@ -684,7 +684,7 @@ certificate
 - Reading 2: the count is right and one of the six is not really additional. The best candidate is **EDU 252 and EDU 255**, both of which are already inside the Secondary Education major (p. 93) — so for a Secondary base preparation only four of the six are genuinely new, which makes "five" too high rather than too low.
 - Reading 3: "five" counts **units**, not courses: EDU 206 (0.5) + EDU 207 (0.5) + 252 (1) + 254 (1) + 255 (1) + 256 (1) = **4.0 units**, not 5. This reading also fails.
 - **Judged correct: Reading 1 — six courses are required, and the word "Five" is an error.** The decisive evidence is the itemised list itself, which no reading can reduce to five members, and the fact that neither a unit count (4.0) nor a net-new count for a Secondary base (4) produces five either. **No reading makes "Five" correct.**
-- **Registrar must confirm:** the number of courses. Note also that for an **Elementary** base, EDU 252 and EDU 255 are **not** in the Elementary major list (p. 92-93), so all six are new for an Elementary candidate and only four are new for a Secondary candidate — the add-on's size depends on the base pathway and the catalogue states a single figure.
+- **Settled by the catalogue (checked Dec 21, 2026):** Six courses: EDU 206, 207, 252, 254, 255 and 256. The word "Five" is a miscount; the same six are listed again on p.93. Evidence: p.92: "Five courses are required in addition to an Elementary or a Secondary base preparation: EDU 206, 207, 252, 254, 255 and 256."; p.93: "Mild Intervention courses: EDU 206; 207; 252; 254; 255; 256." [Q032]
 
 **A13 — "the science of reading courses" is unnamed.**
 - "Secondary candidates seeking mild interventions licensure must complete **the science of reading courses** and achieve a literacy endorsement beginning July 1, 2025." (p. 92)
@@ -692,7 +692,7 @@ certificate
 - Reading 2: it also includes EDU 440 Advanced Reading Interventions (p. 98) — which is unenterable, its prerequisite EDU 340 not existing.
 - Reading 3: it refers to a set defined outside the catalogue, by the Indiana Department of Education.
 - **Judged correct: Reading 1 as the best available construction**, but the clause is `unnamed`: **the catalogue names no courses.** The plural "courses" means at least two, and EDU 241 + EDU 341 is the only pair that fits.
-- **Registrar must confirm:** which courses constitute "the science of reading courses" and what a "literacy endorsement" requires. **A planner cannot cost this requirement at all**, and it applies to every Secondary mild-interventions candidate from a date that has already passed.
+- **Department question (checked Dec 21, 2026):** Which courses are "the science of reading courses" that Secondary mild-interventions candidates must complete, and what does the literacy endorsement require? Evidence: p.92: "Secondary candidates seeking mild interventions licensure must complete the science of reading courses and achieve a literacy endorsement" (no course codes given); p.96 EDU 241 The Science of Reading; p.97 EDU 341 Phonics and Phonological Awareness [Q033]
 
 ### expected_planner_output
 
@@ -796,14 +796,14 @@ track
 - Reading 2: it is an **addendum** to the Secondary Education major, naming only the courses relevant to the dual licence and assuming the major's full list. On this reading EDU 226, 241, 403 and 461 are still required, and the real total is the major's 13 plus the Mild Intervention courses.
 - Reading 3: it is a **third, independent pathway** — neither the Secondary major nor an addendum — and a student on it earns a licence without the Secondary Education major.
 - **Judged correct: Reading 1, with low confidence, and the gap it creates is itself the finding.** The decisive formal evidence is the sentence's structure: "Admission to the Educator Preparation Program required. Education courses: ...", word for word the opening of both the Elementary (p. 92) and Secondary (p. 93) major sentences, which are complete statements. But Reading 1 produces a pathway with **no senior culminating experience**, which graduation requirement 5 (p. 8) makes compulsory for every major — so Reading 1 cannot be right for a *major*, only for a *certification overlay*.
-- **Registrar must confirm:** whether a Dual License candidate must also complete EDU 226, EDU 241, EDU 403 and EDU 461. **This is a four-course, 3.0-unit question and the catalogue does not answer it.** Note also that under Reading 1 the pathway drops EDU 241 The Science of Reading — the very course that the literacy-endorsement clause for secondary mild-interventions candidates (p. 92) most likely requires. That internal tension is strong evidence against Reading 1 and for Reading 2.
+- **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** Reading A: the Dual License list is the full Secondary requirement (no EDU 226, 241, 403, 461). Reading B: the six Mild Intervention courses are added on top of a full Secondary base preparation, so 226, 241, 403, 461 stay required. Evidence: p.93: "Dual License option ... Education courses: 203; 221; 231; 314; 315; 33X; PSY 111; PSY 244 plus Mild Intervention courses"; p.92: "Five courses are required in addition to an Elementary or a Secondary base preparation"; p.92: "This is not a 'stand-alone' program but accompanies one of the other teacher preparation programs." [Q034]
 
 **A15 — Why does this list require PSY 244 with no PSY 247 alternative?**
 - The Secondary Education major allows "PSY 244 **or** PSY 247" (p. 93); the Elementary major allows "PSY 244 or PSY 247" (p. 92); the Education Studies major allows "PSY 244 or PSY 247" (p. 94). **Only this pathway names PSY 244 alone**, as does p. 92's secondary certification paragraph.
 - Reading 1: PSY 244 specifically is required for mild-interventions licensure, probably because it is the developmental or exceptional-learner course.
 - Reading 2: the "or PSY 247" was dropped by accident, as it was on p. 92.
 - **Judged: unresolvable from the text.** Two of the five places that name PSY 244 omit the alternative. `ambiguous`.
-- **Registrar must confirm:** whether PSY 247 may substitute. A planner should present PSY 244 as required here and flag the uncertainty.
+- **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** The text names PSY 244 alone, in both the certification paragraph and the Dual License list; the doubt rests only on the writer suspecting an accidental omission of PSY 247. Plan: PSY 244. Evidence: p.93: "Education courses: 203; 221; 231; 314; 315; 33X; PSY 111; PSY 244 plus Mild Intervention courses"; p.92: "certification requirements, including PSY 111, PSY 244" [Q035]
 
 ### expected_planner_output
 
@@ -934,7 +934,7 @@ major-BA
 - Reading 1: PSY 111 Basic Principles of Psychology, the course required as a cognate by both the Elementary (p. 92) and Secondary (p. 93) majors and the Education Studies **minor** on the very same page (p. 94: "PSY 111"). A dropped digit.
 - Reading 2: a genuine PSY 11 course.
 - **Judged correct: Reading 1.** The decisive evidence is the minor's requirement sentence six lines below on the same page, which writes "**PSY 111**", and the fact that all Hanover course codes in the catalogue are three digits.
-- **Registrar must confirm:** nothing material; but a planner doing string matching will fail on "PSY 11".
+- **Settled by the catalogue (checked Dec 21, 2026):** "PSY 11" is a dropped digit for PSY 111 (no PSY 11 exists; the minor on the same page writes PSY 111; the stated 11-unit total needs two cognates). Evidence: p.94: "Cognate courses: PSY 11; PSY 244 or PSY 247. Total of 11 units."; p.94: "Minor: EDU 221; EDU 231; EDU 252; PSY 111; PSY 244; and SOC 164." [Q036]
 
 **A17 — Does the petition branch expand the themes or replace courses within them?**
 - "*We encourage students to petition SAAC with other courses that relate to these themes." (p. 94)
@@ -942,14 +942,14 @@ major-BA
 - Reading 2: a student may petition to add a fourth theme or to build their own.
 - Reading 3: the sentence is advisory encouragement with no force; the themes are closed.
 - **Judged correct: Reading 1.** The decisive words are "other courses **that relate to these themes**" — the themes are presupposed and the substitution is within them.
-- **Registrar must confirm:** whether SAAC petitions are routinely granted here, and whether a petition can replace more than one course in a theme. The Student Academic Assistance Committee (SAAC) is the body named for variances elsewhere too (p. 11, p. 99).
+- **Department question (checked Dec 21, 2026):** How often does SAAC approve petitions to substitute other courses within an Education Studies theme, and can more than one course in a theme be replaced? Evidence: p.94: "*We encourage students to petition SAAC with other courses that relate to these themes." [Q037]
 
 **A18 — Is EDU 461 an appropriate culminating experience for this major?**
 - EDU 461's description: "A comprehensive analysis of advanced reading methods and diagnostic strategies for assessing reading at the elementary level. Senior culminating experience. Prerequisite: senior major status." (p. 98)
 - Reading 1: yes — it is the department's one capstone course and all three education majors use it.
 - Reading 2: the description is written for Elementary Education and is a poor fit for a major whose stated purpose is "to apply educational theory in a manner **outside the K-12 classroom setting**" (p. 94). A student on the Policy theme would be writing about elementary reading diagnosis.
 - **Judged correct: Reading 1 on the text** — EDU 461 is listed in the major and labels itself the culminating experience. But Reading 2 identifies a real mismatch between a required course's content and the major's stated purpose, and a planner should surface it rather than hide it.
-- **Registrar must confirm:** whether EDU 461 is taught differently for Education Studies majors, or whether an alternative capstone (EDU 471 Senior Thesis, p. 98) is available. **EDU 471 exists and is listed in no program.**
+- **Settled by the catalogue (checked Dec 21, 2026):** EDU 461 is the required capstone of the Education Studies major; the catalogue offers no alternative. The content mismatch is the writer's opinion, not a catalogue ambiguity. Evidence: p.94: "Major: Education courses: 221; 231; 252; 330; 461."; p.98: EDU 461 "Senior culminating experience. Prerequisite: senior major status." [Q038]
 
 ### expected_planner_output
 
@@ -1054,14 +1054,14 @@ minor
 - Reading 1: deliberate. The minor is a fixed six-course cluster and the drafters chose one psychology course.
 - Reading 2: an omission, as in Program 7 and on p. 92.
 - **Judged: unresolvable.** The decisive observation is that **three of the five places naming PSY 244 offer PSY 247 as an alternative and two do not** (p. 92's certification paragraph, p. 93-94's Dual License list, and this minor are the exceptions — in fact two of three exceptions). There is no pattern that explains which.
-- **Registrar must confirm:** whether PSY 247 may substitute in the minor.
+- **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** The minor sentence names PSY 244 alone; nothing in it offers PSY 247. The doubt is the writer suspecting an omission by comparison with the major. Plan: PSY 244. Evidence: p.94: "Minor: EDU 221; EDU 231; EDU 252; PSY 111; PSY 244; and SOC 164. Total of 6 minor courses" [Q039]
 
 **A20 — Is the minor described as "a cluster of Education coursework" when half of it is not Education coursework?**
 - The narrative says the minor consists "of a cluster of Education coursework" (p. 94); the requirement sentence names three EDU courses, two PSY courses and one SOC course.
 - Reading 1: "Education coursework" means coursework about education, regardless of prefix.
 - Reading 2: the narrative is loose and the requirement sentence governs.
 - **Judged correct: Reading 2** for planning — the requirement sentence is explicit. Reading 1 is recorded because a planner that filters by EDU prefix will show the minor as half-complete when it is three courses short.
-- **Registrar must confirm:** nothing. Noted for the prefix-matching risk.
+- **Settled by the catalogue (checked Dec 21, 2026):** The requirement sentence governs: EDU 221, 231, 252, PSY 111, PSY 244, SOC 164. The narrative word "Education coursework" does not change it. Evidence: p.94: "Minor: EDU 221; EDU 231; EDU 252; PSY 111; PSY 244; and SOC 164. Total of 6 minor courses"; p.94: "consisting of a cluster of Education coursework" [Q040]
 
 ### expected_planner_output
 

@@ -100,7 +100,7 @@ Reading 3: The lenses named in the departmental prose — "public policy, econom
 
 Judgement: **Reading 1 is correct, and it is not resolvable from this section.** The phrase is "at least two different academic divisions" (p.110) — "academic divisions" is a term of art for the college's organisational units, not for the two core lists in the same sentence (which the catalogue calls "Core", not divisions) and not for the prose lenses (which it calls lenses). Reading 2 fails because it leaves four of seventeen electives unplaceable, which would make the requirement unenforceable for a student choosing ENG 179 + PHI 264 + PHI 214. Reading 3 fails because the prose is a description of the field, not a classification scheme.
 
-**What a registrar must confirm:** the authoritative division membership of all 17 printed electives, and in particular (a) whether BUSN 328 sits in Social Sciences or in a business/professional division, (b) whether ENG and PHI are one division (Humanities) or two, since a student choosing ENG 179 + PHI 214 + PHI 264 satisfies "two divisions" only if English and Philosophy are separate. **This is the one requirement in this program that a planner cannot evaluate at all from the catalogue text.**
+- **Department question (checked Dec 21, 2026):** Which academic division is each of the 17 Environmental Studies electives in (in particular: are ENG and PHI different divisions, and where does BUSN 328 sit)? Evidence: p.110: "three electives from at least two different academic divisions from the list below"; the term "academic division" is defined nowhere else in the catalogue (pp.7-27 or sections) [Q059]
 
 **A2 — Does the Core double-counting cap bind only the three electives, or all six units?**
 
@@ -110,7 +110,7 @@ Reading 2: All six, with "elective" loosely meaning "course in the minor".
 
 Judgement: **Reading 1 is correct.** The deciding word is "elective", which p.110 uses as a defined category standing against "core": "the same course cannot be counted in both the core and elective categories." Under Reading 1 the cap bites hard: of the three electives, at most two may carry Core/CCR/ACE value, so **at least one of the three must be a course with no Core value**, while ENV 265 and the two core-list courses may freely double-count. Under Reading 2 the minor would be nearly unbuildable, since ENV 265 alone carries SL + S + partial SM (p.110) and the Natural Sciences Core options are themselves Core courses.
 
-**What a registrar must confirm:** whether a course that satisfies only a CCR/ACE (not a Hanover Core Knowledge or Skills slot) counts against the cap — the sentence joins them with "or" and treats them as one pool. Also whether "can also meet" means *is capable of meeting* or *is actually being used by this student to meet*; the difference decides whether a student may take three Core-bearing electives and simply decline to apply one of them. The natural reading of "the student's ... courses" is the latter (actual application), which a planner should adopt while flagging it.
+- **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** Reading A: the cap counts electives the student actually uses for Core/CCR/ACE. Reading B: it counts any elective able to meet one, so at least one elective must carry no Core value. CCR/ACE-only courses count under both ("or"). Evidence: p.111: "No more than two elective courses in the minor can also meet the student's Hanover Core or CCRs/ACEs courses." [Q060]
 
 **A3 — Can ENV 265 be one of the three electives?**
 

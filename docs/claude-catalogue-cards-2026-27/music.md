@@ -110,35 +110,35 @@ Term count: 6, 7 or 8 — all three admissible.
 - Reading 3: **one unit of the required applied or ensemble registration counts toward the 11 over and above the "one course credit" already in the choice list.** Then 6 + 1 + 3 + 1 = 11. Against it: p. 144 says flatly "A total of one unit may be applied toward the major", which caps applied music at one unit; and p. 145 says ensemble "Units may be applied as an elective", i.e. not toward the major.
 - Reading 4: **the printed total is simply wrong and the major is 10 units plus a zero-unit comprehensive evaluation.**
 - Judgement: **Reading 1 is the least bad, but I do not regard it as established.** The deciding consideration is that MUS 499 is the only item named in the same sentence as the total — "Total of 11 major course; MUS: 499 (oral, aural, and written) with a grade of C or better" (p. 142) — which suggests the drafter counted it. Reading 3 is excluded by the explicit one-unit cap on p. 144. Reading 2 is excluded by "from". But the catalogue nowhere states that MUS 499 carries a unit, and the parallel MAT 496 carries 0.25 rather than 1.00, so Reading 4 cannot be ruled out. **A planner must not silently display 11.**
-- Registrar must confirm: the unit value of MUS 499, and whether the major total is 10 or 11.
+- **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** The listed lines add up to 10 courses (121,122,221,231,232,233,471 plus three others), but the printed total is 11. MUS 499 has no unit value. One reading: the major is 10 courses plus MUS 499. The other: an 11th course or unit is required. Evidence: '121; 122; 221; 231; 232; 233; 471 (culminating experience); three others from 218, 325' (p.142); 'Total of 11 major course; MUS: 499 (oral, aural, and written)' (p.142); 'MUS 499 Major Comprehensive Evaluation - Major Comprehensive Evaluation' (p.144) [Q128]
 
 **A2. What does "one course credit in major applied area" mean — one unit, or one registration?**
 
 - Reading 1: one **unit** (1.00), accumulated over four 0.25-unit terms or two 0.50-unit advanced terms. Supported by p. 144: "A total of one unit may be applied toward the major."
 - Reading 2: one **registration**, i.e. 0.25 unit for MUS 071/073/074 or 0.50 for MUS 301/303/304. Then the three others could total as little as 0.25 + 0.25 + 1.00 (218) = 1.50 rather than 3.00, and the major would total 8.50.
 - Judgement: **Reading 1 is correct.** The deciding words are "A total of one unit may be applied toward the major" (p. 144) read with the phrase "one course credit", where "credit" in Hanover usage means a unit ("courses listed carry one unit of credit", p. 54). Reading 2 would also make the "three others" slot incommensurable with MUS 218 and MUS 325, which are 1.00-unit courses in the same list.
-- Registrar must confirm: that a music major must accumulate a full unit (four terms at 0.25) to fill one of the three slots with applied music, and the same for ensembles.
+- **Settled by the catalogue (checked Dec 21, 2026):** One applied slot is one unit of applied music (for example four terms at 0.25). The catalogue says one unit of applied music may count toward the major. The same phrase, 'one course credit', is used for ensembles. Evidence: 'one course credit in major applied area, or one course credit in ensembles' (p.142); 'A total of one unit may be applied toward the major.' (p.144) [Q129]
 
 **A3. Are the applied and ensemble registration requirements (6–8 terms applied major area, 4+ terms minor areas, 6–8 terms ensemble) inside the 11 or outside it?**
 
 - Reading 1: **outside.** The 11 counts "Music courses"; the applied and ensemble paragraphs are stated separately, after the total, as additional requirements. p. 144 caps applied music at one unit toward the major and p. 145 says ensemble units apply "as an elective", both of which only make sense if the bulk of the registration sits outside the major count.
 - Reading 2: **inside**, with the "one course credit" options in requirement 4 being the vehicle.
 - Judgement: **Reading 1 is correct**, and this is the single most consequential finding about this major. The deciding words are "A total of one unit may be applied toward the major. Additional units may be applied as an elective." (p. 144) and "Units may be applied as an elective." (p. 145). A student must register for **4.00 to 5.00 units** of applied and ensemble work (6–8 terms major applied at 0.25 = 1.50–2.00; 4+ terms minor areas at 0.25 = 1.00+; 6–8 terms ensemble at 0.25 = 1.50–2.00), of which **at most 2.00** (one applied unit + one ensemble unit) may count inside the 11.
-- Registrar must confirm: whether the advanced applied courses (MUS 301/303/304, 0.50 unit each) count as one term or two toward the 6–8 term requirement. This changes the unit cost materially: 8 terms of MUS 071 is 2.00 units, but 8 terms of MUS 301 is 4.00 units.
+- **Settled by the catalogue (checked Dec 21, 2026):** The requirement counts terms of registration, so a term of MUS 301/303/304 is still one term. Evidence: 'Six to eight terms of applied registration in one major area.' (p.142); 'MUS 301 Advanced Private Piano ... 0.50 unit.' (p.143) [Q130]
 
 **A4. Does "471 (culminating experience)" mean MUS 471, and is the Senior Recital separable from it?**
 
 - Reading 1: MUS 471, whose content is "Full Senior Recital in the major applied area" (p. 144). The thesis and the recital are the same requirement.
 - Reading 2: a written senior thesis plus a separate recital.
 - Judgement: **Reading 1.** The deciding words are the course description itself, which replaces the usual thesis content with "Full Senior Recital in the major applied area" — the recital *is* the senior thesis in this department. A planner must not require a written thesis in addition.
-- Registrar must confirm: nothing on the reading; but note that this makes requirement 3 conditional on the student's applied-area competence, not on coursework.
+- **Settled by the catalogue (checked Dec 21, 2026):** MUS 471 is the Senior Recital. No separate written thesis is required. Evidence: '471 (culminating experience)' (p.142); 'MUS 471 Senior Thesis - Full Senior Recital in the major applied area.' (p.144) [Q131]
 
 **A5. Is MUS 112 excluded from the major, or merely unmentioned?**
 
 - Reading 1: excluded. Requirement 4 is a closed list of four options; MUS 112 is not among them, and the major's required courses are named individually. On this reading MUS 112 cannot count toward the major at all.
 - Reading 2: it may count as general elective credit but not toward the 11 — which is the same thing from the major's point of view.
 - Judgement: **Reading 1, i.e. MUS 112 does not count toward the major.** The deciding evidence is the closed construction "three others from 218, 325, one course credit in major applied area, or one course credit in ensembles" (p. 142), which admits exactly four things. But note that the catalogue never says "does not count toward the major" for MUS 112 the way the Mathematics entry does for MAT 101/113/210/212/217 (p. 139), so a planner inferring exclusion from silence should say it is inferring.
-- Registrar must confirm: whether MUS 112 (a W1-bearing, LA-bearing course, p. 143) may be used toward the major by a student who needs W1.
+- **Settled by the catalogue (checked Dec 21, 2026):** MUS 112 does not count toward the major. The 'three others' come from a closed list of four options. Evidence: 'three others from 218, 325, one course credit in major applied area, or one course credit in ensembles' (p.142) [Q132]
 
 ### expected_planner_output
 
@@ -283,21 +283,21 @@ No "one ensemble" restriction is stated, so the four terms may be spread across 
 - Reading 1: **outside.** The total is "Total of 7 minor courses" (p. 142) and exactly seven courses are named (121, 122, 221, 231, 232, 233, 325). The applied and ensemble clauses are stated separately — the applied clause after a dash, the ensemble clause on its own line — and p. 144 restricts applied credit to "one unit … toward the major" while p. 145 makes ensemble units electives.
 - Reading 2: **inside**, with the applied and ensemble registrations making up part of the 7.
 - Judgement: **Reading 1 is correct, and the arithmetic settles it decisively.** The seven named courses are each 1.00 unit (p. 54 default; none states otherwise), so they sum to exactly 7.00 — the printed total, with nothing left over. There is no room inside the 7 for the applied or ensemble registration. The deciding evidence is the exact coincidence of the named-course count with the printed total.
-- Registrar must confirm: that a music minor registers 9.00 units, not 7.00; and whether the applied/ensemble units are recorded as minor requirements or as electives on the degree audit.
+- **Settled by the catalogue (checked Dec 21, 2026):** The 7 courses are the seven named courses. The four applied terms and four ensemble terms are required in addition to them. How the audit records those terms is a registrar formality and does not change the plan. Evidence: '121; 122; 221; 231; 232; 233; 325. – At least four terms of registration in one applied area. Total of 7 minor courses.' (p.142); 'Ensemble music – At least four terms of registration.' (p.142) [Q133]
 
 **B2. Does "A total of one unit may be applied toward the major" (p. 144) also cap the minor?**
 
 - Reading 1: the sentence says "the major" and so does not govern the minor; the minor's four applied terms stand outside the 7 regardless, so the cap is irrelevant to it.
 - Reading 2: the sentence is a general policy clumsily worded, and applied music is capped at one unit toward any program.
 - Judgement: **Reading 1 — but the point is moot.** The deciding word is "major". Either way, the minor's seven named courses already exhaust its printed total, so no applied unit counts inside the 7 and the cap has nothing to bite on.
-- Registrar must confirm: nothing material. Recorded so a reviewer does not treat the p. 144 cap as a defect in the minor.
+- **Settled by the catalogue (checked Dec 21, 2026):** The one-unit cap is written for the major. It has no effect on the minor, whose 7 are named courses. Evidence: 'A total of one unit may be applied toward the major.' (p.144) [Q134]
 
 **B3. Is a Music minor required to take ensembles, or is the ensemble line part of the major's paragraph?**
 
 - Reading 1: it binds the minor. "Ensemble music – At least four terms of registration." (p. 142) is printed on its own line immediately after the Minor paragraph, in the same position and format as the major's own "Ensemble music – six to eight terms of registration." line, which follows the major's paragraph.
 - Reading 2: it is a stray continuation of the major's ensemble clause.
 - Judgement: **Reading 1 is correct.** The deciding evidence is the parallel structure: the major's paragraph is followed by "Applied music – …" and "Ensemble music – six to eight terms of registration."; the minor's paragraph contains its own applied clause inline ("At least four terms of registration in one applied area") and is followed by "Ensemble music – At least four terms of registration." The term counts differ (four versus six to eight), which proves the second is not a duplicate of the first.
-- Registrar must confirm: nothing on the reading; but a planner must apply four ensemble terms to minors, and it is an easy clause to drop.
+- **Settled by the catalogue (checked Dec 21, 2026):** Yes. Music minors need at least four terms of ensemble registration. Evidence: 'Total of 7 minor courses.' followed by 'Ensemble music – At least four terms of registration.' (p.142) [Q135]
 
 ### expected_planner_output
 

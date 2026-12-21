@@ -58,7 +58,7 @@ Reading 1: Fall Term, for a student matriculating in the autumn — "a Fall Term
 
 Reading 2: Whichever of Fall, Winter or Spring Term the student first enrols in, so a Winter-entry student takes FY 101 in Winter.
 
-Judgement: **Reading 2 is correct as the general rule, Reading 1 as the ordinary case.** The words are "the first semester after matriculation" (p.112), which indexes to the student's own matriculation rather than to the college's calendar year. The catalogue's use of "semester" is itself loose — the college runs a "4-4-1 calendar" with Fall, Winter and Spring **Terms**, not semesters (college-rules.txt, p.7), and the four-week Spring Term would be an odd place for a 0.5-unit seminar. A registrar must confirm (a) whether FY 101 is offered in Winter Term for mid-year entrants, and (b) whether "semester" means Fall-or-Winter only, excluding Spring. The catalogue states no offering frequency for FY 101 at all.
+- **Department question (checked Dec 21, 2026):** Is FY 101 offered in Winter Term for students who enter mid-year, so they can take it in their first term? Evidence: 'Must be taken in the first semester after matriculation.' (p.112); 'a Fall Term of 13 weeks ... a Winter Term of 13 weeks ... and a four-week Spring Term' (p.7) [Q064]
 
 **A3 — Does the waiver's "C- or above" attach to the transfer coursework or to FY 101?**
 
@@ -66,7 +66,7 @@ Reading 1: To the transfer coursework. "college-level transfer students who succ
 
 Reading 2: It is the grade required in FY 101.
 
-Judgement: **Reading 1 is correct**, on sentence structure: the parenthesis follows "successfully completed" and precedes "a minimum of one fulltime term of classes after high school graduation", so it qualifies that prior work. Reading 2 is also internally incoherent, since a waived student does not take FY 101. Note the college's general transfer rule is stricter — "The course work must have received a grade of C or better" (college-rules.txt, p.14) — so a student with a C- transfer term may qualify for the FY waiver while that same coursework is not transferable for credit. A registrar must confirm whether the FY waiver can rest on coursework that does not itself transfer.
+- **Settled by the catalogue (checked Dec 21, 2026):** The waiver needs one full-time term finished at C- or above. The waiver text does not require that coursework to transfer, so the C transfer rule does not enter. Evidence: 'waived for college-level transfer students who successfully completed (C- or above) a minimum of one fulltime term of classes' (p.112); transfer rule 'must have received a grade of C or better' (p.14) is about transfer credit only [Q065]
 
 **expected_planner_output** (for the college-level obligation, since there is no program)
 
