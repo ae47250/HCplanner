@@ -220,3 +220,88 @@ That is the entire minor. There is no required course, no level floor, no level 
 3. **No required course and no culminating experience** — a planner that reuses the major template will wrongly demand HIS 372 and HIS 471.
 4. **Pass-fail is barred** for any course in the department of the minor (p. 15), which is broader than "courses counted toward the minor": a declared History minor cannot take *any* HIS course pass-fail.
 5. **Five courses, three of which must be unique** (p. 12) — so a History minor paired with a program that shares HIS courses has very little room. Relevant to International Studies, which requires HIS 264 and lists HIS 372 as a research-methods option (p. 133): a student holding both would have at most three unique History courses and must check the rule.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| CLA 251 | Identical to His 251. Offered every third year. | 1 unit (default, p.54) | 78 |
+| CLA 252 | Identical to His 252. Offered alternate years. | 1 unit (default, p.54) | 78 |
+| CLA 253 | Identical to His 253. Offered alternate years during Spring Term. | 1 unit (default, p.54) | 78 |
+| CLA 351 | Offered every three years. Identical to His 351. | 1 unit (default, p.54) | 78 |
+| CLA 353 | This course may be repeated for credit with the permission of the instructor. | 1 unit (default, p.54) | 79 |
+| CLA 366 | May be repeated for credit with permission of instructor. Offered alternate years. Identical to His 366. | 1 unit (default, p.54) | 79 |
+| HIS 160 | none printed | 1 unit (default, p.54) | 126 |
+| HIS 161 | none printed | 1 unit (default, p.54) | 126 |
+| HIS 162 | none printed | 1 unit (default, p.54) | 126 |
+| HIS 167 | none printed | 1 unit (default, p.54) | 126 |
+| HIS 171 | none printed | 1 unit (default, p.54) | 126 |
+| HIS 172 | none printed | 1 unit (default, p.54) | 126 |
+| HIS 173 | none printed | 1 unit (default, p.54) | 127 |
+| HIS 215 | none printed | 1 unit (default, p.54) | 127 |
+| HIS 216 | none printed | 1 unit (default, p.54) | 127 |
+| HIS 217 | none printed | 1 unit (default, p.54) | 127 |
+| HIS 218 | no course entry in the 2026-27 catalogue | | |
+| HIS 219 | none printed | 1 unit (default, p.54) | 127 |
+| HIS 223 | Offered alternate years. | 1 unit (default, p.54) | 127 |
+| HIS 224 | Offered alternate Spring Terms. | 1 unit (default, p.54) | 127 |
+| HIS 225 | Offered alternate years. | 1 unit (default, p.54) | 127 |
+| HIS 226 | Offered alternate Spring Terms. | 1 unit (default, p.54) | 127 |
+| HIS 229 | none printed | 1 unit (default, p.54) | 128 |
+| HIS 230 | Offered alternate years. | 1 unit (default, p.54) | 128 |
+| HIS 231 | Offered alternate years. | 1 unit (default, p.54) | 128 |
+| HIS 232 | May be repeated for credit with the permission of the instructor. | 1 unit (default, p.54) | 128 |
+| HIS 234 | May be repeated for credit with permission of instructor. | 1 unit (default, p.54) | 128 |
+| HIS 236 | none printed | 1 unit (default, p.54) | 128 |
+| HIS 241 | Offered alternate years. | 1 unit (default, p.54) | 128 |
+| HIS 242 | Offered alternate years. | 1 unit (default, p.54) | 128 |
+| HIS 243 | Offered alternate years. | 1 unit (default, p.54) | 128 |
+| HIS 244 | no course entry in the 2026-27 catalogue | | |
+| HIS 248 | none printed | 1 unit (default, p.54) | 129 |
+| HIS 249 | none printed | 1 unit (default, p.54) | 129 |
+| HIS 251 | Identical to CLA 251. Offered every third year. | 1 unit (default, p.54) | 129 |
+| HIS 252 | Identical to CLA 252. Offered alternate years. | 1 unit (default, p.54) | 129 |
+| HIS 253 | Identical to CLA 253. Offered alternate years during Spring Term. | 1 unit (default, p.54) | 129 |
+| HIS 254 | Offered in alternate years. | 1 unit (default, p.54) | 129 |
+| HIS 256 | none printed | 1 unit (default, p.54) | 129 |
+| HIS 260 | none printed | 1 unit (default, p.54) | 129 |
+| HIS 264 | Offered alternate years. | 1 unit (default, p.54) | 129 |
+| HIS 265 | May be repeated for credit with permission of instructor. Offered alternate years. | 1 unit (default, p.54) | 129 |
+| HIS 266 | none printed | 1 unit (default, p.54) | 129 |
+| HIS 267 | none printed | 1 unit (default, p.54) | 130 |
+| HIS 268 | Offered alternate years. | 1 unit (default, p.54) | 130 |
+| HIS 307 | none printed | 0.50 unit (stated) | 130 |
+| HIS 312 | Offered alternate years. | 1 unit (default, p.54) | 130 |
+| HIS 325 | no course entry in the 2026-27 catalogue | | |
+| HIS 326 | no course entry in the 2026-27 catalogue | | |
+| HIS 327 | no course entry in the 2026-27 catalogue | | |
+| HIS 330 | May be repeated for credit with permission of instructor. Offered alternate years. | 1 unit (default, p.54) | 130 |
+| HIS 333 | Offered alternate years. | 1 unit (default, p.54) | 130 |
+| HIS 334 | Offered alternate years. | 1 unit (default, p.54) | 130 |
+| HIS 335 | Offered alternate years. | 1 unit (default, p.54) | 130 |
+| HIS 336 | Offered alternate years. | 1 unit (default, p.54) | 130 |
+| HIS 337 | Offered alternate years. | 1 unit (default, p.54) | 130 |
+| HIS 338 | none printed | 1 unit (default, p.54) | 131 |
+| HIS 348 | Offered alternate years. | 1 unit (default, p.54) | 131 |
+| HIS 349 | Offered alternate years. | 1 unit (default, p.54) | 131 |
+| HIS 351 | Offered every three years. Identical to CLA 351. | 1 unit (default, p.54) | 131 |
+| HIS 353 | Identical to CLA 353. This course may be repeated for credit with the permission of the instructor. | 1 unit (default, p.54) | 131 |
+| HIS 354 | none printed | 1 unit (default, p.54) | 131 |
+| HIS 355 | none printed | 1 unit (default, p.54) | 131 |
+| HIS 357 | none printed | 1 unit (default, p.54) | 131 |
+| HIS 358 | no course entry in the 2026-27 catalogue | | |
+| HIS 359 | none printed | 1 unit (default, p.54) | 131 |
+| HIS 360 | none printed | 1 unit (default, p.54) | 131 |
+| HIS 361 | no course entry in the 2026-27 catalogue | | |
+| HIS 362 | none printed | 1 unit (default, p.54) | 131 |
+| HIS 364 | Offered alternate years. | 1 unit (default, p.54) | 132 |
+| HIS 365 | Offered alternate years. | 1 unit (default, p.54) | 132 |
+| HIS 366 | May be repeated for credit with the permission of the instructor. Offered alternate years. Identical to CLA 366. | 1 unit (default, p.54) | 132 |
+| HIS 367 | Offered alternate years. | 1 unit (default, p.54) | 132 |
+| HIS 370 | none printed | 1 unit (Directed Study 370, p.54) | 132 |
+| HIS 372 | Intended for history majors in their junior year. | 1 unit (default, p.54) | 132 |
+| HIS 457 | none printed | 1 unit (default, p.54) | 132 |
+| HIS 471 | none printed | 1 unit (default, p.54) | 132 |
+| HMS 231 | none printed | 1 unit (default, p.54) | 125 |

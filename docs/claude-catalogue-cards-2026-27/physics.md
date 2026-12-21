@@ -348,3 +348,41 @@ gate rather than a true ambiguity.
    purpose outside a major.
 7. See major notes 6 and 9 — the PHY 226 title mismatch between p.36 and p.152, and the typographical defects,
    affect this program's course pool too.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| CS 220 | none printed | 1 unit (default, p.54) | 85 |
+| MAT 121 | Prerequisite: MAT 113, or placement at the Ready for Calculus level. | 1 unit (default, p.54) | 139 |
+| MAT 122 | Prerequisite: 121 or equivalent college course, or placement via departmental placement test. | 1 unit (default, p.54) | 139 |
+| PHI 457 | none printed | 1 unit (default, p.54) | 151 |
+| PHI 471 | Prerequisite: Consent of instructor. | 1 unit (default, p.54) | 151 |
+| PHY 161 | Prerequisite: MAT 101, MAT 113, MAT 121 (or above), placement at the Ready for Precalculus level or above, or concurrent enrollment in MAT 101. Not open to students with prior credit in Phy 162 or equivalent. | 1 unit (default, p.54) | 151 |
+| PHY 162 | Prerequisite: MAT121 (or above) or concurrent enrollment in MAT 121. Not open to students with prior credit in Phy 161 or equivalent. | 1 unit (default, p.54) | 151 |
+| PHY 185 | Prerequisite: 161 or 162. Not open to students with prior credit in Phy 186 or equivalent. | 1 unit (default, p.54) | 151 |
+| PHY 186 | Prerequisites: 161 or 162; Not open to students with prior credit in PHY 185 or equivalent. | 1 unit (default, p.54) | 152 |
+| PHY 225 | Prerequisite: 186. | 1 unit (default, p.54) | 152 |
+| PHY 226 | none printed | 1 unit (default, p.54) | 152 |
+| PHY 245 | Prerequisite: MAT 122. | 1 unit (default, p.54) | 152 |
+| PHY 260 | none printed | 1 unit (default, p.54) | 152 |
+| PHY 301 | Open to junior and senior majors and minors in physics. May be repeated for credit. 0.25 unit. | 0.25 unit (stated) | 152 |
+| PHY 307 | none printed | 0.50 unit (stated) | 152 |
+| PHY 320 | Prerequisite: 186. | 1 unit (default, p.54) | 152 |
+| PHY 331 | Prerequisites: 162 and MAT 122. | 1 unit (default, p.54) | 152 |
+| PHY 332 | Prerequisite: 186. | 1 unit (default, p.54) | 152 |
+| PHY 340 | Prerequisite:186. | 1 unit (default, p.54) | 152 |
+| PHY 341 | Prerequisite: PHY 225. Offered alternate years. | 1 unit (default, p.54) | 153 |
+| PHY 357 | none printed | 1 unit (default, p.54) | 153 |
+| PHY 360 | none printed | 1 unit (default, p.54) | 153 |
+| PHY 370 | none printed | 1 unit (Directed Study 370, p.54) | 153 |
+| PHY 408 | none printed | 0.50 unit (stated) | 153 |
+| PHY 409 | none printed | 0.50 unit (stated) | 153 |
+| PHY 432 | Prerequisite: 225. | 1 unit (default, p.54) | 153 |
+| PHY 457 | none printed | 1 unit (default, p.54) | 153 |
+| PHY 471 | none printed | 1 unit (default, p.54) | 153 |
+| PHY 499 | no course entry in the 2026-27 catalogue | | |
+| PLS 118 | none printed | 1 unit (default, p.54) | 153 |
+| SOC 461 | Prerequisites: SOC 164, 320, 330, and senior major status. | 1 unit (default, p.54) | 163 |

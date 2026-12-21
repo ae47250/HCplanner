@@ -428,3 +428,59 @@ So a Design minor that includes ARTD 224 covers W1 (171) and S (224) and contrib
 3. **COM 242 is the only cognate in this section and is undescribed here.** Its title comes from the Core Speaking list (p. 44); its prerequisites, unit value and term are unknown from my assigned material. A planner showing it as one of three choices on a five-course minor is showing 20 percent of the program with no detail behind it.
 4. **The relationship between the Art minor and the Design minor needs a ruling.** They are listed as separate minors (p. 11) and share ARTD 171 (p. 58). "A student may not elect a minor in the discipline in which he or she is majoring" (p. 12) raises the question whether an Art and Design major is barred from the Design minor as well as the Art minor — both consist almost entirely of ARTD courses, and the major's own exclusion sentence on ARTD 307 reads "Does not count towards Art and Design major **or minor**" (p. 59), treating the department's minors as a single thing. My reading is that a major in Art and Design is barred from both, because both are minors in that department's discipline, but the catalogue does not say it.
 5. **ARTD 210's dual identity.** It is "Identical to COM 210" (p. 58), is required by this minor, and is the first course of the major's graphic-design sequence. A student holding COM 210 has satisfied line 2 and a planner must recognise it.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| ARTD 126 | none printed | 1 unit (default, p.54) | 58 |
+| ARTD 171 | none printed | 1 unit (default, p.54) | 58 |
+| ARTD 172 | none printed | 1 unit (default, p.54) | 58 |
+| ARTD 210 | Prerequisite: Sophomore standing or above or instructor permission. Identical to COM 210. | 1 unit (default, p.54) | 58 |
+| ARTD 213 | Prerequisite: Sophomore standing or above or instructor permission. | 1 unit (default, p.54) | 58 |
+| ARTD 224 | none printed | 1 unit (default, p.54) | 59 |
+| ARTD 226 | Prerequisite: ARTD 126. | 1 unit (default, p.54) | 59 |
+| ARTD 227 | Prerequisite: Sophomore standing or above or instructor permission. | 1 unit (default, p.54) | 59 |
+| ARTD 231 | Prerequisite: Sophomore standing or above or instructor permission. | 1 unit (default, p.54) | 59 |
+| ARTD 236 | Prerequisite: Sophomore standing or above or instructor permission. | 1 unit (default, p.54) | 59 |
+| ARTD 237 | Prerequisite: Sophomore standing or above or instructor permission. | 1 unit (default, p.54) | 59 |
+| ARTD 248 | Prerequisite: Sophomore standing or above or instructor permission. | 1 unit (default, p.54) | 59 |
+| ARTD 260 | none printed | 1 unit (default, p.54) | 59 |
+| ARTD 307 | none printed | 0.50 unit (stated) | 59 |
+| ARTD 310 | Prerequisite: ARTD 210. | 1 unit (default, p.54) | 60 |
+| ARTD 313 | Prerequisite: ARTD 213. | 1 unit (default, p.54) | 60 |
+| ARTD 326 | Prerequisite: ARTD 226. | 1 unit (default, p.54) | 60 |
+| ARTD 327 | Additional techniques for creating, surfacing, and firing clay will be explored through direct experimentation with materials, Prerequisite: ARTD 227. | 1 unit (default, p.54) | 60 |
+| ARTD 331 | Prerequisite: | 1 unit (default, p.54) | 60 |
+| ARTD 336 | Prerequisite: ARTD 236. | 1 unit (default, p.54) | 60 |
+| ARTD 337 | Prerequisite: ARTD 237. | 1 unit (default, p.54) | 60 |
+| ARTD 348 | Prerequisite ARTD 248. | 1 unit (default, p.54) | 60 |
+| ARTD 357 | none printed | 1 unit (default, p.54) | 60 |
+| ARTD 360 | none printed | 1 unit (default, p.54) | 60 |
+| ARTD 370 | none printed | 1 unit (Directed Study 370, p.54) | 60 |
+| ARTD 402 | none printed | 0.50 unit (stated) | 60 |
+| ARTD 410 | Prerequisite ARTD 310. | 1 unit (default, p.54) | 61 |
+| ARTD 413 | Prerequisite ARTD 313. | 1 unit (default, p.54) | 61 |
+| ARTD 427 | An advanced course in ceramics, this course further explores traditional and contemporary studio practice, with focus on individual portfolio development Prerequisite ARTD 327. | 1 unit (default, p.54) | 61 |
+| ARTD 431 | Prerequisite ARTD 331. | 1 unit (default, p.54) | 61 |
+| ARTD 436 | Prerequisite: ARTD 336. | 1 unit (default, p.54) | 61 |
+| ARTD 437 | Prerequisite ARTD 337. | 1 unit (default, p.54) | 61 |
+| ARTD 448 | Prerequisite: ARTD 348. | 1 unit (default, p.54) | 61 |
+| ARTD 457 | none printed | 1 unit (default, p.54) | 61 |
+| ARTD 471 | none printed | 1 unit (default, p.54) | 61 |
+| ARTH 111 | none printed | 1 unit (default, p.54) | 62 |
+| ARTH 112 | none printed | 1 unit (default, p.54) | 62 |
+| ARTH 210 | Prerequisite: Sophomore standing or above. | 1 unit (default, p.54) | 62 |
+| ARTH 212 | none printed | 1 unit (default, p.54) | 62 |
+| ARTH 225 | Identical to CLA225. | 1 unit (default, p.54) | 63 |
+| ARTH 328 | none printed | 1 unit (default, p.54) | 63 |
+| ARTH 335 | none printed | 1 unit (default, p.54) | 63 |
+| ARTH 339 | no course entry in the 2026-27 catalogue | | |
+| ARTH 343 | Offered alternate years. satisfies LA Knowledge in the Hanover Core. | 1 unit (default, p.54) | 63 |
+| ARTH 344 | Offered alternate years. | 1 unit (default, p.54) | 63 |
+| ARTH 345 | Offered alternate years. | 1 unit (default, p.54) | 63 |
+| COM 210 | Prerequisite: Sophomore standing or above or instructor permission. Identical to ARTD 210. | 1 unit (default, p.54) | 81 |
+| COM 242 | none printed | 1 unit (default, p.54) | 81 |
+| GEO 167 | Not open to students with prior credit in a 16X course. | 1 unit (default, p.54) | 116 |

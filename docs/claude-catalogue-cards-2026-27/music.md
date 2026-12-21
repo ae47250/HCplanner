@@ -363,3 +363,42 @@ Consequence a planner must show: the minor guarantees the **QL Skills** slot (MU
 6. **"At least four terms" has no stated ceiling** in either requirement 4 or 5, and p. 14 permits music courses above the standard load. A student may register for many more terms; the units count as electives (pp. 144–145) but all of them enter the minor GPA under p. 12.
 7. **MUS 001, 002 and 003 have no stated unit value** (pp. 142, 144–145). If a minor fills requirement 4 with four terms of MUS 003 or requirement 5 with four terms of MUS 001/002, the unit cost is unknown. A planner should steer to the coded 0.25-unit courses and say why.
 8. **Whether a four-week Spring Term registration counts as a "term"** for the four-term floors is unstated (p. 7 defines Fall, Winter and Spring as the three enrolment periods; p. 14 permits a Spring load of one unit plus music courses). This determines whether the minor takes two years or three, and it is unresolved.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| CS 220 | none printed | 1 unit (default, p.54) | 85 |
+| MAT 101 | Not open to students with prior credit in MAT113 or MAT121 or above. | 0.50 unit (stated) | 139 |
+| MAT 496 | none printed | 0.25 unit (stated) | 141 |
+| MUS 001 | By permission of instructor only. | 1 unit (default, p.54) | 142 |
+| MUS 002 | By permission of instructor only. | 1 unit (default, p.54) | 142 |
+| MUS 003 | By permission of instructor. | 1 unit (default, p.54) | 142 |
+| MUS 071 | y permission of instructor only. | 0.25 unit (stated) | 142 |
+| MUS 073 | By permission of instructor only. | 0.25 unit (stated) | 142 |
+| MUS 074 | By permission of instructor only. | 0.25 unit (stated) | 142 |
+| MUS 101 | Open to all students with instructor's permission. . | 0.25 unit (stated) | 142 |
+| MUS 102 | Open to all students with instructor's permission. | 0.25 unit (stated) | 143 |
+| MUS 103 | none printed | 0.25 unit (stated) | 143 |
+| MUS 104 | Open to all students with instructor's permission. | 0.25 unit (stated) | 143 |
+| MUS 112 | none printed | 1 unit (default, p.54) | 143 |
+| MUS 121 | none printed | 1 unit (default, p.54) | 143 |
+| MUS 122 | Prerequisite: 121. | 1 unit (default, p.54) | 143 |
+| MUS 218 | none printed | 1 unit (default, p.54) | 143 |
+| MUS 221 | Prerequisite: 122. | 1 unit (default, p.54) | 143 |
+| MUS 231 | none printed | 1 unit (default, p.54) | 143 |
+| MUS 232 | Prerequisite: 231. | 1 unit (default, p.54) | 143 |
+| MUS 233 | Prerequisite: 232. | 1 unit (default, p.54) | 143 |
+| MUS 260 | none printed | 1 unit (default, p.54) | 143 |
+| MUS 301 | Prerequisite: 071 or permission. | 0.50 unit (stated) | 143 |
+| MUS 303 | Prerequisite: 073 or permission. | 0.50 unit (stated) | 144 |
+| MUS 304 | - Prerequisite: 074 or permission. | 0.50 unit (stated) | 144 |
+| MUS 307 | none printed | 0.50 unit (stated) | 144 |
+| MUS 325 | none printed | 1 unit (default, p.54) | 144 |
+| MUS 357 | none printed | 1 unit (default, p.54) | 144 |
+| MUS 370 | none printed | 1 unit (Directed Study 370, p.54) | 144 |
+| MUS 461 | no course entry in the 2026-27 catalogue | | |
+| MUS 471 | none printed | 1 unit (default, p.54) | 144 |
+| MUS 499 | none printed | 1 unit (default, p.54) | 144 |

@@ -490,3 +490,59 @@ What can be stated from the text present, for whoever does hold the Social Justi
   Justice"* heading and once under *"The Social Justice Leadership Program"*), with one difference: the second
   copy says *"Social Justice Leadership Scholars"* and *"TSJLP students"* — an apparent typographical error for
   "SJLP". A planner parsing this page will find two descriptions of one program.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| ANTH 162 | none printed | 1 unit (default, p.54) | 55 |
+| GNDS 111 | none printed | 1 unit (default, p.54) | 115 |
+| MAT 217 | none printed | 1 unit (default, p.54) | 139 |
+| PLS 239 | none printed | 1 unit (default, p.54) | 155 |
+| PLS 315 | Prerequisite: a 100-level Political Science course except Pls 160 or a sociology gateway course. Identical with SOC 315. Offered alternate Fall terms. | 1 unit (default, p.54) | 155 |
+| PLS 359 | Prerequisites: a 100-level Political Science course except Pls 160 or a sociology gateway course. Identical to SOC 359. Alternate Fall Terms. | 1 unit (default, p.54) | 156 |
+| SJ 161 | Prerequisite: permission of instructor. | 1 unit (default, p.54) | 167 |
+| SJ 257 | Permission of instructor. | 1 unit (default, p.54) | 167 |
+| SJ 402 | no course entry in the 2026-27 catalogue | | |
+| SJ 403 | no course entry in the 2026-27 catalogue | | |
+| SOC 160 | none printed | 1 unit (default, p.54) | 161 |
+| SOC 164 | none printed | 1 unit (default, p.54) | 161 |
+| SOC 216 | Prerequisites: SOC 164. | 1 unit (default, p.54) | 161 |
+| SOC 217 | Prerequisites: SOC 164. | 1 unit (default, p.54) | 161 |
+| SOC 222 | no course entry in the 2026-27 catalogue | | |
+| SOC 223 | no course entry in the 2026-27 catalogue | | |
+| SOC 228 | Prerequisite: SOC 164 or GNDS 111. | 1 unit (default, p.54) | 161 |
+| SOC 231 | Prerequisite: SOC 164. | 1 unit (default, p.54) | 161 |
+| SOC 235 | Prerequisite: Sophomore standing. Identical to THS 235. | 1 unit (default, p.54) | 161 |
+| SOC 236 | Prerequisite: Sophomore standing. Identical to THS 236. | 1 unit (default, p.54) | 161 |
+| SOC 237 | Prerequisite: SOC 164. | 1 unit (default, p.54) | 161 |
+| SOC 238 | none printed | 1 unit (default, p.54) | 162 |
+| SOC 241 | none printed | 1 unit (default, p.54) | 162 |
+| SOC 259 | no course entry in the 2026-27 catalogue | | |
+| SOC 260 | none printed | 1 unit (default, p.54) | 162 |
+| SOC 307 | none printed | 0.50 unit (stated) | 162 |
+| SOC 309 | Prerequisite: permission of instructor. Offered every term. May be repeated once. 0.50 unit. | 0.50 unit (stated) | 162 |
+| SOC 315 | no course entry in the 2026-27 catalogue | | |
+| SOC 318 | Prerequisite: Either SOC 164 or ANTH 162. | 1 unit (default, p.54) | 162 |
+| SOC 319 | Offered alternate years. Prerequisite: SOC 164. | 1 unit (default, p.54) | 162 |
+| SOC 320 | Prerequisites: SOC 164. | 1 unit (default, p.54) | 162 |
+| SOC 327 | no course entry in the 2026-27 catalogue | | |
+| SOC 328 | Prerequisites: SOC 164. | 1 unit (default, p.54) | 162 |
+| SOC 330 | Prerequisite: SOC 164. | 1 unit (default, p.54) | 162 |
+| SOC 333 | Prerequisite: SOC 164. | 1 unit (default, p.54) | 162 |
+| SOC 334 | Offered alternate years. Prerequisites: SOC 164. | 1 unit (default, p.54) | 162 |
+| SOC 336 | Prerequisites: SOC 164. | 1 unit (default, p.54) | 162 |
+| SOC 338 | Prerequisites: SOC 164. | 1 unit (default, p.54) | 162 |
+| SOC 348 | Prerequisites: SOC 164. | 1 unit (default, p.54) | 162 |
+| SOC 357 | Prerequisites: Four sociology courses. | 1 unit (default, p.54) | 163 |
+| SOC 359 | no course entry in the 2026-27 catalogue | | |
+| SOC 360 | none printed | 1 unit (default, p.54) | 163 |
+| SOC 370 | none printed | 1 unit (Directed Study 370, p.54) | 163 |
+| SOC 457 | none printed | 1 unit (default, p.54) | 163 |
+| SOC 461 | Prerequisites: SOC 164, 320, 330, and senior major status. | 1 unit (default, p.54) | 163 |
+| SOC 471 | Prerequisites: 320, 330, 333 and senior standing. | 1 unit (default, p.54) | 163 |
+| THS 228 | none printed | 1 unit (default, p.54) | 179 |
+| THS 235 | Prerequisite: Sophomore standing. Identical to SOC 235. | 1 unit (default, p.54) | 180 |
+| THS 236 | Prerequisite: Sophomore standing. Identical to SOC 236. | 1 unit (default, p.54) | 180 |

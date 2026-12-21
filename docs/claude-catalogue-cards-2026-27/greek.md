@@ -338,3 +338,21 @@ courses must remain unique.
 11. **Faculty of three for an eight-course listing** — "Faculty: Baechle, O'Neill, Pittenger"
     (p. 122). Not a requirement, but relevant to whether the alternate-topic rotations on GRE 323 and
     GRE 324 can both run in a given year. The catalogue states nothing about it.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| GRE 115 | none printed | 1 unit (default, p.54) | 122 |
+| GRE 116 | Prerequisite: Gre 115. | 1 unit (default, p.54) | 122 |
+| GRE 217 | Prerequisite: Gre 116. | 1 unit (default, p.54) | 122 |
+| GRE 218 | Prerequisite: Gre 217. | 1 unit (default, p.54) | 122 |
+| GRE 260 | no course entry in the 2026-27 catalogue | | |
+| GRE 307 | none printed | 0.50 unit (stated) | 122 |
+| GRE 323 | Course can be repeated for credit. Prerequisite: 218. | 1 unit (default, p.54) | 122 |
+| GRE 324 | Course can be repeated for credit. Prerequisite: 218. | 1 unit (default, p.54) | 123 |
+| GRE 360 | no course entry in the 2026-27 catalogue | | |
+| GRE 370 | none printed | 0.25 unit (stated) | 123 |
+| GRE 471 | no course entry in the 2026-27 catalogue | | |

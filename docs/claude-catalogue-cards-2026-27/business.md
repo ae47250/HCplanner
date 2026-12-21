@@ -674,3 +674,75 @@ The catalogue names the accounting pathway in a single clause of the introductor
 - `alternatives`: none stated. Not even an `open` clause — the text gives no petition or departmental-approval route.
 - `expected_planner_output`: a planner asked about an accounting pathway must say that the 2026-27 catalogue names it but specifies nothing, and name BUSN 325 and BUSN 326 as the only accounting courses in the catalogue, with their pages. It must not invent a course list.
 - `notes_for_reviewer`: **a student who asks a planner "how do I do the accounting pathway?" cannot be answered from this catalogue.** This is the clearest instance in the section of a named credential with no requirement text. A reviewer should establish whether the pathway is documented elsewhere (department handbook, advising sheet) or whether the clause is a remnant. Until then, any requirements map that contains an accounting pathway with actual courses in it has those courses from somewhere other than the catalogue, and that source should be identified.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| ANTH 222 | Prerequisite: ANTH 162 or a sociology gateway course. Identical to SOC 222. | 1 unit (default, p.54) | 55 |
+| ANTH 334 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 57 |
+| ARTD 224 | none printed | 1 unit (default, p.54) | 59 |
+| BIO 462 | Prerequisite: Biology major and senior standing. | 1 unit (default, p.54) | 68 |
+| BUSN 211 | Prerequisite: Sophomore standing or above. | 1 unit (default, p.54) | 69 |
+| BUSN 212 | Identical to PHI 212. | 1 unit (default, p.54) | 70 |
+| BUSN 215 | Prerequisite: Sophomore standing or above.. | 1 unit (default, p.54) | 70 |
+| BUSN 216 | Prerequisite: BUSN 211. | 1 unit (default, p.54) | 70 |
+| BUSN 225 | Identical to ENGR 225. | 1 unit (default, p.54) | 70 |
+| BUSN 257 | Prerequisite: Sophomore standing or above. May be repeated one time for credit. | 0.50 unit (stated) | 70 |
+| BUSN 305 | May be repeated once for credit. A full unit is required to fulfill a Business Program elective requirement. | 0.50 unit (stated) | 70 |
+| BUSN 307 | none printed | 0.5 unit (Directed Study 307, p.54) | 70 |
+| BUSN 319 | Identical to COM 319. | 1 unit (default, p.54) | 70 |
+| BUSN 320 | Prerequisite: BUSN 211. Identical to SMGT 320. | 1 unit (default, p.54) | 70 |
+| BUSN 321 | Prerequisite: BUSN 211. | 1 unit (default, p.54) | 71 |
+| BUSN 322 | Prerequisite: BUSN 211. | 1 unit (default, p.54) | 71 |
+| BUSN 323 | none printed | 1 unit (default, p.54) | 71 |
+| BUSN 325 | Prerequisite: BUSN 211. | 1 unit (default, p.54) | 71 |
+| BUSN 326 | Prerequisite: BUSN 325. | 1 unit (default, p.54) | 71 |
+| BUSN 327 | Prerequisite: BUSN 325. | 1 unit (default, p.54) | 71 |
+| BUSN 328 | This course is open to all students. Offered in Spring Term. | 1 unit (default, p.54) | 71 |
+| BUSN 329 | The course is open to all students. | 1 unit (default, p.54) | 71 |
+| BUSN 331 | This course is open to all students. | 1 unit (default, p.54) | 71 |
+| BUSN 332 | Prerequisite: BUSN 211. Identical to SMGT 332. | 1 unit (default, p.54) | 72 |
+| BUSN 333 | Prerequisite: BUSN 211. | 1 unit (default, p.54) | 72 |
+| BUSN 335 | Prerequisite: BUSN 211. | 1 unit (default, p.54) | 72 |
+| BUSN 351 | Prerequisites: One course in statistics (MAT 217, MAT 327, or ECO 257), | 1 unit (default, p.54) | 72 |
+| BUSN 352 | Prerequisite: COM 212 or BUSN 211. Identical to COM 352. Not open to students with credit in BUSN 321. | 1 unit (default, p.54) | 72 |
+| BUSN 357 | Prerequisite: 2.50 GPA or higher career GPA at the end of the fall term of a Business Scholar’s junior year. | 1 unit (default, p.54) | 72 |
+| BUSN 411 | Prerequisite: BUSN 327 and senior standing. | 1 unit (default, p.54) | 72 |
+| COM 212 | none printed | 1 unit (default, p.54) | 81 |
+| COM 242 | none printed | 1 unit (default, p.54) | 81 |
+| COM 246 | none printed | 1 unit (default, p.54) | 81 |
+| COM 319 | none printed | 1 unit (default, p.54) | 82 |
+| CS 112 | Not open to students with prior credit in 220 or the equivalent. | 1 unit (default, p.54) | 84 |
+| CS 220 | none printed | 1 unit (default, p.54) | 85 |
+| CS 223 | Prerequisites: 220. | 1 unit (default, p.54) | 85 |
+| CS 229 | Not open to students with prior credit in 328. Prerequisite: 220. | 1 unit (default, p.54) | 85 |
+| CS 263 | Prerequisite: Sophomore standing. Identical to ENGR 263 and PHI 263. | 1 unit (default, p.54) | 85 |
+| DSCI 110 | Prerequisite: MAT 101 or MAT 113 or MAT 121 (or above), or placement at the Ready for Precalculus level (or above). | 1 unit (default, p.54) | 88 |
+| ECO 113 | none printed | 1 unit (default, p.54) | 89 |
+| ECO 114 | none printed | 1 unit (default, p.54) | 89 |
+| ECO 161 | none printed | 1 unit (default, p.54) | 89 |
+| ECO 234 | Identical to PHI 234. | 1 unit (default, p.54) | 90 |
+| ECO 257 | Prerequisite: 113 or 114. | 1 unit (default, p.54) | 90 |
+| ECO 321 | Prerequisite: 113 and 114. | 1 unit (default, p.54) | 90 |
+| ECO 331 | Prerequisite: 213. Offered Spring Term with a one-week field trip in Washington, D.C. | 1 unit (default, p.54) | 90 |
+| ECO 333 | Prerequisite: 114. | 1 unit (default, p.54) | 90 |
+| ECO 335 | Prerequisites: 213, 257, and Mat 112, 121, or equivalent. | 1 unit (default, p.54) | 90 |
+| ENGR 101 | none printed | 0.50 unit (stated) | 99 |
+| ENGR 190 | none printed | 1 unit (default, p.54) | 99 |
+| ENGR 225 | Identical to BUSN 225. | 1 unit (default, p.54) | 100 |
+| ENGR 302 | Prerequisite: 190. | 1 unit (default, p.54) | 100 |
+| HIS 264 | Offered alternate years. | 1 unit (default, p.54) | 129 |
+| INS 161 | none printed | 1 unit (default, p.54) | 133 |
+| MAT 217 | none printed | 1 unit (default, p.54) | 139 |
+| MAT 327 | Prerequisite: 122. | 1 unit (default, p.54) | 140 |
+| PLS 217 | Prerequisite: a 100-level Political Science course except Pls 160. | 1 unit (default, p.54) | 154 |
+| PLS 218 | Prerequisite: a 100-level Political Science course except Pls 160. | 1 unit (default, p.54) | 154 |
+| PLS 231 | Prerequisite: Prerequisite: a 100 evel Political Science course (except PLS 160) or | 1 unit (default, p.54) | 154 |
+| PLS 335 | Prerequisite: a 100- level Political Science course (except PLS 160) or INS 161. Offered alternate years. | 1 unit (default, p.54) | 156 |
+| PSY 217 | none printed | 1 unit (default, p.54) | 157 |
+| PSY 231 | Prerequisite: 111. | 1 unit (default, p.54) | 157 |
+| PSY 234 | Prerequisite: 111. Not open to students with prior credit in PSY 344 or equivalent. | 1 unit (default, p.54) | 158 |
+| PSY 344 | Prerequisite: 220. | 1 unit (default, p.54) | 159 |

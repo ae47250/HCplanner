@@ -92,3 +92,11 @@ Reading 2: It is the grade required in FY 101.
 - **"fulltime" is printed as one word in the course description** (p.112) and as "full-time" in the Core text (core-rules.txt, p.28). Same rule, two spellings — a string matcher comparing the two statements will report a difference where there is none.
 - **The waiver's "C- or above" is laxer than the college's own transfer-credit floor of "C or better"** (college-rules.txt, p.14). A student can therefore qualify for the FY waiver on the strength of coursework that Hanover will not accept for transfer credit. That is defensible — the waiver asks only that the student has already had a term of college — but it is an internal inconsistency a reviewer should note.
 - **No advanced-credit route reaches FY 101.** AP, IB and Cambridge credit are stated to satisfy "Knowledge or Skills courses in the Hanover Core" (college-rules.txt, pp.12–13), and FY is neither. So the transfer waiver is the only exemption, and a student arriving with a full year of AP credit but no college enrolment must still take FY 101.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| FY 101 | Must be taken in the first semester after matriculation. This requirement will be waived for college- level transfer students who successfully completed (C- or above) a minimum of one fulltime term of classes after high school graduation. | 0.50 unit (stated) | 112 |

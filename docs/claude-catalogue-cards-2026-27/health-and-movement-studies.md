@@ -267,3 +267,45 @@ minor
 3. **This minor has no culminating experience and no HMS 324**, unlike the major; a planner must not reuse the major's template.
 - **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** The catalogue lists HMS and KIP as separate majors and minors; the 'one discipline' worry rests only on the shared faculty roster, which no rule mentions. Evidence: 'A student may not elect a minor in the discipline in which he or she is majoring.' (p.12); 'health and movement studies' and 'kinesiology and integrative physiology' listed separately (p.9, p.11) [Q079]
 5. **Minimum units can fall below 6** if a 0.50-unit 307 directed study fills line 5 (pp. 125, 135).
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| BIO 165 | Not open to students with prior credit in Bio 161 or equivalent. | 1 unit (default, p.54) | 66 |
+| BIO 185 | Prerequisite: BIO 161. | 1 unit (default, p.54) | 66 |
+| HF 105 | none printed | 0.50 unit (stated) | 124 |
+| HMS 231 | none printed | 1 unit (default, p.54) | 125 |
+| HMS 307 | none printed | 0.50 unit (stated) | 125 |
+| HMS 324 | none printed | 1 unit (default, p.54) | 125 |
+| HMS 325 | Prerequisite: KIP 215. | 1 unit (default, p.54) | 125 |
+| HMS 360 | none printed | 1 unit (default, p.54) | 125 |
+| HMS 370 | none printed | 1 unit (Directed Study 370, p.54) | 125 |
+| HMS 457 | none printed | 1 unit (default, p.54) | 125 |
+| HMS 461 | none printed | 1 unit (default, p.54) | 125 |
+| HMS 471 | none printed | 1 unit (default, p.54) | 125 |
+| KIP 161 | none printed | 1 unit (default, p.54) | 134 |
+| KIP 162 | Prerequisite: Permission from Director of Nursing Program. Not open to students with prior credit in KIP 215 or KIP 230. | 1 unit (default, p.54) | 134 |
+| KIP 186 | Prerequisite: KIP 162. Not open to students with prior credit in KIP 215 or KIP 230. | 1 unit (default, p.54) | 134 |
+| KIP 215 | Not recommended for first-year students. Prerequisite: Bio 165, 185 or KIP 161. | 1 unit (default, p.54) | 134 |
+| KIP 225 | none printed | 1 unit (default, p.54) | 135 |
+| KIP 230 | Prerequisite: BIO 165, 185 or KIP 161. | 1 unit (default, p.54) | 135 |
+| KIP 307 | none printed | 0.50 unit (stated) | 135 |
+| KIP 322 | Prerequisite: KIP 215. | 1 unit (default, p.54) | 135 |
+| KIP 323 | Prerequisite: KIP 230. | 1 unit (default, p.54) | 135 |
+| KIP 324 | Prerequisite: KIP 230. | 1 unit (default, p.54) | 135 |
+| KIP 327 | Prerequisite: KIP 230. | 1 unit (default, p.54) | 135 |
+| KIP 328 | Prerequisite: KIP 230. | 1 unit (default, p.54) | 135 |
+| KIP 330 | Prerequisite: Junior or Senior standing. | 1 unit (default, p.54) | 135 |
+| KIP 345 | Prerequisite: KIP 230. | 1 unit (default, p.54) | 136 |
+| KIP 355 | Prerequisite: Permission of instructor. | 1 unit (default, p.54) | 136 |
+| KIP 356 | Prerequisite: Permission from instructor. | 1 unit (default, p.54) | 136 |
+| KIP 357 | Prerequisite: Consent of the Department. | 1 unit (default, p.54) | 136 |
+| KIP 360 | none printed | 1 unit (default, p.54) | 136 |
+| KIP 370 | none printed | 1 unit (Directed Study 370, p.54) | 136 |
+| PSY 111 | none printed | 1 unit (default, p.54) | 157 |
+| PSY 231 | Prerequisite: 111. | 1 unit (default, p.54) | 157 |
+| PSY 244 | Prerequisite: 111. | 1 unit (default, p.54) | 158 |
+| PSY 247 | Prerequisite: 111. Not open to students with prior credit in PSY 244, PSY 202 or PSY 346. | 1 unit (default, p.54) | 158 |

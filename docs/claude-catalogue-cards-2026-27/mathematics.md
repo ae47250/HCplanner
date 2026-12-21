@@ -608,3 +608,46 @@ Consequence: the minor supplies the QL Skills slot (three different ways) and **
 4. **MAT 337 appears in all three Mathematics programs with three different statuses**: required in the major (p. 138), excluded from the Mathematics minor by name (p. 138), required in the Statistics minor (p. 138). Any planner holding a single per-course eligibility flag will misreport two of the three.
 5. **No culminating experience, no comprehensive evaluation.** MAT 496 (0.25 unit) belongs to the major only.
 6. **The minor's name is not its prefix.** A student or planner searching for "STAT" or "STA" courses will find none; the Statistics minor is five MAT courses.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| CS 220 | none printed | 1 unit (default, p.54) | 85 |
+| EDU 221 | none printed | 1 unit (default, p.54) | 95 |
+| KIP 327 | Prerequisite: KIP 230. | 1 unit (default, p.54) | 135 |
+| KIP 462 | Prerequisites: KIP 327; | 1 unit (default, p.54) | 136 |
+| MAT 101 | Not open to students with prior credit in MAT113 or MAT121 or above. | 0.50 unit (stated) | 139 |
+| MAT 113 | Prerequisite: MAT 101, placement at the Ready for Precalculus level, or concurrent enrollment in MAT 101. | 1 unit (default, p.54) | 139 |
+| MAT 121 | Prerequisite: MAT 113, or placement at the Ready for Calculus level. | 1 unit (default, p.54) | 139 |
+| MAT 122 | Prerequisite: 121 or equivalent college course, or placement via departmental placement test. | 1 unit (default, p.54) | 139 |
+| MAT 160 | none printed | 1 unit (default, p.54) | 139 |
+| MAT 210 | none printed | 1 unit (default, p.54) | 139 |
+| MAT 212 | Prerequisite Partially satisfies the SM Knowledge in the Hanover Core. | 1 unit (default, p.54) | 139 |
+| MAT 217 | none printed | 1 unit (default, p.54) | 139 |
+| MAT 220 | none printed | 1 unit (default, p.54) | 139 |
+| MAT 221 | Prerequisite: 122 or equivalent. | 1 unit (default, p.54) | 140 |
+| MAT 224 | Prerequisite: 121. | 1 unit (default, p.54) | 140 |
+| MAT 231 | Prerequisite: 122. | 1 unit (default, p.54) | 140 |
+| MAT 243 | Prerequisite MAT 101 MAT 113, MAT 121 (or above), or placement at the Ready for Precalculus level or above, or concurrent enrollment in MAT 101. | 1 unit (default, p.54) | 140 |
+| MAT 260 | none printed | 1 unit (default, p.54) | 140 |
+| MAT 307 | none printed | 0.50 unit (stated) | 140 |
+| MAT 311 | Prerequisite: 121 or permission. | 1 unit (default, p.54) | 140 |
+| MAT 320 | Prerequisite: Mat 243 or 220. | 1 unit (default, p.54) | 140 |
+| MAT 324 | Prerequisite: 220 or 243. | 1 unit (default, p.54) | 140 |
+| MAT 327 | Prerequisite: 122. | 1 unit (default, p.54) | 140 |
+| MAT 337 | Prerequisite: MAT 217 or MAT 327. | 1 unit (default, p.54) | 140 |
+| MAT 339 | Prerequisite: 121. | 1 unit (default, p.54) | 140 |
+| MAT 343 | Prerequisite: 243 or 220. | 1 unit (default, p.54) | 140 |
+| MAT 357 | none printed | 1 unit (default, p.54) | 141 |
+| MAT 360 | none printed | 1 unit (default, p.54) | 141 |
+| MAT 370 | none printed | 1 unit (Directed Study 370, p.54) | 141 |
+| MAT 437 | Prerequisite: 327. Offered on demand. | 1 unit (default, p.54) | 141 |
+| MAT 461 | Prerequisite: Open to junior and senior math majors. May be repeated for credit. | 1 unit (default, p.54) | 141 |
+| MAT 471 | none printed | 1 unit (default, p.54) | 141 |
+| MAT 496 | none printed | 0.25 unit (stated) | 141 |
+| PHI 321 | Prerequisite: Sophomore standing or above. | 1 unit (default, p.54) | 150 |
+| PHY 162 | Prerequisite: MAT121 (or above) or concurrent enrollment in MAT 121. Not open to students with prior credit in Phy 161 or equivalent. | 1 unit (default, p.54) | 151 |
+| PSY 217 | none printed | 1 unit (default, p.54) | 157 |

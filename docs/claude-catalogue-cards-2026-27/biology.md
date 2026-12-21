@@ -351,3 +351,60 @@ The source text is: "one pair from the following: CHE 341 and 342 CS 220 and eit
 4. **BIO 462 is in the pool on the face of the text but unreachable** (pp.66, 68, 12): its prerequisite is "Biology major", and a biology major cannot hold a biology minor. A planner that offers it is offering a dead end.
 5. **A biology minor silently forecloses the biochemistry major** (p.65). The bar is written in the Biochemistry section, not here, so a planner reading only the Biology pages will miss it.
 6. **BIO 301 and BIO 302 are excluded here but do not exist in this catalogue** (p.66). See BA note 2.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| BIO 160 | none printed | 1 unit (default, p.54) | 66 |
+| BIO 161 | This class is open only to first-year students. | 1 unit (default, p.54) | 66 |
+| BIO 165 | Not open to students with prior credit in Bio 161 or equivalent. | 1 unit (default, p.54) | 66 |
+| BIO 185 | Prerequisite: BIO 161. | 1 unit (default, p.54) | 66 |
+| BIO 214 | The course will include not only an exploration of animal and plant diversity, but also immerse students in the cultural aspects of Belizean living, particularly as it relates to societal views and preservation of biological diversity Prerequisite BIO 221. | 1 unit (default, p.54) | 66 |
+| BIO 221 | Prerequisites: BIO 185. Prerequisite/co-requisite: CHE 161 or equivalent. | 1 unit (default, p.54) | 66 |
+| BIO 223 | Prerequisite: CHEM 161 and one of BIO 185 or KIP 161. Not open to students with prior credit in BIO 333. | 1 unit (default, p.54) | 66 |
+| BIO 225 | Prerequisite: BIO 161 or BIO165. | 1 unit (default, p.54) | 66 |
+| BIO 227 | Prerequisite: BIO 161. | 1 unit (default, p.54) | 67 |
+| BIO 231 | Prerequisite: BIO 185. | 1 unit (default, p.54) | 67 |
+| BIO 234 | Prerequisite: BIO 161. | 1 unit (default, p.54) | 67 |
+| BIO 235 | Prerequisite: BIO 185. | 1 unit (default, p.54) | 67 |
+| BIO 260 | none printed | 1 unit (default, p.54) | 67 |
+| BIO 301 | no course entry in the 2026-27 catalogue | | |
+| BIO 302 | no course entry in the 2026-27 catalogue | | |
+| BIO 307 | none printed | 0.50 unit (stated) | 67 |
+| BIO 308 | Prerequisite: permission of directing professor. | 0.25 unit (stated) | 67 |
+| BIO 312 | Prerequisite: 231. | 1 unit (default, p.54) | 67 |
+| BIO 313 | Prerequisite: BIO 231. | 1 unit (default, p.54) | 67 |
+| BIO 314 | Prerequisite: BIO 221. | 1 unit (default, p.54) | 67 |
+| BIO 315 | Prerequisite: BIO 231. | 1 unit (default, p.54) | 67 |
+| BIO 316 | Prerequisite: BIO 231. | 1 unit (default, p.54) | 67 |
+| BIO 317 | Prerequisite: BIO 231. Offered alternate years. | 1 unit (default, p.54) | 67 |
+| BIO 326 | Prerequisite: BIO 221. | 1 unit (default, p.54) | 68 |
+| BIO 332 | Prerequisite: BIO 231. | 1 unit (default, p.54) | 68 |
+| BIO 333 | Prerequisite: 221. Not open to students with prior credit in BIO 223. | 1 unit (default, p.54) | 68 |
+| BIO 334 | Prerequisite: BIO 221. | 1 unit (default, p.54) | 68 |
+| BIO 335 | Prerequisites: BIO 221 or BIO 231. | 1 unit (default, p.54) | 68 |
+| BIO 336 | Prerequisite: BIO 221. | 1 unit (default, p.54) | 68 |
+| BIO 357 | none printed | 1 unit (default, p.54) | 68 |
+| BIO 360 | none printed | 1 unit (default, p.54) | 68 |
+| BIO 462 | Prerequisite: Biology major and senior standing. | 1 unit (default, p.54) | 68 |
+| CHE 161 | none printed | 1 unit (default, p.54) | 73 |
+| CHE 185 | Prerequisite: 161. | 1 unit (default, p.54) | 73 |
+| CHE 221 | Prerequisite: Che 185. | 1 unit (default, p.54) | 74 |
+| CHE 222 | Prerequisite: Che 221. | 1 unit (default, p.54) | 74 |
+| CHE 341 | Prerequisites: CHE 222 and BIO 185. | 1 unit (default, p.54) | 75 |
+| CHE 342 | Prerequisite: 341. | 1 unit (default, p.54) | 75 |
+| CS 220 | none printed | 1 unit (default, p.54) | 85 |
+| CS 223 | Prerequisites: 220. | 1 unit (default, p.54) | 85 |
+| CS 229 | Not open to students with prior credit in 328. Prerequisite: 220. | 1 unit (default, p.54) | 85 |
+| GEO 221 | no course entry in the 2026-27 catalogue | | |
+| KIP 161 | none printed | 1 unit (default, p.54) | 134 |
+| KIP 215 | Not recommended for first-year students. Prerequisite: Bio 165, 185 or KIP 161. | 1 unit (default, p.54) | 134 |
+| KIP 230 | Prerequisite: BIO 165, 185 or KIP 161. | 1 unit (default, p.54) | 135 |
+| MAT 121 | Prerequisite: MAT 113, or placement at the Ready for Calculus level. | 1 unit (default, p.54) | 139 |
+| PHY 161 | Prerequisite: MAT 101, MAT 113, MAT 121 (or above), placement at the Ready for Precalculus level or above, or concurrent enrollment in MAT 101. Not open to students with prior credit in Phy 162 or equivalent. | 1 unit (default, p.54) | 151 |
+| PHY 185 | Prerequisite: 161 or 162. Not open to students with prior credit in Phy 186 or equivalent. | 1 unit (default, p.54) | 151 |
+| PSY 162 | Prerequisite: Any one of PSY111, BIO161, BIO165, KIP161 or permission of instructor. | 1 unit (default, p.54) | 157 |
+| PSY 164 | Prerequisites: any one of PSY111, BIO161, BIO165, KIP161 or permission of instructor. | 1 unit (default, p.54) | 157 |

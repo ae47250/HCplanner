@@ -320,3 +320,46 @@ Ambiguity A (CHE 307 vs CHE 370, p.73) and Ambiguity C (the "MMAT 121" typo, p.7
 4. **The minor can reach CHE 311/312 and thereby acquire three uncounted cognate units** (pp.73-74). A planner should either steer the choice or disclose the cost.
 5. **The by-pass credit is "upon request" (p.73)**, not automatic. A planner must treat a student who placed into CHE 185 as having an unresolved external step, not a satisfied requirement — for the minor this is the difference between 6 units and 5.
 6. **CHE 341 drags the minor into biology and into the BIO 161 first-year-only gate** (pp.66, 75), exactly as in both majors.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| BIO 161 | This class is open only to first-year students. | 1 unit (default, p.54) | 66 |
+| BIO 185 | Prerequisite: BIO 161. | 1 unit (default, p.54) | 66 |
+| BIO 357 | none printed | 1 unit (default, p.54) | 68 |
+| CHE 160 | Open to first-year students only. | 1 unit (default, p.54) | 73 |
+| CHE 161 | none printed | 1 unit (default, p.54) | 73 |
+| CHE 185 | Prerequisite: 161. | 1 unit (default, p.54) | 73 |
+| CHE 221 | Prerequisite: Che 185. | 1 unit (default, p.54) | 74 |
+| CHE 222 | Prerequisite: Che 221. | 1 unit (default, p.54) | 74 |
+| CHE 225 | Prerequisite CHE 185. | 1 unit (default, p.54) | 74 |
+| CHE 243 | none printed | 1 unit (default, p.54) | 74 |
+| CHE 307 | none printed | 0.50 unit (stated) | 74 |
+| CHE 308 | Prerequisite: permission of directing professor. This course may be repeated for credit. 0.25 unit. | 0.25 unit (stated) | 74 |
+| CHE 309 | Prerequisite: permission of directing professor. This course may be repeated for credit. 0.50 unit. | 0.50 unit (stated) | 74 |
+| CHE 311 | Prerequisites: CHE 185, PHY 185, MAT 121. Offered alternate years. | 1 unit (default, p.54) | 74 |
+| CHE 312 | Prerequisites: CHE 185, PHY 185, MAT 121. Offered alternate years. | 1 unit (default, p.54) | 74 |
+| CHE 314 | Prerequisite: CHE 222. | 1 unit (default, p.54) | 74 |
+| CHE 323 | Prerequisite: CHE 222. | 1 unit (default, p.54) | 74 |
+| CHE 324 | Prerequisite: CHE 222. | 1 unit (default, p.54) | 75 |
+| CHE 325 | Prerequisite: 225. | 1 unit (default, p.54) | 75 |
+| CHE 341 | Prerequisites: CHE 222 and BIO 185. | 1 unit (default, p.54) | 75 |
+| CHE 342 | Prerequisite: 341. | 1 unit (default, p.54) | 75 |
+| CHE 344 | Prerequisite CHE 341. | 1 unit (default, p.54) | 75 |
+| CHE 345 | Prerequisite: CHE 222. | 1 unit (default, p.54) | 75 |
+| CHE 357 | Prerequisite: Permission of the instructor. | 1 unit (default, p.54) | 75 |
+| CHE 360 | none printed | 1 unit (default, p.54) | 75 |
+| CHE 370 | none printed | 1 unit (Directed Study 370, p.54) | 75 |
+| CHE 372 | no course entry in the 2026-27 catalogue | | |
+| CHE 409 | Prerequisites: 0.50 unit of either 308 or 309, senior standing, and consent of project advisor. 0.50 unit. | 0.50 unit (stated) | 75 |
+| CHE 471 | Prerequisite: Senior standing and consent of project advisor. | 1 unit (default, p.54) | 75 |
+| CHE 472 | Prerequisite: CHE 409, senior standing, and consent of project advisor. | 1 unit (default, p.54) | 75 |
+| MAT 121 | Prerequisite: MAT 113, or placement at the Ready for Calculus level. | 1 unit (default, p.54) | 139 |
+| MAT 122 | Prerequisite: 121 or equivalent college course, or placement via departmental placement test. | 1 unit (default, p.54) | 139 |
+| PHY 161 | Prerequisite: MAT 101, MAT 113, MAT 121 (or above), placement at the Ready for Precalculus level or above, or concurrent enrollment in MAT 101. Not open to students with prior credit in Phy 162 or equivalent. | 1 unit (default, p.54) | 151 |
+| PHY 162 | Prerequisite: MAT121 (or above) or concurrent enrollment in MAT 121. Not open to students with prior credit in Phy 161 or equivalent. | 1 unit (default, p.54) | 151 |
+| PHY 185 | Prerequisite: 161 or 162. Not open to students with prior credit in Phy 186 or equivalent. | 1 unit (default, p.54) | 151 |
+| PHY 186 | Prerequisites: 161 or 162; Not open to students with prior credit in PHY 185 or equivalent. | 1 unit (default, p.54) | 152 |

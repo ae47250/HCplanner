@@ -248,3 +248,39 @@ exclusion.
    is not on the minor's list. A student planning a five-course minor around sociology courses therefore needs
    six courses. The catalogue nowhere warns of this, and the same is likely true of the ANTH, SPA and HIS options
    whose prerequisites I cannot see from this section.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| ANTH 162 | none printed | 1 unit (default, p.54) | 55 |
+| ANTH 238 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 55 |
+| ANTH 242 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 55 |
+| ANTH 311 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 56 |
+| ANTH 316 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 56 |
+| ANTH 424 | Prerequisites: 162 and one additional anthropology course. Offered alternate years. | 1 unit (default, p.54) | 57 |
+| ECO 223 | Prerequisites: Eco 113 or Eco 114 or Eco 161. | 1 unit (default, p.54) | 89 |
+| EDU 230 | no course entry in the 2026-27 catalogue | | |
+| ENG 325 | Offered alternate years. | 1 unit (default, p.54) | 106 |
+| FRE 161 | none printed | 1 unit (default, p.54) | 112 |
+| HIS 223 | Offered alternate years. | 1 unit (default, p.54) | 127 |
+| HIS 325 | no course entry in the 2026-27 catalogue | | |
+| HIS 349 | Offered alternate years. | 1 unit (default, p.54) | 131 |
+| HIS 361 | no course entry in the 2026-27 catalogue | | |
+| HIS 365 | Offered alternate years. | 1 unit (default, p.54) | 132 |
+| PLS 219 | Prerequisite: a 100-level Political Science course except Pls 160. | 1 unit (default, p.54) | 154 |
+| PSY 471 | none printed | 1 unit (default, p.54) | 160 |
+| SOC 160 | none printed | 1 unit (default, p.54) | 161 |
+| SOC 164 | none printed | 1 unit (default, p.54) | 161 |
+| SOC 222 | no course entry in the 2026-27 catalogue | | |
+| SOC 259 | no course entry in the 2026-27 catalogue | | |
+| SOC 318 | Prerequisite: Either SOC 164 or ANTH 162. | 1 unit (default, p.54) | 162 |
+| SOC 327 | no course entry in the 2026-27 catalogue | | |
+| SOC 348 | Prerequisites: SOC 164. | 1 unit (default, p.54) | 162 |
+| SPA 219 | Prerequisite: SPA 217 or placement into 219. Not open to students with prior credit in SPA 227 or 228. | 1 unit (default, p.54) | 168 |
+| SPA 231 | Prerequisite: SPA 227 or 228 or permission of instructor. | 1 unit (default, p.54) | 169 |
+| SPA 439 | no course entry in the 2026-27 catalogue | | |
+| THR 217 | none printed | 1 unit (default, p.54) | 174 |
+| THS 228 | none printed | 1 unit (default, p.54) | 179 |

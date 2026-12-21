@@ -143,3 +143,27 @@ Judgement: **Reading 1 is correct.** The prose names the disciplines the program
 - **The petition clause names no approving body.** The Environmental Studies minor four lines earlier names SAAC explicitly (p.111); Film Studies says only "by petition". A planner must not assume SAAC, and must not present the petition route as routine.
 - **No course in this minor carries a stated unit value, no course carries a stated offering frequency, and most of the 14 carry no stated prerequisite or Core attribution in the assigned sections. [D17]** Of all programs in the assigned sections this one has the thinnest evidentiary base relative to its apparent simplicity: the requirement is easy to state and almost impossible to validate.
 - **The maximum single-department concentration is four of five units** (the four COM courses), so a student can complete 80% of an "interdisciplinary" minor inside one department. No rule forbids it (p.111).
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| COM 164 | none printed | 1 unit (default, p.54) | 81 |
+| COM 212 | none printed | 1 unit (default, p.54) | 81 |
+| COM 242 | none printed | 1 unit (default, p.54) | 81 |
+| COM 243 | none printed | 1 unit (default, p.54) | 81 |
+| COM 250 | Prerequisite: 212 or 242 or Psy 111. Identical to Psy 250. | 1 unit (default, p.54) | 81 |
+| ENG 343 | Identical to THR 343. | 1 unit (default, p.54) | 107 |
+| FRE 222 | Students cannot receive credit for both 222 and 312. | 1 unit (default, p.54) | 113 |
+| FRE 312 | Students cannot receive credit for both 222 and 312. | 1 unit (default, p.54) | 113 |
+| GER 222 | none printed | 1 unit (default, p.54) | 119 |
+| GER 322 | Students cannot receive credit for both 222 and 322. Prerequisite 218. | 1 unit (default, p.54) | 120 |
+| PSY 111 | none printed | 1 unit (default, p.54) | 157 |
+| PSY 250 | Prerequisite: 111 or COM 212 or COM 242. Identical to COM 250. | 1 unit (default, p.54) | 158 |
+| SPA 321 | Prerequisite: SPA 320. | 1 unit (default, p.54) | 169 |
+| THR 115 | none printed | 1 unit (default, p.54) | 174 |
+| THR 215 | no course entry in the 2026-27 catalogue | | |
+| THR 343 | Identical to ENG 343. | 1 unit (default, p.54) | 176 |
+| THR 348 | Identical to Eng 348. Offered in Stratford-upon-Avon in Spring Term alternate years. Permission of the instructor is required. May be repeated for credit. | 1 unit (default, p.54) | 176 |

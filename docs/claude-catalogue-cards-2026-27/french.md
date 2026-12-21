@@ -282,3 +282,41 @@ Judgement: **Reading 1 is correct**, on the same evidence as A4: the sentence "D
 - **"not including 115, 116, or 222" is stated once for the minor and the exclusion of 222 is restated in its own description** (pp.112, 113), but **FRE 222's exclusion is not restated for 312**, which is the asymmetry that carries the whole A8 reading. A reviewer comparing the two descriptions side by side should confirm the French faculty intend it.
 - **The department lists one faculty member** ("Faculty: Kirkland", p.112) against 24 courses, of which 13 are at the 300 level or above and only one (FRE 228) has a stated offering frequency. For the minor this matters less than for the major, since the minor can be built entirely from the 200 level — but a planner cannot tell a student when any course runs.
 - **"Fre" versus "FRE" case inconsistency** (pp.112–113) affects prerequisite parsing for the minor exactly as for the major.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| ENG 457 | Prerequisites: Senior major status and consent of advisor. | 1 unit (default, p.54) | 108 |
+| ENG 471 | Proposals for Fall or Winter Term Senior Thesis, including preference for director, must be submitted to Chair for departmental approval before Winter Term registration of junior year (due dates announced annually). Prerequisite: senior major status. | 1 unit (default, p.54) | 108 |
+| ENV 201 | Must first be taken by students in the freshman or sophomore year. Offered Winter Term only. 0.25 unit. | 0.25 unit (stated) | 110 |
+| ENV 408 | none printed | 0.50 unit (stated) | 110 |
+| FRE 115 | none printed | 1 unit (default, p.54) | 112 |
+| FRE 116 | Prerequisite: Fre 115 or placement into 116. | 1 unit (default, p.54) | 112 |
+| FRE 161 | none printed | 1 unit (default, p.54) | 112 |
+| FRE 217 | Prerequisite: Fre 116 or placement into 217. | 1 unit (default, p.54) | 113 |
+| FRE 218 | Prerequisite: Fre 217 or placement into 218. | 1 unit (default, p.54) | 113 |
+| FRE 222 | Students cannot receive credit for both 222 and 312. | 1 unit (default, p.54) | 113 |
+| FRE 227 | Prerequisite: successful completion of 218 and permission of instructor. Fre 227 may be repeated once for credit. | 1 unit (default, p.54) | 113 |
+| FRE 228 | Prerequisite: successful completion of 218. Offered alternate years. | 1 unit (default, p.54) | 113 |
+| FRE 239 | none printed | 1 unit (default, p.54) | 113 |
+| FRE 240 | none printed | 1 unit (default, p.54) | 113 |
+| FRE 260 | none printed | 1 unit (default, p.54) | 113 |
+| FRE 307 | none printed | 0.5 unit (Directed Study 307, p.54) | 113 |
+| FRE 310 | none printed | 1 unit (default, p.54) | 113 |
+| FRE 311 | none printed | 1 unit (default, p.54) | 113 |
+| FRE 312 | Students cannot receive credit for both 222 and 312. | 1 unit (default, p.54) | 113 |
+| FRE 320 | none printed | 1 unit (default, p.54) | 113 |
+| FRE 332 | none printed | 1 unit (default, p.54) | 114 |
+| FRE 335 | none printed | 1 unit (default, p.54) | 114 |
+| FRE 336 | none printed | 1 unit (default, p.54) | 114 |
+| FRE 360 | none printed | 1 unit (default, p.54) | 114 |
+| FRE 370 | none printed | 1 unit (Directed Study 370, p.54) | 114 |
+| FRE 423 | none printed | 1 unit (default, p.54) | 114 |
+| FRE 457 | none printed | 1 unit (default, p.54) | 114 |
+| FRE 471 | none printed | 1 unit (default, p.54) | 114 |
+| FY 101 | Must be taken in the first semester after matriculation. This requirement will be waived for college- level transfer students who successfully completed (C- or above) a minimum of one fulltime term of classes after high school graduation. | 0.50 unit (stated) | 112 |
+| GNDS 111 | none printed | 1 unit (default, p.54) | 115 |
+| GNDS 471 | none printed | 1 unit (default, p.54) | 115 |

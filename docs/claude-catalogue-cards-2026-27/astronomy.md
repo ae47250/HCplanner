@@ -120,3 +120,21 @@ Why this matters more than it looks: the Core requires "3 units, different disci
 5. **The college-wide Special Topics / Directed Study / Senior Thesis grant (p. 54) nominally extends to AST** but no such course is described (p. 64) and no astronomy program exists for a senior thesis to culminate. A planner should not generate AST 260, 307, 360, 370, 471 or 057 as options.
 6. **One faculty member is listed: "Faculty: Robison" (p. 64).** Two courses, one instructor, no program — consistent with a service prefix. Context rather than a defect, but it bears on whether both courses run every year, which the catalogue does not state. The absence of an "Offered alternate years" note is weak evidence that they do; I would not assert it.
 7. **This section shares page 64 with Asian Studies and with the end of Art History.** A reviewer checking page attributions should note that pp. 64 content claimed here is only the astronomy header and the two AST course descriptions; the ARTH 457/471 entries and the whole Asian Studies minor also sit on p. 64 and are claimed in `art-history.md` and `asian-studies.md` respectively.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| ANTH 311 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 56 |
+| ARTH 213 | none printed | 1 unit (default, p.54) | 62 |
+| ARTH 457 | none printed | 1 unit (default, p.54) | 64 |
+| AST 057 | no course entry in the 2026-27 catalogue | | |
+| AST 165 | none printed | 1 unit (default, p.54) | 64 |
+| AST 166 | none printed | 1 unit (default, p.54) | 64 |
+| AST 260 | no course entry in the 2026-27 catalogue | | |
+| AST 307 | no course entry in the 2026-27 catalogue | | |
+| AST 360 | no course entry in the 2026-27 catalogue | | |
+| AST 370 | no course entry in the 2026-27 catalogue | | |
+| AST 471 | no course entry in the 2026-27 catalogue | | |

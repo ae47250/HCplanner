@@ -321,3 +321,53 @@ THR 125 adds LA partial (p.174). THR 051 and THR 305 carry no stated Core value.
 3. **Half-unit trap, as for the major** (ambiguity D). THR 307 and THR 309 are the hazard.
 4. **The minor shares five named requirements with the major** (051, 121, 125, 305, and a member of the 114/122/222 group). Against the uniqueness rule at p.12 this matters when a student pairs a Theatre minor with a closely related program; and it makes the major/minor pair impossible to model with one rule set, because the 051 repeat count (4 vs 2) and the line-2 choice set (2-way vs 3-way) both differ.
 5. **"Total of 5 minor courses" is a unit figure written as a course figure**, exactly as in the major. The minor is 5.0 units across six enrolments at minimum.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| ENG 343 | Identical to THR 343. | 1 unit (default, p.54) | 107 |
+| ENG 348 | Identical to THR 348. Offered in Stratford-upon-Avon in Spring Term odd- numbered years. Permission of the instructor is required. May be repeated for credit. | 1 unit (default, p.54) | 107 |
+| SPA 321 | Prerequisite: SPA 320. | 1 unit (default, p.54) | 169 |
+| THR 051 | Permission of Instructor required. May be repeated for up to 1 unit. 0.25 unit. | 0.25 unit (stated) | 173 |
+| THR 114 | none printed | 1 unit (default, p.54) | 173 |
+| THR 115 | none printed | 1 unit (default, p.54) | 174 |
+| THR 121 | none printed | 1 unit (default, p.54) | 174 |
+| THR 122 | none printed | 1 unit (default, p.54) | 174 |
+| THR 125 | none printed | 1 unit (default, p.54) | 174 |
+| THR 160 | none printed | 1 unit (default, p.54) | 174 |
+| THR 216 | none printed | 1 unit (default, p.54) | 174 |
+| THR 217 | none printed | 1 unit (default, p.54) | 174 |
+| THR 222 | none printed | 1 unit (default, p.54) | 174 |
+| THR 225 | Prerequisite: THR125 | 1 unit (default, p.54) | 174 |
+| THR 232 | May be repeated for additional credit with permission of instructor. | 1 unit (default, p.54) | 174 |
+| THR 233 | Prerequisite of THR125. Offered alternate years. | 1 unit (default, p.54) | 174 |
+| THR 248 | Prerequisites: 125. Offered alternate years. | 1 unit (default, p.54) | 175 |
+| THR 251 | none printed | 1 unit (default, p.54) | 175 |
+| THR 252 | none printed | 1 unit (default, p.54) | 175 |
+| THR 253 | none printed | 1 unit (default, p.54) | 175 |
+| THR 260 | none printed | 1 unit (default, p.54) | 175 |
+| THR 305 | none printed | 0.50 unit (stated) | 175 |
+| THR 307 | none printed | 0.50 unit (stated) | 175 |
+| THR 309 | Prerequisite: THR 121 and permission of instructor. 0.50 unit. | 0.50 unit (stated) | 175 |
+| THR 311 | none printed | 1 unit (default, p.54) | 175 |
+| THR 312 | Offered alternate years. | 1 unit (default, p.54) | 175 |
+| THR 325 | Prerequisite: THR125. | 1 unit (default, p.54) | 175 |
+| THR 331 | Prerequisites: 125. | 1 unit (default, p.54) | 176 |
+| THR 332 | May be repeated for credit. | 1 unit (default, p.54) | 176 |
+| THR 343 | Identical to ENG 343. | 1 unit (default, p.54) | 176 |
+| THR 345 | none printed | 1 unit (default, p.54) | 176 |
+| THR 346 | Prerequisite: THR 345. | 1 unit (default, p.54) | 176 |
+| THR 348 | Identical to Eng 348. Offered in Stratford-upon-Avon in Spring Term alternate years. Permission of the instructor is required. May be repeated for credit. | 1 unit (default, p.54) | 176 |
+| THR 349 | Prerequisite: 248 | 1 unit (default, p.54) | 176 |
+| THR 353 | none printed | 1 unit (default, p.54) | 176 |
+| THR 354 | none printed | 1 unit (default, p.54) | 176 |
+| THR 360 | none printed | 1 unit (default, p.54) | 176 |
+| THR 370 | none printed | 1 unit (Directed Study 370, p.54) | 176 |
+| THR 425 | Prerequisite: THR 125. | 1 unit (default, p.54) | 176 |
+| THR 457 | Prerequisites: Senior major status and consent of adviser. | 1 unit (default, p.54) | 177 |
+| THR 471 | Prerequisite: Senior major standing. | 1 unit (default, p.54) | 177 |
+| THR 499 | none printed | 1 unit (default, p.54) | 177 |
+| THS 471 | Required of majors; open to minors. | 1 unit (default, p.54) | 182 |

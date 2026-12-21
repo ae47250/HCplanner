@@ -344,3 +344,64 @@ taken for a minor has no stated purpose.
    elective pool as well.
 5. **PHI 351 is open to minors but is not required of them** (p.150). It is the only course in the pool whose
    prerequisite is the minor itself, so it cannot be used as an entry point.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| BUSN 212 | Identical to PHI 212. | 1 unit (default, p.54) | 70 |
+| CLA 226 | Identical to Phi 226. | 1 unit (default, p.54) | 77 |
+| CS 263 | Prerequisite: Sophomore standing. Identical to ENGR 263 and PHI 263. | 1 unit (default, p.54) | 85 |
+| ECO 234 | Identical to PHI 234. | 1 unit (default, p.54) | 90 |
+| ENGR 263 | Prerequisite: Sophomore standing. Identical to ENGR 263 and PHI 263. | 1 unit (default, p.54) | 100 |
+| NUR 310 | Prerequisite: Permission of instructor. | 1 unit (default, p.54) | 147 |
+| NUR 462 | Prerequisite: Admission to the post-licensure BSN program | 1 unit (default, p.54) | 147 |
+| PHI 160 | none printed | 1 unit (default, p.54) | 148 |
+| PHI 161 | none printed | 1 unit (default, p.54) | 148 |
+| PHI 163 | none printed | 1 unit (default, p.54) | 148 |
+| PHI 164 | none printed | 1 unit (default, p.54) | 148 |
+| PHI 165 | none printed | 1 unit (default, p.54) | 148 |
+| PHI 166 | none printed | 1 unit (default, p.54) | 148 |
+| PHI 167 | none printed | 1 unit (default, p.54) | 148 |
+| PHI 171 | none printed | 1 unit (default, p.54) | 148 |
+| PHI 202 | no course entry in the 2026-27 catalogue | | |
+| PHI 211 | Offered alternate years. | 1 unit (default, p.54) | 148 |
+| PHI 212 | Identical to BUSN 212. | 1 unit (default, p.54) | 148 |
+| PHI 213 | Prerequisite: sophomore standing. | 1 unit (default, p.54) | 149 |
+| PHI 214 | none printed | 1 unit (default, p.54) | 149 |
+| PHI 222 | none printed | 1 unit (default, p.54) | 149 |
+| PHI 223 | none printed | 1 unit (default, p.54) | 149 |
+| PHI 224 | Prerequisite: Sophomore standing or 100-level philosophy course. | 1 unit (default, p.54) | 149 |
+| PHI 225 | Prerequisite: Sophomore standing or above or a 100- level Philosophy course. | 1 unit (default, p.54) | 149 |
+| PHI 226 | Identical to CLA 226. | 1 unit (default, p.54) | 149 |
+| PHI 232 | Offered alternate years. | 1 unit (default, p.54) | 149 |
+| PHI 234 | none printed | 1 unit (default, p.54) | 149 |
+| PHI 236 | Identical to PLS 236. | 1 unit (default, p.54) | 149 |
+| PHI 237 | none printed | 1 unit (default, p.54) | 149 |
+| PHI 240 | no course entry in the 2026-27 catalogue | | |
+| PHI 242 | no course entry in the 2026-27 catalogue | | |
+| PHI 244 | Prerequisite: Sophomore standing or 100-level philosophy course. | 1 unit (default, p.54) | 149 |
+| PHI 246 | Prerequisite: Sophomore standing or 100-level philosophy course. | 1 unit (default, p.54) | 150 |
+| PHI 247 | no course entry in the 2026-27 catalogue | | |
+| PHI 251 | none printed | 1 unit (default, p.54) | 150 |
+| PHI 260 | none printed | 1 unit (default, p.54) | 150 |
+| PHI 263 | Prerequisite: Sophomore standing. Identical to ENGR 263 and PHI 263. | 1 unit (default, p.54) | 150 |
+| PHI 264 | none printed | 1 unit (default, p.54) | 150 |
+| PHI 307 | none printed | 0.50 unit (stated) | 150 |
+| PHI 321 | Prerequisite: Sophomore standing or above. | 1 unit (default, p.54) | 150 |
+| PHI 325 | none printed | 1 unit (default, p.54) | 150 |
+| PHI 338 | Prerequisite: PLS 115, 117, 118, or 161. Identical to PLS 235. | 1 unit (default, p.54) | 150 |
+| PHI 351 | Prerequisite: philosophy major or minor. May be taken junior or senior year. | 1 unit (default, p.54) | 150 |
+| PHI 357 | none printed | 1 unit (default, p.54) | 150 |
+| PHI 360 | none printed | 1 unit (default, p.54) | 150 |
+| PHI 370 | none printed | 1 unit (Directed Study 370, p.54) | 150 |
+| PHI 457 | none printed | 1 unit (default, p.54) | 151 |
+| PHI 471 | Prerequisite: Consent of instructor. | 1 unit (default, p.54) | 151 |
+| PLS 115 | no course entry in the 2026-27 catalogue | | |
+| PLS 117 | no course entry in the 2026-27 catalogue | | |
+| PLS 118 | none printed | 1 unit (default, p.54) | 153 |
+| PLS 235 | Identical to Phi 338. Prerequisite: a 100-level Political Science course except Pls 160. | 1 unit (default, p.54) | 155 |
+| PLS 236 | Identical to PHI 236. | 1 unit (default, p.54) | 155 |
+| PSY 202 | Prerequisite: 244. Not open to students with prior credit in Psy 346. | 1 unit (default, p.54) | 157 |

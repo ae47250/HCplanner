@@ -351,3 +351,65 @@ Identical in wording and effect to the Biochemistry minor's cap (p.65).
 6. **The CLA 226 Knowledge-designation contradiction affects this minor directly** (pp.37, 77): CLA 226 is an eligible line-3 course, the Core PP list includes it (p.37), and its own description says it satisfies **RP** Knowledge and the **PP** CCR (p.77). A planner must pick one, and the two lists are the catalogue contradicting itself. Flag for the registrar.
 7. **Cross-listing makes "is this a CLA course?" unanswerable from the catalogue** (pp.77-79): nine CLA courses are "Identical to" an ARTH, ANTH, PHI, COM or HIS course. A History major who took HIS 251 has taken CLA 251. Whether that satisfies line 2, and whether it then falls under the double-counting carve-out, is not resolvable here. See Ambiguity H.
 8. **The minor's placement in the text is under the Archaeology and History major** (p.76) but the college lists one "classics" minor (p.11). Confirm the official name and whether a Language and Literature major is barred from it.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| ANTH 228 | none printed | 1 unit (default, p.54) | 55 |
+| ARTH 225 | Identical to CLA225. | 1 unit (default, p.54) | 63 |
+| ARTH 339 | no course entry in the 2026-27 catalogue | | |
+| ARTH 343 | Offered alternate years. satisfies LA Knowledge in the Hanover Core. | 1 unit (default, p.54) | 63 |
+| CHE 323 | Prerequisite: CHE 222. | 1 unit (default, p.54) | 74 |
+| CLA 100 | Offered alternate years. | 1 unit (default, p.54) | 76 |
+| CLA 160 | none printed | 1 unit (default, p.54) | 76 |
+| CLA 162 | none printed | 1 unit (default, p.54) | 76 |
+| CLA 163 | Identical to Com 163. | 1 unit (default, p.54) | 76 |
+| CLA 171 | none printed | 1 unit (default, p.54) | 77 |
+| CLA 172 | none printed | 1 unit (default, p.54) | 77 |
+| CLA 173 | none printed | 1 unit (default, p.54) | 77 |
+| CLA 224 | Prerequisite: CLA 100 or permission of the instructor. May be repeated for credit with the permission of the instructor. | 1 unit (default, p.54) | 77 |
+| CLA 225 | Identical to ARTH225. | 1 unit (default, p.54) | 77 |
+| CLA 226 | Identical to Phi 226. | 1 unit (default, p.54) | 77 |
+| CLA 228 | Identical to ANTH 228. | 1 unit (default, p.54) | 78 |
+| CLA 234 | Course can be repeated for credit with the permission of the instructor. | 1 unit (default, p.54) | 78 |
+| CLA 251 | Identical to His 251. Offered every third year. | 1 unit (default, p.54) | 78 |
+| CLA 252 | Identical to His 252. Offered alternate years. | 1 unit (default, p.54) | 78 |
+| CLA 253 | Identical to His 253. Offered alternate years during Spring Term. | 1 unit (default, p.54) | 78 |
+| CLA 260 | none printed | 1 unit (default, p.54) | 78 |
+| CLA 307 | none printed | 0.50 unit (stated) | 78 |
+| CLA 345 | Prerequisite: Cla 225 or Cla 228 or Anth 228. This course may be repeated for credit with the permission of the instructor. | 1 unit (default, p.54) | 78 |
+| CLA 346 | none printed | 1 unit (default, p.54) | 78 |
+| CLA 351 | Offered every three years. Identical to His 351. | 1 unit (default, p.54) | 78 |
+| CLA 353 | This course may be repeated for credit with the permission of the instructor. | 1 unit (default, p.54) | 79 |
+| CLA 360 | none printed | 1 unit (default, p.54) | 79 |
+| CLA 366 | May be repeated for credit with permission of instructor. Offered alternate years. Identical to His 366. | 1 unit (default, p.54) | 79 |
+| CLA 370 | none printed | 1 unit (Directed Study 370, p.54) | 79 |
+| CLA 401 | none printed | 0.50 unit (stated) | 79 |
+| CLA 471 | none printed | 1 unit (default, p.54) | 79 |
+| CLA 499 | none printed | 1 unit (default, p.54) | 79 |
+| COM 163 | Identical to Cla 163. | 1 unit (default, p.54) | 80 |
+| GRE 115 | none printed | 1 unit (default, p.54) | 122 |
+| GRE 116 | Prerequisite: Gre 115. | 1 unit (default, p.54) | 122 |
+| GRE 217 | Prerequisite: Gre 116. | 1 unit (default, p.54) | 122 |
+| GRE 218 | Prerequisite: Gre 217. | 1 unit (default, p.54) | 122 |
+| GRE 323 | Course can be repeated for credit. Prerequisite: 218. | 1 unit (default, p.54) | 122 |
+| GRE 324 | Course can be repeated for credit. Prerequisite: 218. | 1 unit (default, p.54) | 123 |
+| GRE 360 | no course entry in the 2026-27 catalogue | | |
+| HIS 251 | Identical to CLA 251. Offered every third year. | 1 unit (default, p.54) | 129 |
+| HIS 252 | Identical to CLA 252. Offered alternate years. | 1 unit (default, p.54) | 129 |
+| HIS 253 | Identical to CLA 253. Offered alternate years during Spring Term. | 1 unit (default, p.54) | 129 |
+| HIS 330 | May be repeated for credit with permission of instructor. Offered alternate years. | 1 unit (default, p.54) | 130 |
+| HIS 351 | Offered every three years. Identical to CLA 351. | 1 unit (default, p.54) | 131 |
+| HIS 366 | May be repeated for credit with the permission of the instructor. Offered alternate years. Identical to CLA 366. | 1 unit (default, p.54) | 132 |
+| LAT 115 | none printed | 1 unit (default, p.54) | 137 |
+| LAT 116 | Prerequisite: LAT 115. | 1 unit (default, p.54) | 137 |
+| LAT 217 | Prerequisite: LAT 116. | 1 unit (default, p.54) | 137 |
+| LAT 218 | Prerequisite: LAT 217. | 1 unit (default, p.54) | 137 |
+| LAT 320 | Prerequisite: LAT 217. Offered every third year. | 1 unit (default, p.54) | 137 |
+| LAT 321 | Course can be repeated for credit. Prerequisite: LAT 218. | 1 unit (default, p.54) | 137 |
+| LAT 324 | Prerequisite: LAT 218. Course can be repeated for credit. | 1 unit (default, p.54) | 137 |
+| LAT 360 | none printed | 1 unit (default, p.54) | 138 |
+| PHI 226 | Identical to CLA 226. | 1 unit (default, p.54) | 149 |

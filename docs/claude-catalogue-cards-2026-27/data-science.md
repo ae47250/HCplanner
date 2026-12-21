@@ -152,3 +152,44 @@ It is an upper bound because DSCI 110 (SM + QL), CS 220/223 (SM) and MAT 121/122
 8. **The Computer Science minor is open to a Data Science major.** The minor is CS 220, CS 223 plus three more CS units at 200 level or above (p. 84); p. 12 requires "At least ... 3 courses for a minor must be unique". The DS major shares CS 220 and 223, and the other three can be CS 231, 315, 321 or similar, which the major does not use. [D07]
 9. **"Total of 13 courses"** is stated in courses, not units (p. 88), and every item is assumed 1.00. Two of the thirteen (DSCI 452, DSCI 471) state no unit, so each is 1 unit by the p. 54 default. [D09]
 10. **The narrative lists five professional skills** ("Writing computer code...", "Being curious and creative problem solvers", "Being effective collaborators", "Facing down challenges", "Communicating results in writing, in visuals, and in spoken form", pp. 87-88). These are aspirational programme outcomes, not requirements, and are tied to **no** course or assessment in the catalogue. A planner should not surface them as outcomes it can verify.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| CS 220 | none printed | 1 unit (default, p.54) | 85 |
+| CS 223 | Prerequisites: 220. | 1 unit (default, p.54) | 85 |
+| CS 229 | Not open to students with prior credit in 328. Prerequisite: 220. | 1 unit (default, p.54) | 85 |
+| CS 231 | Prerequisites: 220; | 1 unit (default, p.54) | 85 |
+| CS 233 | Prerequisite: 223. Offered alternate years. | 1 unit (default, p.54) | 85 |
+| CS 263 | Prerequisite: Sophomore standing. Identical to ENGR 263 and PHI 263. | 1 unit (default, p.54) | 85 |
+| CS 315 | Recommended by end of junior year. Prerequisites: 220 and one of Mat 243 or Mat 220. | 1 unit (default, p.54) | 85 |
+| CS 326 | Prerequisite: CS 223. Offered alternate years. | 1 unit (default, p.54) | 86 |
+| CS 328 | Not opent to students with prior credit in 229. | 1 unit (default, p.54) | 86 |
+| CS 340 | Prerequisite: 223 and 231. Offered alternate years. | 1 unit (default, p.54) | 86 |
+| CS 345 | Prerequisite: 223 and 231. Offered alternate years. | 1 unit (default, p.54) | 86 |
+| CS 362 | Prerequisites: CS 220; | 1 unit (default, p.54) | 86 |
+| CS 408 | Prerequisite: permission of the supervising instructor. 0.50 unit. | 0.50 unit (stated) | 87 |
+| CS 497 | Prerequisite: 461. 0.50 unit. | 0.50 unit (stated) | 87 |
+| DSCI 110 | Prerequisite: MAT 101 or MAT 113 or MAT 121 (or above), or placement at the Ready for Precalculus level (or above). | 1 unit (default, p.54) | 88 |
+| DSCI 451 | Prerequisite: Permission of instructor. | 1 unit (default, p.54) | 88 |
+| DSCI 452 | Prerequisite: Permission of instructor. | 1 unit (default, p.54) | 88 |
+| DSCI 471 | none printed | 1 unit (default, p.54) | 88 |
+| ECO 257 | Prerequisite: 113 or 114. | 1 unit (default, p.54) | 90 |
+| ENGR 408 | none printed | 0.50 unit (stated) | 102 |
+| ENGR 471 | none printed | 1 unit (default, p.54) | 103 |
+| MAT 101 | Not open to students with prior credit in MAT113 or MAT121 or above. | 0.50 unit (stated) | 139 |
+| MAT 113 | Prerequisite: MAT 101, placement at the Ready for Precalculus level, or concurrent enrollment in MAT 101. | 1 unit (default, p.54) | 139 |
+| MAT 121 | Prerequisite: MAT 113, or placement at the Ready for Calculus level. | 1 unit (default, p.54) | 139 |
+| MAT 122 | Prerequisite: 121 or equivalent college course, or placement via departmental placement test. | 1 unit (default, p.54) | 139 |
+| MAT 217 | none printed | 1 unit (default, p.54) | 139 |
+| MAT 220 | none printed | 1 unit (default, p.54) | 139 |
+| MAT 221 | Prerequisite: 122 or equivalent. | 1 unit (default, p.54) | 140 |
+| MAT 224 | Prerequisite: 121. | 1 unit (default, p.54) | 140 |
+| MAT 243 | Prerequisite MAT 101 MAT 113, MAT 121 (or above), or placement at the Ready for Precalculus level or above, or concurrent enrollment in MAT 101. | 1 unit (default, p.54) | 140 |
+| MAT 327 | Prerequisite: 122. | 1 unit (default, p.54) | 140 |
+| MAT 337 | Prerequisite: MAT 217 or MAT 327. | 1 unit (default, p.54) | 140 |
+| MAT 437 | Prerequisite: 327. Offered on demand. | 1 unit (default, p.54) | 141 |
+| PSY 217 | none printed | 1 unit (default, p.54) | 157 |

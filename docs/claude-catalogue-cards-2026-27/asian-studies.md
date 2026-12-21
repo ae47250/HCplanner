@@ -165,3 +165,27 @@ Practical consequences, which a planner should surface and which follow from the
 7. **This is the only program in my six sections with no open or petition alternative.** "Selected from among the following" (p. 64) is a closed seventeen, with no Special Topics escape. That is a point in its favour for machine-checkability and should be preserved, not softened.
 8. **Every valid plan satisfies the Core's CP Skills requirement**, because every plan contains at least one ARTH course and all four ARTH options carry CP (pp. 62–63). Worth showing the student.
 9. **The faculty list — "Carrell, M. Wu, X. Wu, Yoon" (p. 64)** — spans departments, consistent with a cross-department minor holding no courses of its own.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| ARTH 111 | none printed | 1 unit (default, p.54) | 62 |
+| ARTH 210 | Prerequisite: Sophomore standing or above. | 1 unit (default, p.54) | 62 |
+| ARTH 212 | none printed | 1 unit (default, p.54) | 62 |
+| ARTH 348 | none printed | 1 unit (default, p.54) | 63 |
+| HIS 266 | none printed | 1 unit (default, p.54) | 129 |
+| HIS 267 | none printed | 1 unit (default, p.54) | 130 |
+| HIS 362 | none printed | 1 unit (default, p.54) | 131 |
+| HIS 364 | Offered alternate years. | 1 unit (default, p.54) | 132 |
+| HIS 367 | Offered alternate years. | 1 unit (default, p.54) | 132 |
+| PHI 222 | none printed | 1 unit (default, p.54) | 149 |
+| PHI 240 | no course entry in the 2026-27 catalogue | | |
+| PHI 241 | no course entry in the 2026-27 catalogue | | |
+| PHI 242 | no course entry in the 2026-27 catalogue | | |
+| PHI 244 | Prerequisite: Sophomore standing or 100-level philosophy course. | 1 unit (default, p.54) | 149 |
+| PHI 246 | Prerequisite: Sophomore standing or 100-level philosophy course. | 1 unit (default, p.54) | 150 |
+| PHI 247 | no course entry in the 2026-27 catalogue | | |
+| PHI 322 | no course entry in the 2026-27 catalogue | | |

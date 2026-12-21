@@ -390,3 +390,35 @@ set has only SOC and THS among the electives = 2, invalid.
    one-shared-course rule (p. 114), a student holding another major that also uses these courses (e.g.
    Sociology, Theological Studies, Psychology) will hit the overlap cap quickly. A planner must apply
    the departmental cap, not just the college's 3-unique rule.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| ANTH 336 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 57 |
+| COM 323 | none printed | 1 unit (default, p.54) | 82 |
+| ENG 326 | none printed | 1 unit (default, p.54) | 106 |
+| ENG 332 | none printed | 1 unit (default, p.54) | 107 |
+| GEO 496 | none printed | 1 unit (default, p.54) | 118 |
+| GNDS 111 | none printed | 1 unit (default, p.54) | 115 |
+| GNDS 260 | none printed | 1 unit (default, p.54) | 115 |
+| GNDS 360 | none printed | 1 unit (default, p.54) | 115 |
+| GNDS 370 | none printed | 1 unit (Directed Study 370, p.54) | 115 |
+| GNDS 471 | none printed | 1 unit (default, p.54) | 115 |
+| GNDS 496 | no course entry in the 2026-27 catalogue | | |
+| HIS 229 | none printed | 1 unit (default, p.54) | 128 |
+| HIS 255 | no course entry in the 2026-27 catalogue | | |
+| PHI 211 | Offered alternate years. | 1 unit (default, p.54) | 148 |
+| PLS 225 | none printed | 1 unit (default, p.54) | 154 |
+| PSY 233 | Addresses societal expectations for women and men, empirical research that supports or fails to support common beliefs about differences between the sexes, and the relationship between gender and many traditional issues in psychology (e.g., parenting, achievement and romantic relationships.) Prerequisite: Psy 111 or GndS 111. | 1 unit (default, p.54) | 158 |
+| PSY 336 | Prerequisite: PSY 220 or other research methods course. | 1 unit (default, p.54) | 159 |
+| SOC 225 | no course entry in the 2026-27 catalogue | | |
+| SOC 228 | Prerequisite: SOC 164 or GNDS 111. | 1 unit (default, p.54) | 161 |
+| SOC 348 | Prerequisites: SOC 164. | 1 unit (default, p.54) | 162 |
+| SPA 329 | no course entry in the 2026-27 catalogue | | |
+| SPA 429 | none printed | 1 unit (default, p.54) | 115 |
+| THS 227 | none printed | 1 unit (default, p.54) | 179 |
+| THS 321 | none printed | 1 unit (default, p.54) | 181 |
+| THS 326 | One previous THS course and sophomore standing. | 1 unit (default, p.54) | 181 |

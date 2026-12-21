@@ -258,3 +258,32 @@ Within those, the research-methods option expands to five (ANTH 325, ECO 257, HI
 - **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** International Studies is listed as its own minor, so nothing makes it the PLS discipline; the 3-unique-courses rule applies as written. Evidence: Minors list includes "international studies" (p.11); "A student may not elect a minor in the discipline in which he or she is majoring." (p.12); "3 courses for a minor must be unique" (p.12) [Q095]
 5. **Three of the minor's slots (line 2) are departmentally approved and unvalidatable**, plus the second halves of items (2) and (3) if chosen. On a 5-course minor that can be three unvalidatable courses out of five.
 6. **INS 161's "can count as an elective for an International Studies major"** (p. 133) is written about the major. Whether it reaches the minor's line 2 is unstated; do not assume it.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| ANTH 162 | none printed | 1 unit (default, p.54) | 55 |
+| ANTH 223 | Offered during Spring Term only. Identical to ANTH223/ARTH223/SOC223. Not open to students with prior credit in these cross-listed courses. | 1 unit (default, p.54) | 55 |
+| ANTH 233 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 55 |
+| ANTH 238 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 55 |
+| ANTH 242 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 55 |
+| ANTH 243 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 56 |
+| ANTH 325 | Prerequisites: 162 and one additional anthropology course. Offered alternate years. | 1 unit (default, p.54) | 56 |
+| ECO 114 | none printed | 1 unit (default, p.54) | 89 |
+| ECO 257 | Prerequisite: 113 or 114. | 1 unit (default, p.54) | 90 |
+| ECO 333 | Prerequisite: 114. | 1 unit (default, p.54) | 90 |
+| ECO 337 | Prerequisite: 113 or 114. | 1 unit (default, p.54) | 90 |
+| HIS 264 | Offered alternate years. | 1 unit (default, p.54) | 129 |
+| HIS 372 | Intended for history majors in their junior year. | 1 unit (default, p.54) | 132 |
+| ID 370 | none printed | 1 unit (Directed Study 370, p.54) | 133 |
+| INS 161 | none printed | 1 unit (default, p.54) | 133 |
+| INS 261 | no course entry in the 2026-27 catalogue | | |
+| INS 357 | none printed | 1 unit (default, p.54) | 133 |
+| INS 370 | none printed | 1 unit (Directed Study 370, p.54) | 133 |
+| INS 461 | none printed | 1 unit (default, p.54) | 133 |
+| PLS 231 | Prerequisite: Prerequisite: a 100 evel Political Science course (except PLS 160) or | 1 unit (default, p.54) | 154 |
+| PLS 239 | none printed | 1 unit (default, p.54) | 155 |
+| SOC 320 | Prerequisites: SOC 164. | 1 unit (default, p.54) | 162 |

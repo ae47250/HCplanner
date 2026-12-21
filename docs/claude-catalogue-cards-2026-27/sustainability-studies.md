@@ -222,3 +222,52 @@ The catalogue does **not** count these outside the major total — "Total of 12-
 8. **Inconsistent code formatting throughout the lists**, which will break naive parsing: "SOC236/THS 236", "SOC238", "SUST457", "SOC 235/THS 235", and course numbers followed by a period rather than a space ("BIO 225. Entomology"). A planner's extraction must be tolerant of all of these.
 9. **BS variant:** none mentioned, so BA by default (p.10). Also note this is an interdisciplinary major with no home prefix — the self-designed interdisciplinary major rules at pp.10–11 do **not** apply to it, since it is a catalogued major, not a student proposal; a planner should not route students into the Curriculum Committee proposal process for it.
 10. **A student could satisfy line 3 and line 5 with overlapping intent but not overlapping courses.** BIO 462 is an option for the quantitative requirement (line 3) and is not on the electives list, so choosing it does not consume an elective. Conversely PLS 239 (line 3) is not on the electives list either, but PLS 213/321/359 are — a planner must not let PLS 239 double as an elective.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| ARTD 224 | none printed | 1 unit (default, p.54) | 59 |
+| BIO 161 | This class is open only to first-year students. | 1 unit (default, p.54) | 66 |
+| BIO 165 | Not open to students with prior credit in Bio 161 or equivalent. | 1 unit (default, p.54) | 66 |
+| BIO 185 | Prerequisite: BIO 161. | 1 unit (default, p.54) | 66 |
+| BIO 225 | Prerequisite: BIO 161 or BIO165. | 1 unit (default, p.54) | 66 |
+| BIO 227 | Prerequisite: BIO 161. | 1 unit (default, p.54) | 67 |
+| BIO 231 | Prerequisite: BIO 185. | 1 unit (default, p.54) | 67 |
+| BIO 234 | Prerequisite: BIO 161. | 1 unit (default, p.54) | 67 |
+| BIO 312 | Prerequisite: 231. | 1 unit (default, p.54) | 67 |
+| BIO 315 | Prerequisite: BIO 231. | 1 unit (default, p.54) | 67 |
+| BIO 462 | Prerequisite: Biology major and senior standing. | 1 unit (default, p.54) | 68 |
+| ECO 113 | none printed | 1 unit (default, p.54) | 89 |
+| ECO 114 | none printed | 1 unit (default, p.54) | 89 |
+| ECO 221 | Prerequisite: 113, 114, or 161. | 1 unit (default, p.54) | 89 |
+| ECO 224 | none printed | 1 unit (default, p.54) | 90 |
+| ECO 337 | Prerequisite: 113 or 114. | 1 unit (default, p.54) | 90 |
+| ENV 265 | none printed | 1 unit (default, p.54) | 110 |
+| GEO 222 | Not open to students with credit in GEO 221. | 1 unit (default, p.54) | 116 |
+| GEO 235 | Not open to students with prior credit in GEO 236. | 1 unit (default, p.54) | 116 |
+| GEO 334 | no course entry in the 2026-27 catalogue | | |
+| GEO 335 | Prerequisite: a 16X course. Not open to students with credit in GEO 334. Offered Fall Term alternate years. | 1 unit (default, p.54) | 117 |
+| GEO 336 | no course entry in the 2026-27 catalogue | | |
+| HIS 225 | Offered alternate years. | 1 unit (default, p.54) | 127 |
+| INS 161 | none printed | 1 unit (default, p.54) | 133 |
+| MAT 217 | none printed | 1 unit (default, p.54) | 139 |
+| PLS 160 | none printed | 1 unit (default, p.54) | 153 |
+| PLS 213 | Prerequisite: a 100-level Political Science course except Pls 160. | 1 unit (default, p.54) | 154 |
+| PLS 239 | none printed | 1 unit (default, p.54) | 155 |
+| PLS 321 | Prerequisite: any 100-level Political Science course except 160. Offered in alternate years. | 1 unit (default, p.54) | 155 |
+| PLS 359 | Prerequisites: a 100-level Political Science course except Pls 160 or a sociology gateway course. Identical to SOC 359. Alternate Fall Terms. | 1 unit (default, p.54) | 156 |
+| PSY 217 | none printed | 1 unit (default, p.54) | 157 |
+| SJ 161 | Prerequisite: permission of instructor. | 1 unit (default, p.54) | 167 |
+| SOC 164 | none printed | 1 unit (default, p.54) | 161 |
+| SOC 217 | Prerequisites: SOC 164. | 1 unit (default, p.54) | 161 |
+| SOC 231 | Prerequisite: SOC 164. | 1 unit (default, p.54) | 161 |
+| SOC 235 | Prerequisite: Sophomore standing. Identical to THS 235. | 1 unit (default, p.54) | 161 |
+| SOC 236 | Prerequisite: Sophomore standing. Identical to THS 236. | 1 unit (default, p.54) | 161 |
+| SOC 238 | none printed | 1 unit (default, p.54) | 162 |
+| SOC 338 | Prerequisites: SOC 164. | 1 unit (default, p.54) | 162 |
+| THS 235 | Prerequisite: Sophomore standing. Identical to SOC 235. | 1 unit (default, p.54) | 180 |
+| THS 236 | Prerequisite: Sophomore standing. Identical to SOC 236. | 1 unit (default, p.54) | 180 |
+| THS 237 | none printed | 1 unit (default, p.54) | 180 |

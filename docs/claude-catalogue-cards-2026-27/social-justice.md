@@ -547,3 +547,130 @@ Note the **WL requirement is a 2-course sequence (2 units)** (p.28) and every SP
 4. **Half-unit trap: SPA 307 (.50 unit)** — see ambiguity J.
 5. **The requirement sentence gives bare numbers** — "319 or 320; five additional Spanish courses above 116" — with the prefix only implied by the word "Spanish". Same parsing problem as the major.
 6. **Both minors in this department's orbit encourage off-campus study** (p.168) while the college requires 50 percent of minor courses at Hanover (p.11), and SPA 229, 357 and 457 are all off-campus (pp.169–170). With only six counting courses, **three off-campus Spanish courses would breach the 50 percent rule.** A planner should cap off-campus Spanish at three for a minor (and at four for the nine-course major).
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| ANTH 162 | none printed | 1 unit (default, p.54) | 55 |
+| ANTH 222 | Prerequisite: ANTH 162 or a sociology gateway course. Identical to SOC 222. | 1 unit (default, p.54) | 55 |
+| ANTH 228 | none printed | 1 unit (default, p.54) | 55 |
+| ANTH 232 | no course entry in the 2026-27 catalogue | | |
+| ANTH 233 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 55 |
+| ANTH 238 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 55 |
+| ANTH 242 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 55 |
+| ANTH 243 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 56 |
+| ANTH 259 | Prerequisite: 162 or a sociology gateway course. Identical to Soc 259. | 1 unit (default, p.54) | 56 |
+| ANTH 311 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 56 |
+| ANTH 325 | Prerequisites: 162 and one additional anthropology course. Offered alternate years. | 1 unit (default, p.54) | 56 |
+| ANTH 334 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 57 |
+| ANTH 336 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 57 |
+| BUSN 328 | This course is open to all students. Offered in Spring Term. | 1 unit (default, p.54) | 71 |
+| BUSN 333 | Prerequisite: BUSN 211. | 1 unit (default, p.54) | 72 |
+| BUSN 357 | Prerequisite: 2.50 GPA or higher career GPA at the end of the fall term of a Business Scholar’s junior year. | 1 unit (default, p.54) | 72 |
+| COM 161 | none printed | 1 unit (default, p.54) | 80 |
+| COM 323 | none printed | 1 unit (default, p.54) | 82 |
+| COM 325 | Not open to students with prior credit in COM 326. | 1 unit (default, p.54) | 82 |
+| COM 346 | none printed | 1 unit (default, p.54) | 83 |
+| COM 350 | Not open to students with prior credit in COM349. | 1 unit (default, p.54) | 83 |
+| ECO 161 | none printed | 1 unit (default, p.54) | 89 |
+| ECO 221 | Prerequisite: 113, 114, or 161. | 1 unit (default, p.54) | 89 |
+| ECO 223 | Prerequisites: Eco 113 or Eco 114 or Eco 161. | 1 unit (default, p.54) | 89 |
+| EDU 221 | none printed | 1 unit (default, p.54) | 95 |
+| EDU 231 | none printed | 1 unit (default, p.54) | 95 |
+| EDU 240 | none printed | 1 unit (default, p.54) | 95 |
+| EDU 254 | none printed | 1 unit (default, p.54) | 95 |
+| EDU 310 | none printed | 1 unit (default, p.54) | 96 |
+| EDU 312 | none printed | 1 unit (default, p.54) | 96 |
+| EDU 455 | Prerequisites: 3.0 Major GPA and permission of instructor. | 4 unit (stated) | 98 |
+| EDU 456 | Prerequisites: 3.0 Major GPA and permission of instructor. | 4 unit (stated) | 98 |
+| ENG 182 | none printed | 1 unit (default, p.54) | 104 |
+| ENG 183 | none printed | 1 unit (default, p.54) | 104 |
+| ENG 325 | Offered alternate years. | 1 unit (default, p.54) | 106 |
+| ENG 332 | none printed | 1 unit (default, p.54) | 107 |
+| FRE 161 | none printed | 1 unit (default, p.54) | 112 |
+| GER 241 | Prerequisite: GER 218. | 1 unit (default, p.54) | 120 |
+| GER 244 | Prerequisite: GER 218. | 1 unit (default, p.54) | 120 |
+| GER 245 | Offered with rotating topics examining the boundaries (and the crossing of boundaries) in language, culture, genre, gender, race, class and/or societies in literary works from the German-speaking world. Prerequisite: | 1 unit (default, p.54) | 120 |
+| GER 341 | none printed | 1 unit (default, p.54) | 31 |
+| GER 344 | none printed | 1 unit (default, p.54) | 31 |
+| GER 345 | none printed | 1 unit (default, p.54) | 31 |
+| GNDS 111 | none printed | 1 unit (default, p.54) | 115 |
+| HIS 173 | none printed | 1 unit (default, p.54) | 127 |
+| HIS 219 | none printed | 1 unit (default, p.54) | 127 |
+| HIS 223 | Offered alternate years. | 1 unit (default, p.54) | 127 |
+| HIS 229 | none printed | 1 unit (default, p.54) | 128 |
+| HIS 232 | May be repeated for credit with the permission of the instructor. | 1 unit (default, p.54) | 128 |
+| HIS 348 | Offered alternate years. | 1 unit (default, p.54) | 131 |
+| HIS 349 | Offered alternate years. | 1 unit (default, p.54) | 131 |
+| HIS 361 | no course entry in the 2026-27 catalogue | | |
+| INS 161 | none printed | 1 unit (default, p.54) | 133 |
+| PHI 211 | Offered alternate years. | 1 unit (default, p.54) | 148 |
+| PHI 237 | none printed | 1 unit (default, p.54) | 149 |
+| PHI 264 | none printed | 1 unit (default, p.54) | 150 |
+| PLS 225 | none printed | 1 unit (default, p.54) | 154 |
+| PLS 226 | Prerequisite: a 100-level Political Science course except PLS 160. Offered in alternate years. | 1 unit (default, p.54) | 154 |
+| PLS 232 | Prerequisite: a 100-level Political Science course except Pls 160. | 1 unit (default, p.54) | 154 |
+| PSY 244 | Prerequisite: 111. | 1 unit (default, p.54) | 158 |
+| PSY 346 | Prerequisites: 220 or KIP 341. | 1 unit (default, p.54) | 159 |
+| SJ 160 | no course entry in the 2026-27 catalogue | | |
+| SJ 161 | Prerequisite: permission of instructor. | 1 unit (default, p.54) | 167 |
+| SJ 257 | Permission of instructor. | 1 unit (default, p.54) | 167 |
+| SJ 402 | no course entry in the 2026-27 catalogue | | |
+| SJ 403 | no course entry in the 2026-27 catalogue | | |
+| SJ 412 | Permission of instructor. | 1 unit (default, p.54) | 167 |
+| SOC 216 | Prerequisites: SOC 164. | 1 unit (default, p.54) | 161 |
+| SOC 228 | Prerequisite: SOC 164 or GNDS 111. | 1 unit (default, p.54) | 161 |
+| SOC 229 | no course entry in the 2026-27 catalogue | | |
+| SOC 235 | Prerequisite: Sophomore standing. Identical to THS 235. | 1 unit (default, p.54) | 161 |
+| SOC 236 | Prerequisite: Sophomore standing. Identical to THS 236. | 1 unit (default, p.54) | 161 |
+| SOC 237 | Prerequisite: SOC 164. | 1 unit (default, p.54) | 161 |
+| SOC 238 | none printed | 1 unit (default, p.54) | 162 |
+| SOC 241 | none printed | 1 unit (default, p.54) | 162 |
+| SOC 318 | Prerequisite: Either SOC 164 or ANTH 162. | 1 unit (default, p.54) | 162 |
+| SOC 328 | Prerequisites: SOC 164. | 1 unit (default, p.54) | 162 |
+| SOC 336 | Prerequisites: SOC 164. | 1 unit (default, p.54) | 162 |
+| SOC 338 | Prerequisites: SOC 164. | 1 unit (default, p.54) | 162 |
+| SOC 348 | Prerequisites: SOC 164. | 1 unit (default, p.54) | 162 |
+| SPA 115 | none printed | 1 unit (default, p.54) | 168 |
+| SPA 116 | Prerequisite: SPA 115 or placement into 116. | 1 unit (default, p.54) | 168 |
+| SPA 160 | none printed | 1 unit (default, p.54) | 168 |
+| SPA 217 | Prerequisite: SPA 116 or placement into 217. | 1 unit (default, p.54) | 168 |
+| SPA 219 | Prerequisite: SPA 217 or placement into 219. Not open to students with prior credit in SPA 227 or 228. | 1 unit (default, p.54) | 168 |
+| SPA 227 | no course entry in the 2026-27 catalogue | | |
+| SPA 228 | Prerequisite: SPA 219 or placement above 219 or permission of the instructor. | 1 unit (default, p.54) | 168 |
+| SPA 229 | Prerequisite: SPA 219 or placement above 219 and permission of the instructor. May be repeated once for credit if the two courses differ significantly in content and location. Offered spring term. | 1 unit (default, p.54) | 169 |
+| SPA 230 | Prerequisite: SPA 227 or 228 or permission of instructor. Offered alternate years. | 1 unit (default, p.54) | 169 |
+| SPA 231 | Prerequisite: SPA 227 or 228 or permission of instructor. | 1 unit (default, p.54) | 169 |
+| SPA 233 | Prerequisite: SPA 219 or permission of instructor. | 1 unit (default, p.54) | 169 |
+| SPA 260 | Prerequisite: SPA 219. | 1 unit (default, p.54) | 169 |
+| SPA 307 | none printed | .50 unit (stated) | 169 |
+| SPA 319 | Prerequisite: SPA 227 or 228. | 1 unit (default, p.54) | 169 |
+| SPA 320 | Prerequisite: SPA 227, 228, 230 or 231. | 1 unit (default, p.54) | 169 |
+| SPA 321 | Prerequisite: SPA 320. | 1 unit (default, p.54) | 169 |
+| SPA 330 | Prerequisites: Spa 320. Not open to students with prior credit in 430. | 1 unit (default, p.54) | 169 |
+| SPA 331 | Prerequisite: SPA 320. Not open to students with prior credit in 431. | 1 unit (default, p.54) | 169 |
+| SPA 336 | Prerequisite: SPA 320. Not open to students with prior credit in 436. | 1 unit (default, p.54) | 170 |
+| SPA 337 | May be repeated for credit with permission of instructor. | 1 unit (default, p.54) | 170 |
+| SPA 357 | none printed | 1 unit (default, p.54) | 170 |
+| SPA 360 | none printed | 1 unit (default, p.54) | 170 |
+| SPA 370 | none printed | 1 unit (Directed Study 370, p.54) | 170 |
+| SPA 430 | none printed | 1 unit (default, p.54) | 32 |
+| SPA 431 | none printed | 1 unit (default, p.54) | 32 |
+| SPA 436 | none printed | 1 unit (default, p.54) | 32 |
+| SPA 457 | none printed | 1 unit (default, p.54) | 170 |
+| SPA 471 | none printed | 1 unit (default, p.54) | 170 |
+| THR 217 | none printed | 1 unit (default, p.54) | 174 |
+| THR 307 | none printed | 0.50 unit (stated) | 175 |
+| THR 353 | none printed | 1 unit (default, p.54) | 176 |
+| THS 111 | It is taught during Spring Term and may include off-campus travel. | 1 unit (default, p.54) | 177 |
+| THS 222 | none printed | 1 unit (default, p.54) | 178 |
+| THS 228 | none printed | 1 unit (default, p.54) | 179 |
+| THS 235 | Prerequisite: Sophomore standing. Identical to SOC 235. | 1 unit (default, p.54) | 180 |
+| THS 236 | Prerequisite: Sophomore standing. Identical to SOC 236. | 1 unit (default, p.54) | 180 |
+| THS 239 | none printed | 1 unit (default, p.54) | 180 |
+| THS 307 | none printed | 0.50 unit (stated) | 181 |
+| THS 325 | Offered alternate years. | 1 unit (default, p.54) | 181 |
+| THS 331 | none printed | 1 unit (default, p.54) | 181 |

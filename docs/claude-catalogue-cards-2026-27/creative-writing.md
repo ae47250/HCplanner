@@ -145,3 +145,27 @@ Upper bound because several of the minor's courses are stated to satisfy Core sl
 6. **COM 251 is not in any Core list; ENG 251 is** (LA p. 31, W1 p. 43). If the cross-listed pair is genuinely one course, the Core credit should follow it under either prefix, but the Core lists name only the ENG form. A student registering as COM 251 may be denied the W1 credit. Unresolved in the text.
 7. **The minor's GPA rule has no department to attach to.** "including all courses in the department of the minor" (p. 12) is meaningless for a minor spanning three departments; a registrar must decide whether all ENG, COM and THR courses the student has taken enter the calculation, or only the five counted.
 8. **Creative writing IS on the official minor list** (p. 11), so unlike education studies this program's existence is internally consistent.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| COM 246 | none printed | 1 unit (default, p.54) | 81 |
+| COM 251 | Identical to Eng 251. | 1 unit (default, p.54) | 82 |
+| CS 408 | Prerequisite: permission of the supervising instructor. 0.50 unit. | 0.50 unit (stated) | 87 |
+| CS 497 | Prerequisite: 461. 0.50 unit. | 0.50 unit (stated) | 87 |
+| ENG 161 | no course entry in the 2026-27 catalogue | | |
+| ENG 251 | Identical to Com 251. | 1 unit (default, p.54) | 106 |
+| ENG 252 | Not open to students with prior credit in ENG 352. | 1 unit (default, p.54) | 106 |
+| ENG 253 | Prerequisite: ENG 252. | 1 unit (default, p.54) | 106 |
+| ENG 321 | none printed | 1 unit (default, p.54) | 106 |
+| ENG 322 | none printed | 1 unit (default, p.54) | 106 |
+| ENG 336 | Offered alternate years. | 1 unit (default, p.54) | 107 |
+| ENG 343 | Identical to THR 343. | 1 unit (default, p.54) | 107 |
+| ENG 355 | Prerequisite: ENG 252 or ENG 352. May be repeated for additional credit, with permission of the instructor. | 1 unit (default, p.54) | 107 |
+| ENG 358 | May be repeated for credit with permission of instructor. | 1 unit (default, p.54) | 107 |
+| THR 343 | Identical to ENG 343. | 1 unit (default, p.54) | 176 |
+| THR 345 | none printed | 1 unit (default, p.54) | 176 |
+| THR 346 | Prerequisite: THR 345. | 1 unit (default, p.54) | 176 |

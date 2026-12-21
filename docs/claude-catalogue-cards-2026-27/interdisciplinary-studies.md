@@ -54,3 +54,18 @@ A course-planning tool must show a student **nothing** for "Interdisciplinary St
 3. **ID 101 is a trap for unit arithmetic**: 0.25 unit, mandatory pass/fail, instructor permission (p. 132). A planner that assumes one unit per course will overstate a student's progress toward the 35 units of p. 7.
 4. **ID 171 is the only ID course with a stated Core designation** (W1 ACE, p. 132; Core W1 list, p. 43) and is therefore the only one a planner should ever place in a Core slot.
 5. **Page-sharing artifacts in this file.** The file opens mid-sentence inside the History course list on p. 132 (HIS 364, 365, 366, 367, 370, 372, 457, 471) and closes with the International Studies section on p. 133. Neither belongs to Interdisciplinary Studies; both are adjudicated in `history.md` and `international-studies.md` respectively. The International Studies major and minor requirement text does appear in this file, but claiming it here would double-count it.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| HIS 364 | Offered alternate years. | 1 unit (default, p.54) | 132 |
+| ID 101 | Must be taken Pass/Fail. Prerequisite: Permission of Instructor | 0.25 unit (stated) | 132 |
+| ID 160 | no course entry in the 2026-27 catalogue | | |
+| ID 171 | none printed | 1 unit (default, p.54) | 132 |
+| ID 260 | no course entry in the 2026-27 catalogue | | |
+| ID 307 | none printed | .50 unit (stated) | 132 |
+| ID 360 | no course entry in the 2026-27 catalogue | | |
+| ID 370 | none printed | 1 unit (Directed Study 370, p.54) | 133 |

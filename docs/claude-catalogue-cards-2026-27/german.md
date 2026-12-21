@@ -546,3 +546,55 @@ errors and the unreviewed "[AS…]" editing markers). In addition:
    Page 118 says the credit "will satisfy the World Language and Culture requirement (CCR)" but says
    nothing about the major or minor count. This is the one unresolved point that is *more* consequential
    for the minor than the major, because a single course is 20 percent of it.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| FRE 457 | none printed | 1 unit (default, p.54) | 114 |
+| GEO 357 | none printed | 1 unit (default, p.54) | 118 |
+| GEO 457 | Prerequisite: Permission of instructor. | 1 unit (default, p.54) | 118 |
+| GER 115 | none printed | 1 unit (default, p.54) | 119 |
+| GER 116 | Prerequisite: GER 115 or placement into 116. | 1 unit (default, p.54) | 119 |
+| GER 201 | Prerequisite: GER 116 or permission of instructor. May be repeated for up to 1 unit. 0.25 credit. | 1 unit (default, p.54) | 119 |
+| GER 217 | Prerequisite: GER 116 or placement into 217. | 1 unit (default, p.54) | 119 |
+| GER 218 | Prerequisite: GER 217 or placement into 218. | 1 unit (default, p.54) | 119 |
+| GER 222 | none printed | 1 unit (default, p.54) | 119 |
+| GER 223 | Prerequisite: GER 218. May be repeated for credit with permission of instructor. | 1 unit (default, p.54) | 119 |
+| GER 226 | Offered spring term. Prerequisite: GER 218. May be repeated for credit with permission of instructor. | 1 unit (default, p.54) | 119 |
+| GER 227 | no course entry in the 2026-27 catalogue | | |
+| GER 228 | Prerequisite: 218. May be repeated for credit with permission of instructor. | 1 unit (default, p.54) | 119 |
+| GER 241 | Prerequisite: GER 218. | 1 unit (default, p.54) | 120 |
+| GER 243 | Offered with rotating topics on literature, music, [AS1.1]philosophy, politics, science, technology and more. | 1 unit (default, p.54) | 120 |
+| GER 244 | Prerequisite: GER 218. | 1 unit (default, p.54) | 120 |
+| GER 245 | Offered with rotating topics examining the boundaries (and the crossing of boundaries) in language, culture, genre, gender, race, class and/or societies in literary works from the German-speaking world. Prerequisite: | 1 unit (default, p.54) | 120 |
+| GER 248 | Prerequisite: | 1 unit (default, p.54) | 120 |
+| GER 260 | none printed | 1 unit (default, p.54) | 120 |
+| GER 301 | Prerequisite: GER 218 or permission of the instructor. May be repeated one time for a total of 1.0 unit. 0.50 unit. | 0.50 unit (stated) | 120 |
+| GER 307 | none printed | 0.5 unit (Directed Study 307, p.54) | 120 |
+| GER 321 | no course entry in the 2026-27 catalogue | | |
+| GER 322 | Students cannot receive credit for both 222 and 322. Prerequisite 218. | 1 unit (default, p.54) | 120 |
+| GER 323 | none printed | 1 unit (default, p.54) | 45 |
+| GER 326 | Offered spring term. Prerequisite: GER 218 and at least one more upper-division courses at the 200-level. May be repeated for credit with permission of instructor. | 1 unit (default, p.54) | 121 |
+| GER 328 | Prerequisite: GER 218 and at least one more upper-division course at the 200-level above 218 May be repeated for credit with permission of instructor. | 1 unit (default, p.54) | 121 |
+| GER 341 | none printed | 1 unit (default, p.54) | 31 |
+| GER 343 | none printed | 1 unit (default, p.54) | 47 |
+| GER 344 | none printed | 1 unit (default, p.54) | 31 |
+| GER 345 | none printed | 1 unit (default, p.54) | 31 |
+| GER 348 | none printed | 1 unit (default, p.54) | 45 |
+| GER 357 | none printed | 1 unit (default, p.54) | 122 |
+| GER 360 | none printed | 1 unit (default, p.54) | 122 |
+| GER 370 | none printed | 1 unit (Directed Study 370, p.54) | 122 |
+| GER 457 | no course entry in the 2026-27 catalogue | | |
+| GER 471 | none printed | 1 unit (default, p.54) | 122 |
+| HIS 327 | no course entry in the 2026-27 catalogue | | |
+| HIS 349 | Offered alternate years. | 1 unit (default, p.54) | 131 |
+| HIS 354 | none printed | 1 unit (default, p.54) | 131 |
+| HIS 355 | none printed | 1 unit (default, p.54) | 131 |
+| MUS 232 | Prerequisite: 231. | 1 unit (default, p.54) | 143 |
+| PHI 163 | none printed | 1 unit (default, p.54) | 148 |
+| PHI 224 | Prerequisite: Sophomore standing or 100-level philosophy course. | 1 unit (default, p.54) | 149 |
+| PHI 246 | Prerequisite: Sophomore standing or 100-level philosophy course. | 1 unit (default, p.54) | 150 |
+| PHI 325 | none printed | 1 unit (default, p.54) | 150 |

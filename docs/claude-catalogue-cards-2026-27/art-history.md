@@ -282,3 +282,55 @@ Type: **open within the ARTH prefix**. The catalogue states no exclusion of any 
 4. **ARTH 362 is required in the major and optional in the minor** (p. 61). A student who switches from the major to the minor keeps the credit; one who switches the other way may find 362 only in alternate years (p. 63).
 5. **No half-unit exposure.** Unlike ANTH (307, 309 at 0.50) and ARTD (307, 402 at 0.50), no ARTH course in pp. 62–64 states a fractional unit value, so "5 courses" and "5.0 units" coincide. This is worth stating positively, because it is the exception across my six sections rather than the rule.
 6. **ARTH 213 / ARTD 213 collision** (pp. 58, 62) applies here too: an ARTH minor counting "213" must mean Art for Death and Afterlife, not Illustration I.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| ANTH 223 | Offered during Spring Term only. Identical to ANTH223/ARTH223/SOC223. Not open to students with prior credit in these cross-listed courses. | 1 unit (default, p.54) | 55 |
+| ANTH 357 | Prerequisite: permission of the anthropology faculty. | 1 unit (default, p.54) | 57 |
+| ARTD 126 | none printed | 1 unit (default, p.54) | 58 |
+| ARTD 171 | none printed | 1 unit (default, p.54) | 58 |
+| ARTD 210 | Prerequisite: Sophomore standing or above or instructor permission. Identical to COM 210. | 1 unit (default, p.54) | 58 |
+| ARTD 213 | Prerequisite: Sophomore standing or above or instructor permission. | 1 unit (default, p.54) | 58 |
+| ARTD 224 | none printed | 1 unit (default, p.54) | 59 |
+| ARTD 226 | Prerequisite: ARTD 126. | 1 unit (default, p.54) | 59 |
+| ARTD 227 | Prerequisite: Sophomore standing or above or instructor permission. | 1 unit (default, p.54) | 59 |
+| ARTD 260 | none printed | 1 unit (default, p.54) | 59 |
+| ARTD 307 | none printed | 0.50 unit (stated) | 59 |
+| ARTD 310 | Prerequisite: ARTD 210. | 1 unit (default, p.54) | 60 |
+| ARTD 357 | none printed | 1 unit (default, p.54) | 60 |
+| ARTD 360 | none printed | 1 unit (default, p.54) | 60 |
+| ARTD 370 | none printed | 1 unit (Directed Study 370, p.54) | 60 |
+| ARTD 402 | none printed | 0.50 unit (stated) | 60 |
+| ARTD 410 | Prerequisite ARTD 310. | 1 unit (default, p.54) | 61 |
+| ARTD 457 | none printed | 1 unit (default, p.54) | 61 |
+| ARTD 471 | none printed | 1 unit (default, p.54) | 61 |
+| ARTH 111 | none printed | 1 unit (default, p.54) | 62 |
+| ARTH 112 | none printed | 1 unit (default, p.54) | 62 |
+| ARTH 171 | none printed | 1 unit (default, p.54) | 62 |
+| ARTH 210 | Prerequisite: Sophomore standing or above. | 1 unit (default, p.54) | 62 |
+| ARTH 212 | none printed | 1 unit (default, p.54) | 62 |
+| ARTH 213 | none printed | 1 unit (default, p.54) | 62 |
+| ARTH 214 | Prerequisite: Sophomore standing or above. | 1 unit (default, p.54) | 62 |
+| ARTH 223 | Offered during Spring Term only. Identical to ANTH223/ARTH223/SOC223. Not open to students with prior credit in these cross-listed courses. | 1 unit (default, p.54) | 62 |
+| ARTH 225 | Identical to CLA225. | 1 unit (default, p.54) | 63 |
+| ARTH 260 | none printed | 1 unit (default, p.54) | 63 |
+| ARTH 328 | none printed | 1 unit (default, p.54) | 63 |
+| ARTH 335 | none printed | 1 unit (default, p.54) | 63 |
+| ARTH 339 | no course entry in the 2026-27 catalogue | | |
+| ARTH 343 | Offered alternate years. satisfies LA Knowledge in the Hanover Core. | 1 unit (default, p.54) | 63 |
+| ARTH 344 | Offered alternate years. | 1 unit (default, p.54) | 63 |
+| ARTH 345 | Offered alternate years. | 1 unit (default, p.54) | 63 |
+| ARTH 348 | none printed | 1 unit (default, p.54) | 63 |
+| ARTH 357 | none printed | 1 unit (default, p.54) | 63 |
+| ARTH 360 | none printed | 1 unit (default, p.54) | 63 |
+| ARTH 362 | Prerequisite: ARTH 111 or ARTH 112. Offered alternate years. | 1 unit (default, p.54) | 63 |
+| ARTH 370 | none printed | 1 unit (Directed Study 370, p.54) | 63 |
+| ARTH 457 | none printed | 1 unit (default, p.54) | 64 |
+| ARTH 471 | none printed | 1 unit (default, p.54) | 64 |
+| CLA 225 | Identical to ARTH225. | 1 unit (default, p.54) | 77 |
+| CLA 345 | Prerequisite: Cla 225 or Cla 228 or Anth 228. This course may be repeated for credit with the permission of the instructor. | 1 unit (default, p.54) | 78 |
+| SOC 223 | no course entry in the 2026-27 catalogue | | |

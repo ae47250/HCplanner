@@ -1127,3 +1127,90 @@ None labelled. But **three of the six courses are outside the EDU prefix** (PSY 
 5. **EDU 403's co-requisite on student teaching (p. 98) blocks any Education major who does not pursue certification**, and EDU 330's co-requisite on EDU 315 (p. 97) blocks every Education Studies major. Two of the three Education majors therefore contain a required course that cannot be taken as the catalogue stands. This is the single most important class of defect for a course planner in this section, because it is invisible to any check that reads only the requirement sentences.
 6. **The Decision Point system imposes a 3.0 major GPA (p. 93), above the college's 2.00 (p. 8)**, plus three interviews and at least three Praxis exams, none of which is a course. Any planner that models only courses will understate what an education student must do.
 7. **Fourteen-week student-teaching courses worth 4 units (EDU 455, 456, 458, 459, p. 98) do not fit a 13-week Fall or Winter term (p. 7)**, and paired with EDU 403 they put 4.5 units in one term, above the 4.50 threshold at which "additional tuition charges" apply (p. 14).
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| BIO 161 | This class is open only to first-year students. | 1 unit (default, p.54) | 66 |
+| BIO 165 | Not open to students with prior credit in Bio 161 or equivalent. | 1 unit (default, p.54) | 66 |
+| ECO 223 | Prerequisites: Eco 113 or Eco 114 or Eco 161. | 1 unit (default, p.54) | 89 |
+| ECO 471 | Prerequisites: 213, 214, and 321. | 1 unit (default, p.54) | 90 |
+| EDU 100 | no course entry in the 2026-27 catalogue | | |
+| EDU 172 | none printed | 1 unit (default, p.54) | 94 |
+| EDU 203 | none printed | 0.50 unit (stated) | 94 |
+| EDU 206 | Prerequisites: 203 and admission to the EPP. 0.50 unit. | 0.50 unit (stated) | 94 |
+| EDU 207 | Prerequisites: 203 and admission to the EPP. 0.50 unit. | 0.50 unit (stated) | 94 |
+| EDU 213 | Prerequisite Mat 212. | 1 unit (default, p.54) | 95 |
+| EDU 221 | none printed | 1 unit (default, p.54) | 95 |
+| EDU 226 | Prerequisite: EDU 221. | 1 unit (default, p.54) | 95 |
+| EDU 231 | none printed | 1 unit (default, p.54) | 95 |
+| EDU 240 | none printed | 1 unit (default, p.54) | 95 |
+| EDU 241 | none printed | 1 unit (default, p.54) | 95 |
+| EDU 252 | No Prerequisite. | 1 unit (default, p.54) | 95 |
+| EDU 254 | none printed | 1 unit (default, p.54) | 95 |
+| EDU 255 | none printed | 1 unit (default, p.54) | 95 |
+| EDU 256 | none printed | 1 unit (default, p.54) | 95 |
+| EDU 302 | Prerequisite: Admission to the Program. | 1 unit (default, p.54) | 96 |
+| EDU 304 | Prerequisite: admission to the Program. | 1 unit (default, p.54) | 96 |
+| EDU 305 | Prerequisite: admission to the program. | 1 unit (default, p.54) | 96 |
+| EDU 308 | none printed | 0.50 unit (stated) | 96 |
+| EDU 310 | none printed | 1 unit (default, p.54) | 96 |
+| EDU 312 | none printed | 1 unit (default, p.54) | 96 |
+| EDU 314 | Prerequisite: Admission to the Program. | 1 unit (default, p.54) | 96 |
+| EDU 315 | Prerequisite: Admission to the Program. | 1 unit (default, p.54) | 96 |
+| EDU 330 | Clinical field experiences in the local schools will be designed to provide students with a broad overview of the educational system exploring and comparing the educational context at the elementary, junior high or high school levels. Prerequisite: EDU 221 and permission of instructor. | 1 unit (default, p.54) | 97 |
+| EDU 331 | no course entry in the 2026-27 catalogue | | |
+| EDU 332 | Prerequisite: EDU 315. | 1 unit (default, p.54) | 97 |
+| EDU 333 | Prerequisite: 315. | 1 unit (default, p.54) | 97 |
+| EDU 334 | Prerequisite: Admission to the EPP required. | 1 unit (default, p.54) | 97 |
+| EDU 335 | Prerequisite: 315. | 1 unit (default, p.54) | 97 |
+| EDU 336 | Prerequisite: 315. | 1 unit (default, p.54) | 97 |
+| EDU 337 | Prerequisite: 315. | 1 unit (default, p.54) | 97 |
+| EDU 338 | Prerequisite: 315. | 1 unit (default, p.54) | 97 |
+| EDU 340 | no course entry in the 2026-27 catalogue | | |
+| EDU 341 | Prerequisite: Admission to the EPP required. | 1 unit (default, p.54) | 97 |
+| EDU 403 | Prerequisites: 3.0 Major GPA and permission of instructor. 0.50 unit. | 0.50 unit (stated) | 98 |
+| EDU 440 | Prerequisite: EDU 340. | 1 unit (default, p.54) | 98 |
+| EDU 455 | Prerequisites: 3.0 Major GPA and permission of instructor. | 4 unit (stated) | 98 |
+| EDU 456 | Prerequisites: 3.0 Major GPA and permission of instructor. | 4 unit (stated) | 98 |
+| EDU 457 | none printed | 1 unit (default, p.54) | 98 |
+| EDU 458 | Prerequisites: 3.0 Major GPA and permission of instructor. | 4 unit (stated) | 98 |
+| EDU 459 | Prerequisites: 3.0 Major GPA and permission of instructor. | 4 unit (stated) | 98 |
+| EDU 461 | Prerequisite: senior major status. | 1 unit (default, p.54) | 98 |
+| EDU 471 | none printed | 1 unit (default, p.54) | 98 |
+| EDU 499 | none printed | 1 unit (default, p.54) | 98 |
+| HF 101 | none printed | 1 unit (default, p.54) | 124 |
+| HF 105 | none printed | 0.50 unit (stated) | 124 |
+| HIS 225 | Offered alternate years. | 1 unit (default, p.54) | 127 |
+| HIS 226 | Offered alternate Spring Terms. | 1 unit (default, p.54) | 127 |
+| HIS 227 | no course entry in the 2026-27 catalogue | | |
+| HIS 228 | no course entry in the 2026-27 catalogue | | |
+| HIS 229 | none printed | 1 unit (default, p.54) | 128 |
+| HIS 230 | Offered alternate years. | 1 unit (default, p.54) | 128 |
+| HIS 231 | Offered alternate years. | 1 unit (default, p.54) | 128 |
+| HIS 232 | May be repeated for credit with the permission of the instructor. | 1 unit (default, p.54) | 128 |
+| HIS 233 | no course entry in the 2026-27 catalogue | | |
+| HIS 234 | May be repeated for credit with permission of instructor. | 1 unit (default, p.54) | 128 |
+| HIS 330 | May be repeated for credit with permission of instructor. Offered alternate years. | 1 unit (default, p.54) | 130 |
+| HIS 333 | Offered alternate years. | 1 unit (default, p.54) | 130 |
+| HIS 334 | Offered alternate years. | 1 unit (default, p.54) | 130 |
+| HIS 335 | Offered alternate years. | 1 unit (default, p.54) | 130 |
+| HIS 336 | Offered alternate years. | 1 unit (default, p.54) | 130 |
+| HIS 337 | Offered alternate years. | 1 unit (default, p.54) | 130 |
+| MAT 212 | Prerequisite Partially satisfies the SM Knowledge in the Hanover Core. | 1 unit (default, p.54) | 139 |
+| MAT 213 | no course entry in the 2026-27 catalogue | | |
+| PLS 161 | none printed | 1 unit (default, p.54) | 153 |
+| PLS 213 | Prerequisite: a 100-level Political Science course except Pls 160. | 1 unit (default, p.54) | 154 |
+| PSY 111 | none printed | 1 unit (default, p.54) | 157 |
+| PSY 162 | Prerequisite: Any one of PSY111, BIO161, BIO165, KIP161 or permission of instructor. | 1 unit (default, p.54) | 157 |
+| PSY 231 | Prerequisite: 111. | 1 unit (default, p.54) | 157 |
+| PSY 233 | Addresses societal expectations for women and men, empirical research that supports or fails to support common beliefs about differences between the sexes, and the relationship between gender and many traditional issues in psychology (e.g., parenting, achievement and romantic relationships.) Prerequisite: Psy 111 or GndS 111. | 1 unit (default, p.54) | 158 |
+| PSY 244 | Prerequisite: 111. | 1 unit (default, p.54) | 158 |
+| PSY 247 | Prerequisite: 111. Not open to students with prior credit in PSY 244, PSY 202 or PSY 346. | 1 unit (default, p.54) | 158 |
+| PSY 347 | Prerequisite: PSY 220 or other research methods course. | 1 unit (default, p.54) | 159 |
+| SOC 164 | none printed | 1 unit (default, p.54) | 161 |
+| SOC 228 | Prerequisite: SOC 164 or GNDS 111. | 1 unit (default, p.54) | 161 |
+| SOC 318 | Prerequisite: Either SOC 164 or ANTH 162. | 1 unit (default, p.54) | 162 |

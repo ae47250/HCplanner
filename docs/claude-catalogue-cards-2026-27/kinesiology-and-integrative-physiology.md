@@ -334,3 +334,47 @@ minor
 3. **The minor cannot be combined with the HMS major** under p. 12's 3-unique-courses rule; see blocking_conditions. It also cannot be held by a KIP major (p. 12).
 4. **"One unit" is stated in units**, so a 0.50-unit KIP 307 does not satisfy it alone (p. 135).
 5. **The three-term prerequisite chain 161 → 230 → 327 is invisible in the requirement sentence** and will defeat any planner that treats a 5-course minor as late-declarable.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| BIO 161 | This class is open only to first-year students. | 1 unit (default, p.54) | 66 |
+| BIO 165 | Not open to students with prior credit in Bio 161 or equivalent. | 1 unit (default, p.54) | 66 |
+| BIO 185 | Prerequisite: BIO 161. | 1 unit (default, p.54) | 66 |
+| CHE 161 | none printed | 1 unit (default, p.54) | 73 |
+| CHE 185 | Prerequisite: 161. | 1 unit (default, p.54) | 73 |
+| CHE 221 | Prerequisite: Che 185. | 1 unit (default, p.54) | 74 |
+| CHE 222 | Prerequisite: Che 221. | 1 unit (default, p.54) | 74 |
+| HMS 162 | no course entry in the 2026-27 catalogue | | |
+| HMS 231 | none printed | 1 unit (default, p.54) | 125 |
+| HMS 307 | none printed | 0.50 unit (stated) | 125 |
+| HMS 360 | none printed | 1 unit (default, p.54) | 125 |
+| HMS 370 | none printed | 1 unit (Directed Study 370, p.54) | 125 |
+| HMS 457 | none printed | 1 unit (default, p.54) | 125 |
+| KIP 161 | none printed | 1 unit (default, p.54) | 134 |
+| KIP 215 | Not recommended for first-year students. Prerequisite: Bio 165, 185 or KIP 161. | 1 unit (default, p.54) | 134 |
+| KIP 225 | none printed | 1 unit (default, p.54) | 135 |
+| KIP 230 | Prerequisite: BIO 165, 185 or KIP 161. | 1 unit (default, p.54) | 135 |
+| KIP 260 | none printed | 1 unit (default, p.54) | 135 |
+| KIP 307 | none printed | 0.50 unit (stated) | 135 |
+| KIP 322 | Prerequisite: KIP 215. | 1 unit (default, p.54) | 135 |
+| KIP 323 | Prerequisite: KIP 230. | 1 unit (default, p.54) | 135 |
+| KIP 326 | Prerequisite: KIP 215. | 1 unit (default, p.54) | 135 |
+| KIP 327 | Prerequisite: KIP 230. | 1 unit (default, p.54) | 135 |
+| KIP 330 | Prerequisite: Junior or Senior standing. | 1 unit (default, p.54) | 135 |
+| KIP 345 | Prerequisite: KIP 230. | 1 unit (default, p.54) | 136 |
+| KIP 355 | Prerequisite: Permission of instructor. | 1 unit (default, p.54) | 136 |
+| KIP 356 | Prerequisite: Permission from instructor. | 1 unit (default, p.54) | 136 |
+| KIP 357 | Prerequisite: Consent of the Department. | 1 unit (default, p.54) | 136 |
+| KIP 360 | none printed | 1 unit (default, p.54) | 136 |
+| KIP 370 | none printed | 1 unit (Directed Study 370, p.54) | 136 |
+| KIP 462 | Prerequisites: KIP 327; | 1 unit (default, p.54) | 136 |
+| KIP 463 | none printed | 1 unit (default, p.54) | 136 |
+| KIP 471 | Prerequisite: KIP 462 and senior major status. | 1 unit (default, p.54) | 136 |
+| MAT 217 | none printed | 1 unit (default, p.54) | 139 |
+| PHY 161 | Prerequisite: MAT 101, MAT 113, MAT 121 (or above), placement at the Ready for Precalculus level or above, or concurrent enrollment in MAT 101. Not open to students with prior credit in Phy 162 or equivalent. | 1 unit (default, p.54) | 151 |
+| PHY 185 | Prerequisite: 161 or 162. Not open to students with prior credit in Phy 186 or equivalent. | 1 unit (default, p.54) | 151 |
+| PSY 217 | none printed | 1 unit (default, p.54) | 157 |

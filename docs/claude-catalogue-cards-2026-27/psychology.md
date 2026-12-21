@@ -629,3 +629,73 @@ No `open` / petition language appears.
    would pull in SOC 320 or PLS 239 as a second research-methods course with no overlap credit.
 6. See major notes 3, 4 and 5 — PSY 336's unsupported HS claim, PSY 348's unsupported HW claim, and the
    undefined *"other research methods course"* — all sit inside the minor's line 5.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| BIO 161 | This class is open only to first-year students. | 1 unit (default, p.54) | 66 |
+| BIO 165 | Not open to students with prior credit in Bio 161 or equivalent. | 1 unit (default, p.54) | 66 |
+| BIO 185 | Prerequisite: BIO 161. | 1 unit (default, p.54) | 66 |
+| BIO 221 | Prerequisites: BIO 185. Prerequisite/co-requisite: CHE 161 or equivalent. | 1 unit (default, p.54) | 66 |
+| BIO 235 | Prerequisite: BIO 185. | 1 unit (default, p.54) | 67 |
+| BIO 314 | Prerequisite: BIO 221. | 1 unit (default, p.54) | 67 |
+| BIO 316 | Prerequisite: BIO 231. | 1 unit (default, p.54) | 67 |
+| BIO 326 | Prerequisite: BIO 221. | 1 unit (default, p.54) | 68 |
+| BIO 336 | Prerequisite: BIO 221. | 1 unit (default, p.54) | 68 |
+| CHE 161 | none printed | 1 unit (default, p.54) | 73 |
+| CHE 185 | Prerequisite: 161. | 1 unit (default, p.54) | 73 |
+| COM 212 | none printed | 1 unit (default, p.54) | 81 |
+| COM 242 | none printed | 1 unit (default, p.54) | 81 |
+| COM 250 | Prerequisite: 212 or 242 or Psy 111. Identical to Psy 250. | 1 unit (default, p.54) | 81 |
+| CS 220 | none printed | 1 unit (default, p.54) | 85 |
+| CS 229 | Not open to students with prior credit in 328. Prerequisite: 220. | 1 unit (default, p.54) | 85 |
+| HF 105 | none printed | 0.50 unit (stated) | 124 |
+| HMS 324 | none printed | 1 unit (default, p.54) | 125 |
+| KIP 161 | none printed | 1 unit (default, p.54) | 134 |
+| KIP 215 | Not recommended for first-year students. Prerequisite: Bio 165, 185 or KIP 161. | 1 unit (default, p.54) | 134 |
+| KIP 322 | Prerequisite: KIP 215. | 1 unit (default, p.54) | 135 |
+| KIP 330 | Prerequisite: Junior or Senior standing. | 1 unit (default, p.54) | 135 |
+| KIP 341 | no course entry in the 2026-27 catalogue | | |
+| MAT 217 | none printed | 1 unit (default, p.54) | 139 |
+| PLS 239 | none printed | 1 unit (default, p.54) | 155 |
+| PLS 331 | Prerequisite: a 100-level Political Science course except Pls 160. | 1 unit (default, p.54) | 156 |
+| PSY 111 | none printed | 1 unit (default, p.54) | 157 |
+| PSY 113 | none printed | 1 unit (default, p.54) | 157 |
+| PSY 160 | none printed | 1 unit (default, p.54) | 157 |
+| PSY 162 | Prerequisite: Any one of PSY111, BIO161, BIO165, KIP161 or permission of instructor. | 1 unit (default, p.54) | 157 |
+| PSY 164 | Prerequisites: any one of PSY111, BIO161, BIO165, KIP161 or permission of instructor. | 1 unit (default, p.54) | 157 |
+| PSY 201 | Prerequisites: Psy 111 and Psy 220. 0.50 unit. | 0.50 unit (stated) | 157 |
+| PSY 202 | Prerequisite: 244. Not open to students with prior credit in Psy 346. | 1 unit (default, p.54) | 157 |
+| PSY 217 | none printed | 1 unit (default, p.54) | 157 |
+| PSY 220 | Prerequisites: 111 and Mat 217. Should be completed before junior year. | 1 unit (default, p.54) | 157 |
+| PSY 231 | Prerequisite: 111. | 1 unit (default, p.54) | 157 |
+| PSY 233 | Addresses societal expectations for women and men, empirical research that supports or fails to support common beliefs about differences between the sexes, and the relationship between gender and many traditional issues in psychology (e.g., parenting, achievement and romantic relationships.) Prerequisite: Psy 111 or GndS 111. | 1 unit (default, p.54) | 158 |
+| PSY 234 | Prerequisite: 111. Not open to students with prior credit in PSY 344 or equivalent. | 1 unit (default, p.54) | 158 |
+| PSY 240 | Prerequisite: 111. | 1 unit (default, p.54) | 158 |
+| PSY 243 | Prerequisite: 111. | 1 unit (default, p.54) | 158 |
+| PSY 244 | Prerequisite: 111. | 1 unit (default, p.54) | 158 |
+| PSY 247 | Prerequisite: 111. Not open to students with prior credit in PSY 244, PSY 202 or PSY 346. | 1 unit (default, p.54) | 158 |
+| PSY 250 | Prerequisite: 111 or COM 212 or COM 242. Identical to COM 250. | 1 unit (default, p.54) | 158 |
+| PSY 260 | none printed | 1 unit (default, p.54) | 158 |
+| PSY 307 | none printed | 0.50 unit (stated) | 158 |
+| PSY 309 | Prerequisite: Permission of instructor. . May be repeated for credit for a total of four terms. Offered every term. 0.25 unit. | 0.25 unit (stated) | 158 |
+| PSY 332 | Prerequisites: 231 and 243. | 1 unit (default, p.54) | 158 |
+| PSY 333 | Prerequisites: 220 and either 162 or 164. | 1 unit (default, p.54) | 158 |
+| PSY 334 | Prerequisites: Either 162 or 164. | 1 unit (default, p.54) | 159 |
+| PSY 336 | Prerequisite: PSY 220 or other research methods course. | 1 unit (default, p.54) | 159 |
+| PSY 337 | Prerequisites: either 162 or 164. | 1 unit (default, p.54) | 159 |
+| PSY 344 | Prerequisite: 220. | 1 unit (default, p.54) | 159 |
+| PSY 346 | Prerequisites: 220 or KIP 341. | 1 unit (default, p.54) | 159 |
+| PSY 347 | Prerequisite: PSY 220 or other research methods course. | 1 unit (default, p.54) | 159 |
+| PSY 348 | Prerequisite: PSY 244 or PSY 247. | 1 unit (default, p.54) | 159 |
+| PSY 357 | none printed | 1 unit (default, p.54) | 159 |
+| PSY 360 | none printed | 1 unit (default, p.54) | 159 |
+| PSY 370 | none printed | 1 unit (Directed Study 370, p.54) | 159 |
+| PSY 401 | Prerequisites: 220 and senior standing. Offered Fall Term of senior year, 0.50 unit. | 0.50 unit (stated) | 159 |
+| PSY 457 | none printed | 1 unit (default, p.54) | 159 |
+| PSY 462 | Prerequisite: 401. Offered Winter Term of senior year. | 1 unit (default, p.54) | 159 |
+| PSY 471 | none printed | 1 unit (default, p.54) | 160 |
+| SOC 320 | Prerequisites: SOC 164. | 1 unit (default, p.54) | 162 |

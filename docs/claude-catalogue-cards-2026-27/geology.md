@@ -666,3 +666,56 @@ internally consistent: 1 + 5 = 6. Two points resolved rather than left open:
 6. **The minor is six courses while the Gender Studies, German, German Studies and Greek minors in
    neighbouring sections are five.** Not an error, but a planner that assumes a uniform minor size
    will be wrong here.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| AST 165 | none printed | 1 unit (default, p.54) | 64 |
+| AST 166 | none printed | 1 unit (default, p.54) | 64 |
+| BIO 161 | This class is open only to first-year students. | 1 unit (default, p.54) | 66 |
+| BIO 185 | Prerequisite: BIO 161. | 1 unit (default, p.54) | 66 |
+| CHE 161 | none printed | 1 unit (default, p.54) | 73 |
+| CHE 185 | Prerequisite: 161. | 1 unit (default, p.54) | 73 |
+| CS 220 | none printed | 1 unit (default, p.54) | 85 |
+| DSCI 110 | Prerequisite: MAT 101 or MAT 113 or MAT 121 (or above), or placement at the Ready for Precalculus level (or above). | 1 unit (default, p.54) | 88 |
+| GEO 160 | none printed | 1 unit (default, p.54) | 116 |
+| GEO 167 | Not open to students with prior credit in a 16X course. | 1 unit (default, p.54) | 116 |
+| GEO 168 | Prerequisite: permission of the instructor. Not open to students with prior credit in a Geo16X course. Offered Spring Term alternate years. | 1 unit (default, p.54) | 116 |
+| GEO 221 | no course entry in the 2026-27 catalogue | | |
+| GEO 222 | Not open to students with credit in GEO 221. | 1 unit (default, p.54) | 116 |
+| GEO 224 | no course entry in the 2026-27 catalogue | | |
+| GEO 225 | Prerequisite: a 16X course. Not open to students with credit in GEO 224. Offered Fall Term alternate years. | 1 unit (default, p.54) | 116 |
+| GEO 235 | Not open to students with prior credit in GEO 236. | 1 unit (default, p.54) | 116 |
+| GEO 236 | no course entry in the 2026-27 catalogue | | |
+| GEO 237 | no course entry in the 2026-27 catalogue | | |
+| GEO 239 | no course entry in the 2026-27 catalogue | | |
+| GEO 240 | Prerequisite: Permission of instructor. Not open to students with credit in GEO 239. Offered May Term of alternate years. | 1 unit (default, p.54) | 116 |
+| GEO 260 | none printed | 1 unit (default, p.54) | 117 |
+| GEO 262 | no course entry in the 2026-27 catalogue | | |
+| GEO 263 | Not open to students with credit in GEO 262. | 1 unit (default, p.54) | 117 |
+| GEO 307 | none printed | 0.5 unit (Directed Study 307, p.54) | 117 |
+| GEO 321 | Prerequisite: a Geo 16X course. Not open to students with credit in GEO 327. Offered Winter Term alternate years. | 1 unit (default, p.54) | 117 |
+| GEO 323 | no course entry in the 2026-27 catalogue | | |
+| GEO 324 | Prerequisite: a 16X course. Not open to students with credit in GEO 323. Offered Winter Term alternate years. | 1 unit (default, p.54) | 117 |
+| GEO 327 | no course entry in the 2026-27 catalogue | | |
+| GEO 328 | Prerequisite: a Geo 16X course and permission of the instructor. Offered Fall Term. | 1 unit (default, p.54) | 117 |
+| GEO 334 | no course entry in the 2026-27 catalogue | | |
+| GEO 335 | Prerequisite: a 16X course. Not open to students with credit in GEO 334. Offered Fall Term alternate years. | 1 unit (default, p.54) | 117 |
+| GEO 337 | This course is taught at various field locations during Spring Term and emphasizes application of field-based geological methods, including mapping of rock units and structures, section measuring, GPS data collection and navigation, and wilderness safety. Prerequisites: a 16X course and permission of instructor. Not open to students with credit in GEO 237. Offered Spring Term alternate years. | 1 unit (default, p.54) | 117 |
+| GEO 357 | none printed | 1 unit (default, p.54) | 118 |
+| GEO 360 | none printed | 1 unit (default, p.54) | 118 |
+| GEO 370 | none printed | 1 unit (Directed Study 370, p.54) | 118 |
+| GEO 457 | Prerequisite: Permission of instructor. | 1 unit (default, p.54) | 118 |
+| GEO 471 | none printed | 1 unit (default, p.54) | 118 |
+| GEO 496 | none printed | 1 unit (default, p.54) | 118 |
+| MAT 121 | Prerequisite: MAT 113, or placement at the Ready for Calculus level. | 1 unit (default, p.54) | 139 |
+| MAT 122 | Prerequisite: 121 or equivalent college course, or placement via departmental placement test. | 1 unit (default, p.54) | 139 |
+| MAT 217 | none printed | 1 unit (default, p.54) | 139 |
+| PHY 161 | Prerequisite: MAT 101, MAT 113, MAT 121 (or above), placement at the Ready for Precalculus level or above, or concurrent enrollment in MAT 101. Not open to students with prior credit in Phy 162 or equivalent. | 1 unit (default, p.54) | 151 |
+| PHY 162 | Prerequisite: MAT121 (or above) or concurrent enrollment in MAT 121. Not open to students with prior credit in Phy 161 or equivalent. | 1 unit (default, p.54) | 151 |
+| PHY 185 | Prerequisite: 161 or 162. Not open to students with prior credit in Phy 186 or equivalent. | 1 unit (default, p.54) | 151 |
+| PHY 186 | Prerequisites: 161 or 162; Not open to students with prior credit in PHY 185 or equivalent. | 1 unit (default, p.54) | 152 |
+| PSY 217 | none printed | 1 unit (default, p.54) | 157 |

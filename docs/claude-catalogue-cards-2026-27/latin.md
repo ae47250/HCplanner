@@ -276,3 +276,31 @@ Enumerating the 126 four-element subsets of a nine-element set is not informativ
 4. **Repeatability interacts badly with a 4-course minor.** LAT 321 and LAT 324 are each repeatable for credit (pp. 137, 138). On the literal text, LAT 116 + 217 + 321 + 321 is a complete Latin minor. Reviewers should check whether the department intends repeats to count.
 5. **No culminating experience and no comprehensive evaluation**, consistent with minors generally; LAT 471 and LAT 499 belong to the major only.
 6. **Same CCR/ACE cohort caveat as the major** — see note 8 under Program 1.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| CLA 100 | Offered alternate years. | 1 unit (default, p.54) | 76 |
+| CLA 225 | Identical to ARTH225. | 1 unit (default, p.54) | 77 |
+| CLA 252 | Identical to His 252. Offered alternate years. | 1 unit (default, p.54) | 78 |
+| CLA 401 | none printed | 0.50 unit (stated) | 79 |
+| CLA 499 | none printed | 1 unit (default, p.54) | 79 |
+| HIS 252 | Identical to CLA 252. Offered alternate years. | 1 unit (default, p.54) | 129 |
+| LAT 115 | none printed | 1 unit (default, p.54) | 137 |
+| LAT 116 | Prerequisite: LAT 115. | 1 unit (default, p.54) | 137 |
+| LAT 217 | Prerequisite: LAT 116. | 1 unit (default, p.54) | 137 |
+| LAT 218 | Prerequisite: LAT 217. | 1 unit (default, p.54) | 137 |
+| LAT 307 | none printed | 0.5 unit (Directed Study 307, p.54) | 137 |
+| LAT 320 | Prerequisite: LAT 217. Offered every third year. | 1 unit (default, p.54) | 137 |
+| LAT 321 | Course can be repeated for credit. Prerequisite: LAT 218. | 1 unit (default, p.54) | 137 |
+| LAT 324 | Prerequisite: LAT 218. Course can be repeated for credit. | 1 unit (default, p.54) | 137 |
+| LAT 360 | none printed | 1 unit (default, p.54) | 138 |
+| LAT 370 | none printed | 1 unit (Directed Study 370, p.54) | 138 |
+| LAT 461 | no course entry in the 2026-27 catalogue | | |
+| LAT 471 | no course entry in the 2026-27 catalogue | | |
+| LAT 499 | no course entry in the 2026-27 catalogue | | |
+| MAT 496 | none printed | 0.25 unit (stated) | 141 |
+| MUS 499 | none printed | 1 unit (default, p.54) | 144 |

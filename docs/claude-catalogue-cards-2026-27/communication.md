@@ -565,3 +565,103 @@ COM 049 (0.25 unit, Pass/Fail, repeatable to 1 unit, p.80); COM 101 (0.50 unit, 
 5. **Nothing stops the five units being entirely 100- and 200-level** (p.80). A planner should not impose a level floor the text does not contain, but should note that a minor so built touches almost none of the department's upper-level work.
 6. **COM 244 Interviewing and Hosting is a Core mismatch** (pp.44, 81). Its description says "Satisfies S Skills in the Hanover Core. Satisfies the S ACE." (p.81), but COM 244 does not appear in the Speaking (S) list on p.44, which names COM 161, 163, 211, 242, 328 and 345. A planner that trusts the course description will credit S; one that trusts the Core list will not. Worth resolving, since COM 244 is also one of COM 463's prerequisite options (p.83).
 7. **The minor's Core yield is high if chosen well and zero if chosen badly** (pp.30, 34, 42-49): COM 328 + COM 251 + COM 324 closes six Core designations in three units; COM 212 + COM 246 + COM 319 + COM 320 + COM 350 closes none. The catalogue gives a student no guidance at all here, and this is the clearest place where a planner can add value in the Communication section.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| ANTH 259 | Prerequisite: 162 or a sociology gateway course. Identical to Soc 259. | 1 unit (default, p.54) | 56 |
+| ANTH 334 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 57 |
+| ARTD 210 | Prerequisite: Sophomore standing or above or instructor permission. Identical to COM 210. | 1 unit (default, p.54) | 58 |
+| ARTD 213 | Prerequisite: Sophomore standing or above or instructor permission. | 1 unit (default, p.54) | 58 |
+| ARTD 224 | none printed | 1 unit (default, p.54) | 59 |
+| ARTD 237 | Prerequisite: Sophomore standing or above or instructor permission. | 1 unit (default, p.54) | 59 |
+| ARTD 310 | Prerequisite: ARTD 210. | 1 unit (default, p.54) | 60 |
+| ARTD 313 | Prerequisite: ARTD 213. | 1 unit (default, p.54) | 60 |
+| ARTD 337 | Prerequisite: ARTD 237. | 1 unit (default, p.54) | 60 |
+| ARTD 410 | Prerequisite ARTD 310. | 1 unit (default, p.54) | 61 |
+| ARTD 437 | Prerequisite ARTD 337. | 1 unit (default, p.54) | 61 |
+| BUSN 211 | Prerequisite: Sophomore standing or above. | 1 unit (default, p.54) | 69 |
+| BUSN 215 | Prerequisite: Sophomore standing or above.. | 1 unit (default, p.54) | 70 |
+| BUSN 216 | Prerequisite: BUSN 211. | 1 unit (default, p.54) | 70 |
+| BUSN 225 | Identical to ENGR 225. | 1 unit (default, p.54) | 70 |
+| BUSN 319 | Identical to COM 319. | 1 unit (default, p.54) | 70 |
+| BUSN 320 | Prerequisite: BUSN 211. Identical to SMGT 320. | 1 unit (default, p.54) | 70 |
+| BUSN 321 | Prerequisite: BUSN 211. | 1 unit (default, p.54) | 71 |
+| BUSN 333 | Prerequisite: BUSN 211. | 1 unit (default, p.54) | 72 |
+| BUSN 352 | Prerequisite: COM 212 or BUSN 211. Identical to COM 352. Not open to students with credit in BUSN 321. | 1 unit (default, p.54) | 72 |
+| CHE 471 | Prerequisite: Senior standing and consent of project advisor. | 1 unit (default, p.54) | 75 |
+| CLA 163 | Identical to Com 163. | 1 unit (default, p.54) | 76 |
+| CLA 353 | This course may be repeated for credit with the permission of the instructor. | 1 unit (default, p.54) | 79 |
+| COM 049 | May be repeated for up to 1 unit. Can not be taken concurrently with 101. 0.25 unit. | 0.25 unit (stated) | 80 |
+| COM 101 | May be repeated for up to 1 credit. 0.50 unit. | 0.50 unit (stated) | 80 |
+| COM 160 | none printed | 1 unit (default, p.54) | 80 |
+| COM 161 | none printed | 1 unit (default, p.54) | 80 |
+| COM 163 | Identical to Cla 163. | 1 unit (default, p.54) | 80 |
+| COM 164 | none printed | 1 unit (default, p.54) | 81 |
+| COM 210 | Prerequisite: Sophomore standing or above or instructor permission. Identical to ARTD 210. | 1 unit (default, p.54) | 81 |
+| COM 211 | none printed | 1 unit (default, p.54) | 81 |
+| COM 212 | none printed | 1 unit (default, p.54) | 81 |
+| COM 240 | none printed | 1 unit (default, p.54) | 81 |
+| COM 242 | none printed | 1 unit (default, p.54) | 81 |
+| COM 243 | none printed | 1 unit (default, p.54) | 81 |
+| COM 244 | none printed | 1 unit (default, p.54) | 81 |
+| COM 246 | none printed | 1 unit (default, p.54) | 81 |
+| COM 250 | Prerequisite: 212 or 242 or Psy 111. Identical to Psy 250. | 1 unit (default, p.54) | 81 |
+| COM 251 | Identical to Eng 251. | 1 unit (default, p.54) | 82 |
+| COM 260 | none printed | 1 unit (default, p.54) | 82 |
+| COM 307 | none printed | 0.5 unit (Directed Study 307, p.54) | 82 |
+| COM 318 | none printed | 1 unit (default, p.54) | 82 |
+| COM 319 | none printed | 1 unit (default, p.54) | 82 |
+| COM 320 | none printed | 1 unit (default, p.54) | 82 |
+| COM 321 | none printed | 1 unit (default, p.54) | 82 |
+| COM 323 | none printed | 1 unit (default, p.54) | 82 |
+| COM 324 | Prerequisite: 212 and junior or senior standing. | 1 unit (default, p.54) | 82 |
+| COM 325 | Not open to students with prior credit in COM 326. | 1 unit (default, p.54) | 82 |
+| COM 326 | no course entry in the 2026-27 catalogue | | |
+| COM 327 | none printed | 1 unit (default, p.54) | 82 |
+| COM 328 | none printed | 1 unit (default, p.54) | 82 |
+| COM 330 | Prerequisite: 212 and junior or senior standing. | 1 unit (default, p.54) | 82 |
+| COM 342 | Prerequisite: any of 242, 243, 244, or 251, or permission of instructor. | 1 unit (default, p.54) | 82 |
+| COM 345 | Prerequisite 049, 101, 242, 243, or permission of the instructor. | 1 unit (default, p.54) | 83 |
+| COM 346 | none printed | 1 unit (default, p.54) | 83 |
+| COM 349 | no course entry in the 2026-27 catalogue | | |
+| COM 350 | Not open to students with prior credit in COM349. | 1 unit (default, p.54) | 83 |
+| COM 351 | none printed | 1 unit (default, p.54) | 83 |
+| COM 352 | Prerequisite: COM 212 or BUSN 211. Identical to BUSN 352. Not opent to students with credit in BUSN 321. | 1 unit (default, p.54) | 83 |
+| COM 357 | none printed | 1 unit (default, p.54) | 83 |
+| COM 360 | none printed | 1 unit (default, p.54) | 83 |
+| COM 370 | none printed | 1 unit (Directed Study 370, p.54) | 83 |
+| COM 461 | Prerequisites: 212, 330., Communication major, and senior standing. | 1 unit (default, p.54) | 83 |
+| COM 463 | Serves as a culminating experience for Communication students but is open to students in other programs. Prerequisites: two of 210, 242, 243, 244, 246 and 352; or one of: 342, 345, or 351. | 1 unit (default, p.54) | 83 |
+| COM 471 | none printed | 1 unit (default, p.54) | 83 |
+| ECO 221 | Prerequisite: 113, 114, or 161. | 1 unit (default, p.54) | 89 |
+| ECO 224 | none printed | 1 unit (default, p.54) | 90 |
+| ECO 234 | Identical to PHI 234. | 1 unit (default, p.54) | 90 |
+| ECO 331 | Prerequisite: 213. Offered Spring Term with a one-week field trip in Washington, D.C. | 1 unit (default, p.54) | 90 |
+| ENG 181 | none printed | 1 unit (default, p.54) | 104 |
+| ENG 184 | none printed | 1 unit (default, p.54) | 105 |
+| ENG 251 | Identical to Com 251. | 1 unit (default, p.54) | 106 |
+| ENG 252 | Not open to students with prior credit in ENG 352. | 1 unit (default, p.54) | 106 |
+| ENG 253 | Prerequisite: ENG 252. | 1 unit (default, p.54) | 106 |
+| ENG 343 | Identical to THR 343. | 1 unit (default, p.54) | 107 |
+| ENG 355 | Prerequisite: ENG 252 or ENG 352. May be repeated for additional credit, with permission of the instructor. | 1 unit (default, p.54) | 107 |
+| ENG 358 | May be repeated for credit with permission of instructor. | 1 unit (default, p.54) | 107 |
+| ENV 265 | none printed | 1 unit (default, p.54) | 110 |
+| HIS 223 | Offered alternate years. | 1 unit (default, p.54) | 127 |
+| HIS 230 | Offered alternate years. | 1 unit (default, p.54) | 128 |
+| HIS 330 | May be repeated for credit with permission of instructor. Offered alternate years. | 1 unit (default, p.54) | 130 |
+| HIS 334 | Offered alternate years. | 1 unit (default, p.54) | 130 |
+| HIS 337 | Offered alternate years. | 1 unit (default, p.54) | 130 |
+| PHI 234 | none printed | 1 unit (default, p.54) | 149 |
+| PHI 237 | none printed | 1 unit (default, p.54) | 149 |
+| PSY 250 | Prerequisite: 111 or COM 212 or COM 242. Identical to COM 250. | 1 unit (default, p.54) | 158 |
+| SMGT 320 | Prerequisite: BUSN 211. Identical to BUSN 320. | 1 unit (default, p.54) | 171 |
+| SOC 318 | Prerequisite: Either SOC 164 or ANTH 162. | 1 unit (default, p.54) | 162 |
+| SOC 334 | Offered alternate years. Prerequisites: SOC 164. | 1 unit (default, p.54) | 162 |
+| THR 115 | none printed | 1 unit (default, p.54) | 174 |
+| THR 125 | none printed | 1 unit (default, p.54) | 174 |
+| THR 343 | Identical to ENG 343. | 1 unit (default, p.54) | 176 |
+| THS 111 | It is taught during Spring Term and may include off-campus travel. | 1 unit (default, p.54) | 177 |

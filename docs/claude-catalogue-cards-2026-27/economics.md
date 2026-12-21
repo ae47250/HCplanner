@@ -271,3 +271,41 @@ None. No cognate is required for the minor, and MAT 113 / MAT 121 are not requir
 2. **ECO 461 and ECO 471 are countable as minor "others"** on the plain text, but ECO 461's prerequisites are "213, 214, and 257 or MAT 217" (p. 90) — and the minor **excludes** both 257 and MAT 217 and requires only one of 213/214. The minor therefore names an "other" that a minor student structurally cannot reach without taking two excluded or unrequired courses. Strong evidence that "others" was drafted without checking the course list.
 3. **ECO 357 Internship** is an "other" but requires "permission of Department" plus 213 **and** 214 (p. 90) — again more than the minor requires.
 4. ECO 161 counts as an elective after ECO 113 and 114 (Economics department, Dec 21, 2026; see major A3).
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| BUSN 323 | none printed | 1 unit (default, p.54) | 71 |
+| ECO 113 | none printed | 1 unit (default, p.54) | 89 |
+| ECO 114 | none printed | 1 unit (default, p.54) | 89 |
+| ECO 160 | none printed | 1 unit (default, p.54) | 89 |
+| ECO 161 | none printed | 1 unit (default, p.54) | 89 |
+| ECO 213 | Prerequisites: 113; | 1 unit (default, p.54) | 89 |
+| ECO 214 | Prerequisites: 114; | 1 unit (default, p.54) | 89 |
+| ECO 221 | Prerequisite: 113, 114, or 161. | 1 unit (default, p.54) | 89 |
+| ECO 222 | Prerequisite: Eco 114. | 1 unit (default, p.54) | 89 |
+| ECO 223 | Prerequisites: Eco 113 or Eco 114 or Eco 161. | 1 unit (default, p.54) | 89 |
+| ECO 224 | none printed | 1 unit (default, p.54) | 90 |
+| ECO 234 | Identical to PHI 234. | 1 unit (default, p.54) | 90 |
+| ECO 257 | Prerequisite: 113 or 114. | 1 unit (default, p.54) | 90 |
+| ECO 260 | none printed | 1 unit (default, p.54) | 90 |
+| ECO 307 | none printed | 0.50 unit (stated) | 90 |
+| ECO 321 | Prerequisite: 113 and 114. | 1 unit (default, p.54) | 90 |
+| ECO 331 | Prerequisite: 213. Offered Spring Term with a one-week field trip in Washington, D.C. | 1 unit (default, p.54) | 90 |
+| ECO 333 | Prerequisite: 114. | 1 unit (default, p.54) | 90 |
+| ECO 335 | Prerequisites: 213, 257, and Mat 112, 121, or equivalent. | 1 unit (default, p.54) | 90 |
+| ECO 337 | Prerequisite: 113 or 114. | 1 unit (default, p.54) | 90 |
+| ECO 357 | Prerequisites: 213, 214, and permission of Department. | 1 unit (default, p.54) | 90 |
+| ECO 360 | none printed | 1 unit (default, p.54) | 90 |
+| ECO 370 | none printed | 1 unit (Directed Study 370, p.54) | 90 |
+| ECO 461 | Prerequisites: 213, 214, and 257 or MAT 217. | 1 unit (default, p.54) | 90 |
+| ECO 471 | Prerequisites: 213, 214, and 321. | 1 unit (default, p.54) | 90 |
+| MAT 112 | no course entry in the 2026-27 catalogue | | |
+| MAT 113 | Prerequisite: MAT 101, placement at the Ready for Precalculus level, or concurrent enrollment in MAT 101. | 1 unit (default, p.54) | 139 |
+| MAT 121 | Prerequisite: MAT 113, or placement at the Ready for Calculus level. | 1 unit (default, p.54) | 139 |
+| MAT 217 | none printed | 1 unit (default, p.54) | 139 |
+| PHI 234 | none printed | 1 unit (default, p.54) | 149 |
+| PSY 217 | none printed | 1 unit (default, p.54) | 157 |

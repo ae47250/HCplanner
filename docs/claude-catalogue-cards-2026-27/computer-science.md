@@ -428,3 +428,78 @@ Hidden prerequisite exposure: CS 231 (an eligible elective) needs a mathematics 
 3. **CS 112 is barred** (p. 84) — the one CS course a non-major would most naturally take first.
 4. **GEO 221 as a substitute has no CS content** and is the only non-mathematics substitute. Its Core value (QL, p. 52) may make it attractive for reasons unrelated to the minor.
 5. The minor sentence counts in "**units**" but totals in "**courses**" (p. 84) — the same courses/units slippage as the majors.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| BIO 161 | This class is open only to first-year students. | 1 unit (default, p.54) | 66 |
+| BIO 165 | Not open to students with prior credit in Bio 161 or equivalent. | 1 unit (default, p.54) | 66 |
+| BIO 185 | Prerequisite: BIO 161. | 1 unit (default, p.54) | 66 |
+| CHE 161 | none printed | 1 unit (default, p.54) | 73 |
+| CHE 185 | Prerequisite: 161. | 1 unit (default, p.54) | 73 |
+| COM 345 | Prerequisite 049, 101, 242, 243, or permission of the instructor. | 1 unit (default, p.54) | 83 |
+| COM 471 | none printed | 1 unit (default, p.54) | 83 |
+| CS 112 | Not open to students with prior credit in 220 or the equivalent. | 1 unit (default, p.54) | 84 |
+| CS 160 | none printed | 1 unit (default, p.54) | 84 |
+| CS 220 | none printed | 1 unit (default, p.54) | 85 |
+| CS 223 | Prerequisites: 220. | 1 unit (default, p.54) | 85 |
+| CS 229 | Not open to students with prior credit in 328. Prerequisite: 220. | 1 unit (default, p.54) | 85 |
+| CS 231 | Prerequisites: 220; | 1 unit (default, p.54) | 85 |
+| CS 233 | Prerequisite: 223. Offered alternate years. | 1 unit (default, p.54) | 85 |
+| CS 260 | none printed | 1 unit (default, p.54) | 85 |
+| CS 263 | Prerequisite: Sophomore standing. Identical to ENGR 263 and PHI 263. | 1 unit (default, p.54) | 85 |
+| CS 307 | none printed | 0.50 unit (stated) | 85 |
+| CS 315 | Recommended by end of junior year. Prerequisites: 220 and one of Mat 243 or Mat 220. | 1 unit (default, p.54) | 85 |
+| CS 320 | Prerequisite: CS 223. May be repeated for credit with permission of the instructor. | 1 unit (default, p.54) | 85 |
+| CS 321 | Prerequisite: 223. | 1 unit (default, p.54) | 86 |
+| CS 323 | Prerequisite: 223. | 1 unit (default, p.54) | 86 |
+| CS 325 | Prerequisite: 223. | 1 unit (default, p.54) | 86 |
+| CS 326 | Prerequisite: CS 223. Offered alternate years. | 1 unit (default, p.54) | 86 |
+| CS 327 | Prerequisite: 321. | 1 unit (default, p.54) | 86 |
+| CS 328 | Not opent to students with prior credit in 229. | 1 unit (default, p.54) | 86 |
+| CS 335 | no course entry in the 2026-27 catalogue | | |
+| CS 340 | Prerequisite: 223 and 231. Offered alternate years. | 1 unit (default, p.54) | 86 |
+| CS 345 | Prerequisite: 223 and 231. Offered alternate years. | 1 unit (default, p.54) | 86 |
+| CS 357 | none printed | 1 unit (default, p.54) | 86 |
+| CS 360 | none printed | 1 unit (default, p.54) | 86 |
+| CS 362 | Prerequisites: CS 220; | 1 unit (default, p.54) | 86 |
+| CS 370 | none printed | 1 unit (Directed Study 370, p.54) | 86 |
+| CS 408 | Prerequisite: permission of the supervising instructor. 0.50 unit. | 0.50 unit (stated) | 87 |
+| CS 409 | Prerequisite: 408 and permission of the supervising instructor. 0.50 unit. | 0.50 unit (stated) | 87 |
+| CS 461 | Prerequisite: senior standing; computer science major; and 321. | 1 unit (default, p.54) | 87 |
+| CS 471 | none printed | 1 unit (default, p.54) | 87 |
+| CS 497 | Prerequisite: 461. 0.50 unit. | 0.50 unit (stated) | 87 |
+| DSCI 110 | Prerequisite: MAT 101 or MAT 113 or MAT 121 (or above), or placement at the Ready for Precalculus level (or above). | 1 unit (default, p.54) | 88 |
+| ECO 257 | Prerequisite: 113 or 114. | 1 unit (default, p.54) | 90 |
+| GEO 161 | no course entry in the 2026-27 catalogue | | |
+| GEO 162 | no course entry in the 2026-27 catalogue | | |
+| GEO 163 | no course entry in the 2026-27 catalogue | | |
+| GEO 167 | Not open to students with prior credit in a 16X course. | 1 unit (default, p.54) | 116 |
+| GEO 221 | no course entry in the 2026-27 catalogue | | |
+| GEO 224 | no course entry in the 2026-27 catalogue | | |
+| GEO 225 | Prerequisite: a 16X course. Not open to students with credit in GEO 224. Offered Fall Term alternate years. | 1 unit (default, p.54) | 116 |
+| GEO 321 | Prerequisite: a Geo 16X course. Not open to students with credit in GEO 327. Offered Winter Term alternate years. | 1 unit (default, p.54) | 117 |
+| GEO 324 | Prerequisite: a 16X course. Not open to students with credit in GEO 323. Offered Winter Term alternate years. | 1 unit (default, p.54) | 117 |
+| GEO 328 | Prerequisite: a Geo 16X course and permission of the instructor. Offered Fall Term. | 1 unit (default, p.54) | 117 |
+| GEO 335 | Prerequisite: a 16X course. Not open to students with credit in GEO 334. Offered Fall Term alternate years. | 1 unit (default, p.54) | 117 |
+| KIP 161 | none printed | 1 unit (default, p.54) | 134 |
+| KIP 215 | Not recommended for first-year students. Prerequisite: Bio 165, 185 or KIP 161. | 1 unit (default, p.54) | 134 |
+| MAT 101 | Not open to students with prior credit in MAT113 or MAT121 or above. | 0.50 unit (stated) | 139 |
+| MAT 113 | Prerequisite: MAT 101, placement at the Ready for Precalculus level, or concurrent enrollment in MAT 101. | 1 unit (default, p.54) | 139 |
+| MAT 121 | Prerequisite: MAT 113, or placement at the Ready for Calculus level. | 1 unit (default, p.54) | 139 |
+| MAT 122 | Prerequisite: 121 or equivalent college course, or placement via departmental placement test. | 1 unit (default, p.54) | 139 |
+| MAT 217 | none printed | 1 unit (default, p.54) | 139 |
+| MAT 220 | none printed | 1 unit (default, p.54) | 139 |
+| MAT 224 | Prerequisite: 121. | 1 unit (default, p.54) | 140 |
+| MAT 243 | Prerequisite MAT 101 MAT 113, MAT 121 (or above), or placement at the Ready for Precalculus level or above, or concurrent enrollment in MAT 101. | 1 unit (default, p.54) | 140 |
+| MAT 320 | Prerequisite: Mat 243 or 220. | 1 unit (default, p.54) | 140 |
+| MAT 327 | Prerequisite: 122. | 1 unit (default, p.54) | 140 |
+| MAT 343 | Prerequisite: 243 or 220. | 1 unit (default, p.54) | 140 |
+| PHY 162 | Prerequisite: MAT121 (or above) or concurrent enrollment in MAT 121. Not open to students with prior credit in Phy 161 or equivalent. | 1 unit (default, p.54) | 151 |
+| PHY 186 | Prerequisites: 161 or 162; Not open to students with prior credit in PHY 185 or equivalent. | 1 unit (default, p.54) | 152 |
+| PSY 162 | Prerequisite: Any one of PSY111, BIO161, BIO165, KIP161 or permission of instructor. | 1 unit (default, p.54) | 157 |
+| PSY 164 | Prerequisites: any one of PSY111, BIO161, BIO165, KIP161 or permission of instructor. | 1 unit (default, p.54) | 157 |
+| PSY 217 | none printed | 1 unit (default, p.54) | 157 |

@@ -143,3 +143,25 @@ The stated total of five is what rules both out.
 5. **The minor has no department**, which makes two college rules hard to apply: the minor GPA rule's "all courses in the department of the minor" and the prohibition on minoring in one's own discipline (p. 12). Both need a registrar's ruling for Communication and English majors in particular.
 6. **The requirement line gives course titles as well as codes** (p. 134), unlike every other program in the assigned set. That is useful for validation — a planner can check that COM 350 is "Communication Law and Public Policy" and flag a mismatch — and it is the only place in the assigned text where COM 246, COM 350, COM 351, ENG 252 and ENG 357 are named at all.
 7. **There is no Journalism major** (pp. 9–10, 12, 133). Worth stating in the planner's own interface, because students ask for one.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| COM 240 | none printed | 1 unit (default, p.54) | 81 |
+| COM 246 | none printed | 1 unit (default, p.54) | 81 |
+| COM 251 | Identical to Eng 251. | 1 unit (default, p.54) | 82 |
+| COM 342 | Prerequisite: any of 242, 243, 244, or 251, or permission of instructor. | 1 unit (default, p.54) | 82 |
+| COM 350 | Not open to students with prior credit in COM349. | 1 unit (default, p.54) | 83 |
+| COM 351 | none printed | 1 unit (default, p.54) | 83 |
+| COM 357 | none printed | 1 unit (default, p.54) | 83 |
+| ENG 251 | Identical to Com 251. | 1 unit (default, p.54) | 106 |
+| ENG 252 | Not open to students with prior credit in ENG 352. | 1 unit (default, p.54) | 106 |
+| ENG 253 | Prerequisite: ENG 252. | 1 unit (default, p.54) | 106 |
+| ENG 357 | none printed | 1 unit (default, p.54) | 107 |
+| HIS 357 | none printed | 1 unit (default, p.54) | 131 |
+| HMS 357 | none printed | 1 unit (default, p.54) | 125 |
+| INS 357 | none printed | 1 unit (default, p.54) | 133 |
+| KIP 357 | Prerequisite: Consent of the Department. | 1 unit (default, p.54) | 136 |

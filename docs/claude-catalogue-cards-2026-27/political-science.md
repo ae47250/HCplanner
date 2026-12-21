@@ -441,3 +441,60 @@ petition language.
 3. The three names do map onto visible clusters in the course list (American: 215, 222, 226, 320, 322, 325, 326,
    328; International: 212, 217, 218, 219, 225, 231, 331, 335, 337; Thought: 235, 236, 238, 320), but **this
    mapping is mine, not the catalogue's**, and no planner should present it as a requirement.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| INS 161 | none printed | 1 unit (default, p.54) | 133 |
+| MAT 217 | none printed | 1 unit (default, p.54) | 139 |
+| PHI 236 | Identical to PLS 236. | 1 unit (default, p.54) | 149 |
+| PHI 338 | Prerequisite: PLS 115, 117, 118, or 161. Identical to PLS 235. | 1 unit (default, p.54) | 150 |
+| PHY 341 | Prerequisite: PHY 225. Offered alternate years. | 1 unit (default, p.54) | 153 |
+| PLS 115 | no course entry in the 2026-27 catalogue | | |
+| PLS 118 | none printed | 1 unit (default, p.54) | 153 |
+| PLS 160 | none printed | 1 unit (default, p.54) | 153 |
+| PLS 161 | none printed | 1 unit (default, p.54) | 153 |
+| PLS 162 | none printed | 1 unit (default, p.54) | 153 |
+| PLS 163 | none printed | 1 unit (default, p.54) | 154 |
+| PLS 164 | none printed | 1 unit (default, p.54) | 154 |
+| PLS 212 | Prerequisite: a 100-level Political Science course (except PLS 160) or INS 161. Offered alternate years. | 1 unit (default, p.54) | 154 |
+| PLS 213 | Prerequisite: a 100-level Political Science course except Pls 160. | 1 unit (default, p.54) | 154 |
+| PLS 215 | none printed | 1 unit (default, p.54) | 154 |
+| PLS 217 | Prerequisite: a 100-level Political Science course except Pls 160. | 1 unit (default, p.54) | 154 |
+| PLS 218 | Prerequisite: a 100-level Political Science course except Pls 160. | 1 unit (default, p.54) | 154 |
+| PLS 219 | Prerequisite: a 100-level Political Science course except Pls 160. | 1 unit (default, p.54) | 154 |
+| PLS 222 | Prerequisite: a 100-level Political Science course except Pls 160. | 1 unit (default, p.54) | 154 |
+| PLS 225 | none printed | 1 unit (default, p.54) | 154 |
+| PLS 226 | Prerequisite: a 100-level Political Science course except PLS 160. Offered in alternate years. | 1 unit (default, p.54) | 154 |
+| PLS 231 | Prerequisite: Prerequisite: a 100 evel Political Science course (except PLS 160) or | 1 unit (default, p.54) | 154 |
+| PLS 232 | Prerequisite: a 100-level Political Science course except Pls 160. | 1 unit (default, p.54) | 154 |
+| PLS 235 | Identical to Phi 338. Prerequisite: a 100-level Political Science course except Pls 160. | 1 unit (default, p.54) | 155 |
+| PLS 236 | Identical to PHI 236. | 1 unit (default, p.54) | 155 |
+| PLS 238 | Offered in Spring Term in alternate years. | 1 unit (default, p.54) | 155 |
+| PLS 239 | none printed | 1 unit (default, p.54) | 155 |
+| PLS 260 | none printed | 1 unit (default, p.54) | 155 |
+| PLS 307 | none printed | 0.50 unit (stated) | 155 |
+| PLS 315 | Prerequisite: a 100-level Political Science course except Pls 160 or a sociology gateway course. Identical with SOC 315. Offered alternate Fall terms. | 1 unit (default, p.54) | 155 |
+| PLS 320 | Offered Spring Term. | 1 unit (default, p.54) | 155 |
+| PLS 321 | Prerequisite: any 100-level Political Science course except 160. Offered in alternate years. | 1 unit (default, p.54) | 155 |
+| PLS 322 | Prerequisite: a 100-level Political Science course except Pls 160. | 1 unit (default, p.54) | 155 |
+| PLS 325 | Prerequisite: a 100-level Political Science course except Pls 160. | 1 unit (default, p.54) | 155 |
+| PLS 326 | Prerequisite: a100-level Political Science course except Pls 160. | 1 unit (default, p.54) | 155 |
+| PLS 327 | Prerequisite: a 100-level Political Science course except PLS 160. Offered Spring Term in alternate years. | 1 unit (default, p.54) | 155 |
+| PLS 328 | Prerequisite: a 100-level Political Science course except Pls 160. | 1 unit (default, p.54) | 155 |
+| PLS 331 | Prerequisite: a 100-level Political Science course except Pls 160. | 1 unit (default, p.54) | 156 |
+| PLS 335 | Prerequisite: a 100- level Political Science course (except PLS 160) or INS 161. Offered alternate years. | 1 unit (default, p.54) | 156 |
+| PLS 337 | Prerequisite: a 100-level Political Science course except Pls 160. | 1 unit (default, p.54) | 156 |
+| PLS 357 | Offered on demand. | 1 unit (default, p.54) | 156 |
+| PLS 359 | Prerequisites: a 100-level Political Science course except Pls 160 or a sociology gateway course. Identical to SOC 359. Alternate Fall Terms. | 1 unit (default, p.54) | 156 |
+| PLS 360 | none printed | 1 unit (default, p.54) | 156 |
+| PLS 370 | none printed | 1 unit (Directed Study 370, p.54) | 156 |
+| PLS 461 | none printed | 1 unit (default, p.54) | 156 |
+| PLS 471 | none printed | 1 unit (default, p.54) | 156 |
+| SOC 164 | none printed | 1 unit (default, p.54) | 161 |
+| SOC 315 | no course entry in the 2026-27 catalogue | | |
+| SOC 359 | no course entry in the 2026-27 catalogue | | |
+| SOC 461 | Prerequisites: SOC 164, 320, 330, and senior major status. | 1 unit (default, p.54) | 163 |

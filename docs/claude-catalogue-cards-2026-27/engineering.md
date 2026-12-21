@@ -347,3 +347,93 @@ All Core and ENGR prerequisites listed under the BS apply identically, in partic
 6. **Half-unit courses (ENGR 101, ENGR 401) and unvalued courses (ENGR 260, 307, 357, 360, 370) can satisfy "units" while inflating the course count.** See Ambiguity A7.
 7. **Both engineering degrees share one Core, so a student switching between them loses nothing already completed** — 10 of the BA's 16 units and 10 of the BS's 25.5 are identical. Worth surfacing, because the BS's feasibility problem (BS note 3) makes a switch to the BA a realistic remedy.
 8. **No engineering minor exists** — stated twice, at p. 99 ("Minors are not offered.") and by omission from pp. 11-12.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| BIO 161 | This class is open only to first-year students. | 1 unit (default, p.54) | 66 |
+| BIO 185 | Prerequisite: BIO 161. | 1 unit (default, p.54) | 66 |
+| CHE 161 | none printed | 1 unit (default, p.54) | 73 |
+| CHE 185 | Prerequisite: 161. | 1 unit (default, p.54) | 73 |
+| CHE 221 | Prerequisite: Che 185. | 1 unit (default, p.54) | 74 |
+| CHE 222 | Prerequisite: Che 221. | 1 unit (default, p.54) | 74 |
+| CHE 225 | Prerequisite CHE 185. | 1 unit (default, p.54) | 74 |
+| CS 220 | none printed | 1 unit (default, p.54) | 85 |
+| CS 223 | Prerequisites: 220. | 1 unit (default, p.54) | 85 |
+| CS 231 | Prerequisites: 220; | 1 unit (default, p.54) | 85 |
+| CS 263 | Prerequisite: Sophomore standing. Identical to ENGR 263 and PHI 263. | 1 unit (default, p.54) | 85 |
+| CS 315 | Recommended by end of junior year. Prerequisites: 220 and one of Mat 243 or Mat 220. | 1 unit (default, p.54) | 85 |
+| CS 340 | Prerequisite: 223 and 231. Offered alternate years. | 1 unit (default, p.54) | 86 |
+| CS 345 | Prerequisite: 223 and 231. Offered alternate years. | 1 unit (default, p.54) | 86 |
+| CS 362 | Prerequisites: CS 220; | 1 unit (default, p.54) | 86 |
+| DSCI 110 | Prerequisite: MAT 101 or MAT 113 or MAT 121 (or above), or placement at the Ready for Precalculus level (or above). | 1 unit (default, p.54) | 88 |
+| ECO 113 | none printed | 1 unit (default, p.54) | 89 |
+| ECO 114 | none printed | 1 unit (default, p.54) | 89 |
+| ECO 161 | none printed | 1 unit (default, p.54) | 89 |
+| ECO 257 | Prerequisite: 113 or 114. | 1 unit (default, p.54) | 90 |
+| EDU 360 | none printed | 1 unit (default, p.54) | 98 |
+| EDU 499 | none printed | 1 unit (default, p.54) | 98 |
+| ENGR 101 | none printed | 0.50 unit (stated) | 99 |
+| ENGR 190 | none printed | 1 unit (default, p.54) | 99 |
+| ENGR 207 | Prerequisites: CHE 161, MAT 122, PHY 186. | 1 unit (default, p.54) | 100 |
+| ENGR 208 | Prerequisites: 207 or PHY 225. | 1 unit (default, p.54) | 100 |
+| ENGR 225 | Identical to BUSN 225. | 1 unit (default, p.54) | 100 |
+| ENGR 226 | none printed | 1 unit (default, p.54) | 100 |
+| ENGR 250 | Prerequisites: MAT 122 and PHY 186, with a grade of C or higher in both. | 1 unit (default, p.54) | 100 |
+| ENGR 260 | none printed | 1 unit (default, p.54) | 100 |
+| ENGR 263 | Prerequisite: Sophomore standing. Identical to ENGR 263 and PHI 263. | 1 unit (default, p.54) | 100 |
+| ENGR 302 | Prerequisite: 190. | 1 unit (default, p.54) | 100 |
+| ENGR 305 | no course entry in the 2026-27 catalogue | | |
+| ENGR 307 | none printed | 0.5 unit (Directed Study 307, p.54) | 100 |
+| ENGR 311 | Prerequisites: 190, 250, PHY 245. | 1 unit (default, p.54) | 100 |
+| ENGR 315 | Prerequisites: 250, PHY 245. | 1 unit (default, p.54) | 101 |
+| ENGR 316 | Prerequisites: PHY 186, CS 220. | 1 unit (default, p.54) | 101 |
+| ENGR 317 | Prerequisites: 315. | 1 unit (default, p.54) | 101 |
+| ENGR 321 | Prerequisite: 250, CS 220. | 1 unit (default, p.54) | 101 |
+| ENGR 323 | Prerequisite: 250. | 1 unit (default, p.54) | 101 |
+| ENGR 325 | Prerequisites: 305, 316. | 1 unit (default, p.54) | 101 |
+| ENGR 328 | Prerequisites: 311, CS 220. | 1 unit (default, p.54) | 101 |
+| ENGR 330 | Prerequisites: CS 220, PHY 186, PHY 245. | 1 unit (default, p.54) | 101 |
+| ENGR 334 | Prerequisites: Phy 245, Phy 331. | 1 unit (default, p.54) | 101 |
+| ENGR 336 | Prerequisites: Phy 245, Phy 320. | 1 unit (default, p.54) | 102 |
+| ENGR 339 | Prerequisites: CHE 161, PHY 320, and MAT 122. | 1 unit (default, p.54) | 102 |
+| ENGR 342 | Prerequisite: 311. | 1 unit (default, p.54) | 102 |
+| ENGR 347 | Prerequisite: 311. | 1 unit (default, p.54) | 102 |
+| ENGR 350 | Prerequisites: 190, 207, 302. | 1 unit (default, p.54) | 102 |
+| ENGR 352 | Prerequisites: 250, PHY 245, PHY 332. | 1 unit (default, p.54) | 102 |
+| ENGR 357 | none printed | 1 unit (default, p.54) | 102 |
+| ENGR 360 | none printed | 1 unit (default, p.54) | 102 |
+| ENGR 370 | none printed | 1 unit (Directed Study 370, p.54) | 102 |
+| ENGR 401 | Prerequisites: Senior standing and declared major in Engineering or Engineering Science. 0.50 unit. | 0.50 unit (stated) | 102 |
+| ENGR 408 | none printed | 0.50 unit (stated) | 102 |
+| ENGR 409 | none printed | 0.50 unit (stated) | 102 |
+| ENGR 414 | Prerequisite: 207, 334. | 1 unit (default, p.54) | 102 |
+| ENGR 418 | Prerequisites: 311. | 1 unit (default, p.54) | 103 |
+| ENGR 422 | Prerequisites: 311, 336, 339. | 1 unit (default, p.54) | 103 |
+| ENGR 471 | none printed | 1 unit (default, p.54) | 103 |
+| GEO 167 | Not open to students with prior credit in a 16X course. | 1 unit (default, p.54) | 116 |
+| GEO 324 | Prerequisite: a 16X course. Not open to students with credit in GEO 323. Offered Winter Term alternate years. | 1 unit (default, p.54) | 117 |
+| MAT 121 | Prerequisite: MAT 113, or placement at the Ready for Calculus level. | 1 unit (default, p.54) | 139 |
+| MAT 122 | Prerequisite: 121 or equivalent college course, or placement via departmental placement test. | 1 unit (default, p.54) | 139 |
+| MAT 217 | none printed | 1 unit (default, p.54) | 139 |
+| MAT 220 | none printed | 1 unit (default, p.54) | 139 |
+| MAT 221 | Prerequisite: 122 or equivalent. | 1 unit (default, p.54) | 140 |
+| MAT 243 | Prerequisite MAT 101 MAT 113, MAT 121 (or above), or placement at the Ready for Precalculus level or above, or concurrent enrollment in MAT 101. | 1 unit (default, p.54) | 140 |
+| MAT 327 | Prerequisite: 122. | 1 unit (default, p.54) | 140 |
+| PHI 263 | Prerequisite: Sophomore standing. Identical to ENGR 263 and PHI 263. | 1 unit (default, p.54) | 150 |
+| PHY 161 | Prerequisite: MAT 101, MAT 113, MAT 121 (or above), placement at the Ready for Precalculus level or above, or concurrent enrollment in MAT 101. Not open to students with prior credit in Phy 162 or equivalent. | 1 unit (default, p.54) | 151 |
+| PHY 162 | Prerequisite: MAT121 (or above) or concurrent enrollment in MAT 121. Not open to students with prior credit in Phy 161 or equivalent. | 1 unit (default, p.54) | 151 |
+| PHY 185 | Prerequisite: 161 or 162. Not open to students with prior credit in Phy 186 or equivalent. | 1 unit (default, p.54) | 151 |
+| PHY 186 | Prerequisites: 161 or 162; Not open to students with prior credit in PHY 185 or equivalent. | 1 unit (default, p.54) | 152 |
+| PHY 225 | Prerequisite: 186. | 1 unit (default, p.54) | 152 |
+| PHY 245 | Prerequisite: MAT 122. | 1 unit (default, p.54) | 152 |
+| PHY 320 | Prerequisite: 186. | 1 unit (default, p.54) | 152 |
+| PHY 331 | Prerequisites: 162 and MAT 122. | 1 unit (default, p.54) | 152 |
+| PHY 332 | Prerequisite: 186. | 1 unit (default, p.54) | 152 |
+| PHY 340 | Prerequisite:186. | 1 unit (default, p.54) | 152 |
+| PHY 341 | Prerequisite: PHY 225. Offered alternate years. | 1 unit (default, p.54) | 153 |
+| PHY 432 | Prerequisite: 225. | 1 unit (default, p.54) | 153 |
+| PSY 217 | none printed | 1 unit (default, p.54) | 157 |

@@ -303,3 +303,38 @@ Consequence: a planner must not display a Core-overlap figure for this minor, be
 4. **The petition clause's scope is typographically ambiguous** — see Ambiguity B2. If it does not reach the minor, 3 of 5 units have no stated means of satisfaction at all.
 5. **The minor's literature list omits the terminal "or"** that the major's version carries (p. 141). A parser splitting on "or" will handle the two lists inconsistently, though the membership is identical.
 6. **"Total of five minor courses"** is written in words here while the major's total is written in digits ("Total of 11 major courses") on the same page. A parser extracting totals by regex on digits will find the major's total and miss the minor's.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| CLA 252 | Identical to His 252. Offered alternate years. | 1 unit (default, p.54) | 78 |
+| ENG 327 | none printed | 1 unit (default, p.54) | 107 |
+| ENG 334 | Offered on campus alternate years. | 1 unit (default, p.54) | 107 |
+| ENG 347 | none printed | 1 unit (default, p.54) | 107 |
+| ENG 348 | Identical to THR 348. Offered in Stratford-upon-Avon in Spring Term odd- numbered years. Permission of the instructor is required. May be repeated for credit. | 1 unit (default, p.54) | 107 |
+| ENG 471 | Proposals for Fall or Winter Term Senior Thesis, including preference for director, must be submitted to Chair for departmental approval before Winter Term registration of junior year (due dates announced annually). Prerequisite: senior major status. | 1 unit (default, p.54) | 108 |
+| FRE 423 | none printed | 1 unit (default, p.54) | 114 |
+| HIS 215 | none printed | 1 unit (default, p.54) | 127 |
+| HIS 243 | Offered alternate years. | 1 unit (default, p.54) | 128 |
+| HIS 244 | no course entry in the 2026-27 catalogue | | |
+| HIS 252 | Identical to CLA 252. Offered alternate years. | 1 unit (default, p.54) | 129 |
+| HIS 254 | Offered in alternate years. | 1 unit (default, p.54) | 129 |
+| HIS 256 | none printed | 1 unit (default, p.54) | 129 |
+| HIS 326 | no course entry in the 2026-27 catalogue | | |
+| HIS 327 | no course entry in the 2026-27 catalogue | | |
+| HIS 359 | none printed | 1 unit (default, p.54) | 131 |
+| HIS 471 | none printed | 1 unit (default, p.54) | 132 |
+| LAT 115 | none printed | 1 unit (default, p.54) | 137 |
+| LAT 116 | Prerequisite: LAT 115. | 1 unit (default, p.54) | 137 |
+| LAT 217 | Prerequisite: LAT 116. | 1 unit (default, p.54) | 137 |
+| LAT 320 | Prerequisite: LAT 217. Offered every third year. | 1 unit (default, p.54) | 137 |
+| PHI 225 | Prerequisite: Sophomore standing or above or a 100- level Philosophy course. | 1 unit (default, p.54) | 149 |
+| PHI 226 | Identical to CLA 226. | 1 unit (default, p.54) | 149 |
+| SPA 336 | Prerequisite: SPA 320. Not open to students with prior credit in 436. | 1 unit (default, p.54) | 170 |
+| SPA 436 | none printed | 1 unit (default, p.54) | 32 |
+| THR 348 | Identical to Eng 348. Offered in Stratford-upon-Avon in Spring Term alternate years. Permission of the instructor is required. May be repeated for credit. | 1 unit (default, p.54) | 176 |
+| THS 225 | May be repeated for credit with permission of the instructor. | 1 unit (default, p.54) | 179 |
+| THS 226 | none printed | 1 unit (default, p.54) | 179 |

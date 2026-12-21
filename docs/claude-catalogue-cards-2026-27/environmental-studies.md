@@ -160,3 +160,38 @@ Judgement: **Reading 1 is correct.** The total is stated first, as a declaration
 - **BUSN 328 "Managing a Not-for-Profit Organization" is the one elective with no plausible environmental content on its face** (p.111) and the one whose division is least guessable. Flag for the department.
 - **The petition clause is addressed to students, not to the planner** — "students are encouraged to petition SAAC" (p.111). A planner must present it as an action the student takes, with SAAC named, and must not list petitioned courses as if pre-approved.
 - **This minor requires ENV 265, which carries a fee** (p.110). It is the only fee-bearing required course in the assigned sections apart from FY 101 (p.112) and the Engineering courses on p.103.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| ANTH 334 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 57 |
+| BIO 161 | This class is open only to first-year students. | 1 unit (default, p.54) | 66 |
+| BIO 165 | Not open to students with prior credit in Bio 161 or equivalent. | 1 unit (default, p.54) | 66 |
+| BIO 214 | The course will include not only an exploration of animal and plant diversity, but also immerse students in the cultural aspects of Belizean living, particularly as it relates to societal views and preservation of biological diversity Prerequisite BIO 221. | 1 unit (default, p.54) | 66 |
+| BIO 225 | Prerequisite: BIO 161 or BIO165. | 1 unit (default, p.54) | 66 |
+| BIO 227 | Prerequisite: BIO 161. | 1 unit (default, p.54) | 67 |
+| BIO 234 | Prerequisite: BIO 161. | 1 unit (default, p.54) | 67 |
+| BUSN 328 | This course is open to all students. Offered in Spring Term. | 1 unit (default, p.54) | 71 |
+| ECO 221 | Prerequisite: 113, 114, or 161. | 1 unit (default, p.54) | 89 |
+| ECO 224 | none printed | 1 unit (default, p.54) | 90 |
+| ECO 337 | Prerequisite: 113 or 114. | 1 unit (default, p.54) | 90 |
+| ENG 179 | none printed | 1 unit (default, p.54) | 104 |
+| ENV 201 | Must first be taken by students in the freshman or sophomore year. Offered Winter Term only. 0.25 unit. | 0.25 unit (stated) | 110 |
+| ENV 265 | none printed | 1 unit (default, p.54) | 110 |
+| ENV 496 | none printed | 1 unit (default, p.54) | 110 |
+| FY 101 | Must be taken in the first semester after matriculation. This requirement will be waived for college- level transfer students who successfully completed (C- or above) a minimum of one fulltime term of classes after high school graduation. | 0.50 unit (stated) | 112 |
+| GEO 167 | Not open to students with prior credit in a 16X course. | 1 unit (default, p.54) | 116 |
+| GEO 168 | Prerequisite: permission of the instructor. Not open to students with prior credit in a Geo16X course. Offered Spring Term alternate years. | 1 unit (default, p.54) | 116 |
+| GEO 222 | Not open to students with credit in GEO 221. | 1 unit (default, p.54) | 116 |
+| GEO 235 | Not open to students with prior credit in GEO 236. | 1 unit (default, p.54) | 116 |
+| GEO 240 | Prerequisite: Permission of instructor. Not open to students with credit in GEO 239. Offered May Term of alternate years. | 1 unit (default, p.54) | 116 |
+| GEO 335 | Prerequisite: a 16X course. Not open to students with credit in GEO 334. Offered Fall Term alternate years. | 1 unit (default, p.54) | 117 |
+| GEO 337 | This course is taught at various field locations during Spring Term and emphasizes application of field-based geological methods, including mapping of rock units and structures, section measuring, GPS data collection and navigation, and wilderness safety. Prerequisites: a 16X course and permission of instructor. Not open to students with credit in GEO 237. Offered Spring Term alternate years. | 1 unit (default, p.54) | 117 |
+| PHI 214 | none printed | 1 unit (default, p.54) | 149 |
+| PHI 264 | none printed | 1 unit (default, p.54) | 150 |
+| PLS 213 | Prerequisite: a 100-level Political Science course except Pls 160. | 1 unit (default, p.54) | 154 |
+| PLS 321 | Prerequisite: any 100-level Political Science course except 160. Offered in alternate years. | 1 unit (default, p.54) | 155 |
+| SOC 231 | Prerequisite: SOC 164. | 1 unit (default, p.54) | 161 |

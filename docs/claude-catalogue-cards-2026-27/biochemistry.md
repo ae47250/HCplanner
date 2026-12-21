@@ -224,3 +224,56 @@ No other requirement in this minor admits an alternative. No `open` element anyw
 4. **The department's own advice conflicts with the college's minor rule.** The catalogue says students minoring in biochemistry "are encouraged to major in biology or chemistry" (p.65), while p.12 says "A student may not elect a minor in the discipline in which he or she is majoring." These do not formally collide — biochemistry is a distinct discipline from both — but the overlap is so heavy (CHE 225/341/342 are 3 of the chemistry minor's 6 courses; BIO 221/336/314 are biology courses) that the p.12 uniqueness floor of 3 unique minor courses will bind. A planner must check uniqueness, not just completion.
 5. **The biochemistry minor and the biochemistry major cannot be held together** and the catalogue never says so directly; it follows from p.12's bar on minoring in one's own major discipline. Worth an explicit rule in any planner.
 6. **CHE 225 is the only course in the minor that is also only an *option* (not a requirement) in the major** (p.65). Any rule the planner writes about "specifically required for the student's major" must handle that asymmetry — see Ambiguity D.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| ARTH 457 | none printed | 1 unit (default, p.54) | 64 |
+| ARTH 471 | none printed | 1 unit (default, p.54) | 64 |
+| AST 165 | none printed | 1 unit (default, p.54) | 64 |
+| AST 166 | none printed | 1 unit (default, p.54) | 64 |
+| BIO 161 | This class is open only to first-year students. | 1 unit (default, p.54) | 66 |
+| BIO 185 | Prerequisite: BIO 161. | 1 unit (default, p.54) | 66 |
+| BIO 221 | Prerequisites: BIO 185. Prerequisite/co-requisite: CHE 161 or equivalent. | 1 unit (default, p.54) | 66 |
+| BIO 223 | Prerequisite: CHEM 161 and one of BIO 185 or KIP 161. Not open to students with prior credit in BIO 333. | 1 unit (default, p.54) | 66 |
+| BIO 231 | Prerequisite: BIO 185. | 1 unit (default, p.54) | 67 |
+| BIO 235 | Prerequisite: BIO 185. | 1 unit (default, p.54) | 67 |
+| BIO 313 | Prerequisite: BIO 231. | 1 unit (default, p.54) | 67 |
+| BIO 314 | Prerequisite: BIO 221. | 1 unit (default, p.54) | 67 |
+| BIO 326 | Prerequisite: BIO 221. | 1 unit (default, p.54) | 68 |
+| BIO 332 | Prerequisite: BIO 231. | 1 unit (default, p.54) | 68 |
+| BIO 333 | Prerequisite: 221. Not open to students with prior credit in BIO 223. | 1 unit (default, p.54) | 68 |
+| BIO 334 | Prerequisite: BIO 221. | 1 unit (default, p.54) | 68 |
+| BIO 335 | Prerequisites: BIO 221 or BIO 231. | 1 unit (default, p.54) | 68 |
+| BIO 336 | Prerequisite: BIO 221. | 1 unit (default, p.54) | 68 |
+| CHE 161 | none printed | 1 unit (default, p.54) | 73 |
+| CHE 185 | Prerequisite: 161. | 1 unit (default, p.54) | 73 |
+| CHE 221 | Prerequisite: Che 185. | 1 unit (default, p.54) | 74 |
+| CHE 222 | Prerequisite: Che 221. | 1 unit (default, p.54) | 74 |
+| CHE 225 | Prerequisite CHE 185. | 1 unit (default, p.54) | 74 |
+| CHE 307 | none printed | 0.50 unit (stated) | 74 |
+| CHE 308 | Prerequisite: permission of directing professor. This course may be repeated for credit. 0.25 unit. | 0.25 unit (stated) | 74 |
+| CHE 309 | Prerequisite: permission of directing professor. This course may be repeated for credit. 0.50 unit. | 0.50 unit (stated) | 74 |
+| CHE 311 | Prerequisites: CHE 185, PHY 185, MAT 121. Offered alternate years. | 1 unit (default, p.54) | 74 |
+| CHE 312 | Prerequisites: CHE 185, PHY 185, MAT 121. Offered alternate years. | 1 unit (default, p.54) | 74 |
+| CHE 314 | Prerequisite: CHE 222. | 1 unit (default, p.54) | 74 |
+| CHE 323 | Prerequisite: CHE 222. | 1 unit (default, p.54) | 74 |
+| CHE 324 | Prerequisite: CHE 222. | 1 unit (default, p.54) | 75 |
+| CHE 325 | Prerequisite: 225. | 1 unit (default, p.54) | 75 |
+| CHE 341 | Prerequisites: CHE 222 and BIO 185. | 1 unit (default, p.54) | 75 |
+| CHE 342 | Prerequisite: 341. | 1 unit (default, p.54) | 75 |
+| CHE 344 | Prerequisite CHE 341. | 1 unit (default, p.54) | 75 |
+| CHE 345 | Prerequisite: CHE 222. | 1 unit (default, p.54) | 75 |
+| CHE 357 | Prerequisite: Permission of the instructor. | 1 unit (default, p.54) | 75 |
+| CHE 360 | none printed | 1 unit (default, p.54) | 75 |
+| CHE 370 | none printed | 1 unit (Directed Study 370, p.54) | 75 |
+| CHE 372 | no course entry in the 2026-27 catalogue | | |
+| KIP 161 | none printed | 1 unit (default, p.54) | 134 |
+| MAT 121 | Prerequisite: MAT 113, or placement at the Ready for Calculus level. | 1 unit (default, p.54) | 139 |
+| PHY 161 | Prerequisite: MAT 101, MAT 113, MAT 121 (or above), placement at the Ready for Precalculus level or above, or concurrent enrollment in MAT 101. Not open to students with prior credit in Phy 162 or equivalent. | 1 unit (default, p.54) | 151 |
+| PHY 162 | Prerequisite: MAT121 (or above) or concurrent enrollment in MAT 121. Not open to students with prior credit in Phy 161 or equivalent. | 1 unit (default, p.54) | 151 |
+| PHY 185 | Prerequisite: 161 or 162. Not open to students with prior credit in Phy 186 or equivalent. | 1 unit (default, p.54) | 151 |
+| PHY 186 | Prerequisites: 161 or 162; Not open to students with prior credit in PHY 185 or equivalent. | 1 unit (default, p.54) | 152 |

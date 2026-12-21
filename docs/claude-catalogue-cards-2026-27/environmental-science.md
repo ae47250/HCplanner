@@ -610,3 +610,83 @@ Reading 2: It also bars, say, a Biology major from counting any Biology course, 
 - **The "other than the major discipline" rule has no stated list of natural science disciplines** (p.109). Combined with the undefined category in line 4, two of this minor's six requirement lines rest on an undefined term.
 - **A student may take ENV 201 without declaring** — "May also be taken by students not enrolled in the Environmental Science Minor or Major" (p.110) — so the freshman/sophomore timing rule can be satisfied by a student who declares the minor later. The word "first" in "must first be taken in the freshman or sophomore year" (p.109) is doing real work and should not be dropped.
 - **Cross-program interaction worth checking:** the Environmental Studies minor (p.110) also requires ENV 265. A student holding both minors would share that unit, leaving only 4.5 and 5 units respectively against the 3-unique rule (college-rules.txt, p.12) — workable, but the two minors are adjacent in the catalogue and easily confused.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| ANTH 222 | Prerequisite: ANTH 162 or a sociology gateway course. Identical to SOC 222. | 1 unit (default, p.54) | 55 |
+| AST 166 | none printed | 1 unit (default, p.54) | 64 |
+| BIO 161 | This class is open only to first-year students. | 1 unit (default, p.54) | 66 |
+| BIO 165 | Not open to students with prior credit in Bio 161 or equivalent. | 1 unit (default, p.54) | 66 |
+| BIO 185 | Prerequisite: BIO 161. | 1 unit (default, p.54) | 66 |
+| BIO 214 | The course will include not only an exploration of animal and plant diversity, but also immerse students in the cultural aspects of Belizean living, particularly as it relates to societal views and preservation of biological diversity Prerequisite BIO 221. | 1 unit (default, p.54) | 66 |
+| BIO 221 | Prerequisites: BIO 185. Prerequisite/co-requisite: CHE 161 or equivalent. | 1 unit (default, p.54) | 66 |
+| BIO 225 | Prerequisite: BIO 161 or BIO165. | 1 unit (default, p.54) | 66 |
+| BIO 227 | Prerequisite: BIO 161. | 1 unit (default, p.54) | 67 |
+| BIO 231 | Prerequisite: BIO 185. | 1 unit (default, p.54) | 67 |
+| BIO 234 | Prerequisite: BIO 161. | 1 unit (default, p.54) | 67 |
+| BIO 235 | Prerequisite: BIO 185. | 1 unit (default, p.54) | 67 |
+| BIO 308 | Prerequisite: permission of directing professor. | 0.25 unit (stated) | 67 |
+| BIO 309 | Prerequisite: permission of directing professor. | 0.50 unit (stated) | 67 |
+| BIO 312 | Prerequisite: 231. | 1 unit (default, p.54) | 67 |
+| BIO 313 | Prerequisite: BIO 231. | 1 unit (default, p.54) | 67 |
+| BIO 314 | Prerequisite: BIO 221. | 1 unit (default, p.54) | 67 |
+| BIO 315 | Prerequisite: BIO 231. | 1 unit (default, p.54) | 67 |
+| BIO 316 | Prerequisite: BIO 231. | 1 unit (default, p.54) | 67 |
+| BIO 317 | Prerequisite: BIO 231. Offered alternate years. | 1 unit (default, p.54) | 67 |
+| BIO 332 | Prerequisite: BIO 231. | 1 unit (default, p.54) | 68 |
+| BIO 333 | Prerequisite: 221. Not open to students with prior credit in BIO 223. | 1 unit (default, p.54) | 68 |
+| BIO 335 | Prerequisites: BIO 221 or BIO 231. | 1 unit (default, p.54) | 68 |
+| BIO 380 | Prerequisite: Permission of directing professor. | 1 unit (default, p.54) | 68 |
+| CHE 161 | none printed | 1 unit (default, p.54) | 73 |
+| CHE 185 | Prerequisite: 161. | 1 unit (default, p.54) | 73 |
+| CHE 221 | Prerequisite: Che 185. | 1 unit (default, p.54) | 74 |
+| CHE 222 | Prerequisite: Che 221. | 1 unit (default, p.54) | 74 |
+| CHE 225 | Prerequisite CHE 185. | 1 unit (default, p.54) | 74 |
+| CHE 311 | Prerequisites: CHE 185, PHY 185, MAT 121. Offered alternate years. | 1 unit (default, p.54) | 74 |
+| CHE 324 | Prerequisite: CHE 222. | 1 unit (default, p.54) | 75 |
+| CHE 325 | Prerequisite: 225. | 1 unit (default, p.54) | 75 |
+| CHE 341 | Prerequisites: CHE 222 and BIO 185. | 1 unit (default, p.54) | 75 |
+| CHE 351 | no course entry in the 2026-27 catalogue | | |
+| ENV 201 | Must first be taken by students in the freshman or sophomore year. Offered Winter Term only. 0.25 unit. | 0.25 unit (stated) | 110 |
+| ENV 260 | none printed | 1 unit (default, p.54) | 109 |
+| ENV 265 | none printed | 1 unit (default, p.54) | 110 |
+| ENV 307 | none printed | 0.5 unit (Directed Study 307, p.54) | 110 |
+| ENV 401 | Must be taken in the senior year. Offered Winter Term only. | 0.25 unit (stated) | 110 |
+| ENV 408 | none printed | 0.50 unit (stated) | 110 |
+| ENV 409 | none printed | 0.50 unit (stated) | 110 |
+| ENV 457 | Permission of advisor. | 1 unit (default, p.54) | 110 |
+| ENV 471 | Prerequisite: Senior standing and consent of the directing professor. | 1 unit (default, p.54) | 110 |
+| ENV 496 | none printed | 1 unit (default, p.54) | 110 |
+| GEO 160 | none printed | 1 unit (default, p.54) | 116 |
+| GEO 167 | Not open to students with prior credit in a 16X course. | 1 unit (default, p.54) | 116 |
+| GEO 168 | Prerequisite: permission of the instructor. Not open to students with prior credit in a Geo16X course. Offered Spring Term alternate years. | 1 unit (default, p.54) | 116 |
+| GEO 222 | Not open to students with credit in GEO 221. | 1 unit (default, p.54) | 116 |
+| GEO 225 | Prerequisite: a 16X course. Not open to students with credit in GEO 224. Offered Fall Term alternate years. | 1 unit (default, p.54) | 116 |
+| GEO 235 | Not open to students with prior credit in GEO 236. | 1 unit (default, p.54) | 116 |
+| GEO 240 | Prerequisite: Permission of instructor. Not open to students with credit in GEO 239. Offered May Term of alternate years. | 1 unit (default, p.54) | 116 |
+| GEO 263 | Not open to students with credit in GEO 262. | 1 unit (default, p.54) | 117 |
+| GEO 321 | Prerequisite: a Geo 16X course. Not open to students with credit in GEO 327. Offered Winter Term alternate years. | 1 unit (default, p.54) | 117 |
+| GEO 324 | Prerequisite: a 16X course. Not open to students with credit in GEO 323. Offered Winter Term alternate years. | 1 unit (default, p.54) | 117 |
+| GEO 328 | Prerequisite: a Geo 16X course and permission of the instructor. Offered Fall Term. | 1 unit (default, p.54) | 117 |
+| GEO 335 | Prerequisite: a 16X course. Not open to students with credit in GEO 334. Offered Fall Term alternate years. | 1 unit (default, p.54) | 117 |
+| GEO 337 | This course is taught at various field locations during Spring Term and emphasizes application of field-based geological methods, including mapping of rock units and structures, section measuring, GPS data collection and navigation, and wilderness safety. Prerequisites: a 16X course and permission of instructor. Not open to students with credit in GEO 237. Offered Spring Term alternate years. | 1 unit (default, p.54) | 117 |
+| GEO 496 | none printed | 1 unit (default, p.54) | 118 |
+| HIS 268 | Offered alternate years. | 1 unit (default, p.54) | 130 |
+| MAT 121 | Prerequisite: MAT 113, or placement at the Ready for Calculus level. | 1 unit (default, p.54) | 139 |
+| MAT 217 | none printed | 1 unit (default, p.54) | 139 |
+| PHI 164 | none printed | 1 unit (default, p.54) | 148 |
+| PHY 161 | Prerequisite: MAT 101, MAT 113, MAT 121 (or above), placement at the Ready for Precalculus level or above, or concurrent enrollment in MAT 101. Not open to students with prior credit in Phy 162 or equivalent. | 1 unit (default, p.54) | 151 |
+| PHY 162 | Prerequisite: MAT121 (or above) or concurrent enrollment in MAT 121. Not open to students with prior credit in Phy 161 or equivalent. | 1 unit (default, p.54) | 151 |
+| PHY 185 | Prerequisite: 161 or 162. Not open to students with prior credit in Phy 186 or equivalent. | 1 unit (default, p.54) | 151 |
+| PHY 186 | Prerequisites: 161 or 162; Not open to students with prior credit in PHY 185 or equivalent. | 1 unit (default, p.54) | 152 |
+| PHY 320 | Prerequisite: 186. | 1 unit (default, p.54) | 152 |
+| PHY 331 | Prerequisites: 162 and MAT 122. | 1 unit (default, p.54) | 152 |
+| PHY 332 | Prerequisite: 186. | 1 unit (default, p.54) | 152 |
+| PHY 341 | Prerequisite: PHY 225. Offered alternate years. | 1 unit (default, p.54) | 153 |
+| PLS 225 | none printed | 1 unit (default, p.54) | 154 |
+| SOC 229 | no course entry in the 2026-27 catalogue | | |
+| THS 164 | none printed | 1 unit (default, p.54) | 178 |

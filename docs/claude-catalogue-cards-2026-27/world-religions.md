@@ -172,3 +172,37 @@ What can be said from the structure: **nothing is guaranteed.** Every one of the
 9. **Irregular punctuation in the list** — "PHI 246. The Logic of Daoism" and "THS 229. Comparative Religious Ethics." use a period where the other 20 entries use a colon. Harmless for requirement logic; a parser keyed on ": " will drop those two courses.
 10. **Three of the six THS courses on this list (325, 332, 355) carry no Core designation, and none of the six carries RP** — so a student cannot assume this minor advances their Religious Perspectives requirement. See `core_overlap`.
 11. **This document claims nothing from p.183, because the extract contains no p.183.** The section header says "catalogue pages 182-183", but the file carries no [[CATALOG PAGE 183]] marker — it ends with the heading "Off-Campus Programs and Other Academic Opportunities" still on p.182. If the reviewer's copy of the catalogue has program text on p.183, it is not in the assigned extract and no entry here covers it.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| ANTH 232 | no course entry in the 2026-27 catalogue | | |
+| ANTH 233 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 55 |
+| ANTH 311 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 56 |
+| ANTH 316 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 56 |
+| ANTH 333 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 56 |
+| CLA 100 | Offered alternate years. | 1 unit (default, p.54) | 76 |
+| HIS 346 | no course entry in the 2026-27 catalogue | | |
+| HIS 367 | Offered alternate years. | 1 unit (default, p.54) | 132 |
+| PHI 221 | no course entry in the 2026-27 catalogue | | |
+| PHI 222 | none printed | 1 unit (default, p.54) | 149 |
+| PHI 226 | Identical to CLA 226. | 1 unit (default, p.54) | 149 |
+| PHI 241 | no course entry in the 2026-27 catalogue | | |
+| PHI 244 | Prerequisite: Sophomore standing or 100-level philosophy course. | 1 unit (default, p.54) | 149 |
+| PHI 246 | Prerequisite: Sophomore standing or 100-level philosophy course. | 1 unit (default, p.54) | 150 |
+| PHI 322 | no course entry in the 2026-27 catalogue | | |
+| PHI 337 | no course entry in the 2026-27 catalogue | | |
+| SOC 335 | no course entry in the 2026-27 catalogue | | |
+| THS 229 | none printed | 1 unit (default, p.54) | 179 |
+| THS 307 | none printed | 0.50 unit (stated) | 181 |
+| THS 325 | Offered alternate years. | 1 unit (default, p.54) | 181 |
+| THS 331 | none printed | 1 unit (default, p.54) | 181 |
+| THS 332 | none printed | 1 unit (default, p.54) | 181 |
+| THS 341 | none printed | 1 unit (default, p.54) | 181 |
+| THS 354 | no course entry in the 2026-27 catalogue | | |
+| THS 355 | none printed | 1 unit (default, p.54) | 181 |
+| THS 412 | Prerequisite: senior standing. | 1 unit (default, p.54) | 182 |
+| THS 471 | Required of majors; open to minors. | 1 unit (default, p.54) | 182 |

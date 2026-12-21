@@ -307,3 +307,58 @@ Repeatable, so capable of filling more than one slot: THS 224, THS 225, both "Ma
 3. **The minor is the only Theological Studies program with no required course, no area requirement and no total**, which makes it the easiest program in my sections for a planner to mis-audit in the student's favour. The only hard constraint is the two-course 1xx cap.
 4. **"1xx level" vs "100 level" in the same paragraph** (p.177) — a drafting inconsistency, not a substantive one (see ambiguity E), but a literal parser will treat them as two different rules.
 5. **THS 471 is explicitly "open to minors"** (p.182). That is unusual and worth encoding: a Theological Studies minor may write a senior thesis and count it, whereas Theatre's 471 says "Senior major standing" (p.177) and appears closed to minors.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| SOC 235 | Prerequisite: Sophomore standing. Identical to THS 235. | 1 unit (default, p.54) | 161 |
+| SOC 236 | Prerequisite: Sophomore standing. Identical to THS 236. | 1 unit (default, p.54) | 161 |
+| SOC 357 | Prerequisites: Four sociology courses. | 1 unit (default, p.54) | 163 |
+| THS 111 | It is taught during Spring Term and may include off-campus travel. | 1 unit (default, p.54) | 177 |
+| THS 112 | none printed | 1 unit (default, p.54) | 177 |
+| THS 160 | none printed | 1 unit (default, p.54) | 178 |
+| THS 161 | none printed | 1 unit (default, p.54) | 178 |
+| THS 164 | none printed | 1 unit (default, p.54) | 178 |
+| THS 165 | none printed | 1 unit (default, p.54) | 178 |
+| THS 166 | none printed | 1 unit (default, p.54) | 178 |
+| THS 171 | none printed | 1 unit (default, p.54) | 178 |
+| THS 172 | none printed | 1 unit (default, p.54) | 178 |
+| THS 173 | none printed | 1 unit (default, p.54) | 178 |
+| THS 222 | none printed | 1 unit (default, p.54) | 178 |
+| THS 223 | none printed | 1 unit (default, p.54) | 179 |
+| THS 224 | May be repeated for credit with permission of the instructor. | 1 unit (default, p.54) | 179 |
+| THS 225 | May be repeated for credit with permission of the instructor. | 1 unit (default, p.54) | 179 |
+| THS 226 | none printed | 1 unit (default, p.54) | 179 |
+| THS 227 | none printed | 1 unit (default, p.54) | 179 |
+| THS 228 | none printed | 1 unit (default, p.54) | 179 |
+| THS 229 | none printed | 1 unit (default, p.54) | 179 |
+| THS 231 | none printed | 1 unit (default, p.54) | 179 |
+| THS 232 | none printed | 1 unit (default, p.54) | 180 |
+| THS 233 | none printed | 1 unit (default, p.54) | 180 |
+| THS 234 | none printed | 1 unit (default, p.54) | 180 |
+| THS 235 | Prerequisite: Sophomore standing. Identical to SOC 235. | 1 unit (default, p.54) | 180 |
+| THS 236 | Prerequisite: Sophomore standing. Identical to SOC 236. | 1 unit (default, p.54) | 180 |
+| THS 237 | none printed | 1 unit (default, p.54) | 180 |
+| THS 238 | none printed | 1 unit (default, p.54) | 180 |
+| THS 239 | none printed | 1 unit (default, p.54) | 180 |
+| THS 241 | none printed | 1 unit (default, p.54) | 181 |
+| THS 260 | none printed | 1 unit (default, p.54) | 181 |
+| THS 307 | none printed | 0.50 unit (stated) | 181 |
+| THS 321 | none printed | 1 unit (default, p.54) | 181 |
+| THS 322 | no course entry in the 2026-27 catalogue | | |
+| THS 325 | Offered alternate years. | 1 unit (default, p.54) | 181 |
+| THS 326 | One previous THS course and sophomore standing. | 1 unit (default, p.54) | 181 |
+| THS 327 | none printed | 1 unit (default, p.54) | 181 |
+| THS 331 | none printed | 1 unit (default, p.54) | 181 |
+| THS 332 | none printed | 1 unit (default, p.54) | 181 |
+| THS 341 | none printed | 1 unit (default, p.54) | 181 |
+| THS 354 | no course entry in the 2026-27 catalogue | | |
+| THS 355 | none printed | 1 unit (default, p.54) | 181 |
+| THS 357 | none printed | 1 unit (default, p.54) | 181 |
+| THS 360 | none printed | 1 unit (default, p.54) | 181 |
+| THS 370 | none printed | 1 unit (Directed Study 370, p.54) | 181 |
+| THS 412 | Prerequisite: senior standing. | 1 unit (default, p.54) | 182 |
+| THS 471 | Required of majors; open to minors. | 1 unit (default, p.54) | 182 |

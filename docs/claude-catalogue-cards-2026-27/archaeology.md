@@ -151,3 +151,27 @@ Because every course is a cognate, the college's cognate-GPA rule bites directly
 6. **Only one of the eight named electives has a confirmed Core designation that is also useful here** (ARTH 210 carries LA/W2/CP, p. 62). Four of the eight — CLA 345, GEO 222, GEO 240, GEO 337 — are undescribed in my assigned files, so a planner cannot show their prerequisites or availability.
 7. **Five of the minor's five courses are cognates**, with no home department. The minor-GPA rule (p. 12) refers to "all courses in the department of the minor", a phrase with no referent here. A planner computing minor GPA needs an explicit rule for this program.
 8. **The faculty list for Archaeology names seven people** — "Baechle, Bevis, Laker, O'Neill, Pittenger, M. Wu, X. Wu" (p. 57) — drawn from several departments, which is consistent with the program being a cross-department minor with no courses of its own. Not a defect; context for why nothing here carries an ARCH prefix.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| ANTH 162 | none printed | 1 unit (default, p.54) | 55 |
+| ANTH 228 | none printed | 1 unit (default, p.54) | 55 |
+| ARTH 210 | Prerequisite: Sophomore standing or above. | 1 unit (default, p.54) | 62 |
+| ARTH 225 | Identical to CLA225. | 1 unit (default, p.54) | 63 |
+| ARTH 335 | none printed | 1 unit (default, p.54) | 63 |
+| ARTH 339 | no course entry in the 2026-27 catalogue | | |
+| ARTH 343 | Offered alternate years. satisfies LA Knowledge in the Hanover Core. | 1 unit (default, p.54) | 63 |
+| CLA 225 | Identical to ARTH225. | 1 unit (default, p.54) | 77 |
+| CLA 228 | Identical to ANTH 228. | 1 unit (default, p.54) | 78 |
+| CLA 345 | Prerequisite: Cla 225 or Cla 228 or Anth 228. This course may be repeated for credit with the permission of the instructor. | 1 unit (default, p.54) | 78 |
+| GEO 161 | no course entry in the 2026-27 catalogue | | |
+| GEO 162 | no course entry in the 2026-27 catalogue | | |
+| GEO 167 | Not open to students with prior credit in a 16X course. | 1 unit (default, p.54) | 116 |
+| GEO 168 | Prerequisite: permission of the instructor. Not open to students with prior credit in a Geo16X course. Offered Spring Term alternate years. | 1 unit (default, p.54) | 116 |
+| GEO 222 | Not open to students with credit in GEO 221. | 1 unit (default, p.54) | 116 |
+| GEO 240 | Prerequisite: Permission of instructor. Not open to students with credit in GEO 239. Offered May Term of alternate years. | 1 unit (default, p.54) | 116 |
+| GEO 337 | This course is taught at various field locations during Spring Term and emphasizes application of field-based geological methods, including mapping of rock units and structures, section measuring, GPS data collection and navigation, and wilderness safety. Prerequisites: a 16X course and permission of instructor. Not open to students with credit in GEO 237. Offered Spring Term alternate years. | 1 unit (default, p.54) | 117 |

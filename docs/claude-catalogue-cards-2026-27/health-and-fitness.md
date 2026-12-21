@@ -296,3 +296,47 @@ For the requirement (there is no program to plan):
    it here. A file named `health-and-movement-studies.md` exists in the output directory, so the
    section appears to have been assigned to another reviewer; confirm that it was, because otherwise a
    major is missing from the review.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| GER 201 | Prerequisite: GER 116 or permission of instructor. May be repeated for up to 1 unit. 0.25 credit. | 1 unit (default, p.54) | 119 |
+| HF 101 | none printed | 1 unit (default, p.54) | 124 |
+| HF 105 | none printed | 0.50 unit (stated) | 124 |
+| HF 260 | no course entry in the 2026-27 catalogue | | |
+| HF 307 | none printed | .50 unit (stated) | 124 |
+| HF 360 | no course entry in the 2026-27 catalogue | | |
+| HF 370 | no course entry in the 2026-27 catalogue | | |
+| HFA 028 | none printed | .25 unit (stated) | 123 |
+| HFA 029 | none printed | .25 unit (stated) | 123 |
+| HFA 030 | none printed | .25 unit (stated) | 123 |
+| HFA 031 | none printed | .25 unit (stated) | 123 |
+| HFA 032 | none printed | .25 unit (stated) | 123 |
+| HFA 033 | none printed | .25 unit (stated) | 123 |
+| HFA 034 | none printed | .25 unit (stated) | 123 |
+| HFA 035 | none printed | .25 unit (stated) | 123 |
+| HFA 036 | none printed | .25 unit (stated) | 123 |
+| HFA 037 | none printed | .25 unit (stated) | 123 |
+| HFA 038 | none printed | .25 unit (stated) | 123 |
+| HFA 039 | none printed | .25 unit (stated) | 123 |
+| HFA 040 | none printed | .25 unit (stated) | 123 |
+| HFA 043 | Not open to students with prior credit in HFA 045. | .25 unit (stated) | 123 |
+| HFA 045 | Not open to students with prior credit in HFA 043. | .25 unit (stated) | 124 |
+| HFA 046 | Beginning Lacrosse. .25 unit Not open to varsity lacrosse athletes. | .25 unit (stated) | 124 |
+| HFA 050 | May be repeated for credit. | .25 unit (stated) | 124 |
+| HFA 051 | none printed | .25 unit (stated) | 124 |
+| HFA 052 | none printed | .25 unit (stated) | 124 |
+| HFA 060 | none printed | 1 unit (default, p.54) | 124 |
+| HFA 066 | none printed | .25 unit (stated) | 124 |
+| HFA 067 | none printed | .25 unit (stated) | 124 |
+| HFA 068 | none printed | .25 unit (stated) | 124 |
+| HFA 070 | none printed | .25 unit (stated) | 124 |
+| HFA 074 | Not open to varsity athletes. | .25 unit (stated) | 124 |
+| HFA 075 | none printed | .25 unit (stated) | 124 |
+| HFA 076 | none printed | .25 unit (stated) | 124 |
+| HFA 077 | none printed | .25 unit (stated) | 124 |
+| HFA 092 | none printed | .25 unit (stated) | 124 |
+| HFA 096 | none printed | .25 unit (stated) | 124 |

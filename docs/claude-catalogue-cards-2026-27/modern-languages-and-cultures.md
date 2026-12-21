@@ -65,3 +65,11 @@ Each of those is defined in its own catalogue entry, outside this section, and n
 2. **Do not confuse the department with the "World Languages (WL)" Core slot.** The Core requirement is "World Languages (WL): 2-course sequence (2 units)" (p. 28), described in full as "World Languages and Cultures (WL) — 2-unit sequence in the same language" (p. 40). That heading on p. 40 is a **Core category**, and its name is nearly identical to this **department's** name on p. 141. A planner or a code-extraction script matching on the phrase "World Languages and Cultures" will conflate a Core slot with a department. The Core slot's course list (pp. 40–41) spans French, German, Greek, Latin and Spanish — including Latin and Greek, which are *not* in this department (Latin's faculty are listed separately on p. 136).
 3. **The page is shared three ways.** p. 141 carries the end of the Mathematics course list, the whole Medieval-Renaissance Studies entry, this two-line heading, and the opening of Music. Any extraction keyed to page boundaries rather than to department headings will attach Mathematics or Music course text to this entry, or attach the Medieval-Renaissance major's requirements to it. A planner that did so would report a spurious Modern Languages and Cultures major with the Medieval-Renaissance requirements.
 4. **Nothing is missing here in the way the Medieval-Renaissance list is missing.** The Medieval-Renaissance entry (p. 141) refers to "the list below" that does not exist — a defect. This entry makes no promise it fails to keep; it simply states a faculty roster. A reviewer should not treat the two as the same kind of problem.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+

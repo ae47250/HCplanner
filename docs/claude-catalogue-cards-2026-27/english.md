@@ -367,3 +367,65 @@ Reading 2: No; "junior major status" excludes minors.
 - **Uniqueness collides with the 5-course size.** The 3-unique-courses rule (college-rules.txt, p.12) leaves only 2 shareable courses — tighter than the equivalent constraint on any major in these sections. This is the rule most likely to be missed for a student declaring two minors.
 - **ENG 224's exclusion references a course (ENG 220) that the catalogue does not describe** (p.105), so the gate cannot be validated from the catalogue.
 - **The survey cap is written as "No more than two courses may be from 243, 244, 245, 246 and 247"** (p.103) — note the list is joined with "and", not "or". Read as a set, not as a conjunctive requirement; a literal parser could mis-read it as requiring all five.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| COM 212 | none printed | 1 unit (default, p.54) | 81 |
+| COM 242 | none printed | 1 unit (default, p.54) | 81 |
+| COM 246 | none printed | 1 unit (default, p.54) | 81 |
+| COM 251 | Identical to Eng 251. | 1 unit (default, p.54) | 82 |
+| ENG 113 | none printed | 1 unit (default, p.54) | 103 |
+| ENG 160 | none printed | 1 unit (default, p.54) | 103 |
+| ENG 172 | none printed | 1 unit (default, p.54) | 103 |
+| ENG 176 | none printed | 1 unit (default, p.54) | 104 |
+| ENG 179 | none printed | 1 unit (default, p.54) | 104 |
+| ENG 186 | none printed | 1 unit (default, p.54) | 105 |
+| ENG 217 | none printed | 1 unit (default, p.54) | 105 |
+| ENG 218 | none printed | 1 unit (default, p.54) | 105 |
+| ENG 219 | Offered Spring Term only. | 1 unit (default, p.54) | 105 |
+| ENG 220 | no course entry in the 2026-27 catalogue | | |
+| ENG 224 | Not open to students with prior credit in ENG 220. | 1 unit (default, p.54) | 105 |
+| ENG 240 | none printed | 1 unit (default, p.54) | 105 |
+| ENG 243 | none printed | 1 unit (default, p.54) | 105 |
+| ENG 244 | none printed | 1 unit (default, p.54) | 106 |
+| ENG 245 | none printed | 1 unit (default, p.54) | 106 |
+| ENG 246 | none printed | 1 unit (default, p.54) | 106 |
+| ENG 247 | none printed | 1 unit (default, p.54) | 106 |
+| ENG 251 | Identical to Com 251. | 1 unit (default, p.54) | 106 |
+| ENG 252 | Not open to students with prior credit in ENG 352. | 1 unit (default, p.54) | 106 |
+| ENG 253 | Prerequisite: ENG 252. | 1 unit (default, p.54) | 106 |
+| ENG 307 | none printed | 0.5 unit (Directed Study 307, p.54) | 106 |
+| ENG 321 | none printed | 1 unit (default, p.54) | 106 |
+| ENG 322 | none printed | 1 unit (default, p.54) | 106 |
+| ENG 325 | Offered alternate years. | 1 unit (default, p.54) | 106 |
+| ENG 326 | none printed | 1 unit (default, p.54) | 106 |
+| ENG 327 | none printed | 1 unit (default, p.54) | 107 |
+| ENG 334 | Offered on campus alternate years. | 1 unit (default, p.54) | 107 |
+| ENG 336 | Offered alternate years. | 1 unit (default, p.54) | 107 |
+| ENG 343 | Identical to THR 343. | 1 unit (default, p.54) | 107 |
+| ENG 347 | none printed | 1 unit (default, p.54) | 107 |
+| ENG 348 | Identical to THR 348. Offered in Stratford-upon-Avon in Spring Term odd- numbered years. Permission of the instructor is required. May be repeated for credit. | 1 unit (default, p.54) | 107 |
+| ENG 350 | Taught in Florence in Spring Term in even-numbered years. Permission of the instructor is required. | 1 unit (default, p.54) | 107 |
+| ENG 352 | no course entry in the 2026-27 catalogue | | |
+| ENG 353 | A seminar, primarily for junior English majors, on a relatively specific topic within the genre. Prerequisites: junior major status or permission. May be repeated for additional credit, including additional credit toward the major or minor in English, with permission of the instructor. | 1 unit (default, p.54) | 107 |
+| ENG 354 | A seminar, primarily for junior English majors, on a relatively specific topic within the genre. Prerequisites: junior major status or permission. May be repeated for additional credit, including additional credit toward the major or minor in English, with permission of the instructor. | 1 unit (default, p.54) | 107 |
+| ENG 355 | Prerequisite: ENG 252 or ENG 352. May be repeated for additional credit, with permission of the instructor. | 1 unit (default, p.54) | 107 |
+| ENG 356 | A seminar, primarily for junior English majors, on a relatively specific topic within the genre. Prerequisites: junior major status or permission. May be repeated for additional credit, including additional credit toward the major or minor in English, with permission of the instructor. | 1 unit (default, p.54) | 107 |
+| ENG 357 | none printed | 1 unit (default, p.54) | 107 |
+| ENG 358 | May be repeated for credit with permission of instructor. | 1 unit (default, p.54) | 107 |
+| ENG 457 | Prerequisites: Senior major status and consent of advisor. | 1 unit (default, p.54) | 108 |
+| ENG 461 | none printed | 1 unit (default, p.54) | 108 |
+| ENG 471 | Proposals for Fall or Winter Term Senior Thesis, including preference for director, must be submitted to Chair for departmental approval before Winter Term registration of junior year (due dates announced annually). Prerequisite: senior major status. | 1 unit (default, p.54) | 108 |
+| ENV 457 | Permission of advisor. | 1 unit (default, p.54) | 110 |
+| FRE 222 | Students cannot receive credit for both 222 and 312. | 1 unit (default, p.54) | 113 |
+| FRE 457 | none printed | 1 unit (default, p.54) | 114 |
+| PSY 111 | none printed | 1 unit (default, p.54) | 157 |
+| PSY 250 | Prerequisite: 111 or COM 212 or COM 242. Identical to COM 250. | 1 unit (default, p.54) | 158 |
+| THR 343 | Identical to ENG 343. | 1 unit (default, p.54) | 176 |
+| THR 345 | none printed | 1 unit (default, p.54) | 176 |
+| THR 346 | Prerequisite: THR 345. | 1 unit (default, p.54) | 176 |
+| THR 348 | Identical to Eng 348. Offered in Stratford-upon-Avon in Spring Term alternate years. Permission of the instructor is required. May be repeated for credit. | 1 unit (default, p.54) | 176 |

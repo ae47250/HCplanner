@@ -253,3 +253,37 @@ Consequence a planner must show, and it is the one place where the cognate choic
 10. **NUR 260 Special Topics counts toward nothing** on the face of the closed major line (p. 146). For a nine-course major with zero electives that is worth confirming.
 11. **The major has no electives at all.** Nine fixed NUR courses, six cognate slots of which only three offer any choice, and an externally-fixed ASN. A planner should present Nursing as a lockstep programme and should not offer course-substitution features for it — there is no petition clause anywhere in the entry.
 12. **Mission and vision statements are not requirements.** pp. 145–146 carry a Mission Statement and a Vision Statement with aspirational language ("prepare graduates who exemplify professional excellence", "aligned with the standards of the Commission on Collegiate Nursing Education (CCNE)"). A planner must not extract requirements from them. The CCNE reference is an accreditation alignment claim, not a student requirement.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| BIO 161 | This class is open only to first-year students. | 1 unit (default, p.54) | 66 |
+| BIO 165 | Not open to students with prior credit in Bio 161 or equivalent. | 1 unit (default, p.54) | 66 |
+| BIO 185 | Prerequisite: BIO 161. | 1 unit (default, p.54) | 66 |
+| BIO 201 | no course entry in the 2026-27 catalogue | | |
+| BIO 211 | no course entry in the 2026-27 catalogue | | |
+| BIO 223 | Prerequisite: CHEM 161 and one of BIO 185 or KIP 161. Not open to students with prior credit in BIO 333. | 1 unit (default, p.54) | 66 |
+| BIO 462 | Prerequisite: Biology major and senior standing. | 1 unit (default, p.54) | 68 |
+| CHE 161 | none printed | 1 unit (default, p.54) | 73 |
+| COM 211 | none printed | 1 unit (default, p.54) | 81 |
+| COM 327 | none printed | 1 unit (default, p.54) | 82 |
+| KIP 162 | Prerequisite: Permission from Director of Nursing Program. Not open to students with prior credit in KIP 215 or KIP 230. | 1 unit (default, p.54) | 134 |
+| KIP 186 | Prerequisite: KIP 162. Not open to students with prior credit in KIP 215 or KIP 230. | 1 unit (default, p.54) | 134 |
+| KIP 215 | Not recommended for first-year students. Prerequisite: Bio 165, 185 or KIP 161. | 1 unit (default, p.54) | 134 |
+| KIP 230 | Prerequisite: BIO 165, 185 or KIP 161. | 1 unit (default, p.54) | 135 |
+| KIP 345 | Prerequisite: KIP 230. | 1 unit (default, p.54) | 136 |
+| LAT 471 | no course entry in the 2026-27 catalogue | | |
+| NUR 111 | none printed | 1 unit (default, p.54) | 146 |
+| NUR 260 | none printed | 1 unit (default, p.54) | 146 |
+| NUR 310 | Prerequisite: Permission of instructor. | 1 unit (default, p.54) | 147 |
+| NUR 311 | Prerequisite: Permission of instructor. | 1 unit (default, p.54) | 147 |
+| NUR 312 | Prerequisite: Admission to the post- licensure BSN program. | 1 unit (default, p.54) | 147 |
+| NUR 313 | Prerequisite: Admission to the post-licensure BSN program | 1 unit (default, p.54) | 147 |
+| NUR 314 | Prerequisite: Admission to the post-licensure BSN program | 1 unit (default, p.54) | 147 |
+| NUR 315 | Prerequisite: Admission to the post-licensure BSN program | 1 unit (default, p.54) | 147 |
+| NUR 316 | Prerequisite: Permission of instructor. | 1 unit (default, p.54) | 147 |
+| NUR 462 | Prerequisite: Admission to the post-licensure BSN program | 1 unit (default, p.54) | 147 |
+| PSY 111 | none printed | 1 unit (default, p.54) | 157 |

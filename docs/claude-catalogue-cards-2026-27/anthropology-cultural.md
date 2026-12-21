@@ -289,3 +289,42 @@ Type: closed. Note the three are not comparable in difficulty of access: 222 nee
 4. **Cross-listing exposure is the same as the major's** — ANTH 222/223/228/259 all carry alternative codes (pp. 55–56), and 223 is expressly blocked for students with prior credit in the cross-listed versions.
 5. **No culminating experience is required for the minor**, and the catalogue states the senior culminating requirement only for majors (p. 8). A planner should not generate one.
 6. **Both of this section's programs are internally consistent on totals.** My concerns here are unit accounting, course availability and cross-listing — not arithmetic.
+
+## Catalogue conditions for every course named in this file
+
+Taken from each course's own catalogue entry, in whatever department prints it (added Dec 21, 2026). A plan must respect these.
+
+| Course | Conditions in its catalogue entry | Units | Page |
+|---|---|---|---|
+| ANTH 057 | no course entry in the 2026-27 catalogue | | |
+| ANTH 160 | Open to first-year students only. | 1 unit (default, p.54) | 54 |
+| ANTH 162 | none printed | 1 unit (default, p.54) | 55 |
+| ANTH 222 | Prerequisite: ANTH 162 or a sociology gateway course. Identical to SOC 222. | 1 unit (default, p.54) | 55 |
+| ANTH 223 | Offered during Spring Term only. Identical to ANTH223/ARTH223/SOC223. Not open to students with prior credit in these cross-listed courses. | 1 unit (default, p.54) | 55 |
+| ANTH 228 | none printed | 1 unit (default, p.54) | 55 |
+| ANTH 233 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 55 |
+| ANTH 238 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 55 |
+| ANTH 242 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 55 |
+| ANTH 243 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 56 |
+| ANTH 259 | Prerequisite: 162 or a sociology gateway course. Identical to Soc 259. | 1 unit (default, p.54) | 56 |
+| ANTH 260 | none printed | 1 unit (default, p.54) | 56 |
+| ANTH 307 | none printed | 0.50 unit (stated) | 56 |
+| ANTH 309 | Prerequisite: permission of instructor. Offered every term. May be repeated once. 0.50 unit. | 0.50 unit (stated) | 56 |
+| ANTH 311 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 56 |
+| ANTH 316 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 56 |
+| ANTH 325 | Prerequisites: 162 and one additional anthropology course. Offered alternate years. | 1 unit (default, p.54) | 56 |
+| ANTH 332 | Prerequisite: Anth 162 or a Soc gateway course. | 1 unit (default, p.54) | 56 |
+| ANTH 333 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 56 |
+| ANTH 334 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 57 |
+| ANTH 336 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 57 |
+| ANTH 357 | Prerequisite: permission of the anthropology faculty. | 1 unit (default, p.54) | 57 |
+| ANTH 360 | Prerequisites: 162 and one other anthropology course. | 1 unit (default, p.54) | 57 |
+| ANTH 370 | none printed | 1 unit (Directed Study 370, p.54) | 57 |
+| ANTH 424 | Prerequisites: 162 and one additional anthropology course. Offered alternate years. | 1 unit (default, p.54) | 57 |
+| ANTH 461 | Open only to majors in Anthropology. | 1 unit (default, p.54) | 57 |
+| ANTH 471 | none printed | 1 unit (default, p.54) | 57 |
+| ARTH 223 | Offered during Spring Term only. Identical to ANTH223/ARTH223/SOC223. Not open to students with prior credit in these cross-listed courses. | 1 unit (default, p.54) | 62 |
+| CLA 228 | Identical to ANTH 228. | 1 unit (default, p.54) | 78 |
+| SOC 222 | no course entry in the 2026-27 catalogue | | |
+| SOC 223 | no course entry in the 2026-27 catalogue | | |
+| SOC 259 | no course entry in the 2026-27 catalogue | | |
