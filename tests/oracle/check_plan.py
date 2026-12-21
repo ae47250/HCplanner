@@ -157,7 +157,7 @@ def eligible(s, c, named):
         ds = s.get("departments") or [s["department"]]
         if not (depts(c) & set(ds)) and dept(c) not in ds: return False
         if s.get("exclude_named") and c in named: return False
-        if units(c) < 1 and not re.search(r"\bunits?\b", s.get("label", ""), re.I): return False
+        if units(c) < 1 and not (c in {"COM 049", "COM 101"} and re.search(r"\bunits?\b", s.get("label", ""), re.I)): return False
         if GENERIC.search((CAT.get(c) or {}).get("title") or ""): return False
         if c in NOT_FOR_MAJOR or c in s.get("exclude", []): return False
         if not (CAT.get(c) or CORE.get(c)): return False

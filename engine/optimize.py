@@ -429,7 +429,7 @@ def build_slots(slots, tag):
             # one line only. Before Dec 2 2026 named courses were always left out, so a student with three area and three topics
             # Anthropology courses was told to take two more (blind slot review). An owner rule that keeps a course out of a pool
             # is written as that slot's "exclude" (Economics: ECO 257 statistics only, ECO 321 finance only).
-            pool = [c for c in pool if (not s.get("exclude_named") or c not in named) and (units(c) >= 1 or re.search(r"\bunits?\b", s.get("label", ""), re.I))  # A5, A8
+            pool = [c for c in pool if (not s.get("exclude_named") or c not in named) and (units(c) >= 1 or c in {"COM 049", "COM 101"} and re.search(r"\bunits?\b", s.get("label", ""), re.I))  # A5, A8
                     and not GENERIC_TITLE.search((CATALOGUE_COURSES.get(c) or {}).get("title") or "")
                     and c not in NOMAJOR and c not in s.get("exclude", []) and level(c) >= s.get("min_each_level", 0)
                     and (c not in _ONLY or bool(_mine & set(_ONLY[c]["programs"])))

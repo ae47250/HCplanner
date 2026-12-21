@@ -1,6 +1,14 @@
 {
- "_note": "Built by scripts/build-exclusions.py from the 2026-27 catalogue. Engine and oracle: at most one course of each pair; 'before' order; 'first_year' courses in Year 1. One-way prior-credit rules are in not-open.json.",
+ "_note": "Built by scripts/build-exclusions.py from the 2026-27 catalogue. Engine and oracle: at most one course of each pair; 'before' order; 'first_year' courses in Year 1. Prerequisite paths and KIP 162/186 before KIP 215/230 use the ordered rules in not-open.json.",
  "pairs": [
+  {
+   "courses": [
+    "BIO 161",
+    "BIO 165"
+   ],
+   "catalogue": "Not open to students with prior credit in Bio 161 or equivalent.",
+   "entry": "BIO 165"
+  },
   {
    "courses": [
     "BIO 223",
@@ -11,11 +19,51 @@
   },
   {
    "courses": [
+    "BUSN 321",
+    "BUSN 352"
+   ],
+   "catalogue": "Not open to students with credit in BUSN 321.",
+   "entry": "BUSN 352"
+  },
+  {
+   "courses": [
+    "CS 112",
+    "CS 220"
+   ],
+   "catalogue": "Not open to students with prior credit in 220 or the equivalent.",
+   "entry": "CS 112"
+  },
+  {
+   "courses": [
+    "CS 229",
+    "CS 328"
+   ],
+   "catalogue": "Not open to students with prior credit in 328.",
+   "entry": "CS 229"
+  },
+  {
+   "courses": [
     "FRE 222",
     "FRE 312"
    ],
    "catalogue": "cannot receive credit for both 222 and 312",
    "entry": "FRE 222"
+  },
+  {
+   "courses": [
+    "GEO 167",
+    "GEO 168"
+   ],
+   "catalogue": "Not open to students with prior credit in a Geo16X course.",
+   "entry": "GEO 168"
+  },
+  {
+   "courses": [
+    "GEO 160",
+    "GEO 168"
+   ],
+   "catalogue": "Not open to students with prior credit in a Geo16X course.",
+   "entry": "GEO 168"
   },
   {
    "courses": [
@@ -40,6 +88,46 @@
    ],
    "catalogue": "Not open to students with prior credit in Phy 186 or equivalent.",
    "entry": "PHY 185"
+  },
+  {
+   "courses": [
+    "PSY 202",
+    "PSY 346"
+   ],
+   "catalogue": "Not open to students with prior credit in Psy 346.",
+   "entry": "PSY 202"
+  },
+  {
+   "courses": [
+    "PSY 234",
+    "PSY 344"
+   ],
+   "catalogue": "Not open to students with prior credit in PSY 344 or equivalent.",
+   "entry": "PSY 234"
+  },
+  {
+   "courses": [
+    "PSY 244",
+    "PSY 247"
+   ],
+   "catalogue": "Not open to students with prior credit in PSY 244, PSY 202 or PSY 346.",
+   "entry": "PSY 247"
+  },
+  {
+   "courses": [
+    "PSY 202",
+    "PSY 247"
+   ],
+   "catalogue": "Not open to students with prior credit in PSY 244, PSY 202 or PSY 346.",
+   "entry": "PSY 247"
+  },
+  {
+   "courses": [
+    "PSY 247",
+    "PSY 346"
+   ],
+   "catalogue": "Not open to students with prior credit in PSY 244, PSY 202 or PSY 346.",
+   "entry": "PSY 247"
   },
   {
    "courses": [
