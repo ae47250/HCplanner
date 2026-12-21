@@ -2,6 +2,28 @@
 
 All 150 "Registrar must confirm" items in docs/claude-catalogue-cards-2026-27/ were checked against the catalogue text: 59 are answered by the catalogue, 24 were the card writer's guesses and are closed, 45 are questions only a department can answer, and 22 are places where the catalogue reads two ways. The answers are written into each card where the question was. Item numbers (Q001-Q150) match the cards.
 
+## After ChatGPT's check of the 230 corrections (Dec 21, 2026)
+
+ChatGPT checked all 230 tagged corrections: 190 CORRECT, 8 WRONG, 32 UNSUPPORTED. Claude rechecked the 40 against the catalogue; each change is tagged [V-<tag>] in the card. Answered or settled by that recheck: Q013, Q028, Q029, Q034, Q074, Q093, Q105, and the PE/Health half of Q030 (marked in the tables below). Newly open:
+
+| # | Program | Question | Changes the plan |
+|---|---|---|---|
+| Q114 | Latin minor | LAT 307 is 0.50 unit (p.54). Does it fill one of the minor's "four courses" (3.5 units), or does the minor need 4.0 units? | YES (units) |
+| Q120 | Mathematics minor | MAT 307 is 0.50 unit (p.140). Does it fill one of the "three others" (4.5 units), or does the minor need 5.0 units? | YES (units) |
+| Q140 | Political Science | For a cross-listed course (PLS 235 = PHI 338, PLS 236 = PHI 236), does the degree audit count a registration under the other prefix? | NO (planner counts either) |
+| Q147 | Theological Studies minor | Does a SOC 235 or SOC 236 registration count as one of "five courses in the department"? | NO (planner counts either) |
+| Q052 | Environmental Science, Environmental Geology | ENV 496: the totals imply 0.25 unit, but its entry states none (p.54 default is 1). Confirm 0.25. | NO |
+| Q072 | Geology BA and BS | GEO 496: the totals imply 0.25 unit, but its entry states none. Confirm 0.25. | NO |
+| G10 | Classics, Language and Literature | Does a repeated GRE 323/324 or LAT 321/324 fill both "Two 300-level courses"? | NO (choices only) |
+| G11 | Elementary Education | Is HIS 227 (named in the U.S. history list) offered? It has no entry in the History section. | NO |
+| G22 | German Studies | Does a 400-level course count toward "at least 2 at the 300-level"? | NO |
+| G42 | German, German Studies | Is HIS 327 (listed, no description) offered? | NO |
+| D25 | Sustainability Studies | Is the Geomorphology endpoint GEO 335 (printed 334 in the sequences, 336 in the electives)? | NO |
+| Q126 | Medieval-Renaissance Studies minor | Can MRS 471 be one of the minor's "three others"? (The list it refers to is missing.) | NO |
+| Q131 | Music | Must a Senior Recital (MUS 471) student file anything with the Duggan Library under the Senior Thesis rules? | NO |
+| D05 | Computer Science | Confirm CS 461 (not CS 497, the comprehensive evaluation) is the culminating experience. | NO |
+| D08 | Data Science | Must DSCI 451 come before DSCI 452 ("Second part of a two-course sequence")? | YES (order) |
+
 ## Department questions (45)
 
 "Changes the plan" says whether the answer changes what a plan must contain.
@@ -10,11 +32,11 @@ All 150 "Registrar must confirm" items in docs/claude-catalogue-cards-2026-27/ w
 |---|---|---|---|
 | Q001 | Computer Science | Does a course CS 335 exist or will it be offered, or is '327 or 335' a misprint? (Until answered, CS 327 satisfies the line either way.) | NO |
 | Q004 | Computer Science | Which CS course does the degree audit record as the senior culminating experience (461, 497 or 471)? Both 461 and 497 are required, so plans are unchanged. | NO |
-| Q013 | Data Science | What unit value does DSCI 471 carry? The major total counts courses (13), so the unit value does not change which courses a plan needs. | NO |
+| Q013 | Data Science | **Answered (Dec 21 recheck): 1 unit, "Senior Thesis projects carry one full unit of credit" (p.187).** What unit value does DSCI 471 carry? The major total counts courses (13), so the unit value does not change which courses a plan needs. | NO |
 | Q022 | Elementary Education | Which minors count as an "approved liberal arts area" for the Elementary Education major? (The minor is required unless the student has a second major or completes Teaching Diverse Learners.) | YES |
 | Q026 | Secondary Education | Which EDU 33X methods course does each certification area take, especially Psychology, Economics, Sociology, Government and Historical Perspectives? | YES |
-| Q027 | Secondary Education | Which declarable majors lead to the Earth/Space Science, Social Studies, Historical Perspectives and Government certification areas? The catalogue promises a list "later in this catalog", but it does not appear in the Education section. | YES |
-| Q030 | All Grade (P-12) Education Certification | Which major qualifies for each P-12 area: Art History or Art & Design for Visual Arts, and Health & Movement Studies or Kinesiology for PE/Health? | YES |
+| Q027 | Secondary Education | **The p.93 areas are not paired with majors in the text; the pairing is Claude's reading.** Which declarable majors lead to the Earth/Space Science, Social Studies, Historical Perspectives and Government certification areas? The catalogue promises a list "later in this catalog", but it does not appear in the Education section. | YES |
+| Q030 | All Grade (P-12) Education Certification | **PE/Health answered (Dec 21 recheck): Health and Movement Studies (p.194); Visual Arts still open.** Which major qualifies for each P-12 area: Art History or Art & Design for Visual Arts, and Health & Movement Studies or Kinesiology for PE/Health? | YES |
 | Q031 | All Grade (P-12) Education Certification | Which EDU 33X secondary methods course does a Theatre Arts P-12 candidate take, since the catalogue lists methods courses for Art (332), World Languages (334) and PE/Health (336) but none for Theatre? | YES |
 | Q033 | Teaching Diverse Learners / Mild Interventions (P-12 Special Needs) | Which courses are "the science of reading courses" that Secondary mild-interventions candidates must complete, and what does the literacy endorsement require? | YES |
 | Q037 | Education Studies | How often does SAAC approve petitions to substitute other courses within an Education Studies theme, and can more than one course in a theme be replaced? | NO |
@@ -27,7 +49,7 @@ All 150 "Registrar must confirm" items in docs/claude-catalogue-cards-2026-27/ w
 | Q059 | Environmental Studies minor | Which academic division is each of the 17 Environmental Studies electives in (in particular: are ENG and PHI different divisions, and where does BUSN 328 sit)? | YES |
 | Q064 | first-year-experience.md | Is FY 101 offered in Winter Term for students who enter mid-year, so they can take it in their first term? | NO |
 | Q070 | French minor | May a French minor take FRE 457 or FRE 471 and count it toward the minor? | NO |
-| Q074 | Health and Movement Studies | Does KIP 162 + KIP 186 satisfy the KIP 230 prerequisite for KIP 345, or must those students also take KIP 230? (The writer misread the bar: KIP 162 is closed to students who already have 215/230, not the other way round.) | YES |
+| Q074 | Health and Movement Studies | **Answered (Dec 21 recheck): no; KIP 345 needs KIP 230, so those students also take KIP 230.** Does KIP 162 + KIP 186 satisfy the KIP 230 prerequisite for KIP 345, or must those students also take KIP 230? (The writer misread the bar: KIP 162 is closed to students who already have 215/230, not the other way round.) | YES |
 | Q077 | Health and Movement Studies | Does a 0.50-unit Directed Study (HMS 307 or KIP 307) count as one of the 12 major courses? | YES |
 | Q080 | History | If a student took a cross-listed course under its CLA code (e.g. CLA 251), does it count as one of the nine History courses? | YES |
 | Q081 | History | Does a 0.50-unit HIS 307 Directed Study count as one of the nine History major courses? | YES |
@@ -37,10 +59,10 @@ All 150 "Registrar must confirm" items in docs/claude-catalogue-cards-2026-27/ w
 | Q088 | International Studies | Is 'an area studies course' the Anthropology geographical area list (ANTH 223, 233, 238, 242, 243), or a wider set? | YES |
 | Q089 | International Studies | Does the department keep lists of approved focus courses, or does it approve each student's four courses one by one? | YES |
 | Q091 | International Studies | Does International Studies keep approved lists of courses for regional or topical focuses, or is each student's four-course focus approved one by one? | YES |
-| Q093 | International Studies | Registrar: for the International Studies major GPA, which courses count as "courses in the department of the major" (INS-prefix only, or all courses used in the major)? | NO |
+| Q093 | International Studies | **Answered (Dec 21 recheck): every course used in the major counts (p.18).** Registrar: for the International Studies major GPA, which courses count as "courses in the department of the major" (INS-prefix only, or all courses used in the major)? | NO |
 | Q098 | Journalism | Registrar: for the Journalism minor GPA, which courses count as "courses in the department of the minor" (only the five minor courses, or all COM and ENG courses)? | NO |
 | Q100 | Journalism | Registrar: for a Journalism minor, does the pass-fail ban cover all COM and ENG courses, or only the courses used for the minor? | NO |
-| Q105 | Kinesiology and Integrative Physiology — Bachelor of Arts | Which course is the KIP Bachelor of Arts senior culminating experience (KIP 463 or another)? | YES |
+| Q105 | Kinesiology and Integrative Physiology — Bachelor of Arts | **Answered (Dec 21 recheck): KIP 463 Capstone Seminar (owner, Dec 18).** Which course is the KIP Bachelor of Arts senior culminating experience (KIP 463 or another)? | YES |
 | Q107 | Kinesiology and Integrative Physiology — Bachelor of Science | Which course is the KIP Bachelor of Science senior culminating experience (KIP 462, KIP 471 or another)? | YES |
 | Q110 | Latin | What unit value does LAT 499 carry, and when is it taken? (Listed items sum to 8.5 units because CLA 401 is 0.50 unit, so 9.5 only reconciles if LAT 499 is 1 unit.) | NO |
 | Q119 | Mathematics | If a student is placed into MAT 122 and does not earn bypass credit for 121, does the major still need a replacement unit, and which course? | YES |
@@ -60,12 +82,12 @@ All 150 "Registrar must confirm" items in docs/claude-catalogue-cards-2026-27/ w
 |---|---|---|---|
 | Q010 | Creative Writing | Reading A: an English major may take the Creative Writing minor, because creative writing is listed as its own minor discipline. Reading B: an English major on the Creative Writing track is majoring in that discipline, so the minor is barred. | YES |
 | Q011 | Data Science | Reading A: DSCI 452 requires DSCI 451 first, so a 452 student uses the elective slot on 451 (still 13 courses). Reading B: the only stated prerequisite is instructor permission, so 451 is optional. | YES |
-| Q015 | Economics | Reading A: "others" means ECO courses only, so a second statistics course such as PSY 217 cannot count. Reading B: the minor's explicit exclusion of MAT 217 implies that non-ECO courses could otherwise count as "others", so PSY 217 could count. | YES |
-| Q019 | Economics | Reading A: a binding deadline, because the minor drops "highly recommended". Reading B: the same advisory timing as the major; a minor need only be declared before graduation. | YES |
+| Q015 | Economics | **Reading A is the catalogue's plain reading (Dec 21 recheck).** Reading A: "others" means ECO courses only, so a second statistics course such as PSY 217 cannot count. Reading B: the minor's explicit exclusion of MAT 217 implies that non-ECO courses could otherwise count as "others", so PSY 217 could count. | YES |
+| Q019 | Economics | **Reading A is supported (Dec 21 recheck).** Reading A: a binding deadline, because the minor drops "highly recommended". Reading B: the same advisory timing as the major; a minor need only be declared before graduation. | YES |
 | Q024 | Elementary Education — K-6 Licensure Certification | Reading A (p.93): K-6 licensure also requires EDU 213 (printed as "MAT 213"). Reading B (p.91): only EDU 310, 456 and MAT 212 are required. | YES |
-| Q028 | Secondary Education | Reading A (p.92): EDU 499 is required for secondary certification. Reading B (p.93): certification adds only EDU 312 and EDU 455. The 455/459 part is settled: EDU 459 is the P-12 route (p.92, p.93). | YES |
-| Q029 | Secondary Education — 5-12 Licensure Certification | This is the same conflict as Q028. Reading A: EDU 499 is required (p.92). Reading B: it is not (p.93). EDU 499's unit value is not stated. | YES |
-| Q034 | Dual License option in Mild Intervention (P-12) — Secondary Education Certification | Reading A: the Dual License list is the full Secondary requirement (no EDU 226, 241, 403, 461). Reading B: the six Mild Intervention courses are added on top of a full Secondary base preparation, so 226, 241, 403, 461 stay required. | YES |
+| Q028 | Secondary Education | **Settled (Dec 21 recheck): EDU 499 is required; p.93 adds courses and waives nothing.** Reading A (p.92): EDU 499 is required for secondary certification. Reading B (p.93): certification adds only EDU 312 and EDU 455. The 455/459 part is settled: EDU 459 is the P-12 route (p.92, p.93). | YES |
+| Q029 | Secondary Education — 5-12 Licensure Certification | **Settled (Dec 21 recheck): required, 1 unit by the p.54 default.** This is the same conflict as Q028. Reading A: EDU 499 is required (p.92). Reading B: it is not (p.93). EDU 499's unit value is not stated. | YES |
+| Q034 | Dual License option in Mild Intervention (P-12) — Secondary Education Certification | **Settled (Dec 21 recheck): Reading B (added to a full base preparation).** Reading A: the Dual License list is the full Secondary requirement (no EDU 226, 241, 403, 461). Reading B: the six Mild Intervention courses are added on top of a full Secondary base preparation, so 226, 241, 403, 461 stay required. | YES |
 | Q041 | Engineering | Reading A: 11 additional units, and "those twelve" = the one-unit ENGR 315/321/... choice + the 11, so that choice may also be swapped. Reading B: the requirement is 12 (or the 4-unit swap pool is only the 11). Changes total units by one and what may be swapped. | YES |
 | Q056 | Environmental Science minor | Reading A: exactly four natural-science courses (total 5.5). Reading B: four is a floor and extra courses may count. Matters only for the 3-unique-courses check of a student with two programs; the minimum plan is the same. | NO |
 | Q060 | Environmental Studies minor | Reading A: the cap counts electives the student actually uses for Core/CCR/ACE. Reading B: it counts any elective able to meet one, so at least one elective must carry no Core value. CCR/ACE-only courses count under both ("or"). | YES |

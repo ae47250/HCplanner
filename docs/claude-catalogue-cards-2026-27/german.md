@@ -388,11 +388,11 @@ had the phrase available and did not use it.
 6. **GER 201 is a trap.** It is 0.25 unit, Pass/Fail, repeatable to 1.0 unit, and says plainly "Does
    not count toward the major or minor" (p. 119). A planner that treats every GER course as
    countable will credit up to a full unit that cannot be counted.
-7. **Nine of the eleven English-list courses are described in their own departments' entries, not in the
-   German section.** From those entries: MUS 232 "Prerequisite: 231." (p. 143); PHI 224 and PHI 246
+7. **Nine of the eleven English-list courses are outside the German section; eight of them have entries in their own
+   departments (HIS 327 has none).** [V-G41] From those entries: MUS 232 "Prerequisite: 231." (p. 143); PHI 224 and PHI 246
    "Prerequisite: Sophomore standing or 100-level philosophy course." (pp. 149-150); HIS 349 is offered
    alternate years (p. 131); HIS 354, HIS 355, PHI 163 and PHI 325 print no prerequisite; HIS 327 has no
-   entry in the 2026-27 catalogue. All are 1 unit by the p. 54 default. [G41]
+   course description in the 2026-27 catalogue (it is in the History course list). All are 1 unit by the p. 54 default. [G41]
 8. **German and German Studies are two separate declarable majors drawn from one course pool**
    (college-rules p. 9 lists both "German" and "German studies"). The German major requires 7 in
    German and 3 at the 300-level; German Studies requires 5 in German and 2 at the 300-level, with up
