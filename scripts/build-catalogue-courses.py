@@ -41,7 +41,9 @@ for _i, _l in enumerate(_lines):
     if _code in out or not any(abs(_j - _i) <= 12 for _j in _desc.get(_m.group(1), [])): continue
     out[_code] = {"title": _m.group(3).strip().rstrip(":"), "units": 0.5 if _m.group(2) == "307" else 1.0, "title_only": True}
 # FY 101 is planned by its own rule (engine/optimize.py, FY_U: 0.5 unit in Year 1 Fall, waived or assumed done for a
-# started student), not as an ordinary catalogue course; listing it changes plans, so it stays out until PC1 A1/A2
-out.pop("FY 101", None)
+# started student), not as an ordinary catalogue course; listing it changes plans, so it stays out until PC1 A1/A2.
+# HFA 045 (0.25 unit) also stays out for now: adding it as a choosable course changes which equally good plan the
+# solver picks (Sociology's second full May), so it goes into PC1 A2 with the tests that depend on that plan.
+for _c in ("FY 101", "HFA 045"): out.pop(_c, None)
 json.dump(out, open(sys.argv[2], "w"), indent=1)
 print(len(out), "courses;", sum(v["units"] != 1 for v in out.values()), "with units other than 1")
