@@ -1146,7 +1146,8 @@ AREA_NAME = {"LA": "Literary and Artistic Perspectives (LA)", "HS": "Historical 
              "CP": "Cultural Perspectives (CP)", "QL": "Quantitative Literacy (QL)", "HW": "Health and Wellness (HW)"}  # catalogue PDF p.28 Core list
 notes = []
 if major.get("id") == "economics-ba" and "PSY 217" in taken and any(c == "PSY 217" and v.value() > .5 for (c, _), v in m.items()):
-    notes.append("OTHER CONDITIONS: PSY 217 counts for the statistics requirement, but ECO 461 needs ECO 257 or MAT 217. Ask the Economics department before you choose PSY 217.")
+    # rulings.md 2026-11-21 (Agust, Economics faculty): the department accepts PSY 217 as the statistics prerequisite for ECO 461
+    notes.append("OTHER CONDITIONS: PSY 217 counts for the statistics requirement. The ECO 461 entry lists ECO 257 or MAT 217, but the Economics department accepts PSY 217 as its statistics prerequisite (department ruling, Nov 21, 2026).")
 _PETITION = {"german-ba", "german-studies-ba", "gender-studies-ba", "gender-studies-minor", "film-studies-minor", "environmental-studies-minor", "race-and-ethnic-studies-minor", "world-religions-minor", "sustainability-studies-ba"}
 for prog in [major, *MINORS]:
     if prog.get("id") in _PETITION: notes.append(f"OTHER CONDITIONS: {prog['name']}. Other courses by petition are not planned.")
