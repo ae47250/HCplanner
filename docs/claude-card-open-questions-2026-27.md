@@ -2,7 +2,290 @@
 
 All 150 "Registrar must confirm" items in docs/claude-catalogue-cards-2026-27/ were checked against the catalogue text: 59 are answered by the catalogue, 24 were the card writer's guesses and are closed, 45 are questions only a department can answer, and 22 are places where the catalogue reads two ways. The answers are written into each card where the question was. Item numbers (Q001-Q150) match the cards.
 
-## After ChatGPT's check of the 230 corrections (Dec 21, 2026)
+## How this list is organised (Dec 21, 2026)
+
+Agust asked for the department questions grouped by department, ready to send, and the Registrar questions grouped by kind and ordered by what they change. Every item is **assumed, awaiting answer**: the planner uses the working assumption until someone answers.
+
+Consequence: **High** = the answer can change a program's units, the student's free electives or graduation timing, or whether a program can be done at all; **Medium** = it changes which courses fill a line, or their order; **Low** = it changes wording or a label, or adds an option, without changing any plan. "L" numbers are lines of data/2026-27/catalogue-2026-27.txt.
+
+105 open items: 72 for 26 departments, 33 for the Registrar in 6 categories. Some items repeat another (Q011 and C06 repeat D08, C17 repeats Q076, C18 repeats Q116, C28 repeats Q127, Q091 repeats Q089): ask each once.
+
+## Department questions, by department (72)
+
+### Chemistry (2)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| C03 | Chemistry BA | CHE 372 as a 300-level elective: Claude's cards read "Eligible (exists via W2 list, not excluded)", ChatGPT's "Omitted from the eligible list; no standalone entry" | CHE 372 is not planned (no course entry); it counts if already taken. (L2189) | If CHE 372 runs and counts, Chemistry BA students gain an elective option. | Low |
+| C04 | Chemistry BS | CHE 372 as the additional 300-level elective: Claude's cards read "Eligible", ChatGPT's "Omitted from the eligible list" | As C03. (L2189) | If CHE 372 runs and counts, Chemistry BS students gain an elective option. | Low |
+
+### Computer Science (3)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| D05 | Computer Science | Confirm CS 461 (not CS 497, the comprehensive evaluation) is the culminating experience. | CS 461 is the culminating experience; CS 497 is also required. (L4143, L4290) | Changes only which course is labelled culminating; both are planned. | Low |
+| Q001 | Computer Science | Does a course CS 335 exist or will it be offered, or is '327 or 335' a misprint? (Until answered, CS 327 satisfies the line either way.) | CS 335 is not offered; plan CS 327. (L4143) | If CS 335 exists, it is an alternative to CS 327; no plan change. | Low |
+| Q004 | Computer Science | Which CS course does the degree audit record as the senior culminating experience (461, 497 or 471)? Both 461 and 497 are required, so plans are unchanged. | Both CS 461 and CS 497 are planned; the audit's label does not matter. (L4143) | Changes only the label in the degree audit; both courses are planned. | Low |
+
+### Data Science (3)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| C06 | Data Science BA | DSCI 451 before DSCI 452: Claude's cards read "Defensible both: 451 is not a stated prerequisite; registrar question", ChatGPT's "Plan 451 then 452 for the Corporate Partners route" | As D08: DSCI 451 first. (L4371) | Same question as D08. | Medium |
+| D08 | Data Science | Must DSCI 451 come before DSCI 452 ("Second part of a two-course sequence")? | DSCI 451 comes before DSCI 452. (L4363, L4371 ("Second part of a two-course sequence")) | If DSCI 451 is optional, a DSCI 452 student gains a free choice for that slot. | Medium |
+| Q011 | Data Science | Reading A: DSCI 452 requires DSCI 451 first, so a 452 student uses the elective slot on 451 (still 13 courses). Reading B: the only stated prerequisite is instructor permission, so 451 is optional. | As D08: DSCI 451 first. (L4363, L4371) | Same question as D08. | Medium |
+
+### Economics (2)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| Q015 | Economics | **Reading A is the catalogue's plain reading (Dec 21 recheck).** Reading A: "others" means ECO courses only, so a second statistics course such as PSY 217 cannot count. Reading B: the minor's explicit exclusion of MAT 217 implies that non-ECO courses could otherwise count as "others", so PSY 217 could count. | Reading A: "others" are ECO courses; PSY 217 does not count. (Economics minor text) | If PSY 217 counts as an 'other' ECO course, an Economics minor needs one fewer ECO course. | Medium |
+| Q019 | Economics | **Reading A is supported (Dec 21 recheck).** Reading A: a binding deadline, because the minor drops "highly recommended". Reading B: the same advisory timing as the major; a minor need only be declared before graduation. | Reading A: the minor's declaration deadline is binding. (Economics minor text) | If the deadline is advisory, a late Economics minor declaration is still possible. | Medium |
+
+### Education (10)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| C08 | Education Studies BA | Is EDU 330 blocked by its link to EDU 315: Claude's cards read "Structural contradiction: 330 must be taken with 315, which needs EPP admission; flag 330 as blocked", ChatGPT's "330 coordinates with 315 but lists no separate 315 enrollment; Studies majors are exempt from admission" | Education Studies majors can take EDU 330 with EDU 315 work (admission not required). (L4663, L4807) | If EDU 330 is blocked, the Education Studies major cannot be completed as printed. | High |
+| Q022 | Elementary Education | Which minors count as an "approved liberal arts area" for the Elementary Education major? (The minor is required unless the student has a second major or completes Teaching Diverse Learners.) | Any Hanover minor of 5-6 courses counts until the department names the approved areas; the plan reserves a minor's courses. (L4597) | If only some minors are approved, an Elementary Education student may need a different 5-6 course minor. | High |
+| Q027 | Secondary Education | **The p.93 areas are not paired with majors in the text; the pairing is Claude's reading.** Which declarable majors lead to the Earth/Space Science, Social Studies, Historical Perspectives and Government certification areas? The catalogue promises a list "later in this catalog", but it does not appear in the Education section. | Claude's pairing of majors with certification areas (p.93) stands; the advisor confirms. (L4550) | If the pairing differs, some majors cannot lead to a certification area. | High |
+| Q030 | All Grade (P-12) Education Certification | **PE/Health answered (Dec 21 recheck): Health and Movement Studies (p.194); Visual Arts still open.** Which major qualifies for each P-12 area: Art History or Art & Design for Visual Arts, and Health & Movement Studies or Kinesiology for PE/Health? | Visual Arts P-12: the Art and Design major qualifies, Art History does not. (p.92-93) | If Art History qualifies for Visual Arts, those majors gain a certification route. | High |
+| Q033 | Teaching Diverse Learners / Mild Interventions (P-12 Special Needs) | Which courses are "the science of reading courses" that Secondary mild-interventions candidates must complete, and what does the literacy endorsement require? | The science of reading courses are left to the advisor; the plan names none. (L4567) | Named science of reading courses would be added to Secondary mild-interventions plans. | High |
+| C07 | Education Secondary BA | PSY 244 vs 247 for 5-12 certification: Claude's cards read "Program 4: PSY 244 or PSY 247 inside the 13-unit major also serves certification", ChatGPT's "Certification requires PSY 244 specifically (per L4546)" | 5-12 certification students take PSY 244. (L4546, L4606) | If PSY 247 also serves certification, 5-12 students gain a choice. | Medium |
+| Q024 | Elementary Education — K-6 Licensure Certification | Reading A (p.93): K-6 licensure also requires EDU 213 (printed as "MAT 213"). Reading B (p.91): only EDU 310, 456 and MAT 212 are required. | Reading A: K-6 licensure also needs EDU 213. (L4602) | If EDU 213 is not required, K-6 students gain a free unit. | Medium |
+| Q026 | Secondary Education | Which EDU 33X methods course does each certification area take, especially Psychology, Economics, Sociology, Government and Historical Perspectives? | The methods course follows the student's certification subject; the advisor confirms which. (p.92-93) | Each certification area would get one named methods course instead of a free choice. | Medium |
+| Q031 | All Grade (P-12) Education Certification | Which EDU 33X secondary methods course does a Theatre Arts P-12 candidate take, since the catalogue lists methods courses for Art (332), World Languages (334) and PE/Health (336) but none for Theatre? | Theatre P-12 takes one EDU 33X methods course named by the department; until then the line is shown as open. (p.92-93) | A named Theatre methods course would replace the open line. | Medium |
+| Q037 | Education Studies | How often does SAAC approve petitions to substitute other courses within an Education Studies theme, and can more than one course in a theme be replaced? | No SAAC substitutions; plan the listed theme courses. (L4673) | Petitions would add options; the listed courses still work. | Low |
+
+### Engineering (2)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| Q041 | Engineering | Reading A: 11 additional units, and "those twelve" = the one-unit ENGR 315/321/... choice + the 11, so that choice may also be swapped. Reading B: the requirement is 12 (or the 4-unit swap pool is only the 11). Changes total units by one and what may be swapped. | Reading B: twelve additional units. (L4939) | If twelve units are required, every Engineering BS plan needs one more unit, and there are only 0.75 free units. | High |
+| Q044 | Engineering | What is ENGR 325's first prerequisite, given that the catalogue lists no ENGR 305? | ENGR 325 needs ENGR 316 (ENGR 305 has no entry). (L5040) | If ENGR 305 exists and is required first, ENGR 325 moves later. | Medium |
+
+### English (2)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| Q049 | English minor | Is ENG 461 Senior Seminar open to English minors, given that its description states no prerequisite? | ENG 461 is not open to English minors; it is not planned for one. (ENG 461 entry) | If ENG 461 is open to minors, it becomes an option for them. | Low |
+| Q050 | English minor | How does a non-major get the "permission" to enrol in ENG 353, 354 or 356 (instructor or chair)? | ENG 353, 354, 356 need the instructor's permission for a non-major; the plan says so. (ENG entries) | Changes only who signs the permission. | Low |
+
+### Environmental Science (3)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| Q057 | Environmental Science minor | May ENV special-topics or directed-study courses (ENV 260, 307, 360, 370) count as natural-science courses for the Environmental Science minor? | ENV special topics and directed studies do not count as natural-science courses. (L5427-5432) | If special topics or directed studies count, minors gain options. | Medium |
+| Q058 | Environmental Science minor | Which majors count as "a natural science discipline" for the Environmental Science minor rule (e.g. is Psychology, Kinesiology or Mathematics one)? | Natural-science disciplines are Biology, Chemistry, Geology, Physics, Astronomy (not Psychology, Kinesiology, Mathematics). (L5400, L5427-5432) | If Psychology, Kinesiology or Mathematics counts, those majors gain courses for the minor. | Medium |
+| Q056 | Environmental Science minor | Reading A: exactly four natural-science courses (total 5.5). Reading B: four is a floor and extra courses may count. Matters only for the 3-unique-courses check of a student with two programs; the minimum plan is the same. | Exactly four natural-science courses: ENV 201 (0.25) + 265 (1) + 401 (0.25) + 4 = 5.5, as printed. (L5427-5432; ENV 401 entry L5489) | If four is only a floor, extra courses may count; the minimum plan is the same. | Low |
+
+### Environmental Studies (2)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| Q059 | Environmental Studies minor | Which academic division is each of the 17 Environmental Studies electives in (in particular: are ENG and PHI different divisions, and where does BUSN 328 sit)? | "Two different academic divisions" means two of the college's divisions, not two departments. (L5520) | If divisions mean departments, more elective pairs satisfy the rule. | Medium |
+| Q060 | Environmental Studies minor | Reading A: the cap counts electives the student actually uses for Core/CCR/ACE. Reading B: it counts any elective able to meet one, so at least one elective must carry no Core value. CCR/ACE-only courses count under both ("or"). | Reading B: at least one elective must carry no Core, CCR or ACE value. (L5543) | If the cap counts only courses actually used for the Core, more electives may also count for the Core. | Medium |
+
+### French (1)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| Q070 | French minor | May a French minor take FRE 457 or FRE 471 and count it toward the minor? | FRE 457 and FRE 471 do not count toward the minor. (L5693, L5695) | If FRE 457 or 471 counts, French minors gain an option. | Low |
+
+### Gender Studies (1)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| C22 | Gender Studies Minor | SAAC petition for the minor: Claude's cards read "Petition to SAAC is an open route for minor courses (line 5)", ChatGPT's "Petition sentence sits under the major; no automatic minor substitutions" | No SAAC substitutions for the Gender Studies minor. (L5709-5712) | Petitions would add options for the minor. | Low |
+
+### Geology (3)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| C09 | Geology BA | Which courses fill 'a 16X': Claude's cards read "Only GEO 167 or GEO 168; GEO 160 goes to the additional-course pool", ChatGPT's "16X is a numeric family whose entries are GEO 160 (special topics), 167 and 168" | "A 16X" is GEO 167 or GEO 168 only. (L5757, L5772) | If GEO 160 counts as a 16X, Geology BA students gain an entry course. | Medium |
+| C10 | Geology BS | Which courses fill 'one 16X course': Claude's cards read "Only GEO 167 or GEO 168; GEO 160 goes to the additional-course pool", ChatGPT's "16X is a numeric family whose entries are GEO 160 (special topics), 167 and 168" | As C09. (L5765) | Same question for the Geology BS. | Medium |
+| C23 | Geology Minor | Which courses count as "a 16X": Claude's cards read "16X = GEO 167 or GEO 168 only; GEO 160 Special Topics counts among the five others", ChatGPT's "16X is a numeric family: GEO 160, 167, 168; older GEO 161/162/163 named elsewhere get no automatic equivalency" | As C09. (L5770) | Same question for the Geology minor. | Medium |
+
+### German (11)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| C11 | German BA | Does GER 322 count as a course 'in German': Claude's cards read "Sub-reading (i), most defensible: counts toward the German minimum (papers in German)", ChatGPT's "Taught in English and not on the English list, so it needs a petition as an English course" | GER 322 does not count as a course in German. (L6024-6025) | If GER 322 counts in German, German BA students gain an in-German course. | Medium |
+| C13 | German BA | Do bilingual GER 241 and GER 341 count 'in German': Claude's cards read "Listed in the in-German pool without condition", ChatGPT's "Open registrar question: in-German minimum or the English allowance" | GER 241 and GER 341 do not count toward the in-German minimum. (L5980, L6046) | If bilingual GER 241 and 341 count in German, German BA students keep them in the in-German pool. | Medium |
+| C14 | German Studies BA | Does GER 322 count as a course 'in German': Claude's cards read "Sub-reading (i), most defensible: counts toward the German minimum (papers in German)", ChatGPT's "Taught in English and not on the English list, so it needs a petition as an English course" | As C11. (L6024-6025) | Same for German Studies BA. | Medium |
+| C16 | German Studies BA | Do bilingual GER 241 and GER 341 count 'in German': Claude's cards read "Listed in the in-German pool without condition", ChatGPT's "Open registrar question: in-German minimum or the English allowance" | As C13. (L5980, L6046) | Same for German Studies BA. | Medium |
+| C24 | German Minor | GER 322 in German or in English: Claude's cards read "GER 322 counted in the in-German pool (German minor: judged most defensible; German Studies: unresolved, flagged)", ChatGPT's "GER 322 is taught in English and is not on the English list, so it needs a petition as an English course" | GER 322 does not count in German for the German minor. (L6024-6025) | Same for the German minor. | Medium |
+| C25 | German Minor | Bilingual GER 241 and GER 341: Claude's cards read "Counted in the in-German pool without comment", ChatGPT's "Registrar question: may bilingual courses count toward the in-German minimum?" | As C13, for the German minor. (L5980, L6046) | Same for the German minor. | Medium |
+| C26 | German Studies Minor | GER 322 in German or in English: Claude's cards read "GER 322 counted in the in-German pool (German minor: judged most defensible; German Studies: unresolved, flagged)", ChatGPT's "GER 322 is taught in English and is not on the English list, so it needs a petition as an English course" | As C24, for the German Studies minor. (L6024-6025) | Same for the German Studies minor. | Medium |
+| C27 | German Studies Minor | Bilingual GER 241 and GER 341: Claude's cards read "Counted in the in-German pool without comment", ChatGPT's "Registrar question: may bilingual courses count toward the in-German minimum?" | As C25, for the German Studies minor. (L5980, L6046) | Same for the German Studies minor. | Medium |
+| G22 | German Studies | Does a 400-level course count toward "at least 2 at the 300-level"? | A 400-level GER course does not count toward "at least 2 at the 300-level". (L5929) | If 400-level courses count, German Studies students meet the 300-level rule more easily. | Medium |
+| C12 | German BA | Can GER 457 be planned as the culminating course: Claude's cards read "GER 457 has no course entry; do not offer it, show GER 471 only", ChatGPT's "GER 457 is authorized by the program text despite the missing entry" | GER 457 is not planned (no entry); GER 471 is. (L5911-5929) | If GER 457 runs, it is a second culminating option for the German BA. | Low |
+| C15 | German Studies BA | Can GER 457 be planned as the culminating course: Claude's cards read "GER 457 has no course entry; do not offer it, show GER 471 only", ChatGPT's "GER 457 is authorized by the program text despite the missing entry" | As C12. (L5911-5929) | Same for German Studies BA. | Low |
+
+### Health and Movement Studies (3)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| Q078 | Health and Movement Studies | Either the leading 'KIP 161;' is a duplicate (6 courses, matches total) or the minor needs KIP 161 and KIP 327 (7 courses, contradicts total). | The minor needs KIP 161 and KIP 327 (7 courses). (L6248) | If KIP 161 is a duplicate, the minor is six courses, one fewer than assumed. | High |
+| C17 | Health and Movement Studies BA | 'Any two of the following': may both come from one item: Claude's cards read "Reading 2 (low confidence): two 300-level KIP or two 300-level HMS allowed; registrar question Q076", ChatGPT's "Two distinct items: at most one extra KIP and one extra HMS" | As Q076. (L6240) | Same question as Q076. | Medium |
+| Q076 | Health and Movement Studies | Unclear whether two courses from one item (e.g. two 300-level KIP) are allowed. Reuse of a course already counted elsewhere is ruled out by the total of 12. | The two courses come from two different items. (L6240) | If both may come from one item, two 300-level KIP courses would fill the line. | Medium |
+
+### History (3)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| G11 | Elementary Education | Is HIS 227 (named in the U.S. history list) offered? It has no entry in the History section. | HIS 227 is not offered; the plan takes another course from the U.S. history list. (L4593 (no HIS 227 entry)) | If HIS 227 runs, Elementary Education students gain an option. | Low |
+| G42 | German, German Studies | Is HIS 327 (listed, no description) offered? | HIS 327 is not planned (no description); it counts if already taken. (L1636, L5913) | If HIS 327 runs, German and MRS students gain an option. | Low |
+| Q083 | History | Can a History minor (not a major) enrol in HIS 471 Senior Thesis? | HIS 471 is not planned for a History minor. (HIS 471 entry) | If minors may take HIS 471, it becomes an option for them. | Low |
+
+### International Studies (4)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| Q087 | International Studies | Which ECO courses count as 'a course with an emphasis in international economics' (for example ECO 333, ECO 337)? (ECO 114 is a stated prerequisite of ECO 333, so the order is settled for that course.) | The international economics course is ECO 333 or ECO 337. (L6666) | If other ECO courses count, students gain options for the economics line. | Medium |
+| Q088 | International Studies | Is 'an area studies course' the Anthropology geographical area list (ANTH 223, 233, 238, 242, 243), or a wider set? | "An area studies course" is from the Anthropology area list. (L6667) | If the set is wider, students gain area studies options. | Medium |
+| Q089 | International Studies | Does the department keep lists of approved focus courses, or does it approve each student's four courses one by one? | Each student's four focus courses are approved one by one; the plan shows four open lines. (L6666-6670) | Approved lists would replace the four open focus lines with named courses. | Medium |
+| Q091 | International Studies | Does International Studies keep approved lists of courses for regional or topical focuses, or is each student's four-course focus approved one by one? | As Q089. (L6666-6670) | Same question as Q089. | Medium |
+
+### Kinesiology (2)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| Q107 | Kinesiology and Integrative Physiology — Bachelor of Science | Which course is the KIP Bachelor of Science senior culminating experience (KIP 462, KIP 471 or another)? | KIP 462 is the BS culminating experience. (KIP BS text) | If the culminating course is not KIP 462, a KIP BS plan may need another course. | Medium |
+| Q108 | Kinesiology and Integrative Physiology | Reading 1: the fifth minor unit must be KIP (the bare numbers in the line carry the KIP prefix). Reading 2: any unit at 200 or above (or KIP/HMS) qualifies, since no prefix is stated. Department must say which. | The fifth minor unit is a KIP course at 200 or above. (L6732) | If any 200-level unit counts, KIP minors gain options outside KIP. | Medium |
+
+### Medieval-Renaissance Studies (4)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| C28 | Medieval Renaissance Studies Minor | Does the SAAC petition route reach the minor's 'three others': Claude's cards read "[Q127] Catalogue reads two ways: petition sentence says 'students' but sits inside the major paragraph; registrar must confirm", ChatGPT's "Petition encouragement belongs to the major; no automatic minor substitution" | As Q127. (L7097-7102) | Same question as Q127. | High |
+| Q125 | Medieval-Renaissance Studies | Which courses are on the 'list below' for the MRS major's five other courses, and can unused courses from the named lists count there? (The catalogue prints no such list.) | The MRS major's five others are courses the department approves; the plan shows five open lines. (L7098) | A list would replace five open lines with named courses; unused named-list courses might count. | High |
+| Q127 | Medieval-Renaissance Studies minor | The petition sentence says 'students', but it sits inside the major paragraph, before the major's total. The minor depends on the same missing list, so if minors cannot petition, they may have no way to fill 3 of their 5 courses. | Minors may not petition SAAC; the three others are courses the department approves. (L7097-7102) | If minors may petition, they gain a way to fill three of their five courses. | High |
+| Q126 | Medieval-Renaissance Studies minor | Can MRS 471 be one of the minor's "three others"? (The list it refers to is missing.) | MRS 471 is not one of the minor's "three others". (L7104) | If MRS 471 counts, a minor can use the thesis for one of its three others. | Medium |
+
+### Music (2)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| Q128 | Music | The listed lines add up to 10 courses (121,122,221,231,232,233,471 plus three others), but the printed total is 11. MUS 499 has no unit value. One reading: the major is 10 courses plus MUS 499. The other: an 11th course or unit is required. | Eleven units: the listed courses plus MUS 499 as 1 unit. (L7128) | If the major is 10 courses plus MUS 499, Music students gain a free unit. | High |
+| Q131 | Music | Must a Senior Recital (MUS 471) student file anything with the Duggan Library under the Senior Thesis rules? | A Senior Recital student files nothing with the library; the plan is unchanged. (L7242) | A filing step would be added for Senior Recital students; no plan change. | Low |
+
+### Nursing (1)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| Q136 | Nursing | Are 'BIOL 201' and 'BIOL 211' in the Nursing cognates Ivy Tech courses? The Hanover Biology listing has no BIO 201 or BIO 211. If they are Ivy Tech courses, do they count inside the 15 units? | BIOL 201 and BIOL 211 are Ivy Tech courses; at Hanover the plan uses CHE 161. (L7336) | If BIOL 201 or 211 count inside the 15 units, Nursing students gain an Ivy Tech option. | Medium |
+
+### Social Justice Leadership (1)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| Q141 | Social Justice Leadership (the Social Justice Leadership Program, SJLP) | Can any student apply to the Social Justice Leadership Program, or only students named Social Justice Leadership Scholars? | Only students named Social Justice Leadership Scholars may take the program; the plan says to confirm. (L8210, L8223) | If any student may apply, the planner can offer the certificate without a warning. | Medium |
+
+### Spanish (2)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| C29 | Spanish BA | Does SPA 229 (Off-Campus Spanish Conversation and Culture) fill the "227 or 228" line? The Core list gives SPA 227 the same title (p.41 vs p.169). | SPA 229 does not fill the "227 or 228" line. (p.41, p.169) | If SPA 229 fills '227 or 228', Spanish majors gain an off-campus option. | Medium |
+| C30 | Spanish BA | SPA 229 prerequisite "SPA 219 or placement above 219 and permission of the instructor": is permission needed after SPA 219 too? | SPA 229 needs the instructor's permission after SPA 219 too. (p.169) | Changes only whether permission is needed after SPA 219. | Low |
+
+### Sports Management (1)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| Q142 | Sports Management | Which course is the Sports Management culminating experience, SMGT 412 or SMGT 357? Both are required anyway, so the plan does not change. | Both SMGT 412 and SMGT 357 are planned. (Sports Management text) | Changes only the label; both courses are planned. | Low |
+
+### Sustainability Studies (1)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| D25 | Sustainability Studies | Is the Geomorphology endpoint GEO 335 (printed 334 in the sequences, 336 in the electives)? | The Geomorphology course is GEO 335 (the only one with an entry). (L5858; L5533, L8691) | Changes only which code is planned for Geomorphology. | Low |
+
+### Theological Studies (2)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| Q146 | Theological Studies | The major sentence (9 courses, 412 as culminating experience) leaves THS 471 out, but the course entry says THS 471 is required of majors. Reading 1: 9 courses with 471 optional. Reading 2: 471 is required too. | THS 471 is required of majors. (L9167) | If THS 471 is optional, majors gain a free choice among the four others (the planner now requires it). | Medium |
+| Q145 | Theological Studies | Does THS 322 exist, and if not, does THS 321 count for the ethics area? The plan is unaffected because five other ethics courses are listed. | THS 322 is not offered; THS 321 does not count for ethics. (THS list) | If THS 322 runs or THS 321 counts, students gain an ethics option. | Low |
+
+### World Religions (1)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| Q150 | World Religions | Does 'ANTH 232: Native North American Cultures' on the World Religions list mean ANTH 233? The Anthropology listing has no ANTH 232. The plan is unaffected because 21 other courses are listed. | ANTH 232 is not planned; ANTH 233 counts only once the department confirms. (L9185) | If ANTH 232 means ANTH 233, World Religions minors gain an option. | Low |
+
+## Registrar questions, by category (33)
+
+Categories are ordered by their highest consequence; questions by consequence within each.
+
+### Unit values and half-unit courses (14)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| C01 | Anthropology BA | half-unit ANTH courses in the 10-course total: Claude's cards read "Total counts courses: ANTH 307/309 (0.5) each fill one of the ten; registrar to confirm; plan assumes 10.0 units", ChatGPT's "Use actual earned units; implies the ten must reach 10 units" | ANTH 307/309 do not fill one of the ten; the ten must reach 10 units. (L2623, L2697) | If half-unit ANTH courses fill one of the ten, the major can be under 10 units. | High |
+| C02 | Art History BA | whether a 0.5-unit ARTD course (307, 402) satisfies the one ARTD course: Claude's cards read "Yes as written (major could be 8.5 units); registrar to confirm", ChatGPT's "No: one full ARTD unit needed; 402 or 307 alone is 0.5" | ARTD 307 or 402 alone does not satisfy the one ARTD course. (L2986, L2937) | If ARTD 307/402 fills the ARTD line, Art History can be 8.5 units. | High |
+| C19 | Anthropology Minor | Can a half-unit ANTH course (307, 309) fill one of the five: Claude's cards read "Yes as written: 'Total of 5 minor courses' counts courses, so the minor can be 4.5 units (registrar to confirm)", ChatGPT's "Use actual earned units: five full units needed, half-unit courses count only at their unit value" | ANTH 307/309 do not fill one of the minor's five. (L2627, L2697) | If half-unit ANTH courses fill one of five, the minor can be 4.5 units. | High |
+| C20 | Art Minor | Can ARTD 402 (0.5 unit) be one of the two art electives: Claude's cards read "Yes as written (only 307 is barred), making a 4.5-unit minor; registrar to confirm", ChatGPT's "No: ARTD 402 alone is short of a full elective; fractional entries do not yield one unit" | ARTD 402 does not fill an art elective. (L2802, L2937) | If ARTD 402 fills an elective, the Art minor can be 4.5 units. | High |
+| Q077 | Health and Movement Studies | Does a 0.50-unit Directed Study (HMS 307 or KIP 307) count as one of the 12 major courses? | A 0.50-unit HMS 307 or KIP 307 does not count as one of the 12 courses. (HMS/KIP 307 entries) | If a 0.50-unit Directed Study fills one of the 12, the major can be half a unit lighter. | High |
+| Q081 | History | Does a 0.50-unit HIS 307 Directed Study count as one of the nine History major courses? | HIS 307 (0.50) does not count as one of the nine History courses. (HIS 307 entry) | If HIS 307 fills one of the nine, the History major can be 8.5 units. | High |
+| Q084 | History | Does a 0.50-unit HIS 307 Directed Study count as one of the five History minor courses? | HIS 307 does not count as one of the five minor courses. (HIS 307 entry) | If HIS 307 fills one of five, the History minor can be 4.5 units. | High |
+| Q114 | Latin minor | LAT 307 is 0.50 unit (p.54). Does it fill one of the minor's "four courses" (3.5 units), or does the minor need 4.0 units? | LAT 307 (0.50 unit) does not fill one of the minor's four courses; the minor needs four full units. (L6861, L6894) | If LAT 307 fills a course, a Latin minor can be 3.5 units and the student gains half a free unit. | High |
+| Q120 | Mathematics minor | MAT 307 is 0.50 unit (p.140). Does it fill one of the "three others" (4.5 units), or does the minor need 5.0 units? | MAT 307 (0.50 unit) does not fill one of the "three others"; the minor needs 5.0 units. (L7032) | If MAT 307 fills a course, the minor can be 4.5 units; half a unit is freed. | High |
+| C18 | Mathematics BA | MAT 307 (0.50 unit) as one of the 'two others': Claude's cards read "Registrar question [Q116]: catalogue reads two ways (counts as a course, major = 10.75; or only half a slot).", ChatGPT's "Meet the 12.25 total as well as the slot count; add fractional choices as needed (unit reading, settled)." | As Q116. (L6929-6933) | Same question as Q116. | Medium |
+| Q052 | Environmental Science, Environmental Geology | ENV 496: the totals imply 0.25 unit, but its entry states none (p.54 default is 1). Confirm 0.25. | ENV 496 is 0.25 unit. (p.109 track totals (7.25 Geology courses)) | If ENV 496 is 1 unit, Environmental Geology students lose 0.75 free unit. | Medium |
+| Q072 | Geology BA and BS | GEO 496: the totals imply 0.25 unit, but its entry states none. Confirm 0.25. | GEO 496 is 0.25 unit. (L5757-5761 (Total of 8.25)) | If GEO 496 is 1 unit, Geology students lose 0.75 free unit. | Medium |
+| Q110 | Latin | What unit value does LAT 499 carry, and when is it taken? (Listed items sum to 8.5 units because CLA 401 is 0.50 unit, so 9.5 only reconciles if LAT 499 is 1 unit.) | LAT 499 is 1 unit, taken in Year 4. (L6855 (Total of 9.5)) | If LAT 499 is not 1 unit, the Latin total of 9.5 and the free units change. | Medium |
+| Q116 | Mathematics | Reading 1: "two others" counts courses, so 0.50-unit MAT 307 fills one (major = 10.75 units). Reading 2: the 11.25 total requires the two others to add 2.00 units, so MAT 307 fills only half a slot. | Reading 2: MAT 307 fills only half a slot; the two others add 2.00 units. (L6929-6933, L7032) | If MAT 307 fills a whole slot, the Mathematics major can be 10.75 units. | Medium |
+
+### Transfer, placement and AP credit (2)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| Q119 | Mathematics | If a student is placed into MAT 122 and does not earn bypass credit for 121, does the major still need a replacement unit, and which course? | A student placed into MAT 122 without bypass credit still needs the unit: one more MAT course at 200 or above. (L571) | If no replacement unit is needed, a student placed into MAT 122 gains a free unit. | High |
+| Q139 | Nursing | Does the Ivy Tech ASN transfer as one 8.75-unit block, or is a Hanover unit value assigned to each NSGA course? | The ASN counts as one 8.75-unit block. (L7360) | If the ASN is credited course by course, Nursing totals and free units change. | High |
+
+### Programs, declarations and timing (3)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| Q010 | Creative Writing | Reading A: an English major may take the Creative Writing minor, because creative writing is listed as its own minor discipline. Reading B: an English major on the Creative Writing track is majoring in that discipline, so the minor is barred. | An English major may take the Creative Writing minor, and the plan warns that the Registrar may count it as the same discipline. (L542) | If the minor is barred, an English Creative Writing student cannot add it; the planner must refuse the pair. | High |
+| Q143 | Sustainability Studies | Can students declare the Sustainability Studies major in 2026-27? It is missing from the p.9 list of majors. | Sustainability Studies can be declared; the plan says to confirm with the Registrar. (p.9 list, program text) | If Sustainability Studies cannot be declared, the planner must stop offering the major. | High |
+| Q064 | first-year-experience.md | Is FY 101 offered in Winter Term for students who enter mid-year, so they can take it in their first term? | FY 101 is not offered in Winter; a Winter starter takes it the next Fall. (L5567) | If FY 101 runs in Winter, a Winter starter takes it in the first term, not the next Fall. | Medium |
+
+### Repeated courses (5)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| Q111 | Latin | Reading 1: a repeat of LAT 321 or 324 earns new credit and counts as another of the four. Reading 2: the college repeat rule caps all attempts at one unit, so it counts once. | Latin BA: a repeat of LAT 321 or 324 with different texts counts as another 300-level course. (L6855, L6900) | If a repeat does not count, the Latin BA cannot be finished with the courses offered (only three regular 300-level courses). | High |
+| G10 | Classics, Language and Literature | Does a repeated GRE 323/324 or LAT 321/324 fill both "Two 300-level courses"? | A repeated GRE 323/324 or LAT 321/324 fills only one of the "Two 300-level courses". (L3745-3748; college repeat rule) | If a repeat counts twice, a Classics student needs one fewer different 300-level course. | Medium |
+| Q069 | French (major) | Department rule says a second FRE 227 earns credit; college rule says repeats count one unit in total. The catalogue does not say which wins. | A second FRE 227 counts once. (college repeat rule) | If a second FRE 227 counts, French majors gain a course option and possibly a free unit. | Medium |
+| Q073 | Greek | Department says GRE 323/324 can be repeated for credit; college rule caps all attempts at one unit. The catalogue does not say whether a second topic counts again toward the five. | A second GRE 323/324 topic counts once. (L6127; college repeat rule) | If a second GRE 323/324 topic counts, Greek students gain a course option. | Medium |
+| Q117 | Mathematics | Reading 1: MAT 461 may be repeated for credit, so a second 461 counts as one of the two others. Reading 2: the college cap of one unit for all attempts (or "others" meaning other course numbers) means it does not. | A second MAT 461 does not count as one of the two others. (L6928, L7075) | If a second MAT 461 counts, Mathematics majors gain an option for the two others. | Medium |
+
+### Cross-listed courses and codes (6)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| C05 | Computer Science BS | GEO cognate pair with codes not in the catalogue: Claude's cards read "Printed GEO codes are stale; current equivalents GEO 167/168, 225, 321, 324, 335", ChatGPT's "Keep printed codes; prior-credit bars do not confer new codes; registrar question" | The printed GEO codes are kept; the plan uses another cognate pair unless Geology was already taken. (L4151, L5804) | If the printed GEO codes map to current courses, Computer Science BS students gain a Geology cognate route. | Medium |
+| C21 | English Minor | ENG 251 taken as COM 251: Claude's cards read "Whether ENG 251 taken as COM 251 counts is not stated", ChatGPT's "ENG 251 (= COM 251) is in the pool" | ENG 251 taken as COM 251 counts. (L5281) | If COM 251 does not count, an English minor who took it needs another ENG course. | Medium |
+| Q080 | History | If a student took a cross-listed course under its CLA code (e.g. CLA 251), does it count as one of the nine History courses? | A CLA-coded cross-listed course (CLA 251) counts as a History course; plan it under HIS. (cross-listed courses) | If a CLA-coded course does not count, a History major who took it needs another History course. | Medium |
+| Q140 | Political Science | For a cross-listed course (PLS 235 = PHI 338, PLS 236 = PHI 236), does the degree audit count a registration under the other prefix? | PHI 338 or PHI 236 counts as PLS 235 or PLS 236; the plan registers the course under its PLS code. (L2275, L7563 ("Identical to")) | If a PHI registration does not count, a Political Science major needs another course. | Medium |
+| Q147 | Theological Studies minor | Does a SOC 235 or SOC 236 registration count as one of "five courses in the department"? | SOC 235 or SOC 236 counts as one of the five THS courses; the plan registers it as THS. (L8706, L9084) | If a SOC registration does not count, a THS minor needs another course. | Medium |
+| Q043 | Engineering | Does ENGR 263 count toward the BS additional units when a student registers for it under its CS 263 or PHI 263 code? (ENGR 101 counting is a writer's guess: no words exclude it.) | ENGR 263 counts when registered as CS 263 or PHI 263. (cross-listed courses) | If CS 263 or PHI 263 does not count, an Engineering BS student needs another course (rare). | Low |
+
+### GPA and grading (3)
+
+| # | Program | Question | Working assumption, assumed, awaiting answer (catalogue line) | What changes if the answer differs | Consequence |
+|---|---|---|---|---|---|
+| Q098 | Journalism | Registrar: for the Journalism minor GPA, which courses count as "courses in the department of the minor" (only the five minor courses, or all COM and ENG courses)? | Journalism minor GPA: every COM and ENG course counts. (p.18 GPA rule) | Changes only which grades count in the minor GPA; the planner does not compute grades. | Low |
+| Q100 | Journalism | Registrar: for a Journalism minor, does the pass-fail ban cover all COM and ENG courses, or only the courses used for the minor? | The pass-fail ban covers every COM and ENG course. (Journalism minor text) | If the ban is narrower, some COM or ENG courses may be taken pass-fail; no plan change. | Low |
+| Q148 | World Religions | For the World Religions minor, which has no department of its own, which courses go into the 2.00 minor GPA: only the five counted courses, or every course in the contributing departments? | World Religions GPA: only the five counted courses. (p.18 GPA rule) | Changes only which grades count; no plan change. | Low |
+
+## Record: the lists as first written
+
+The sections below are the record the lists above were built from: the recheck after ChatGPT's check, the working assumptions with what the planner does today, and the original tables by source. Item numbers match the cards.
+
+### After ChatGPT's check of the 230 corrections (Dec 21, 2026)
 
 Every open item in this section is **assumed, awaiting answer**: see Working assumptions below.
 
@@ -26,7 +309,7 @@ ChatGPT checked all 230 tagged corrections: 190 CORRECT, 8 WRONG, 32 UNSUPPORTED
 | D05 | Computer Science | Confirm CS 461 (not CS 497, the comprehensive evaluation) is the culminating experience. | NO |
 | D08 | Data Science | Must DSCI 451 come before DSCI 452 ("Second part of a two-course sequence")? | YES (order) |
 
-## Working assumptions until answered (Dec 21, 2026)
+### Working assumptions until answered (Dec 21, 2026)
 
 Agust (Dec 21, 2026): every open question gets a working assumption: the reading the planner uses for now. Each item stays on the question list, **assumed, awaiting answer**, until the department or the Registrar answers. Where the catalogue reads two ways, the assumption is the reading least likely to leave a requirement unmet. "L" numbers are lines of data/2026-27/catalogue-2026-27.txt.
 
@@ -34,7 +317,7 @@ Open items: 105 (15 new after ChatGPT's check, 41 department, 19 Registrar, 30 w
 
 "Planner today" was checked on PR #91 (f9c9bb3) from the program data and test plans. 18 assumptions differ from what the planner does: Q026, Q049, Q059, Q064, Q141, Q010, Q041, Q060, Q076, Q078, Q146, C13, C16, C17, C24, C25, C26, C27. They go into a later engine round. Items marked "Not checked" still need that check; "Not modelled" means the planner does not track the rule (grades, pass-fail).
 
-### New after ChatGPT's check (15)
+#### New after ChatGPT's check (15)
 
 | # | Working assumption (assumed, awaiting answer) | Catalogue | Why this reading | Planner today |
 |---|---|---|---|---|
@@ -54,7 +337,7 @@ Open items: 105 (15 new after ChatGPT's check, 41 department, 19 Registrar, 30 w
 | D05 | CS 461 is the culminating experience; CS 497 is also required. | L4143, L4290 | Both are planned, so nothing can be missed. | Same: both required. |
 | D08 | DSCI 451 comes before DSCI 452. | L4363, L4371 ("Second part of a two-course sequence") | Taking 451 first can't hurt; skipping it might. | Same: prerequisites.json plans 451 first. |
 
-### Department questions (41)
+#### Department questions (41)
 
 | # | Working assumption (assumed, awaiting answer) | Catalogue | Why this reading | Planner today |
 |---|---|---|---|---|
@@ -100,7 +383,7 @@ Open items: 105 (15 new after ChatGPT's check, 41 department, 19 Registrar, 30 w
 | Q148 | World Religions GPA: only the five counted courses. | p.18 GPA rule | No department of its own. | Not modelled. |
 | Q150 | ANTH 232 is not planned; ANTH 233 counts only once the department confirms. | L9185 | No ANTH 232 entry. | Same in effect: ANTH 232 has no entry; ANTH 233 is not on the list. |
 
-### Registrar questions: two readings (19)
+#### Registrar questions: two readings (19)
 
 | # | Working assumption (assumed, awaiting answer) | Catalogue | Why this reading | Planner today |
 |---|---|---|---|---|
@@ -124,7 +407,7 @@ Open items: 105 (15 new after ChatGPT's check, 41 department, 19 Registrar, 30 w
 | Q128 | Eleven units: the listed courses plus MUS 499 as 1 unit. | L7128 | The larger total can't fall short. | Same: MUS 499 planned as 1 unit. |
 | Q146 | THS 471 is required of majors. | L9167 | The course entry says so. | Differs: optional today; first fix of the next round (CATF). |
 
-### Where the two answer keys differ (30)
+#### Where the two answer keys differ (30)
 
 | # | Working assumption (assumed, awaiting answer) | Catalogue | Why this reading | Planner today |
 |---|---|---|---|---|
@@ -159,7 +442,7 @@ Open items: 105 (15 new after ChatGPT's check, 41 department, 19 Registrar, 30 w
 | C29 | SPA 229 does not fill the "227 or 228" line. | p.41, p.169 | Read the line as printed. | Same: the line lists 227 and 228 only. |
 | C30 | SPA 229 needs the instructor's permission after SPA 219 too. | p.169 | Asking costs nothing. | Not checked |
 
-## Department questions (45)
+### Department questions (45)
 
 Every open item below is **assumed, awaiting answer**: see Working assumptions above.
 
@@ -213,7 +496,7 @@ Every open item below is **assumed, awaiting answer**: see Working assumptions a
 | Q148 | World Religions | For the World Religions minor, which has no department of its own, which courses go into the 2.00 minor GPA: only the five counted courses, or every course in the contributing departments? | NO |
 | Q150 | World Religions | Does 'ANTH 232: Native North American Cultures' on the World Religions list mean ANTH 233? The Anthropology listing has no ANTH 232. The plan is unaffected because 21 other courses are listed. | NO |
 
-## Registrar questions: the catalogue reads two ways (22)
+### Registrar questions: the catalogue reads two ways (22)
 
 Every open item below is **assumed, awaiting answer**: see Working assumptions above.
 
@@ -242,7 +525,7 @@ Every open item below is **assumed, awaiting answer**: see Working assumptions a
 | Q128 | Music | The listed lines add up to 10 courses (121,122,221,231,232,233,471 plus three others), but the printed total is 11. MUS 499 has no unit value. One reading: the major is 10 courses plus MUS 499. The other: an 11th course or unit is required. | YES |
 | Q146 | Theological Studies | The major sentence (9 courses, 412 as culminating experience) leaves THS 471 out, but the course entry says THS 471 is required of majors. Reading 1: 9 courses with 471 optional. Reading 2: 471 is required too. | YES |
 
-## Where Claude's and ChatGPT's answer keys differ and the catalogue supports both (30)
+### Where Claude's and ChatGPT's answer keys differ and the catalogue supports both (30)
 
 Every open item below is **assumed, awaiting answer**: see Working assumptions above.
 
