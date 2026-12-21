@@ -9,7 +9,7 @@ Alternate-year courses: the catalogue never says WHICH years, so the scheduler c
 Usage: python3 build-offerings.py catalog.txt out.json
 """
 import re, sys, json
-text = open(sys.argv[1]).read()
+text = open(sys.argv[1]).read().replace("\f", "")  # drop page breaks (form feeds): the first entry on a page starts with one, and "^" patterns missed it (FY 101, HFA 045, ID 370)
 ms = list(re.finditer(r"^\s*([A-Z]{2,4}) (\d{3}[A-Z]?) ([^\n]*?) - ", text, re.M))
 result = {}
 for i, m in enumerate(ms):

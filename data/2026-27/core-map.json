@@ -4034,7 +4034,7 @@
       "units": 0.25
     },
     "HFA 045": {
-      "title": null,
+      "title": "Sand Volleyball",
       "department": "HFA",
       "areas": [
         "HW"
@@ -4044,8 +4044,8 @@
       ],
       "in_description": [],
       "catalogue_conflict": [],
-      "has_2026_27_description": false,
-      "units": null
+      "has_2026_27_description": true,
+      "units": 0.25
     },
     "HFA 046": {
       "title": null,

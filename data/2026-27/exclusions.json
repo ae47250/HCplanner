@@ -152,6 +152,14 @@
    ],
    "catalogue": "Not open to students with prior credit in 436.",
    "entry": "SPA 336"
+  },
+  {
+   "courses": [
+    "HFA 043",
+    "HFA 045"
+   ],
+   "catalogue": "Not open to students with prior credit in HFA 045.",
+   "entry": "HFA 043"
   }
  ],
  "before": [

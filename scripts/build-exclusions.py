@@ -10,7 +10,7 @@ Each entry keeps the catalogue words. Usage: python3 scripts/build-exclusions.py
 import json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, "data", "2026-27")
-text = open(os.path.join(D, "catalogue-2026-27.txt")).read()
+text = open(os.path.join(D, "catalogue-2026-27.txt")).read().replace("\f", "")  # drop page breaks (form feeds): the first entry on a page starts with one, and "^" patterns missed it (FY 101, HFA 045, ID 370)
 CAT = json.load(open(os.path.join(D, "catalogue-courses.json")))
 ms = list(re.finditer(r"^\s*([A-Z]{2,4}) (\d{3}[A-Z]?) ([^\n]*?) - ", text, re.M))
 alt = list(re.finditer(r"^([A-Z]{2,4}) (\d{3}[A-Z]?)\. ([^.\n]+)\.", text, re.M))

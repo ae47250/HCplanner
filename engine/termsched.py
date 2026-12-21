@@ -31,6 +31,8 @@ Rules (each with its source):
   ordering heuristic (MY OWN, not a Hanover rule): prefer 100-level courses in year 1, 200 in year 2, 300 in year 3, 400 in year 4; spread the load evenly.
 """
 import json, re, pulp
+from canon_solver import CanonicalHiGHS  # the same plan whatever order the model was built in (DET)
+_vid = lambda c: re.sub(r"\W", "_", c)  # variables named by course code, not list position (DET)
 from graphlib import TopologicalSorter, CycleError
 
 OFFER = json.load(open("data/2026-27/offerings.json"))
@@ -198,7 +200,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     if sum(uni.values()) > capacity + 1e-6:
         return None, [f"SCHEDULE: no four-year placement satisfies the load limits: these courses need {sum(uni.values()):g} units in the {len(terms)-start} terms left, but at most {capacity:g} units fit " + ("even with approved overloads" if overload else "at normal loads") + ", including permitted additional courses. Choose one major or fewer minors, or ask your advisor about summer courses or a later graduation term."]
     P = pulp.LpProblem("terms", pulp.LpMinimize)
-    z = {(c, t): pulp.LpVariable(f"z_{i}_{t}", cat="Binary") for i, c in enumerate(courses) for t in T if True}
+    z = {(c, t): pulp.LpVariable(f"z_{_vid(c)}_{t}", cat="Binary") for c in courses for t in T if True}
     notes, flags = [], {}
     if abroad: notes.append("STUDY ABROAD: Credit earned abroad counts only after the Registrar approves it (Transfer Credit Approval); courses abroad count toward the major only if the department agrees.")
     if early_graduation: notes.append("SENIOR STANDING: Year 3 is the final year in this early plan. The Registrar must confirm senior standing for courses that require it.")
@@ -385,9 +387,9 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
                 continue
             lst = []
             for i, s in enumerate(secs):
-                v = pulp.LpVariable(f"sec_{courses.index(c)}_{t}_{i}", cat="Binary")
+                v = pulp.LpVariable(f"sec_{_vid(c)}_{t}_{i}", cat="Binary")
                 compat = [l for l in labs if l["parent"] == s["sec"]] or [l for l in labs if l["parent"] is None]  # its own lab first; an unmatched lab only for a section with none
-                lv = [(pulp.LpVariable(f"lab_{courses.index(c)}_{t}_{i}_{j}", cat="Binary"), l) for j, l in enumerate(compat)]
+                lv = [(pulp.LpVariable(f"lab_{_vid(c)}_{t}_{i}_{j}", cat="Binary"), l) for j, l in enumerate(compat)]
                 if lv: P += pulp.lpSum(w for w, _ in lv) == v
                 lst.append((v, s, lv))
                 items.setdefault(t, []).append((c, v, s["meet"]))
@@ -708,7 +710,7 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     full_objective = (.001 * (P.objective - pulp.lpSum(preferred)) + pulp.lpSum(preferred) + preservation) if baseline and overload == "tuition" else P.objective  # repair above small pacing preferences, below the retained placement weights
     # Owner acceptance is identical repeated Linux plans; fixed HiGHS seed and one thread suffice.
     early100 = [z[c, t] for c in courses if c != "FY 101" and not lesson(c) and int(re.search(r"\d{3}", c).group()[0]) == 1 for t in T if terms[t][1] >= 2]
-    solver = pulp.HiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=max(1, pace_work[0]) if pace_work is not None and program_spread is not False else 1000000)
+    solver = CanonicalHiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=max(1, pace_work[0]) if pace_work is not None and program_spread is not False else 1000000)
     if isinstance(program_spread, (int, float)) and program_spread is not False: P += pulp.lpSum(early100) == 0  # spreading never creates a late introductory course
     if overload and start == 0 and normal_first_year and not baseline and M: P += pulp.lpSum(z[c, t] for c in M if lvl[c] == 1 for t in T if terms[t][1] >= 2) == 0
     priorities = []
