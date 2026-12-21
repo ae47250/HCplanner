@@ -118,7 +118,7 @@ Fully enumerated:
 minor."* (p.157)
 
 **Line 11 — the cognate (type `open`).** The catalogue gives one named course and an open category:
-1. BIO 165 (p.156) — named
+1. BIO 165 (p.156) — named. BIO 165 is "Not open to students with prior credit in Bio 161 or equivalent" (p.66), so a student who has taken BIO 161 must use another animal-emphasis Biology course. [G28]
 2. *"some other Biology course with animal emphasis"* (p.156) — **type `open`**, no list, no approver named, no
    definition of "animal emphasis"
 
@@ -242,6 +242,7 @@ No other `open` or petition language appears in the Psychology requirement text.
     PSY 247 is *"Not open to students with prior credit in PSY 244, PSY 202 or PSY 346"* (p.158); PSY 202 is
     *"Not open to students with prior credit in Psy 346"* (p.157).
   - PSY 309 requires *"Permission of instructor"* (p.158) — `external`.
+  - Cognate: BIO 165 is *"Not open to students with prior credit in Bio 161 or equivalent"* (p.66). A student with BIO 161 must fill the cognate with another Biology course with animal emphasis. [G28]
   - Fees charged: PSY 162, 164 (p.157), PSY 220 (p.157), PSY 332, 333 (p.158), PSY 334, 336, 337, 344, 346, 347,
     348 (pp.159), PSY 462 (p.159). **Nearly every upper-level psychology course charges a fee.**
   - College rules: 2.00 minimum GPA in the major *"including all courses in the department of the major, and any
@@ -349,8 +350,11 @@ degree requirement sentences is the *"(culminating experience)"* annotation on 4
 (Alternatives 8-13 are the six two-element subsets of *"KIP 215, 322, 330, HMS 324"* — note that one member of
 that four-item list carries a different prefix, HMS, so a "KIP pair" may contain no KIP course beyond one.)
 
-None of these courses is described in this section; BIO, CHE, CS, KIP and HMS pages are outside it. A planner
-cannot validate their prerequisites or unit values from the Psychology pages.
+Prerequisites, from each course's own department entry: BIO 161 "is open only to first-year students" (p.66); BIO 185
+needs BIO 161; BIO 221 needs BIO 185, with CHE 161 prior or concurrent (p.66); BIO 235 needs BIO 185; BIO 314, 326,
+336 need BIO 221; BIO 316 needs BIO 231, which is not in any pair (pp.67-68); CHE 185 needs CHE 161 (p.73); CS 229
+needs CS 220 (p.85); KIP 215 needs BIO 165, 185 or KIP 161 and is not recommended for first-year students (p.134);
+KIP 322 needs KIP 215; KIP 330 needs junior or senior standing (p.135). All are 1 unit by the p.54 default. [G29]
 
 No `open` or petition language appears in the BS cognate block — unlike the BA, whose cognate is open-ended.
 
@@ -451,9 +455,13 @@ shared. Ambiguity 5 does not: the BS sentence annotates 462 as the culminating e
   (*"students pursuing a BS major will not be allowed to complete two majors"*).
 - **blocking_conditions**: all of the BA's blocking conditions apply unchanged (the PSY 220 / MAT 217
   contradiction in particular), plus:
-  - The cognate pair options carry prerequisites described on pages outside this section (BIO 221 → BIO 235/314/
-    316/326/336 is itself a two-step chain as printed, since the second course is chosen *"one of"* after
-    BIO 221).
+  - BIO 161 is *"open only to first-year students"* (p.66): a student who misses it in the first year cannot meet
+    the BS cognate BIO 161. [G29]
+  - BIO 221 *"Prerequisites: BIO 185. Prerequisite/co-requisite: CHE 161 or equivalent."* (p.66), so the BIO pairs
+    also need CHE 161, an extra course. BIO 316 needs BIO 231 (p.67), another extra course. [G29]
+  - CS 229 needs CS 220 (p.85), satisfied inside the CS pair. KIP 322 needs KIP 215 (p.135), so KIP 322 + KIP 330
+    and KIP 322 + HMS 324 each need KIP 215 as an extra course; KIP 215 needs BIO 165, 185 or KIP 161 (p.134)
+    (BIO 185 is already required). KIP 330 needs junior or senior standing (p.135). [G29]
   - College rule, p.8: *"Due to the elevated number of major requirements, students pursuing a BS major will not
     be allowed to complete two majors."* A BS psychology student may still declare up to two minors (p.12).
   - College rule, p.8, dual BA/BS: *"Students wishing to pursue dual degrees... must be admitted to both programs
@@ -477,9 +485,8 @@ shared. Ambiguity 5 does not: the BS sentence annotates 462 as the culminating e
    contradiction with PSY 220's prerequisite, PSY 332's hidden PSY 243 requirement, PSY 336's unsupported HS
    claim, PSY 348's unsupported HW claim, the undefined "other research methods course", PSY 202's exclusion,
    PSY 234/344 duplication, the PSY 250/COM 250 cross-listing, and the fractional-unit electives.
-5. **The BS cognate list reaches into five other departments** (BIO, CHE, CS, KIP, HMS). A planner must resolve
-   sixteen outside courses' prerequisites and offerings before it can say a BS plan is feasible, and none of that
-   information is on pages 156-160.
+5. **The BS cognate list reaches into five other departments** (BIO, CHE, CS, KIP, HMS). Their prerequisites are
+   printed in those departments' entries (pp.66-68, 73, 85, 134-135) and listed under blocking_conditions. [G29]
 6. **Formatting defect**: p.156 reads *"Major - Bachelor of Science:Psychology courses"* with no space after the
    colon, which will break a parser that splits the degree label from the course list on ": ".
 
@@ -640,6 +647,7 @@ Taken from each course's own catalogue entry, in whatever department prints it (
 | BIO 165 | Not open to students with prior credit in Bio 161 or equivalent. | 1 unit (default, p.54) | 66 |
 | BIO 185 | Prerequisite: BIO 161. | 1 unit (default, p.54) | 66 |
 | BIO 221 | Prerequisites: BIO 185. Prerequisite/co-requisite: CHE 161 or equivalent. | 1 unit (default, p.54) | 66 |
+| BIO 231 | Prerequisite: BIO 185. | 1 unit (default, p.54) | 67 |
 | BIO 235 | Prerequisite: BIO 185. | 1 unit (default, p.54) | 67 |
 | BIO 314 | Prerequisite: BIO 221. | 1 unit (default, p.54) | 67 |
 | BIO 316 | Prerequisite: BIO 231. | 1 unit (default, p.54) | 67 |

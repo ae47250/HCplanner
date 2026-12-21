@@ -38,7 +38,7 @@ major-BA
 ### requirements
 
 1. `1 of: BIO 161, BIO 165` — unit_value 1 — status **exact**. (p.172)
-2. `all of: ECO 224, ENV 265, GEO 235, SJ 161` — unit_value 4 — status **external**. (p.172) Marked external, not exact, because SJ 161 carries "Prerequisite: permission of instructor" (p.167, Social Justice section) — the catalogue does not resolve who gets in. The other three are unconditioned so far as this section shows, but none of their descriptions appears here.
+2. `all of: ECO 224, ENV 265, GEO 235, SJ 161` — unit_value 4 — status **external**. (p.172) Marked external, not exact, because SJ 161 carries "Prerequisite: permission of instructor" (p.167, Social Justice section) — the catalogue does not resolve who gets in. ECO 224 and ENV 265 print no prerequisite (pp.90, 110). GEO 235 is "Not open to students with prior credit in GEO 236" (p.116). [G33]
 3. `1 of: MAT 217, PLS 239, PSY 217, BIO 462` — unit_value 1 — status **exact**. (p.172) The catalogue gives this list no category name; by its membership it is a quantitative-methods/statistics requirement, but the catalogue does not say so.
 4. `1 of: SUST 457, SUST 471` — unit_value 1 — status **unnamed**. (p.172) Designated "(Culminating Experience)". Marked unnamed because the SUST prefix has **no course descriptions anywhere in this section** — neither SUST 457 nor SUST 471 is described, so their content, prerequisites, unit value and availability are unstated. (By p.54 any department may offer 471 Senior Thesis; 457 follows the catalogue's internship numbering, but this section never says so for SUST.)
 5. `4 of: <electives list, from at least two different disciplines>` — unit_value 4 — status **ambiguous**. (pp.172–173) Closed list of 22 courses plus an open SAAC petition. The discipline-spread condition is what makes this ambiguous — see `ambiguities` reading set A.
@@ -50,8 +50,8 @@ Sum of unit values for lines 1–6: **11**. With line 7: **12 or 13**.
 ### alternatives
 
 **Line 1 — introductory biology (choose 1 of 2):**
-1. BIO 161
-2. BIO 165
+1. BIO 161 — "open only to first-year students" (p.66) [G33]
+2. BIO 165 — "Not open to students with prior credit in Bio 161 or equivalent" (p.66) [G33]
 
 **Line 2 — ECO 224, ENV 265, GEO 235, SJ 161:** no alternatives. All four required outright.
 
@@ -59,7 +59,7 @@ Sum of unit values for lines 1–6: **11**. With line 7: **12 or 13**.
 1. MAT 217
 2. PLS 239
 3. PSY 217
-4. BIO 462
+4. BIO 462 — "Prerequisite: Biology major and senior standing." (p.68), so open only to students who are also Biology majors [G33]
 
 **Line 4 — culminating experience (choose 1 of 2):**
 1. SUST 457
@@ -81,7 +81,7 @@ Sum of unit values for lines 1–6: **11**. With line 7: **12 or 13**.
 13. PLS 213 Introduction to Public Policy (p.172)
 14. PLS 321 Natural Resources Policy (p.172)
 15. PLS 359 Social Movements (p.172)
-16. SOC 217 Social Problems (p.173)
+16. SOC 217 Social Problems (p.173) — **title mismatch:** the Sociology listing's SOC 217 is "Deviance and Social Control", "Prerequisites: SOC 164." (p.161). Whether that course is the "Social Problems" elective meant here is a department question; a planner should show the code with both titles and the SOC 164 prerequisite. [G32]
 17. SOC 231 Sociology of Food (p.173)
 18. SOC 235 / THS 235 Confronting Addiction in Indiana (p.173) — cross-listed, written as "SOC 235/THS 235"
 19. SOC 236 / THS 236 Social Justice in the Internet Age (p.173) — cross-listed, written as "SOC236/THS 236"
@@ -208,7 +208,9 @@ The catalogue does **not** count these outside the major total — "Total of 12-
 4. SUST 457 / SUST 471: no prerequisite stated because no description exists. If SUST 471 follows the catalogue's general rule for Senior Thesis courses (p.54) and the pattern of every other 471 in the assigned sections, it will require senior standing — but this section does not say so, and a planner must not assert it.
 5. Double-major constraint with Environmental Science: "at least seven uniquely different, full credit courses (not including the culminating experience) in both majors, and the courses do not overlap with a concentration of electives within the Sustainability Studies major (e.g., a student cannot use a concentration of electives from the Biology major within their Sustainability Studies major and major in the Environmental Biology track)" (p.172). Note this is **stricter** than the college rule at p.12 ("At least 7 courses for a major... must be unique"), because it excludes the culminating experience from the count and additionally bars elective concentrations from overlapping.
 6. College-level: 2.0 minimum GPA in the major including required cognates, no more than two D-range grades counted toward the major, at least 50 percent of major courses taken at Hanover (p.8).
-7. No alternate-year offering is stated for any course in this section. (Several of the elective courses are described in other sections, which this document does not reach; a planner relying only on this section will miss any alternate-year restriction on BIO 312, GEO 336, SOC 338 etc.)
+7. No alternate-year offering is stated in this section, but the courses' own entries add limits (pp.66-68, 89, 116-117, 127, 154-156, 161-162): HIS 225 and PLS 321 alternate years; PLS 359 alternate Fall Terms; GEO 335 Fall Term alternate years. [G33]
+8. Limits on required and option courses, from their own entries: BIO 161 "is open only to first-year students" (p.66); BIO 165 is "Not open to students with prior credit in Bio 161 or equivalent" (p.66); BIO 462 "Prerequisite: Biology major and senior standing." (p.68), so a student who is not a Biology major cannot use it at line 3; GEO 235 is "Not open to students with prior credit in GEO 236" (p.116). [G33]
+9. Elective prerequisites, from their own entries: BIO 225 needs BIO 161 or BIO 165; BIO 227 and BIO 234 need BIO 161 (pp.66-67); ECO 221 needs ECO 113, 114 or 161 (p.89); PLS 213 needs a 100-level PLS course other than PLS 160 (p.154); SOC 217, SOC 231 and SOC 238 need SOC 164 (pp.161-162); SOC 235/236 need sophomore standing (p.161). [G33]
 
 ### notes_for_reviewer
 
@@ -248,6 +250,7 @@ Taken from each course's own catalogue entry, in whatever department prints it (
 | ENV 265 | none printed | 1 unit (default, p.54) | 110 |
 | GEO 222 | Not open to students with credit in GEO 221. | 1 unit (default, p.54) | 116 |
 | GEO 235 | Not open to students with prior credit in GEO 236. | 1 unit (default, p.54) | 116 |
+| GEO 236 | no course entry in the 2026-27 catalogue | | |
 | GEO 334 | no course entry in the 2026-27 catalogue | | |
 | GEO 335 | Prerequisite: a 16X course. Not open to students with credit in GEO 334. Offered Fall Term alternate years. | 1 unit (default, p.54) | 117 |
 | GEO 336 | no course entry in the 2026-27 catalogue | | |
@@ -266,7 +269,7 @@ Taken from each course's own catalogue entry, in whatever department prints it (
 | SOC 231 | Prerequisite: SOC 164. | 1 unit (default, p.54) | 161 |
 | SOC 235 | Prerequisite: Sophomore standing. Identical to THS 235. | 1 unit (default, p.54) | 161 |
 | SOC 236 | Prerequisite: Sophomore standing. Identical to THS 236. | 1 unit (default, p.54) | 161 |
-| SOC 238 | none printed | 1 unit (default, p.54) | 162 |
+| SOC 238 | Pre-requisite: SOC 164. | 1 unit (default, p.54) | 162 |
 | SOC 338 | Prerequisites: SOC 164. | 1 unit (default, p.54) | 162 |
 | THS 235 | Prerequisite: Sophomore standing. Identical to SOC 235. | 1 unit (default, p.54) | 180 |
 | THS 236 | Prerequisite: Sophomore standing. Identical to SOC 236. | 1 unit (default, p.54) | 180 |

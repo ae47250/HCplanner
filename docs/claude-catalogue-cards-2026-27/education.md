@@ -55,7 +55,7 @@ major-BA
 11. `1 of: PSY 244, PSY 247` — unit_value 1 — status **exact**
 12. `all of: HF 101, HF 105` — unit_value 1.0 (HF 101 ".5 credit", HF 105 "0.50 unit", p. 124) — status **exact** [D10]
 13. `1 of: BIO 165, BIO 161` — unit_value 1 — status **exact**
-14. `1 of: HIS 225, HIS 226, HIS 227, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337, or other U.S. history course by petition` — unit_value 1 — status **external** (the petition branch is open-ended) — cognate, counted outside the stated 15
+14. `1 of: HIS 225, HIS 226, HIS 229, HIS 230, HIS 231, HIS 234, HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337, or other U.S. history course by petition` (the list also prints HIS 227, but the History section has no HIS 227 course, so it cannot be planned) [G11] — unit_value 1 — status **external** (the petition branch is open-ended) — cognate, counted outside the stated 15
 15. `external: admission to the Educator Preparation Program before the major may be declared` — unit_value 0 — status **external**
 16. `all of: a declared minor in an approved liberal arts area, 5-6 courses` — unit_value 5-6 — status **ambiguous/external** (see A3)
 
@@ -65,8 +65,8 @@ major-BA
 
 **Line 13 — 2 alternatives:** BIO 165 Concepts of Biology; BIO 161 Ecology and Evolution. Note the catalogue writes the pair as "BIO 165 or BIO 161", the less common ordering.
 
-**Line 14 (cognate) — 13 named alternatives plus one open branch, fully expanded:**
-- HIS 225, HIS 226, HIS 227, HIS 229, HIS 230, HIS 231, HIS 234 (200 level)
+**Line 14 (cognate) — 12 takeable named alternatives plus one open branch, fully expanded:** [G11]
+- HIS 225, HIS 226, HIS 229, HIS 230, HIS 231, HIS 234 (200 level). HIS 227 is printed in the list but has no course entry in the History section (which runs 223, 224, 225, 226, 229, 230, 231, 232, 234), so a planner must not offer it. [G11]
 - HIS 330, HIS 333, HIS 334, HIS 335, HIS 336, HIS 337 (300 level)
 - **Type `open`: "or other U.S. history courses by petition" (p. 93).** Recorded explicitly as an open-ended alternative. Note the list skips HIS 228, HIS 232 and HIS 233 — a planner must not fill the gaps by inference.
 
@@ -281,6 +281,7 @@ MAT 212 and EDU 213 are mathematics-content courses required for licensure and c
 - "Programs with up to 5.25 course units during the Fall or Winter Terms ... will be accepted with the approval of the student's advisor" and "Programs in excess of 4.50 units during the Fall ... will be subject to additional tuition charges" (p. 14) — EDU 456 alone is 4 units, and EDU 403 must be taken "in conjunction with" it (p. 98), giving 4.5 units in that term, at the threshold for extra tuition.
 - EDU 310 "Admission to teacher education program required" (p. 96).
 - EDU 213 prereq "Mat 212" (p. 95) — a two-term sequence.
+- MAT 212 prereq EDU 221: its entry prints ": EDU 221 ... Prerequisite" with the word displaced (p. 139). Plan EDU 221 before MAT 212, so the K-6 chain is EDU 221 → MAT 212 → EDU 213. [G12]
 - Decision Point 2 must be passed before a student-teaching assignment is approved (p. 93): "resulting in approval for a student teaching assignment EDU 455, 456, 458, or 459".
 - Post-graduation: "licensing applications must be coded and approved by a Hanover College Licensing Advisor **following graduation** ... including CPR certification, Suicide Prevention Training certification" (p. 94) — the licence is not conferred by the degree.
 - Out-of-state: "Indiana shares license reciprocity with most states but students from outside Indiana should discuss what this means for licensure in their state with our licensing advisors early" (p. 94).
@@ -326,7 +327,7 @@ major-BA
 7. `all of: EDU 461` — unit_value 1 — status **exact** (culminating experience)
 8. `all of: PSY 111` — unit_value 1 — status **exact** — cognate
 9. `1 of: PSY 244, PSY 247` — unit_value 1 — status **exact** — cognate
-10. `all of: a second major in an approved liberal arts teaching content area` — unit_value 10-19.5 — status **external/unnamed** (see A8)
+10. `all of: a second major in an approved liberal arts teaching content area` — unit_value 10-19.5 — status **exact list** (the approved majors are named on p. 194; see A8) [G13]
 11. `external: admission to the Educator Preparation Program prior to declaring the major` — unit_value 0 — status **external**
 
 ### alternatives
@@ -345,7 +346,8 @@ major-BA
 
 **Line 9 — 2 alternatives:** PSY 244; PSY 247. **Note p. 92's certification paragraph names only "PSY 111, PSY 244"** — no 247 option. See note 2.
 
-**Line 10 — the catalogue gives a list, but it is not a list of majors.** "Programs leading to secondary teacher certification include: Biology, Chemistry, Earth/Space Science, English, Mathematics, Physics, Psychology, Social Studies, Historical Perspectives, Government, Economics, and Sociology." (p. 93) — 12 entries, fully enumerated, but see Ambiguity A8. Page 92 also says "A list of approved majors and supporting areas for programs leading to Secondary Education certification is available **later in this catalog**" — a forward reference to text not in this section. Type `open` by reference.
+**Line 10 — the catalogue gives a list, but it is not a list of majors.** "Programs leading to secondary teacher certification include: Biology, Chemistry, Earth/Space Science, English, Mathematics, Physics, Psychology, Social Studies, Historical Perspectives, Government, Economics, and Sociology." (p. 93) — 12 entries, fully enumerated, but see Ambiguity A8. Page 92 also says "A list of approved majors and supporting areas for programs leading to Secondary Education certification is available **later in this catalog**". That list is on p. 194: "an approved teaching major (visual arts, theatre, mathematics, biology, chemistry, physics, English, French, German, Latin, Spanish, history, political science, health and movement studies, economics, sociology, psychology)" — 17 declarable majors. This is the list a planner uses for line 10. [G13]
+- **Mathematics:** "Candidates for secondary teaching certification in Mathematics must include MAT 339." (Mathematics section, p. 138) — a math content major for certification is the Mathematics major plus MAT 339. [G14]
 
 ### ambiguities
 
@@ -355,13 +357,13 @@ major-BA
 - **Judged correct: Reading 1.** The decisive words are the shared title stem "**Secondary Methods**" across 332-338 and the shared prerequisite EDU 315.
 - **Department question (checked Dec 21, 2026):** Which EDU 33X methods course does each certification area take, especially Psychology, Economics, Sociology, Government and Historical Perspectives? Evidence: Secondary major: "315; 33X; 403; 461" (p.93); methods courses EDU 332 Art, 333 Language Arts, 334 World Languages, 335 Mathematics, 336 Phys Edu & Health, 337 Science, 338 Social Studies (p.97) [Q026]
 
-**A8 — Four of the twelve "programs leading to secondary teacher certification" are not majors.**
+**A8 — Four of the twelve "programs leading to secondary teacher certification" are not majors; the approved majors are listed on p. 194.** [G13]
 - The list (p. 93) includes **Earth/Space Science, Social Studies, Historical Perspectives, Government**. The catalogue's list of majors (p. 9) contains none of these. It contains biology, chemistry, English, mathematics, physics, psychology, economics, sociology and history — but not "Earth/Space Science", "Social Studies", "Historical Perspectives" or "Government".
 - Reading 1: these four are **licensure areas**, not majors, satisfied by a combination of courses from several departments — which is what p. 92 means by "approved majors **and supporting areas**". On this reading "A dual major in a liberal arts teaching content is required" (p. 93) is satisfied by a different major, and the licensure area is layered on top.
 - Reading 2: they are informal names for existing majors — "Historical Perspectives" for history, "Government" for political science, "Earth/Space Science" for geology, "Social Studies" for an interdisciplinary cluster.
 - Reading 3: the list is simply out of date.
 - **Judged correct: Reading 1**, because p. 92 distinguishes "approved **majors** and **supporting areas**" and the sentence that introduces the list says "**Programs** leading to secondary teacher certification", not "majors".
-- **Department question (checked Dec 21, 2026):** Which declarable majors lead to the Earth/Space Science, Social Studies, Historical Perspectives and Government certification areas? The catalogue promises a list "later in this catalog", but it does not appear in the Education section. Evidence: "Programs leading to secondary teacher certification include: ... Earth/Space Science, ... Social Studies, Historical Perspectives, Government" (p.93); "A list of approved majors and supporting areas ... is available later in this catalog." (p.92) [Q027]
+- **Settled by the catalogue:** the list promised "later in this catalog" is on p. 194: "an approved teaching major (visual arts, theatre, mathematics, biology, chemistry, physics, English, French, German, Latin, Spanish, history, political science, health and movement studies, economics, sociology, psychology)". Plan from that list of 17 majors; the p. 93 list of 12 names licensure areas (Government = political science, Historical Perspectives = history). Earth/Space Science and Social Studies have no matching approved major on p. 194. Evidence: p.93 list; p.92 "available later in this catalog"; p.194 list. [Q027] [G13]
 
 **A9 — Which courses does certification add, and which does the major already contain?**
 - Page 92: certification requires "an approved program content area major, plus the Secondary Education major, along with certification requirements, including **PSY 111, PSY 244**, and the elective **EDU 312** ..., as well as either **EDU 455** ... or **EDU 459** ..., as well as **EDU 226, 252, 255, 461 and EDU 499**."
@@ -434,13 +436,14 @@ A planner must also apply the hard rule that **a BS content major is impossible 
 - **"students pursuing a BS major will not be allowed to complete two majors" (p. 8)** — see note 1.
 - "A limit of two majors may be selected." (p. 8) — Secondary Education plus the content major uses both slots; **no third major and no self-designed major is possible.**
 - 2.00 college minimum superseded by Decision Point 2's 3.0 major GPA (p. 93).
+- Content major must be one of the 17 approved teaching majors on p. 194. [G13] A Mathematics content major must include MAT 339 (p. 138). [G14]
 
 ### notes_for_reviewer
 
 1. **Secondary Education cannot be paired with a Bachelor of Science content major.** The major requires "A dual major in a liberal arts teaching content" (p. 93); p. 8 says "Due to the elevated number of major requirements, students pursuing a BS major will not be allowed to complete two majors." Several of the twelve listed certification areas — Biology, Chemistry, Physics — are departments that offer BS degrees. **A planner must force the BA variant of the content major, or refuse the combination.** This is the most consequential cross-page interaction in the Education section.
 2. **Pages 92 and 93 give different certification requirements.** Page 92 adds **EDU 499** and offers **EDU 459** as an alternative to EDU 455; page 93 names only EDU 312 and EDU 455. Page 92 also names PSY 244 without the PSY 247 alternative the major allows. See Ambiguity A9.
 3. **"33X" is a wildcard** and the catalogue never maps content areas to methods courses. See Ambiguity A7.
-4. **Four of the twelve certification areas are not declarable majors** (Earth/Space Science, Social Studies, Historical Perspectives, Government). See Ambiguity A8.
+4. **Four of the twelve certification areas are not declarable majors** (Earth/Space Science, Social Studies, Historical Perspectives, Government). The approved majors themselves are listed on p. 194 (17 majors); use that list. See Ambiguity A8. [G13]
 5. **EDU 334's description is wrong.** "EDU 334 Secondary Methods: World Languages - This course focuses on one of the foundational components of reading - the development of word recognition skills. Addresses word recognition and decoding aspects with an emphasis on word recognition skills, including phonological awareness, phonemic awareness, and phonics (decoding and encoding)." (p. 97) — this is **verbatim the description of EDU 341 Phonics and Phonological Awareness** (p. 97). The World Languages methods course has no real description, and its prerequisite differs from its six siblings. A planner cannot tell a student what EDU 334 teaches.
 6. **EDU 338 Secondary Methods: Social Studies exists (p. 98) but is absent from the Core "S" list (p. 44)**, unlike 332-337. Since the S requirement is one unit and the major has several other S courses, nothing breaks — but a planner reporting "this methods course satisfies S" would be wrong for 338.
 7. **EDU 403's co-requisite on student teaching** blocks any non-certifying Secondary Education major, exactly as in Elementary Education. Given that the major also requires a dual content major and admission to the EPP, a non-certifying Secondary Education major is probably not a real pathway — but the catalogue defines the major separately from certification and does not say so.
@@ -470,7 +473,7 @@ certificate
 2. `all of: an approved content-area major` — unit_value 10-19.5 — status **external/unnamed**
 3. `all of: EDU 312` — unit_value 1 — status **exact**
 4. `1 of: EDU 455, EDU 459` — unit_value 4 — status **ambiguous** (p. 92 allows both; p. 93 names only EDU 455 for 5-12 — see Program 3 Ambiguity A9)
-5. `all of: EDU 499` — unit_value unknown — status **ambiguous** (named on p. 92 only; no unit value stated anywhere, p. 98)
+5. `all of: EDU 499` — unit_value 1 (no value printed, so the catalogue default applies: "Unless otherwise stated, courses listed carry one unit of credit", p. 54) — status **ambiguous** (named on p. 92 only) [G15]
 6. `external: admission to the EPP; Decision Points 1-3; Praxis Core; Praxis content exams; Praxis pedagogy exam; CPR certification; Suicide Prevention Training; LVIS application` — unit_value 0 — status **external**
 
 ### alternatives
@@ -480,13 +483,13 @@ certificate
 - b. EDU 459 Student Teaching: P-12 Environment — 4 units, Pass/Fail, fourteen weeks (p. 98); p. 93 assigns this to the P-12 pathway (Program 5) rather than 5-12
 - If the Teaching Diverse Learners route is taken, **EDU 458 replaces both**: "Integrated student teaching (EDU 458) ... replaces EDU 455, 456, and 459 for the Mild Interventions candidate." (p. 92)
 
-**Line 5 — no alternatives.** EDU 499 Major Comprehensive Evaluation (p. 98) has a title and the gloss "Major Comprehensive Exams" and nothing else: no unit value, no prerequisite, no description.
+**Line 5 — no alternatives.** EDU 499 Major Comprehensive Evaluation (p. 98) has a title and the gloss "Major Comprehensive Exams" and no prerequisite or description; with no unit printed it carries 1 unit by default (p. 54). [G15]
 
 ### ambiguities
 See Program 3, Ambiguity A9 — the whole of this program's content is the disputed text. Restated as the two readings that matter for a plan:
-- **Reading 1:** certification adds EDU 312 (1) + EDU 455 or 459 (4) + EDU 499 (0 to 1) = **5 to 6 units** on top of the 13-unit major, with PSY 111, PSY 244, EDU 226, 252, 255 and 461 already inside the major.
+- **Reading 1:** certification adds EDU 312 (1) + EDU 455 or 459 (4) + EDU 499 (1, by default, p. 54) = **6 units** on top of the 13-unit major, [G15] with PSY 111, PSY 244, EDU 226, 252, 255 and 461 already inside the major.
 - **Reading 2:** p. 93 governs and certification adds EDU 312 (1) + EDU 455 (4) = **5 units**, with no EDU 499.
-- **Judged correct: Reading 1 with EDU 499 included**, because EDU 499 appears in no other requirement list and would otherwise be a course with no purpose. Its unit value is unstated, so its cost cannot be given.
+- **Judged correct: Reading 1 with EDU 499 included**, because EDU 499 appears in no other requirement list and would otherwise be a course with no purpose. It costs 1 unit (catalogue default, p. 54). [G15]
 - **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** This is the same conflict as Q028. Reading A: EDU 499 is required (p.92). Reading B: it is not (p.93). EDU 499's unit value is not stated. Evidence: p.92: "as well as EDU 226, 252, 255, 461 and EDU 499."; p.93: "the electives EDU 312 ... and EDU 455 ... will also be required."; "EDU 499 Major Comprehensive Evaluation - Major Comprehensive Exams" (p.98) [Q029]
 
 ### expected_planner_output
@@ -499,14 +502,14 @@ See Program 3, Ambiguity A9 — the whole of this program's content is the dispu
 | 2 | approved content-area major | 10-19.5 (shareable, see below) |
 | 3 | EDU 312 | 1 |
 | 4 | EDU 455 (or EDU 459) | 4 |
-| 5 | EDU 499 | unknown (0-1) |
-| — | **education-side total** | **18-19** |
+| 5 | EDU 499 | 1 (default, p. 54) [G15] |
+| — | **education-side total** | **19** (18 if p. 93's reading without EDU 499 holds) [G15] |
 
 **catalogue_total**
 None stated.
 
 **derived_total**
-13 + 1 + 4 = **18 units** on the education side, **plus EDU 499** of unknown value, **plus** the content-area major.
+13 + 1 + 4 + 1 (EDU 499) = **19 units** on the education side (18 without EDU 499), **plus** the content-area major. [G15]
 
 **total_matches**
 No comparison possible. Flag as derived.
@@ -519,7 +522,7 @@ PSY 111 and PSY 244/247 are inside the major's 13. The content-area major is not
 - All overlap comes from the underlying major (Program 3) and from the content-area major.
 
 **free_electives**
-35 − 18 = **17 units**, from which the content-area major (10-19.5) must be paid. With p. 11's sharing allowance ("At least 7 courses for a major ... must be unique"), the two majors may overlap substantially, but Secondary Education's EDU courses share nothing with a content major, so **the sharing allowance buys almost nothing here**: the EDU courses and the content courses are disjoint by construction. Realistically **0 to 7 free units**, and **a large content major does not fit**. A planner must warn, not report a number.
+35 − 19 = **16 units** (17 without EDU 499) [G15], from which the content-area major (10-19.5) must be paid. With p. 11's sharing allowance ("At least 7 courses for a major ... must be unique"), the two majors may overlap substantially, but Secondary Education's EDU courses share nothing with a content major, so **the sharing allowance buys almost nothing here**: the EDU courses and the content courses are disjoint by construction. Realistically **0 to 7 free units**, and **a large content major does not fit**. A planner must warn, not report a number.
 
 **blocking_conditions**
 - All Program 3 conditions, plus:
@@ -531,7 +534,7 @@ PSY 111 and PSY 244/247 are inside the major's 13. The content-area major is not
 
 ### notes_for_reviewer
 1. **The two source pages disagree on the course list.** See Program 3 note 2 and Ambiguity A9.
-2. **EDU 499 has no unit value anywhere in the catalogue** (p. 98). Its entry is two phrases: the title and "Major Comprehensive Exams".
+2. **EDU 499 prints no unit value** (p. 98), so it carries 1 unit by the catalogue default (p. 54). Its entry is two phrases: the title and "Major Comprehensive Exams". [G15]
 3. **Content-area Praxis exams must be passed before student teaching** (p. 93), which is earlier than most students expect and is a real scheduling gate.
 4. **A BS content major is barred** (p. 8) — see Program 3 note 1.
 5. **Four units of Pass/Fail student teaching plus a 0.5-unit co-requisite fills a term** and triggers the over-4.50-unit tuition rule (p. 14).
@@ -560,7 +563,7 @@ certificate
 2. `all of: an approved content-area major in one of the four P-12 areas` — unit_value unknown — status **external/unnamed**
 3. `all of: EDU 312` — unit_value 1 — status **exact** (inherited from Secondary certification)
 4. `all of: EDU 459` — unit_value 4 — status **exact** — replaces EDU 455
-5. `all of: EDU 499` — unit_value unknown — status **ambiguous** (inherited; see Program 4)
+5. `all of: EDU 499` — unit_value 1 (default, p. 54) — status **ambiguous** (inherited; see Program 4) [G15]
 6. `external: admission to the EPP; Decision Points 1-3; Praxis exams; CPR; Suicide Prevention; LVIS` — unit_value 0 — status **external**
 
 ### alternatives
@@ -602,14 +605,14 @@ certificate
 | 2 | content-area major in Visual Arts / PE & Health / Theatre Arts / World Languages | unknown |
 | 3 | EDU 312 | 1 |
 | 4 | EDU 459 | 4 |
-| 5 | EDU 499 | unknown |
-| — | **education-side total** | **18** + EDU 499 |
+| 5 | EDU 499 | 1 (default, p. 54) [G15] |
+| — | **education-side total** | **19** (18 without EDU 499) [G15] |
 
 **catalogue_total**
 None stated.
 
 **derived_total**
-**18 units** on the education side, plus EDU 499 of unknown value, plus the content major.
+**19 units** on the education side including EDU 499 at 1 unit (18 without it), plus the content major. [G15]
 
 **total_matches**
 No comparison possible. Identical in size to the 5-12 pathway (Program 4) because EDU 459 and EDU 455 are both 4 units.
@@ -623,7 +626,7 @@ As Program 3: PSY 111 and PSY 244/247 inside the 13.
 - A World Languages candidate's content major will discharge the WL Core requirement (2 units in the same language, p. 41) as a by-product.
 
 **free_electives**
-35 − 18 = **17 units** before the content major. Same arithmetic as Program 4; same warning. A Theatre Arts or Visual Arts content major is typically large, so the fit is tight.
+35 − 19 = **16 units** (17 without EDU 499) before the content major. [G15] Same arithmetic as Program 4; same warning. A Theatre Arts or Visual Arts content major is typically large, so the fit is tight.
 
 **blocking_conditions**
 - All Program 3 and Program 4 conditions.
@@ -634,7 +637,7 @@ As Program 3: PSY 111 and PSY 244/247 inside the 13.
 1. **No major is named "Visual Arts", "Theatre Arts", "Physical Education & Health" or "World Languages."** See Ambiguity A10. A planner must map these by hand.
 2. **There is no secondary methods course for Theatre** among EDU 332-338 (pp. 97-98), yet Theatre Arts is one of the four P-12 areas. The "33X" requirement (Program 3, line 5) cannot be satisfied in the obvious way by a Theatre candidate.
 3. **The four areas are enumerated four times** — pp. 91, 92, 93 and in EDU 459's own description (p. 98) — with inconsistent wording each time.
-4. **EDU 499 is inherited from the Secondary certification text** and has no stated unit value.
+4. **EDU 499 is inherited from the Secondary certification text** and carries 1 unit by the catalogue default (p. 54). [G15]
 5. **This pathway is identical in size to the 5-12 pathway**; the only difference stated is the student-teaching course (p. 92). A planner can share one model between Programs 4 and 5 with a single substitution.
 
 ---
@@ -705,7 +708,7 @@ certificate
 | 3 | base preparation (Program 1, 3, or 5) | 16.5-18 |
 | 4 | content-area major (p. 91) | unknown |
 | 5 | science of reading courses + literacy endorsement, Secondary candidates only | **unknown — unnamed** |
-| — | **net add-on to a Secondary base** | **2.0 units** (EDU 206, 207, 254, 256; 252 and 255 already required) **plus line 5** |
+| — | **net add-on to a Secondary base** | **3.0 units** (EDU 206 0.5 + 207 0.5 + 254 1 + 256 1; 252 and 255 already required) **plus line 5** [G17] |
 | — | **net add-on to an Elementary base** | **5.0 units** (all six) **minus** the 5-6 course minor it replaces | [D11]
 
 **catalogue_total**
@@ -727,7 +730,7 @@ None named. All six courses carry the EDU prefix. **The content-area major requi
 
 **free_electives**
 For an **Elementary** base: the program **replaces** the required 5-6 course minor (p. 91: "This program waives the requirement of a minor for Elementary Education majors"), so its net effect is 0 to +1 unit (5-6 minor courses out, 5.0 units in). [D11]
-For a **Secondary** base: it **adds** 2.0 net units plus an unknown science-of-reading cost, so free electives **fall by at least 2**.
+For a **Secondary** base: it **adds** 3.0 net units plus an unknown science-of-reading cost, so free electives **fall by at least 3**. [G17]
 Both figures are upper bounds, since the base pathway's own feasibility is already tight (Programs 2, 4, 5).
 
 **blocking_conditions**
@@ -817,18 +820,18 @@ track
 | 4 | one of EDU 332-338 | 1 |
 | 5 | PSY 111 | 1 |
 | 6 | PSY 244 | 1 |
-| 7 | EDU 206 (0.5), 207 (0.5), 252, 254, 255, 256 | 4.0 |
+| 7 | EDU 206 (0.5), 207 (0.5), 252, 254, 255, 256 | 5.0 [G16] |
 | 8 | EDU 458 | 4 |
-| — | **total** | **15.5** |
+| — | **total** | **16.5** [G16] |
 | 9 | content-area major (outside) | unknown |
 
-Under Reading 2 (addendum to the Secondary major, the supported reading), add EDU 226 (1), EDU 241 (1), EDU 403 (0.5) and EDU 461 (1) = **18.5 units**. [D12]
+Under Reading 2 (addendum to the Secondary major, the supported reading), add EDU 226 (1), EDU 241 (1), EDU 403 (0.5) and EDU 461 (1) = **19.5 units**. [D12] [G16]
 
 **catalogue_total**
 **None stated.** Like the Engineering BS, this program gives no total.
 
 **derived_total**
-**18.5 units** under Reading 2 (supported); 15.5 units under Reading 1. [D12]
+**19.5 units** under Reading 2 (supported); 16.5 units under Reading 1. [D12] [G16]
 
 **total_matches**
 No comparison possible. **The 3.0-unit spread between the two readings is the largest unresolved quantity in the Education section.**
@@ -847,7 +850,7 @@ PSY 111 and PSY 244 — 2 units, not labelled cognates here (unlike the Secondar
 - Under Reading 1 the pathway supplies both HS units (EDU 221 + PSY 111), W2, and S — and **nothing** toward LA (2), PP, RP, WL (2), SM/SL (3), W1, CP, QL or HW: about eleven units, to be met by the content major and electives.
 
 **free_electives**
-35 − 18.5 = **16.5 units** under Reading 2 (supported); 19.5 under Reading 1. [D12] Both are **upper bounds before the content-area major**, which is required and unquantified. With a typical 11-13 unit content major, free electives fall to **3.5-8.5 units** against roughly eleven units of uncovered Core. **Likely does not fit in 35 units** without Core double-counting.
+35 − 19.5 = **15.5 units** under Reading 2 (supported); 18.5 under Reading 1. [D12] [G16] Both are **upper bounds before the content-area major**, which is required and unquantified. With a typical 11-13 unit content major, free electives fall to **2.5-7.5 units** [G16] against roughly eleven units of uncovered Core. **Likely does not fit in 35 units** without Core double-counting.
 
 **blocking_conditions**
 - Admission to the EPP required (p. 93).
@@ -1202,6 +1205,7 @@ Taken from each course's own catalogue entry, in whatever department prints it (
 | HIS 337 | Offered alternate years. | 1 unit (default, p.54) | 130 |
 | MAT 212 | Prerequisite Partially satisfies the SM Knowledge in the Hanover Core. | 1 unit (default, p.54) | 139 |
 | MAT 213 | no course entry in the 2026-27 catalogue | | |
+| MAT 339 | Prerequisite: 121. | 1 unit (default, p.54) | 140 |
 | PLS 161 | none printed | 1 unit (default, p.54) | 153 |
 | PLS 213 | Prerequisite: a 100-level Political Science course except Pls 160. | 1 unit (default, p.54) | 154 |
 | PSY 111 | none printed | 1 unit (default, p.54) | 157 |

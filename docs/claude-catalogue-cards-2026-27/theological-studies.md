@@ -43,7 +43,7 @@ major-BA
 3. `1 of: THS 222, THS 229, THS 237, THS 322, THS 326, THS 327` — ethics — unit_value 1 — status **external**. (p.177) Marked external rather than exact because **THS 322 does not exist in the catalogue** — no course description for it appears anywhere in this section, and the number closest to it, THS 321, is not listed in any area. See `notes_for_reviewer` item 1.
 4. `1 of: THS 239, THS 331, THS 332` — historical theology — unit_value 1 — status **exact**. (p.177)
 5. `all of: THS 412` — unit_value 1 — status **exact**. (p.177) Designated "(culminating experience)", which discharges the college requirement at p.8.
-6. `4 units from THS` — filter: courses other than those used for lines 1–5; no more than two of the whole major's nine at the 100 level — unit_value 4 — status **ambiguous**. (p.177) See `ambiguities` reading sets A and B.
+6. `4 units from THS` — filter: courses other than those used for lines 1–5; **one of the four must be THS 471 Senior Thesis** ("Required of majors", p.182) [G34]; no more than two of the whole major's nine at the 100 level — unit_value 4 — status **ambiguous**. (p.177) See `ambiguities` reading sets A and B.
 7. `1 of: <Special Topics designated for an area>` — unit_value 0 (an alternative route into lines 1–4, not an extra unit) — status **open**. (p.177) "From year to year, selected Special Topics courses (260, 360) may be designated as fulfilling specific area requirements".
 
 Sum of unit values for lines 1–6: **9**.
@@ -75,7 +75,7 @@ Sum of unit values for lines 1–6: **9**.
 2. THS 331 Religion in America (p.181)
 3. THS 332 History of Christianity (p.181)
 
-**Line 5 — THS 412:** no alternative. Required outright. Note the catalogue does **not** offer THS 471 Senior Thesis as an alternative culminating experience, even though THS 471 is "Required of majors" (p.182) — see `notes_for_reviewer` item 2.
+**Line 5 — THS 412:** no alternative. Required outright. THS 471 Senior Thesis is not an alternative to THS 412; it is required in addition, inside the four "others" of line 6 ("Required of majors", p.182). [G34]
 
 **Line 6 — "any four others".** Every THS course not consumed by lines 1–5. Fully enumerated:
 
@@ -156,11 +156,12 @@ Sum of unit values for lines 1–6: **9**.
 | 3 | one of THS 222 / 229 / 237 / [322] / 326 / 327 (ethics) | 1 | 200–300 |
 | 4 | one of THS 239 / 331 / 332 (historical theology) | 1 | 200–300 |
 | 5 | THS 412 (culminating experience) | 1 | 400 |
-| 6–9 | any four other THS courses | 4 | any; at most two at 100 level |
+| 6 | THS 471 Senior Thesis (required of majors, p.182) [G34] | 1 | 400 |
+| 7–9 | any three other THS courses [G34] | 3 | any; at most two at 100 level |
 
 **catalogue_total:** "Total of 9 courses (9 course units)." (p.177)
 
-**derived_total:** 9 units (1 + 1 + 1 + 1 + 1 + 4).
+**derived_total:** 9 units (1 + 1 + 1 + 1 + 1 + 4, the four including THS 471). [G34]
 
 **total_matches:** Yes, under reading B2 — 1 + 1 + 1 + 1 + 1 + 4 = 9 = the stated 9 courses and 9 course units. **Under reading B1 the total is 8.5**, half a unit short, if THS 307 is used. This is the only program in my assigned sections where the catalogue states both a course count and a unit count and they agree; that parenthetical is what settles the half-unit question.
 
@@ -189,6 +190,7 @@ Consequences a planner must surface:
 
 **blocking_conditions:**
 1. THS 412 — "Prerequisite: senior standing." (p.182) Senior year only. It is the culminating experience, so the major cannot be completed early.
+1a. THS 471 Senior Thesis is required of majors (p.182); a plan without it is incomplete. No prerequisite is printed. [G34]
 2. THS 326 — "One previous THS course and sophomore standing." (p.181) Not available in the first year. This matters because THS 326 is one of only five usable ethics options.
 3. THS 235 and THS 236 — "Prerequisite: Sophomore standing." (p.180) Not available in the first year.
 4. **Offered alternate years:** THS 325 Contemporary Theology (p.181). THS 325 is one of only four contemporary-theology options, and it is also the only one of the four that carries no Core value; a student counting on it in a specific year can be blocked by parity.
@@ -200,7 +202,7 @@ Consequences a planner must surface:
 ### notes_for_reviewer
 
 - **Department question (checked Dec 21, 2026):** Does THS 322 exist, and if not, does THS 321 count for the ethics area? The plan is unaffected because five other ethics courses are listed. Evidence: '222, 229, 237, 322, 326, and 327 will fulfill the ethics requirement' (p.177). The course listing goes THS 307, 321, 325 (p.181), with no THS 322. [Q145]
-- **Registrar question, the catalogue reads two ways (checked Dec 21, 2026):** The major sentence (9 courses, 412 as culminating experience) leaves THS 471 out, but the course entry says THS 471 is required of majors. Reading 1: 9 courses with 471 optional. Reading 2: 471 is required too. Evidence: '412 (culminating experience), any four others' and 'Total of 9 courses (9 course units).' (p.177); 'THS 471 Senior Thesis - Required of majors; open to minors.' (p.182) [Q146]
+- **Settled by the catalogue:** THS 471 is required. "THS 471 Senior Thesis - Required of majors; open to minors." (p.182) does not conflict with "412 (culminating experience), any four others" and "Total of 9 courses (9 course units)." (p.177): THS 471 fills one of the four "others", so the major stays 9 units with both THS 412 and THS 471 taken. [Q146] [G34]
 3. **THS 111 and THS 112 are each printed twice, with different Core tags.** On p.177 THS 111 appears as "Satisfies the RP CCR. Satisfies the CP ACE." and THS 112 as "Satisfies the RP CCR." — the old CCR/ACE system only. Then on pp.177–178 both appear again with the new wording: THS 111 "Satisfies the RP Knowledge in the Hanover Core. Satisfies the CP Skills in the Hanover Core. Satisfies the RP CCR. Satisfies the CP ACE." and THS 112 "Satisfies the RP Knowledge in the Hanover Core. Satisfies the RP CCR." The duplicates are consistent in substance, but a planner that ingests course rows by scanning will create two records for each course and may count one course twice.
 4. **THS 354 is cited in the World Religions minor and does not exist in Theological Studies.** The World Religions list on p.182 includes "THS 354: Sages and Seers: Studies in Israel's Wisdom and Prophetic Traditions". No THS 354 is described anywhere in this section (descriptions go 341 → 355), and it appears in no Theological Studies area list. Cross-referenced in `world-religions.md`.
 5. **Half-unit trap: THS 307 Directed Study is 0.50 unit** (p.181). See ambiguity B. The catalogue's "(9 course units)" parenthetical is the only thing standing between a planner and an 8.5-unit audit.

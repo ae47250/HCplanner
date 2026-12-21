@@ -81,7 +81,7 @@ All 150 "Registrar must confirm" items in docs/claude-catalogue-cards-2026-27/ w
 | Q128 | Music | The listed lines add up to 10 courses (121,122,221,231,232,233,471 plus three others), but the printed total is 11. MUS 499 has no unit value. One reading: the major is 10 courses plus MUS 499. The other: an 11th course or unit is required. | YES |
 | Q146 | Theological Studies | The major sentence (9 courses, 412 as culminating experience) leaves THS 471 out, but the course entry says THS 471 is required of majors. Reading 1: 9 courses with 471 optional. Reading 2: 471 is required too. | YES |
 
-## Where Claude's and ChatGPT's answer keys differ and the catalogue supports both (28)
+## Where Claude's and ChatGPT's answer keys differ and the catalogue supports both (30)
 
 Found by comparing the two keys program by program (Dec 21, 2026). Each needs a department or Registrar answer.
 
@@ -115,3 +115,5 @@ Found by comparing the two keys program by program (Dec 21, 2026). Each needs a 
 | C26 | German Studies Minor | GER 322 in German or in English: Claude's cards read "GER 322 counted in the in-German pool (German minor: judged most defensible; German Studies: unresolved, flagged)", ChatGPT's "GER 322 is taught in English and is not on the English list, so it needs a petition as an English course" | L6024-6025 GER 322: "Taught in English ... Students will write papers in German." Not on the English list at L5913-5914 |
 | C27 | German Studies Minor | Bilingual GER 241 and GER 341: Claude's cards read "Counted in the in-German pool without comment", ChatGPT's "Registrar question: may bilingual courses count toward the in-German minimum?" | L5980 and L6046: "Taught in German and English." |
 | C28 | Medieval Renaissance Studies Minor | Does the SAAC petition route reach the minor's 'three others': Claude's cards read "[Q127] Catalogue reads two ways: petition sentence says 'students' but sits inside the major paragraph; registrar must confirm", ChatGPT's "Petition encouragement belongs to the major; no automatic minor substitution" | L7097-7098: 'We encourage students to petition SAAC with other courses' is printed before 'Total of 11 major courses' (L7098-7099); minor L7101-7102 'three others drawn from the list below' (p.141) |
+| C29 | Spanish BA | Does SPA 229 (Off-Campus Spanish Conversation and Culture) fill the "227 or 228" line? The Core list gives SPA 227 the same title (p.41 vs p.169). | p.41, p.169 |
+| C30 | Spanish BA | SPA 229 prerequisite "SPA 219 or placement above 219 and permission of the instructor": is permission needed after SPA 219 too? | p.169 |

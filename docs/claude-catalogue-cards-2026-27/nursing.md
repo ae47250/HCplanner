@@ -59,13 +59,13 @@ The catalogue states the degree expressly: "Fourth-year post-licensure coursewor
 
 Courses in the NUR list that the major does **not** require: NUR 260 Special Topics (p. 146). On the face of the closed major line it counts toward nothing in the major.
 
-**Requirement 4 — KIP 162.** No alternatives.
+**Requirement 4 — KIP 162.** No alternatives. KIP 162 "Prerequisite: Permission from Director of Nursing Program. Not open to students with prior credit in KIP 215 or KIP 230." (p. 134) [G26]
 
 **Requirement 5 — KIP 186.** No alternatives.
 
 **Requirement 6 — anatomy/physiology.** Fully expanded, both alternatives:
 - **Ivy Tech APHY 201** — expressly identified as an Ivy Tech course (p. 146)
-- **KIP 230** — a Hanover course; cited as a prerequisite of KIP 345 (p. 136) but not described in this section
+- **KIP 230** Physiology — a Hanover course (p. 135); "Prerequisite: BIO 165, 185 or KIP 161." KIP 162 and 186 do not satisfy it, so choosing KIP 230 adds one more course (BIO 165, BIO 185 or KIP 161) outside the major's 15. [G27] It must also come after both KIP 162 and KIP 186, which are barred after KIP 230. [G26]
 
 **Requirement 7 — science cognate.** Fully expanded, all three alternatives:
 - **CHE 161** Principles of Chemistry I — listed under "SL courses" (p. 39)
@@ -193,7 +193,7 @@ No alternatives are stated: the list is presented as the ASN curriculum, and req
 **cognates** (required courses outside the NUR prefix) — the catalogue names these expressly and, unlike Latin and Medieval-Renaissance Studies, uses the word:
 - **KIP 162 Anatomy & Physiology I** — Kinesiology and Integrative Physiology; listed under "SL courses" (p. 40)
 - **KIP 186** — Kinesiology and Integrative Physiology; KIP 186 Anatomy & Physiology II (p. 134), in no Core list [D24]
-- **APHY 201 (Ivy Tech) or KIP 230** — anatomy and physiology; KIP 230 is cited as a prerequisite of KIP 345 (p. 136) but not described; APHY 201 is an Ivy Tech code
+- **APHY 201 (Ivy Tech) or KIP 230** — anatomy and physiology; KIP 230 Physiology (p. 135, prerequisite BIO 165, 185 or KIP 161) [G27]; APHY 201 is an Ivy Tech code
 - **CHE 161 or BIOL 201 or BIOL 211** — Chemistry or Biology; CHE 161 is Hanover ("CHE 161 Principles of Chemistry I", p. 39); BIOL 201/211 are best read as Ivy Tech courses, since Hanover has no BIO 201 or 211 [D23]
 - **COM 211 or COM 327** — Communication; COM 211 Public Communication (p. 44), COM 327 Interpersonal Communication (p. 34)
 - **PSY 111 Basic Principles of Psychology** — Psychology (p. 36)
@@ -231,7 +231,8 @@ Consequence a planner must show, and it is the one place where the cognate choic
 - **Instructor permission**: NUR 310, 311 and 316 each require "Permission of instructor" (p. 147).
 - **Program admission**: NUR 312, 313, 314, 315 and 462 each require "Admission to the post-licensure BSN program" (p. 147).
 - **Clinical components**: NUR 311 and NUR 316 each carry a "Clinical component" (p. 147), and NUR 316's requires community fieldwork — "identify a determinant of health within the community; analyze the determinant at the local, state, and national levels" (p. 147). Scheduling and placement constraints are not stated.
-- **No prerequisite is stated for KIP 162, KIP 186, KIP 230, CHE 161, BIOL 201, BIOL 211, COM 211, COM 327 or PSY 111 in this section** — unresolved. KIP 230 is known from elsewhere only as a prerequisite of KIP 345 (p. 136).
+- **KIP 162 needs permission from the Director of Nursing Program** (p. 134). KIP 162 and KIP 186 are each "Not open to students with prior credit in KIP 215 or KIP 230" (p. 134), so a student choosing KIP 230 must take it after both. Order: KIP 162 → KIP 186 → KIP 230. [G26]
+- **KIP 230 "Prerequisite: BIO 165, 185 or KIP 161."** (p. 135) — taken separately; KIP 162/186 do not count. BIO 185 itself needs BIO 161, which is first-year only (p. 66). [G27] CHE 161, COM 211, COM 327 and PSY 111 print no prerequisite (pp. 73, 81, 82, 157); BIOL 201/211 are Ivy Tech courses with no Hanover entry.
 - **BS-specific bar on double majors**: "Due to the elevated number of major requirements, students pursuing a BS major will not be allowed to complete two majors." (p. 10) — a Nursing student may hold at most this one major.
 - **Senior culminating experience in the senior year** (p. 10) — NUR 462, taken in year 4.
 - **Transfer conditions on the ASN**: the transferring institution must be accredited (p. 13), "The course work must have received a grade of C or better" (p. 14), and conversion follows the p. 14 table. Also "Students currently enrolled at Hanover College who wish to receive transfer credit … should secure approval from their faculty advisor and the Registrar before taking the course. Without prior approval, no assurance of transfer credit can be made." (p. 13).
@@ -270,11 +271,11 @@ Taken from each course's own catalogue entry, in whatever department prints it (
 | CHE 161 | none printed | 1 unit (default, p.54) | 73 |
 | COM 211 | none printed | 1 unit (default, p.54) | 81 |
 | COM 327 | none printed | 1 unit (default, p.54) | 82 |
+| KIP 161 | none printed | 1 unit (default, p.54) | 134 |
 | KIP 162 | Prerequisite: Permission from Director of Nursing Program. Not open to students with prior credit in KIP 215 or KIP 230. | 1 unit (default, p.54) | 134 |
 | KIP 186 | Prerequisite: KIP 162. Not open to students with prior credit in KIP 215 or KIP 230. | 1 unit (default, p.54) | 134 |
 | KIP 215 | Not recommended for first-year students. Prerequisite: Bio 165, 185 or KIP 161. | 1 unit (default, p.54) | 134 |
 | KIP 230 | Prerequisite: BIO 165, 185 or KIP 161. | 1 unit (default, p.54) | 135 |
-| KIP 345 | Prerequisite: KIP 230. | 1 unit (default, p.54) | 136 |
 | LAT 471 | no course entry in the 2026-27 catalogue | | |
 | NUR 111 | none printed | 1 unit (default, p.54) | 146 |
 | NUR 260 | none printed | 1 unit (default, p.54) | 146 |

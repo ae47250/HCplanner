@@ -50,7 +50,8 @@ mention a Bachelor of Science option, the default is that the major leads to a B
 1. `all of: SOC 164` — unit_value 1.0 — status **exact**
 2. `1 of: SOC 228, SOC 318, SOC 338, SOC 348` (social inequality course) — unit_value 1.0 — status **exact**
 3. `1 of: SOC 320, PLS 239` — unit_value 1.0 — status **exact as written**, but see ambiguity 1: both
-   culminating-experience options require SOC 320 by name, so the PLS 239 branch is unusable
+   culminating-experience options require SOC 320 by name, so a student who uses PLS 239 here still takes SOC 320,
+   which then fills one of the three 300-level slots (line 7), keeping the major at 10 [G30]
 4. `all of: SOC 330` — unit_value 1.0 — status **exact**
 5. `1 of: SOC 461, SOC 471` (culminating experience) — unit_value 1.0 — status **exact**
 6. `2 of: <200-level SOC courses>` (part of the "five others") — unit_value 2.0 — status **ambiguous**
@@ -92,9 +93,11 @@ These are **not Core-equivalent**: 318 and 348 carry CP, 228 and 338 carry nothi
 8. SOC 238 Society and Social Movements (p.162) — prereq SOC 164; CP Skills and CP ACE
 9. SOC 241 Sociology of Appalachia (p.162) — prereq SOC 164; CP Skills and CP ACE
 10. SOC 260 Special Topics (p.162)
-11. *(codes without descriptions)* SOC 222 World Ethnographies, SOC 223 Art and Social Life in Taiwan, SOC 259
-    Immigration and Transnationalism — these appear in Hanover Core lists (pp.32, 36, 50) but not in the
-    department listing; type `unnamed` as to content, prerequisites and unit value
+11. SOC 222 World Ethnographies, SOC 223 Art and Social Life in Taiwan, SOC 259 Immigration and Transnationalism —
+    described under their identical ANTH courses: ANTH 222 "Prerequisite: ANTH 162 or a sociology gateway course.
+    Identical to SOC 222."; ANTH 223 "Offered during Spring Term only. Identical to ANTH223/ARTH223/SOC223. Not open
+    to students with prior credit in these cross-listed courses." (no prerequisite printed); ANTH 259 "Prerequisite:
+    162 or a sociology gateway course. Identical to Soc 259." (pp.54-55). 1 unit each by the p.54 default. [G46]
 
 **Line 7 — "three at the 300-level or above", fully enumerated:**
 1. SOC 307 Directed Study (p.162) — **0.50 unit**
@@ -134,15 +137,16 @@ ambiguity in this section.**
 - Reading B: the choice is illusory; SOC 320 is required of every major, because SOC 461 requires
   *"SOC 164, 320, 330, and senior major status"* (p.163) and SOC 471 requires *"320, 330, 333 and senior
   standing"* (p.163). Both culminating options name SOC 320, and line 5 requires one of them. Therefore every
-  major must take SOC 320, and a student who chose PLS 239 for line 3 has an eleventh course to take.
+  major must take SOC 320; a student who chose PLS 239 for line 3 counts SOC 320 as one of the three 300-level
+  courses ("three at the 300-level or above", p.161), so the total stays 10. [G30]
 - **Judged correct: Reading B.** The deciding words are the literal *"320"* inside both prerequisite lines on
   p.163 — neither says "320 or PLS 239". There is no reading on which a major completes the degree without
   SOC 320 unless the department waives a prerequisite. Reading A survives only if the prerequisites are read
   loosely.
 - A registrar would have to confirm whether PLS 239 satisfies the SOC 461/471 prerequisite. **Consequence if it
-  does not: the Sociology major is effectively 10 courses including SOC 320, and PLS 239 becomes an eleventh
-  course a student may substitute for nothing.** A planner that offers PLS 239 as an equal alternative will build
-  plans that cannot be completed.
+  does not: PLS 239 fills line 3 and SOC 320 fills a 300-level slot, so the major is still 10 courses but the
+  student has one fewer free choice among the three 300-level courses.** A planner offering PLS 239 must also
+  schedule SOC 320 before SOC 461/471. [G30]
 
 **Ambiguity 2 — SOC 471 requires SOC 333, which the major does not otherwise require.**
 - Reading A: a student choosing the thesis route owes SOC 333 as well, and it would have to occupy one of the
@@ -202,7 +206,7 @@ ambiguity in this section.**
 |---|---|---|
 | 1 | SOC 164 Introduction to Sociology | 1.0 |
 | 2 | One of SOC 228 / 318 / 338 / 348 (social inequality) | 1.0 |
-| 3 | SOC 320 **or** PLS 239 — in practice SOC 320 (see ambiguity 1) | 1.0 |
+| 3 | SOC 320 **or** PLS 239 — if PLS 239, SOC 320 is still taken and fills a 300-level slot (see ambiguity 1) [G30] | 1.0 |
 | 4 | SOC 330 Sociological Theory | 1.0 |
 | 5 | SOC 461 **or** SOC 471 (culminating) | 1.0 |
 | 6-7 | Two other SOC courses at the 200 level | 2.0 |
@@ -211,12 +215,10 @@ ambiguity in this section.**
 
 - **catalogue_total**: *"Total of 10 major courses."* (p.161)
 - **derived_total**: 10.0 units / 10 course slots
-- **total_matches**: Yes on the course count, **but only on the Reading-A branch of ambiguity 1**. On Reading B
-  (which I judge correct), a student who elects PLS 239 for line 3 must also take SOC 320 to satisfy the
-  culminating-experience prerequisite, giving **11 courses / 11.0 units** against a stated total of 10.
-  Arithmetic: 10 stated − 1 (PLS 239 counted in line 3) + 1 (PLS 239) + 1 (SOC 320, now required by p.163) = 11.
-  **Named discrepancy: the stated total of 10 holds only if SOC 320 is chosen for line 3; the PLS 239 alternative
-  pushes the major to 11 courses or requires a prerequisite waiver.**
+- **total_matches**: **Yes, on both routes.** A student who elects PLS 239 for line 3 must also take SOC 320 for
+  the culminating-experience prerequisite (p.163), but SOC 320 is a 300-level SOC course (p.162) and counts as one
+  of the "three at the 300-level or above" (p.161). Arithmetic: 7 slots + PLS 239 (line 3) + SOC 320 (one of the
+  three 300-level) = 10. [G30]
   A second, smaller discrepancy: electing SOC 471 for line 5 forces SOC 333 into a 300-level slot (ambiguity 2),
   which does not change the total but removes a choice.
 - **cognates** (required from outside the SOC prefix):
@@ -237,8 +239,8 @@ ambiguity in this section.**
   - So the major guarantees only **partial HS** (via SOC 164). CP is very easy to pick up (eight options) but is
     not guaranteed. **No required sociology course carries W1, W2, S, QL or HW** — a Sociology major taking
     SOC 320 rather than PLS 239 gets no QL from the major at all.
-- **free_electives**: 35 − 10 = **25 units**, an **upper bound**; 24 on the Reading-B branch of ambiguity 1 where
-  SOC 320 and PLS 239 are both taken. Core slots not covered — LA 2, PP 1, RP 1, SM/SL 3, WL 2, W1, W2, S, QL,
+- **free_electives**: 35 − 10 = **25 units**, an **upper bound**, on both routes of line 3 (SOC 320 fills a
+  300-level slot when PLS 239 is used). [G30] Core slots not covered — LA 2, PP 1, RP 1, SM/SL 3, WL 2, W1, W2, S, QL,
   HW, the second HS unit in a different discipline, and the 0.5-unit First-Year Seminar — come out of those.
 - **blocking_conditions**:
   - **SOC 164 gates nearly everything**: it is a stated prerequisite of SOC 216, 217, 228 (or GNDS 111), 231,
@@ -271,9 +273,9 @@ ambiguity in this section.**
    of them 300-level, which is where the major's three-course requirement bites hardest. A planner built from the
    Core lists will offer courses with no stated prerequisite, term or unit value. **This and finding 2 below are
    what I would most want a reviewer to check.**
-2. **"320 or PLS 239" cannot be exercised as written** (see ambiguity 1): both SOC 461 and SOC 471 require
-   SOC 320 by name (p.163). This is the only place in my six sections where a stated alternative is contradicted
-   by a downstream prerequisite in a way that makes the major uncompletable on the printed text. It also matters
+2. **"320 or PLS 239" does not let a student skip SOC 320** (see ambiguity 1): both SOC 461 and SOC 471 require
+   SOC 320 by name (p.163). A student using PLS 239 takes SOC 320 as one of the three 300-level courses, so the
+   major stays at 10 but one 300-level choice is used up. [G30] It also matters
    for the Core, because PLS 239 carries QL and SOC 320 carries nothing (pp.155, 162) — the "choice" is between a
    Core-bearing course and a prerequisite-satisfying one, and a student may reasonably take both.
 3. **SOC 471 imports SOC 333 as a hidden requirement** (p.163). The requirement sentence never names it.
@@ -361,8 +363,10 @@ line 3.
 25. SOC 360 Special Topics (p.163)
 26. SOC 370 Directed Study (p.163)
 27. SOC 457 Internship (p.163)
-28. *(codes without descriptions)* SOC 222, SOC 223, SOC 259, SOC 315, SOC 327, SOC 359 — type `unnamed`;
-    see note 1 of the major
+28. SOC 222, SOC 223, SOC 259 — described under ANTH 222, 223, 259 (pp.54-55): SOC 222 and SOC 259 need ANTH 162 or
+    a sociology gateway course; SOC 223 is Spring Term only, no prerequisite printed, and not open after credit in
+    ANTH/ARTH 223 [G46]. *(codes without descriptions)* SOC 315, SOC 327, SOC 359 — type `unnamed`; see note 1 of
+    the major
 
 **Excluded by name:** SOC 461 Senior Seminar and SOC 471 Senior Thesis (p.161).
 No `open` / petition language appears.
@@ -498,6 +502,10 @@ Taken from each course's own catalogue entry, in whatever department prints it (
 | Course | Conditions in its catalogue entry | Units | Page |
 |---|---|---|---|
 | ANTH 162 | none printed | 1 unit (default, p.54) | 55 |
+| ANTH 222 | Prerequisite: ANTH 162 or a sociology gateway course. Identical to SOC 222. | 1 unit (default, p.54) | 55 |
+| ANTH 223 | Offered during Spring Term only. Identical to ANTH223/ARTH223/SOC223. Not open to students with prior credit in these cross-listed courses. | 1 unit (default, p.54) | 55 |
+| ANTH 259 | Prerequisite: 162 or a sociology gateway course. Identical to Soc 259. | 1 unit (default, p.54) | 56 |
+| ARTH 223 | Offered during Spring Term only. Identical to ANTH223/ARTH223/SOC223. Not open to students with prior credit in these cross-listed courses. | 1 unit (default, p.54) | 62 |
 | GNDS 111 | none printed | 1 unit (default, p.54) | 115 |
 | MAT 217 | none printed | 1 unit (default, p.54) | 139 |
 | PLS 239 | none printed | 1 unit (default, p.54) | 155 |
@@ -518,8 +526,8 @@ Taken from each course's own catalogue entry, in whatever department prints it (
 | SOC 235 | Prerequisite: Sophomore standing. Identical to THS 235. | 1 unit (default, p.54) | 161 |
 | SOC 236 | Prerequisite: Sophomore standing. Identical to THS 236. | 1 unit (default, p.54) | 161 |
 | SOC 237 | Prerequisite: SOC 164. | 1 unit (default, p.54) | 161 |
-| SOC 238 | none printed | 1 unit (default, p.54) | 162 |
-| SOC 241 | none printed | 1 unit (default, p.54) | 162 |
+| SOC 238 | Pre-requisite: SOC 164. | 1 unit (default, p.54) | 162 |
+| SOC 241 | Pre-requisite: SOC 164. | 1 unit (default, p.54) | 162 |
 | SOC 259 | no course entry in the 2026-27 catalogue | | |
 | SOC 260 | none printed | 1 unit (default, p.54) | 162 |
 | SOC 307 | none printed | 0.50 unit (stated) | 162 |
