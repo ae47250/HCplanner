@@ -37,7 +37,7 @@ Every BIO course whose description appears in this section, with its page: 160 S
 
 **Line 3 — "five others" (closed pool, every member listed).** After the stated exclusions and the four named required courses, the eligible pool is exactly:
 1. BIO 160 Special Topics
-2. BIO 165 Concepts of Biology — **but see note: "Not open to students with prior credit in Bio 161 or equivalent" (p.66), and BIO 161 is required, so in practice unavailable**
+2. BIO 165 Concepts of Biology — allowed only if taken before BIO 161: "Not open to students with prior credit in Bio 161 or equivalent" (p.66) bars 165 after 161, not 161 after 165. Since BIO 161 is first-year only, BIO 165 must come earlier in the first year. [G02]
 3. BIO 214 Tropical Biology
 4. BIO 223 General Microbiology
 5. BIO 225 Entomology
@@ -114,12 +114,12 @@ No other BA requirement admits an alternative.
   - Elective prerequisites, each a scheduling constraint: BIO 214 prereq BIO 221 (p.66); BIO 223 prereq "CHEM 161 and one of BIO 185 or KIP 161" (p.66); BIO 225 prereq "BIO 161 or BIO165" (p.66); BIO 227 prereq BIO 161 (p.67); BIO 231 prereq BIO 185 (p.67); BIO 234 prereq BIO 161 (p.67); BIO 235 prereq BIO 185 (p.67); BIO 312 prereq 231 (p.67); BIO 313 prereq BIO 231 (p.67); BIO 314 prereq BIO 221 (p.67); BIO 315 prereq BIO 231 (p.67); BIO 316 prereq BIO 231 (p.67); BIO 317 prereq BIO 231 (p.67); BIO 326 prereq BIO 221 (p.68); BIO 332 prereq BIO 231 (p.68); BIO 333 prereq 221 (p.68); BIO 334 prereq BIO 221 (p.68); BIO 335 prereqs "BIO 221 or BIO 231" (p.68); BIO 336 prereq BIO 221 (p.68).
   - **BIO 231 is a hidden gate in the BA.** It is *not* required by the BA, but six of the thirteen 300-level electives (312, 313, 315, 316, 317, 332) require it. A BA student who wants two of those as the "two at the 300 level" must spend a third elective slot on BIO 231.
   - **Alternate-year offering:** BIO 317 Vertebrate Biology "Offered alternate years." (p.68) — the only BIO course in the section with a stated offering cycle.
-  - **Mutual exclusions:** BIO 165 "Not open to students with prior credit in Bio 161 or equivalent" (p.66); BIO 223 "Not open to students with prior credit in BIO 333" (p.66); BIO 333 "Not open to students with prior credit in BIO 223" (p.68).
+  - **Mutual exclusions:** BIO 165 "Not open to students with prior credit in Bio 161 or equivalent" (p.66) — a student who wants BIO 165 as an elective must take it before BIO 161, i.e. early in the first year [G02]; BIO 223 "Not open to students with prior credit in BIO 333" (p.66); BIO 333 "Not open to students with prior credit in BIO 223" (p.68).
   - College-wide: minimum 2.0 GPA in major courses including cognates; no more than two D-range grades counted toward the major; at least 50 percent of major courses at Hanover; senior culminating experience required (pp.8, 12).
 
 ### notes_for_reviewer
 
-1. **BIO 165 is in the BA elective pool on paper but unreachable in practice.** "Not open to students with prior credit in Bio 161 or equivalent" (p.66) and BIO 161 is a required course of the major. A planner that offers BIO 165 as one of the "five others" is offering a course the student can never enrol in. The BS and minor have the same defect.
+1. **BIO 165 counts as one of the "five others" only if taken before BIO 161.** "Not open to students with prior credit in Bio 161 or equivalent" (p.66) bars 165 after 161 only. Because BIO 161 is first-year only, a planner must place BIO 165 earlier in the first year than BIO 161, or not offer it. The same applies to the BS and the minor. [G02] [G03]
 2. **BIO 301 and BIO 302 are named in exclusion lists but are not courses in this catalogue.** The BS excludes "301, 307, 308, 309, 357, 370 or 380" (p.65) and the minor excludes "301, 302, 307, 308, 309, 370, or 380" (p.66), yet no BIO 301 or BIO 302 description appears anywhere on pp.66-68. Either they were removed from the curriculum and the exclusion lists were not updated, or they exist and their descriptions are missing. A planner cannot resolve this from the catalogue; a reviewer should check the live course inventory.
 3. **The three exclusion lists are mutually inconsistent** and a planner must not share one set across the three programs:
    - BA "five others": 307, 308, 309, 357, 370, 380 (p.65) — no 301.
@@ -128,7 +128,7 @@ No other BA requirement admits an alternative.
    So BIO 357 Internship counts toward the biology minor but toward neither major. That is almost certainly a drafting slip, but it is what the text says, and a reviewer should get it confirmed before a planner either honours or ignores it.
 4. **BIO 231 is a hidden prerequisite hub for the BA.** Six of the thirteen 300-level electives require it (pp.67-68) and the BA does not require it. A planner that lets a BA student pick BIO 315 and BIO 332 as the two 300-level courses, without BIO 231, produces an impossible plan. The BS avoids this by requiring BIO 231 outright.
 5. **The BS cognate pair list is run together in the source text with no delimiters** (p.66): "one pair from the following: CHE 341 and 342 CS 220 and either 223 or 229 GEO 16x and either a 200- or 300-level GEO course KIP 215 and 230 PHY 161 and 185 PSY 162 and 164". Any automated parse of this line is a guess. See the BS entry, Ambiguity D, for the six-pair reading and why it is the right one.
-6. **"GEO 16x" is a wildcard, not a course code** (p.66). No planner can resolve it from the catalogue text in this section.
+6. **"GEO 16x" is a wildcard** (p.66) that the Geology section resolves to GEO 160, 167 and 168. [G04]
 7. **The first-year-only rule on BIO 161 (p.66) collides with the sophomore declaration deadline (p.8)** for all three biology programs, exactly as it does for biochemistry. A sophomore who declares biology cannot take BIO 161.
 8. **BIO 462 requires the major to already be declared** ("Prerequisite: Biology major", p.68). A planner must sequence declaration before the senior year, not merely before graduation.
 
@@ -163,7 +163,7 @@ No other BA requirement admits an alternative.
 
 **Line 3 — "six others" (closed pool, every member listed).** After the stated exclusions and the five named required courses:
 1. BIO 160 Special Topics
-2. BIO 165 Concepts of Biology — **unreachable in practice; see notes_for_reviewer item 1**
+2. BIO 165 Concepts of Biology — allowed only if taken before BIO 161 (both then in the first year; p.66). [G03]
 3. BIO 214 Tropical Biology
 4. BIO 223 General Microbiology
 5. BIO 225 Entomology
@@ -192,13 +192,13 @@ No other BA requirement admits an alternative.
 **Line 6 — the cognate pair. All eight fully expanded combinations:**
 1. CHE 341 Biochemistry I + CHE 342 Biochemistry II
 2. CS 220 Fundamentals of Computer Science + CS 223 Data Structures
-3. CS 220 Fundamentals of Computer Science + CS 229
-4. GEO 16x (any 100-level GEO course in the 160s) + any 200-level GEO course
-5. GEO 16x (any 100-level GEO course in the 160s) + any 300-level GEO course
+3. CS 220 Fundamentals of Computer Science + CS 229 Data Wrangling and Management (exists, p.85; prerequisite CS 220; not open after CS 328) [G04]
+4. GEO 16X (= GEO 160 Special Topics, GEO 167 Our Dynamic Planet or GEO 168 Exploring the Geo of National Parks, the three 16X courses in the Geology section) + any 200-level GEO course (222, 225, 235, 240, 260, 263) [G04]
+5. GEO 16X (GEO 160, 167 or 168) + any 300-level GEO course (307, 321, 324, 328, 335, 337, 360, 370 are the 300-level GEO numbers listed) [G04]
 6. KIP 215 + KIP 230
 7. PHY 161 General Physics I + PHY 185 General Physics II
 8. PSY 162 + PSY 164
-   - Combinations 4 and 5 are each `unnamed` on the second element: the catalogue names a category ("a 200- or 300-level GEO course") and no specific courses. Combinations 3, 6 and 8 name course codes whose descriptions do not appear in this section, so they cannot be verified from the assigned text.
+   - Combinations 4 and 5 name a category ("a 200- or 300-level GEO course"); the Geology section lists the courses at each level, as given above. CS 229 (combination 3) exists in the Computer Science section (p.85). [G04]
    - **No `open` element.** The catalogue says "one pair from the following" — a closed list of pairs, no petition route stated.
 
 ### ambiguities
@@ -209,7 +209,7 @@ The source text is: "one pair from the following: CHE 341 and 342 CS 220 and eit
 - Reading 2 (a different division, e.g. treating "either 223 or 229 GEO 16x" as one unit, or "PHY 161 and 185 PSY 162" as one): any reading that splits elsewhere.
 - Reading 3: a flat list of individual courses from which the student picks any two.
 - **Judgement: Reading 1 is correct.** Three things decide it. First, the word "pair" and the repeated connective "and" bracket exactly two items each time: "CHE 341 and 342", "KIP 215 and 230", "PHY 161 and 185", "PSY 162 and 164". Second, each candidate pair is in a single discipline with a single prefix, and the prefix changes exactly where a new pair begins — CHE, CS, GEO, KIP, PHY, PSY, six prefixes, six pairs. Third, the arithmetic: "Total of 11 major courses, plus 7 cognates = 18 units" (p.66). The named cognates are CHE 161, 185, 221, 222 (4) and MAT 121 (5); 7 − 5 = 2, so the pair contributes exactly 2 units, which is what a *pair* contributes and what Reading 3 would not guarantee.
-- A registrar would have to confirm: which GEO courses count as "GEO 16x" (the catalogue gives a wildcard, not codes), and whether CS 229, KIP 215, KIP 230, PSY 162 and PSY 164 are current course codes, since none of their descriptions appears in the assigned section text.
+- "GEO 16x" resolves from the Geology section to GEO 160, 167 and 168, and CS 229 is a current course (p.85); no registrar question remains on those two. [G04]
 
 **Ambiguity E — line 4, whether "CHE 161 or equivalent, 185, 221 and 222" attaches "or equivalent" to CHE 161 alone (p.65).**
 - Reading 1: "or equivalent" qualifies CHE 161 only; CHE 185, 221, 222 must be the Hanover courses.
@@ -235,7 +235,8 @@ The source text is: "one pair from the following: CHE 341 and 342 CS 220 and eit
   - No LA, HS, PP, RP, WL, W1, S, CP or HW slot is satisfied by any required BS course. W2 is satisfiable only by electing BIO 314, 316 or 335 at line 3.
 - `free_electives`: **35 − 18 = 17**, stated as an **upper bound**. The BS satisfies SM/SL (3) and QL (1) from within itself, but leaves LA (2), HS (2), PP (1), RP (1), WL (2), W1 (1), S (1), HW (1) and the 0.5-unit First-Year Seminar — up to 11.5 further units — so the realistic figure is nearer 5.5-6 before any double-counting. Double-counting with Core is undetermined from the catalogue text. **A BS biology student has very little free room**, which is consistent with the college's own statement that "Due to the elevated number of major requirements, students pursuing a BS major will not be allowed to complete two majors" (p.8).
 - `blocking_conditions`:
-  - All BA blocking conditions above apply (BIO 161 first-year-only, p.66; BIO 462 senior standing and declared major, p.68; the BIO prerequisite web, pp.66-68; BIO 317 alternate years, p.68; the BIO 165/161 and BIO 223/333 mutual exclusions, pp.66, 68).
+  - All BA blocking conditions above apply (BIO 161 first-year-only, p.66; BIO 462 senior standing and declared major, p.68; the BIO prerequisite web, pp.66-68; BIO 317 alternate years, p.68; the BIO 165/161 and BIO 223/333 mutual exclusions, pp.66, 68). BIO 165 as an elective must be taken before BIO 161. [G03]
+  - Cognate-pair conditions from other departments' entries: CS 229 "Prerequisite: 220" and "Not open to students with prior credit in 328" (p.85); GEO 167 and GEO 168 are each "Not open to students with prior credit in a 16X course", so only one 16X course can be taken; GEO 168 needs instructor permission and runs Spring Term in alternate years (Geology section). [G04]
   - Added by the BS: **a four-term serial chemistry chain** — CHE 161 → 185 → 221 → 222 (pp.73-74) — which must be completed as a cognate. If the CHE 341+342 pair is chosen, the chain extends to six terms (341 prereqs CHE 222 and BIO 185, p.75; 342 prereq 341, p.75).
   - MAT 121 has no stated prerequisite in the assigned text, but placement is a department matter the catalogue does not resolve here.
   - BIO 231 prereq BIO 185 (p.67) — now on the critical path, since six 300-level electives depend on it.
@@ -246,8 +247,8 @@ The source text is: "one pair from the following: CHE 341 and 342 CS 220 and eit
 ### notes_for_reviewer
 
 1. **The run-on cognate-pair line (p.66) is the single biggest parsing hazard in this section.** See Ambiguity D. Any requirements map built by machine from this line should be checked by hand against the six-prefix reading.
-2. **"GEO 16x" cannot be expanded from the catalogue** (p.66) and "either a 200- or 300-level GEO course" names a category with no courses — both must be marked `unnamed` and resolved against the Geology section or the registrar.
-3. **CS 229, KIP 215, KIP 230, PSY 162 and PSY 164 are named as cognate-pair members but none of their descriptions appears in the assigned section** (p.66). CS 220 and CS 223 are confirmed to exist via the SM/SL Core list (p.38); CS 229 is not. A reviewer should confirm CS 229 exists before a planner offers combination 3.
+2. **"GEO 16x" expands, from the Geology section, to GEO 160, 167 and 168**; "either a 200- or 300-level GEO course" is any GEO course at that level listed there. GEO 167 and 168 each bar prior 16X credit. [G04]
+3. **CS 229 exists:** "CS 229 Data Wrangling and Management", prerequisite CS 220, not open after CS 328 (p.85), so combination 3 can be offered. [G04]
 4. **The BS and BA use different exclusion lists for the elective pool** — the BS bars BIO 301, the BA does not (p.65). See BA note 3.
 5. **The BS leaves very little free elective room** (upper bound 17, realistic 5.5-6). A planner should surface this explicitly rather than reporting the raw 17, because a student comparing BA and BS will otherwise see "24 vs 17" when the practically relevant comparison is "12-13 vs 5.5-6".
 6. **The ban on a second major for BS students lives in the college rules (p.8), not in the biology section.** A planner reading only the Biology pages will not find it and will happily pair a biology BS with a second major.
@@ -280,7 +281,7 @@ The source text is: "one pair from the following: CHE 341 and 342 CS 220 and eit
 
 **Line 3 — "any three others" (closed pool, every member listed).** After the stated exclusions and BIO 161, 185:
 1. BIO 160 Special Topics
-2. BIO 165 Concepts of Biology — unreachable if BIO 161 was taken (p.66)
+2. BIO 165 Concepts of Biology — allowed only if taken before BIO 161 (p.66) [G02]
 3. BIO 214 Tropical Biology
 4. BIO 221 Genetics
 5. BIO 223 General Microbiology

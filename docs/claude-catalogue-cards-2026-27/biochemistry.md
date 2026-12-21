@@ -84,7 +84,7 @@ Every alternative, fully expanded.
 
 **Line 10 — physics II (2 alternatives):** PHY 185 General Physics II; PHY 186 Introductory Electromagnetism.
 
-Combined physics alternatives, fully expanded (4 combinations): PHY 161+185; PHY 161+186; PHY 162+185; PHY 162+186. The catalogue does **not** require the two to come from the same sequence; the two "or" clauses are independent.
+Combined physics alternatives, fully expanded (4 combinations): PHY 161+185; PHY 161+186; PHY 162+185; PHY 162+186. The catalogue does **not** require the two to come from the same sequence; the two "or" clauses are independent. But choosing PHY 186 closes the ordinary route to CHE 311 and CHE 312: both require PHY 185 (p.74), and PHY 185 is "Not open to students with prior credit in Phy 186 or equivalent" (p.151). A student who may want CHE 311 (line 2) or CHE 311/312 (line 3) must take PHY 185, not PHY 186. [G01]
 
 ### ambiguities
 
@@ -138,7 +138,7 @@ Combined physics alternatives, fully expanded (4 combinations): PHY 161+185; PHY
   - CHE 185 prereq CHE 161 (p.73); CHE 221 prereq CHE 185 (p.74); CHE 222 prereq CHE 221 (p.74); CHE 341 prereqs CHE 222 **and BIO 185** (p.75); CHE 342 prereq CHE 341 (p.75). This is a five-term serial chain: 161 → 185 → 221 → 222 → 341 → 342, six terms deep. With two long terms a year, a student starting CHE 161 later than the fall of the sophomore year cannot finish CHE 342 before senior spring, and cannot finish it at all if CHE 341/342 are not offered every year.
   - BIO 185 prereq BIO 161 (p.66); BIO 221 prereq BIO 185, with CHE 161 as prerequisite **or co-requisite** (p.66).
   - BIO 161 "is open only to first-year students" (p.66) — a hard year-standing gate at the head of the biology chain. A student who declares biochemistry as a sophomore cannot enrol in BIO 161.
-  - CHE 311 "Prerequisites: CHE 185, PHY 185, MAT 121... Offered alternate years." (p.74) — if chosen at line 2, both cognates must precede it and the year must match. CHE 312 same (p.74).
+  - CHE 311 "Prerequisites: CHE 185, PHY 185, MAT 121... Offered alternate years." (p.74) — if chosen at line 2 or 3, both cognates must precede it and the year must match. CHE 312 same (p.74). PHY 185 is "Not open to students with prior credit in Phy 186" (p.151), so a student who takes PHY 186 for line 10 cannot then take PHY 185 and is shut out of CHE 311 and CHE 312. [G01]
   - CHE 225 prereq CHE 185 (p.74); CHE 324 prereq CHE 222 (p.75); CHE 325 prereq CHE 225 (p.75); CHE 344 prereq CHE 341 (p.74); CHE 345 prereq CHE 222 (p.75).
   - BIO 223 prereq "CHEM 161 and one of BIO 185 or KIP 161" (p.66) and "Not open to students with prior credit in BIO 333" (p.66). BIO 333 prereq BIO 221 and "Not open to students with prior credit in BIO 223" (p.68). These two are mutually exclusive in both directions.
   - BIO 313 prereq BIO 231 (p.67) and BIO 332 prereq BIO 231 (p.68) — BIO 231 is **not** required by this major, so choosing either at line 6 adds an unlisted 18th unit.

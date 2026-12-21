@@ -18,7 +18,7 @@ Total `SPINE` = 10 units. The Marketing track departs from it (requires both 335
 
 **The BUSN course inventory (pp.69-72).** 211 Management Concepts (p.69); 212 Ethics and Commerce (p.70); 215 Business Law and Ethics (p.70); 216 Introduction to Sports Management (p.70); 225 Patents and Intellectual Property (p.70); 257 Micro-Internship, 0.50 unit (p.70); 260 Special Topics (p.70); 305 Student-Managed Investment Fund, 0.50 unit (p.70); 307 Directed Study (p.70); 319 Organizational Communication (p.70); 320 Sports Marketing (p.70); 321 Marketing and Promotions (p.71); 322 Professional Selling (p.71); 323 Investments (p.71); 325 Financial Accounting (p.71); 326 Managerial Accounting (p.71); 327 Financial Management (p.71); 328 Managing Not-for-Profit Org. (p.71); 329 Personal Financial Management (p.71); 331 Human Resource Management (p.71); 332 Facilities Management (p.72); 333 Entrepreneurship (p.72); 335 Strategic Marketing Management (p.72); 351 Business Analytics (p.72); 352 Marketing and Promotions (p.72); 357 Project-Based Internship (p.72); 360 Special Topics (p.72); 370 Directed Study (p.72); 411 Business Strategy (p.72).
 
-**`BUSN_ELECTIVE_POOL`** — the pool for any line reading "one additional BUSN elective" / "one additional business program elective". Every member, from the inventory above, minus courses already consumed by the track in question, and minus BUSN 257, which "Does not count toward the major or minor" (p.70): 212, 216, 225, 260, 305 (0.50 unit — "A full unit is required to fulfill a Business Program elective requirement", p.70, so two enrolments), 307, 319, 320, 321, 322, 323, 326, 328, 329, 331, 332, 333, 335, 351, 352, 357, 360, 370, plus `open` (Special Topics 260/360 content varies by year, p.54).
+**`BUSN_ELECTIVE_POOL`** — the pool for any line reading "one additional BUSN elective" / "one additional business program elective". Every member, from the inventory above, minus courses already consumed by the track in question, and minus BUSN 257, which "Does not count toward the major or minor" (p.70): 212, 216, 225, 260, 305 (0.50 unit — "A full unit is required to fulfill a Business Program elective requirement", p.70, so two enrolments), 307 (0.50 unit, p.54; "A full unit is required to fulfill a Business Program elective requirement", p.70, so BUSN 307 alone does not fill the elective) [G06], 319, 320, 321, 322, 323, 326, 328, 329, 331, 332, 333, 335, 351, 352, 357, 360, 370, plus `open` (Special Topics 260/360 content varies by year, p.54).
 
 ---
 
@@ -54,7 +54,7 @@ Total `SPINE` = 10 units. The Marketing track departs from it (requires both 335
 4. BUSN 329 Personal Financial Management
 5. BUSN 351 Business Analytics
 
-**Line 4 (every member of `BUSN_ELECTIVE_POOL`, fully expanded):** BUSN 212, 216, 225, 260, 305 (two 0.50-unit enrolments), 307, 319, 320, 321, 322, 323, 326, 328, 329, 331, 332, 333, 351, 352, 357, 360, 370; plus whichever of 335/352 was not used at line 2; plus whichever of 323/326/329/351/357 were not used at line 3; plus `open` (Special Topics offerings vary, p.54). **Barred: BUSN 257** — "Does not count toward the major or minor" (p.70).
+**Line 4 (every member of `BUSN_ELECTIVE_POOL`, fully expanded):** BUSN 212, 216, 225, 260, 305 (two 0.50-unit enrolments), 307 (0.50 unit, p.54; "A full unit is required to fulfill a Business Program elective requirement", p.70, so BUSN 307 alone does not fill the elective) [G06], 319, 320, 321, 322, 323, 326, 328, 329, 331, 332, 333, 351, 352, 357, 360, 370; plus whichever of 335/352 was not used at line 2; plus whichever of 323/326/329/351/357 were not used at line 3; plus `open` (Special Topics offerings vary, p.54). **Barred: BUSN 257** — "Does not count toward the major or minor" (p.70).
 
 **Line 6 (4 alternatives):** MAT 217 Applied Statistics; MAT 327; ECO 257; PSY 217.
 
@@ -69,8 +69,8 @@ Total `SPINE` = 10 units. The Marketing track departs from it (requires both 335
 **Ambiguity B — line 4, what "one additional BUSN elective" excludes (p.69).**
 - Reading 1: any BUSN course not already counted toward this major, including 0.50-unit and directed-study courses, subject only to the explicit bar on BUSN 257 (p.70).
 - Reading 2: "elective" means a regular upper-level classroom course, excluding directed study (307, 370) and internship (357) by convention, as the science departments spell out explicitly in their own major texts (e.g. Chemistry, p.73: "not including 307, 308, 309, or 357").
-- **Judgement: Reading 1 is correct as written.** The deciding words are the single explicit exclusion the Business Program chose to write — BUSN 257's "Does not count toward the major or minor" (p.70). The program knows how to bar a course from the major and did so once. No other bar appears. A planner should not import the chemistry convention.
-- A registrar would have to confirm: whether BUSN 307 and 370 are accepted as the additional elective, and whether BUSN 305 may be double-enrolled to make the required full unit (p.70 says "A full unit is required to fulfill a Business Program elective requirement" and "May be repeated once for credit", which together permit exactly one full unit from 305).
+- **Judgement: Reading 1 is correct as written.** The deciding words are the single explicit exclusion the Business Program chose to write — BUSN 257's "Does not count toward the major or minor" (p.70). The program knows how to bar a course from the major and did so once. No other bar appears. A planner should not import the chemistry convention. But a 0.50-unit course cannot fill the elective by itself: "A full unit is required to fulfill a Business Program elective requirement" (p.70), and BUSN 307 is a 1/2-unit Directed Study (p.54), so BUSN 307 alone is short of the elective. [G06]
+- A registrar would have to confirm: whether BUSN 370 (one unit) is accepted as the additional elective (BUSN 307 at 0.50 unit cannot be, by itself [G06]), and whether BUSN 305 may be double-enrolled to make the required full unit (p.70 says "A full unit is required to fulfill a Business Program elective requirement" and "May be repeated once for credit", which together permit exactly one full unit from 305).
 
 **Ambiguity C — whether the general Business track is a separate declarable program from the six concentrations (pp.68-69).**
 - Reading 1: seven declarable programs. The prose says "The major offers concentrations in finance, marketing, management, analytics, technology & design, and international business" (pp.68-69) and the requirement block is headed "Major Tracks:" with seven named, separately-costed lists (p.69).
@@ -523,7 +523,7 @@ Naming note: the heading reads "Business: Technology & Design Management Track" 
 ### requirements
 
 1-5. `SPINE` — `unit_value`: 10 — `status`: exact, line-3 internship option `external` (p.69)
-6. `3 of: ARTD 224, CS 112, CS 220, ENGR 101, ENGR 190, ENGR 302` — `unit_value`: 3 — `status`: exact (p.69)
+6. `3 of: ARTD 224, CS 112, CS 220, ENGR 101, ENGR 190, ENGR 302` — `unit_value`: 3, but only 2.5 when ENGR 101 (0.50 unit, p.99) is one of the three — `status`: exact (p.69) [G05]
 
 No outside-discipline constraint is stated here, and none is needed: all six line-6 options are outside the Business Program.
 
@@ -535,11 +535,11 @@ No outside-discipline constraint is stated here, and none is needed: all six lin
 1. ARTD 224 Design Thinking and Problem Solving
 2. CS 112 Computer Science Principles
 3. CS 220 Fundamentals of Computer Science
-4. ENGR 101
+4. ENGR 101 — 0.50 unit (p.99) [G05]
 5. ENGR 190
-6. ENGR 302
+6. ENGR 302 — "Prerequisite: 190." (p.100) [G05]
    - Combinations (20): {224,112,220}, {224,112,101}, {224,112,190}, {224,112,302}, {224,220,101}, {224,220,190}, {224,220,302}, {224,101,190}, {224,101,302}, {224,190,302}, {112,220,101}, {112,220,190}, {112,220,302}, {112,101,190}, {112,101,302}, {112,190,302}, {220,101,190}, {220,101,302}, {220,190,302}, {101,190,302}.
-   - No `open` element; no constraint beyond choosing three.
+   - No `open` element. All twenty are allowed by the track text, but the ten combinations containing ENGR 101 total only 2.5 units, not 3, and the combinations containing ENGR 302 without ENGR 190 need ENGR 190 taken anyway as its prerequisite (p.100), an extra unit outside the track count. [G05]
 
 ### ambiguities
 
@@ -549,10 +549,10 @@ Recorded as a naming matter rather than an ambiguity: the heading contains the w
 
 ### expected_planner_output
 
-- **Exact set of course units required, counted: 13.**
+- **Exact set of course units required, counted: 13, or 12.5 if ENGR 101 is one of the three line-6 courses** (ENGR 101 is 0.50 unit, p.99), unless the registrar requires another half unit to reach the stated 13. [G05]
 - `catalogue_total`: "Total of 13 units." (p.69)
-- `derived_total`: 10 + 3 = 13 units.
-- `total_matches`: **yes.**
+- `derived_total`: 10 + 3 = 13 units, or 10 + 2.5 = 12.5 units with ENGR 101. [G05]
+- `total_matches`: **yes, except when ENGR 101 is chosen (12.5 against a stated 13; registrar question).** [G05]
 - `cognates` (outside BUSN): ECO 113, ECO 114, the statistics course, and all three line-6 courses — **6 of 13 units**, all inside the stated total. Tied with International Business for the most outside coursework.
 - `core_overlap` (only where the catalogue says so):
   - ECO 113, ECO 114 — HS list, p.34 (same discipline; one counts).
@@ -566,13 +566,13 @@ Recorded as a naming matter rather than an ambiguity: the heading contains the w
 - `blocking_conditions`: all Program 1 blocking conditions. Added here:
   - ARTD 224 — no prerequisite stated in the assigned text (it appears only in the LA Core list, p.29).
   - CS 112, CS 220 — no prerequisites stated in the assigned text.
-  - ENGR 101, ENGR 190, ENGR 302 — not described in the assigned text; ENGR 302 is a 300-level course and may carry prerequisites that are not visible here.
+  - ENGR 101 is 0.50 unit (p.99), so it supplies only half of a line-6 unit. ENGR 302 "Prerequisite: 190." (p.100), so choosing ENGR 302 means taking ENGR 190 first. ENGR 190 prints no prerequisite (p.99). [G05]
   - BUSN 225 "Identical to ENGR 225" (p.70) — not required by this track, but it shows the Business and Engineering programs are cross-listed, so a reviewer should check whether any of ENGR 101/190/302 is likewise cross-listed with a BUSN number, which would raise the COM 319 problem again.
 
 ### notes_for_reviewer
 
 1. **The heading says "Management" but this is not the Management track** (p.69). Two of the seven track names contain "Management"; string matching will conflate them.
-2. **Three of the six line-6 options (ENGR 101, ENGR 190, ENGR 302) cannot be verified from the assigned text.** ARTD 224 (LA list, p.29), CS 112 and CS 220 (SM/SL list, p.38) are confirmed.
+2. **ENGR 101 is a 0.50-unit course (p.99) and ENGR 302 requires ENGR 190 (p.100).** A track built with ENGR 101 totals 12.5, not 13, and a track built with ENGR 302 but not ENGR 190 needs ENGR 190 as an extra course. ARTD 224 (LA list, p.29), CS 112 and CS 220 (SM/SL list, p.38) are confirmed. [G05]
 3. **Best Core overlap of the seven tracks** (ARTD 224 → LA, p.29; CS 112/220 → SM/SL, p.38). Worth surfacing when a student compares tracks on total workload rather than on subject interest.
 4. **No "at least one outside the Business Program" clause here** (p.69), unlike Finance, Management and Marketing — because all six options already are outside. A planner that applies the constraint uniformly will not break anything, but a planner that *reports* it will mislead.
 5. **Check ENGR cross-listings.** BUSN 225 is "Identical to ENGR 225" (p.70), so the two programs do cross-list; if ENGR 101/190/302 are likewise cross-listed, the COM 319 identity problem recurs here.
@@ -603,7 +603,7 @@ Recorded as a naming matter rather than an ambiguity: the heading contains the w
 
 **Line 2 (5 alternatives):** BUSN 357; BUSN 323; BUSN 326; BUSN 329; BUSN 351.
 
-**Line 3 — every member of `BUSN_ELECTIVE_POOL` not already counted, fully expanded:** BUSN 212, 215, 216, 225, 260, 305 (two 0.50-unit enrolments to make one unit, p.70), 307, 319, 320, 321, 322, 328, 331, 332, 333, 335, 352, 360, 370; plus whichever of 323/326/329/351/357 were not used at line 2; plus `open` (Special Topics content varies, p.54). **Barred: BUSN 257** (p.70).
+**Line 3 — every member of `BUSN_ELECTIVE_POOL` not already counted, fully expanded:** BUSN 212, 215, 216, 225, 260, 305 (two 0.50-unit enrolments to make one unit, p.70), 307 (0.50 unit, p.54; "A full unit is required to fulfill a Business Program elective requirement", p.70, so BUSN 307 alone does not fill the elective) [G06], 319, 320, 321, 322, 328, 331, 332, 333, 335, 352, 360, 370; plus whichever of 323/326/329/351/357 were not used at line 2; plus `open` (Special Topics content varies, p.54). **Barred: BUSN 257** (p.70).
 
 **Line 4 (3 alternatives):** ECO 113 Principles of Microeconomics; ECO 114 Principles of Macroeconomics; ECO 161 Foundations of Economics.
 

@@ -26,7 +26,7 @@ C4. `sequence (choose 1): ENGR 408+ENGR 409 | ENGR 471` — unit_value 1 — sta
 
 ### alternatives (Core)
 - **C2 — 2 alternatives:** (a) PHY 162 Introductory Mechanics + PHY 186 Introductory Electromagnetism, the default; (b) PHY 161 General Physics I + PHY 185 General Physics II, **only** "Late-entry engineering or engineering science students" and **only** by petition to SAAC (p. 99). Type `external`.
-- **C4 — 2 alternatives:** (a) ENGR 408 + ENGR 409, each "A two-semester equivalent of 471. 0.50 unit." (pp. 102-103) — together 1.00 unit; (b) ENGR 471 Senior Thesis - Design Project (p. 103), unit value not stated but necessarily 1.00 for the Core total to reach 10.
+- **C4 — 2 alternatives:** (a) ENGR 408 + ENGR 409, each "A two-semester equivalent of 471. 0.50 unit." (pp. 102-103) — together 1.00 unit; (b) ENGR 471 Senior Thesis - Design Project (p. 103), 1 unit by the catalogue's default ("Unless otherwise stated, courses listed carry one unit of credit", p. 54), which is what the Core total of 10 needs. [G18]
 - **Strongly recommended, NOT required:** one of ECO 113, ECO 114, ECO 161 (p. 99). Recorded so a planner does not promote it.
 
 ### Math & Basic Science Electives list (referenced by both majors)
@@ -85,10 +85,10 @@ major-BS
 - ENGR 208 Materials Science II
 - ENGR 225 Patents and Intellectual Property
 - ENGR 226 Project Management/Societal Impact
-- ENGR 260 Special Topics (`unnamed` — no unit value, no title)
+- ENGR 260 Special Topics (no title; 1 unit by the p. 54 default) [G18]
 - ENGR 263 Ethics of Computer Technology
 - ENGR 302 Mechanical Engineering Tools
-- ENGR 307 Directed Study (`unnamed` unit value)
+- ENGR 307 Directed Study (0.50 unit: "Directed Study courses (307, 1/2 unit; 370, one unit)", p. 54) [G18]
 - ENGR 316 Digital Systems
 - ENGR 317 Semiconductor Electronics
 - ENGR 323 Electronics Integration
@@ -101,9 +101,9 @@ major-BS
 - ENGR 342 Signal Processing
 - ENGR 350 Engineering Design & Manufacturing
 - ENGR 352 Engineering Electromagnetics
-- ENGR 357 Internship (`unnamed` unit value)
-- ENGR 360 Special Topics (`unnamed`)
-- ENGR 370 Directed Study (`unnamed`)
+- ENGR 357 Internship (1 unit by the p. 54 default) [G18]
+- ENGR 360 Special Topics (1 unit by the p. 54 default) [G18]
+- ENGR 370 Directed Study (1 unit: "370, one unit", p. 54) [G18]
 - whichever of ENGR 315, 321, 347, 414, 418, 422 were **not** used at line 4 (five of the six remain available)
 
 Plus the six named Computer Science courses, closed:
@@ -170,7 +170,7 @@ Under Ambiguity A1 Reading 2 the total is **26.5**.
 **25.5 units** (10 + 1 + 0.5 + 1 + 2 + 11), labelled **derived, not quoted**.
 
 **total_matches**
-**Cannot be assessed — there is nothing to match against.** A planner must display 25.5 as a derived figure and say the catalogue states no total. Note the figure is fragile: ENGR 401 is 0.50 unit (p. 102), ENGR 101 is 0.50 unit (p. 99), and ENGR 260, 307, 357, 360, 370 have **no stated unit value**, so an elective selection can move the real total below 25.5 while still satisfying "eleven additional units" on a course count.
+**Cannot be assessed — there is nothing to match against.** A planner must display 25.5 as a derived figure and say the catalogue states no total. Note the figure is fragile: ENGR 401 is 0.50 unit (p. 102), ENGR 101 is 0.50 unit (p. 99), and ENGR 307 is 0.50 unit (p. 54; ENGR 260, 357, 360, 370 and 471 take the one-unit default, p. 54), so an elective selection [G18] can move the real total below 25.5 while still satisfying "eleven additional units" on a course count.
 
 **cognates**
 The catalogue does **not** use the word "cognate" in the Engineering section. Everything is counted inside the degree. Required from outside the ENGR prefix:
@@ -229,7 +229,7 @@ The catalogue does **not** use the word "cognate" in the Engineering section. Ev
 5. **ENGR 263's cross-listing line is self-referential:** "Identical to ENGR 263 and PHI 263" (p. 100). The CS version reads "Identical to ENGR 263 and PHI 263" (p. 85), which is correct from CS's point of view. The ENGR entry should read "Identical to CS 263 and PHI 263". A planner matching cross-listings mechanically will fail to link ENGR 263 to CS 263.
 6. **Several ENGR electives depend on PHY courses that are only optional**: ENGR 334 and ENGR 352 need PHY 331/PHY 332; ENGR 336, ENGR 339 and (via them) ENGR 422 need PHY 320. None of PHY 320, 331, 332 is required; all three are Math & Basic Science electives. A student picking ENGR 414 or ENGR 422 at line 4 incurs two to four unlisted prior courses.
 7. **ENGR 250 requires a grade of C or higher in MAT 122 and PHY 186** (p. 100), not merely completion. ENGR 250 is a Core requirement, so this grade condition gates the entire degree. No other program in these sections has a course-level grade gate.
-8. **Half-unit and unvalued courses:** ENGR 101 and ENGR 401 are 0.50 unit; ENGR 408 and ENGR 409 are 0.50 each; ENGR 260, 307, 357, 360, 370 and 471 have no stated unit value. The 25.5 figure assumes ENGR 471 is 1.00.
+8. **Half-unit and unvalued courses:** ENGR 101 and ENGR 401 are 0.50 unit; ENGR 408 and ENGR 409 are 0.50 each; ENGR 307 is 0.50 (p. 54). ENGR 260, 357, 360, 370 and 471 carry the one-unit default (p. 54), so the 25.5 figure holds with ENGR 471. [G18]
 9. **A BS Engineering student cannot take a second major** (p. 8) and cannot take an engineering minor (none exists, p. 99).
 10. **ENGR 226 is the only CP-satisfying course** in either engineering program and it is optional. Given the Core squeeze in note 3, a planner should treat ENGR 226 and ENGR 263 as near-mandatory in practice even though the catalogue lists them as ordinary electives.
 11. **GEO 167 and GEO 324 cannot be verified** from the sections assigned here; neither appears in any Hanover Core list.
@@ -264,8 +264,8 @@ major-BA
 
 **Line 3 — fully expanded. Every ENGR code the catalogue defines, minus ENGR 190, ENGR 250 and the capstone (408/409/471) consumed by the Core:**
 - 100-level: ENGR 101 Exploring Engineering (**0.50 unit**)
-- 200-level: ENGR 207; ENGR 208; ENGR 225; ENGR 226; ENGR 260 (`unnamed`); ENGR 263
-- 300-level: ENGR 302; ENGR 307 (`unnamed`); ENGR 311; ENGR 315; ENGR 316; ENGR 317; ENGR 321; ENGR 323; ENGR 325 (**unenterable — prerequisite ENGR 305 does not exist**); ENGR 328; ENGR 330; ENGR 334; ENGR 336; ENGR 339; ENGR 342; ENGR 347; ENGR 350; ENGR 352; ENGR 357 (`unnamed`); ENGR 360 (`unnamed`); ENGR 370 (`unnamed`)
+- 200-level: ENGR 207; ENGR 208; ENGR 225; ENGR 226; ENGR 260 (1 unit by the p. 54 default) [G19]; ENGR 263
+- 300-level: ENGR 302; ENGR 307 (0.50 unit, p. 54) [G19]; ENGR 311; ENGR 315; ENGR 316; ENGR 317; ENGR 321; ENGR 323; ENGR 325 (**unenterable — prerequisite ENGR 305 does not exist**); ENGR 328; ENGR 330; ENGR 334; ENGR 336; ENGR 339; ENGR 342; ENGR 347; ENGR 350; ENGR 352; ENGR 357, ENGR 360, ENGR 370 (1 unit each by the p. 54 default; 370 "one unit", p. 54) [G19]
 - 400-level: ENGR 401 (**0.50 unit**); ENGR 414; ENGR 418; ENGR 422
 - **Not eligible under Reading 1 of A5:** CS 223, CS 231, CS 315, CS 340, CS 345, CS 362 — the BS sentence names them explicitly and the BA sentence does not.
 - Type `open`: none stated.
@@ -307,7 +307,7 @@ major-BA
 10 + 1 + 5 = **16 units**.
 
 **total_matches**
-**Yes.** The BA reconciles exactly, provided ENGR 471 is 1.00 unit (or ENGR 408 + 409 are taken) and no half-unit elective is used. Using ENGR 101 or ENGR 401 among the five additional units keeps the unit arithmetic intact but increases the course count, so a planner counting courses will show 17 or 18 courses against a stated 16 units.
+**Yes.** The BA reconciles exactly, ENGR 471 being 1.00 unit by the p. 54 default, provided no half-unit elective is used. Using ENGR 101, ENGR 307 (0.50, p. 54) or ENGR 401 [G19] among the five additional units keeps the unit arithmetic intact but increases the course count, so a planner counting courses will show 17 or 18 courses against a stated 16 units.
 
 **cognates**
 The catalogue uses no cognate language. Required from outside the ENGR prefix:
@@ -344,7 +344,7 @@ All Core and ENGR prerequisites listed under the BS apply identically, in partic
 3. **ENGR 325 is unenterable** (note 4 of the BS applies identically).
 4. **"Engineering Science" is not in the catalogue's own list of majors.** The list on p. 9 names "engineering" and nothing else from this department, yet the section defines two distinct degrees with different requirements and different totals (p. 99). A planner driven by the p. 9 list will not know Engineering Science exists; one driven by p. 99 will not find it on p. 9.
 5. **The ENGS abbreviation appears once** — "Engineering Science (ENGS)" (p. 99) — and no course carries an ENGS prefix. A planner must not search for ENGS courses.
-6. **Half-unit courses (ENGR 101, ENGR 401) and unvalued courses (ENGR 260, 307, 357, 360, 370) can satisfy "units" while inflating the course count.** See Ambiguity A7.
+6. **Half-unit courses (ENGR 101, ENGR 307, ENGR 401) can satisfy "units" while inflating the course count.** ENGR 260, 357, 360 and 370 are 1 unit each by the p. 54 default. See Ambiguity A7. [G19]
 7. **Both engineering degrees share one Core, so a student switching between them loses nothing already completed** — 10 of the BA's 16 units and 10 of the BS's 25.5 are identical. Worth surfacing, because the BS's feasibility problem (BS note 3) makes a switch to the BA a realistic remedy.
 8. **No engineering minor exists** — stated twice, at p. 99 ("Minors are not offered.") and by omission from pp. 11-12.
 

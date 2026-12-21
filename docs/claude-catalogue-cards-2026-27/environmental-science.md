@@ -133,7 +133,7 @@ Judgement: **Reading 1 is correct.** The parallel clauses in the other three tra
   - Sustainability Studies pairing: "at least seven uniquely different, full credit courses (not including the culminating experience) in both majors, and the courses do not overlap with a concentration of electives within the Sustainability Studies major (e.g., a student cannot major in Environmental Biology and also use a concentration of electives from the Biology major within their Sustainability Studies major)" (p.108) — this names Environmental Biology explicitly.
   - Shared frame: 2.0 GPA in the major including "any required cognate courses"; at most two D-range courses counted toward the major; 50% of major courses at Hanover (college-rules.txt, p.8).
   - Fee: ENV 265 "Fee charged." (p.110).
-  - Prerequisites for the 8 Biology courses and the 2 cognates are **not stated anywhere in the assigned sections** — a planner cannot sequence the Biology block from this catalogue text.
+  - BIO 161 "is open only to first-year students" (p.66): a student who has not taken BIO 161 in the first year cannot start this track's Biology block. BIO 185 "Prerequisite: BIO 161." (p.66); BIO 221 "Prerequisites: BIO 185. Prerequisite/co-requisite: CHE 161 or equivalent." (p.66); BIO 231 "Prerequisite: BIO 185." (p.67). So the chain is BIO 161 (first year) → BIO 185 → BIO 221 / BIO 231. [G20]
 
 ### notes_for_reviewer
 - **ENV 201 and ENV 401 are Pass/Fail only** (p.110). Under college-rules.txt p.15, "Courses meeting College general degree or major or minor requirements ... may not be taken with a Pass-Fail Option status." These two courses are required major courses that are *mandatorily* Pass/Fail. Either they are exempt from that rule as departmentally graded P/F (not the student-elected "Pass-Fail Option"), or there is a conflict. The more defensible reading is that the p.15 rule governs the student-elected option only, and that mandatory departmental P/F grading is different — but a planner that warns students off them, or that feeds them into the major-GPA calculation, will be wrong. **Remedy: confirm with the registrar whether ENV 201/401 enter the 2.0 major-GPA computation at all.** They cannot, if they carry no letter grade.
@@ -206,8 +206,8 @@ Enumerated: composition 2 admits 4 × 10 = 40 sets; composition 3 admits 6 × 10
 So the field requirement in this track is always absorbed by an existing slot and never adds a unit. This is the only one of the three field-course tracks where **all three** named field courses are reachable from within the track's own slots.
 
 **Line 10 — Biology cognate:**
-1. BIO 161
-2. BIO 165
+1. BIO 161 — "open only to first-year students" (p.66) [G20]
+2. BIO 165 — "Not open to students with prior credit in Bio 161 or equivalent" (p.66) [G20]
 3. Type `open`: "any college-level, laboratory-based Biology course" (p.109) — unbounded, and includes transfer work subject to college-rules.txt pp.13–14.
 
 **Line 11 — comprehensive evaluation:** ENV 496, no alternative, with a grade floor: "with a grade of C-or better" (p.109).
@@ -256,6 +256,7 @@ Judgement: **Reading 1 is correct** and the clause is binding, not advisory: "at
   - ENV 401 senior year, Winter Term only (pp.109, 110) — one opportunity.
   - ENV 496 must be passed "with a grade of C-or better" (p.109) — a grade floor stricter than the college's D-range allowance for major courses (college-rules.txt, p.8). This is the only stated grade floor on a single course in the Environmental Science section.
   - ENV 457 "Permission of advisor"; ENV 471 "Prerequisite: Senior standing and consent of the directing professor" (p.110).
+  - Biology cognate: BIO 161 "is open only to first-year students" (p.66), so a student past the first year must use BIO 165 or another laboratory Biology course; BIO 165 is "Not open to students with prior credit in Bio 161 or equivalent" (p.66); BIO 185 "Prerequisite: BIO 161." (p.66). [G20]
   - Double-major bar: Geology is the correlated discipline — the catalogue's own example is "a student cannot double major in ... Geology and the Env Geochemistry track" (p.108), and by the same logic Geology + Environmental Geology is barred. Note the catalogue's examples both concern **Geochemistry**, never Environmental Geology, so the bar on Geology + Environmental Geology is inferred from the general rule, not stated.
   - "Students cannot major in more than one track in the Environmental Science major." (p.108)
   - Sustainability Studies double-major rule: seven uniquely different full-credit courses, culminating experience excluded (p.108). Note "full credit" — ENV 201, ENV 401 and ENV 496 are fractional and so cannot count toward the seven.
