@@ -3359,10 +3359,10 @@
       "title": null,
       "department": "GEO",
       "areas": [
-        "SM"
+        "SL"
       ],
       "in_core_list": [
-        "SM"
+        "SL"
       ],
       "in_description": [],
       "catalogue_conflict": [],
@@ -3373,10 +3373,10 @@
       "title": null,
       "department": "GEO",
       "areas": [
-        "SM"
+        "SL"
       ],
       "in_core_list": [
-        "SM"
+        "SL"
       ],
       "in_description": [],
       "catalogue_conflict": [],
@@ -3474,10 +3474,10 @@
       "title": null,
       "department": "GEO",
       "areas": [
-        "SM"
+        "SL"
       ],
       "in_core_list": [
-        "SM"
+        "SL"
       ],
       "in_description": [],
       "catalogue_conflict": [],
@@ -3488,10 +3488,10 @@
       "title": null,
       "department": "GEO",
       "areas": [
-        "SM"
+        "SL"
       ],
       "in_core_list": [
-        "SM"
+        "SL"
       ],
       "in_description": [],
       "catalogue_conflict": [],
@@ -3521,10 +3521,10 @@
       "title": null,
       "department": "GEO",
       "areas": [
-        "SM"
+        "SL"
       ],
       "in_core_list": [
-        "SM"
+        "SL"
       ],
       "in_description": [],
       "catalogue_conflict": [],
@@ -5344,14 +5344,14 @@
       "title": "Intro to Kinesiology & Intgrtv Phys",
       "department": "KIP",
       "areas": [
-        "SM"
+        "SL"
       ],
       "in_core_list": [
-        "SM"
+        "SL"
       ],
       "in_description": [],
       "catalogue_conflict": [
-        "SM"
+        "SL"
       ],
       "has_2026_27_description": true,
       "units": 1.0
@@ -5360,14 +5360,14 @@
       "title": "Anatomy & Physiology I",
       "department": "KIP",
       "areas": [
-        "SM"
+        "SL"
       ],
       "in_core_list": [
-        "SM"
+        "SL"
       ],
       "in_description": [],
       "catalogue_conflict": [
-        "SM"
+        "SL"
       ],
       "has_2026_27_description": true,
       "units": 1.0

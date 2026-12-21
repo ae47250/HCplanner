@@ -1,6 +1,7 @@
 {
  "_note": "Catalogue sentences 'not open to students with (prior) credit in ...': the course may not come after the listed courses. Built from catalogue-2026-27.md (line numbers given); the live site does not ship the catalogue text, so the checker reads this file.",
  "rules": {
+  "GEO 168": {"not_after": ["GEO 160", "GEO 167"], "catalogue": "Not open to students with prior credit in a Geo16X course.", "line": 5788},
   "BIO 165": {
    "not_after": [
     "BIO 161"

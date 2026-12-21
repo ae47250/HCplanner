@@ -1,5 +1,5 @@
 {
- "_note": "Built by scripts/build-exclusions.py from the 2026-27 catalogue. Engine and oracle: at most one course of each pair; 'before' order; 'first_year' courses in Year 1.",
+ "_note": "Built by scripts/build-exclusions.py from the 2026-27 catalogue. Engine and oracle: at most one course of each pair; 'before' order; 'first_year' courses in Year 1. Prerequisite paths and KIP 162/186 before KIP 215/230 use the ordered rules in not-open.json.",
  "pairs": [
   {
    "courses": [
@@ -59,43 +59,19 @@
   },
   {
    "courses": [
+    "GEO 160",
+    "GEO 168"
+   ],
+   "catalogue": "Not open to students with prior credit in a Geo16X course.",
+   "entry": "GEO 168"
+  },
+  {
+   "courses": [
     "GER 222",
     "GER 322"
    ],
    "catalogue": "cannot receive credit for both 222 and 322",
    "entry": "GER 322"
-  },
-  {
-   "courses": [
-    "KIP 162",
-    "KIP 215"
-   ],
-   "catalogue": "Not open to students with prior credit in KIP 215 or KIP 230.",
-   "entry": "KIP 162"
-  },
-  {
-   "courses": [
-    "KIP 162",
-    "KIP 230"
-   ],
-   "catalogue": "Not open to students with prior credit in KIP 215 or KIP 230.",
-   "entry": "KIP 162"
-  },
-  {
-   "courses": [
-    "KIP 186",
-    "KIP 215"
-   ],
-   "catalogue": "Not open to students with prior credit in KIP 215 or KIP 230.",
-   "entry": "KIP 186"
-  },
-  {
-   "courses": [
-    "KIP 186",
-    "KIP 230"
-   ],
-   "catalogue": "Not open to students with prior credit in KIP 215 or KIP 230.",
-   "entry": "KIP 186"
   },
   {
    "courses": [
@@ -189,24 +165,6 @@
   {
    "course": "BIO 161",
    "catalogue": "This class is open only to first-year students."
-  }
- ],
- "dropped_because_one_leads_to_the_other": [
-  {
-   "courses": [
-    "MAT 101",
-    "MAT 113"
-   ],
-   "catalogue": "Not open to students with prior credit in MAT113 or MAT121 or above.",
-   "entry": "MAT 101"
-  },
-  {
-   "courses": [
-    "MAT 101",
-    "MAT 121"
-   ],
-   "catalogue": "Not open to students with prior credit in MAT113 or MAT121 or above.",
-   "entry": "MAT 101"
   }
  ]
 }

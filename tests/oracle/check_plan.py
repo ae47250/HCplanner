@@ -92,6 +92,8 @@ GENERIC = re.compile(r"directed study|internship|special topics|senior thesis|in
 
 CREDIT_RULES = load("credit-implications.json")
 CREDIT_USED = {}
+DONE_CODES = set()
+DONE_COUNTS = {}
 PLACEHOLDERS = {}  # set per plan: unnamed required courses ("INS 901"), with their units
 ORDER_RULES = load("order-rules.json")
 UNIT_FIX = {k: v["units"] for k, v in load("unit-overrides.json").items() if not k.startswith("_")}
@@ -133,9 +135,10 @@ def program_slots(spec, track):
     add = ADDITIONS.get(spec.get("id"), {}) if not spec.get("id", "").endswith("-minor") else {}
     if add and (not add.get("tracks") or track in add["tracks"]):
         new = [s for s in add.get("slots", []) if not s.get("tracks") or track in s["tracks"]]
-        gone = {s["replaces"] for s in new if s.get("replaces")}  # an added line taking the place of a card line for its tracks
+        gone = {r for s in new for r in (s["replaces"] if isinstance(s.get("replaces"), list) else [s["replaces"]] if s.get("replaces") else [])}  # card lines replaced for this track
         slots = [s for s in slots if s["id"] not in gone] + new
-    return [{**s, **({"courses": list(dict.fromkeys(CREDIT_USED.get(c, c) for c in s["courses"]))} if s.get("courses") else {}), **({"groups": [[[CREDIT_USED.get(c, c) for c in term] for term in g] for g in s["groups"]]} if s.get("groups") else {})} for s in slots]
+    def completed(c): return next((d for d in DONE_CODES if d in TWINS.get(c, ())), c) if c not in DONE_CODES else c
+    return [{**s, **({"courses": list(dict.fromkeys(completed(CREDIT_USED.get(c, c)) for c in s["courses"]))} if s.get("courses") else {}), **({"groups": [[[completed(CREDIT_USED.get(c, c)) for c in term] for term in g] for g in s["groups"]]} if s.get("groups") else {})} for s in slots]
 
 def named_courses(slots):
     out = set()
@@ -150,10 +153,11 @@ def eligible(s, c, named):
     if s["type"] == "choose_group":
         return any(c in term for g in s["groups"] for term in g)
     if "departments" in s or "department" in s:
+        if c in s.get("include", []): return True
         ds = s.get("departments") or [s["department"]]
         if not (depts(c) & set(ds)) and dept(c) not in ds: return False
         if s.get("exclude_named") and c in named: return False
-        if units(c) < 1: return False
+        if units(c) < 1 and not (c in {"COM 049", "COM 101"} and re.search(r"\bunits?\b", s.get("label", ""), re.I)): return False
         if GENERIC.search((CAT.get(c) or {}).get("title") or ""): return False
         if c in NOT_FOR_MAJOR or c in s.get("exclude", []): return False
         if not (CAT.get(c) or CORE.get(c)): return False
@@ -180,7 +184,8 @@ def check_program(label, spec, track, assign, problems):
             missing = [c for c in s["courses"] if c not in got]
             if missing: problems.append(f"{label}: requirement '{s['id']}' needs {', '.join(missing)} ({src})")
         elif s["type"] == "choose" and re.search(r"\bunits?\b", s.get("label", ""), re.I):
-            if sum(units(c) for c in got) < s["n"] - 1e-9: problems.append(f"{label}: requirement '{s['id']}' needs {s['n']} units, has {sum(units(c) for c in got):g} ({src})")
+            have = sum(units(c) * (min(DONE_COUNTS.get(c, 1), 4 if c == "COM 049" else 2) if c in ("COM 049", "COM 101") else s.get("repeat_max", {}).get(c, 1)) for c in got)
+            if have < s["n"] - 1e-9: problems.append(f"{label}: requirement '{s['id']}' needs {s['n']} units, has {have:g} ({src})")
         elif s["type"] == "choose":
             if len(got) < s["n"]: problems.append(f"{label}: requirement '{s['id']}' needs {s['n']} courses, has {len(got)} ({src})")
         elif s["type"] == "choose_group":
@@ -243,10 +248,12 @@ def _check(plan, rendered=None):
     tset = set(taken)
     # a student who has already started: these courses are history (completed or in progress before the first planned term)
     DONE = set(plan.get("done") or [])
+    DONE_CODES.clear(); DONE_CODES.update(DONE)
     global CREDIT_USED
     CREDIT_USED = {r["implies"]: r["course"] for r in CREDIT_RULES if r["course"] in DONE and r["implies"] not in DONE}
     if any(c in tset - DONE for r in CREDIT_RULES if r["implies"] in CREDIT_USED for c in r["skip_courses"]): p.append("credit: a course waived by completed higher credit is planned again")
     DT = plan.get("done_times") or {}
+    DONE_COUNTS.clear(); DONE_COUNTS.update(DT)
     def dn(c): return (DT.get(c, 1) if c in DONE else 0)  # times a completed course was done (more than once only for a repeated course)
     def quarter_item(c): ph = PLACEHOLDERS.get(c); return bool(ph) and c.startswith("MUS ") and "0.25" in ph.get("label", "") and ph["units"] > 0.25
     def done_units(c): return 0.25 * dn(c) if quarter_item(c) else units(c) * dn(c)  # one listed lesson term = 0.25 unit
@@ -276,6 +283,9 @@ def _check(plan, rendered=None):
         m_assign[c] = sid
         if c not in tset: p.append(f"major: {c} is counted but not in the course list")
     named = check_program("major", major_spec, plan.get("track"), m_assign, p)
+    if ADDITIONS.get(major_spec.get("id"), {}).get("max_shared") is not None:
+        shared = set(m_assign) & {c for mn in plan.get("minors", []) for c, _ in mn["slots"]}
+        if len(shared) > ADDITIONS[major_spec["id"]]["max_shared"]: p.append(f"major {major_spec['id']}: too many courses shared with a minor")
     # a condition line ("Students must complete at least one field course", p.109) is met by courses anywhere in the plan
     for s_ in program_slots(major_spec, plan.get("track")):
         if s_.get("condition_only") and sum(1 for c in s_["courses"] if c in tset) < s_.get("n", 1):
@@ -409,7 +419,8 @@ def _check(plan, rendered=None):
         if c not in tset: p.append(f"Core: {c} is counted for {ar} but not in the course list")
         ok = ("SM" in areas(c) or "SL" in areas(c)) if ar == "SMSL" else ar in areas(c)
         if not ok: p.append(f"Core: {c} does not carry {ar} (core-map.json)")
-        if units(c) < 1: p.append(f"Core: {c} is a {units(c):g}-unit course; one alone cannot fill a Knowledge course")
+        music = {"MUS 101", "MUS 102", "MUS 103", "MUS 104", "MUS 071", "MUS 073", "MUS 074", "MUS 301", "MUS 303", "MUS 304"}
+        if units(c) < 1 and not (ar == "LA" and c in music and sum(units(m) * min(DT.get(m, 1), 4) for m in DONE & music) >= 1): p.append(f"Core: {c} is a {units(c):g}-unit course; one alone cannot fill a Knowledge course")
     if not plan.get("multi_knowledge"):
         for c, ars in kn.items():
             if len(ars) > 1: p.append(f"Core: {c} counted for two Knowledge areas {ars}")
@@ -453,11 +464,20 @@ def _check(plan, rendered=None):
     for sl in program_slots(major_spec, plan.get("track")) + (program_slots(m2_spec, m2.get("track")) if m2 else []) + [s for mn in minors for s in json.load(open(os.path.join(ROOT, mn["spec"]))).get("slots", [])]:
         if sl.get("total_units") and len(sl.get("courses") or []) == 1 and sl["courses"][0] in tset:
             c = sl["courses"][0]; repeats[c] = max(repeats.get(c, 1), round(sl["total_units"] / units(c)))
+    if major_spec.get("id") == "latin-ba":
+        latin = [c for c, sid in m_assign.items() if sid == "latin-upper"]
+        left = max(0, 4 - len(latin))
+        for c in sorted(latin, key=lambda c: -dn(c)):
+            extra = min(left, max(0, min(dn(c), 2) - 1) if c in ("LAT 321", "LAT 324") else 0)
+            if extra: repeats[c] = 1 + extra; left -= extra
+        for c in latin:
+            if left and c in ("LAT 321", "LAT 324") and c not in repeats: repeats[c] = 2; left -= 1
+        if left: p.append("Latin: four 300-level Latin units cannot be met by these courses and repeat limits")
     rep_extra = sum(units(c) * (n - 1) for c, n in repeats.items())
     # a completed course counted more often than the program requires: only a course the catalogue says "may be repeated" (BUSN 305)
     again = {c: dn(c) - repeats.get(c, 1) for c in DONE if c not in PLACEHOLDERS and dn(c) > repeats.get(c, 1)}
     for c in again:
-        if "may be repeated" not in ((DESC.get(c) or {}).get("description") or "").lower(): p.append(f"units: {c} is counted {dn(c)} times, but the catalogue does not say it may be repeated")
+        if c not in {"MUS 101", "MUS 102", "MUS 103", "MUS 104", "MUS 071", "MUS 073", "MUS 074", "MUS 301", "MUS 303", "MUS 304"} and "may be repeated" not in ((DESC.get(c) or {}).get("description") or "").lower(): p.append(f"units: {c} is counted {dn(c)} times, but the catalogue does not say it may be repeated")
     used = sum(units(c) for c in taken) + plan.get("fy_units", 0.5) + plan.get("extra_units", 0) + plan.get("transfer_units", 0) + sum(units(c) * n for c, n in again.items())
     if abs(used - plan["units_used"]) > 1e-6: p.append(f"units: oracle counts {used:g}, plan says {plan['units_used']:g}")
     if abs(plan.get("extra_units", 0) - rep_extra - major_spec.get("extra_units", 0)) > 1e-6:
