@@ -3,6 +3,10 @@
 Moved here from docs/todo.md on Dec 16, 2026, word for word. docs/todo.md now holds only what is open.
 Line numbers in the old text below may have moved since; search for the function or text instead.
 
+## Dropped Dec 19, 2026
+
+- Printed HCplanner sample for the Vice Provost meeting (the PDF-matches-card check is done: form and print must now be identical, PR #60): dropped by Agust ("let's not bother with this sample").
+
 ## Finished Dec 18, 2026 (final round, branch claude/final-round)
 
 - Three-year question with no accepted credit: the server instructions (rules 2 and 9) answer it in the chat: the catalogue's 35 units (p.7), that 35 units in three years from Hanover courses alone needs overloads in most terms and usually summer or other accepted credit, never "impossible" and no number of the chat's own; then the three details and the One Year Early plan. The planner's own three-year answer with no credit: Economics BA and Psychology BS fit at most 33.25 units by May 2029; Music BA is refused because MUS 901 needs 8 separate terms and only 6 remain.
