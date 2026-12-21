@@ -3,6 +3,10 @@
 Moved here from docs/todo.md on Dec 16, 2026, word for word. docs/todo.md now holds only what is open.
 Line numbers in the old text below may have moved since; search for the function or text instead.
 
+## Finished Dec 21, 2026 (catalogue round CAT, PR #91, squash-merged as ba6cccc)
+
+- Catalogue correctness round: 20 fixes from Claude's independent review of HCplanner against the 2026-27 catalogue (Dec 21, 2026), merged with ChatGPT's confirmed problems that also show on 206a7af. Main ones: (1) a finished cross-listed course gets no credit (Latin BA with HIS 252 done: "Infeasible"); (2) three Communication slots count courses, not units; (16) KIP 162 + 186 route refused (exclusions.json bars KIP 162 with a later KIP 230); (17) THS 471 cannot be chosen; (18) Engineering BS science replacements not modelled; (20) four MUS 101 terms count 0.25 unit, not 1, and do not fill LA. Codex prompt with all 20 items and their tests: "Codex prompt HCplanner 20 catalogue fixes.md" (sent to Agust in chat). Review doc: claude.ai artifact 6YRNJTjL4EKBmprVwmYqVK. After the pull request, Claude reruns the 20 tests (Claude wrote the prompt; a coding agent builds). Merged Dec 21, 2026 after all 13 GitHub checks passed on f9c9bb3 and Codex's review came back clean. THS 471 (row CATF) follows in the next round.
+
 ## Dropped Dec 19, 2026
 
 - Printed HCplanner sample for the Vice Provost meeting (the PDF-matches-card check is done: form and print must now be identical, PR #60): dropped by Agust ("let's not bother with this sample").
