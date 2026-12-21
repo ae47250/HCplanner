@@ -96,6 +96,7 @@ jobs:
             run: |
               python3 tests/check_students.py
               python3 tests/check_if_no.py
+              python3 tests/check_every_program.py
           - name: Cautious Core reading - plan checks
             run: HC_READING=cautious python3 tests/check_plans.py
           - name: Cautious Core reading - independent oracle
