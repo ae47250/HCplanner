@@ -1017,6 +1017,10 @@ if PATHWAY:
             if c != "FY 101": sched_notes += _evidence(c, r_["kind"], r_["calendar"], r_["calendar"] - (0 if r_["kind"] == "Fall" else 1))
     if PW_LEFT: print(f"  Not placed in a Hanover term: {', '.join(PW_LEFT)} (see 'Courses that do not fit yet' in ADVISOR NOTES)")
 elif major.get("no_term_plan"): print("\n(No term plan: this pathway has its own sequence; see ADVISOR NOTES.)")
+_usual = 4 * sum(1 for t_ in range(START) if t_ % 3 != 2 and not (PATHWAY and t_ // 3 + 1 in PATHWAY["away_years"]))  # normal Fall/Winter load already past
+_usual_hi = _usual + sum(1 for t_ in range(START) if t_ % 3 == 2 and not (PATHWAY and t_ // 3 + 1 in PATHWAY["away_years"]))
+_entered_units = _done_units() + TRANSFER
+_few_courses_entered = START > 0 and _entered_units < _usual - 2
 if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     from termsched import schedule as _schedule, LANG_LATE as _LANG_LATE
     ENTRY = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026))
@@ -1034,10 +1038,6 @@ if "--no-schedule" not in sys.argv and not major.get("no_term_plan"):
     # a named course the program requires more than once (THR 051 four times, PHY 301 twice) is planned once per time, each in
     # its own term, so its extra units sit in real terms instead of being taken out of the 35
     _total = 35 - EXTRA + sum(units(c_) * (n_ - 1) for c_, n_ in REPEAT.items())
-    _usual = 4 * sum(1 for t_ in range(START) if t_ % 3 != 2 and not (PATHWAY and t_ // 3 + 1 in PATHWAY["away_years"]))  # normal Fall/Winter load already past
-    _usual_hi = _usual + sum(1 for t_ in range(START) if t_ % 3 == 2 and not (PATHWAY and t_ // 3 + 1 in PATHWAY["away_years"]))
-    _entered_units = _done_units() + TRANSFER
-    _few_courses_entered = START > 0 and _entered_units < _usual - 2
     from termsched import HAS_LAB as _HAS_LAB
     SECS = {}  # 2026-27 terms: the chosen section (and lab) of each course, no two at the same time
     _abroad = [int(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--abroad=")]
@@ -1224,8 +1224,8 @@ if DONE or TRANSFER or START:
                  + (" The First-Year Seminar is assumed done (or waived for a transfer student)." if START > 0 else ""))
     if _few_courses_entered:
         _start_term = {"Fall": "Fall Term", "Winter": "Winter Term", "Spring/May": "Spring Term"}[_T[START % 3]]
-        _usual_range = f"{_usual}-{_usual_hi} units, 4 in each Fall and Winter Term and a 1-unit course in each Spring Term" if _usual_hi > _usual else f"{_usual} units, 4 in each Fall and Winter Term"
-        notes.append(f"FEW COURSES ENTERED: {_entered_units:g} units were entered. A student starting {_start_term} of Year {START // 3 + 1} with a normal load has usually finished about {_usual_range} (catalogue p.14). "
+        _usual_range = f"{_usual}–{_usual_hi} units, 4 in each Fall and Winter Term and a 1-unit course in each Spring Term" if _usual_hi > _usual else f"{_usual} units, 4 in each Fall and Winter Term"
+        notes.append(f"FEW COURSES ENTERED: {_entered_units:g} units were entered. A student starting {_start_term} of Year {START // 3 + 1} with a normal load has usually finished {_usual_range} (catalogue p.14). "
                      "If you have taken courses you did not list, add them: every course counts toward the 35 units you need to graduate. If your list is already complete, the rest may not fit by the end of Year 4. Ask your advisor.")
     if _only35: notes.append("COUNTS ONLY TOWARD THE 35 UNITS: " + ", ".join(_only35) + " (already taken; no requirement of these programs or the Core uses it). It is one of the student's free choices.")
     _nopre = []
