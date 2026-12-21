@@ -42,6 +42,8 @@ SJ = plan_for("data/2026-27/majors-auto/sociology-ba.json", cert="social-justice
 EV = plan_for("data/2026-27/majors-auto/environmental-science-ba.json", "Geochemistry")  # ENV 201 by Year 2
 # GPT audit rules (Dec 1 2026)
 HM = plan_for("data/2026-27/majors-auto/history-ba.json", minors=["asian-studies-minor", "race-and-ethnic-studies-minor"])  # 7 unique major courses
+GS = plan_for("data/2026-27/majors-auto/gender-studies-ba.json", minors=["race-and-ethnic-studies-minor"])
+LA = plan_for("data/2026-27/majors-auto/latin-ba.json")
 EH = plan_for("data/2026-27/majors-auto/english-ba.json", "Literary Studies", extra=("--major2=data/2026-27/majors-auto/history-ba.json",))  # two Senior Theses
 def f_theses_together(d, record):  # HIS 471 moved beside ENG 471, swapped with a course from that term (catalogue p.15)
     f = next(t for t in d["terms"] if "ENG 471" in t["courses"]); w = next(t for t in d["terms"] if "HIS 471" in t["courses"])
@@ -386,6 +388,8 @@ FAULTS = [
     ("is completed but not in the course list", ST, f_done_missing),
     ("should be done by the end of Year 2", ST, f_late_not_allowed),
     ("used for no minor", HM, f_share_major),
+    ("too many courses shared with a minor", GS, lambda d: d["minors"][0]["slots"].extend([[c, "five"] for c, _ in d["major_slots"][2:4]])),
+    ("Latin: four 300-level Latin units cannot be met", LA, lambda d: d["major_slots"].remove(["LAT 324", "latin-upper"])),
     ("the Secondary Education methods course for", SH, f_wrong_methods),
     ("is a year at Ivy Tech, but Hanover courses are placed in it", NU, lambda d: f_pw_move(d, "PSY 111", "Fall", 2)),
     ("above the normal load", NU, lambda d: f_pw_move(d, "PSY 111", "Fall", 4)),

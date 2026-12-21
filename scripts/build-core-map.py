@@ -35,6 +35,8 @@ listed = {}
 area = None
 for l in lines[start:end]:
     s = l.strip()
+    if area in ("SM/SL", "SM", "SL") and re.match(r"^(SM|SL) courses\b", s):
+        area = s[:2]
     for rx, a in headers:
         if rx.match(s):
             area = a
@@ -73,7 +75,7 @@ for code in sorted(set(courses) | set(listed)):
     desc = set(courses.get(code, {}).get("description_tags", {}))
     lst = set()
     for a in listed.get(code, set()):
-        lst |= ({"SM", "SL"} & desc) or {"SM"} if a == "SM/SL" else {a}
+        lst |= (({"SM", "SL"} & desc) or {"SM"}) if a == "SM/SL" else (({"SM", "SL"} & desc) if "SL" in desc else {"SL"}) if a == "SL" else {a}
     areas = sorted(desc | lst)
     if not areas:
         continue

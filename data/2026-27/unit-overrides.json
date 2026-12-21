@@ -8,6 +8,7 @@
   "units": 0.25,
   "source": "catalogue line 5757-5761: 16X, 225, 235, 471, four others = 8 courses; 'Total of 8.25 major courses' -> GEO 496 = 0.25"
  },
+ "PHY 499": {"units": 0, "source": "catalogue p.151: the printed 12.5 major units equal 10.5 Physics plus MAT 121 and MAT 122; no PHY 499 entry"},
  "_assumed_one_unit": [
   "EDU 499",
   "MUS 499",

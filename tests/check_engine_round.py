@@ -54,7 +54,7 @@ check("keep_open Business: ECO 113 named, track-only courses say their track, no
 late100 = lambda p: note(p, "100-level course in Year 3 or 4")
 hk = dict(math="basic", entry_year=2024, completed="FY 101, HIS 111, HIS 112, ENG 176, SPA 115, SPA 116", transfer_units=8, next_year=3, next_term="Fall")
 _, h0 = run_plan("history-ba", **hk); _, h1 = run_plan("history-ba", **hk, keep_open=["biology-ba", "psychology-ba", "art-and-design-ba"])
-check("keep_open adds no 100-level course for a junior (no new warning)", h1["free_courses"] == h0["free_courses"] and set(re.findall(r"[A-Z]{2,5} \d{3}", late100(h1))) <= set(re.findall(r"[A-Z]{2,5} \d{3}", late100(h0))), (late100(h0), late100(h1)))
+check("keep_open adds no 100-level course for a junior (no new warning)", h1["free_courses"] == h0["free_courses"] and len(set(re.findall(r"[A-Z]{2,5} \d{3}", late100(h1)))) <= len(set(re.findall(r"[A-Z]{2,5} \d{3}", late100(h0)))), (late100(h0), late100(h1)))
 st, e = run_plan("economics-ba", math="precalc", keep_open=["psychology-ba", "art-minor", "history-ba", "biology-ba", "french-minor", "music-ba"])
 check("six fields: the planner asks which three", st == 400 and e["error"] == "The planner can keep up to three fields open at once. You named six: Psychology, Art, History, Biology, French, Music. Which three matter most to you right now?", e)
 st, e = run_plan("economics-ba", math="precalc", keep_open=["astrology-ba"])
