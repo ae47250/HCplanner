@@ -1,0 +1,17 @@
+program	card_file	status	topic	key_A_says	key_B_says	ruling	catalogue_evidence
+Latin Minor	latin.md	AGREE					
+Mathematics Minor	mathematics.md	AGREE					
+Medieval Renaissance Studies Minor	medieval-renaissance-studies.md	DISAGREE	Does the SAAC petition route reach the minor's 'three others'	[Q127] Catalogue reads two ways: petition sentence says 'students' but sits inside the major paragraph; registrar must confirm	Petition encouragement belongs to the major; no automatic minor substitution	BOTH-READINGS	L7097-7098: 'We encourage students to petition SAAC with other courses' is printed before 'Total of 11 major courses' (L7098-7099); minor L7101-7102 'three others drawn from the list below' (p.141)
+Music Minor	music.md	DISAGREE	Unit value of MUS 001, 002, 003 when used for applied or ensemble terms	Unit not stated; cost unknown, steer students to the 0.25-unit coded courses	Default one unit applies to credit-bearing MUS 001/002/003 absent another designation	B-RIGHT	L2591: 'Unless otherwise stated, courses listed carry one unit of credit'; L7145-7149 MUS 001/002/003 state no unit (p.142). Department intent may differ, but the printed default is one unit
+Philosophy Minor	philosophy.md	AGREE					
+Physics Minor	physics.md	AGREE					
+Political Science Minor	political-science.md	AGREE					
+Psychology Minor	psychology.md	AGREE					
+Race and Ethnic Studies Minor	race-and-ethnic-studies.md	AGREE					
+Sociology Minor	sociology.md	DISAGREE	SOC 222, SOC 223, SOC 259 as electives: do they have descriptions and prerequisites	Codes appear only in Core lists, no description; 'unnamed', no prerequisite, term or unit known	Described via their identical ANTH counterparts: SOC 222 = ANTH 222, SOC 223 = ANTH/ARTH 223 (Spring only, prior cross-credit excluded), SOC 259 = ANTH 259, each needing ANTH 162 or a sociology gateway	B-RIGHT	L2642 ANTH 222: 'ANTH 162 or a sociology gateway course. Identical to SOC 222'; L2649-2650 'Spring Term only. Identical to ANTH223/ARTH223/SOC223'; L2691 'Identical to Soc 259' (pp.54-55)
+Spanish Minor	social-justice.md	AGREE					
+Statistics Minor	mathematics.md	AGREE					
+Theatre Minor	theatre.md	AGREE					
+Theological Studies Minor	theological-studies.md	AGREE					
+World Religions Minor	world-religions.md	DISAGREE	Is THS 354 an eligible option	THS 354 does not exist (no description); effective list is 21 courses; planner must not show it	Preserve THS 354 as listed without inferring availability or replacement	B-RIGHT	L9205 lists 'THS 354: Sages and Seers...' among the courses the minor 'requires 5 of' (p.182). Missing description affects availability, not eligibility; HIS 346, PHI 221, PHI 241, PHI 322, PHI 337, SOC 335 also lack descriptions and Key A keeps them
+Social Justice Leadership Certificate	social-justice.md	DISAGREE	Required SJ core: SJ 402 and 403, or SJ 412	Judged (low confidence) that 402/403 are mis-numbered SJ 412; total 6, 7 or 8 units; registrar must confirm	Require SJ 161, 257, 402, 403 at default one unit each; no stated replacement by SJ 412; total 8 units with electives	B-RIGHT	L8237: 'SJ 161, 257, 402 and 403; two units of electives...' (p.163). SJ 412 is described (L8428) but never named as a requirement; SJ 402/403 lack descriptions, a registrar item, not a basis to swap

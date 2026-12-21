@@ -1,0 +1,17 @@
+program	card_file	status	topic	key_A_says	key_B_says	ruling	catalogue_evidence
+Theological Studies BA	theological-studies.md	DISAGREE	Is THS 471 Senior Thesis required for the major	Reads two ways [Q146]: 9 courses with 412 as culmination; 471 optional or required. Planner output lists 9 units without 471	471 is required; it fills one of the four 'other' THS slots, so the major stays 9 units with 412 and 471 both taken	B-RIGHT	L9167 'THS 471 Senior Thesis - Required of majors; open to minors.' L8923-8925 '412 (culminating experience), any four others' - 471 fits inside the four others, so both sentences hold
+Anthropology Minor	anthropology-cultural.md	DISAGREE	Can a half-unit ANTH course (307, 309) fill one of the five	Yes as written: 'Total of 5 minor courses' counts courses, so the minor can be 4.5 units (registrar to confirm)	Use actual earned units: five full units needed, half-unit courses count only at their unit value	BOTH-READINGS	L2627 'Total of 5 minor courses.' L2591 'Unless otherwise stated, courses listed carry one unit of credit'; L2697 ANTH 307 '...0.50' unit
+Archaeology Minor	archaeology.md	AGREE					
+Art History Minor	art-history.md	AGREE					
+Art Minor	art-and-design.md	DISAGREE	Can ARTD 402 (0.5 unit) be one of the two art electives	Yes as written (only 307 is barred), making a 4.5-unit minor; registrar to confirm	No: ARTD 402 alone is short of a full elective; fractional entries do not yield one unit	BOTH-READINGS	L2802 'two additional art electives for a total of 5 minor courses.' L2886 only ARTD 307 'Does not count towards Art and Design major or minor'; ARTD 402 is 0.50 unit (L2937 entry)
+Asian Studies Minor	asian-studies.md	AGREE					
+Biochemistry Minor	biochemistry.md	AGREE					
+Biology Minor	biology.md	AGREE					
+Business Minor	business.md	AGREE					
+Chemistry Minor	chemistry.md	AGREE					
+Classics Minor	classical-studies.md	AGREE					
+Communication Minor	communication.md	AGREE					
+Computer Science Minor	computer-science.md	AGREE					
+Creative Writing Minor	creative-writing.md	AGREE					
+Design Minor	art-and-design.md	AGREE					
+Economics Minor	economics.md	AGREE					
