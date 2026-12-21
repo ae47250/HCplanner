@@ -303,7 +303,7 @@ P.setObjective(P.objective + 0.0002 * pulp.lpSum((level(c) // 100 - 1) * x[c] fo
 # lets juniors and seniors take 100-level courses only when no 200/300-level option is possible, so for a free choice
 # (a Core area, not a course a program names) prefer a 200/300-level option of the same cost
 if START >= 3 or MINORS:  # combinations need early room for all programs; equally costly 200-level Core choices can also start in Year 1
-    P.setObjective(P.objective + (0.01 if any(a.startswith("--keep-open=") for a in sys.argv) else 0.004) * pulp.lpSum(x[c] for c in universe if c not in _named_all and c not in PH and c not in DONE_SET and level(c) < 200 and c != "FY 101"))
+    P.setObjective(P.objective + 0.004 * pulp.lpSum(x[c] for c in universe if c not in _named_all and c not in PH and c not in DONE_SET and level(c) < 200 and c != "FY 101"))
 # keep_open (up to three programs the student wants to keep open): among plans with the same units, prefer Core and own-choice
 # courses those programs also name. 0.005 a course: even twenty such courses (0.1) stay below the smallest unit step (0.25).
 def _named(prog):  # course -> the program's versions (tracks) that name it; an empty set: every version
