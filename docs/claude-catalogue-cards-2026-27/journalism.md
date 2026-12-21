@@ -128,7 +128,8 @@ The stated total of five is what rules both out.
 
 **blocking_conditions**:
 - **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** The consent requirement is borrowed from other departments' internships; COM 357 and ENG 357 state no prerequisite. Evidence: "COM 357 Internship - Off-campus supervised experience in Communication." (p.83); "ENG 357 Internship - Off-campus supervised experience in English." (p.107) [Q099]
-- **No prerequisites are stated for any of the five courses** in the assigned text, because none of the course descriptions is in it. This is an absence of information, not an absence of prerequisites. A planner must resolve COM 240, COM 246, COM 251, COM 342, COM 350, COM 351, COM 357, ENG 251, ENG 252, ENG 253 and ENG 357 against the Communication and English sections before claiming the minor is schedulable. **This is the single largest gap in this entry.**
+- Prerequisites and limits from each course's own entry: COM 342 "Prerequisite: any of 242, 243, 244, or 251, or permission of instructor." (p.82), met by the required COM/ENG 251; COM 350 is "Not open to students with prior credit in COM349" (p.83); ENG 252 is "Not open to students with prior credit in ENG 352" (p.106); ENG 253 "Prerequisite: ENG 252." (p.106), so choosing ENG 253 as the elective means taking ENG 252 as an extra course. COM 240, COM 246, COM 351 print no prerequisite. [G44]
+- Internship (COM/ENG 357), college-wide rules: "The student must have achieved at least a sophomore class standing"; "a cumulative G.P.A. of 2.0 or better"; at most two academic internships in a college career; "a minimum of 160 contact hours within one academic term or during the summer months" (p.188). [G44]
 - **No offering pattern is stated** for any of the five courses (no "offered alternate years" note appears in the Journalism section). Again an absence of information: four of the five are 200- or 300-level courses in two departments, and their cycles live elsewhere.
 - Minor rules — "A minor must be formally declared prior to the student's graduation"; "A minimum cumulative grade-point average of 2.00 in the minor, including all courses in the department of the minor and any required cognate courses"; "A student may not elect a minor in the discipline in which he or she is majoring" (p. 12); "At least 50 percent of courses in a minor area of study must be taken at Hanover College" (p. 11) — meaning at least 3 of the 5 must be Hanover courses, which bears on whether the internship can be taken off-campus for credit elsewhere.
 - **Department question (checked Dec 21, 2026):** Registrar: for a Journalism minor, does the pass-fail ban cover all COM and ENG courses, or only the courses used for the minor? Evidence: "Courses meeting College general degree or major or minor requirements, and courses in the department of the major or minor, may not be taken with a Pass-Fail Option status." (p.15) [Q100]
@@ -154,12 +155,14 @@ Taken from each course's own catalogue entry, in whatever department prints it (
 | COM 246 | none printed | 1 unit (default, p.54) | 81 |
 | COM 251 | Identical to Eng 251. | 1 unit (default, p.54) | 82 |
 | COM 342 | Prerequisite: any of 242, 243, 244, or 251, or permission of instructor. | 1 unit (default, p.54) | 82 |
+| COM 349 | no course entry in the 2026-27 catalogue | | |
 | COM 350 | Not open to students with prior credit in COM349. | 1 unit (default, p.54) | 83 |
 | COM 351 | none printed | 1 unit (default, p.54) | 83 |
 | COM 357 | none printed | 1 unit (default, p.54) | 83 |
 | ENG 251 | Identical to Com 251. | 1 unit (default, p.54) | 106 |
 | ENG 252 | Not open to students with prior credit in ENG 352. | 1 unit (default, p.54) | 106 |
 | ENG 253 | Prerequisite: ENG 252. | 1 unit (default, p.54) | 106 |
+| ENG 352 | no course entry in the 2026-27 catalogue | | |
 | ENG 357 | none printed | 1 unit (default, p.54) | 107 |
 | HIS 357 | none printed | 1 unit (default, p.54) | 131 |
 | HMS 357 | none printed | 1 unit (default, p.54) | 125 |

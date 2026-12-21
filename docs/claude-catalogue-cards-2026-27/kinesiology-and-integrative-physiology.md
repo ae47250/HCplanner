@@ -248,6 +248,11 @@ Inside the major GPA per p. 8 ("any required cognate courses").
 - Dual BA/BS degrees — "Students wishing to pursue dual degrees … must be admitted to both programs and complete all requirements for both degree programs… The maximum number of total units earned cannot exceed the federal financial aid restriction of 150% or 52.5 units… Declaration of dual degrees must have approval from the Provost and Vice President for Academic Affairs" (p. 8). `external`.
 - All other degree-level rules as listed for the BA (pp. 7–8, 12).
 - The catalogue states no alternate-year offering for any KIP course; CHE 221/222 and PHY 161/185 offering patterns are not in the text read here.
+- Cognate conditions from the other departments' own entries [G23]:
+  - BIO 161 "This class is open only to first-year students." (p. 66), and BIO 185 "Prerequisite: BIO 161." (p. 66) — both are required BS cognates, so BIO 161 must be taken in the first year and before BIO 185. [G23]
+  - CHE 185 "Prerequisite: 161."; CHE 221 "Prerequisite: Che 185."; CHE 222 "Prerequisite: Che 221." (pp. 73-74) — the CHE route is a four-term chain 161 → 185 → 221 → 222. [G23]
+  - PHY 161 "Prerequisite: MAT 101, MAT 113, MAT 121 (or above), placement at the Ready for Precalculus level or above, or concurrent enrollment in MAT 101." and "Not open to students with prior credit in Phy 162" (p. 151). PHY 185 "Prerequisite: 161 or 162" and "Not open to students with prior credit in Phy 186" (p. 151) — a student who took PHY 162 or PHY 186 cannot take the PHY 161 + 185 pair. [G23]
+  - MAT 217 and PSY 217 print no prerequisite (pp. 139, 157). [G23]
 
 ### notes_for_reviewer
 1. **The BS and BA differ in exactly three places** and a planner that models them as one program with a flag will get all three wrong: the capstone course (462 vs 463), the number of 300-level units (3 vs 2), and the cognate block (7 fixed-plus-choices vs choose-three). Note especially that the BS requires **all four** of BIO 161, BIO 185, CHE 161, CHE 185, where the BA requires any three of a five-item list.
@@ -255,7 +260,7 @@ Inside the major GPA per p. 8 ("any required cognate courses").
 3. **The culminating experience is unnamed for the BS as well** (p. 134). See Ambiguity G. The BS case is sharper than the BA's: KIP 462 carries no senior-standing condition, yet p. 8 requires the culminating experience "during their senior year".
 4. **"10 major courses" versus "9 units in the major" in consecutive sentences** (p. 134) is an internal inconsistency of accounting within one department's own block. The totals still sum, but only if "courses" is read as "units".
 5. **The BS forecloses a second major** (p. 8) — a rule that lives in the college rules, not in the KIP section, and that a section-by-section planner will miss.
-6. **CHE 221 and CHE 222 are not described in the assigned text**, so their prerequisites, unit values and offering pattern cannot be confirmed from here; the same is true of CHE 185, BIO 161, BIO 185, CHE 161, PHY 161, PHY 185, MAT 217 and PSY 217. A planner must resolve those against the Chemistry, Biology, Physics, Mathematics and Psychology sections before claiming the BS plan is schedulable.
+6. **The cognates' own catalogue entries set real limits** (listed under blocking_conditions): BIO 161 is first-year only and precedes BIO 185; PHY 161 needs math readiness (MAT 101/113/121 or placement, or MAT 101 concurrently); PHY 161 and 185 are barred after PHY 162 and 186 respectively; the CHE route is a four-term chain. [G23]
 
 ---
 
@@ -374,7 +379,12 @@ Taken from each course's own catalogue entry, in whatever department prints it (
 | KIP 462 | Prerequisites: KIP 327; | 1 unit (default, p.54) | 136 |
 | KIP 463 | none printed | 1 unit (default, p.54) | 136 |
 | KIP 471 | Prerequisite: KIP 462 and senior major status. | 1 unit (default, p.54) | 136 |
+| MAT 101 | Not open to students with prior credit in MAT113 or MAT121 or above. | 0.50 unit (stated) | 139 |
+| MAT 113 | Prerequisite: MAT 101, placement at the Ready for Precalculus level, or concurrent enrollment in MAT 101. | 1 unit (default, p.54) | 139 |
+| MAT 121 | Prerequisite: MAT 113, or placement at the Ready for Calculus level. | 1 unit (default, p.54) | 139 |
 | MAT 217 | none printed | 1 unit (default, p.54) | 139 |
 | PHY 161 | Prerequisite: MAT 101, MAT 113, MAT 121 (or above), placement at the Ready for Precalculus level or above, or concurrent enrollment in MAT 101. Not open to students with prior credit in Phy 162 or equivalent. | 1 unit (default, p.54) | 151 |
+| PHY 162 | Prerequisite: MAT121 (or above) or concurrent enrollment in MAT 121. Not open to students with prior credit in Phy 161 or equivalent. | 1 unit (default, p.54) | 151 |
 | PHY 185 | Prerequisite: 161 or 162. Not open to students with prior credit in Phy 186 or equivalent. | 1 unit (default, p.54) | 151 |
+| PHY 186 | Prerequisites: 161 or 162; Not open to students with prior credit in PHY 185 or equivalent. | 1 unit (default, p.54) | 152 |
 | PSY 217 | none printed | 1 unit (default, p.54) | 157 |

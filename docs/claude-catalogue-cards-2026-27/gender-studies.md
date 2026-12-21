@@ -170,11 +170,11 @@ that are *resolved* but worth recording so a reviewer can see the reasoning:
     in major courses (college-rules, p. 8).
   - At least 50 percent of courses in the major must be taken at Hanover (college-rules, p. 8) — i.e.
     at least 5 of the 9.
-  - The catalogue states no prerequisites for GNDS 111, GNDS 471 or any elective *on these pages*;
-    prerequisites for ANTH 336, COM 323, ENG 326, ENG 332, HIS 229, HIS 255, PHI 211, PLS 225,
-    PSY 233, PSY 336, SPA 329, SPA 429, SOC 225, SOC 228, SOC 348, THS 227, THS 321 and THS 326 are
-    not printed in this section and must be looked up on their own departmental pages. **A planner
-    built only from these pages will under-report prerequisites for 18 of the 19 listed courses.**
+  - Prerequisites from each elective's own department entry: ANTH 336 needs ANTH 162 or a sociology gateway course and is offered alternate years (p.57); PSY 233 needs
+    PSY 111 or GNDS 111 (p.158); PSY 336 needs "PSY 220 or other research methods course" (p.159), and PSY 220
+    itself needs PSY 111 and MAT 217 (p.157); SOC 228 needs SOC 164 or GNDS 111 (p.161); SOC 348 needs SOC 164
+    (p.162); THS 326 needs "One previous THS course and sophomore standing" (p.181); PHI 211 is offered alternate
+    years (p.148). The others print no prerequisite in their own entries. [G40]
   - SPA 329 and SPA 429 are Spanish-language courses by title ("Women and Gender in Spain",
     "Adv. Women and Gender in Spain"); the catalogue does not state here whether Spanish language
     prerequisites apply. Unresolved from this section.
@@ -363,8 +363,11 @@ set has only SOC and THS among the electives = 2, invalid.
   - The minor "must be formally declared prior to the student's graduation" (college-rules, p. 12).
     No committee approval is stated for the minor — unlike the major, which requires Gender Studies
     Committee approval. A planner should not require committee approval for the minor.
-  - Prerequisites for the 18 electives are not printed in this section. Same under-reporting hazard as
-    for the major.
+  - Elective prerequisites, from each course's own department entry: ANTH 336 needs ANTH 162 or a sociology gateway course and is offered alternate years (p.57); PSY 233 needs
+    PSY 111 or GNDS 111 (p.158); PSY 336 needs "PSY 220 or other research methods course" (p.159), and PSY 220
+    itself needs PSY 111 and MAT 217 (p.157); SOC 228 needs SOC 164 or GNDS 111 (p.161); SOC 348 needs SOC 164
+    (p.162); THS 326 needs "One previous THS course and sophomore standing" (p.181); PHI 211 is offered alternate
+    years (p.148). The others print no prerequisite in their own entries. [G40]
 
 ### notes_for_reviewer
 
@@ -397,6 +400,7 @@ Taken from each course's own catalogue entry, in whatever department prints it (
 
 | Course | Conditions in its catalogue entry | Units | Page |
 |---|---|---|---|
+| ANTH 162 | none printed | 1 unit (default, p.54) | 55 |
 | ANTH 336 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 57 |
 | COM 323 | none printed | 1 unit (default, p.54) | 82 |
 | ENG 326 | none printed | 1 unit (default, p.54) | 106 |
@@ -410,10 +414,14 @@ Taken from each course's own catalogue entry, in whatever department prints it (
 | GNDS 496 | no course entry in the 2026-27 catalogue | | |
 | HIS 229 | none printed | 1 unit (default, p.54) | 128 |
 | HIS 255 | no course entry in the 2026-27 catalogue | | |
+| MAT 217 | none printed | 1 unit (default, p.54) | 139 |
 | PHI 211 | Offered alternate years. | 1 unit (default, p.54) | 148 |
 | PLS 225 | none printed | 1 unit (default, p.54) | 154 |
+| PSY 111 | none printed | 1 unit (default, p.54) | 157 |
+| PSY 220 | Prerequisites: 111 and Mat 217. Should be completed before junior year. | 1 unit (default, p.54) | 157 |
 | PSY 233 | Addresses societal expectations for women and men, empirical research that supports or fails to support common beliefs about differences between the sexes, and the relationship between gender and many traditional issues in psychology (e.g., parenting, achievement and romantic relationships.) Prerequisite: Psy 111 or GndS 111. | 1 unit (default, p.54) | 158 |
 | PSY 336 | Prerequisite: PSY 220 or other research methods course. | 1 unit (default, p.54) | 159 |
+| SOC 164 | none printed | 1 unit (default, p.54) | 161 |
 | SOC 225 | no course entry in the 2026-27 catalogue | | |
 | SOC 228 | Prerequisite: SOC 164 or GNDS 111. | 1 unit (default, p.54) | 161 |
 | SOC 348 | Prerequisites: SOC 164. | 1 unit (default, p.54) | 162 |

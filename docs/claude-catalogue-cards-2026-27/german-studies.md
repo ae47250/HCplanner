@@ -91,7 +91,7 @@ default on p. 10 makes it a BA.)
 1. `1 of: GER 457, GER 471` — unit_value 1.0 — status **ambiguous** (see ambiguities 1 and 2) — p. 119. Culminating experience, explicitly so labelled.
 2. `5 units from GER, courses in German, excluding GER 115, GER 116, GER 201` — unit_value 5.0 — status **ambiguous** (the catalogue never defines "in German"; see ambiguity 3) — p. 119.
 3. `3 of: GER 222, GER 243, HIS 327, HIS 349, HIS 354, HIS 355, MUS 232, PHI 163, PHI 224, PHI 246, PHI 325, <other courses by petition>` — unit_value up to 3.0, **capped not required** ("Up to 3 courses **may** be taken") — status **external** (petition branch) — p. 119.
-4. `2 of: <the counted courses numbered 300 or above>` — unit_value 0 (a filter on lines 2 and 3) — status **ambiguous** (see ambiguity 4) — p. 119.
+4. `2 of: <the counted courses numbered 300 or above>` — unit_value 0 (a filter on lines 2 and 3) — status **exact** (any two of the eight counted courses, German or English-list; see ambiguity 4) [G22] — p. 119.
 5. `all of: <placement test administered by the Department of Modern Languages and Culture>` — unit_value 0 — status **external** — p. 118.
 
 Lines 2 and 3 together supply the "8 courses" — 5 in German plus up to 3 in English — and line 1 is
@@ -245,22 +245,7 @@ German" or against the 3-course English allowance.
   including 115 and 116, at least 2 at the 300-level", so "at least 2 at the 300-level" qualifies the
   five German courses.
 
-**I judge Reading B correct, with moderate confidence.** The deciding evidence is **comma
-placement**: the clause "at least 2 at the 300-level" is the third item in a comma-separated series
-that begins "a minimum of 5 in German" and continues "not including 115 and 116" — both of which
-indisputably describe only the German courses. A clause in that series most naturally continues to
-describe the same subject. The English allowance is introduced in a **separate sentence** beginning
-"Up to 3 courses may be taken in English", so it is grammatically outside the series.
-
-This matters more here than in the German major. Under Reading A a German Studies student could
-satisfy both 300-level slots with history or philosophy courses and take all five German courses at
-the 200-level — GER 217, GER 218 and three of GER 223/226/228/241/244/245/248 — never reaching a
-300-level German course at all. Under Reading B at least two of the five German courses must be
-300-level, which (given that GER 323/326/328/341/344/345/348 all require "GER 218 and at least one
-more 200-level course above GER 218", pages 121–122) forces a four-stage sequence.
-
-*A registrar would have to confirm:* whether the two 300-level courses must be German courses. This
-determines whether a German Studies major can be completed without any advanced German coursework.
+**Reading A is correct: the two 300-level courses need not be German-language courses.** [G22] Each clause after "8 courses" ("a minimum of 5 in German", "not including 115 and 116", "at least 2 at the 300-level") describes the eight courses, the same way the German major sentence is read. So approved English-taught 300-level courses (HIS 349, HIS 354, HIS 355, PHI 325; HIS 327 is listed but has no course entry) can fill the 300-level slots, and the five German courses may all be 200-level. [G22] No registrar question remains on this point. [G22]
 
 ### expected_planner_output
 
@@ -268,8 +253,8 @@ determines whether a German Studies major can be completed without any advanced 
   - GER 471 (or GER 457, if it exists) — 1.0 — culminating experience
   - 5 courses in German from Pool G, excluding GER 115, GER 116, GER 201 — 5.0
   - 0 to 3 courses in English from Pool E — up to 3.0; German courses fill any unused English slots
-  - constrained so that at least 2 of the five German courses are numbered 300–399 (ambiguity 4,
-    Reading B)
+  - constrained so that at least 2 of the eight counted courses are numbered 300–399, German or
+    English-list (ambiguity 4, Reading A) [G22]
   - a plan with no English courses is 8 German courses + the culminating course = 9
 - **catalogue_total:** "Total of 9 major courses." (p. 119)
 - **derived_total:** 9.0 under ambiguity-1 Reading A; **8.0** under Reading B.
@@ -330,8 +315,8 @@ determines whether a German Studies major can be completed without any advanced 
     GER 248, GER 322 and GER 343 each require **GER 218**; GER 301 requires "GER 218 or permission of
     the instructor"; GER 323, GER 326, GER 328, GER 341, GER 344, GER 345 and GER 348 each require
     **GER 218 and at least one more 200-level course above GER 218**.
-  - **If ambiguity 4 resolves to Reading B** (two 300-level German courses required), the plan is four
-    stages deep: 115/116 or placement → 217 → 218 → a 200-level course above 218 → the 300-level
+  - Ambiguity 4 is settled as Reading A (any two counted 300-level courses) [G22]. A student who chooses
+    two 300-level German courses faces a four-stage chain: 115/116 or placement → 217 → 218 → a 200-level course above 218 → the 300-level
     courses. GER 322 and GER 343 are the only 300-level GER courses reachable directly from GER 218,
     and GER 322's countability is itself unresolved (ambiguity 3).
   - GER 226 and GER 326 are "Offered spring term" (p. 119, p. 121); normal Spring load is one unit
@@ -357,11 +342,9 @@ determines whether a German Studies major can be completed without any advanced 
 2. **GER 457 is required as one of two options and does not exist in the catalogue.** Pages 118–122
    describe GER 357 "Internshp" (p. 122) but no GER 457. A planner must not schedule it. See
    ambiguity 2.
-3. **Whether the two 300-level courses must be German is unresolved, and it decides whether this
-   major needs any advanced German at all.** See ambiguity 4. Under the looser reading, a German
-   Studies major could consist of GER 217, GER 218, three 200-level German courses, three 300-level
-   history/philosophy courses and GER 471 — a "German Studies" degree with no 300-level German
-   coursework. That outcome is strange enough to be worth a registrar's attention on its own.
+3. **The two 300-level courses need not be German** (ambiguity 4, Reading A). A German Studies major
+   can consist of GER 217, GER 218, three 200-level German courses, up to three 300-level
+   history/philosophy courses from the English list and GER 471. [G22]
 4. **GER 322 and GER 343 are "Taught in English" but are not on the English list** (pages 120, 121 vs
    p. 119). Whether they count toward the five German courses or against the three English slots is
    unresolved. See ambiguity 3.
@@ -529,6 +512,7 @@ make three English courses against a cap of two.
     minor to the major.
   - GER 222 / GER 322 mutual exclusion (p. 120).
   - GER 201 cannot count (p. 119).
+  - English-list prerequisites, from those courses' own entries: MUS 232 "Prerequisite: 231." (Music, p. 143); PHI 224 and PHI 246 "Prerequisite: Sophomore standing or 100-level philosophy course." (Philosophy, pp. 149-150); HIS 349 "Offered alternate years." (p. 131). HIS 354, HIS 355, PHI 163 and PHI 325 print no prerequisite; HIS 327 has no course entry and cannot be planned. [G42]
   - GER 226 and GER 326 "Offered spring term" (p. 119, p. 121).
   - A student may not elect a minor in the discipline of their major (college-rules p. 12). Whether
     German and German Studies are the same discipline for this purpose is not stated.

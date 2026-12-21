@@ -246,6 +246,7 @@ Within those, the research-methods option expands to five (ANTH 325, ECO 257, HI
 - Ordering inside items (2) and (3) — "ECO 114 **followed by**…" and "162 **followed by**…" (p. 133): choosing either item imposes a two-term ordered sequence.
 - HIS 264 — "Offered alternate years." (p. 129). Binding if item (4) is chosen.
 - HIS 372 — "Intended for history majors in their junior year." (p. 132). Binding if chosen within item (5).
+- Item prerequisites from the courses' own entries [G43]: PLS 231 (item 1) needs "a 100 evel Political Science course (except PLS 160) or INS 161" (p. 154); ANTH 325 needs ANTH 162 "and one additional anthropology course", alternate years (p. 56); ECO 257 needs ECO 113 or 114 (p. 90); SOC 320 needs SOC 164 (p. 162); ECO 333 needs ECO 114 and ECO 337 needs ECO 113 or 114 (p. 90); the area-studies ANTH 233/238/242/243 need ANTH 162 or a SOC gateway course, alternate years (pp. 55-56). ECO 114, ANTH 162 and PLS 239 print no prerequisite. So item (1) costs a hidden extra course (a 100-level PLS or INS 161) and SOC 320 adds SOC 164. [G43]
 - Line 2 — "approved by the Department" (p. 133). `external`, unvalidatable.
 - The 300-level condition sits on line 2 only, and items (1)–(4) cannot help satisfy it (see Ambiguity G).
 - Minor rules — "A minor must be formally declared prior to the student's graduation"; "A minimum cumulative grade-point average of 2.00 in the minor, including all courses in the department of the minor and any required cognate courses"; "A student may not elect a minor in the discipline in which he or she is majoring" (p. 12); "At least 50 percent of courses in a minor area of study must be taken at Hanover College" (p. 11).
@@ -272,6 +273,7 @@ Taken from each course's own catalogue entry, in whatever department prints it (
 | ANTH 242 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 55 |
 | ANTH 243 | Prerequisite: Anth 162 or a Soc gateway course. Offered alternate years. | 1 unit (default, p.54) | 56 |
 | ANTH 325 | Prerequisites: 162 and one additional anthropology course. Offered alternate years. | 1 unit (default, p.54) | 56 |
+| ECO 113 | none printed | 1 unit (default, p.54) | 89 |
 | ECO 114 | none printed | 1 unit (default, p.54) | 89 |
 | ECO 257 | Prerequisite: 113 or 114. | 1 unit (default, p.54) | 90 |
 | ECO 333 | Prerequisite: 114. | 1 unit (default, p.54) | 90 |
@@ -284,6 +286,8 @@ Taken from each course's own catalogue entry, in whatever department prints it (
 | INS 357 | none printed | 1 unit (default, p.54) | 133 |
 | INS 370 | none printed | 1 unit (Directed Study 370, p.54) | 133 |
 | INS 461 | none printed | 1 unit (default, p.54) | 133 |
+| PLS 160 | none printed | 1 unit (default, p.54) | 153 |
 | PLS 231 | Prerequisite: Prerequisite: a 100 evel Political Science course (except PLS 160) or | 1 unit (default, p.54) | 154 |
 | PLS 239 | none printed | 1 unit (default, p.54) | 155 |
+| SOC 164 | none printed | 1 unit (default, p.54) | 161 |
 | SOC 320 | Prerequisites: SOC 164. | 1 unit (default, p.54) | 162 |

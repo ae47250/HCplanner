@@ -312,7 +312,7 @@ The minor names **no** required course. Every ENG course in the section is eligi
 - 200-level: ENG 217, 218, 219, 224, 240, 243, 244, 245, 246, 247 (the five surveys capped at two), 251, 252, 253, 260
 - 300-level: ENG 307, 321, 322, 324, 325, 326, 327, 332, 334, 336, 343, 347, 348, 350, 353, 354, 355, 356, 357, 358, 360, 370
 - 400-level: ENG 457, 461, 471
-- Type `open`: ENG 160/260/360 Special Topics and ENG 307/370 Directed Study have no stated content (pp.103, 106, 107, 108), so the eligible set is not closed.
+- Type `open`: ENG 160/260/360 Special Topics and ENG 307/370 Directed Study have no stated content (pp.103, 106, 107, 108), so the eligible set is not closed. ENG 307 is 0.5 unit (p.54). [G36]
 - Type `open`: repeats of ENG 353, 354 or 356 count toward the minor with instructor permission (p.107); repeats of ENG 348 (p.107), ENG 355 (p.107) and ENG 358 (p.108) are permitted for credit but are not stated to count toward the minor.
 - Type `open`: ENG 348 and ENG 350 require instructor permission and are offered off campus in alternate years (p.107).
 
@@ -346,8 +346,8 @@ Reading 2: No; "junior major status" excludes minors.
 
 - **exact set of course units required (counted):** 5 ENG units, none named. Caps: ≤1 at the 100 level; ≤2 drawn from {243, 244, 245, 246, 247}. This means at least 2 of the 5 must come from outside both the 100 level and the survey block.
 - **catalogue_total:** "Total of 5 minor courses." (p.103)
-- **derived_total:** 5.0 units
-- **total_matches:** yes
+- **derived_total:** 5.0 units if ENG 307 is not used; 4.5 units if ENG 307 is one of the five, since ENG 307 is 0.5 unit ("Directed Study courses (307, 1/2 unit; 370, one unit)", p.54). Whether a half-unit course fills one of the five courses is not stated; count it as 0.5 and ask the department. [G36]
+- **total_matches:** yes when all five are full units [G36]
 - **cognates:** none. The minor is stated as "English courses" (p.103), so COM 246 / THR 345 / THR 346 — admissible in the Creative Writing *track* — are **not** admissible here. Whether ENG 251 taken as COM 251, or ENG 343 taken as THR 343, counts is not stated.
 - **core_overlap** (only where stated): identical attributions to those listed for Programs 1 and 2 — e.g. ENG 172, 173, 175, 177, 178, 179, 181, 182, 183, 184, 185 each "Satisfies the W1 Skills in the Hanover Core ... Satisfies W1 ACE" plus LA partial (pp.103–105); ENG 176 additionally "Satisfies CP Skills in the Hanover Core ... Satisfies the CP ACE" (p.104); ENG 186 "Satisfies the RP Knowledge in the Hanover Core ... Satisfies the RP CCR" (p.105); ENG 217 "Satisfies the S Skills ... Satisfies the S ACE" (p.105); ENG 218 "Satisfies the W2 Skills ... Satisfies W2 ACE" (p.105); ENG 325 "Satisfies W2 Skills ... Satisfies CP Skills ... Satisfies W2 ACE. Satisfies CP ACE" (p.106); ENG 326 "Satisfies the S Skills ... Satisfies S ACE" (p.106); ENG 327 and ENG 347 "Satisfies the W2 Skills ... Satisfies W2 ACE" (pp.107). ENG 224, 240, 332, 343, 357, 358, 461, 471 carry **no** stated Core attribution.
   - Constraint a planner must apply: "No more than two elective courses in the minor can also meet the student's Hanover Core or CCRs/ACEs courses" is stated for the **Environmental Studies** minor (p.111) and **not** for the English minor. Do not transfer it.
@@ -356,7 +356,7 @@ Reading 2: No; "junior major status" excludes minors.
   - "A student may not elect a minor in the discipline in which he or she is majoring." (college-rules.txt, p.12) — an English major cannot add the English minor.
   - "At least 50 percent of courses in a minor area of study must be taken at Hanover College" (college-rules.txt, p.11) — at most 2 of the 5 may be transfer or off-campus (ENG 348 Stratford, ENG 350 Florence).
   - "A minimum cumulative grade-point average of 2.00 in the minor ... must be achieved in order for the minor to be designated officially" (college-rules.txt, p.12).
-  - "At least 7 courses for a major and 3 courses for a minor must be unique." (college-rules.txt, p.12) — with only 5 courses in the minor, at most 2 may overlap another declared program. This is the binding constraint for anyone pairing the English minor with Film Studies (which admits ENG 343 via THR 343) or Environmental Studies (which admits ENG 179).
+  - "At least 7 courses for a major and 3 courses for a minor must be unique." (college-rules.txt, p.12) — with only 5 courses in the minor, at most 2 may overlap another declared program. **With the Creative Writing minor the limit is one course:** the Creative Writing minor's own text says "No more than one course may be counted toward both a major and a minor or towards any two minors." (p.87). [G35] The 2-course limit is the binding constraint for anyone pairing the English minor with Film Studies (which admits ENG 343 via THR 343) or Environmental Studies (which admits ENG 179).
   - ENG 353/354/356 require junior standing or permission (p.107); ENG 348/350 require instructor permission and run in alternate Spring Terms (p.107); ENG 219 "Offered Spring Term only" (p.105); ENG 325, 334, 336 "Offered alternate years" (pp.106–107).
   - No Pass-Fail on minor courses or on any course in the department of the minor (college-rules.txt, p.15).
 
@@ -364,7 +364,7 @@ Reading 2: No; "junior major status" excludes minors.
 - **The minor has no anchor course.** Unlike every other program in the assigned sections, the English minor names zero specific courses. A planner must not invent ENG 240 as a requirement, and must not copy the major's 240 requirement across.
 - **Two caps interact to force breadth.** ≤1 hundred-level and ≤2 surveys means a minimum of 2 units from the 200-level-non-survey / 300-level / 400-level pool. A planner that validates only the count of five will pass invalid plans (e.g. two 100-level + three surveys).
 - **ENG 457 and ENG 471 are effectively closed to minors** by their "senior major status" prerequisites (p.108), yet nothing in the minor's requirement text excludes them. A planner that offers them to minors will produce plans the registrar rejects. ENG 461's status is genuinely unresolved.
-- **Uniqueness collides with the 5-course size.** The 3-unique-courses rule (college-rules.txt, p.12) leaves only 2 shareable courses — tighter than the equivalent constraint on any major in these sections. This is the rule most likely to be missed for a student declaring two minors.
+- **Uniqueness collides with the 5-course size.** The 3-unique-courses rule (college-rules.txt, p.12) leaves only 2 shareable courses — tighter than the equivalent constraint on any major in these sections. Paired with the Creative Writing minor, only 1 course may be shared (p.87). [G35] This is the rule most likely to be missed for a student declaring two minors.
 - **ENG 224's exclusion references a course (ENG 220) that the catalogue does not describe** (p.105), so the gate cannot be validated from the catalogue.
 - **The survey cap is written as "No more than two courses may be from 243, 244, 245, 246 and 247"** (p.103) — note the list is joined with "and", not "or". Read as a set, not as a conjunctive requirement; a literal parser could mis-read it as requiring all five.
 

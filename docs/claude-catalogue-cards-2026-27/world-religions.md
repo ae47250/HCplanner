@@ -78,7 +78,7 @@ Sum of unit values: **5**.
 18. THS 325: Contemporary Theology
 19. THS 331: Religion in America
 20. THS 332: History of Christianity
-21. THS 354: Sages and Seers: Studies in Israel's Wisdom and Prophetic Traditions — **no such course exists in the catalogue; see `notes_for_reviewer` item 3**
+21. THS 354: Sages and Seers: Studies in Israel's Wisdom and Prophetic Traditions — listed on p.182 and eligible; it has no course description, so its offering is unknown (see `notes_for_reviewer` item 3) [G47]
 22. THS 355: Jesus Of Nazareth
 
 **Line 4 — open-ended alternatives, type `open`:**
@@ -142,7 +142,7 @@ Sum of unit values: **5**.
 - THS 325 Contemporary Theology — **no Core designation stated** (p.181)
 - THS 331 Religion in America — "Partially satisfies HS Knowledge in the Hanover Core. Satisfies CP Skills in the Hanover Core. Partially satisfies the HS CCR. Satisfies the CP ACE." (p.181)
 - THS 332 History of Christianity — **no Core designation stated** (p.181)
-- THS 354 — no such course, so no Core value
+- THS 354 — no course description, so no Core designation stated [G47]
 - THS 355 Jesus of Nazareth — **no Core designation stated** (p.181)
 
 For ANTH 232/311/316/333, CLA 100, HIS 346/367, PHI 221/222/226/241/244/246/322/337 and SOC 335 the course descriptions are **not in my assigned sections**, so this document states nothing about their Core value in either direction. A planner must not infer Core credit for them from this section.
@@ -153,7 +153,7 @@ What can be said from the structure: **nothing is guaranteed.** Every one of the
 
 **blocking_conditions:**
 1. **Offered alternate years:** THS 325 Contemporary Theology — "Offered alternate years." (p.181) One of only six THS options and one of only 22 courses overall; a plan that fixes it to a particular year can fail on parity.
-2. **THS 354 cannot be scheduled** — the course does not exist in the catalogue (see item 3 below). Effectively the list is 21 courses, not 22.
+2. **THS 354 has no course description** (see item 3 below). It stays on the list of 22 as printed; a planner should show it as listed and say its offering cannot be confirmed from the catalogue, as with HIS 346, PHI 221, PHI 241, PHI 322, PHI 337 and SOC 335, which also lack descriptions. [G47]
 3. **ANTH 232 may not be schedulable under that number** (see item 2 below).
 4. The SAAC petition route (line 4) is an approval the catalogue does not resolve: timing, criteria and whether approval must precede enrolment are all unstated (p.182).
 5. Prerequisites for the ANTH, CLA, HIS, PHI and SOC courses are **not stated in this section** — their descriptions are elsewhere in the catalogue. PHI 322 and PHI 337 are 300-level courses and may well carry prerequisites. **A planner built only from this section will show no prerequisite chain at all for 16 of the 22 courses, which is a silent under-report rather than a visible gap.**
@@ -163,7 +163,7 @@ What can be said from the structure: **nothing is guaranteed.** Every one of the
 
 - **No open question (checked Dec 21, 2026): the earlier doubt was the card writer's guess, not catalogue text.** Two separate minors, each with its own requirements, appear on p.177 and p.182. The one p.12 line names both. The doubt rests only on how the p.12 list is printed. Evidence: 'theological studies and world religions' (p.12); 'Minor: Theological Studies courses — completion of five courses in the department' (p.177); 'The World Religions minor is an interdisciplinary minor' (p.182) [Q149]
 - **Department question (checked Dec 21, 2026):** Does 'ANTH 232: Native North American Cultures' on the World Religions list mean ANTH 233? The Anthropology listing has no ANTH 232. The plan is unaffected because 21 other courses are listed. Evidence: 'ANTH 232: Native North American Cultures' (p.182). The Anthropology listing has 'ANTH 233 Native North America:Peoples & Cult' (pp.54-57) and no ANTH 232. [Q150]
-3. **THS 354 does not exist.** p.182 lists "THS 354: Sages and Seers: Studies in Israel's Wisdom and Prophetic Traditions". The Theological Studies course descriptions run THS 341 Early Christianity in Italy → THS 355 Jesus of Nazareth (p.181), with **no THS 354**, and THS 354 appears in none of the four Theological Studies area lists (p.177). So one of the 22 options cannot be taken. The effective list is 21 courses, and the THS discipline offers 5 real options, not 6. A planner must not show THS 354 to a student.
+3. **THS 354 is listed but has no course description.** p.182 lists "THS 354: Sages and Seers: Studies in Israel's Wisdom and Prophetic Traditions" among the courses the minor "requires 5 of". The Theological Studies course descriptions run THS 341 Early Christianity in Italy → THS 355 Jesus of Nazareth (p.181), with no THS 354, and THS 354 appears in none of the four Theological Studies area lists (p.177). A missing description affects whether it is offered, not whether it counts: the list stays at 22 and the THS discipline at 6 options. A planner should show THS 354 as listed, with a note that its offering is not confirmed. [G47]
 4. **The entire requirement paragraph is printed twice on p.182**, word for word: first in the introductory paragraph ("This minor requires 5 of the following courses. At least four of the five courses must be at the 200-level or above, with no more than three courses in any single discipline. Students are strongly encouraged..."), then again under the heading "Minor:". The duplicate is identical in substance, so it creates no conflict, but an extraction routine will produce two requirement records for one minor and may double the required course count to 10.
 5. **The minor-GPA rule has no referent for an interdisciplinary minor.** p.12 requires a 2.00 GPA "in the minor, including all courses in the department of the minor and any required cognate courses". World Religions has no department. A planner cannot tell whether a student's GPA is computed over the five counted courses or over every course they have taken in six departments. The same problem arises for the Social Justice certificate (see `social-justice.md`), and it is a structural gap in the college rules rather than in this section.
 6. **The 200-level constraint is close to inoperative on the printed list** (ambiguity A): CLA 100 is the only sub-200 course among 22. A planner that implements the rule is not wrong, but it will never reject a plan, and the real risk sits in the petition route — a student petitioning a beginning language course ("languages substantially linked to religious traditions", p.182) would introduce exactly the 100-level course the rule exists to limit, and the catalogue does not say whether the rule reaches it.

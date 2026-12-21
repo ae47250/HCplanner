@@ -400,6 +400,10 @@ Taken from each course's own catalogue entry, in whatever department prints it (
 | CS 220 | none printed | 1 unit (default, p.54) | 85 |
 | CS 223 | Prerequisites: 220. | 1 unit (default, p.54) | 85 |
 | CS 229 | Not open to students with prior credit in 328. Prerequisite: 220. | 1 unit (default, p.54) | 85 |
+| CS 328 | Not opent to students with prior credit in 229. | 1 unit (default, p.54) | 86 |
+| GEO 160 | none printed | 1 unit (default, p.54) | 116 |
+| GEO 167 | Not open to students with prior credit in a 16X course. | 1 unit (default, p.54) | 116 |
+| GEO 168 | Prerequisite: permission of the instructor. Not open to students with prior credit in a Geo16X course. Offered Spring Term alternate years. | 1 unit (default, p.54) | 116 |
 | GEO 221 | no course entry in the 2026-27 catalogue | | |
 | KIP 161 | none printed | 1 unit (default, p.54) | 134 |
 | KIP 215 | Not recommended for first-year students. Prerequisite: Bio 165, 185 or KIP 161. | 1 unit (default, p.54) | 134 |

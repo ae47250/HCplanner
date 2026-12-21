@@ -127,7 +127,8 @@ Only 5 of the 12 units are SMGT-prefixed. Two of the choice lines can be satisfi
 2. SMGT 412 requires "Senior Standing" (p.171) — cannot be placed before the senior year.
 3. SMGT 357 requires preparation through the Levett Career Center, research on the host organisation, goal-setting and project identification "through collaboration with the internship host" (p.171), and concludes with a presentation to other sports management students. This is an externally arranged placement, not a course a planner can simply slot into a term.
 4. "Sports Management students are encouraged to achieve a minimum 3.0 GPA by the end of their junior year's fall term to qualify for paid, project-based internships" (p.171). A plan that leaves SMGT 357 to the senior year depends on a GPA condition that is stated as encouragement, so a planner cannot treat the course as unconditionally available.
-5. No course in this section is stated to be offered in alternate years, and no term restriction (Fall/Winter/Spring) is stated for any SMGT course. So no alternate-year blocking applies on this section's text.
+5a. Outside courses, from their own catalogue entries [G31]: BUSN 211 and BUSN 215 "Prerequisite: Sophomore standing or above" (pp. 69-70), so the whole BUSN 211 → SMGT 216/320/332 and BUSN 325 chain starts no earlier than sophomore year; BUSN 325 needs BUSN 211 (p. 71); KIP 330 "Prerequisite: Junior or Senior standing" (p. 135). Choice-line conditions: MAT 327 needs MAT 122 (p. 140); ECO 257 needs ECO 113 or 114 (p. 90); SOC 334 needs SOC 164 and is offered alternate years (p. 162); KIP 324 needs KIP 230 (p. 135), which itself needs BIO 165, BIO 185 or KIP 161; COM 342 needs COM 242, 243, 244 or 251 or instructor permission (p. 82); BUSN 328 is offered in Spring Term (p. 71). MAT 217, PSY 217, COM 246, COM 319 and COM 351 print no prerequisite. [G31]
+5. No SMGT course in this section is stated to be offered in alternate years, and no term restriction (Fall/Winter/Spring) is stated for any SMGT course. So no alternate-year blocking applies on this section's text.
 6. College-level: minimum 2.0 GPA in the major including required cognate courses, and no more than two D-range grades counted toward the major (p.8). Because 7 of the 12 units are cognates, the major GPA calculation reaches well outside SMGT.
 
 ### notes_for_reviewer
@@ -138,7 +139,7 @@ Only 5 of the 12 units are SMGT-prefixed. Two of the choice lines can be satisfi
 4. **Sports Management appears in the p.9 majors list, which supports reading it as a full major rather than a program-only offering.** The p.9 list "Majors are offered in: ... sports management" confirms the credential. It is absent from the p.11–12 minors list, which supports "no minor" above. This section's own prose calls it "The Sports Management Program", which could be mistaken for a certificate; it is not — p.171 says "Sports Management Major" and p.9 lists it among majors.
 5. **BS variant:** none. The section never mentions a Bachelor of Science option, so by p.10 the default is BA. Record the type as major-BA, not as an unqualified "major".
 6. **Section-file overlap:** the Sports Management requirement text also appears verbatim at the top of `/home/claude/review/sections/sustainability-studies.txt` (page-overlap artifact, same p.171 text). It is claimed here, in its own section, and only noted there. Nothing in the duplicate differs.
-7. **Seven of twelve units cannot be verified from this section.** BUSN 211/215/325/328, COM 319/246/342/351, KIP 330/324, SOC 334, MAT 217/327, ECO 257, PSY 217 have no course descriptions here. Their prerequisites, unit values and term availability are unknown from this section, and three of them (BUSN 211 chief among them) gate the SMGT sequence. A planner that models only this section will understate the prerequisite chain.
+7. **The seven outside units have their own prerequisites, now listed in blocking condition 5a** (from the BUSN, COM, KIP, SOC, MAT, ECO and PSY entries): BUSN 211/215 sophomore standing, KIP 330 junior or senior standing, and the choice-line prerequisites. [G31] A planner that models only this section will understate the prerequisite chain.
 
 ## Catalogue conditions for every course named in this file
 
@@ -146,6 +147,8 @@ Taken from each course's own catalogue entry, in whatever department prints it (
 
 | Course | Conditions in its catalogue entry | Units | Page |
 |---|---|---|---|
+| BIO 165 | Not open to students with prior credit in Bio 161 or equivalent. | 1 unit (default, p.54) | 66 |
+| BIO 185 | Prerequisite: BIO 161. | 1 unit (default, p.54) | 66 |
 | BUSN 211 | Prerequisite: Sophomore standing or above. | 1 unit (default, p.54) | 69 |
 | BUSN 215 | Prerequisite: Sophomore standing or above.. | 1 unit (default, p.54) | 70 |
 | BUSN 216 | Prerequisite: BUSN 211. | 1 unit (default, p.54) | 70 |
@@ -153,13 +156,18 @@ Taken from each course's own catalogue entry, in whatever department prints it (
 | BUSN 325 | Prerequisite: BUSN 211. | 1 unit (default, p.54) | 71 |
 | BUSN 328 | This course is open to all students. Offered in Spring Term. | 1 unit (default, p.54) | 71 |
 | BUSN 332 | Prerequisite: BUSN 211. Identical to SMGT 332. | 1 unit (default, p.54) | 72 |
+| COM 242 | none printed | 1 unit (default, p.54) | 81 |
 | COM 246 | none printed | 1 unit (default, p.54) | 81 |
 | COM 319 | none printed | 1 unit (default, p.54) | 82 |
 | COM 342 | Prerequisite: any of 242, 243, 244, or 251, or permission of instructor. | 1 unit (default, p.54) | 82 |
 | COM 351 | none printed | 1 unit (default, p.54) | 83 |
+| ECO 113 | none printed | 1 unit (default, p.54) | 89 |
 | ECO 257 | Prerequisite: 113 or 114. | 1 unit (default, p.54) | 90 |
+| KIP 161 | none printed | 1 unit (default, p.54) | 134 |
+| KIP 230 | Prerequisite: BIO 165, 185 or KIP 161. | 1 unit (default, p.54) | 135 |
 | KIP 324 | Prerequisite: KIP 230. | 1 unit (default, p.54) | 135 |
 | KIP 330 | Prerequisite: Junior or Senior standing. | 1 unit (default, p.54) | 135 |
+| MAT 122 | Prerequisite: 121 or equivalent college course, or placement via departmental placement test. | 1 unit (default, p.54) | 139 |
 | MAT 217 | none printed | 1 unit (default, p.54) | 139 |
 | MAT 327 | Prerequisite: 122. | 1 unit (default, p.54) | 140 |
 | PSY 217 | none printed | 1 unit (default, p.54) | 157 |
@@ -168,4 +176,5 @@ Taken from each course's own catalogue entry, in whatever department prints it (
 | SMGT 332 | Prerequisite: BUSN 211. Identical to BUSN 332. | 1 unit (default, p.54) | 171 |
 | SMGT 357 | none printed | 1 unit (default, p.54) | 171 |
 | SMGT 412 | Prerequisite: Senior Standing. | 1 unit (default, p.54) | 171 |
+| SOC 164 | none printed | 1 unit (default, p.54) | 161 |
 | SOC 334 | Offered alternate years. Prerequisites: SOC 164. | 1 unit (default, p.54) | 162 |

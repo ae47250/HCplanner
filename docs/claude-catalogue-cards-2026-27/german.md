@@ -388,11 +388,11 @@ had the phrase available and did not use it.
 6. **GER 201 is a trap.** It is 0.25 unit, Pass/Fail, repeatable to 1.0 unit, and says plainly "Does
    not count toward the major or minor" (p. 119). A planner that treats every GER course as
    countable will credit up to a full unit that cannot be counted.
-7. **Nine of the eleven English-list courses have no description in any assigned section** — HIS 327,
-   HIS 349, HIS 354, HIS 355, MUS 232, PHI 163, PHI 224, PHI 246, PHI 325. Their titles,
-   prerequisites, unit values, term cycles and Core designations are unknown from these pages. A
-   planner built from the German section alone cannot validate or schedule the one English course the
-   major permits.
+7. **Nine of the eleven English-list courses are described in their own departments' entries, not in the
+   German section.** From those entries: MUS 232 "Prerequisite: 231." (p. 143); PHI 224 and PHI 246
+   "Prerequisite: Sophomore standing or 100-level philosophy course." (pp. 149-150); HIS 349 is offered
+   alternate years (p. 131); HIS 354, HIS 355, PHI 163 and PHI 325 print no prerequisite; HIS 327 has no
+   entry in the 2026-27 catalogue. All are 1 unit by the p. 54 default. [G41]
 8. **German and German Studies are two separate declarable majors drawn from one course pool**
    (college-rules p. 9 lists both "German" and "German studies"). The German major requires 7 in
    German and 3 at the 300-level; German Studies requires 5 in German and 2 at the 300-level, with up
@@ -459,7 +459,8 @@ repeat for a total of 1.0 unit (p. 120).
 
 **Line 2 — 11 named alternatives plus one open branch**, identical to the major's line 3, each listed
 individually: GER 222; GER 243; HIS 327; HIS 349; HIS 354; HIS 355; MUS 232; PHI 163; PHI 224;
-PHI 246; PHI 325; `<other courses by petition>` (type **`open`**, p. 118).
+PHI 246; PHI 325; `<other courses by petition>` (type **`open`**, p. 118). MUS 232 needs MUS 231 (p. 143);
+PHI 224 and PHI 246 need sophomore standing or a 100-level PHI course (pp. 149-150). [G41]
 
 ### ambiguities
 
@@ -514,6 +515,8 @@ the major: a wrongly classified course is a fifth of the minor.
   - GER 222 / GER 322 mutual exclusion (p. 120).
   - GER 201 cannot count (p. 119).
   - GER 226 and GER 326 are "Offered spring term" (p. 119, p. 121).
+  - English-list course: MUS 232 "Prerequisite: 231." (p. 143), an extra course outside the minor; PHI 224 and
+    PHI 246 "Prerequisite: Sophomore standing or 100-level philosophy course." (pp. 149-150). [G41]
   - A student may not elect a minor in the discipline of their major (college-rules p. 12) — so a
     German major cannot hold the German minor; whether a German Studies major can is not stated.
   - At least 3 of the 5 courses must be unique to the minor (college-rules p. 12); at least 50 percent
@@ -526,7 +529,7 @@ the major: a wrongly classified course is a fifth of the minor.
 Notes 2 through 7, 10 and 11 of Program 1 apply to the minor unchanged (the non-existent GER 457 is
 *not* a minor requirement, so note 2 is informational only here; the GER 322 / GER 343 classification
 problem; the GER 227 / GER 321 errors in the Core World Languages list; the 0.50-unit GER 301 and
-GER 307; the GER 201 trap; the nine undescribed English-list courses; the catalogue's typographic
+GER 307; the GER 201 trap; the English-list courses' prerequisites (note 7) [G41]; the catalogue's typographic
 errors and the unreviewed "[AS…]" editing markers). In addition:
 
 1. **The German minor and the German Studies minor are both declarable and differ only in their
@@ -593,6 +596,7 @@ Taken from each course's own catalogue entry, in whatever department prints it (
 | HIS 349 | Offered alternate years. | 1 unit (default, p.54) | 131 |
 | HIS 354 | none printed | 1 unit (default, p.54) | 131 |
 | HIS 355 | none printed | 1 unit (default, p.54) | 131 |
+| MUS 231 | none printed | 1 unit (default, p.54) | 143 |
 | MUS 232 | Prerequisite: 231. | 1 unit (default, p.54) | 143 |
 | PHI 163 | none printed | 1 unit (default, p.54) | 148 |
 | PHI 224 | Prerequisite: Sophomore standing or 100-level philosophy course. | 1 unit (default, p.54) | 149 |

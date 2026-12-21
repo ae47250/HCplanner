@@ -126,7 +126,7 @@ Judgement: **Reading 1 is correct.** The prose names the disciplines the program
   - "Com/PSY 250 has prerequisite of COM 212 or COM 242 or PSY 111." (p.111) — slot 3 is gated. Note **COM 242 is itself slot 2 on the list**, so a student can satisfy the prerequisite with a course that also counts toward the minor. COM 212 and PSY 111 are not on the list and would be extra units.
   - FRE 222 and FRE 312 are mutually exclusive for credit (p.113) — a hard exclusion, stated only in the French section.
   - FRE 312's own prerequisite is not stated (p.113), but it is a 300-level French course whose students "will write papers in French", which implies language preparation the catalogue does not quantify here. FRE 222 is "Taught in English" with no stated prerequisite (p.113) and is therefore the accessible route for a non-French student. **A planner steering a non-French student to FRE 312 would be wrong.**
-  - Prerequisites for COM 164, COM 242, COM 243, GER 222, GER 322, ML 161, SPA 321, THR 115, THR 215 and THR 343 are **not stated anywhere in the assigned sections**. GER 322 and SPA 321 are 300-level language-department courses and are the likeliest to carry unstated language prerequisites.
+  - GER 322 "Prerequisite 218." (p.120), so it sits at the end of the German sequence through GER 218. SPA 321 "Prerequisite: SPA 320." (p.169). Either course therefore needs prior language courses that count toward nothing in this minor. [G38]
   - Offering frequency is stated for none of the 14 courses. [D17]
   - Petition route: an unnamed approval body, no criteria (p.111).
   - "A student may not elect a minor in the discipline in which he or she is majoring." (college-rules.txt, p.12) — film studies is not a major, so no direct collision; but a Communication or Theatre major taking four COM or three THR courses toward this minor runs straight into the uniqueness rule below.
@@ -158,10 +158,12 @@ Taken from each course's own catalogue entry, in whatever department prints it (
 | ENG 343 | Identical to THR 343. | 1 unit (default, p.54) | 107 |
 | FRE 222 | Students cannot receive credit for both 222 and 312. | 1 unit (default, p.54) | 113 |
 | FRE 312 | Students cannot receive credit for both 222 and 312. | 1 unit (default, p.54) | 113 |
+| GER 218 | Prerequisite: GER 217 or placement into 218. | 1 unit (default, p.54) | 119 |
 | GER 222 | none printed | 1 unit (default, p.54) | 119 |
 | GER 322 | Students cannot receive credit for both 222 and 322. Prerequisite 218. | 1 unit (default, p.54) | 120 |
 | PSY 111 | none printed | 1 unit (default, p.54) | 157 |
 | PSY 250 | Prerequisite: 111 or COM 212 or COM 242. Identical to COM 250. | 1 unit (default, p.54) | 158 |
+| SPA 320 | Prerequisite: SPA 227, 228, 230 or 231. | 1 unit (default, p.54) | 169 |
 | SPA 321 | Prerequisite: SPA 320. | 1 unit (default, p.54) | 169 |
 | THR 115 | none printed | 1 unit (default, p.54) | 174 |
 | THR 215 | no course entry in the 2026-27 catalogue | | |

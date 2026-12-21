@@ -68,7 +68,7 @@ Derived count: 8 + 1 = **9 units**.
 8. FRE 260 Special Topics (p.113) — type `open`, no stated content
 
 *Countable at or above the 300 level (11 courses, any 3 of which can satisfy line 2):*
-9. FRE 307 Directed Study (p.113) — type `open`
+9. FRE 307 Directed Study (p.113) — type `open`; **0.5 unit** ("Directed Study courses (307, 1/2 unit; 370, one unit)", p.54) [G21]
 10. FRE 310 Studies in French Lit & Culture (p.113)
 11. FRE 311 Studies in Francophone Lit & Cult (p.113)
 12. FRE 312 French Film Studies (p.113)
@@ -150,8 +150,8 @@ Judgement: **Reading 2 is correct, and the tension is real.** The college-level 
 
 - **exact set of course units required (counted):** 9 units. 8 FRE units excluding FRE 115, FRE 116 and FRE 222, of which at least 3 at or above the 300 level; plus 1 of {FRE 457, FRE 471}. **No individual course is named as required** — the French major, like the English and Film Studies minors, has no mandatory anchor course.
 - **catalogue_total:** "Total of 9 major courses." (p.112)
-- **derived_total:** 9.0 units
-- **total_matches:** yes (8 + 1 = 9). No FRE course carries a stated unit value anywhere in the section, so "9 courses = 9.0 units" rests on the catalogue's default of one unit per course and on no FRE course being flagged fractional — unlike ENV 201/401/408/409 and FY 101, which are flagged (pp.110, 112). **Flag: the unit values are an inference from the absence of a fractional marker, not a stated figure.**
+- **derived_total:** 9.0 units if FRE 307 is not used; 8.5 units if FRE 307 (0.5 unit, p.54) fills one of the eight. [G21]
+- **total_matches:** yes (8 + 1 = 9) when every course is a full unit. FRE 307 is 0.5 unit by the college rule "Directed Study courses (307, 1/2 unit; 370, one unit)" (p.54); all other FRE courses carry the one-unit default (p.54). Whether a half-unit FRE 307 fills one of the "8 French courses" is not stated; a planner should count it as 0.5 and ask the department. [G21]
 - **cognates:** **none.** Every required unit is FRE-prefixed. The section names no cognate, no outside-department requirement and no "or equivalent". Contrast the Environmental Science tracks, three of which state cognates explicitly (p.109).
 - **core_overlap** (only where the catalogue states it):
   - WL Knowledge / WL CCR — "Partially satisfies the WL Knowledge in the Hanover Core. Partially satisfies WL CCR." is stated for FRE 115, 116 (p.112), 217, 218, 227, 228, 239, 240 (p.113), 310, 311 (p.113), 320 (pp.113–114), 332, 335, 336 (p.114) and 423 (p.114). The Core requires "World Languages (WL): 2-course sequence (2 units)" (core-rules.txt, p.28), and each French course is only a *partial* satisfaction, consistent with a two-course sequence.
@@ -183,7 +183,7 @@ Judgement: **Reading 2 is correct, and the tension is real.** The college-level 
 - **FRE 161 is a French course that satisfies HS and CP, not WL** (p.112). A planner that assumes every FRE course advances the World Language sequence will over-credit a student by up to two units of Core progress.
 - **FRE 228 must precede FRE 227 or be forgone** (p.113), and FRE 228 is offered only in alternate years. This is the only hard ordering rule between two optional courses in the French section and it is stated twice, in two different wordings, in the same two descriptions.
 - **FRE 227's single permitted repeat (p.113) has unstated major status** — see A5. Unresolved on the text.
-- **No FRE course has a stated unit value**, so the whole 9-unit figure rests on the default. Every fractional course in the assigned sections is explicitly flagged (ENV 201/401 at 0.25, ENV 408/409 at 0.50, FY 101 at 0.50), which supports the default but does not state it.
+- **FRE 307 is 0.5 unit** (college rule, p.54: "Directed Study courses (307, 1/2 unit; 370, one unit)"); every other FRE course is one unit by the default (p.54). The 9-unit figure holds only if FRE 307 is not counted as one of the eight. [G21]
 - **The 300-level literature courses show no prerequisites** (pp.114), which cannot be right for courses taught in French to students who may have placed in at 217. A reviewer should confirm against the department whether FRE 320 is a de facto gateway to 332/335/336/423 — the description's own words, "This course will prepare students for more extensive readings in advanced French literature courses" (pp.113–114), suggest it is.
 - **"Fre" versus "FRE".** The section writes the prefix as "Fre" inside prerequisite sentences ("Prerequisite: Fre 115 or placement into 116", p.112) and as "FRE" in course headings. Case-sensitive matching will drop every prerequisite.
 
@@ -218,7 +218,7 @@ FRE 161; 217; 218; 227; 228; 239; 240; 260; 307; 310; 311; 312; 320; 332; 335; 3
 
 Excluded: FRE 115, FRE 116, FRE 222 (p.112, restated for 222 at p.113).
 
-Type `open`: FRE 260, 360 (Special Topics) and FRE 307, 370 (Directed Study) have no stated content (pp.113, 114). FRE 227 "may be repeated once for credit" (p.113). By-pass credit for FRE 217 or a placement-determined prerequisite is available on the same terms as for the major (p.112).
+Type `open`: FRE 260, 360 (Special Topics) and FRE 307, 370 (Directed Study) have no stated content (pp.113, 114). FRE 307 is 0.5 unit (p.54). [G39] FRE 227 "may be repeated once for credit" (p.113). By-pass credit for FRE 217 or a placement-determined prerequisite is available on the same terms as for the major (p.112).
 
 ### ambiguities
 
@@ -254,8 +254,8 @@ Judgement: **Reading 1 is correct**, on the same evidence as A4: the sentence "D
 
 - **exact set of course units required (counted):** 5 units, **none named**, from any FRE courses except 115, 116 and 222. No level floor, no distribution rule, no culminating experience.
 - **catalogue_total:** "Total of 5 minor courses." (p.112)
-- **derived_total:** 5.0 units
-- **total_matches:** yes. Same unit-value caveat as the major: no FRE course states a unit value (pp.112–114).
+- **derived_total:** 5.0 units if FRE 307 is not used; 4.5 units if FRE 307 (0.5 unit, p.54) is one of the five. [G39]
+- **total_matches:** yes when all five are full units. FRE 307 is 0.5 unit (p.54); whether it fills one of the "5 French courses" is not stated, so count it as 0.5 and ask the department. [G39]
 - **cognates:** none. All five units are FRE-prefixed; the section names no outside-department requirement.
 - **core_overlap** (only where stated): identical attributions to those listed for the major — WL Knowledge partial + WL CCR partial for FRE 217, 218, 227, 228, 239, 240 (p.113), 310, 311 (p.113), 320 (pp.113–114), 332, 335, 336, 423 (p.114); HS partial + CP Skills + HS CCR partial + CP ACE for FRE 161 (p.112); LA partial + W1 Skills + LA CCR partial + W1 ACE for FRE 312 (p.113); nothing stated for FRE 260, 307, 360, 370, 457, 471 (pp.113–114).
   - "Only courses taught in the respective language count towards satisfying the World Language CCR." (p.112) — so FRE 312 does not advance WL even though it counts toward the minor.
@@ -291,8 +291,6 @@ Taken from each course's own catalogue entry, in whatever department prints it (
 |---|---|---|---|
 | ENG 457 | Prerequisites: Senior major status and consent of advisor. | 1 unit (default, p.54) | 108 |
 | ENG 471 | Proposals for Fall or Winter Term Senior Thesis, including preference for director, must be submitted to Chair for departmental approval before Winter Term registration of junior year (due dates announced annually). Prerequisite: senior major status. | 1 unit (default, p.54) | 108 |
-| ENV 201 | Must first be taken by students in the freshman or sophomore year. Offered Winter Term only. 0.25 unit. | 0.25 unit (stated) | 110 |
-| ENV 408 | none printed | 0.50 unit (stated) | 110 |
 | FRE 115 | none printed | 1 unit (default, p.54) | 112 |
 | FRE 116 | Prerequisite: Fre 115 or placement into 116. | 1 unit (default, p.54) | 112 |
 | FRE 161 | none printed | 1 unit (default, p.54) | 112 |

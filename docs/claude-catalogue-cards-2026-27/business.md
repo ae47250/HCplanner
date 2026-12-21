@@ -710,6 +710,7 @@ Taken from each course's own catalogue entry, in whatever department prints it (
 | BUSN 351 | Prerequisites: One course in statistics (MAT 217, MAT 327, or ECO 257), | 1 unit (default, p.54) | 72 |
 | BUSN 352 | Prerequisite: COM 212 or BUSN 211. Identical to COM 352. Not open to students with credit in BUSN 321. | 1 unit (default, p.54) | 72 |
 | BUSN 357 | Prerequisite: 2.50 GPA or higher career GPA at the end of the fall term of a Business Scholar’s junior year. | 1 unit (default, p.54) | 72 |
+| BUSN 370 | none printed | 1 unit (Directed Study 370, p.54) | 72 |
 | BUSN 411 | Prerequisite: BUSN 327 and senior standing. | 1 unit (default, p.54) | 72 |
 | COM 212 | none printed | 1 unit (default, p.54) | 81 |
 | COM 242 | none printed | 1 unit (default, p.54) | 81 |

@@ -51,7 +51,7 @@ certificate
 
 ### requirements
 
-1. `all of: SJ 161, SJ 257, SJ 402, SJ 403` — unit_value 4 — status **ambiguous**. (p.163) Ambiguous, and seriously so: **SJ 402 and SJ 403 are described nowhere in the catalogue**, while SJ 412, which *is* described (p.167), is not required. See `ambiguities` reading set A. This is the central defect of the program.
+1. `all of: SJ 161, SJ 257, SJ 402, SJ 403` — unit_value 4 — status **exact** as printed (p.163); SJ 402 and SJ 403 have no course descriptions, so the registrar should confirm they are offered, but they stay required at one unit each (p.54). SJ 412 (p.167) is not required. See `ambiguities` reading set A. [G48]
 2. `2 of: <Defining Social Problems category>` — subject to the structural constraint in requirement 4 — unit_value 2 — status **ambiguous**. (pp.163–166) See `ambiguities` reading set B.
 3. `2 of: <Addressing Social Problems category>` — subject to the same structural constraint — unit_value 2 — status **ambiguous**. (pp.163–167) Same reading set B.
 4. `<each 2-unit elective block must be: 2 courses from two different departments | 1 course from a department + 1 from the SJ category | 2 courses with the SJ prefix>` — unit_value 0 (a constraint on requirements 2 and 3) — status **ambiguous**. (pp.163–164) See reading set B.
@@ -153,9 +153,9 @@ Pattern 1 is straightforwardly satisfiable from either list. Patterns 2 and 3 de
 - *A2:* "402 and 403" is an error for "412", or for "412" plus one other — the described SJ 412 Project Implementation is clearly a capstone-type course ("students will learn the skills of implementing a social justice project from vision to completion", p.167) and its content matches the program's advertised skills almost item for item: the program promises workshops in "grant-writing, ... authoring proposals, ... budget management, project oversight" (p.163) and SJ 412 teaches "writing grant proposals, preparing and monitoring budgets, competing for funding, creating project plans, implementing those plans" (p.167).
 - *A3:* SJ 402 and 403 are a two-term sequence that replaced SJ 412, and SJ 412's description is stale text.
 
-**Which I judge correct: A2 — the requirement sentence is citing SJ 412 under wrong numbers — but I hold this with low confidence and a planner must not act on it silently.** The words that decide it as far as they go are the near-verbatim overlap between the program's own skills list on p.163 and SJ 412's description on p.167: "grant-writing" / "writing grant proposals", "authoring proposals" / "preparing... proposals", "budget management" / "preparing and monitoring budgets", "project oversight" / "implementing those plans", "resource stewardship" / "competing for funding". A program whose prose advertises exactly what SJ 412 teaches, and whose requirement list omits SJ 412 while naming two courses that do not exist, is far more likely to be mis-numbered than to have two undescribed courses. Against that: A2 requires explaining why *two* numbers (402 **and** 403) appear where one course exists, which it cannot do — hence A3 remains live.
+**Which I judge correct: A1 — plan SJ 161, 257, 402 and 403 as printed, one unit each by the catalogue default (p.54).** [G48] The requirement sentence names 402 and 403 (p.163); nothing in the catalogue says SJ 412 replaces them, and SJ 412 (p.167) is never named as a requirement. A missing course description is not a basis for swapping in a different course number. [G48]
 
-**What a registrar would have to confirm:** (i) whether SJ 402 and SJ 403 exist; (ii) whether SJ 412 is required; (iii) how many SJ courses the certificate actually requires — three (161, 257, 412) or four. **Until confirmed, the certificate's total unit count is unknown**, which is why this document gives a range (see `total_matches`). A planner must report this to the student as an unresolved catalogue error naming the specific courses, not as a generic "see your advisor".
+**What a registrar would have to confirm:** only that SJ 402 and SJ 403 are offered, since they have no course descriptions. The total is 8 units on the printed requirement. [G48]
 
 **Reading set B — requirements 2–4, what does "the SJ Category" mean, and can patterns 2 and 3 be satisfied?**
 
@@ -192,8 +192,8 @@ SOC/THS 235 and SOC/THS 236 appear in the Addressing list under the Sociology he
 |---|---|---|---|
 | 1 | SJ 161 | 1 | exists (p.167) |
 | 2 | SJ 257 | 1 | exists (p.167) |
-| 3 | SJ 402 | 1 | **no such course in the catalogue** |
-| 4 | SJ 403 | 1 | **no such course in the catalogue** |
+| 3 | SJ 402 | 1 | required as printed (p.163); no description, 1 unit by default (p.54) [G48] |
+| 4 | SJ 403 | 1 | required as printed (p.163); no description, 1 unit by default (p.54) [G48] |
 | 5–6 | two Defining Social Problems electives (two different departments, or one department + one SJ, or two SJ) | 2 | 54 courses listed |
 | 7–8 | two Addressing Social Problems electives (same three patterns) | 2 | 25 courses listed [D27] |
 | — | SJLP co-curricular components | 0 | unnamed |
@@ -203,12 +203,9 @@ SOC/THS 235 and SOC/THS 236 appear in the Addressing list under the Sociology he
 
 **catalogue_total:** **None stated.** The catalogue gives no "Total of..." line for this certificate — the only program in my six sections to list requirements with no total of any kind. (Sports Management: "Total of 12 courses", p.171. Sustainability Studies: "Total of 12-15 units", p.172. Theatre: "Total of 10.5 major courses" / "Total of 5 minor courses", p.173. Theological Studies major: "Total of 9 courses (9 course units)", p.177. Spanish: "Total of 9 major courses" / "Total of 6 minor courses", p.168.)
 
-**derived_total:** **8 units** taking the requirement sentence at face value (4 SJ courses + 2 + 2), or **7 units** if SJ 402 and SJ 403 are one course mis-numbered (reading A2: SJ 161 + SJ 257 + SJ 412 + 2 + 2), or **6 units** if 402 and 403 simply do not exist and are dropped.
+**derived_total:** **8 units**: 4 SJ courses (161, 257, 402, 403) + 2 + 2. [G48]
 
-**total_matches:** **Cannot be tested — the catalogue states no total.** And the derived figure is itself a range of 6, 7 or 8 units depending on reading set A. **A planner cannot tell a student how many courses this certificate takes.** Arithmetic shown:
-- Face value: 1 + 1 + 1 + 1 + 2 + 2 = **8**
-- Reading A2 (402/403 = 412): 1 + 1 + 1 + 2 + 2 = **7**
-- 402/403 dropped: 1 + 1 + 2 + 2 = **6**
+**total_matches:** **Cannot be tested — the catalogue states no total.** Derived: 1 + 1 + 1 + 1 + 2 + 2 = **8**. [G48]
 
 **cognates:** All four elective units are cognates — they come from the 17 departments of the Defining list and the 11 of the Addressing list, and **not one of the 79 listed elective courses (54 + 25) carries the SJ prefix** [D27]. The catalogue does not count them outside any total, because it states no total. Only the SJ 161/257 (and 402/403 or 412) core is SJ-prefixed, so the certificate is between 2 and 4 units of its own prefix plus 4 units of other departments' courses.
 
@@ -226,7 +223,7 @@ SOC/THS 235 and SOC/THS 236 appear in the Addressing list under the Sociology he
 
 What a planner can say with certainty: **SJ 161 covers the Speaking requirement** (p.45), and a well-chosen pair of electives can cover **Cultural Perspectives** several times over. Beyond that, nothing is guaranteed.
 
-**free_electives:** 35 − 8 = **27 units**, or 35 − 7 = 28, or 35 − 6 = 29, depending on reading set A. **Flagged as an upper bound and as structurally misleading:** this is a certificate "in addition to their Hanover degree" (p.163) that also requires "completion of a liberal arts major" (p.164), so its 6–8 units sit on top of a major, not beside it. A planner must present the figure as "6 to 8 units, of which 4 are electives that may also count toward your major or Core", **not** as a free-elective calculation. The catalogue states no restriction on double-counting SJLP electives against the student's major, and the p.12 uniqueness rule speaks of majors and minors, not certificates — so whether an SJLP elective may also count toward the student's major is unresolved. See `notes_for_reviewer` item 6.
+**free_electives:** 35 − 8 = **27 units**. [G48] **Flagged as an upper bound and as structurally misleading:** this is a certificate "in addition to their Hanover degree" (p.163) that also requires "completion of a liberal arts major" (p.164), so its 8 units sit on top of a major [G48], not beside it. A planner must present the figure as "8 units, of which 4 are electives [G48] that may also count toward your major or Core", **not** as a free-elective calculation. The catalogue states no restriction on double-counting SJLP electives against the student's major, and the p.12 uniqueness rule speaks of majors and minors, not certificates — so whether an SJLP elective may also count toward the student's major is unresolved. See `notes_for_reviewer` item 6.
 
 **blocking_conditions:**
 1. **Admission gate:** "After acceptance into the program" (p.163). No criteria, deadline, or process stated. A student cannot begin the certificate unilaterally.
@@ -240,7 +237,7 @@ What a planner can say with certainty: **SJ 161 covers the Speaking requirement*
 
 ### notes_for_reviewer
 
-1. **Two required courses do not exist, and an existing course that matches the program's own description is not required.** The requirement sentence demands "SJ 161, 257, 402 and 403" (p.163). The catalogue describes SJ 161, SJ 257 and **SJ 412** (p.167) — there is no SJ 402 and no SJ 403 anywhere. SJ 412 Project Implementation teaches, almost phrase for phrase, the skills the program prose promises on p.163. **Half of this certificate's required core cannot be registered for, and the course that looks like its capstone is not in the requirement list.** A planner cannot audit this certificate at all until a registrar resolves it, and it cannot even tell a student the total number of courses. **This is the single worst defect in my six sections.**
+1. **SJ 402 and SJ 403 are required but have no course descriptions.** The requirement sentence demands "SJ 161, 257, 402 and 403" (p.163). The catalogue describes SJ 161, SJ 257 and SJ 412 (p.167); SJ 412 is never named as a requirement. Plan 161, 257, 402, 403 at one unit each (8 units with electives) and ask the registrar to confirm 402 and 403 are offered. [G48]
 2. **Two of the three elective patterns appear unfulfillable.** Patterns 2 and 3 of requirement 4 depend on "the SJ Category" / "the SJ prefix", but **neither elective list contains a single SJ-prefixed course** across 79 entries [D27] and 17 department headings, and the only SJ courses in the catalogue are already required by requirement 1 or absent from the lists. A planner implementing the three patterns literally will offer a student two routes that cannot be taken. See ambiguity B.
 - **Department question (checked Dec 21, 2026):** Can any student apply to the Social Justice Leadership Program, or only students named Social Justice Leadership Scholars? Evidence: 'certificate program for students interested in social justice skills. After acceptance into the program' (p.163); 'certificate program for Social Justice Leadership Scholars with a dedication to social justice education' (p.163) [Q141]
 4. **No total of any kind is stated** (see `total_matches`). This is the only program in my sections with requirements but no total. A planner has nothing to reconcile against and cannot verify its own extraction.
@@ -248,7 +245,7 @@ What a planner can say with certainty: **SJ 161 covers the Speaking requirement*
 6. **Certificates are absent from the college's double-counting rule.** p.12's "At least 7 courses for a major and 3 courses for a minor must be unique" names majors and minors only. The SJLP is explicitly designed to overlap with a major — "This certificate program augments student's own choice of major" and "Elective courses that contribute to the SJLP are housed in departments across the curriculum" (p.163). So on the text, all four elective units may also count toward the student's major, with no uniqueness floor. A planner must decide whether to apply a uniqueness rule here; the catalogue supplies none.
 7. **The minor-GPA and major-GPA rules do not reach certificates either.** pp.8 and 12 state GPA minima for majors and minors. Nothing states a GPA requirement for the SJLP, only "Upon satisfactory completion of all SJLP requirements" (p.163) and "Satisfactory completion of SJLP co-curricular components" (p.164), with "satisfactory" undefined.
 8. **Prefix typos that will break parsing:** "TTHS 239" (p.167, doubled prefix for THS 239); "SOC/THS 235" and "SOC/THS 236" (p.167, slash-joined prefixes); "SOC 241." (p.167, trailing period). Also "SJ 161." / "SJ 257." / "SJ 412." with periods in the course headings (p.167) where other departments use a dash.
-9. **The certificate requires a liberal arts major but defines no culminating experience.** p.8's culminating-experience rule attaches to the major, not the certificate, so there is no gap — but note SJ 412, the course that looks like a capstone, is not required (item 1), so the certificate as written has no culminating component at all beyond the internship.
+9. **The certificate requires a liberal arts major but defines no culminating experience.** p.8's culminating-experience rule attaches to the major, not the certificate, so there is no gap — SJ 412 is not required (item 1); SJ 402 and 403 are the required upper-level courses. [G48]
 10. **ANTH 233 here vs ANTH 232 in World Religions.** This list prints "ANTH 233: Native North America: Peoples and Cultures" (p.164); the World Religions minor prints "ANTH 232: Native North American Cultures" (p.182). Cross-referenced in `world-religions.md` item 2 — the weight of evidence favours ANTH 233 being the real course.
 
 ---
@@ -282,12 +279,12 @@ major-BA
 2. `1 of: SPA 230, SPA 231` — unit_value 1 — status **exact**. (p.168)
 3. `all of: SPA 319` — unit_value 1 — status **exact**. (p.168)
 4. `all of: SPA 320` — unit_value 1 — status **exact**. (p.168)
-5. `1 of: SPA 457, SPA 471, EDU 455, EDU 456` — culminating experience — unit_value 1 — status **external**. (p.168) External because the two EDU options carry a stated condition the catalogue does not resolve: "Student teaching must be in Spanish; requires permission of Spanish major advisor." (p.168)
+5. `1 of: SPA 457, SPA 471, EDU 455, EDU 456` — culminating experience — unit_value 1 (SPA 457/471) or **4** (EDU 455 and EDU 456 are each "4 units", p.98) [G-SPA1] — status **external**. (p.168) External because the two EDU options carry a stated condition the catalogue does not resolve: "Student teaching must be in Spanish; requires permission of Spanish major advisor." (p.168)
 6. `1 units from SPA` — filter: numbered above 320 — unit_value 1 — status **exact**. (p.168)
 7. `1 units from SPA` — filter: 400 level — unit_value 1 — status **exact**. (p.168)
 8. `2 units from SPA` — filter: excluding SPA 115 and SPA 116 — unit_value 2 — status **ambiguous**. (p.168) Ambiguous on the half-unit ground — SPA 307 Directed Study is ".50 unit" (p.169). See `ambiguities` reading set G.
 
-Sum of unit values: 1 + 1 + 1 + 1 + 1 + 1 + 1 + 2 = **9**.
+Sum of unit values: 1 + 1 + 1 + 1 + 1 + 1 + 1 + 2 = **9** with SPA 457/471 at line 5; **12** with EDU 455 or 456 (4 units) at line 5, still 9 courses. [G-SPA1]
 
 ### alternatives
 
@@ -306,8 +303,9 @@ Note a third course, SPA 229 Off-Campus Spanish Conv. & Culture (p.169), is plai
 **Line 5 — culminating experience (choose 1 of 4):**
 1. SPA 457 Internship (p.170)
 2. SPA 471 Senior Thesis (p.170)
-3. EDU 455 — "Student teaching must be in Spanish; requires permission of Spanish major advisor" (p.168). Not described in this section.
-4. EDU 456 — same condition (p.168). Not described in this section.
+3. EDU 455 Student Teaching - Secondary School — "Student teaching must be in Spanish; requires permission of Spanish major advisor" (p.168). 4 units, Pass/Fail; "Prerequisites: 3.0 Major GPA and permission of instructor" (Education, p.98). [G-SPA1] [G-SPA2]
+4. EDU 456 Student Teaching - Elementary School — same footnote condition (p.168); 4 units, Pass/Fail, same prerequisites (p.98). [G-SPA1] [G-SPA2]
+- EDU 459 Student Teaching: P-12 Environment, the student-teaching course Education names for World Languages P-12 licensure (pp.92-93, 98), is **not** on this list. The catalogue states no substitution, so a P-12 Spanish candidate's EDU 459 does not fill line 5 unless the department or registrar accepts it. [G-SPA3]
 
 **Line 6 — "one course above 320", fully enumerated** (every SPA course numbered above 320 in the catalogue):
 1. SPA 321 Latin American Society through Film (p.169)
@@ -386,18 +384,18 @@ SPA 457 and SPA 471 appear in all three pools (culminating experience, above 320
 | 2 | SPA 230 **or** SPA 231 | 1 |
 | 3 | SPA 319 | 1 |
 | 4 | SPA 320 | 1 |
-| 5 | SPA 457 **or** SPA 471 **or** EDU 455 **or** EDU 456 (culminating experience) | 1 |
+| 5 | SPA 457 **or** SPA 471 **or** EDU 455 **or** EDU 456 (culminating experience) | 1 (4 if EDU 455/456) [G-SPA1] |
 | 6 | one SPA course numbered above 320 (distinct from line 5 and line 7) | 1 |
 | 7 | one SPA course at the 400 level (distinct from lines 5 and 6) | 1 |
 | 8–9 | two other SPA courses, excluding SPA 115 and SPA 116 | 2 |
 
 **catalogue_total:** "Total of 9 major courses." (p.168)
 
-**derived_total:** 9 units, under readings F1 and G2.
+**derived_total:** 9 courses under readings F1 and G2: 9 units with SPA 457/471 at line 5, 12 units with EDU 455 or 456 (4 units each, p.98). [G-SPA1]
 
 **total_matches:** Yes — 1 + 1 + 1 + 1 + 1 + 1 + 1 + 2 = 9 = the stated 9. **Two readings break it:** under F2 (one course filling several lines) the total falls to 7 or 8; under G1 (SPA 307 as an "other") it falls to 8.5. The stated total is in fact what forces reading F1, so a planner that implements the total as a check will catch an F2 error automatically.
 
-**cognates:** Normally **none** — "Major: Spanish courses – ..." (p.168), and lines 1–4 and 6–9 are all SPA. **One exception:** if the student uses EDU 455 or EDU 456 as the culminating experience (line 5), that single unit is an Education cognate, conditioned on "Student teaching must be in Spanish; requires permission of Spanish major advisor" (p.168). The catalogue does not say whether that EDU unit counts inside or outside the nine; since it is one of four options for a line that is plainly one of the nine, it counts inside. A planner must not add it on top.
+**cognates:** Normally **none** — "Major: Spanish courses – ..." (p.168), and lines 1–4 and 6–9 are all SPA. **One exception:** if the student uses EDU 455 or EDU 456 as the culminating experience (line 5), that course is an Education cognate, conditioned on "Student teaching must be in Spanish; requires permission of Spanish major advisor" (p.168). It is one of the nine courses, but it carries **4 units** (p.98), so the major then totals 12 units. [G-SPA1]
 
 **core_overlap:** Stated extensively in the course descriptions. By required line:
 - Line 1: SPA 228 — **no** Core designation stated (p.168). SPA 227 unknown (no description).
@@ -414,7 +412,7 @@ What a planner must tell a Spanish major:
 - **CP Skills (1 course, p.28) is comfortably covered** by SPA 219, 231, 321, 330, 331, 430 or 431 — seven routes.
 - **W2 is covered** if the culminating experience is SPA 457 or SPA 471, or if SPA 357 is taken.
 
-**free_electives:** 35 − 9 = **26 units**. Flagged as an **upper bound**: the major can absorb WL (2 units), one LA, CP and W2 — four to five Core requirements — so the genuinely free portion of the 26 varies by two to five units with the choices at lines 2, 5 and 6–9. **Report "26 units outside the major, of which the major already covers WL, one LA, CP and (with the right culminating choice) W2."** No SPA course carries HW, QL, S, PP, RP, SM or SL value, so a Spanish major must look outside the department for all of those; SPA 230 is the only route to even a partial HS.
+**free_electives:** 35 − 9 = **26 units** (35 − 12 = 23 if EDU 455/456 fills line 5). [G-SPA1] Flagged as an **upper bound**: the major can absorb WL (2 units), one LA, CP and W2 — four to five Core requirements — so the genuinely free portion of the 26 varies by two to five units with the choices at lines 2, 5 and 6–9. **Report "26 units outside the major, of which the major already covers WL, one LA, CP and (with the right culminating choice) W2."** No SPA course carries HW, QL, S, PP, RP, SM or SL value, so a Spanish major must look outside the department for all of those; SPA 230 is the only route to even a partial HS.
 
 **blocking_conditions:**
 1. **Mandatory placement test:** "Students with more than one year of high school foreign language experience and who wish to continue that same language at Hanover MUST take the placement test administered by the Department of Modern Languages and Culture before enrolling in a language course." (p.167) A planner cannot place a student in the sequence at all without this result — the entry point is externally determined.
@@ -436,7 +434,7 @@ What a planner must tell a Spanish major:
 7. **Instructor permission:** SPA 228, SPA 229, SPA 230, SPA 231, SPA 233, SPA 337 each name "permission of instructor" as an alternative to or in addition to a prerequisite (pp.168–170).
 8. **Mutual exclusions:** 330/430, 331/431, 336/436, and 219 vs prior credit in 227/228 (see `alternatives`). A planner that ignores these will build plans the registrar rejects.
 9. **By-pass credit mechanics:** a student placing into SPA 219 who earns B or better receives credit for SPA 217 "upon application to the Registrar", and "In order to fulfill the World Languages and Cultures (WL) CCR, these students must take an advanced level course after completing 219"; a student placing above 219 who earns B or better in an advanced course receives credit for "the appropriate prerequisite course upon application to the Registrar" and "must take a second advanced level course" for the WL CCR, with "the option of taking 219 for credit if by-pass credit has not already been awarded" (p.168). This is the only program in my sections with a department-specific by-pass scheme, and it interacts with the general rule at p.12 that by-pass credit is awarded for "one, but no more than one" bypassed prerequisite. **A planner must not award by-pass credit itself; it must state the condition and route the student to the Registrar.**
-10. **EDU 455/456 route:** "requires permission of Spanish major advisor" and "Student teaching must be in Spanish" (p.168) — consent-gated, and dependent on an Education program this section does not describe.
+10. **EDU 455/456 route:** "requires permission of Spanish major advisor" and "Student teaching must be in Spanish" (p.168). EDU 455 and 456 each need "3.0 Major GPA and permission of instructor", are 4 units Pass/Fail and run fourteen weeks (p.98) [G-SPA1] [G-SPA2]; student teaching is assigned only after Education's Decision Point 2 (3.0 major GPA, methods courses, interview, Praxis content exams), which in turn needs EPP admission with EDU 221 as the gateway (pp.92-93). [G-SPA2] EDU 459 (P-12) is not on the line-5 list (see alternatives). [G-SPA3]
 11. College-level: 2.0 minimum GPA in the major including required cognates, no more than two D-range grades, at least 50 percent of major courses taken at Hanover (p.8). The last interacts with the off-campus encouragement (p.168), SPA 229 (immersion abroad, p.169) and SPA 357/457 (off-campus internships, p.170).
 
 ### notes_for_reviewer
@@ -449,7 +447,7 @@ What a planner must tell a Spanish major:
 6. **The requirement sentence uses bare course numbers** — "227 or 228; 230 or 231; 319; 320; 457, 471, EDU 455*, or EDU 456*" — with the prefix supplied only by "Spanish courses –" (p.168), except for the two EDU codes, which *are* prefixed. So a single sentence mixes bare and prefixed numbers; an extraction routine will find only EDU 455 and EDU 456 and miss the seven SPA items.
 7. **"EDU 455*, or EDU 456*"** — the asterisks point to the footnote on p.168. A parser that strips punctuation will read "EDU 455" correctly but a naive one may capture "455*" as the code.
 8. **SPA 321 "Counts toward Film Studies minor."** (p.169) — the only statement in my six sections that a course counts toward a *different* program's minor. Relevant to the uniqueness rule at p.12 for a Spanish + Film Studies combination.
-9. **The off-campus conversation course is not an alternative to the on-campus one.** Line 1 is "227 or 228", and SPA 229 (the immersion counterpart of SPA 228) is excluded, even though the department "encourage[s]" off-campus study (p.168). A planner should flag this to any student planning a term abroad: SPA 229 does not discharge line 1.
+9. **Whether the off-campus conversation course SPA 229 can fill line 1 ("227 or 228") is open.** The Core list (p.41) gives SPA 227 the title of SPA 229, so SPA 229 may be the course meant by "227". Both readings hold (see ambiguity E); ask the department. [G-SPA4]
 10. **SPA 219 is simultaneously a Spanish course and an SJLP Defining Social Problems elective** (p.166), and it is barred to students with prior credit in SPA 227 or 228 (p.168). A student pursuing both the Spanish major and the Social Justice certificate must take SPA 219 **before** line 1, or lose it as an SJLP elective. This cross-program interaction is invisible from either program's own requirement text.
 11. **BS variant:** none mentioned, so BA by default (p.10).
 
@@ -586,6 +584,7 @@ Taken from each course's own catalogue entry, in whatever department prints it (
 | EDU 312 | none printed | 1 unit (default, p.54) | 96 |
 | EDU 455 | Prerequisites: 3.0 Major GPA and permission of instructor. | 4 unit (stated) | 98 |
 | EDU 456 | Prerequisites: 3.0 Major GPA and permission of instructor. | 4 unit (stated) | 98 |
+| EDU 459 | Prerequisites: 3.0 Major GPA and permission of instructor. | 4 unit (stated) | 98 |
 | ENG 182 | none printed | 1 unit (default, p.54) | 104 |
 | ENG 183 | none printed | 1 unit (default, p.54) | 104 |
 | ENG 325 | Offered alternate years. | 1 unit (default, p.54) | 106 |
@@ -627,8 +626,8 @@ Taken from each course's own catalogue entry, in whatever department prints it (
 | SOC 235 | Prerequisite: Sophomore standing. Identical to THS 235. | 1 unit (default, p.54) | 161 |
 | SOC 236 | Prerequisite: Sophomore standing. Identical to THS 236. | 1 unit (default, p.54) | 161 |
 | SOC 237 | Prerequisite: SOC 164. | 1 unit (default, p.54) | 161 |
-| SOC 238 | none printed | 1 unit (default, p.54) | 162 |
-| SOC 241 | none printed | 1 unit (default, p.54) | 162 |
+| SOC 238 | Pre-requisite: SOC 164. | 1 unit (default, p.54) | 162 |
+| SOC 241 | Pre-requisite: SOC 164. | 1 unit (default, p.54) | 162 |
 | SOC 318 | Prerequisite: Either SOC 164 or ANTH 162. | 1 unit (default, p.54) | 162 |
 | SOC 328 | Prerequisites: SOC 164. | 1 unit (default, p.54) | 162 |
 | SOC 336 | Prerequisites: SOC 164. | 1 unit (default, p.54) | 162 |
