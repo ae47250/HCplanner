@@ -4,7 +4,7 @@
  "education-studies-ba": {"covers": ["education-studies-ba:59"], "source": "catalogue p.94", "approximations": ["The catalogue prints PSY 11; the planner reads it as PSY 111. Confirm with the Education department."], "slots": [{"id": "psy-cognate", "type": "all", "courses": ["PSY 111"], "label": "Psychology cognate", "source": "education-studies-ba:59"}]},
  "physics-ba": {"source": "catalogue p.151", "approximations": ["PHY 499 has no course entry in the catalogue. Ask the Physics department."]},
  "latin-ba": {"source": "catalogue pp.137-138", "slots": [{"id": "latin-upper", "replaces": ["55a", "55b"], "type": "choose", "n": 4, "courses": ["LAT 320", "LAT 321", "LAT 324"], "repeat_max": {"LAT 321": 2, "LAT 324": 2}, "label": "four 300-level Latin units", "source": "latin-ba:55"}]},
- "theological-studies-ba": {"source": "catalogue pp.177, 182", "slots": [{"id": "ths-electives", "replaces": "54", "type": "choose", "n": 4, "departments": ["THS"], "include": ["THS 471"], "max_100_level": 2, "label": "Electives", "source": "theological-studies-ba:54"}]},
+ "theological-studies-ba": {"source": "catalogue pp.177, 182", "slots": [{"id": "ths-thesis", "type": "all", "courses": ["THS 471"], "label": "Senior Thesis (THS 471 entry: \"Required of majors\")", "source": "theological-studies-ba: catalogue p.182, THS 471 entry"}, {"id": "ths-electives", "replaces": "54", "type": "choose", "n": 3, "departments": ["THS"], "max_100_level": 2, "label": "Electives (the other three of the four others)", "source": "theological-studies-ba:54"}]},
  "anthropology-ba": {
   "covers": [
    "anthropology-ba:53"

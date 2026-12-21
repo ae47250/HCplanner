@@ -1785,7 +1785,7 @@
  },
  "GER 201": {
   "title": "German Immersion",
-  "units": 1.0
+  "units": 0.25
  },
  "GER 217": {
   "title": "Intermediate German",
@@ -3555,6 +3555,10 @@
   "title": "Senior Thesis",
   "units": 1.0
  },
+ "FY 101": {
+  "title": "First-Year Experience",
+  "units": 0.5
+ },
  "HFA 028": {
   "title": "Varsity Cheerleading",
   "units": 0.25
@@ -3609,6 +3613,10 @@
  },
  "HFA 043": {
   "title": "Volleyball",
+  "units": 0.25
+ },
+ "HFA 045": {
+  "title": "Sand Volleyball",
   "units": 0.25
  },
  "HFA 046": {
@@ -3717,6 +3725,10 @@
  },
  "ID 360": {
   "title": "Special Topics",
+  "units": 1.0
+ },
+ "ID 370": {
+  "title": "Directed Study",
   "units": 1.0
  },
  "SJ 161": {

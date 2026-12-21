@@ -1153,7 +1153,8 @@ for prog in [major, *MINORS]:
 if major.get("id") == "theological-studies-ba":
     for sl in major["slots"]:
         if sl["id"] in {"49", "50", "51", "52"}: notes.append(f"OTHER CONDITIONS: {sl['label']}. Special Topics courses THS 260 and 360 may fill this area if the department designates them (catalogue p.177). Ask the department.")
-    if "THS 471" in taken: notes.append("OTHER CONDITIONS: The THS 471 course entry says it is required of majors, but the major's list does not name it. Ask the department.")
+    # THS 471 is required: its entry says "Required of majors" (p.182); it is one of the major's "four others" (p.177), so the total stays 9
+    notes.append("OTHER CONDITIONS: THS 471 Senior Thesis is planned because its course entry says it is required of majors (catalogue p.182). It counts as one of the major's four other courses, so the major is still 9 courses.")
 for codes, subject in [({"BIO 308", "BIO 309", "BIO 380"}, "BIO 308, 309 and 380"), ({"CHE 308", "CHE 309"}, "CHE 308 and 309")]:
     if codes & set(taken): notes.append(f"OTHER CONDITIONS: No more than 1 unit in total from {subject} counts toward graduation (catalogue). Ask your advisor before adding more.")
 _BYPASS = [("CHE 185", "CHE 161", 73), ("CS 223", "CS 220", 84), ("FRE 218", "FRE 217", 112), ("GER 218", "GER 217", 118), ("SPA 219", "SPA 217", 168), ("MAT 122", "MAT 121", 139), ("PHY 185", "PHY 161", 151), ("PHY 186", "PHY 162", 151)]
