@@ -249,6 +249,7 @@ for s in ALL_SLOTS:
     universe |= set(s.get("include", []))
     for g in s.get("groups", []):
         universe |= {c for term in g for c in term}
+universe.discard("FY 101")  # FY 101 is planned outside the model (first term, 0.5 unit); its catalogue entry is read since the page-break fix
 universe = sorted(universe)
 def vid(c): return re.sub(r"\W", "_", c)  # a variable is named by its course code, never its position in the course list (DET)
 PATHWAY = json.load(open("data/2026-27/pathways.json")).get(major.get("id"))  # a program partly at another school (Nursing 1+2+1)
@@ -523,18 +524,26 @@ for a, b in CROSS:  # the same course under two numbers can be taken only once
 in_major = {c: pulp.lpSum(v for (cc, _), v in m.items() if cc == c) for c in universe}
 in_minor = [{c: pulp.lpSum(v for (cc, _), v in mm.items() if cc == c) for c in universe} for mm in MM]
 HALF = "--half-at-hanover" in sys.argv  # on the student's request: count at least half of each major's and minor's courses at Hanover (catalogue p.8, p.11)
+# The rule's rows are added after a first solve without them (below, "HALF AT HANOVER"), so the plan can then change as little
+# as possible and the courses it adds are the ones the rule needs, not a tie broken another way (Dec 22 2026, DET round).
+# --half-direct adds them at once (the old way), used only when the plan without them is not possible either.
+_HALF_ROWS = []
 if HALF:
-    for _pg in [in_major, *in_minor]: P += 2 * pulp.lpSum(_pg[c] for c in universe if c in TCOURSES) <= pulp.lpSum(_pg[c] for c in universe)
+    for _pg in [in_major, *in_minor]: _HALF_ROWS.append(2 * pulp.lpSum(_pg[c] for c in universe if c in TCOURSES) <= pulp.lpSum(_pg[c] for c in universe))
     for _sl, _mm in [(s_, m) for s_ in major["slots"]] + [(s_, mm) for mn, mm in zip(MINORS, MM) for s_ in mn["slots"]]:
         if _sl.get("type") == "choose" and _sl.get("n", 1) == 1 and set(_sl.get("courses") or []) & TCOURSES & DONE_SET and any("tatist" in (CATALOGUE_COURSES.get(c) or {}).get("title", "") for c in _sl["courses"]):  # never a second statistics course for a student who transferred one
             for c in _sl["courses"]:
-                if c not in DONE_SET and (c, _sl["id"]) in _mm: P += _mm[(c, _sl["id"])] == 0
+                if c not in DONE_SET and (c, _sl["id"]) in _mm: _HALF_ROWS.append(_mm[(c, _sl["id"])] == 0)
+    if "--half-direct" in sys.argv:
+        for _r in _HALF_ROWS: P += _r
+        _HALF_ROWS = []
 in_cert = {c: pulp.lpSum(v for (cc, _), v in CM.items() if cc == c) for c in universe}
 # Completing Multiple Programs (catalogue p.12): at least 3 courses of each minor are used for no other program
 _major_required = {c for s_ in major["slots"] if s_["type"] == "all" for c in s_["courses"]}
 _required_by = lambda p_: {c for s_ in p_["slots"] if s_["type"] == "all" for c in s_["courses"]}
 _MAJ_VECS = [(in_major, _major_required)] + [(in_minor[j], _required_by(mn_)) for j, mn_ in enumerate(MINORS) if mn_.get("is_major")]  # every major the student has
 EXTRA_MINOR = []  # per minor: extra courses added only to meet the 3-unique rule
+_EXQ = []  # per program, in the same order: what the rule counts (its courses, the other programs, how many it needs)
 _twin_depts = lambda c: {dept(c)} | {dept(o) for p in CROSS if c in p for o in p}  # one course under two codes is in both departments
 for i, mn in enumerate([*MINORS, {**major, "is_major": True}] if MINORS else []):
     own = in_minor[i] if i < len(MINORS) else in_major
@@ -559,6 +568,7 @@ for i, mn in enumerate([*MINORS, {**major, "is_major": True}] if MINORS else [])
             P += ex[c] <= x[c]
             for other in [own, *others]: P += ex[c] <= 1 - other[c]
     EXTRA_MINOR.append(ex)
+    _EXQ.append((own, others, mine, (7 if mn.get("is_major") else 3) - sum(1 for ph in PH.values() if ph["program"] == mn["id"])))
     count = pulp.lpSum(uq.values()) + pulp.lpSum(ex.values()) + sum(1 for ph in PH.values() if ph["program"] == mn["id"])
     P += count >= (7 if mn.get("is_major") else 3)
     if mn.get("max_shared") is not None:  # a program's own limit on courses it shares (Gender Studies, Latin, Greek, ... minors; Gender Studies major)
@@ -580,6 +590,7 @@ for i, mn in enumerate([*MINORS, {**major, "is_major": True}] if MINORS else [])
             sh.append(v_)
         P += pulp.lpSum(sh) <= mn["max_shared"]
 EXTRA_MAJOR = EXTRA_MINOR.pop() if MINORS else {}
+_EXQ_MAJOR = _EXQ.pop() if MINORS else None
 # Tie-breaks among equally good choices (tiny weights: they never change the number of units used):
 #  - prefer courses the major's catalogue entry lists as "Recommended" (data/2026-27/major-recommended.json);
 #  - avoid filling a major slot with a course offered only in the one-course May term (advisor preference, Nov 2026).
@@ -877,6 +888,24 @@ if pulp.LpStatus[P.status] != "Optimal" and SCHED_CONS:  # the 2026-27 schedule 
         print("SCHEDULE-BLOCKED: these programs need " + "; ".join(why_ or ["courses the 2026-27 schedule does not fit"]) + ", which the final 2026-27 schedule cannot fit in the terms left. Infeasible", file=sys.stderr)
         sys.exit(1)
 assert pulp.LpStatus[P.status] == "Optimal", pulp.LpStatus[P.status]
+HALF_ADDED = None  # the courses the 50 percent rule added to a program, by program (None: not asked, or added the old way)
+if _HALF_ROWS:  # HALF AT HANOVER: the plan without the rule, then the rule, then as few changes to that plan as the same cost allows
+    _vecs = [in_major, *in_minor]
+    _S0 = [{c for c in universe if (pulp.value(v[c]) or 0) > 0.5} for v in _vecs]
+    _X0 = {c for c in universe if x[c].value() > 0.5}
+    for j_, _r in enumerate(_HALF_ROWS): P += _r, f"half_{j_}"
+    P.solve(CanonicalHiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=1000000))
+    if pulp.LpStatus[P.status] != "Optimal":
+        import os as _os
+        _os.execv(sys.executable, [sys.executable] + sys.argv + ["--half-direct"])
+    _OBJ = P.objective
+    P += _OBJ <= pulp.value(_OBJ) + 0.05, "half_cost"  # units come in quarters, so 0.05 allows only tie-break changes
+    P.setObjective(pulp.lpSum(1 - v[c] for v, S0 in zip(_vecs, _S0) for c in sorted(S0)) + pulp.lpSum(v[c] for v, S0 in zip(_vecs, _S0) for c in universe if c not in S0)
+                   + pulp.lpSum(1 - x[c] for c in sorted(_X0)) + pulp.lpSum(x[c] for c in universe if c not in _X0))
+    P.solve(CanonicalHiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=1000000))
+    assert pulp.LpStatus[P.status] == "Optimal", pulp.LpStatus[P.status]
+    P.setObjective(_OBJ)
+    HALF_ADDED = [sorted(c for c in universe if (pulp.value(v[c]) or 0) > 0.5 and c not in S0) for v, S0 in zip(_vecs, _S0)]
 _FEWER = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--fewer-free-100=")), 0))
 if _FEWER:  # see "Second look at late 100-level Core courses" at the top
     _F100 = [c for c in universe if c not in _named_all and c not in PH and c not in DONE_SET and c != "FY 101" and re.search(r"\d{3}", c)
@@ -908,6 +937,22 @@ if BASELINE:
     P.solve(CanonicalHiGHS(msg=False, gapRel=0, threads=1, parallel="off", random_seed=0, mip_max_nodes=1000000))
     assert pulp.LpStatus[P.status] == "Optimal"
 taken = [c for c in universe if x[c].value() > 0.5]
+# DET: an "extra course" mark costs nothing once a program already has its 3 (7 for a major) courses counted for no other
+# program, so the solver may switch it on for any course the plan takes anyway (Biochemistry minor: BIO 185, CHE 161, CHE 185
+# shown as "Additional courses required"). Keep only as many as the rule needs, the first by course code, so the answer is the
+# same whichever tied solution came back and whatever the last solve's objective was.
+class _Fixed:
+    def __init__(self, v): self.v = v
+    def value(self): return self.v
+def _settle_extra(ex, q):
+    if not ex or q is None: return ex
+    own, others, mine, need = q
+    val = lambda e: pulp.value(e) or 0
+    alone = sum(1 for c in mine if val(own[c]) > 0.5 and all(val(o[c]) < 0.5 for o in others))
+    keep = set(sorted(c for c, v in ex.items() if v.value() > 0.5)[:max(0, need - alone)])
+    return {c: _Fixed(1.0 if c in keep else 0.0) for c in ex}
+EXTRA_MINOR = [_settle_extra(ex, q) for ex, q in zip(EXTRA_MINOR, _EXQ)]
+EXTRA_MAJOR = _settle_extra(EXTRA_MAJOR, _EXQ_MAJOR)
 # a course taken more than once (e.g. a 0.25-unit seminar for two terms) adds its extra units
 EXTRA = sum(sl["total_units"] - units(sl["courses"][0]) for sl in ALL_SLOTS if sl.get("total_units") and len(sl.get("courses") or []) == 1)
 EXTRA += sum(units(c) * v.value() for (_, _, c), v in SLOT_REPEATS.items())
@@ -1124,6 +1169,7 @@ if _PJ:
         "entry_year": int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--entry-year=")), 2026)),
         "taken": taken,
         "major_extra": [c for c,v in EXTRA_MAJOR.items() if v.value() > .5],
+        "half_added": sorted({c for cs in HALF_ADDED for c in cs}) if HALF_ADDED is not None else None,
         "major_slots": [[cc, s] for (cc, s), v in m.items() if v.value() > 0.5],
         "minors": [{"spec": MINOR_PATHS[i_], "id": mn["id"], "slots": [[cc, s] for (cc, s), v in MM[i_].items() if v.value() > 0.5],
                     "extra": [cc for cc, v in EXTRA_MINOR[i_].items() if v.value() > 0.5]} for i_, mn in enumerate(MINORS) if not mn.get("is_major")],

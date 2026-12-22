@@ -182,7 +182,12 @@ st, regenerated = run_plan(**repair_args, avoid_schedules=[signature(original)])
 assert st == 200 and regenerated["checked_by_oracle"] and signature(regenerated) != signature(original)
 # A plain move after Regenerate must preserve the generated plan's other courses.
 regen_room = [t for t in regenerated["terms"] if t["kind"] != "Spring/May" and load(regenerated, t) + 1 <= capacity(t)]
-code, target, success = pick_move(regenerated, regen_room, sorted(c for c in positions(regenerated) if regenerated["course_units"][c] == 1))
+# the same rule as the plain move above: moving the W1 course out of the first Fall pulls the other W1 course in (catalogue
+# line 1974), which is a correct second change, so that course is not used for an isolated move (Dec 22 2026, DET round:
+# the regenerated plan now has ARTD 171 as its first-Fall W1 course and ENG 172 as a second W1 course in Year 2)
+regen_pos = positions(regenerated); regen_first = term_key(regenerated["terms"][0])
+regen_w1 = {c for g in regenerated["core_groups"] if g["area"] == "W1" for c in g["courses"]}
+code, target, success = pick_move(regenerated, regen_room, sorted(c for c in regen_pos if regenerated["course_units"][c] == 1 and (c not in regen_w1 or regen_pos[c] != regen_first or any(o != c and regen_pos.get(o) == regen_first for o in regen_w1))))
 assert success["checked_by_oracle"] and not success["also_changed"], "No isolated move after Regenerate"
 assert all(positions(success).get(c) == term for c, term in positions(regenerated).items() if c != code)
 st, latest_keep = run_plan(**repair_args, current_schedule=signature(original), edits=[{"move_course":plain_code, "move_term":original_pos[plain_code]}, {"move_course":plain_code, "move_term":plain_target}])

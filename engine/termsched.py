@@ -632,6 +632,10 @@ def schedule(taken, units, prereq, placement_ok, entry_year=2026, total_units=35
     # a MAJOR course that opens later major courses gets a stronger pull to early terms (blind review, Dec 1 2026: ECO 213/214
     # had landed in senior Fall with ECO 461 the next Winter while Core courses filled Year 2, so one slip delayed graduation)
     pace.append(0.6 * pulp.lpSum(opens[c] * tt[c] for c in opens if opens[c] and base_of.get(c, c) in set(major)))
+    # a course already past its deadline ("by the end of Year 2", first-year only, a gateway course) goes in the first term that
+    # can take it: once it is late, each later term only makes it later (DET round, Dec 22 2026: a Year 2 Spring Economics
+    # decider got ECO 114 in Year 3 Fall but ECO 113 in Year 3 Winter, a tie the plan used to break the right way by luck)
+    pace.append(1.0 * pulp.lpSum(tt[c] for c in sorted(late) if c in tt))
     # a student who has started: a course that opens later courses goes in its known 2026-27 term rather than in a later year whose
     # terms are only estimates (blind review, Dec 1 2026: ECO 214 ran Winter 2027 but was put in Year 4 Fall, risking ECO 461)
     if start > 0:

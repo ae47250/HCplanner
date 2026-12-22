@@ -454,7 +454,7 @@ async function handle(request) {
       let halfTxt = "";
       if (asked.length) {
         const w = without && (await without).body, inProgram = b => new Set((b.programs || []).flatMap(p => p.groups.flatMap(g => g.courses)));
-        const before = w && w.free_courses !== undefined ? inProgram(w) : null, added = before ? [...inProgram(body)].filter(c => !before.has(c)).sort() : [];
+        const before = w && w.free_courses !== undefined ? inProgram(w) : null, added = before ? (Array.isArray(body.half_added) ? body.half_added : [...inProgram(body)].filter(c => !before.has(c)).sort()) : [];  // the engine names what the rule added (it re-plans with as few changes as possible); a diff of two separate plans also shows ties broken another way
         const used = before ? Number((w.free_courses - body.free_courses).toFixed(2)) : null;
         halfTxt = !before ? `At the student's request, this plan adds Hanover courses so that at least half of each major's and minor's courses are taken at Hanover: it counts ${asked.join("; ")}. The planner could not count the plan without them just now, so it can't say how many classes of the student's own choice they used. `
           : !added.length ? "No Hanover course had to be added: this plan already meets the rule that half of each major's and minor's courses are taken at Hanover. "

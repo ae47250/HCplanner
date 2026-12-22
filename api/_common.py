@@ -694,7 +694,7 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
         program.update(id=pid, quote=source.get("quote", ""), page=source.get("page"))
     result = {"current_schedule": signature, "also_changed": also_changed, "change_text": " ".join(messages), "free_change": free_change, "major": major, "name": spec.get("name", major), "track": track, "math_placement": math, "if_core_overlap_allowed": alt,
                  "units_used": float(m.group(1)), "free_courses": float(m.group(2)),
-                 "course_units": plan_rec["course_units"], "programs": plan_rec["programs"], "core_groups": plan_rec["core_groups"],
+                 "course_units": plan_rec["course_units"], "programs": plan_rec["programs"], "core_groups": plan_rec["core_groups"], "half_added": plan_rec.get("half_added"),
                  "terms": plan_rec.get("terms") or (plan_rec.get("pathway") or {}).get("terms", []),
                  "requirement_lines_not_modelled": unmodelled, "minor_lines_not_modelled": minor_unmodelled,
                  "major2": major2, "major2_name": spec2.get("name", major2) if spec2 else None, "track2": track2,
