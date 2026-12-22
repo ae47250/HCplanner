@@ -2950,7 +2950,7 @@
  },
  {
   "id": "ED01",
-  "why": "Move a course to the term it is already in (ECO 213 is in Year 3 Fall): nothing should change",
+  "why": "Move a course to the term it is already in (ECO 213 is in Year 3 Winter): nothing should change. Dec 22 2026 (DET round): ECO 213 is now planned in Year 3 Winter, so the fixture names that term",
   "steps": [
    {
     "major": "economics-ba",
@@ -2960,7 +2960,7 @@
     "major": "economics-ba",
     "math": "basic",
     "move_course": "ECO 213",
-    "move_term": "3:Fall",
+    "move_term": "3:Winter",
     "_current_from_step": 0
    }
   ],
@@ -3253,7 +3253,7 @@
  },
  {
   "id": "ED04",
-  "why": "Move ARTH 111 from Year 2 Fall to Year 4 Fall (an empty Fall): only ARTH 111 should move",
+  "why": "Move INS 161 from Year 2 Fall to Year 4 Fall (an empty Fall): only INS 161 should move. Dec 22 2026 (DET round): INS 161 is now the Year 2 Fall Core course ARTH 111 used to be (a tie broken the same way every time)",
   "steps": [
    {
     "major": "economics-ba",
@@ -3262,7 +3262,7 @@
    {
     "major": "economics-ba",
     "math": "basic",
-    "move_course": "ARTH 111",
+    "move_course": "INS 161",
     "move_term": "4:Fall",
     "_current_from_step": 0
    }
@@ -3270,10 +3270,10 @@
   "expect": {
    "status": 200,
    "plan_must_include": [
-    "ARTH 111@4:Fall"
+    "INS 161@4:Fall"
    ],
    "unchanged_except": [
-    "ARTH 111"
+    "INS 161"
    ]
   },
   "source": "base plan Year 4 Fall is all free",
@@ -3323,7 +3323,7 @@
      "ECO 321"
     ],
     "4:Fall": [
-     "ARTH 111"
+     "INS 161"
     ],
     "4:Winter": [
      "ECO 221",
@@ -5147,7 +5147,7 @@
  },
  {
   "id": "RG04",
-  "why": "Student followed the plan and then moves a course: ARTH 111 (Year 2 Fall) to Year 4 Fall; only ARTH 111 should move relative to the replanned Years 2-4",
+  "why": "Student followed the plan and then moves a course: INS 161 (Year 2 Fall) to Year 4 Fall; only INS 161 should move relative to the replanned Years 2-4. Dec 22 2026 (DET round): INS 161 is now the Year 2 Fall Core course ARTH 111 used to be (a tie broken the same way every time)",
   "steps": [
    {
     "major": "economics-ba",
@@ -5169,7 +5169,7 @@
     "_through_year": 1,
     "next_year": 2,
     "next_term": "Fall",
-    "move_course": "ARTH 111",
+    "move_course": "INS 161",
     "move_term": "4:Fall",
     "_current_from_step": 1
    }
@@ -5177,10 +5177,10 @@
   "expect": {
    "status": 200,
    "plan_must_include": [
-    "ARTH 111@4:Fall"
+    "INS 161@4:Fall"
    ],
    "unchanged_except": [
-    "ARTH 111"
+    "INS 161"
    ]
   },
   "source": "combines RG03 and ED04",
@@ -5219,7 +5219,7 @@
      "HFA 096"
     ],
     "4:Fall": [
-     "ARTH 111",
+     "INS 161",
      "ECO 234"
     ],
     "4:Winter": [

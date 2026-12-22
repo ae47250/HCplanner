@@ -299,6 +299,8 @@ def run_plan(major, track=None, math="basic", major_knowledge_overlap=True, mult
             return 422, {"error": "Year 4 is after the one-year-early target. Choose a term through Year 3 May."}
     edited_courses = [c for e in edits for c in (e.get("move_course"), e.get("replace_course"), e.get("with_course")) if c]
     catalogue = json.load(open(os.path.join(ROOT, "data/2026-27/catalogue-courses.json")))
+    if "FY 101" in edited_courses:  # its catalogue entry is read since Dec 22 2026, so it is a known code; it is still not editable
+        return 400, {"error": "FY 101, the First-Year Seminar, is always in your first term at Hanover, so it can't be moved, swapped or added. Choose another course from your plan."}
     unknown = next((c for c in edited_courses if not isinstance(c, str) or c not in catalogue), None)
     if unknown is not None:
         return 400, {"error": f"{unknown} is not a course in Hanover's 2026-27 catalogue. Use a listed Hanover course code such as ECO 113 for an edit."}
