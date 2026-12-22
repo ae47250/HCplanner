@@ -3,6 +3,11 @@
 Moved here from docs/todo.md on Dec 16, 2026, word for word. docs/todo.md now holds only what is open.
 Line numbers in the old text below may have moved since; search for the function or text instead.
 
+## Finished Dec 22, 2026 (DET round, PR #98, squash-merged as 2cc18ee)
+
+- DET: Plans depend on a hidden setting (found Dec 21, 2026): the live site fixes PYTHONHASHSEED (api/_common.py:507), but a run without it can pick different equally good Core courses (4 different lists in 9 runs of the same Economics plan). Also, adding any course to the course list changes which equally good plan the solver picks; adding FY 101, HFA 045 or ID 370 (PC1 A2) changed tie-dependent test cases (an Engineering BS started student, the half-at-Hanover reply, a Sociology move test). Fix: make the engine choose the same plan whatever the setting (sort the course sets, or a fixed tie-break), then add the three missing courses
+- Done: every solve hands the solver its rows and columns in a fixed order (engine/canon_solver.py) and names each variable by its course code; 49 programs give the same plan under two seeds. The catalogue readers keep entries that start a new PDF page (PC1 A2). Ties found by the first full run, fixed as rules: FY 101 no longer a pickable course; "extra course" marks only as many as catalogue p.12 needs (5 minors' totals now equal the printed); Regenerate changes courses again; a course past its deadline goes in the first term that can take it; half at Hanover names only what the rule added; moving FY 101 is refused with a reason. Nine test expectations that rested on a tie were updated, each with its reason in the test (table in PR #98). Plan check after the merge: 120 of 120.
+
 ## Finished Dec 21, 2026 (follow-up CATF)
 
 - THS 471 is required of Theological Studies majors (its entry, catalogue p.182), as one of the major's four other courses, so the major stays 9 courses. Also: GER 201 is 0.25 unit (its entry says "0.25 credit"), and the PSY 217 note for Economics cites the department's Nov 21, 2026 ruling instead of telling the student to ask.
