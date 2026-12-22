@@ -33,7 +33,9 @@ check("Explore with no term left before the deadline: the specific reason", st =
 RISK = lambda p: set(re.findall(r"[A-Z]{2,5} \d{3}", " ".join(l for l in p.get("plan_text", "").split("\n") if re.match(r"\s*\d+\. (Term is an estimate|Ran in only one of the last two years|Not on the last two schedules|Runs every other year, year unknown):", l) or "not the expected year" in l)))
 def no_dearer(b, e): return set(e["tuition_terms"]) <= set(b["tuition_terms"]) and set(e["approval_terms"]) <= set(b["approval_terms"]) and RISK(e) <= RISK(b)
 st, e = run_plan("engineering-bs", math="calc", strategy="explore")
-check("Engineering BS: no Explore that adds extra tuition, and the reason says where", st == 422 and "would mean extra tuition in Winter and Spring 2030" in e["error"] and e["error"].endswith("Use Balanced."), e)
+# Dec 22 2026 (DET round): the lighter Explore start now runs over in Year 3 (Winter and Spring 2029) instead of Year 4 (2030);
+# the reason names the terms the Explore attempt itself would add (api/_common.py:251), so only the year changed
+check("Engineering BS: no Explore that adds extra tuition, and the reason says where", st == 422 and "would mean extra tuition in Winter and Spring 2029" in e["error"] and e["error"].endswith("Use Balanced."), e)
 for m, mp in (("biology-bs", "precalc"), ("computer-science-bs", "calc")):
     sb, b = run_plan(m, math=mp); se, e = run_plan(m, math=mp, strategy="explore")
     check(f"Explore {m}: shown only when it costs no more than Balanced", sb == 200 and (se == 200 and no_dearer(b, e) and where(e, "CHE 161") == where(b, "CHE 161") or se == 422 and e["error"].startswith("Explore isn't shown: ")), (se, e.get("error"), RISK(e) - RISK(b) if se == 200 else ""))
@@ -100,7 +102,13 @@ n = note(b, "Planned late: ECO 113")
 check("Economics minor from Year 2 Spring: the minor's own deadline is quoted, ask the department, At risk", "the Economics minor requires 113 and 114 'by end of sophomore year' (catalogue p.89)" in n and "Ask the Economics department whether you can still complete the minor" in n and "At risk" in (re.search(r"^STATUS: (.*)$", b["plan_text"], re.M) or [None, ""])[1], n)
 sb, b = run_plan("biology-bs", math="basic", entry_year=2027)
 stat = (re.search(r"^STATUS: (.*)$", b["plan_text"], re.M) or [None, ""])[1]
-check("Biology BS: BIO 231 (opens five courses) not left to the last year, and a last-year risk shows in STATUS", sb == 200 and not any(w.startswith("4:") for w in where(b, "BIO 231")) and (not note(b, "Required course in your last year") or "a required course in your last year may not run that year" in stat), (where(b, "BIO 231"), stat))
+# Dec 22 2026 (DET round): the check names the rule, not one course. BIO 231 opened five courses only in the plan that
+# happened to pick electives needing it; now that ties are broken the same way every time, the plan picks electives that
+# don't need BIO 231, so the rule is checked for every course that opens another planned course.
+PRE = json.load(open("data/2026-27/prerequisites.json"))
+_plan = {re.sub(r" \(\d+/\d+\)$", "", c) for t in b.get("terms") or [] for c in t["courses"]}
+_opens = [c for c in sorted(_plan) if any(c in g for d in _plan for g in PRE.get(d, {}).get("all_of", []))]
+check("Biology BS: no course that opens another planned course is left to the last year, and a last-year risk shows in STATUS", sb == 200 and _opens and not any(w.startswith("4:") for c in _opens for w in where(b, c)) and (not note(b, "Required course in your last year") or "a required course in your last year may not run that year" in stat), (where(b, "BIO 231"), stat))
 c5 = next(c for c in json.load(open("tests/students.json"))["students"] if c["id"] == "C5")["input"]
 st, b = run_plan(c5["major"], math=c5["math"], entry_year=c5["entry_year"], next_year=4, next_term="Fall", transfer_units=8, completed=c5["completed"])
 check("the senior C5 case is still refused", st == 422, (st, b.get("error")))
@@ -110,8 +118,10 @@ st, b = run_plan("economics-ba", math="basic", entry_year=2025, next_year=2, nex
 check("ZZZ 999 is refused with the reason", st == 400 and b["error"] == "ZZZ 999 is not a Hanover course in the 2026-27 catalogue. Check the code. If it's credit from another school with no Hanover number, enter it as other credit, in units.", b)
 st, b = run_plan("economics-ba", math="basic", entry_year=2025, next_year=2, next_term="Fall", completed="ECO 113, ECO 215")
 check("an older-catalogue course of a real department still counts", st == 200, b.get("error"))
-st, b = run_plan("economics-ba", math="precalc", replace_course="ANTH 162", with_course="PSY 111")
-check("swap confirmation is one clean sentence", st == 200 and re.fullmatch(r"PSY 111 replaces ANTH 162 in Year \d \w+\.( To fit it, [^.]+\.)?", b["change_text"]), b.get("change_text"))
+# Dec 22 2026 (DET round): INS 161 now fills the HS and CP places ANTH 162 used to fill in this plan (a tie broken the same way
+# every time), so the swap replaces INS 161
+st, b = run_plan("economics-ba", math="precalc", replace_course="INS 161", with_course="PSY 111")
+check("swap confirmation is one clean sentence", st == 200 and re.fullmatch(r"PSY 111 replaces INS 161 in Year \d \w+\.( To fit it, [^.]+\.)?", b["change_text"]), b.get("change_text"))
 st, b = run_plan("economics-ba", math="precalc", replace_course="ENG 178", with_course="ECO 213")
 term = next(c.split("@")[1] for c in b0["current_schedule"] if c.startswith("ECO 213@"))
 check("swapping in a course already in the plan is refused", st == 422 and b["error"] == f"ECO 213 is already in your plan, in Year {term[0]} {term[2:]}. Choose a different course.", b)

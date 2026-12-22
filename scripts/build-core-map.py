@@ -9,7 +9,8 @@ Usage: python3 build-core-map.py catalog.txt out.json  (catalog.txt = pdftotext 
 """
 import re, sys, json, hashlib
 
-text = open(sys.argv[1]).read()
+raw = open(sys.argv[1]).read()
+text = raw.replace("\f", "")  # drop page breaks (form feeds): the first entry on a page starts with one, and "^" patterns missed it (FY 101, HFA 045, ID 370)
 lines = text.split("\n")
 AREAS = ["LA", "HS", "PP", "RP", "SM", "SL", "WL", "W1", "W2", "S", "CP", "QL", "HW"]
 code_re = re.compile(r"^\s*([A-Z]{2,4}) (\d{3}[A-Z]?)\b")
@@ -92,7 +93,7 @@ for code in sorted(set(courses) | set(listed)):
     }
 
 meta = {"catalogue": "Hanover College 2026-27 catalogue",
-        "catalogue_text_sha256": hashlib.sha256(text.encode()).hexdigest(),
+        "catalogue_text_sha256": hashlib.sha256(raw.encode()).hexdigest(),
         "rule": "course counts for an area if the Core list OR its description says so; disagreements listed in catalogue_conflict; courses with no 2026-27 description rely on the Core list alone (has_2026_27_description false)",
         "applies_to": "students entering Fall 2026 or later"}
 json.dump({"meta": meta, "courses": out}, open(sys.argv[2], "w"), indent=2)

@@ -1,7 +1,7 @@
 """List courses whose catalogue description says they do not count toward a major (e.g. "Does not count toward the major or minor").
 The optimizer never fills an open "N courses from department X" slot with these. Usage: python3 build-not-for-major.py catalog.txt out.json"""
 import re, sys, json
-text = open(sys.argv[1]).read()
+text = open(sys.argv[1]).read().replace("\f", "")  # drop page breaks (form feeds): the first entry on a page starts with one, and "^" patterns missed it (FY 101, HFA 045, ID 370)
 ms = list(re.finditer(r"^\s*([A-Z]{2,4}) (\d{3}[A-Z]?) ([^\n]*?) - ", text, re.M))
 out = {}
 for i, m in enumerate(ms):

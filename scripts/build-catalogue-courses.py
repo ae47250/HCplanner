@@ -1,7 +1,7 @@
 """List every course in the 2026-27 catalogue with its units (1 unless the entry says otherwise).
 Usage: python3 build-catalogue-courses.py catalog.txt out.json"""
 import re, sys, json
-text = open(sys.argv[1]).read()
+text = open(sys.argv[1]).read().replace("\f", "")  # a page break (form feed) starts the line of the first entry on a page: FY 101, HFA 045, ID 370 were dropped
 entry = re.compile(r"^\s*([A-Z]{2,4}) (\d{3}[A-Z]?) ([^\n]*?) - ", re.M)
 ms = list(entry.finditer(text)); out = {}
 for i, m in enumerate(ms):

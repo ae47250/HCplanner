@@ -9,7 +9,7 @@ Each entry keeps the catalogue words that caused it, so a person can check it.
 Usage: python3 scripts/build-restricted.py data/2026-27/catalogue-2026-27.txt data/2026-27/restricted-courses.json
 """
 import re, sys, json
-text = open(sys.argv[1]).read()
+text = open(sys.argv[1]).read().replace("\f", "")  # drop page breaks (form feeds): the first entry on a page starts with one, and "^" patterns missed it (FY 101, HFA 045, ID 370)
 ms = list(re.finditer(r"^\s*([A-Z]{2,4}) (\d{3}[A-Z]?) ([^\n]*?) - ", text, re.M))
 RULES = [
     ("permission", r"[^.]*\bpermission of (?:the )?instructor[^.]*\.?|[^.]*\binstructor(?:'s|’s) permission[^.]*\.?|[^.]*\bpermission is required[^.]*\.?"),

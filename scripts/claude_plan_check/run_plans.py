@@ -45,6 +45,7 @@ with tempfile.TemporaryDirectory() as tmp:
                            course_units={c: plan['course_units'][c] for c in courses},
                            core_groups={g['area']: g['courses'] for g in plan['core_groups']},
                            units_used=plan['units_used'], free_units=round(35 - plan['units_used'], 2),
+                           all_course_units=plan['course_units'], extra_units=plan.get('extra_units', 0),
                            notes=[l for l in r.stdout.splitlines() if l.strip()][-40:])
             rows.append(row); print(pid, track or '', 'ERROR' if 'error' in row else row['program_units'], flush=True)
 dest = ROOT/'results/claude-plan-check'; dest.mkdir(parents=True, exist_ok=True)

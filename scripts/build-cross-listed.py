@@ -3,7 +3,7 @@ Two signals: the description says "Identical to X 123", or two departments print
 number with the same title (e.g. ARTH 225 / CLA 225 "Intro Classical Art & Archaeology").
 Usage: python3 build-cross-listed.py catalog.txt out.json"""
 import re, sys, json
-text = open(sys.argv[1]).read()
+text = open(sys.argv[1]).read().replace("\f", "")  # drop page breaks (form feeds): the first entry on a page starts with one, and "^" patterns missed it (FY 101, HFA 045, ID 370)
 ms = list(re.finditer(r"^\s*([A-Z]{2,4}) (\d{3}[A-Z]?) ([^\n]*?) - ", text, re.M))
 pairs, by_num_title = {}, {}
 for i, m in enumerate(ms):
